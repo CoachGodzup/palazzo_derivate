@@ -50,6 +50,8 @@ Controllare l'intero flusso a `http://localhost:5173` su desktop e a 390×844 px
 
 Per valutare la demo: chiarezza del ciclo osserva–calcola–attiva, qualità del feedback, leggibilità delle formule, piacevolezza delle reazioni ambientali, fluidità touch e adeguatezza della difficoltà.
 
-## Demo 02 — campagna ridotta mock
+## Altre demo
 
-La seconda demo statica è documentata in [`DEMO_2_SCOPE.md`](./DEMO_2_SCOPE.md). Copre 6 capitoli e 24 stanze principali in `demo-2/`, con stanze segrete presenti ma disattivate dal docente, verifica locale nel browser e pubblicazione su `/demo-2/` di GitHub Pages. Resta fuori dal perimetro della vertical slice demo-1: non usa FastAPI/SymPy e non introduce account, classi o dashboard.
+- demo-2, campagna ridotta statica: [`DEMO_2_SCOPE.md`](./DEMO_2_SCOPE.md).
+- demo-3, una stanza con quattro meccanismi: [`DEMO_3_SCOPE.md`](./DEMO_3_SCOPE.md).
+- demo-4, prototipo 3D Godot (congelato): [`DEMO_4_SCOPE.md`](./DEMO_4_SCOPE.md).

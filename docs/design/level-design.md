@@ -1,4 +1,4 @@
-# Level Design — Design
+# Level design
 
 Documento delle decisioni di level design per la **demo-4 Godot 3D** ("La Corte
 delle Meridiane"). Descrive il linguaggio visivo (arabo-moresco × steampunk), le
@@ -42,8 +42,9 @@ esplicite.
 2. Low-poly leggibile: conta più la silhouette del dettaglio fotorealistico.
 3. Materiali flat-shaded (`SHADING_MODE_PER_VERTEX`), roughness alta; ottone/oro
    emissivi solo per gli stati attivi o risolti.
-4. Colori coerenti con `Geometry.COLORS` e Retro 82 (pietra/avorio, oro
-   `#f6c344`, teal `#028391`, arancio `#faa968`).
+4. Colori coerenti con `Geometry.COLORS` e con Retro 82 (teal `#028391`, arancio
+   `#faa968`), estesi per il 3D con pietra/avorio e un oro `#f6c344` che non fa
+   parte di Retro 82.
 5. Un solo punto focale per inquadratura; la decorazione non confonde gli
    hotspot dei meccanismi né blocca il camminamento.
 

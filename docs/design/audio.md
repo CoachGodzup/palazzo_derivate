@@ -1,4 +1,4 @@
-# Audio — Design
+# Audio
 
 Decisioni sulla musica e sui suoni della demo. Restano valide le regole di perimetro in `docs/DEMO_SCOPE.md` e il vincolo di non introdurre asset esterni senza licenza verificata.
 

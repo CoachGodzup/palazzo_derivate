@@ -1,16 +1,16 @@
-# Gameplay — Design
+# Gameplay e feedback
 
 Documento delle decisioni di game design. Le regole di perimetro restano in `docs/DEMO_SCOPE.md`; questo file descrive come il gioco comunica l'esito delle azioni al giocatore.
 
-## Feedback system v0.2
+## Sistema di feedback v0.2
 
-Stato: **proposta di design**, da implementare senza modificare il resto del gameplay demo-1.
+Stato: **implementato in parte**. La risposta corretta (§1) è implementata in demo-2, il completamento della stanza in demo-3; i §2–4 sono ancora una **Proposta** per la demo-1, da implementare senza modificare il resto del gameplay (vedi la checklist in fondo).
 
 Principio guida: **il feedback positivo deve essere più ricco di quello negativo**. L'errore è un invito a riprovare, non una punizione; la soluzione corretta produce una piccola gratificazione. Il ritmo resta quello di una sessione di 10–15 minuti: niente fuochi d'artificio, niente animazioni che interrompono il flusso.
 
 ### 1. Risposta corretta — momento di soddisfazione
 
-Stato: **implementato nella demo 2**.
+Stato: **implementato in demo-2**.
 
 La modale non si chiude immediatamente. Dopo la verifica corretta il form mostra lo stato di successo e si apre un dialogo dedicato **«Meccanismo riattivato»** con:
 
@@ -26,7 +26,7 @@ Altri dettagli del feedback:
 - il riquadro di successo nel form è più ampio e marcato di quello di errore;
 - la runa e il punteggio compaiono con una breve animazione di espansione;
 - niente toast duplicato: la celebrazione è il messaggio principale;
-- suono breve e gradevole, se l'audio è disponibile e non disattivato (non ancora in demo-2);
+- suono breve e gradevole, se l'audio è disponibile e non è stato disattivato (non ancora in demo-2);
 - chiusura automatica del dialogo al termine dell'animazione.
 
 Vincoli: durata contenuta, uscita immediata disponibile, rispetto di `prefers-reduced-motion` (in quel caso le animazioni si riducono a cambi di stato e resta il messaggio testuale) e del muto di sistema. Il successo resta comunicato anche senza audio e senza colore.
@@ -60,18 +60,17 @@ Al terzo errore il pulsante degli aiuti riceve una piccola animazione di richiam
 
 Se il parser riconosce il tipo di errore con sufficiente affidabilità, il feedback può essere mirato:
 
-| Misconcezione               | Esempio                                          | Messaggio possibile                                                                 |
-| --------------------------- | ------------------------------------------------ | ----------------------------------------------------------------------------------- |
-| Esponente non diminuito     | `3*x^4` derivato come `3*x^3`                    | Hai diminuito l'esponente, ma hai dimenticato di moltiplicare per quello originale. |
-| Coefficiente dimenticato    | Termine derivato senza il fattore dell'esponente | Ricorda di moltiplicare per l'esponente originale.                                  |
-| Segno sbagliato             | Errore algebrico di segno                        | Controlla i segni dei termini derivati.                                             |
-| Risposta non interpretabile | Sintassi incompleta o non valida                 | Controlla la scrittura dell'espressione.                                            |
+| Misconcezione                 | Esempio                          | Messaggio possibile                                                                 |
+| ----------------------------- | -------------------------------- | ----------------------------------------------------------------------------------- |
+| Fattore esponente dimenticato | `3*x^4` derivato come `3*x^3`    | Hai diminuito l'esponente, ma hai dimenticato di moltiplicare per quello originale. |
+| Segno sbagliato               | Errore algebrico di segno        | Controlla i segni dei termini derivati.                                             |
+| Risposta non interpretabile   | Sintassi incompleta o non valida | Controlla la scrittura dell'espressione.                                            |
 
 Regola invariante: il feedback specifico è ammesso **solo** per errori riconosciuti in modo affidabile. In caso contrario si usa il messaggio generico, senza inventare diagnosi didattiche. Il riconoscimento resta lato server (SymPy/parser con whitelist); il client non confronta stringhe né deduce la soluzione.
 
 ## Completamento della stanza — feedback di successo
 
-Stato: **implementato** nella demo 3 (`demo-3/`), come evoluzione del feedback v0.2.
+Stato: **implementato in demo-3** (`demo-3/`), come evoluzione del feedback v0.2. Questa sezione è la fonte di riferimento per il flusso di completamento; `style.md` e `DEMO_3_SCOPE.md` vi rimandano.
 
 Il completamento di una stanza non può passare inosservato. Dopo l'ultima risposta corretta, il gioco conferma il traguardo con un segnale inequivocabile e articolato:
 

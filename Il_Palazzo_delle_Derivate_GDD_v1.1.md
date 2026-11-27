@@ -46,6 +46,8 @@ Ogni capitolo può essere introdotto da un personaggio o da un breve racconto, e
 - **Interfaccia:** pergamene, iscrizioni, sigilli e simboli luminosi.
 - **Palette proposta:** blu notte per gli ambienti, oro per i meccanismi, turchese per la magia, rosso scuro per pericoli e trappole.
 
+> **Aggiornamento:** nelle demo la palette è stata sostituita da Retro 82 (blu notte, arancio, verde acqua, rosso acceso); le scelte correnti sono in `docs/design/style.md`, che prevale su questa sezione.
+
 Il protagonista e la caratterizzazione definitiva dell'antagonista non erano ancora stati scelti: si vedano le decisioni aperte.
 
 ## 3. Obiettivi didattici
@@ -265,7 +267,7 @@ Gli aiuti sono facoltativi e progressivi. Il giocatore può anche consultare una
 
 | Categoria | Esempio di errore | Feedback possibile |
 |---|---|---|
-| Esponente | `3*x^4` derivato come `3*x^3` | Hai diminuito l'esponente, ma hai dimenticato di moltiplicare per quello originale. |
+| Fattore esponente dimenticato | `3*x^4` derivato come `3*x^3` | Hai diminuito l'esponente, ma hai dimenticato di moltiplicare per quello originale. |
 | Costante | `5` derivato come `5` | La derivata di una costante è zero. |
 | Somma | È stato derivato un solo termine | Ogni termine della somma deve essere derivato. |
 | Prodotto | `(fg)' = f'g'` | La derivata di un prodotto non è il prodotto delle derivate. |

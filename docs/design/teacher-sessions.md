@@ -1,8 +1,8 @@
-# Accesso docente e sessioni di gioco — Design
+# Accesso docente e sessioni di gioco
 
 Stato: **requisiti futuri (post demo-1)**. Non implementato; non modifica il
 perimetro demo-1 descritto in `docs/DEMO_SCOPE.md`. I requisiti funzionali sono
-in `docs/policy_accesso_prof_e_gestione_sessione_gioco.md` (stessa cartella).
+in `docs/policy_accesso_prof_e_gestione_sessione_gioco.md`.
 
 ## Decisioni confermate
 
@@ -75,7 +75,7 @@ Il GDD §11.1 non copre la sessione multigiocatore. Servono entità aggiuntive:
   enigma, eventuale pausa/riprendi lato docente.
 - **Formato di export:** CSV (come da GDD §12) o JSON; elenco esatto dei campi.
 
-## Stanze segrete nella demo 2
+## Stanze segrete nella demo-2
 
 La demo statica conserva una stanza segreta per capitolo ma la disattiva con
 `campaign.teacher.secretRooms: false` in `demo-2/campaign.json`. Quando il

@@ -1,4 +1,4 @@
-# Backend e verifica simbolica — Design
+# Backend e verifica simbolica
 
 Decisione: **la matematica vive solo sul server**. Il client invia
 `getValue("ascii-math")` e riceve uno stato; non confronta stringhe, non

@@ -13,9 +13,9 @@ La milestone corrente è la **vertical slice demo-1**: ingresso, una stanza, tre
 
 ## Fonti e precedenza
 
-1. `docs/DEMO_SCOPE.md`: perimetro operativo e criteri di accettazione correnti della demo 1.
-2. `docs/DEMO_2_SCOPE.md`: perimetro della demo 2 statica (campagna ridotta mock, verifica locale, pubblicazione su `/demo-2/`).
-3. `docs/DEMO_3_SCOPE.md`: perimetro della demo 3 statica (una stanza, quattro meccanismi, stile grafico Retro 82 e sfondo che si anima; pubblicazione su `/demo-3/`).
+1. `docs/DEMO_SCOPE.md`: perimetro operativo e criteri di accettazione correnti della demo-1.
+2. `docs/DEMO_2_SCOPE.md`: perimetro della demo-2 statica (campagna ridotta mock, verifica locale, pubblicazione su `/demo-2/`).
+3. `docs/DEMO_3_SCOPE.md`: perimetro della demo-3 statica (una stanza, quattro meccanismi, stile grafico Retro 82 e sfondo che si anima; pubblicazione su `/demo-3/`).
 4. `transcript_architecture_requirements.md`: vincoli tecnici decisi (Phaser 3, MathLive sopra il canvas, FastAPI, SymPy, mobile portrait, contenuti configurabili).
 5. `Il_Palazzo_delle_Derivate_GDD_v1.1.md`: design aggiornato.
 6. `Il_Palazzo_delle_Derivate_GDD_v1-1.pdf`: GDD v1.0, riferimento storico in caso di divergenze.
@@ -64,7 +64,7 @@ UV_PROJECT_ENVIRONMENT=.venv uv sync --project server
 npm run dev
 ```
 
-Aprire `http://localhost:5173`; API su `http://localhost:8000`, documentazione OpenAPI su `/docs`. Per la sola demo 2 statica: `npm run dev:demo2`, pagina su `http://localhost:5174`.
+Aprire `http://localhost:5173`; API su `http://localhost:8000`, documentazione OpenAPI su `/docs`. Per la sola demo-2 statica: `npm run dev:demo2`, pagina su `http://localhost:5174`.
 
 ```bash
 npm run build

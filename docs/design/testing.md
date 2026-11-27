@@ -1,4 +1,4 @@
-# Testing — Design
+# Test
 
 Decisione: **subset rapido in locale, suite completa su GitHub Actions**.
 

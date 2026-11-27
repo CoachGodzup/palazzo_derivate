@@ -1,12 +1,12 @@
-# Demo-02 — Campagna ridotta mock
+# Demo-2 — Campagna ridotta mock
 
 ## Esperienza
 
-La demo 02 apre un percorso ridotto del palazzo: sei capitoli e ventiquattro stanze principali. Non sostituisce la vertical slice `demo-1`; la affianca come esplorazione dei contenuti e della navigazione in una sessione più breve. Le sei stanze segrete restano nei contenuti ma sono disattivate dal docente (`teacher.secretRooms: false`): non compaiono, non contano nel punteggio e non bloccano la progressione. Il futuro pannello docente potrà riattivarle senza modificare il codice.
+La demo-2 apre un percorso ridotto del palazzo: sei capitoli e ventiquattro stanze principali. Non sostituisce la vertical slice `demo-1`; la affianca come esplorazione dei contenuti e della navigazione in una sessione più breve. Le sei stanze segrete restano nei contenuti ma sono disattivate dal docente (`teacher.secretRooms: false`): non compaiono, non contano nel punteggio e non bloccano la progressione. Il futuro pannello docente potrà riattivarle senza modificare il codice.
 
 URL previsto su GitHub Pages: `https://coachgodzup.github.io/palazzo_derivate/demo-2/`.
 
-- Cesura narrativa: la stanza del viaggiatore introduce il significato della derivata; seguono fontane, ingranaggi, biblioteca, specchi e Camera del Tempo. Bazar e osservatorio escono dal percorso per contenere la durata della demo; esponenziali, logaritmi e trigonometria restano presenti nelle stanze degli specchi e della Camera del Tempo.
+- Struttura narrativa: la stanza del viaggiatore introduce il significato della derivata; seguono fontane, ingranaggi, biblioteca, specchi e Camera del Tempo. Bazar e osservatorio escono dal percorso per contenere la durata della demo; esponenziali, logaritmi e trigonometria restano presenti nelle stanze degli specchi e della Camera del Tempo.
 - Navigazione per capitoli: il capitolo successivo si sblocca completando tutte le stanze principali del precedente.
 - Le stanze principali di un capitolo si possono affrontare in ordine libero. Quando il docente riattiva le segrete, la stanza segreta si sblocca completando tutte le principali.
 - Le stanze segrete non sono necessarie per proseguire né per il completamento della campagna.
@@ -15,7 +15,7 @@ URL previsto su GitHub Pages: `https://coachgodzup.github.io/palazzo_derivate/de
 
 La demo è interamente statica: non chiama FastAPI e non usa SymPy.
 
-- L'input usa MathLive e invia `getValue("ascii-math")` come nella demo 1. Il dialogo enigma replica il modello HTML della demo 1: la funzione è un `<math-field id="function-field" read-only>` alimentato da `functionLatex` (non un testo semplice), la risposta è un secondo `<math-field>` libero e la tastiera virtuale è quella delle derivate (stesse funzioni e costanti della demo 1, condivisa con la demo 3). Quando la stanza è risolta, la risposta e il pulsante di verifica restano disattivati.
+- L'input usa MathLive e invia `getValue("ascii-math")` come nella demo-1. Il dialogo enigma replica il modello HTML della demo-1: la funzione è un `<math-field id="function-field" read-only>` alimentato da `functionLatex` (non un testo semplice), la risposta è un secondo `<math-field>` libero e la tastiera virtuale è quella delle derivate (stesse funzioni e costanti della demo-1, condivisa con la demo-3). Quando la stanza è risolta, la risposta e il pulsante di verifica restano disattivati.
 - `demo-2/verify.ts` normalizza la risposta, interpreta un sottoinsieme controllato di espressioni (`x`, numeri, `+ - * / ^`, parentesi, `sqrt`, `sin`, `cos`, `tan`, `ln`, `log`, `exp`, `e`, `pi`) e confronta la risposta con la derivata attesa su punti campione.
 - Sono accettate forme equivalenti non semplificate; il confronto non è una verifica simbolica robusta come SymPy e va presentato come mock.
 - Una sintassi incompleta produce `syntax_error`; funzioni o simboli fuori dal sottoinsieme producono `unsupported_expression`.
@@ -30,7 +30,7 @@ La demo è interamente statica: non chiama FastAPI e non usa SymPy.
 - Configurazione docente in `campaign.teacher`: `secretRooms` abilita le stanze segrete. In demo resta `false`.
 - Tema colori: `demo-2/theme.css` applica la palette Retro 82 (`docs/design/style.md`) a interfaccia, selezione del testo e tastiera MathLive. È importabile da altre pagine.
 - Le derivate attese sono state validate con SymPy in fase di redazione; la verifica a runtime resta quella mock descritta sopra.
-- I testi sono in italiano e vivono nel file di campagna perché questa demo è un prototipo separato dal catalogo i18n della demo 1.
+- I testi sono in italiano e vivono nel file di campagna perché questa demo è un prototipo separato dal catalogo i18n della demo-1.
 
 ## Build e pubblicazione
 
@@ -38,7 +38,7 @@ La demo è interamente statica: non chiama FastAPI e non usa SymPy.
 npm run build
 ```
 
-Il comando esegue il type-check, il build della demo 1 in `dist/` e il build della demo 2 in `dist/demo-2/` tramite `vite.demo2.config.ts`. Il workflow `deploy-pages.yml` pubblica l'intera cartella `dist`, quindi la nuova pagina compare sotto `/demo-2/` senza modificare l'indirizzo della demo 1.
+Il comando esegue il type-check, il build della demo-1 in `dist/` e il build della demo-2 in `dist/demo-2/` tramite `vite.demo2.config.ts`. Il workflow `deploy-pages.yml` pubblica l'intera cartella `dist`, quindi la nuova pagina compare sotto `/demo-2/` senza modificare l'indirizzo della demo-1.
 
 In sviluppo: `npm run dev:demo2`, con pagina su `http://localhost:5174`.
 

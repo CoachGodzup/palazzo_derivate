@@ -1,4 +1,4 @@
-# Demo-04 — Una stanza low-poly navigabile (Godot 4)
+# Demo-4 — Una stanza low-poly navigabile (Godot 4)
 
 > **Stato: futuro sviluppo (congelata).** Il percorso attivo è quello 2D
 > (demo-1 Phaser/FastAPI, demo-2 e demo-3 statiche). Il prototipo Godot in
@@ -7,7 +7,7 @@
 
 ## Esperienza
 
-La demo 04 è un prototipo in **Godot 4** con export **HTML**, separato dallo stack
+La demo-4 è un prototipo in **Godot 4** con export **HTML**, separato dallo stack
 principale (Phaser 3 + MathLive + FastAPI + SymPy). Dimostra la stessa idea della
 demo-3 — una stanza, quattro meccanismi, completamento → reazione — ma in un mondo
 3D low-poly navigabile in prima persona.

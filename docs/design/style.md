@@ -1,8 +1,10 @@
-# Graphic Style — Design
+# Stile grafico
 
 Documento delle decisioni di stile grafico. Le regole di perimetro restano in `docs/DEMO_SCOPE.md`; questo file descrive la palette colori, gli sfondi e le animazioni visive del gioco.
 
-Stato: **implementato in demo-2 e demo-3**. La demo-2 applica Retro 82 all'interfaccia della campagna (`demo-2/theme.css`); la demo-3 applica la stessa palette alla scena della stanza (`demo-3/theme.css`). La demo-1 mantiene il tema precedente finché non viene migrata.
+Stato: **implementato in demo-1, demo-2 e demo-3**. La demo-1 usa Retro 82 nella scena Phaser e in `client/styles.css`; la demo-2 la applica all'interfaccia della campagna (`demo-2/theme.css`); la demo-3 alla scena della stanza (`demo-3/theme.css`).
+
+Legenda degli stati usata nei design doc: **Proposta** (da decidere o da implementare), **In corso**, **Implementato in demo-N**, **Congelato**, **Futuro**.
 
 ## 1. Colori — Palette Retro 82
 
@@ -18,11 +20,11 @@ La palette colori principale è tratta da **Retro 82 di Omarchy** (https://omarc
 | `muted`              | `#2a6b78`          | Grigio-azzurro — elementi secondari             |
 | `red`                | `#f85525`          | Rosso — errori o attenzione                     |
 | `orange`             | `#faa968`          | Arancione — stesso dell'accent                  |
-| `yellow`             | `#e97b3c`          | Giallo — richiami, highlight                    |
-| `green`              | `#028391`          | Verde — successo, stato attivo                  |
+| `yellow`             | `#e97b3c`          | Arancio bruciato — richiami, evidenziazioni     |
+| `green`              | `#028391`          | Verde petrolio — successo, stato attivo         |
 | `cyan`               | `#8cbfb8`          | Turchese — accenti acqua/fluidità               |
-| `blue`               | `#3f8f8a`          | Blu notte — meccanismi, elementi                |
-| `magenta`            | `#3f8f8a`          | Magenta — presente nella palette originale      |
+| `blue`               | `#3f8f8a`          | Verde acqua — meccanismi, elementi              |
+| `magenta`            | `#3f8f8a`          | Duplicato di `blue` nella palette originale     |
 | `brown`              | `#743d1e`          | Marrone — elementi legno/ottone                 |
 | `darker background`  | `#020c17`          | Sfondo più scuro (overlay, profondità)          |
 | `dark background`    | `#031222`          | Sfondo secondario                               |
@@ -86,14 +88,14 @@ Ogni stanza dispone di uno **sfondo statico desaturato** che funge da contesto v
 
 ### 2.1 Specifiche tecniche
 
-- **Formato**: immagine PNG o JPEG, dimensione massima 1920×1080 (viewport desktop), responsive down a 390×844 px portrait. La demo-3 usa invece un SVG procedurale, coerente con il vincolo di non introdurre asset esterni.
-- **Desaturazione**: l'immagine originale deve essere convertita in scala di grigi al 100% e poi le luminanze sono ridotte (`opacity` CSS o filtro `saturate(0)`) per ottenere un effetto "desaturated". Questo garantisce che gli elementi a colori (meccanismi, bottoni, testo) risultino ben visibili.
+- **Formato**: immagine PNG o JPEG, dimensione massima 1920×1080 (viewport desktop), adattabile fino a 390×844 px in verticale. La demo-3 usa invece un SVG procedurale, coerente con il vincolo di non introdurre asset esterni.
+- **Desaturazione**: da ferma la scena è mostrata in scala di grigi con il filtro CSS `grayscale(1)` (come in demo-3) e torna a colori quando la stanza è risolta. Così gli elementi a colori (meccanismi, bottoni, testo) risultano ben visibili.
 - **Punto focale**: l'immagine deve essere centrata e non contenere elementi critici negli angoli, poiché su mobile la visuale può essere ritagliata.
 - **Caricamento**: gli sfondi potranno essere definiti in `content/demo.json` per ogni stanza come URL relativo sotto il campo `backgroundImage`, con caricamento come `background-image` CSS. Oggi la demo-3 genera la scena nel proprio modulo e non legge ancora quel campo.
 
 ### 2.2 Comportamento animato al completamento
 
-Quando l'ultimo enigma della stanza è stato risolto (ovvero tutti e 4 gli elementi meccanismo sono stati attivati), lo sfondo passa da statico a animato. L'animazione è definita in CSS/Phaser e può essere una di queste tipologie, a scelta del livello:
+Quando l'ultimo enigma della stanza è stato risolto (cioè quando tutti i meccanismi sono stati attivati), lo sfondo passa da statico ad animato. L'animazione è definita in CSS o in Phaser e può essere una di queste tipologie, a scelta del livello:
 
 | Tipo          | Descrizione                                                                    |
 | ------------- | ------------------------------------------------------------------------------ |
@@ -102,7 +104,7 @@ Quando l'ultimo enigma della stanza è stato risolto (ovvero tutti e 4 gli eleme
 | **Gears**     | Ingranaggi che erano fermi riprendono a ruotare lentamente.                    |
 | **Particles** | Piccole particelle luminose emergono dal centro dello schermo e si dissolvono. |
 
-Oltre all'animazione dello sfondo, il completamento è reso inequivocabile da un **lampo di luce** (un `radial-gradient` arancio/verde che attraversa l'intera scena) e da un **riepilogo di completamento** a modale (punteggio, tentativi, indizi, tempo). Il lampo parte subito, il riepilogo compare dopo che la scena ha iniziato ad animarsi e la modale dell'enigma si è chiusa: prima la reazione visiva, poi l'esito testuale. Il dettaglio del feedback è in `gameplay.md`, sezione «Completamento della stanza».
+Oltre all'animazione dello sfondo, il completamento è segnalato da un **lampo di luce** e da un **riepilogo di completamento**; tempi e contenuti sono descritti in `gameplay.md`, sezione «Completamento della stanza», che è la fonte di riferimento.
 
 L'animazione deve rispettare `prefers-reduced-motion`: in caso di attivazione delle preferenze di sistema, l'animazione si riduce a un cambio di stato statico (es. la fontana diventa "attiva" senza flusso animato, l'orologio salta all'ora corretta). Il lampo di luce e il riepilogo restano presenti perché il completamento è comunicato anche senza movimento.
 
@@ -131,57 +133,71 @@ Sopra ciascuno sfondo, in ogni stanza, sono disposti **quattro elementi in overl
 ```
 
 - **Posizione**: gli overlay sono posizionati a livello CSS sopra lo sfondo (`position: absolute; inset: 0;`), impilati orizzontalmente con un gap fisso (es. 40 px tra un elemento e l'altro). Ogni elemento occupa circa il 22% della larghezza dello schermo con un margine laterale interno di 20 px.
-- **Meccanismo**: può essere un SVG, un sprite sheet o un elemento canvas Phaser. Lo stato `data-solved` cambia da `false` a `true` quando la risposta è corretta.
-- **Bottone**: target minimo 44×44 px (accessibilità touch), colora `--color-accent` quando attivo, `--color-muted` quando disabilitato.
+- **Meccanismo**: può essere un SVG, uno sprite sheet o un elemento canvas Phaser. Lo stato `data-solved` cambia da `false` a `true` quando la risposta è corretta.
+- **Bottone**: target minimo 44×44 px (accessibilità touch), si colora di `--r82-accent` quando è attivo e di `--r82-muted` quando è disabilitato.
 
 ### 3.2 Stati del meccanismo
 
 | Stato     | Descrizione CSS/Visivo                                                                                               |
 | --------- | -------------------------------------------------------------------------------------------------------------------- |
-| `idle`    | Meccanismo fermo, aspetto "spento" o statico. Colore `--color-muted`.                                                |
+| `idle`    | Meccanismo fermo, aspetto "spento" o statico. Colore `--r82-muted`.                                                  |
 | `solving` | Durante la digitazione della risposta: l'elemento pulsa leggermente (keyframe `pulse-soft` 2s ease-in-out infinite). |
-| `solved`  | Dopo la conferma corretta: meccanismo si anima (rotazione, fluido, luce). Colore `--color-success` (`#028391`).      |
-| `error`   | Input errato: lo meccanismo mostra un tremolio rosso (`--color-error`) e lo shake orizzontale (300–400 ms).          |
+| `solved`  | Dopo la conferma corretta: meccanismo si anima (rotazione, fluido, luce). Colore `--success` (`#028391`).            |
+| `error`   | Input errato: il meccanismo mostra un tremolio rosso (`--danger`) e lo shake orizzontale (300–400 ms).               |
 
 ### 3.3 Animazione al completamento di tutti e 4
 
-Quando i 4 meccanismi della stanza hanno `data-solved="true"`, scatta l'animazione di completamento:
+Quando tutti i meccanismi della stanza hanno `data-solved="true"`, scatta l'animazione di completamento:
 
 1. **Lampo di luce**: un `radial-gradient` attraversa la scena (`.scene-flash`) nel momento in cui l'ultimo meccanismo si attiva, rendendo evidente il risveglio.
-2. **Meccanismi scivolano verso il basso**: ciascun elemento `.room-overlay` traslata verticalmente di `translateY(100%)` o `margin-top: 100%` in 500ms ease-out, ritirandosi sotto lo sfondo.
-3. **Sfondo si anima**: l'immagine di sfondo passa dall stato desaturated all'animazione scelta (es. fontana che scorre, ingranaggi che girano). L'animazione ha durata 1000–1500ms e gira una sola volta (non infinita).
-4. **Riepilogo di completamento**: una modale mostra punteggio, tentativi, indizi e tempo (dettagli in `gameplay.md`).
-5. **Porta si sblocca**: dopo l'animazione di completamento, la porta della stanza diventa interattiva e il giocatore può passare alla stanza successiva.
+2. **I meccanismi scivolano verso il basso**: ciascun elemento `.room-overlay` trasla verticalmente (`translateY(100%)`) in 500 ms ease-out e si ritira sotto lo sfondo.
+3. **Lo sfondo si anima**: l'immagine di sfondo passa dallo stato desaturato all'animazione scelta (es. fontana che scorre, ingranaggi che girano). L'animazione ha durata 1000–1500 ms e gira una sola volta (non infinita).
+4. **Compare il riepilogo di completamento**: una modale mostra punteggio, tentativi, indizi e tempo (dettagli in `gameplay.md`).
+5. **La porta si sblocca**: dopo l'animazione di completamento, la porta della stanza diventa interattiva e il giocatore può passare alla stanza successiva.
 
-## 4. Flusso visivo della vertical slice (La Corte delle Meridiane)
+## 4. Meccanismi della Corte delle Meridiane
 
-Stato: **dimostrato in demo-3**. La demo-1 mantiene la scena precedente finché non viene migrata.
+Stato: **implementato in demo-1 e demo-3**.
 
-Il flusso visivo della vertical slice segue l'ordine: **sigillo → ingranaggi → fontana**. Ciascun dispositivo occupa una posizione nell'overlay a seconda dell'ordine di attivazione:
+La demo-1 ha tre meccanismi in ordine obbligato (**sigillo → ingranaggi → fontana**) e la porta come esito finale. La demo-3 aggiunge la porta come quarto meccanismo e li rende risolvibili in ordine libero.
 
-| Ordine | Dispositivo        | Colore accent primario  | Sfondo associato                                  |
-| ------ | ------------------ | ----------------------- | ------------------------------------------------- |
-| 1°     | Sigillo solare     | `#faa968` (arancione)   | Sfondo desaturato con motivi geometrici           |
-| 2°     | Ingranaggi gemelli | `#3f8f8a` (blu notte)   | Stesso sfondo, elementi overlay spostati a destra |
-| 3°     | Fontana del tempo  | `#028391` (verde ciano) | Stesso sfondo, ultimo overlay a destra            |
+| Meccanismo            | Colore primario            | demo-1 (`mechanism`) | demo-3 (`kind`) | demo-4 (`kind`)         |
+| --------------------- | -------------------------- | -------------------- | --------------- | ----------------------- |
+| Sigillo solare        | `#faa968` (arancio)        | `seal`               | `sigil`         | `sigil`                 |
+| Ingranaggi gemelli    | `#3f8f8a` (verde acqua)    | `gears`              | `gear`          | `gears`                 |
+| Fontana del tempo     | `#028391` (verde petrolio) | `fountain`           | `fountain`      | `hourglass` (Clessidra) |
+| Porta delle meridiane | —                          | esito finale         | `gate`          | `gate`                  |
 
-Al completamento di tutti e 3 (o 4) enigmi, i meccanismi sopra descritti scivolano via e lo sfondo si anima, rivelando la porta finale.
+Quando tutti i meccanismi della stanza sono risolti, scivolano via e lo sfondo si anima, rivelando la porta finale.
 
-## 5. Accessibilità e reduced-motion
+## 5. Accessibilità e movimento ridotto
 
-- Tutti gli animazioni devono rispettare la query `prefers-reduced-motion: reduce`. Se attiva:
-  - Le particelle e i pulsanti `pulse` sono disabilitati.
+- Tutte le animazioni devono rispettare la query `prefers-reduced-motion: reduce`. Se attiva:
+  - Le particelle e il `pulse` dei pulsanti sono disabilitati.
   - Gli shake degli errori diventano un cambio istantaneo di posizione (nessun movimento).
   - Le animazioni di completamento (meccanismi che scivolano via, sfondo) diventano cambi di stato immediati (`opacity: 0` / `display: none`).
-- Contratto colore: il contrasto tra `--r82-fg` (`#f6dcac`) e `--r82-bg` (`#05182e`) è 13.4:1, sufficiente per WCAG AA anche in modalità scura.
+- Contrasti su `--r82-bg` (`#05182e`), calcolati secondo WCAG 2.1:
+
+  | Token          | Colore    | Contrasto | Uso ammesso                         |
+  | -------------- | --------- | --------: | ----------------------------------- |
+  | `--r82-fg`     | `#f6dcac` |    13,4:1 | testo                               |
+  | `--r82-accent` | `#faa968` |     9,3:1 | testo e componenti                  |
+  | `--r82-cyan`   | `#8cbfb8` |     8,7:1 | testo e componenti                  |
+  | `--r82-yellow` | `#e97b3c` |     6,3:1 | testo e componenti                  |
+  | `--r82-red`    | `#f85525` |     5,4:1 | testo e componenti                  |
+  | `--r82-green`  | `#028391` |     4,0:1 | bordi e testo grande, non il corpo  |
+  | `--r82-muted`  | `#2a6b78` |     3,0:1 | solo bordi e decorazioni, non testo |
+
+  `--text-muted` oggi punta a `--r82-muted` e quindi non raggiunge AA per il testo: va corretto nei temi.
+
 - Target touch minimo 44×44 px per tutti i bottoni meccanismo.
-- Testo sempre presente come rinforzo: il colore da solo non comunica stato (es. rosso per errore è affiancato da messaggio testuale).
+- Il testo è sempre presente come rinforzo: il colore da solo non comunica lo stato (per esempio, il rosso dell'errore è affiancato da un messaggio).
 
 ## 6. Applicazione nelle demo
 
 | Demo   | Ambito                                  | Implementazione                                                  |
 | ------ | --------------------------------------- | ---------------------------------------------------------------- |
-| demo-1 | Vertical slice, scena Phaser            | Tema precedente, non ancora migrato                              |
+| demo-1 | Vertical slice, scena Phaser            | `client/styles.css` + scena Phaser con saturazione progressiva   |
 | demo-2 | Campagna a 6 capitoli, interfaccia HTML | `demo-2/theme.css`: palette, selezione, tastiera, card, feedback |
 | demo-3 | Una stanza con quattro meccanismi       | `demo-3/theme.css` + scena SVG desaturata e animata              |
 
