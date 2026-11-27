@@ -89,7 +89,7 @@ Ogni stanza dispone di uno **sfondo statico desaturato** che funge da contesto v
 ### 2.1 Specifiche tecniche
 
 - **Formato**: immagine PNG o JPEG, dimensione massima 1920×1080 (viewport desktop), adattabile fino a 390×844 px in verticale. La demo-3 usa invece un SVG procedurale, coerente con il vincolo di non introdurre asset esterni.
-- **Desaturazione**: da ferma la scena è mostrata in scala di grigi con il filtro CSS `grayscale(1)` (come in demo-3) e torna a colori quando la stanza è risolta. Così gli elementi a colori (meccanismi, bottoni, testo) risultano ben visibili.
+- **Desaturazione**: da ferma la scena è quasi monocroma e torna a colori quando la stanza è risolta. La demo-3 usa `filter: grayscale(1)` sullo sfondo SVG; la demo-1 applica al canvas Phaser `saturate()` progressiva (0,12 → 1), così ogni meccanismo riattivato restituisce parte del colore e l'ultimo riporta la corte a colori pieni. Gli elementi a colori (meccanismi, bottoni, testo) restano sempre leggibili perché vivono fuori dal filtro o vengono rianimati dall'effetto.
 - **Punto focale**: l'immagine deve essere centrata e non contenere elementi critici negli angoli, poiché su mobile la visuale può essere ritagliata.
 - **Caricamento**: gli sfondi potranno essere definiti in `content/demo.json` per ogni stanza come URL relativo sotto il campo `backgroundImage`, con caricamento come `background-image` CSS. Oggi la demo-3 genera la scena nel proprio modulo e non legge ancora quel campo.
 
