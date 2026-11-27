@@ -2,13 +2,14 @@ import "mathlive";
 import type { MathfieldElement } from "mathlive";
 import roomData from "./rooms.json";
 import { demoKeyboardLayouts } from "./keyboard";
+import { frameScene, mountScene, type MechanismKind } from "./scene";
 import { verifyDerivative, type VerificationStatus } from "./verify";
 import "./style.css";
 
 interface Mechanism {
   id: string;
   name: string;
-  kind: string;
+  kind: MechanismKind;
   icon: string;
   functionDisplay: string;
   functionSympy: string;
@@ -24,6 +25,7 @@ interface Mechanism {
 interface Room {
   id: string;
   name: string;
+  theme: string;
   intro: string;
   outro: string;
   mechanisms: Mechanism[];
@@ -51,7 +53,8 @@ interface DemoState {
   mechanisms: Record<string, MechanismProgress>;
 }
 
-const data: RoomData = roomData;
+// Il JSON tipizza `kind` come stringa generica: i valori sono quelli della scena.
+const data = roomData as RoomData;
 const room = data.room;
 const mechanisms = room.mechanisms;
 const STORAGE_KEY = "palazzo-derivate:demo3";
@@ -173,6 +176,39 @@ function render(): void {
   renderPanel();
 }
 
+/**
+ * Accende nella scena i meccanismi risolti. È separata da `render` perché la
+ * reazione deve partire quando il dialogo dell'enigma si è chiuso e si vede.
+ */
+function renderScene(): void {
+  for (const mechanism of mechanisms) {
+    element("scene")
+      .querySelector(`.layer[data-kind="${mechanism.kind}"]`)
+      ?.classList.toggle("is-on", progressOf(mechanism.id).solved);
+  }
+  element("room-stage").classList.toggle("is-complete", isRoomComplete());
+}
+
+function frame(): void {
+  const stage = element("room-stage");
+  const hud = element("hud");
+  const row = element("device-row");
+  frameScene(element("scene"), {
+    top: hud.offsetTop + hud.offsetHeight,
+    bottom: stage.clientHeight - row.offsetTop,
+  });
+}
+
+/** Piccole icone disegnate, una per tipo di meccanismo. */
+const ICONS: Record<MechanismKind, string> = {
+  sigil:
+    '<circle cx="16" cy="16" r="7"/><path d="M16 2v5M16 25v5M2 16h5M25 16h5M6 6l4 4M22 22l4 4M26 6l-4 4M10 22l-4 4"/>',
+  gear: '<circle cx="16" cy="16" r="8"/><circle cx="16" cy="16" r="2.5"/><path d="M16 3v5M16 24v5M3 16h5M24 16h5M7 7l3.5 3.5M21.500 21.500L25 25M25 7l-3.500 3.500M10.500 21.500L7 25"/>',
+  fountain:
+    '<path d="M16 15V6M16 7c-4-5-8-1-8 3M16 7c4-5 8-1 8 3M5 18h22c-1 6-5 9-11 9S6 24 5 18z"/>',
+  gate: '<path d="M7 29V15c0-8 4-12 9-12s9 4 9 12v14zM16 5v24"/>',
+};
+
 function renderDeviceRow(): void {
   const row = element("device-row");
   row.replaceChildren();
@@ -181,22 +217,12 @@ function renderDeviceRow(): void {
   });
 }
 
-function deviceCard(mechanism: Mechanism): HTMLDivElement {
+function deviceCard(mechanism: Mechanism): HTMLButtonElement {
   const progress = progressOf(mechanism.id);
-  const card = document.createElement("div");
-  card.className = `device${progress.solved ? " is-solved" : ""}`;
-  card.dataset.kind = mechanism.kind;
-
-  const visual = document.createElement("div");
-  visual.className = "device-visual";
-  visual.setAttribute("aria-hidden", "true");
-  const icon = document.createElement("span");
-  icon.textContent = progress.solved ? "✓" : mechanism.icon;
-  visual.append(icon);
-
   const button = document.createElement("button");
   button.type = "button";
-  button.className = "device-button";
+  button.className = `device${progress.solved ? " is-solved" : ""}`;
+  button.dataset.kind = mechanism.kind;
   button.dataset.mechanismId = mechanism.id;
   button.setAttribute(
     "aria-label",
@@ -204,37 +230,41 @@ function deviceCard(mechanism: Mechanism): HTMLDivElement {
   );
   button.addEventListener("click", () => openPuzzle(mechanism));
 
+  const icon = document.createElement("span");
+  icon.className = "device-icon";
+  icon.setAttribute("aria-hidden", "true");
+  icon.innerHTML = `<svg viewBox="0 0 32 32">${ICONS[mechanism.kind]}</svg>`;
+
   const name = document.createElement("span");
   name.className = "device-name";
   name.textContent = mechanism.name;
 
-  const rule = document.createElement("span");
-  rule.className = "device-rule";
-  rule.textContent = progress.solved ? `${progress.score} PUNTI` : mechanism.rule;
+  const status = document.createElement("span");
+  status.className = "device-status";
+  status.textContent = progress.solved
+    ? `★ acceso · ${progress.score} punti`
+    : `spento · ${mechanism.rule}`;
 
-  button.append(name, rule);
-  card.append(visual, button);
-  return card;
+  button.append(icon, name, status);
+  return button;
 }
 
 function renderPanel(): void {
   const solved = solvedCount();
   element("hud-score").textContent = String(totalScore());
   element("hud-max").textContent = `/ ${MAX_SCORE}`;
+  element("hud-stars").replaceChildren(
+    ...mechanisms.map((_, index) => {
+      const star = document.createElement("span");
+      star.className = index < solved ? "star is-lit" : "star";
+      return star;
+    }),
+  );
   element("room-title").textContent = room.name;
-  element("room-intro").textContent = isRoomComplete() ? room.outro : room.intro;
-  element("room-progress-bar").style.width = `${Math.round((solved / mechanisms.length) * 100)}%`;
-  element("room-progress-label").textContent =
-    `${solved} / ${mechanisms.length} meccanismi riattivati`;
+  element("room-intro").textContent = room.intro;
   element("scene-state").textContent = isRoomComplete()
     ? "La corte ha ritrovato il suo tempo"
-    : solved === 0
-      ? "La corte è immobile"
-      : `${solved} di ${mechanisms.length} meccanismi riattivati`;
-
-  const outro = element("room-outro");
-  outro.hidden = !isRoomComplete();
-  outro.textContent = room.outro;
+    : `${solved} / ${mechanisms.length} meccanismi riattivati`;
 }
 
 function openPuzzle(mechanism: Mechanism): void {
@@ -381,12 +411,10 @@ function recordAttempt(mechanism: Mechanism, status: VerificationStatus): number
 
 function completeRoomIfDone(): void {
   if (!isRoomComplete()) return;
-  element("room-stage").classList.add("is-complete");
   renderPanel();
-  // Il lampo di luce parte subito; il riepilogo compare dopo che la scena
-  // ha iniziato ad animarsi e la modale dell'enigma si è chiusa.
-  window.setTimeout(() => showToast("La corte ha ritrovato il suo tempo.", "✦", true), 1200);
-  window.setTimeout(showCompletion, 2200);
+  // Il lampo di luce parte alla chiusura della modale dell'enigma; il
+  // riepilogo compare dopo che la scena ha iniziato ad animarsi.
+  window.setTimeout(showCompletion, 3200);
 }
 
 function showCompletion(): void {
@@ -450,10 +478,10 @@ function resetRoom(): void {
   state.mechanisms = Object.fromEntries(mechanisms.map((m) => [m.id, emptyProgress()]));
   save();
   activeMechanismId = null;
-  element("room-stage").classList.remove("is-complete");
   element<HTMLDialogElement>("puzzle-dialog").close();
   element<HTMLDialogElement>("confirm-dialog").close();
   render();
+  renderScene();
   showToast("La corte è tornata al suo silenzio iniziale.", "↻");
   showWelcome(true);
 }
@@ -519,6 +547,7 @@ function bind(): void {
   );
   dialog.addEventListener("close", () => {
     window.mathVirtualKeyboard.hide();
+    renderScene();
     const mechanismId = activeMechanismId;
     activeMechanismId = null;
     if (mechanismId) {
@@ -550,11 +579,14 @@ function bind(): void {
 }
 
 function start(): void {
+  document.documentElement.dataset.theme = room.theme;
+  mountScene(element("scene"));
   bind();
   render();
-  if (isRoomComplete()) {
-    element("room-stage").classList.add("is-complete");
-  }
+  renderScene();
+  const observer = new ResizeObserver(frame);
+  for (const id of ["room-stage", "hud", "device-row"]) observer.observe(element(id));
+  frame();
   showWelcome();
 }
 

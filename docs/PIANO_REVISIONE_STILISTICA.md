@@ -1,6 +1,12 @@
 # Piano di revisione stilistica
 
-Stato: **Proposta**, approvata il 28 novembre 2026 e non ancora applicata.
+Stato: **Implementato in demo-3** (28 novembre 2026). Il testo che segue è il piano approvato; in fase di realizzazione è cambiato questo:
+
+- la scena è generata da `demo-3/scene.ts`, a livelli SVG, invece che scritta in `index.html`;
+- `data-theme` è sull'elemento `html`, perché deve valere anche per i dialoghi;
+- `demo-3/style.css` non importa più `client/styles.css`;
+- il pack Kenney copre solo l'interfaccia: illustrazione e icone sono originali;
+- sigillo (sole che si sveglia) e fontana (a due vasche) sono stati ridisegnati su scelta fra tre proposte.
 
 ## Contesto
 

@@ -1,105 +1,100 @@
 /*
- * Tema Retro 82 per la demo 3.
+ * Temi della demo 3: ogni stanza sceglie il proprio con il campo `theme` di
+ * `rooms.json`, applicato come `data-theme` sull'elemento `html`.
+ * Le decisioni di stile sono in `docs/design/style.md`.
  *
- * Palette ispirata al tema "Retro 82" di Omarchy:
- * https://omarchy.gallery/themes/retro-82
- *
- * Il file è autosufficiente: definisce la palette, rimappa le variabili
- * storiche del progetto (`--gold`, `--teal`, `--muted`, `--line`) e configura
- * i colori di MathLive, comprese selezione e tastiera virtuale. Può essere
- * importato da qualsiasi pagina che usi MathLive o i componenti condivisi di
- * `client/styles.css`.
+ * Oggi esiste solo "fiaba-solare". Un nuovo tema ridefinisce le stesse
+ * variabili in un blocco `:root[data-theme="..."]`.
  */
-:root {
-  color-scheme: dark;
+@font-face {
+  font-family: Fredoka;
+  font-weight: 500;
+  font-display: swap;
+  src: url("./assets/fonts/fredoka-500.woff2") format("woff2");
+}
 
-  /* Palette Retro 82 (colori.toml). */
-  --r82-bg: #05182e;
-  --r82-bg-darker: #020c17;
-  --r82-bg-dark: #031222;
-  --r82-bg-light: #0a2540;
-  --r82-fg: #f6dcac;
-  --r82-accent: #faa968;
-  --r82-muted: #2a6b78;
-  --r82-red: #f85525;
-  --r82-orange: #faa968;
-  --r82-yellow: #e97b3c;
-  --r82-green: #028391;
-  --r82-cyan: #8cbfb8;
-  --r82-blue: #3f8f8a;
-  --r82-brown: #743d1e;
-  --r82-selection: #134e5a;
+@font-face {
+  font-family: Fredoka;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./assets/fonts/fredoka-700.woff2") format("woff2");
+}
 
-  /* Alias del tema storico: i componenti condivisi restano invariati. */
-  --night: var(--r82-bg);
-  --panel: var(--r82-bg-dark);
-  --panel-light: var(--r82-bg-light);
-  --gold: var(--r82-accent);
-  --gold-pale: var(--r82-fg);
-  --muted: var(--r82-muted);
-  --teal: var(--r82-cyan);
-  --line: rgba(250, 169, 104, 0.22);
-  --serif: Georgia, "Times New Roman", serif;
+:root[data-theme="fiaba-solare"] {
+  color-scheme: light;
 
-  /* Testo e superfici */
-  --text-strong: var(--r82-fg);
-  --text-body: var(--r82-fg);
-  --text-muted: var(--r82-muted);
-  --surface-raised: var(--r82-bg-light);
-  --surface-input: var(--r82-bg-darker);
+  /* Colori del tema */
+  --theme-sky: #47c4e0;
+  --theme-ink: #3a2418;
+  --theme-ink-soft: #6b4a33;
+  --theme-paper: #fff1d2;
+  --theme-paper-light: #fffdf6;
+  --theme-sand: #efc27f;
+  --theme-cream: #fff8e8;
+  --theme-accent: #9c3a28;
+  --theme-accent-deep: #7c2a1c;
+  --theme-success: #1d6436;
+  --theme-success-bg: #e2f3d6;
+  --theme-danger: #9c2a12;
+  --theme-danger-bg: #ffe0d4;
+  --theme-selection: #9adbe6;
+  --theme-font: Fredoka, ui-rounded, system-ui, sans-serif;
 
-  /* Colori semantici per il feedback e gli stati. */
-  --success: var(--r82-green);
-  --danger: var(--r82-red);
-  --warning: var(--r82-yellow);
+  /* Cornici e pulsanti (Kenney, UI Pack Adventure) */
+  --theme-panel: url("./assets/ui/panel_brown.png");
+  --theme-button: url("./assets/ui/button_brown.png");
+  --theme-button-primary: url("./assets/ui/button_red_dark.png");
+  --theme-button-off: url("./assets/ui/button_grey_light.png");
+  --theme-button-round: url("./assets/ui/round_brown.png");
+  --theme-ribbon: url("./assets/ui/banner_hanging_dark.png");
+  --theme-star: url("./assets/ui/minimap_icon_star_yellow.png");
+  --theme-star-off: url("./assets/ui/minimap_icon_star_white.png");
 
-  /* MathLive: selezione, cursore, evidenziazioni */
-  --caret-color: var(--r82-accent);
-  --selection-background-color: var(--r82-selection);
-  --selection-color: var(--r82-fg);
-  --text-highlight-background-color: rgba(246, 220, 172, 0.24);
-  --highlight-text: rgba(246, 220, 172, 0.24);
-  --contains-highlight-background-color: rgba(250, 169, 104, 0.22);
-  --contains-highlight-color: var(--r82-fg);
+  /* Stato "spento" della scena: sbiadita e polverosa. */
+  --theme-faded: saturate(0.25) sepia(0.3);
+
+  /* MathLive: cursore e selezione */
+  --caret-color: var(--theme-accent);
+  --selection-background-color: var(--theme-selection);
+  --selection-color: var(--theme-ink);
+  --text-highlight-background-color: rgba(154, 219, 230, 0.4);
+  --highlight-text: rgba(154, 219, 230, 0.4);
+  --contains-highlight-background-color: rgba(255, 200, 61, 0.3);
+  --contains-highlight-color: var(--theme-ink);
 
   /* MathLive: tastiera virtuale */
-  --keyboard-accent-color: var(--r82-accent);
-  --keyboard-background: var(--r82-bg-dark);
-  --keyboard-border: var(--r82-bg-light);
-  --keyboard-horizontal-rule: 1px solid var(--r82-bg-light);
-  --keyboard-toolbar-text: var(--r82-muted);
-  --keyboard-toolbar-text-active: var(--r82-fg);
-  --keyboard-toolbar-background-hover: var(--r82-bg-light);
-  --keycap-background: var(--r82-bg-light);
-  --keycap-background-hover: var(--r82-muted);
-  --keycap-background-active: var(--r82-accent);
-  --keycap-background-pressed: var(--r82-accent);
-  --keycap-border: var(--r82-muted);
-  --keycap-border-bottom: var(--r82-bg-darker);
-  --keycap-text: var(--r82-fg);
-  --keycap-text-hover: var(--r82-fg);
-  --keycap-text-active: var(--r82-bg-darker);
-  --keycap-text-pressed: var(--r82-bg-darker);
-  --keycap-shift-text: var(--r82-fg);
-  --keycap-primary-background: var(--r82-accent);
-  --keycap-primary-text: var(--r82-bg-darker);
-  --keycap-primary-background-hover: var(--r82-orange);
-  --keycap-secondary-background: var(--r82-muted);
-  --keycap-secondary-background-hover: var(--r82-blue);
-  --keycap-secondary-text: var(--r82-fg);
-  --keycap-secondary-border: var(--r82-blue);
-  --keycap-secondary-border-bottom: var(--r82-bg-darker);
-  --variant-panel-background: var(--r82-bg-dark);
+  --keyboard-accent-color: var(--theme-accent);
+  --keyboard-background: var(--theme-sand);
+  --keyboard-border: var(--theme-ink);
+  --keyboard-horizontal-rule: 2px solid var(--theme-ink);
+  --keyboard-toolbar-text: var(--theme-ink);
+  --keyboard-toolbar-text-active: var(--theme-accent-deep);
+  --keyboard-toolbar-background-hover: var(--theme-paper);
+  --keycap-background: var(--theme-paper-light);
+  --keycap-background-hover: var(--theme-paper);
+  --keycap-background-active: var(--theme-selection);
+  --keycap-background-pressed: var(--theme-selection);
+  --keycap-border: var(--theme-ink-soft);
+  --keycap-border-bottom: var(--theme-ink);
+  --keycap-text: var(--theme-ink);
+  --keycap-text-hover: var(--theme-ink);
+  --keycap-text-active: var(--theme-ink);
+  --keycap-text-pressed: var(--theme-ink);
+  --keycap-shift-text: var(--theme-ink);
+  --keycap-primary-background: var(--theme-accent);
+  --keycap-primary-text: var(--theme-cream);
+  --keycap-primary-background-hover: var(--theme-accent);
+  --keycap-secondary-background: var(--theme-paper);
+  --keycap-secondary-background-hover: var(--theme-selection);
+  --keycap-secondary-text: var(--theme-ink);
+  --keycap-secondary-border: var(--theme-ink-soft);
+  --keycap-secondary-border-bottom: var(--theme-ink);
+  --variant-panel-background: var(--theme-paper-light);
 }
 
-/* La selezione nativa HTML resta leggibile anche fuori da MathLive. */
-::selection {
-  background: var(--r82-selection);
-  color: var(--r82-fg);
-}
-
+::selection,
 math-field::selection,
 math-field *::selection {
-  background: var(--r82-selection);
-  color: var(--r82-fg);
+  background: var(--theme-selection);
+  color: var(--theme-ink);
 }

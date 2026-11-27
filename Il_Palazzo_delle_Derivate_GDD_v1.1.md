@@ -46,7 +46,7 @@ Ogni capitolo può essere introdotto da un personaggio o da un breve racconto, e
 - **Interfaccia:** pergamene, iscrizioni, sigilli e simboli luminosi.
 - **Palette proposta:** blu notte per gli ambienti, oro per i meccanismi, turchese per la magia, rosso scuro per pericoli e trappole.
 
-> **Aggiornamento:** nelle demo la palette è stata sostituita da Retro 82 (blu notte, arancio, verde acqua, rosso acceso); le scelte correnti sono in `docs/design/style.md`, che prevale su questa sezione.
+> **Aggiornamento:** demo-1 e demo-2 usano la palette Retro 82 (blu notte, arancio, verde acqua, rosso acceso); demo-3 usa uno stile cartoon per stanza («fiaba solare»). Le scelte correnti sono in `docs/design/style.md`, che prevale su questa sezione.
 
 Il protagonista e la caratterizzazione definitiva dell'antagonista non erano ancora stati scelti: si vedano le decisioni aperte.
 

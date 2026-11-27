@@ -26,7 +26,7 @@ Stato: **implementato** in demo-2 e demo-3, allineato alla demo-1.
 - La tastiera delle derivate è una sola per le demo statiche (`demo-2/keyboard.ts`, importata da `demo-3/keyboard.ts`) e replica tasti e disposizione di `client/ui/keyboard.ts`: stesse funzioni (`sin`, `cos`, `tan`, `ln`, `log`, `exp`), costanti (`e`, `π`), potenza rapida e tastierino numerico. `tests/static-keyboard.test.ts` impedisce nuove divergenze.
 - La tastiera è agganciata al `dialog` e il pulsante «Tastiera matematica» la mostra/nasconde riportando il focus sulla risposta.
 - I campi secondari restano disattivati: la funzione è in sola lettura e, quando la stanza o il meccanismo è risolto, risposta e pulsante di verifica sono disabilitati.
-- Lo stile Retro 82 copre anche gli input: bordo arancione sul focus, fondo `--r82-bg-darker`, selezione leggibile e tasti MathLive con la palette del tema (`demo-2/theme.css`, `demo-3/theme.css`).
+- Il tema copre anche gli input. Demo-2 (Retro 82, `demo-2/theme.css`): bordo arancione sul focus, fondo `--r82-bg-darker`. Demo-3 (fiaba solare, `demo-3/theme.css`): campo chiaro con bordo rosso scuro e alone turchese sul focus, tastiera color sabbia. In entrambe la selezione resta leggibile.
 
 ## Internazionalizzazione
 

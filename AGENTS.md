@@ -15,7 +15,7 @@ La milestone corrente è la **vertical slice demo-1**: ingresso, una stanza, tre
 
 1. `docs/DEMO_SCOPE.md`: perimetro operativo e criteri di accettazione correnti della demo-1.
 2. `docs/DEMO_2_SCOPE.md`: perimetro della demo-2 statica (campagna ridotta mock, verifica locale, pubblicazione su `/demo-2/`).
-3. `docs/DEMO_3_SCOPE.md`: perimetro della demo-3 statica (una stanza, quattro meccanismi, stile grafico Retro 82 e sfondo che si anima; pubblicazione su `/demo-3/`).
+3. `docs/DEMO_3_SCOPE.md`: perimetro della demo-3 statica (una stanza, quattro meccanismi, stile cartoon e scena che torna a colori; pubblicazione su `/demo-3/`).
 4. `transcript_architecture_requirements.md`: vincoli tecnici decisi (Phaser 3, MathLive sopra il canvas, FastAPI, SymPy, mobile portrait, contenuti configurabili).
 5. `Il_Palazzo_delle_Derivate_GDD_v1.1.md`: design aggiornato.
 6. `Il_Palazzo_delle_Derivate_GDD_v1-1.pdf`: GDD v1.0, riferimento storico in caso di divergenze.
@@ -26,7 +26,7 @@ Se modifichi architettura, struttura, comandi, workflow o perimetro descritti qu
 
 - `client/main.ts`: composizione dell'applicazione e coordinamento UI/API/stato/scena.
 - `demo-2/`: demo statica della campagna ridotta (6 capitoli, 24 stanze principali; 6 stanze segrete presenti nei contenuti ma disattivate dal docente), con input MathLive, verifica mock locale e tema Retro 82 in `demo-2/theme.css`; build separata in `dist/demo-2/` tramite `vite.demo2.config.ts`.
-- `demo-3/`: demo statica di una singola stanza (La Corte delle Meridiane) con sfondo desaturato che si anima e quattro meccanismi in overlay, tema Retro 82 in `demo-3/theme.css` e scena SVG procedurale; build separata in `dist/demo-3/` tramite `vite.demo3.config.ts`.
+- `demo-3/`: demo statica di una singola stanza (La Corte delle Meridiane) in stile cartoon: scena SVG a livelli in `demo-3/scene.ts`, tema per stanza in `demo-3/theme.css`, asset CC0/OFL in `demo-3/assets/` (licenze in `demo-3/CREDITS.md`); build separata in `dist/demo-3/` tramite `vite.demo3.config.ts`.
 - `client/game/`: scena Phaser, animazioni e interazioni del mondo.
 - `client/ui/`: dialoghi e componenti HTML, incluso MathLive.
 - `client/state/`: progresso e persistenza locale.
@@ -36,7 +36,7 @@ Se modifichi architettura, struttura, comandi, workflow o perimetro descritti qu
 - `server/app/`: API FastAPI, validazione dei contenuti e motore simbolico.
 - `server/tests/`: test API e matematici.
 - `tests/`: test unitari TypeScript ed end-to-end Playwright.
-- `docs/`: scope e guida di revisione; `docs/design/` raccoglie le decisioni di design (`frontend.md` per input e tastiera, `gameplay.md` per il feedback, `style.md` per la palette Retro 82, gli sfondi e gli overlay, `backend.md` per parser, verifica simbolica ed equivalenza delle risposte, `audio.md` per la musica procedurale, `testing.md` per la strategia locale/CI, `teacher-sessions.md` per accesso docente e sessioni di gioco — requisiti futuri post demo-1, `level-design.md` per il linguaggio visivo arabo-moresco × steampunk e il workflow asset/skybox/pavimenti della demo-4 Godot).
+- `docs/`: scope e guida di revisione; `docs/design/` raccoglie le decisioni di design (`frontend.md` per input e tastiera, `gameplay.md` per il feedback, `style.md` per le palette, lo stile cartoon, gli sfondi e i meccanismi, `backend.md` per parser, verifica simbolica ed equivalenza delle risposte, `audio.md` per la musica procedurale, `testing.md` per la strategia locale/CI, `teacher-sessions.md` per accesso docente e sessioni di gioco — requisiti futuri post demo-1, `level-design.md` per il linguaggio visivo arabo-moresco × steampunk e il workflow asset/skybox/pavimenti della demo-4 Godot).
 - `.github/workflows/ci.yml`: suite completa (lint, build, API, unit, E2E desktop + portrait) su push e pull request; `deploy-pages.yml` resta dedicato al deploy.
 - `scripts/deploy-online.sh`: pubblica su GitHub Pages partendo da `main` (test, build, commit, push, attesa del workflow e verifica di `/`, `/demo-2/`, `/demo-3/`, `/demo-4/`).
 - `.opencode/skills/`: workflow specialistici OpenCode (`palazzo-demo` per gameplay e verifica, `deploy-online` per pubblicare su GitHub Pages).
@@ -100,7 +100,7 @@ I test E2E avviano automaticamente i servizi se non sono già attivi. Non usare 
 - Persistenza in `localStorage` con versione contenuto; nessun dato personale.
 - Target touch di almeno 44 px, focus visibile, messaggi testuali oltre al colore, dialoghi con focus nativo e supporto `prefers-reduced-motion`.
 - Layout desktop e smartphone verticale sono entrambi criteri di accettazione.
-- Scene e illustrazioni demo sono procedurali; non introdurre asset esterni senza verificarne licenza e resa responsive.
+- Scene e illustrazioni sono disegnate in codice. Sono ammessi asset esterni solo con licenza CC0 o OFL verificata e registrata in un `CREDITS.md` (per demo-3: `demo-3/assets/` e `demo-3/CREDITS.md`), controllandone la resa responsive.
 
 ## Documentazione del design
 

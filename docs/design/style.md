@@ -1,12 +1,12 @@
 # Stile grafico
 
-Documento delle decisioni di stile grafico. Le regole di perimetro restano in `docs/DEMO_SCOPE.md`; questo file descrive la palette colori, gli sfondi e le animazioni visive del gioco.
+Documento delle decisioni di stile grafico. Le regole di perimetro restano in `docs/DEMO_SCOPE.md`; questo file descrive le palette colori, gli sfondi e le animazioni visive del gioco.
 
-Stato: **implementato in demo-1, demo-2 e demo-3**. La demo-1 usa Retro 82 nella scena Phaser e in `client/styles.css`; la demo-2 la applica all'interfaccia della campagna (`demo-2/theme.css`); la demo-3 alla scena della stanza (`demo-3/theme.css`).
+Stato: **implementato in demo-1, demo-2 e demo-3**, con due linguaggi visivi. La demo-1 (scena Phaser e `client/styles.css`) e la demo-2 (`demo-2/theme.css`) usano la palette Retro 82; la demo-3 usa lo stile cartoon per stanza descritto nella sezione 7.
 
 Legenda degli stati usata nei design doc: **Proposta** (da decidere o da implementare), **In corso**, **Implementato in demo-N**, **Congelato**, **Futuro**.
 
-## 1. Colori — Palette Retro 82
+## 1. Colori — Palette Retro 82 (demo-1 e demo-2)
 
 La palette colori principale è tratta da **Retro 82 di Omarchy** (https://omarchy.gallery/themes/retro-82), adattata per l'escape room didattica.
 
@@ -32,7 +32,7 @@ La palette colori principale è tratta da **Retro 82 di Omarchy** (https://omarc
 
 ### 1.2 Mappatura applicazione gioco
 
-I token CSS sono definiti nei file di tema dedicati: `demo-2/theme.css` e `demo-3/theme.css`. Ogni file è autosufficiente e importabile da una pagina che usi MathLive o i componenti condivisi di `client/styles.css`.
+I token CSS sono definiti in `client/styles.css` e in `demo-2/theme.css`. Il file di tema è autosufficiente e importabile da una pagina che usi MathLive o i componenti condivisi di `client/styles.css`.
 
 ```css
 :root {
@@ -82,16 +82,16 @@ La celebrazione di una stanza risolta usa la stessa palette: runa e alone aranci
 
 ## 2. Sfondi delle stanze
 
-Stato: **implementato in demo-3** con una scena SVG procedurale; nessun asset esterno. Nella demo-2 ogni stanza è una card dell'interfaccia e non ha uno sfondo dedicato.
+Stato: **implementato in demo-3** con una scena SVG illustrata. Nella demo-2 ogni stanza è una card dell'interfaccia e non ha uno sfondo dedicato.
 
-Ogni stanza dispone di uno **sfondo statico desaturato** che funge da contesto visivo. Lo sfondo è un'immagine fissa (non animata di per sé) che diventa animata al completamento di tutti gli enigmi della stanza.
+Ogni stanza dispone di uno **sfondo spento** che funge da contesto visivo e che torna a colori e si anima al completamento di tutti gli enigmi della stanza.
 
 ### 2.1 Specifiche tecniche
 
-- **Formato**: immagine PNG o JPEG, dimensione massima 1920×1080 (viewport desktop), adattabile fino a 390×844 px in verticale. La demo-3 usa invece un SVG procedurale, coerente con il vincolo di non introdurre asset esterni.
-- **Desaturazione**: da ferma la scena è quasi monocroma e torna a colori quando la stanza è risolta. La demo-3 usa `filter: grayscale(1)` sullo sfondo SVG; la demo-1 applica al canvas Phaser `saturate()` progressiva (0,12 → 1), così ogni meccanismo riattivato restituisce parte del colore e l'ultimo riporta la corte a colori pieni. Gli elementi a colori (meccanismi, bottoni, testo) restano sempre leggibili perché vivono fuori dal filtro o vengono rianimati dall'effetto.
-- **Punto focale**: l'immagine deve essere centrata e non contenere elementi critici negli angoli, poiché su mobile la visuale può essere ritagliata.
-- **Caricamento**: gli sfondi potranno essere definiti in `content/demo.json` per ogni stanza come URL relativo sotto il campo `backgroundImage`, con caricamento come `background-image` CSS. Oggi la demo-3 genera la scena nel proprio modulo e non legge ancora quel campo.
+- **Formato**: SVG generato in codice (demo-3, `scene.ts`) oppure immagine PNG/WebP con licenza verificata, adattabile da schermi larghi fino a 360 px in verticale.
+- **Stato spento**: la demo-3 applica a sfondo e meccanismi `saturate(0.25) sepia(0.3)` (scena sbiadita e polverosa); la demo-1 applica al canvas Phaser `saturate()` progressiva (0,12 → 1). Testo e pulsanti restano fuori dal filtro.
+- **Inquadratura**: l'area di gioco deve restare sempre visibile. La demo-3 calcola il `viewBox` in modo che i meccanismi stiano tra l'HUD e i pulsanti, con una disposizione dedicata agli schermi verticali.
+- **Caricamento**: gli sfondi potranno essere definiti in `content/demo.json` per ogni stanza nel campo `backgroundImage`. Oggi la demo-3 genera la scena nel proprio modulo e non legge ancora quel campo.
 
 ### 2.2 Comportamento animato al completamento
 
@@ -108,52 +108,31 @@ Oltre all'animazione dello sfondo, il completamento è segnalato da un **lampo d
 
 L'animazione deve rispettare `prefers-reduced-motion`: in caso di attivazione delle preferenze di sistema, l'animazione si riduce a un cambio di stato statico (es. la fontana diventa "attiva" senza flusso animato, l'orologio salta all'ora corretta). Il lampo di luce e il riepilogo restano presenti perché il completamento è comunicato anche senza movimento.
 
-## 3. Elementi overlay — Meccanismo e Bottone
+## 3. Meccanismi e pulsanti
 
-Stato: **implementato in demo-3** (quattro meccanismi in overlay). La demo-2 continua a usare le card delle stanze.
+Stato: **implementato in demo-3**. La demo-2 continua a usare le card delle stanze.
 
-Sopra ciascuno sfondo, in ogni stanza, sono disposti **quattro elementi in overlay** da sinistra verso destra. Ciascun elemento è composto da:
+Ogni stanza ha **quattro meccanismi**, ciascuno composto da:
 
-1. **Meccanismo** — elemento interattivo (ingranaggio, sigillo, valvola, lucchetto, ecc.)
-2. **Bottone** — per aprire/esercitare la derivata richiesta
+1. **Meccanismo nella scena** — un disegno con due aspetti, spento e acceso, in un livello SVG proprio (`.layer[data-kind]`).
+2. **Pulsante** — apre l'esercizio; nella demo-3 i quattro pulsanti sono in basso (2×2 sotto gli 820 px di larghezza), con icona, nome e stato scritto («spento» / «★ acceso»).
 
-### 3.1 Struttura di ogni overlay
+I pulsanti hanno un target minimo di 44×44 px. La scena è decorativa (`aria-hidden`): ogni azione passa dai pulsanti.
 
-```html
-<div class="room-overlay" data-index="0">
-  <div class="mechanism" data-solved="false">
-    <!-- SVG o sprite del meccanismo -->
-    <svg>...</svg>
-  </div>
-  <button class="mechanism-button" data-enigma="0">
-    <span class="mechanism-text">Apri esercizio</span>
-    <span class="mechanism-arrow">→</span>
-  </button>
-</div>
-```
+### 3.1 Stati del meccanismo
 
-- **Posizione**: gli overlay sono posizionati a livello CSS sopra lo sfondo (`position: absolute; inset: 0;`), impilati orizzontalmente con un gap fisso (es. 40 px tra un elemento e l'altro). Ogni elemento occupa circa il 22% della larghezza dello schermo con un margine laterale interno di 20 px.
-- **Meccanismo**: può essere un SVG, uno sprite sheet o un elemento canvas Phaser. Lo stato `data-solved` cambia da `false` a `true` quando la risposta è corretta.
-- **Bottone**: target minimo 44×44 px (accessibilità touch), si colora di `--r82-accent` quando è attivo e di `--r82-muted` quando è disabilitato.
+| Meccanismo            | Spento                | Acceso                                 |
+| --------------------- | --------------------- | -------------------------------------- |
+| Sigillo solare        | il sole dorme («z z») | si sveglia, sorride e ruota i raggi    |
+| Ingranaggi gemelli    | fermi                 | scatto elastico, poi girano            |
+| Fontana del tempo     | vasche asciutte       | l'acqua sale e scorre, con gli spruzzi |
+| Porta delle meridiane | ante chiuse           | le ante si spalancano sul giardino     |
 
-### 3.2 Stati del meccanismo
+La risposta errata fa tremare il campo di inserimento (300–400 ms) e mostra sempre un messaggio.
 
-| Stato     | Descrizione CSS/Visivo                                                                                               |
-| --------- | -------------------------------------------------------------------------------------------------------------------- |
-| `idle`    | Meccanismo fermo, aspetto "spento" o statico. Colore `--r82-muted`.                                                  |
-| `solving` | Durante la digitazione della risposta: l'elemento pulsa leggermente (keyframe `pulse-soft` 2s ease-in-out infinite). |
-| `solved`  | Dopo la conferma corretta: meccanismo si anima (rotazione, fluido, luce). Colore `--success` (`#028391`).            |
-| `error`   | Input errato: il meccanismo mostra un tremolio rosso (`--danger`) e lo shake orizzontale (300–400 ms).               |
+### 3.2 Completamento della stanza
 
-### 3.3 Animazione al completamento di tutti e 4
-
-Quando tutti i meccanismi della stanza hanno `data-solved="true"`, scatta l'animazione di completamento:
-
-1. **Lampo di luce**: un `radial-gradient` attraversa la scena (`.scene-flash`) nel momento in cui l'ultimo meccanismo si attiva, rendendo evidente il risveglio.
-2. **I meccanismi scivolano verso il basso**: ciascun elemento `.room-overlay` trasla verticalmente (`translateY(100%)`) in 500 ms ease-out e si ritira sotto lo sfondo.
-3. **Lo sfondo si anima**: l'immagine di sfondo passa dallo stato desaturato all'animazione scelta (es. fontana che scorre, ingranaggi che girano). L'animazione ha durata 1000–1500 ms e gira una sola volta (non infinita).
-4. **Compare il riepilogo di completamento**: una modale mostra punteggio, tentativi, indizi e tempo (dettagli in `gameplay.md`).
-5. **La porta si sblocca**: dopo l'animazione di completamento, la porta della stanza diventa interattiva e il giocatore può passare alla stanza successiva.
+La reazione di ogni meccanismo parte quando il dialogo dell'enigma si chiude, così il giocatore la vede. Con l'ultimo meccanismo anche lo sfondo torna a colori, un **lampo di luce** (`.scene-flash`) attraversa la scena, i pulsanti scivolano verso il basso e compare il **riepilogo di completamento** (dettagli in `gameplay.md`).
 
 ## 4. Meccanismi della Corte delle Meridiane
 
@@ -161,21 +140,21 @@ Stato: **implementato in demo-1 e demo-3**.
 
 La demo-1 ha tre meccanismi in ordine obbligato (**sigillo → ingranaggi → fontana**) e la porta come esito finale. La demo-3 aggiunge la porta come quarto meccanismo e li rende risolvibili in ordine libero.
 
-| Meccanismo            | Colore primario            | demo-1 (`mechanism`) | demo-3 (`kind`) | demo-4 (`kind`)         |
+| Meccanismo            | Colore in demo-1           | demo-1 (`mechanism`) | demo-3 (`kind`) | demo-4 (`kind`)         |
 | --------------------- | -------------------------- | -------------------- | --------------- | ----------------------- |
 | Sigillo solare        | `#faa968` (arancio)        | `seal`               | `sigil`         | `sigil`                 |
 | Ingranaggi gemelli    | `#3f8f8a` (verde acqua)    | `gears`              | `gear`          | `gears`                 |
 | Fontana del tempo     | `#028391` (verde petrolio) | `fountain`           | `fountain`      | `hourglass` (Clessidra) |
 | Porta delle meridiane | —                          | esito finale         | `gate`          | `gate`                  |
 
-Quando tutti i meccanismi della stanza sono risolti, scivolano via e lo sfondo si anima, rivelando la porta finale.
+Quando tutti i meccanismi della stanza sono risolti, la corte torna a colori e la porta finale si apre.
 
 ## 5. Accessibilità e movimento ridotto
 
 - Tutte le animazioni devono rispettare la query `prefers-reduced-motion: reduce`. Se attiva:
   - Le particelle e il `pulse` dei pulsanti sono disabilitati.
   - Gli shake degli errori diventano un cambio istantaneo di posizione (nessun movimento).
-  - Le animazioni di completamento (meccanismi che scivolano via, sfondo) diventano cambi di stato immediati (`opacity: 0` / `display: none`).
+  - Le animazioni di completamento (pulsanti che scivolano via, sfondo, porta) diventano cambi di stato immediati.
 - Contrasti su `--r82-bg` (`#05182e`), calcolati secondo WCAG 2.1:
 
   | Token          | Colore    | Contrasto | Uso ammesso                         |
@@ -188,7 +167,20 @@ Quando tutti i meccanismi della stanza sono risolti, scivolano via e lo sfondo s
   | `--r82-green`  | `#028391` |     4,0:1 | bordi e testo grande, non il corpo  |
   | `--r82-muted`  | `#2a6b78` |     3,0:1 | solo bordi e decorazioni, non testo |
 
-  `--text-muted` oggi punta a `--r82-muted` e quindi non raggiunge AA per il testo: va corretto nei temi.
+  `--text-muted` oggi punta a `--r82-muted` e quindi non raggiunge AA per il testo: va corretto nei temi Retro 82.
+
+- Contrasti del tema «fiaba solare» (demo-3):
+
+  | Coppia                              | Contrasto |
+  | ----------------------------------- | --------: |
+  | inchiostro su pergamena             |    13,0:1 |
+  | inchiostro tenue su pergamena       |     7,1:1 |
+  | accento su pergamena                |     6,2:1 |
+  | crema su pulsante principale        |     5,2:1 |
+  | crema su nastro                     |     4,7:1 |
+  | inchiostro su pulsante spento       |     6,5:1 |
+  | verde di successo sul proprio fondo |     6,2:1 |
+  | rosso di errore sul proprio fondo   |     6,1:1 |
 
 - Target touch minimo 44×44 px per tutti i bottoni meccanismo.
 - Il testo è sempre presente come rinforzo: il colore da solo non comunica lo stato (per esempio, il rosso dell'errore è affiancato da un messaggio).
@@ -199,12 +191,24 @@ Quando tutti i meccanismi della stanza sono risolti, scivolano via e lo sfondo s
 | ------ | --------------------------------------- | ---------------------------------------------------------------- |
 | demo-1 | Vertical slice, scena Phaser            | `client/styles.css` + scena Phaser con saturazione progressiva   |
 | demo-2 | Campagna a 6 capitoli, interfaccia HTML | `demo-2/theme.css`: palette, selezione, tastiera, card, feedback |
-| demo-3 | Una stanza con quattro meccanismi       | `demo-3/theme.css` + scena SVG desaturata e animata              |
+| demo-3 | Una stanza con quattro meccanismi       | `demo-3/theme.css` (fiaba solare), `scene.ts`, asset CC0/OFL     |
 
-## 7. Risorse e riferimenti
+## 7. Stile cartoon per stanza (demo-3)
+
+Stato: **implementato in demo-3** per il tema «fiaba solare».
+
+- **Un tema per stanza**: il campo `room.theme` di `demo-3/rooms.json` diventa l'attributo `data-theme` dell'elemento `html` e seleziona le variabili di `demo-3/theme.css`. Sono previsti, per stanze future, «notte magica» e «officina».
+- **Fiaba solare** (default): cortile arabo-moresco di giorno, cielo turchese, sabbia, terracotta, maiolica blu e ottone.
+- **Disegno**: contorni scuri spessi (`#3a2418`), colori pieni, forme tonde ed esagerate, animazioni elastiche.
+- **Interfaccia da gioco**: scena a tutto schermo, punteggio con stelle, titolo su nastro, pulsanti illustrati e dialoghi su pergamena; font Fredoka.
+- **Colori**: quelli dell'interfaccia stanno in `theme.css`, quelli dell'illustrazione in `scene.ts`. Un nuovo tema richiede entrambi.
+- **Asset**: solo CC0 o OFL verificati, in `demo-3/assets/`, ognuno registrato in `demo-3/CREDITS.md`.
+
+## 8. Risorse e riferimenti
 
 - Palette originale: https://omarchy.gallery/themes/retro-82
-- Token CSS: `demo-2/theme.css` e `demo-3/theme.css`; alias storici in `client/styles.css`
+- Token CSS: `demo-2/theme.css`, `demo-3/theme.css`; palette Retro 82 anche in `client/styles.css`
+- Asset e licenze di demo-3: `demo-3/CREDITS.md`
 - Feedback e celebrazione: `docs/design/gameplay.md`
 - Interfaccia e MathLive: `docs/design/frontend.md`
 - Perimetro demo-2: `docs/DEMO_2_SCOPE.md`

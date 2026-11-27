@@ -5,8 +5,9 @@
   "room": {
     "id": "corte-meridiane",
     "name": "La Corte delle Meridiane",
-    "intro": "Il Visir ha fermato il tempo della corte: quattro meccanismi giacciono spenti sotto un cielo di notte. Riporta in vita il sigillo, gli ingranaggi, la fontana e la porta delle meridiane per restituire alla corte il suo ritmo.",
-    "outro": "I quattro meccanismi scivolano via e la corte riprende a vivere: l'acqua scorre, gli ingranaggi girano e la porta si apre sul palazzo.",
+    "theme": "fiaba-solare",
+    "intro": "Il Visir ha fermato il tempo della corte: quattro meccanismi dormono sotto un sole immobile. Riporta in vita il sigillo, gli ingranaggi, la fontana e la porta delle meridiane per restituire alla corte il suo ritmo.",
+    "outro": "La corte riprende a vivere: il sole si sveglia, l'acqua scorre, gli ingranaggi girano e la porta si apre sul palazzo.",
     "mechanisms": [
       {
         "id": "sigillo",

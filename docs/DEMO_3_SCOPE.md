@@ -2,19 +2,20 @@
 
 ## Esperienza
 
-La demo-3 mette in pratica lo stile grafico descritto in [`docs/design/style.md`](./design/style.md): una singola stanza (**La Corte delle Meridiane**) con uno sfondo statico desaturato e quattro meccanismi in overlay. Non sostituisce la vertical slice `demo-1` né la campagna `demo-2`; isola e dimostra il nuovo linguaggio visivo in una scena compiuta.
+La demo-3 mette in pratica lo stile cartoon descritto in [`docs/design/style.md`](./design/style.md) (sezione 7): una singola stanza (**La Corte delle Meridiane**) illustrata, spenta all'inizio, con quattro meccanismi da risvegliare. Non sostituisce la vertical slice `demo-1` né la campagna `demo-2`; isola e dimostra il linguaggio visivo in una scena compiuta.
 
 URL previsto su GitHub Pages: `https://coachgodzup.github.io/palazzo_derivate/demo-3/`.
 
-Flusso: benvenuto → osservazione → quattro meccanismi (in ordine libero) → completamento → lo sfondo si anima.
+Flusso: benvenuto → osservazione → quattro meccanismi (in ordine libero) → completamento → la corte torna a colori.
 
 ## Stile grafico
 
-- **Palette Retro 82** (https://omarchy.gallery/themes/retro-82): sfondo `#05182e`, testo `#f6dcac`, accento arancione `#faa968`, successo `#028391`, errore `#f85525`. Definiti in `demo-3/theme.css` e riportati in `docs/design/style.md`.
-- **Sfondo desaturato**: la scena (SVG procedurale, nessun asset esterno) è in scala di grigi finché la stanza non è risolta (`filter: grayscale(1)`), poi recupera i colori.
-- **Quattro meccanismi in overlay**, da sinistra a destra: ciascuno è composto da un elemento visivo (meccanismo) e un bottone che apre l'esercizio.
-- **Animazione per meccanismo**: quando un meccanismo è risolto, il suo elemento visivo si anima in base al tipo (`sigil` → pulsa, `gear` → ruota, `fountain` → onda, `gate` → si apre).
-- **Completamento**: quando tutti e quattro i meccanismi sono risolti, i meccanismi scivolano verso il basso e lo sfondo si anima (la fontana scorre, gli ingranaggi girano, il sigillo splende, la porta si illumina). Seguono il **lampo di luce** e il **riepilogo di completamento** (punteggio `/ 400`), come descritto in `docs/design/gameplay.md`, «Completamento della stanza».
+- **Tema «fiaba solare»**, scelto dal campo `room.theme`; variabili in `demo-3/theme.css`.
+- **Scena a tutto schermo** disegnata in SVG da `demo-3/scene.ts`: sbiadita finché la stanza non è risolta, con una disposizione dedicata agli schermi verticali.
+- **Interfaccia da gioco**: punteggio con una stella per meccanismo, titolo su nastro, pulsanti `?` e ricomincia, quattro pulsanti dei meccanismi in basso, dialoghi su pergamena.
+- **Un meccanismo risolto si accende nella scena**: il sole si sveglia, gli ingranaggi girano, la fontana zampilla, la porta si spalanca.
+- **Completamento**: la corte torna a colori, un lampo di luce attraversa la scena, i pulsanti scivolano via e compare il **riepilogo di completamento** (punteggio `/ 400`), come descritto in `docs/design/gameplay.md`, «Completamento della stanza».
+- **Asset**: interfaccia da UI Pack Adventure di Kenney (CC0) e font Fredoka (OFL), elencati in `demo-3/CREDITS.md`.
 
 ## Verifica mock
 
@@ -46,15 +47,16 @@ In sviluppo: `npm run dev:demo3`, con pagina su `http://localhost:5175`.
 
 ## Fuori scope
 
-Verifica SymPy reale, account e classi, dashboard docente, sessione di gioco con codice, statistiche online, audio procedurale, asset esterni, campagna completa e percorso applicativo I Segreti del Tempo.
+Verifica SymPy reale, account e classi, dashboard docente, sessione di gioco con codice, statistiche online, audio procedurale, asset senza licenza CC0/OFL, temi diversi da «fiaba solare», campagna completa e percorso applicativo I Segreti del Tempo.
 
 ## Revisione
 
 1. Aprire la pagina su desktop e a 390×844 px.
-2. Verificare che lo sfondo sia desaturato da fermo e che i quattro meccanismi siano in overlay da sinistra a destra (2×2 su portrait).
-3. Risolvere un meccanismo e verificare che il suo elemento visivo si animi.
-4. Risolvere i quattro meccanismi e verificare che scivolino verso il basso, che lo sfondo si animi (fontana, ingranaggi, sigillo, porta) e che il lampo di luce sia evidente.
+2. Verificare che la scena sia sbiadita all'inizio, che i quattro meccanismi restino visibili tra HUD e pulsanti e che i pulsanti siano 2×2 su portrait.
+3. Risolvere un meccanismo e verificare che, chiuso il dialogo, si accenda nella scena e compaia la sua stella.
+4. Risolvere i quattro meccanismi e verificare che la corte torni a colori, la porta si apra, i pulsanti scivolino via e il lampo di luce sia evidente.
 5. Verificare che, dopo il completamento, compaia il riepilogo a modale con punteggio, tentativi, indizi e tempo attivo, e che «Ammira la corte» lo chiuda e «Ricomincia la stanza» riporti la corte allo stato iniziale.
 6. Provare una risposta corretta in forma non semplificata, una errata e una sintassi incompleta.
 7. Verificare indizi progressivi, punteggio, ripresa dopo reload e reset.
 8. Verificare che con `prefers-reduced-motion` le animazioni si riducano a cambi di stato, mentre il riepilogo di completamento resti leggibile.
+9. Verificare che ogni file in `demo-3/assets/` sia elencato in `demo-3/CREDITS.md`.
