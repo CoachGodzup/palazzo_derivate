@@ -6,6 +6,11 @@ Escape room didattica per studenti della scuola superiore. La matematica deve pr
 
 La milestone corrente è la **vertical slice demo-1**: ingresso, una stanza, tre derivate progressive, verifica simbolica, reazioni dei meccanismi, porta finale, indizi, punteggio e ripresa locale. Non ampliare il perimetro con account, classi, dashboard o campagna completa senza richiesta esplicita.
 
+## Stato dei percorsi
+
+- **2D — in sviluppo.** È il percorso attivo: demo-1 (Phaser 3 + MathLive + FastAPI/SymPy), demo-2 e demo-3 (statiche, verifica mock locale). Qui si concentra il lavoro corrente.
+- **3D Godot — futuro sviluppo.** `demo-4/` (Godot 4, export Web) è un prototipo congelato e fuori dal perimetro corrente: non modificarlo, non ampliarlo e non usarlo come riferimento architetturale senza richiesta esplicita. Il suo perimetro resta documentato in `docs/DEMO_4_SCOPE.md` come traccia per il futuro.
+
 ## Fonti e precedenza
 
 1. `docs/DEMO_SCOPE.md`: perimetro operativo e criteri di accettazione correnti della demo 1.
@@ -42,7 +47,8 @@ Se modifichi architettura, struttura, comandi, workflow o perimetro descritti qu
   - `frontend.md`: TypeScript/Phaser/MathLive e test client;
   - `backend.md`: FastAPI/SymPy, parser con whitelist e test pytest;
   - `database.md`: guardiano del perimetro senza DB; supporto a un futuro Supabase di test;
-  - `level-designer.md`: level design della demo-4 Godot 3D — commistione arabo-moresco × steampunk, import/abbinamento asset, skybox, pavimenti e gradini.
+  - `level-designer.md`: level design della demo-4 Godot 3D — commistione arabo-moresco × steampunk, import/abbinamento asset, skybox, pavimenti e gradini (demo-4 = futuro sviluppo, non perimetro corrente).
+  - `release.md`: release manager — verifica completa, deploy su GitHub Pages, tag semver e GitHub Release con controllo finale delle URL online.
 
 MCP in `opencode.json`: `playwright` e `chrome-devtools` per il browser, `context7` per le documentazioni, `github` per repository e avvisi di sicurezza, `godot` per avviare/eseguire il progetto demo-4 e leggerne l'output, `release` per creare release GitHub (usa il token di `gh`). Il server `supabase` è predisposto in sola lettura ma disabilitato finché non esiste un progetto di test (`project_ref`).
 

@@ -3,10 +3,10 @@ import { selectMechanism } from "../events";
 import { getLocale, t } from "../i18n";
 import type { GameProgress, Puzzle } from "../types";
 
-const GOLD = 0xd5ae62;
-const PALE_GOLD = 0xf2d495;
-const TURQUOISE = 0x55dbc7;
-const ARABESQUE_BG = 0x1a1a2e;
+const GOLD = 0xfaa968;
+const PALE_GOLD = 0xf6dcac;
+const TURQUOISE = 0x8cbfb8;
+const ARABESQUE_BG = 0x05182e;
 
 function points(raw: number[][]): Phaser.Geom.Point[] {
   return raw.map(([x, y]) => new Phaser.Geom.Point(x, y));
@@ -68,7 +68,7 @@ export class CourtyardScene extends Phaser.Scene {
       this.doorRight.setX(640);
     }
     for (const puzzle of this.puzzles) {
-      this.stateLabels.get(puzzle.id)?.setText(t("scene.select")).setColor("#76acae");
+      this.stateLabels.get(puzzle.id)?.setText(t("scene.select")).setColor("#8cbfb8");
       this.markers.get(puzzle.id)?.setAlpha(1);
     }
   }
@@ -104,14 +104,14 @@ export class CourtyardScene extends Phaser.Scene {
     bg.fillRect(0, 0, this.cameras.main.width, this.cameras.main.height);
 
     // Decorative arabesque motifs (flat geometric)
-    bg.fillStyle(0x52b788, 0.18);
+    bg.fillStyle(0x2a6b78, 0.18);
     for (let i = 0; i < 100; i++) {
       const x = ((i * 131 + 33) % 1200) + 40;
       const y = ((i * 83 + 17) % 400) + 50;
       const r = i % 5 === 0 ? 3 : i % 3 === 0 ? 2 : 1;
       bg.fillCircle(x, y, r);
     }
-    bg.fillStyle(0x52b788, 0.1);
+    bg.fillStyle(0x2a6b78, 0.1);
     for (let i = 0; i < 60; i++) {
       const x = ((i * 157 + 41) % 1100) + 40;
       const y = ((i * 97 + 23) % 350) + 60;
@@ -154,16 +154,16 @@ export class CourtyardScene extends Phaser.Scene {
 
   private drawArchitecture(): void {
     const walls = this.add.graphics();
-    walls.fillStyle(0x102832);
+    walls.fillStyle(0x0a2540);
     walls.fillRect(0, 145, 1280, 385);
-    walls.fillStyle(0x183844, 0.9);
+    walls.fillStyle(0x2a6b78, 0.45);
     walls.fillRect(0, 300, 1280, 15);
-    walls.lineStyle(2, GOLD, 0.18);
+    walls.lineStyle(2, GOLD, 0.32);
     walls.lineBetween(0, 316, 500, 316);
     walls.lineBetween(780, 316, 1280, 316);
 
     for (const center of [100, 350, 930, 1180]) {
-      walls.fillStyle(0x061923);
+      walls.fillStyle(0x020c17);
       walls.fillPoints(
         points([
           [center - 70, 365],
@@ -174,7 +174,7 @@ export class CourtyardScene extends Phaser.Scene {
         ]),
         true,
       );
-      walls.lineStyle(4, GOLD, 0.25);
+      walls.lineStyle(4, GOLD, 0.38);
       walls.strokePoints(
         points([
           [center - 78, 365],
@@ -189,21 +189,21 @@ export class CourtyardScene extends Phaser.Scene {
 
     const columns = this.add.graphics();
     for (const x of [38, 440, 840, 1242]) {
-      columns.fillGradientStyle(0x254552, 0x102733, 0x122b37, 0x091b24, 1);
+      columns.fillGradientStyle(0x0a2540, 0x031222, 0x0a2540, 0x020c17, 1);
       columns.fillRect(x - 28, 105, 56, 430);
-      columns.fillStyle(0x315563);
+      columns.fillStyle(0x2a6b78);
       columns.fillRect(x - 34, 110, 68, 18);
       columns.fillRect(x - 42, 510, 84, 22);
-      columns.lineStyle(2, GOLD, 0.25);
+      columns.lineStyle(2, GOLD, 0.35);
       columns.strokeRect(x - 21, 140, 42, 350);
       for (let y = 160; y < 490; y += 44) columns.lineBetween(x - 20, y, x + 20, y + 22);
     }
 
     const floor = this.add.graphics();
-    floor.lineStyle(1, 0x63909a, 0.13);
+    floor.lineStyle(1, 0x2a6b78, 0.3);
     for (let x = -400; x <= 1680; x += 135) floor.lineBetween(640, 380, x, 720);
     for (const y of [510, 545, 590, 650, 720]) floor.lineBetween(0, y, 1280, y);
-    floor.lineStyle(2, GOLD, 0.18);
+    floor.lineStyle(2, GOLD, 0.28);
     floor.strokeEllipse(640, 626, 600, 140);
     floor.strokeEllipse(640, 626, 510, 108);
 
@@ -211,7 +211,7 @@ export class CourtyardScene extends Phaser.Scene {
       .text(640, 43, this.sceneTitle(), {
         fontFamily: "Georgia, serif",
         fontSize: "16px",
-        color: "#bda776",
+        color: "#f6dcac",
       })
       .setOrigin(0.5);
   }
@@ -223,7 +223,7 @@ export class CourtyardScene extends Phaser.Scene {
 
   private drawDoor(): void {
     const frame = this.add.graphics();
-    frame.fillStyle(0x030b10);
+    frame.fillStyle(0x020c17);
     frame.fillPoints(
       points([
         [505, 510],
@@ -235,7 +235,7 @@ export class CourtyardScene extends Phaser.Scene {
       true,
     );
     this.doorLight = this.add.graphics();
-    this.doorLight.fillGradientStyle(0x0a777b, 0x0a777b, 0x48c9b7, 0x48c9b7, 0.85);
+    this.doorLight.fillGradientStyle(0x028391, 0x028391, 0x8cbfb8, 0x8cbfb8, 0.85);
     this.doorLight.fillPoints(
       points([
         [520, 505],
@@ -251,7 +251,7 @@ export class CourtyardScene extends Phaser.Scene {
     this.doorLight.setAlpha(0.12);
 
     const left = this.add.graphics();
-    left.fillGradientStyle(0x173947, 0x214958, 0x0c2530, 0x102c38, 1);
+    left.fillGradientStyle(0x0a2540, 0x143a52, 0x020c17, 0x0a2540, 1);
     left.fillPoints(
       points([
         [0, 310],
@@ -278,7 +278,7 @@ export class CourtyardScene extends Phaser.Scene {
     this.doorLeft = this.add.container(520, 195, [left]);
 
     const right = this.add.graphics();
-    right.fillGradientStyle(0x214958, 0x173947, 0x102c38, 0x0c2530, 1);
+    right.fillGradientStyle(0x143a52, 0x0a2540, 0x0a2540, 0x020c17, 1);
     right.fillPoints(
       points([
         [0, 0],
@@ -308,7 +308,7 @@ export class CourtyardScene extends Phaser.Scene {
     for (const offset of [0, 12, 25]) {
       arch.lineStyle(
         offset === 12 ? 7 : 2,
-        offset === 12 ? 0x6b5835 : GOLD,
+        offset === 12 ? 0x743d1e : GOLD,
         offset === 12 ? 1 : 0.6,
       );
       arch.strokePoints(
@@ -329,7 +329,7 @@ export class CourtyardScene extends Phaser.Scene {
     }
 
     const lock = this.add.graphics();
-    lock.fillStyle(0x0b2029);
+    lock.fillStyle(0x020c17);
     lock.fillCircle(0, 0, 36);
     lock.lineStyle(3, GOLD, 0.9);
     lock.strokeCircle(0, 0, 36);
@@ -353,7 +353,7 @@ export class CourtyardScene extends Phaser.Scene {
 
   private drawSeal(): void {
     const pedestal = this.add.graphics();
-    pedestal.fillGradientStyle(0x1e414e, 0x122d38, 0x0c222c, 0x0c222c, 1);
+    pedestal.fillGradientStyle(0x0a2540, 0x031222, 0x020c17, 0x020c17, 1);
     pedestal.fillPoints(
       points([
         [180, 450],
@@ -363,7 +363,7 @@ export class CourtyardScene extends Phaser.Scene {
       ]),
       true,
     );
-    pedestal.fillStyle(0x264b56);
+    pedestal.fillStyle(0x2a6b78);
     pedestal.fillRect(170, 445, 160, 16);
     pedestal.lineStyle(2, GOLD, 0.4);
     pedestal.strokeRect(214, 388, 72, 45);
@@ -393,7 +393,7 @@ export class CourtyardScene extends Phaser.Scene {
     this.sealRotor = this.add.container(250, 288, [rotor]);
 
     const disc = this.add.graphics();
-    disc.fillGradientStyle(0x9a743b, 0x735126, 0x402f1c, 0x5c4020, 1);
+    disc.fillGradientStyle(0xfaa968, 0xe97b3c, 0x743d1e, 0x743d1e, 1);
     disc.fillCircle(250, 288, 49);
     disc.lineStyle(2, PALE_GOLD, 0.8);
     disc.strokeCircle(250, 288, 42);
@@ -411,7 +411,7 @@ export class CourtyardScene extends Phaser.Scene {
       ]),
       true,
     );
-    disc.fillStyle(0x183440);
+    disc.fillStyle(0x031222);
     disc.fillCircle(250, 288, 10);
   }
 
@@ -423,15 +423,15 @@ export class CourtyardScene extends Phaser.Scene {
       const r = index % 4 < 2 ? radius : radius * 0.81;
       outline.push([Math.cos(angle) * r, Math.sin(angle) * r]);
     }
-    gear.fillStyle(0x74582f);
+    gear.fillStyle(0x743d1e);
     gear.fillPoints(points(outline), true);
     gear.lineStyle(3, PALE_GOLD, 0.55);
     gear.strokePoints(points(outline), true);
-    gear.lineStyle(7, 0xbb9553);
+    gear.lineStyle(7, 0xe97b3c);
     gear.strokeCircle(0, 0, radius * 0.64);
     for (let index = 0; index < 8; index += 1) {
       const angle = (index / 8) * Math.PI * 2;
-      gear.lineStyle(10, 0x9b773d);
+      gear.lineStyle(10, 0x743d1e);
       gear.lineBetween(
         Math.cos(angle) * 10,
         Math.sin(angle) * 10,
@@ -439,7 +439,7 @@ export class CourtyardScene extends Phaser.Scene {
         Math.sin(angle) * radius * 0.57,
       );
     }
-    gear.fillStyle(0x142e38);
+    gear.fillStyle(0x020c17);
     gear.fillCircle(0, 0, radius * 0.2);
     gear.lineStyle(2, PALE_GOLD, 0.8);
     gear.strokeCircle(0, 0, radius * 0.2);
@@ -448,14 +448,14 @@ export class CourtyardScene extends Phaser.Scene {
 
   private drawGears(): void {
     const backing = this.add.graphics();
-    backing.fillStyle(0x081a22, 0.9);
+    backing.fillStyle(0x020c17, 0.9);
     backing.fillCircle(1040, 292, 118);
     backing.lineStyle(3, GOLD, 0.25);
     backing.strokeCircle(1040, 292, 119);
     this.gearA = this.makeGear(1003, 320, 65);
     this.gearB = this.makeGear(1090, 251, 50);
     const mount = this.add.graphics();
-    mount.fillStyle(0x16333e);
+    mount.fillStyle(0x031222);
     mount.fillPoints(
       points([
         [975, 455],
@@ -470,16 +470,16 @@ export class CourtyardScene extends Phaser.Scene {
 
   private drawFountain(): void {
     const fountain = this.add.graphics();
-    fountain.fillStyle(0x071b24, 0.6);
+    fountain.fillStyle(0x020c17, 0.6);
     fountain.fillEllipse(640, 615, 350, 75);
-    fountain.fillGradientStyle(0x244b55, 0x183944, 0x0c2732, 0x0c2732, 1);
+    fountain.fillGradientStyle(0x0a2540, 0x031222, 0x020c17, 0x020c17, 1);
     fountain.fillRect(606, 437, 68, 118);
     fountain.fillEllipse(640, 435, 190, 42);
-    fountain.fillStyle(0x0a222c);
+    fountain.fillStyle(0x020c17);
     fountain.fillEllipse(640, 442, 165, 28);
     fountain.lineStyle(3, GOLD, 0.45);
     fountain.strokeEllipse(640, 435, 190, 42);
-    fountain.fillGradientStyle(0x2a535e, 0x183b48, 0x102d39, 0x102d39, 1);
+    fountain.fillGradientStyle(0x0a2540, 0x031222, 0x020c17, 0x020c17, 1);
     fountain.fillPoints(
       points([
         [475, 538],
@@ -489,9 +489,9 @@ export class CourtyardScene extends Phaser.Scene {
       ]),
       true,
     );
-    fountain.fillStyle(0x315b64);
+    fountain.fillStyle(0x2a6b78);
     fountain.fillEllipse(640, 540, 340, 72);
-    fountain.fillStyle(0x09242f);
+    fountain.fillStyle(0x020c17);
     fountain.fillEllipse(640, 535, 310, 53);
     fountain.lineStyle(3, GOLD, 0.42);
     fountain.strokeEllipse(640, 540, 340, 72);
@@ -504,13 +504,13 @@ export class CourtyardScene extends Phaser.Scene {
   private animateWater(time: number): void {
     if (!this.water) return;
     const phase = time * 0.004;
-    this.water.fillStyle(0x28a7ae, 0.38);
+    this.water.fillStyle(0x3f8f8a, 0.38);
     this.water.fillEllipse(640, 534, 300, 47);
-    this.water.lineStyle(2, 0x7cf3e4, 0.5);
+    this.water.lineStyle(2, 0x8cbfb8, 0.5);
     this.water.strokeEllipse(640, 531, 250 + Math.sin(phase) * 18, 28);
     for (let stream = 0; stream < 5; stream += 1) {
       const x = 611 + stream * 14;
-      this.water.lineStyle(3, stream % 2 === 0 ? 0x80f8e7 : 0x32b8c2, 0.65);
+      this.water.lineStyle(3, stream % 2 === 0 ? 0x8cbfb8 : 0x028391, 0.65);
       this.water.beginPath();
       this.water.moveTo(640, 315);
       for (let y = 315; y <= 440; y += 12) {
@@ -518,7 +518,7 @@ export class CourtyardScene extends Phaser.Scene {
       }
       this.water.strokePath();
     }
-    this.water.lineStyle(3, 0x55d9d5, 0.55);
+    this.water.lineStyle(3, 0x8cbfb8, 0.55);
     for (const direction of [-1, 1]) {
       for (let jet = 0; jet < 3; jet += 1) {
         this.water.beginPath();
@@ -536,7 +536,7 @@ export class CourtyardScene extends Phaser.Scene {
     for (let drop = 0; drop < 16; drop += 1) {
       const t = (time * 0.00035 + drop * 0.13) % 1;
       const angle = drop * 2.4;
-      this.water.fillStyle(0x93fff0, 1 - t);
+      this.water.fillStyle(0xf6dcac, 1 - t);
       this.water.fillCircle(
         640 + Math.cos(angle) * t * 130,
         430 + Math.sin(angle) * t * 28 - Math.sin(t * Math.PI) * 75,
@@ -563,9 +563,9 @@ export class CourtyardScene extends Phaser.Scene {
             {
               fontFamily: "Georgia, serif",
               fontSize: "15px",
-              color: "#e5c98b",
+              color: "#f6dcac",
               align: "center",
-              backgroundColor: "#071923cc",
+              backgroundColor: "#05182ecc",
               padding: { x: 12, y: 7 },
             },
           )
@@ -574,7 +574,7 @@ export class CourtyardScene extends Phaser.Scene {
           .text(0, 31, t("scene.select"), {
             fontFamily: "Arial, sans-serif",
             fontSize: "9px",
-            color: "#76acae",
+            color: "#8cbfb8",
             letterSpacing: 2,
           })
           .setOrigin(0.5);
@@ -610,7 +610,7 @@ export class CourtyardScene extends Phaser.Scene {
     const marker = this.markers.get(puzzleId);
     if (!marker) return;
     marker.setAlpha(solved ? 0.72 : 1);
-    this.stateLabels.get(puzzleId)?.setColor(solved ? "#6fe0c5" : "#76acae");
+    this.stateLabels.get(puzzleId)?.setColor(solved ? "#faa968" : "#8cbfb8");
   }
 
   private activate(puzzle: Puzzle, animate: boolean): void {
@@ -668,7 +668,7 @@ export function createCourtyard(): CourtyardScene {
     parent: "game-container",
     width: 1280,
     height: 720,
-    backgroundColor: "#071923",
+    backgroundColor: "#05182e",
     scene: [courtyard],
     scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
     render: { antialias: true, pixelArt: false },

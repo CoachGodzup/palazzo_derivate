@@ -71,6 +71,18 @@ const mathDialog = new MathDialog({
   },
 });
 
+function updateSceneVitality(): void {
+  const snapshot = store.snapshot;
+  const total = content.puzzles.length;
+  const solved = content.puzzles.filter((puzzle) => snapshot.puzzles[puzzle.id]?.solved).length;
+  // Curva quadratica: il primo meccanismo schiarisce appena la scena,
+  // l'ultimo la riporta a colori pieni (docs/design/style.md).
+  const ratio = total === 0 ? 1 : solved / total;
+  const saturation = 0.12 + ratio * ratio * 0.88;
+  element("game-container").style.setProperty("--scene-saturation", saturation.toFixed(2));
+  document.querySelector(".world-frame")?.classList.toggle("is-awake", snapshot.completed);
+}
+
 function renderMechanisms(): void {
   const snapshot = store.snapshot;
   const list = element("mechanism-list");
@@ -133,6 +145,7 @@ function renderMechanisms(): void {
   element("scene-state").textContent = snapshot.completed
     ? t("ui.world.stateOpen")
     : t("ui.world.stateSuspended");
+  updateSceneVitality();
 }
 
 function updateCaption(): void {

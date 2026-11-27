@@ -10,18 +10,91 @@
     BlinkMacSystemFont,
     "Segoe UI",
     sans-serif;
-  color: #e9e5dc;
-  background: #07141c;
   font-synthesis: none;
-  --night: #07141c;
-  --panel: #0b202a;
-  --panel-light: #112c36;
-  --gold: #d8b66f;
-  --gold-pale: #f2d99d;
-  --muted: #9ab0b5;
-  --teal: #66d8c5;
-  --line: rgba(205, 177, 119, 0.19);
+
+  /* Palette Retro 82 (https://omarchy.gallery/themes/retro-82).
+   * Fonte condivisa: demo-2 e demo-3 la importano insieme a `theme.css`.
+   * Le decisioni di stile sono in `docs/design/style.md`. */
+  --r82-bg: #05182e;
+  --r82-bg-darker: #020c17;
+  --r82-bg-dark: #031222;
+  --r82-bg-light: #0a2540;
+  --r82-fg: #f6dcac;
+  --r82-accent: #faa968;
+  --r82-muted: #2a6b78;
+  --r82-red: #f85525;
+  --r82-orange: #faa968;
+  --r82-yellow: #e97b3c;
+  --r82-green: #028391;
+  --r82-cyan: #8cbfb8;
+  --r82-blue: #3f8f8a;
+  --r82-brown: #743d1e;
+  --r82-selection: #134e5a;
+
+  /* Alias storici: i componenti condivisi restano invariati. */
+  --night: var(--r82-bg);
+  --panel: var(--r82-bg-dark);
+  --panel-light: var(--r82-bg-light);
+  --gold: var(--r82-accent);
+  --gold-pale: var(--r82-fg);
+  --muted: var(--r82-muted);
+  --teal: var(--r82-cyan);
+  --line: rgba(250, 169, 104, 0.22);
   --serif: Georgia, "Times New Roman", serif;
+
+  /* Testo e superfici */
+  --text-strong: var(--r82-fg);
+  --text-body: var(--r82-fg);
+  --text-muted: var(--r82-muted);
+  --surface-raised: var(--r82-bg-light);
+  --surface-input: var(--r82-bg-darker);
+
+  /* Colori semantici per feedback e stati. */
+  --success: var(--r82-green);
+  --success-text: var(--r82-cyan);
+  --danger: var(--r82-red);
+  --warning: var(--r82-yellow);
+
+  color: var(--r82-fg);
+  background: var(--r82-bg);
+
+  /* MathLive: selezione, cursore, evidenziazioni */
+  --caret-color: var(--r82-accent);
+  --selection-background-color: var(--r82-selection);
+  --selection-color: var(--r82-fg);
+  --text-highlight-background-color: rgba(246, 220, 172, 0.24);
+  --highlight-text: rgba(246, 220, 172, 0.24);
+  --contains-highlight-background-color: rgba(250, 169, 104, 0.22);
+  --contains-highlight-color: var(--r82-fg);
+
+  /* MathLive: tastiera virtuale */
+  --keyboard-accent-color: var(--r82-accent);
+  --keyboard-background: var(--r82-bg-dark);
+  --keyboard-border: var(--r82-bg-light);
+  --keyboard-horizontal-rule: 1px solid var(--r82-bg-light);
+  --keyboard-toolbar-text: var(--r82-muted);
+  --keyboard-toolbar-text-active: var(--r82-fg);
+  --keyboard-toolbar-background-hover: var(--r82-bg-light);
+  --keycap-background: var(--r82-bg-light);
+  --keycap-background-hover: var(--r82-muted);
+  --keycap-background-active: var(--r82-accent);
+  --keycap-background-pressed: var(--r82-accent);
+  --keycap-border: var(--r82-muted);
+  --keycap-border-bottom: var(--r82-bg-darker);
+  --keycap-text: var(--r82-fg);
+  --keycap-text-hover: var(--r82-fg);
+  --keycap-text-active: var(--r82-bg-darker);
+  --keycap-text-pressed: var(--r82-bg-darker);
+  --keycap-shift-text: var(--r82-fg);
+  --keycap-primary-background: var(--r82-accent);
+  --keycap-primary-text: var(--r82-bg-darker);
+  --keycap-primary-background-hover: var(--r82-orange);
+  --keycap-secondary-background: var(--r82-muted);
+  --keycap-secondary-background-hover: var(--r82-blue);
+  --keycap-secondary-text: var(--r82-fg);
+  --keycap-secondary-border: var(--r82-blue);
+  --keycap-secondary-border-bottom: var(--r82-bg-darker);
+  --variant-panel-background: var(--r82-bg-dark);
 }
 
 * {
@@ -29,15 +102,15 @@
 }
 html {
   min-width: 320px;
-  background: #07141c;
+  background: var(--r82-bg);
 }
 body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
   background:
-    radial-gradient(circle at 47% -20%, #173742 0, transparent 44%),
-    linear-gradient(135deg, #061219, #091b24 58%, #06131a);
+    radial-gradient(circle at 47% -20%, var(--r82-bg-light) 0, transparent 44%),
+    linear-gradient(135deg, var(--r82-bg-darker), var(--r82-bg) 58%, var(--r82-bg-dark));
 }
 body::before {
   content: "";
@@ -46,8 +119,8 @@ body::before {
   pointer-events: none;
   opacity: 0.16;
   background-image:
-    linear-gradient(30deg, transparent 48%, #57727a 49%, transparent 50%),
-    linear-gradient(-30deg, transparent 48%, #57727a 49%, transparent 50%);
+    linear-gradient(30deg, transparent 48%, var(--r82-muted) 49%, transparent 50%),
+    linear-gradient(-30deg, transparent 48%, var(--r82-muted) 49%, transparent 50%);
   background-size: 42px 72px;
   mask-image: linear-gradient(to bottom, #000, transparent 80%);
 }
@@ -65,7 +138,7 @@ a {
 button:focus-visible,
 a:focus-visible,
 math-field:focus-visible {
-  outline: 3px solid #82e9db;
+  outline: 3px solid var(--r82-fg);
   outline-offset: 4px;
 }
 button:disabled {
@@ -247,11 +320,11 @@ button:disabled {
   position: relative;
   isolation: isolate;
   padding: 8px;
-  border: 1px solid #5f5746;
-  background: #061119;
+  border: 1px solid #2a6b78;
+  background: #020c17;
   box-shadow:
     0 28px 80px #0009,
-    0 0 0 5px #0a1c25,
+    0 0 0 5px #0a2540,
     0 0 0 6px rgba(204, 176, 111, 0.14);
 }
 .world-frame::after {
@@ -266,10 +339,49 @@ button:disabled {
   position: relative;
   aspect-ratio: 16/9;
   overflow: hidden;
-  background: #071923;
+  background: #05182e;
+  /* La corte si desta: la scena parte quasi in bianco e nero e riprende
+   * colore a ogni meccanismo riattivato (docs/design/style.md). */
+  --scene-saturation: 0.12;
+  filter: saturate(var(--scene-saturation)) brightness(1.08) contrast(1.04);
+  transition: filter 1.2s ease;
 }
 #game-container canvas {
   display: block;
+}
+.scene-flash {
+  position: absolute;
+  inset: 8px;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgba(246, 220, 172, 0.9),
+    rgba(250, 169, 104, 0.35) 45%,
+    transparent 72%
+  );
+}
+.world-frame.is-awake .scene-flash {
+  animation: scene-flash 1.6s ease-out forwards;
+}
+@keyframes scene-flash {
+  0% {
+    opacity: 0;
+  }
+  22% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.world-frame.is-awake {
+  box-shadow:
+    0 28px 80px #0009,
+    0 0 0 5px #0a2540,
+    0 0 0 6px rgba(250, 169, 104, 0.4),
+    0 0 46px rgba(2, 131, 145, 0.32);
 }
 .frame-corner {
   position: absolute;
@@ -309,8 +421,15 @@ button:disabled {
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: var(--teal);
-  box-shadow: 0 0 8px var(--teal);
+  background: var(--muted);
+  box-shadow: none;
+  transition:
+    background 400ms ease,
+    box-shadow 400ms ease;
+}
+.world-frame.is-awake .live-dot {
+  background: var(--success);
+  box-shadow: 0 0 10px var(--success);
 }
 .scene-separator {
   width: 24px;
@@ -354,11 +473,11 @@ button:disabled {
   display: flex;
   align-items: center;
   gap: 10px;
-  color: #81979d;
+  color: rgba(246, 220, 172, 0.6);
   font-size: 10px;
 }
 kbd {
-  border: 1px solid #5e6e6e;
+  border: 1px solid var(--r82-muted);
   border-radius: 3px;
   padding: 2px 5px;
   color: #bac7c5;
@@ -414,7 +533,7 @@ kbd {
 }
 @keyframes loading-pulse {
   50% {
-    box-shadow: 0 0 35px #c69d4545;
+    box-shadow: 0 0 35px #faa96845;
     opacity: 0.65;
   }
 }
@@ -442,7 +561,7 @@ kbd {
 }
 .room-intro {
   margin: 0 0 24px;
-  color: #9eb0b5;
+  color: rgba(246, 220, 172, 0.82);
   font: 13px/1.65 var(--serif);
 }
 .mechanism-list {
@@ -461,8 +580,8 @@ kbd {
   padding: 12px 14px;
   color: inherit;
   text-align: left;
-  border: 1px solid #3b4a49;
-  background: linear-gradient(120deg, rgba(19, 48, 58, 0.9), rgba(10, 30, 39, 0.9));
+  border: 1px solid var(--r82-muted);
+  background: linear-gradient(120deg, rgba(10, 37, 64, 0.9), rgba(3, 18, 34, 0.9));
   cursor: pointer;
   transition:
     transform 0.2s,
@@ -478,12 +597,12 @@ kbd {
 }
 .mechanism-button:hover:not(:disabled),
 .mechanism-button.active {
-  border-color: #a98d53;
+  border-color: var(--r82-accent);
   transform: translateX(-4px);
-  background: linear-gradient(120deg, #1b414b, #102c36);
+  background: linear-gradient(120deg, var(--r82-bg-light), var(--r82-bg-dark));
 }
 .mechanism-button.active::before {
-  border-color: #ac91592e;
+  border-color: #faa9682e;
 }
 .mechanism-button:disabled {
   opacity: 0.46;
@@ -491,7 +610,7 @@ kbd {
 }
 .mechanism-button.solved {
   opacity: 1;
-  border-color: #47786e;
+  border-color: var(--r82-green);
 }
 .mechanism-icon {
   width: 47px;
@@ -513,7 +632,7 @@ kbd {
   color: var(--teal);
 }
 .solved .mechanism-icon::before {
-  border-color: #5f9182;
+  border-color: var(--r82-green);
 }
 .mechanism-copy {
   display: flex;
@@ -522,7 +641,7 @@ kbd {
   min-width: 0;
 }
 .mechanism-copy small {
-  color: #8aa3a8;
+  color: rgba(140, 191, 184, 0.9);
   font-size: 8px;
   text-transform: uppercase;
   letter-spacing: 1.6px;
@@ -553,7 +672,7 @@ kbd {
   background: linear-gradient(90deg, #907447, #e5c482);
   width: 0;
   transition: width 0.7s ease;
-  box-shadow: 0 0 8px #ddbc7280;
+  box-shadow: 0 0 8px #faa96880;
 }
 .sand-note {
   display: flex;
@@ -570,7 +689,7 @@ kbd {
 }
 .sand-note p {
   margin: 0;
-  color: #8da4a8;
+  color: rgba(246, 220, 172, 0.75);
   font-size: 10px;
   line-height: 1.65;
 }
@@ -606,7 +725,7 @@ kbd {
   gap: 16px;
   padding: 19px 0 25px;
   border-top: 1px solid var(--line);
-  color: #6e8a91;
+  color: rgba(246, 220, 172, 0.72);
   font: 10px/1.4 var(--serif);
 }
 .demo2-link {
@@ -638,7 +757,7 @@ kbd {
 
 .modal {
   color: #eae5d9;
-  background: radial-gradient(circle at 50% 0, #173943, transparent 55%), #0a2029;
+  background: radial-gradient(circle at 50% 0, #173943, transparent 55%), #020c17;
   border: 1px solid #8c7447;
   box-shadow: 0 30px 120px #000c;
   padding: 38px;
@@ -692,7 +811,7 @@ kbd {
   gap: 18px;
   align-items: center;
   justify-content: center;
-  border: 1px solid #c3a566;
+  border: 1px solid var(--r82-accent);
   cursor: pointer;
   font-weight: 650;
   font-size: 12px;
@@ -702,11 +821,11 @@ kbd {
     transform 0.2s;
 }
 .primary-button {
-  color: #102029;
-  background: linear-gradient(110deg, #b79756, #e3c780 50%, #c3a15b);
+  color: var(--r82-bg-darker);
+  background: linear-gradient(110deg, var(--r82-orange), var(--r82-accent) 50%, var(--r82-yellow));
   box-shadow:
-    inset 0 0 0 3px #f6e1a41c,
-    0 7px 20px #0004;
+    inset 0 0 0 3px rgba(246, 220, 172, 0.16),
+    0 7px 20px rgba(2, 12, 23, 0.5);
 }
 .primary-button:hover:not(:disabled) {
   filter: brightness(1.12);
@@ -716,14 +835,14 @@ kbd {
   opacity: 0.6;
 }
 .secondary-button {
-  background: #18343e;
-  border-color: #50666a;
-  color: #d0d8d5;
+  background: var(--r82-bg-light);
+  border-color: var(--r82-muted);
+  color: var(--r82-fg);
 }
 .danger-button {
-  color: #f1d7cf;
-  background: #673b34;
-  border-color: #aa6252;
+  color: var(--r82-fg);
+  background: var(--r82-brown);
+  border-color: var(--r82-red);
 }
 .welcome-modal {
   width: min(620px, calc(100vw - 32px));
@@ -736,7 +855,7 @@ kbd {
   position: absolute;
   inset: 8px;
   pointer-events: none;
-  border: 1px solid #b7995629;
+  border: 1px solid #faa96829;
 }
 .modal-ornament {
   width: 50px;
@@ -799,14 +918,14 @@ kbd {
     9px Inter,
     sans-serif;
   margin-top: 22px;
-  color: #789096;
+  color: rgba(246, 220, 172, 0.55);
 }
 
 .puzzle-modal {
   width: min(610px, calc(100vw - 32px));
   max-height: calc(100dvh - 44px);
   padding: 34px 38px 25px;
-  scrollbar-color: #8d7548 #0a2029;
+  scrollbar-color: #8d7548 #020c17;
 }
 .puzzle-topline {
   display: flex;
@@ -827,7 +946,7 @@ kbd {
 }
 .formula-board {
   padding: 15px 20px 18px;
-  border: 1px solid #766c5166;
+  border: 1px solid #2a6b7866;
   background: radial-gradient(ellipse at 50% 20%, #1b404a, #0b2028);
   box-shadow: inset 0 0 30px #0004;
 }
@@ -871,11 +990,11 @@ math-field {
   margin: 22px 0 8px;
 }
 .answer-heading label {
-  color: #d7c69f;
+  color: #f6dcac;
   font: 14px var(--serif);
 }
 .answer-heading span {
-  color: #728d93;
+  color: #8cbfb8;
   font-size: 8px;
   letter-spacing: 1px;
   text-transform: uppercase;
@@ -887,26 +1006,26 @@ math-field {
   align-items: center;
   gap: 12px;
   padding: 10px 15px;
-  border: 1px solid #5f716e;
-  background: #071a22;
+  border: 1px solid #2a6b78;
+  background: #020c17;
   transition:
     border-color 160ms ease,
     box-shadow 160ms ease;
 }
 .answer-row:focus-within {
   border-color: var(--teal);
-  box-shadow: 0 0 0 2px #66d8c520;
+  box-shadow: 0 0 0 2px #8cbfb820;
 }
 .answer-row.is-correct {
-  border-color: #59c9a1;
-  box-shadow: 0 0 0 2px #59c9a140;
+  border-color: #028391;
+  box-shadow: 0 0 0 2px #02839140;
 }
 .answer-row.is-correct #answer-field {
-  color: #acebd5;
+  color: #8cbfb8;
 }
 .answer-row.is-error {
-  border-color: #d28868;
-  box-shadow: 0 0 0 2px #d2886830;
+  border-color: #f85525;
+  box-shadow: 0 0 0 2px #f8552530;
 }
 .answer-row.is-shaking {
   animation: answer-shake 380ms cubic-bezier(0.36, 0.07, 0.19, 0.97);
@@ -936,18 +1055,18 @@ math-field {
   width: var(--spark-size, 6px);
   height: var(--spark-size, 6px);
   border-radius: 50%;
-  background: #d9f7c7;
-  box-shadow: 0 0 8px #8fe6bd;
+  background: #f6dcac;
+  box-shadow: 0 0 8px #faa968;
   pointer-events: none;
   animation: success-spark 1000ms ease-out forwards;
 }
 .success-spark:nth-child(3n) {
-  background: #ffe6a8;
-  box-shadow: 0 0 9px #ffd166;
+  background: #f6dcac;
+  box-shadow: 0 0 9px #faa968;
 }
 .success-spark:nth-child(3n + 1) {
-  background: #a9f3ff;
-  box-shadow: 0 0 9px #66d8c5;
+  background: #8cbfb8;
+  box-shadow: 0 0 9px #8cbfb8;
 }
 @keyframes success-spark {
   0% {
@@ -986,7 +1105,7 @@ math-field::part(menu-toggle) {
   gap: 10px;
 }
 .editor-tools > span {
-  color: #6f8a90;
+  color: rgba(140, 191, 184, 0.85);
   font-size: 9px;
 }
 .text-button.compact {
@@ -1017,19 +1136,19 @@ math-field::part(menu-toggle) {
   font: 13px var(--serif);
 }
 .feedback-detail {
-  color: #9dc9ba;
+  color: #8cbfb8;
   font-size: 10px;
 }
 .feedback.correct {
-  color: #acebd5;
-  border-color: #59c9a1;
-  background: #1b483740;
+  color: #8cbfb8;
+  border-color: #028391;
+  background: #02839126;
 }
 .feedback.correct.is-celebrating {
   border-left-width: 4px;
   box-shadow:
-    0 0 0 1px #59c9a140,
-    0 8px 28px #59c9a12e;
+    0 0 0 1px #02839140,
+    0 8px 28px #0283912e;
   animation: feedback-success-in 700ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .feedback.correct.is-celebrating .feedback-icon {
@@ -1038,7 +1157,7 @@ math-field::part(menu-toggle) {
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  background: #59c9a12e;
+  background: #0283912e;
   font-size: 20px;
   line-height: 1;
   animation: feedback-success-pop 700ms cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -1046,7 +1165,7 @@ math-field::part(menu-toggle) {
 .feedback.correct .feedback-title {
   font-size: 17px;
   letter-spacing: 0.3px;
-  color: #d8f8ec;
+  color: #f6dcac;
 }
 @keyframes feedback-success-in {
   0% {
@@ -1078,8 +1197,8 @@ math-field::part(menu-toggle) {
 .feedback.unsupported_expression,
 .feedback.error {
   color: #f0c6b6;
-  border-color: #d28868;
-  background: #5930253b;
+  border-color: #f85525;
+  background: #f8552526;
 }
 #answer-form > .primary-button {
   width: 100%;
@@ -1098,10 +1217,10 @@ math-field::part(menu-toggle) {
 .hints-heading h3 {
   margin: 0;
   font: 13px var(--serif);
-  color: #cabfa8;
+  color: var(--r82-fg);
 }
 #hint-count {
-  color: #7d9396;
+  color: rgba(140, 191, 184, 0.9);
   font-size: 9px;
 }
 .hint-button {
@@ -1113,13 +1232,13 @@ math-field::part(menu-toggle) {
   margin-top: 7px;
   padding: 7px 12px;
   color: #cbb886;
-  background: #ccac6610;
+  background: #faa96810;
   border: 1px dashed #716549;
   cursor: pointer;
   font-size: 10px;
 }
 .hint-button:hover {
-  background: #ccac661c;
+  background: #faa9681c;
 }
 .hint-list {
   margin: 10px 0 0;
@@ -1135,7 +1254,7 @@ math-field::part(menu-toggle) {
 }
 .score-note {
   margin: 14px 0 0 !important;
-  color: #6e898e !important;
+  color: rgba(246, 220, 172, 0.6) !important;
   font:
     9px/1.5 Inter,
     sans-serif !important;
@@ -1225,7 +1344,7 @@ math-field::part(menu-toggle) {
   font-weight: 400;
 }
 .completion-stats span {
-  color: #819b9e;
+  color: rgba(246, 220, 172, 0.65);
   font-size: 9px;
 }
 .mastery-note {
@@ -1261,9 +1380,9 @@ math-field::part(menu-toggle) {
   gap: 12px;
   align-items: center;
   padding: 14px 20px;
-  color: #d7eee5;
-  background: #12352fef;
-  border: 1px solid #599c85;
+  color: #f6dcac;
+  background: #031222ef;
+  border: 1px solid #028391;
   box-shadow: 0 12px 40px #0009;
   font-size: 12px;
   animation: modal-in 0.25s;
@@ -1273,13 +1392,13 @@ math-field::part(menu-toggle) {
 }
 .toast.is-success {
   padding: 16px 24px;
-  color: #e2fbf1;
-  background: #17463bef;
-  border-color: #59c9a1;
+  color: #f6dcac;
+  background: #023039ef;
+  border-color: #028391;
   box-shadow:
-    0 0 0 1px #59c9a140,
+    0 0 0 1px #02839140,
     0 12px 44px #0009,
-    0 0 36px #59c9a133;
+    0 0 36px #02839133;
   font-size: 13px;
   animation:
     toast-success-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
@@ -1291,8 +1410,8 @@ math-field::part(menu-toggle) {
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  background: #59c9a12e;
-  color: #d8f8ec;
+  background: #0283912e;
+  color: #f6dcac;
   font-size: 17px;
 }
 @keyframes toast-success-in {
@@ -1313,15 +1432,15 @@ math-field::part(menu-toggle) {
   0%,
   100% {
     box-shadow:
-      0 0 0 1px #59c9a140,
+      0 0 0 1px #02839140,
       0 12px 44px #0009,
-      0 0 36px #59c9a133;
+      0 0 36px #02839133;
   }
   50% {
     box-shadow:
-      0 0 0 1px #59c9a180,
+      0 0 0 1px #02839180,
       0 12px 44px #0009,
-      0 0 52px #59c9a155;
+      0 0 52px #02839155;
   }
 }
 
@@ -1682,5 +1801,10 @@ math-field::part(menu-toggle) {
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
+  }
+  /* Il lampo diventa un alone statico: il completamento resta leggibile. */
+  .world-frame.is-awake .scene-flash {
+    animation: none;
+    opacity: 0.18;
   }
 }
