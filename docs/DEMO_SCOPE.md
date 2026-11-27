@@ -32,6 +32,8 @@ Le formule e i dati degli enigmi sono in `content/demo.json`; i testi (titoli, c
 
 Campagna 32+8 stanze, tutorial sul rapporto incrementale, account, classi, database server, dashboard docente, punteggi online, medaglie definitive, Sabbia del Tempo, PWA e percorso applicativo I Segreti del Tempo.
 
+Anche la demo-4 3D in Godot 4 (`docs/DEMO_4_SCOPE.md`) è **futuro sviluppo**: il prototipo esiste in `demo-4/` ma è congelato e fuori dal perimetro 2D attivo.
+
 ## Revisione
 
 Controllare l'intero flusso a `http://localhost:5173` su desktop e a 390×844 px. Per ogni enigma provare una risposta corretta equivalente, una errata e una sintassi incompleta. Verificare che:

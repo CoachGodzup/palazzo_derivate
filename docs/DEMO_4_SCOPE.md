@@ -1,5 +1,10 @@
 # Demo-04 — Una stanza low-poly navigabile (Godot 4)
 
+> **Stato: futuro sviluppo (congelata).** Il percorso attivo è quello 2D
+> (demo-1 Phaser/FastAPI, demo-2 e demo-3 statiche). Il prototipo Godot in
+> `demo-4/` non è in manutenzione: il documento resta come traccia delle
+> decisioni già prese, da riprendere solo su richiesta esplicita.
+
 ## Esperienza
 
 La demo 04 è un prototipo in **Godot 4** con export **HTML**, separato dallo stack
