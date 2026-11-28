@@ -6,6 +6,9 @@ import { defineConfig } from "vite";
  */
 export default defineConfig({
   root: "demo-3",
+  // Cache separata: il server E2E della demo-3 gira insieme a quello della
+  // demo-1 e con la cache comune ne invaliderebbe le dipendenze pre-compilate.
+  cacheDir: "../node_modules/.vite-demo3",
   base: "./",
   build: {
     outDir: "../dist/demo-3",
