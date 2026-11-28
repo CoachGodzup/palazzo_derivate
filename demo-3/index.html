@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#47c4e0" />
     <meta
       name="description"
-      content="Demo 3 de Le Mille e Una Derivata: una stanza illustrata con quattro meccanismi da risvegliare calcolando derivate."
+      content="Demo 3 de Le Mille e Una Derivata: stanze illustrate con meccanismi da risvegliare calcolando derivate."
     />
     <title>Le Mille e Una Derivata · La Corte delle Meridiane</title>
   </head>
@@ -54,17 +54,14 @@
 
     <dialog id="welcome-dialog" class="modal welcome-modal" aria-labelledby="welcome-title">
       <div class="modal-ornament" aria-hidden="true">✦</div>
-      <span class="eyebrow">Demo 3 · Una stanza</span>
-      <h2 id="welcome-title">Quattro meccanismi,<br />un solo risveglio.</h2>
+      <span id="welcome-eyebrow" class="eyebrow"></span>
+      <h2 id="welcome-title"></h2>
       <p id="room-intro"></p>
-      <p>
-        Scrivi la derivata, guarda il meccanismo svegliarsi e, quando tutti e quattro saranno
-        accesi, la corte tornerà in vita.
-      </p>
+      <p id="welcome-copy"></p>
       <div class="tutorial-steps">
         <div>
           <span>01</span>
-          <p><strong>Scegli</strong><span>Un meccanismo della corte.</span></p>
+          <p><strong>Scegli</strong><span id="pick-step"></span></p>
         </div>
         <div>
           <span>02</span>
@@ -72,7 +69,7 @@
         </div>
         <div>
           <span>03</span>
-          <p><strong>Risveglia</strong><span>La corte si colora.</span></p>
+          <p><strong>Risveglia</strong><span id="wake-step"></span></p>
         </div>
       </div>
       <p class="mock-note">
@@ -80,7 +77,7 @@
         il motore simbolico SymPy della versione completa.
       </p>
       <button id="enter-button" class="primary-button" type="button">
-        <span>Entra nella corte</span><span aria-hidden="true">→</span>
+        <span id="enter-label"></span><span aria-hidden="true">→</span>
       </button>
       <p class="modal-footnote">Nessun game over · Indizi disponibili · Progresso locale</p>
     </dialog>
@@ -187,6 +184,7 @@
         <math-field read-only class="rule-formula">[f(g(x))]'=f'(g(x))\cdot g'(x)</math-field>
         <p>Deriva la funzione esterna e moltiplica per la derivata di quella interna.</p>
       </div>
+      <p class="demo-link"><a id="room-link" href="./"></a></p>
       <p class="demo-link"><a href="../">← Torna alla demo 1</a></p>
       <p class="journal-note">
         In questa demo la verifica confronta la tua risposta con la derivata attesa in diversi
@@ -200,12 +198,9 @@
       aria-labelledby="completion-title"
     >
       <div class="completion-burst" aria-hidden="true">✦</div>
-      <span class="eyebrow">La corte torna a respirare</span>
-      <h2 id="completion-title">La via è aperta.</h2>
-      <p id="completion-copy">
-        Il sole è sveglio, gli ingranaggi girano, l'acqua scorre e la porta delle meridiane si
-        spalanca.
-      </p>
+      <span id="completion-eyebrow" class="eyebrow"></span>
+      <h2 id="completion-title"></h2>
+      <p id="completion-copy"></p>
       <div class="final-score"><span id="final-score">0</span><small>/ 400 PUNTI</small></div>
       <div class="completion-stats">
         <div><strong id="final-attempts">0</strong><span>Tentativi</span></div>
@@ -213,8 +208,11 @@
         <div><strong id="final-time">0:00</strong><span>Tempo attivo</span></div>
       </div>
       <p class="mastery-note">Il punteggio racconta questa partita, non il tuo apprendimento.</p>
+      <button id="next-room" class="primary-button" type="button" hidden>
+        <span id="next-room-label"></span><span aria-hidden="true">→</span>
+      </button>
       <button id="close-completion" class="primary-button" type="button">
-        <span>Ammira la corte</span><span aria-hidden="true">→</span>
+        <span id="admire-label"></span><span aria-hidden="true">→</span>
       </button>
       <button id="replay-button" class="text-button" type="button">Ricomincia la stanza</button>
     </dialog>

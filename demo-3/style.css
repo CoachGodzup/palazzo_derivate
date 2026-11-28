@@ -231,6 +231,54 @@ math-field:focus-visible {
   }
 }
 
+/* --- Torre degli ingranaggi ---------------------------------------------- */
+
+.room-stage.is-complete .layer-background .when-on {
+  display: inline;
+}
+
+.room-stage.is-complete .layer-background .when-off {
+  display: none;
+}
+
+.layer .flame {
+  animation: flame 0.5s steps(1) infinite;
+}
+
+@keyframes flame {
+  50% {
+    opacity: 0;
+  }
+}
+
+.layer.is-on .wheel-cw {
+  animation:
+    spin-up 0.9s cubic-bezier(0.3, 1.5, 0.5, 1),
+    spin 8s linear 0.9s infinite;
+}
+
+/* La ruota piccola gira al contrario, più in fretta. */
+.layer.is-on .wheel-ccw {
+  animation:
+    spin-up 0.9s cubic-bezier(0.3, 1.5, 0.5, 1) reverse,
+    spin 5.2s linear 0.9s infinite reverse;
+}
+
+.layer.is-on .wheel-eccentric {
+  transform-origin: 14px 10px;
+  animation: spin 4s linear infinite;
+}
+
+.layer.is-on .lift {
+  animation: lift 4s ease-in-out infinite;
+}
+
+@keyframes lift {
+  50% {
+    transform: translateY(-46px);
+  }
+}
+
 /* --- Cornici e pulsanti -------------------------------------------------- */
 
 .score-panel,
@@ -440,6 +488,12 @@ math-field:focus-visible {
   height: 34px;
 }
 
+.device-icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 .device-icon svg {
   display: block;
   width: 100%;
@@ -502,6 +556,10 @@ math-field:focus-visible {
 
 .modal::backdrop {
   background: rgba(58, 36, 24, 0.55);
+}
+
+#welcome-title {
+  white-space: pre-line;
 }
 
 .modal h2 {

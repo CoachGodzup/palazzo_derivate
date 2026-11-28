@@ -2,7 +2,8 @@ import "mathlive";
 import type { MathfieldElement } from "mathlive";
 import roomData from "./rooms.json";
 import { demoKeyboardLayouts } from "./keyboard";
-import { frameScene, mountScene, type MechanismKind } from "./scene";
+import { COURT, frameScene, mountScene, type MechanismKind, type SceneDefinition } from "./scene";
+import { TOWER } from "./tower";
 import { verifyDerivative, type VerificationStatus } from "./verify";
 import "./style.css";
 
@@ -22,12 +23,38 @@ interface Mechanism {
   hints: string[];
 }
 
+interface RoomCopy {
+  eyebrow: string;
+  welcomeTitle: string;
+  welcomeCopy: string;
+  pickStep: string;
+  wakeStep: string;
+  enter: string;
+  completeState: string;
+  completionEyebrow: string;
+  completionTitle: string;
+  completionCopy: string;
+  admire: string;
+  resetToast: string;
+}
+
+interface RoomLink {
+  room: string;
+  label: string;
+}
+
 interface Room {
   id: string;
+  /** Valore di `?stanza=` nell'indirizzo. */
+  slug: string;
   name: string;
   theme: string;
+  scene: string;
   intro: string;
   outro: string;
+  copy: RoomCopy;
+  previous?: RoomLink;
+  next?: RoomLink;
   mechanisms: Mechanism[];
 }
 
@@ -35,7 +62,7 @@ interface RoomData {
   version: string;
   title: string;
   subtitle: string;
-  room: Room;
+  rooms: Room[];
 }
 
 interface MechanismProgress {
@@ -53,12 +80,24 @@ interface DemoState {
   mechanisms: Record<string, MechanismProgress>;
 }
 
-// Il JSON tipizza `kind` come stringa generica: i valori sono quelli della scena.
+const SCENES: Record<string, SceneDefinition> = { court: COURT, tower: TOWER };
+
 const data = roomData as RoomData;
-const room = data.room;
+
+function selectRoom(): Room {
+  const slug = new URLSearchParams(window.location.search).get("stanza");
+  const found = data.rooms.find((candidate) => candidate.slug === slug) ?? data.rooms[0];
+  if (!found) throw new Error("Nessuna stanza configurata.");
+  return found;
+}
+
+const room = selectRoom();
+const scene = SCENES[room.scene] ?? COURT;
 const mechanisms = room.mechanisms;
-const STORAGE_KEY = "palazzo-derivate:demo3";
-const ENTERED_KEY = "palazzo-derivate:demo3-entered";
+// La prima stanza conserva le chiavi storiche, così i progressi salvati restano validi.
+const KEY_SUFFIX = room === data.rooms[0] ? "" : `:${room.slug}`;
+const STORAGE_KEY = `palazzo-derivate:demo3${KEY_SUFFIX}`;
+const ENTERED_KEY = `palazzo-derivate:demo3-entered${KEY_SUFFIX}`;
 const MAX_SCORE = mechanisms.length * 100;
 
 function element<T extends HTMLElement = HTMLElement>(id: string): T {
@@ -193,21 +232,11 @@ function frame(): void {
   const stage = element("room-stage");
   const hud = element("hud");
   const row = element("device-row");
-  frameScene(element("scene"), {
+  frameScene(element("scene"), scene, {
     top: hud.offsetTop + hud.offsetHeight,
     bottom: stage.clientHeight - row.offsetTop,
   });
 }
-
-/** Piccole icone disegnate, una per tipo di meccanismo. */
-const ICONS: Record<MechanismKind, string> = {
-  sigil:
-    '<circle cx="16" cy="16" r="7"/><path d="M16 2v5M16 25v5M2 16h5M25 16h5M6 6l4 4M22 22l4 4M26 6l-4 4M10 22l-4 4"/>',
-  gear: '<circle cx="16" cy="16" r="8"/><circle cx="16" cy="16" r="2.5"/><path d="M16 3v5M16 24v5M3 16h5M24 16h5M7 7l3.5 3.5M21.500 21.500L25 25M25 7l-3.500 3.500M10.500 21.500L7 25"/>',
-  fountain:
-    '<path d="M16 15V6M16 7c-4-5-8-1-8 3M16 7c4-5 8-1 8 3M5 18h22c-1 6-5 9-11 9S6 24 5 18z"/>',
-  gate: '<path d="M7 29V15c0-8 4-12 9-12s9 4 9 12v14zM16 5v24"/>',
-};
 
 function renderDeviceRow(): void {
   const row = element("device-row");
@@ -233,7 +262,7 @@ function deviceCard(mechanism: Mechanism): HTMLButtonElement {
   const icon = document.createElement("span");
   icon.className = "device-icon";
   icon.setAttribute("aria-hidden", "true");
-  icon.innerHTML = `<svg viewBox="0 0 32 32">${ICONS[mechanism.kind]}</svg>`;
+  icon.innerHTML = scene.icons[mechanism.kind] ?? "";
 
   const name = document.createElement("span");
   name.className = "device-name";
@@ -263,7 +292,7 @@ function renderPanel(): void {
   element("room-title").textContent = room.name;
   element("room-intro").textContent = room.intro;
   element("scene-state").textContent = isRoomComplete()
-    ? "La corte ha ritrovato il suo tempo"
+    ? room.copy.completeState
     : `${solved} / ${mechanisms.length} meccanismi riattivati`;
 }
 
@@ -424,7 +453,7 @@ function showCompletion(): void {
   element("final-time").textContent = formatTime(totalActiveMs());
   const dialog = element<HTMLDialogElement>("completion-dialog");
   if (!dialog.open) dialog.showModal();
-  element<HTMLButtonElement>("close-completion").focus();
+  element<HTMLButtonElement>(room.next ? "next-room" : "close-completion").focus();
 }
 
 function submitAnswer(): void {
@@ -482,7 +511,7 @@ function resetRoom(): void {
   element<HTMLDialogElement>("confirm-dialog").close();
   render();
   renderScene();
-  showToast("La corte è tornata al suo silenzio iniziale.", "↻");
+  showToast(room.copy.resetToast, "↻");
   showWelcome(true);
 }
 
@@ -578,9 +607,50 @@ function bind(): void {
   });
 }
 
+function goToRoom(slug: string): void {
+  window.location.search = `?stanza=${encodeURIComponent(slug)}`;
+}
+
+/** Scrive i testi che cambiano da una stanza all'altra. */
+function applyRoomCopy(): void {
+  const { copy, previous, next } = room;
+  document.title = `${data.title} · ${room.name}`;
+  const texts: Record<string, string> = {
+    "welcome-eyebrow": copy.eyebrow,
+    "welcome-title": copy.welcomeTitle,
+    "welcome-copy": copy.welcomeCopy,
+    "pick-step": copy.pickStep,
+    "wake-step": copy.wakeStep,
+    "enter-label": copy.enter,
+    "completion-eyebrow": copy.completionEyebrow,
+    "completion-title": copy.completionTitle,
+    "completion-copy": copy.completionCopy,
+    "admire-label": copy.admire,
+  };
+  for (const [id, text] of Object.entries(texts)) element(id).textContent = text;
+
+  const link = element<HTMLAnchorElement>("room-link");
+  const target = next ?? previous;
+  link.parentElement!.hidden = !target;
+  if (target) {
+    link.href = `?stanza=${target.room}`;
+    link.textContent = next ? `${target.label} →` : `← ${target.label}`;
+  }
+
+  const nextButton = element<HTMLButtonElement>("next-room");
+  nextButton.hidden = !next;
+  if (next) {
+    element("next-room-label").textContent = next.label;
+    nextButton.addEventListener("click", () => goToRoom(next.room));
+    // Con una stanza successiva il passaggio è l'azione principale.
+    element("close-completion").className = "text-button";
+  }
+}
+
 function start(): void {
   document.documentElement.dataset.theme = room.theme;
-  mountScene(element("scene"));
+  applyRoomCopy();
+  mountScene(element("scene"), scene);
   bind();
   render();
   renderScene();

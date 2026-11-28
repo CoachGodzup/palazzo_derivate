@@ -117,3 +117,83 @@ test.describe("demo-3, corte cartoon", () => {
     await page.screenshot({ path: `artifacts/demo3-${test.info().project.name}.png` });
   });
 });
+
+test.describe("demo-3, torre degli ingranaggi", () => {
+  async function enterTower(page: Page): Promise<void> {
+    await page.goto("/?stanza=torre");
+    await page.getByRole("button", { name: /Entra nella torre/ }).click();
+    await expect(page.locator("#welcome-dialog")).not.toBeVisible();
+  }
+
+  test("i quattro prodotti rimettono in moto la torre @smoke", async ({ page }) => {
+    await enterTower(page);
+
+    await solve(page, /prima coppia/, "2x(x^{3}-1)+3x^{2}(x^{2}+3)");
+    await expect(litLayer(page, "pair")).toHaveCount(1);
+    await solve(page, /ruota eccentrica/, "10x^{4}+21x^{2}-4");
+    await expect(litLayer(page, "eccentric")).toHaveCount(1);
+    await solve(page, /ruota e la radice/, "2x\\sqrt{x}+\\frac{x^{2}+1}{2\\sqrt{x}}");
+    await expect(litLayer(page, "root")).toHaveCount(1);
+    await solve(page, /grande meccanismo/, "30x^{4}-16x^{3}+51x^{2}-20x+5");
+    await expect(litLayer(page, "great")).toHaveCount(1);
+
+    await expect(page.locator(".room-stage")).toHaveClass(/is-complete/);
+    await expect(page.locator("#completion-dialog")).toBeVisible({ timeout: 8_000 });
+    await expect(page.locator("#final-score")).toHaveText("400");
+    await expect(page.locator("#next-room")).toBeHidden();
+  });
+
+  test("ha progressi separati dalla corte", async ({ page }) => {
+    await enterTower(page);
+    await solve(page, /prima coppia/, "2x(x^{3}-1)+3x^{2}(x^{2}+3)");
+
+    await page.goto("/");
+    await expect(page.locator("#hud-score")).toHaveText("0");
+    await page.goto("/?stanza=torre");
+    await expect(page.locator("#hud-score")).toHaveText("100");
+  });
+
+  test("meccanismi visibili e immagini caricate", async ({ page }) => {
+    const failed: string[] = [];
+    page.on("response", (response) => {
+      if (response.status() >= 400) failed.push(response.url());
+    });
+    await enterTower(page);
+    await expect(page.locator(".layer-mechanism")).toHaveCount(4);
+
+    const hidden = await page.evaluate(() => {
+      const row = document.getElementById("device-row")!.getBoundingClientRect();
+      return [...document.querySelectorAll<SVGSVGElement>(".layer-mechanism")]
+        .filter((layer) => {
+          // Le catene partono dal soffitto: contano le ruote e le casse.
+          const parts = [...layer.querySelectorAll(".wheel, .door-panel")];
+          return parts.some((part) => {
+            const box = part.getBoundingClientRect();
+            return (
+              box.left < -1 ||
+              box.right > innerWidth + 1 ||
+              box.top < -1 ||
+              box.bottom > row.top + 12
+            );
+          });
+        })
+        .map((layer) => layer.dataset.kind);
+    });
+
+    expect(hidden).toEqual([]);
+    expect(failed).toEqual([]);
+    await page.screenshot({ path: `artifacts/demo3-torre-${test.info().project.name}.png` });
+  });
+
+  test("dalla corte completata si sale alla torre", async ({ page }) => {
+    await enterCourt(page);
+    await solve(page, /sigillo solare/, "6x-5");
+    await solve(page, /ingranaggi gemelli/, "9x^{2}+6x-2");
+    await solve(page, /fontana del tempo/, "\\frac{3+6x}{2\\sqrt{x}}");
+    await solve(page, /porta delle meridiane/, "10x^{4}+8x^{-3}");
+
+    await page.getByRole("button", { name: /Sali alla torre/ }).click();
+    await expect(page).toHaveURL(/stanza=torre/);
+    await expect(page.locator("#room-title")).toHaveText("La torre degli ingranaggi");
+  });
+});

@@ -37,6 +37,13 @@ describe("demo 2 · verifica locale", () => {
     expect(verifyDerivative("9*x^2+6*x", "9*x^2+6*x-2").status).toBe("incorrect");
   });
 
+  it("divide i prodotti impliciti scritti da MathLive senza spazi", () => {
+    expect(equivalentExpressions("2*x*sqrt(x)", "2xsqrt(x)")).toBe(true);
+    expect(equivalentExpressions("x*cos(x)", "xcos(x)")).toBe(true);
+    expect(equivalentExpressions("exp(1)*x", "ex")).toBe(true);
+    expect(verifyDerivative("2xy", "2*x").status).toBe("unsupported_expression");
+  });
+
   it("distingue sintassi incompleta e funzione non supportata", () => {
     expect(verifyDerivative("6*x-", "6*x-5").status).toBe("syntax_error");
     expect(verifyDerivative("gamma(x)", "6*x-5").status).toBe("unsupported_expression");

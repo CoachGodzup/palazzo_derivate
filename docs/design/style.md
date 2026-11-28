@@ -121,6 +121,8 @@ I pulsanti hanno un target minimo di 44×44 px. La scena è decorativa (`aria-hi
 
 ### 3.1 Stati del meccanismo
 
+La tabella descrive la corte; i meccanismi della torre sono nella sezione 7.
+
 | Meccanismo            | Spento                | Acceso                                 |
 | --------------------- | --------------------- | -------------------------------------- |
 | Sigillo solare        | il sole dorme («z z») | si sveglia, sorride e ruota i raggi    |
@@ -197,11 +199,15 @@ Quando tutti i meccanismi della stanza sono risolti, la corte torna a colori e l
 
 Stato: **implementato in demo-3** per il tema «fiaba solare».
 
-- **Un tema per stanza**: il campo `room.theme` di `demo-3/rooms.json` diventa l'attributo `data-theme` dell'elemento `html` e seleziona le variabili di `demo-3/theme.css`. Sono previsti, per stanze future, «notte magica» e «officina».
+- **Un tema per stanza**: il campo `theme` di ogni stanza in `demo-3/rooms.json` diventa l'attributo `data-theme` dell'elemento `html` e seleziona le variabili di `demo-3/theme.css`. Esistono «fiaba solare» e «officina»; «notte magica» è prevista per stanze future.
 - **Fiaba solare** (default): cortile arabo-moresco di giorno, cielo turchese, sabbia, terracotta, maiolica blu e ottone.
 - **Disegno**: contorni scuri spessi (`#3a2418`), colori pieni, forme tonde ed esagerate, animazioni elastiche.
 - **Interfaccia da gioco**: scena a tutto schermo, punteggio con stelle, titolo su nastro, pulsanti illustrati e dialoghi su pergamena; font Fredoka.
-- **Colori**: quelli dell'interfaccia stanno in `theme.css`, quelli dell'illustrazione in `scene.ts`. Un nuovo tema richiede entrambi.
+- **Colori**: quelli dell'interfaccia stanno in `theme.css`; quelli dell'illustrazione in `scene.ts` (corte) o negli sprite (torre).
+- **Immagini prima del disegno**: dalla seconda stanza in poi scene e meccanismi compongono asset pronti; si disegna in SVG solo se non esiste un asset adatto. L'SVG resta il contenitore che posiziona le immagini nei livelli.
+- **Oggetti**: sprite 2D di Kenney (New Platformer Pack), con contorno scuro riportato al colore `#3a2418`.
+- **Scenario**: sono ammesse viste frontali dei modelli architettonici CC0 della demo-4 (muro, maiolica, finestre, colonne, portale), con colori scaldati e contorno scuro. Gli oggetti della demo-4 non si usano.
+- **Officina** (torre degli ingranaggi): muro a mattoni caldi, pavimento di sabbia, colonne e portale centrale. Accesi: ruote in ottone, rame e turchese che girano, contrappeso che sale e scende, leva spostata, ante aperte sul cielo. Le torce si accendono solo a stanza completata.
 - **Asset**: solo CC0 o OFL verificati, in `demo-3/assets/`, ognuno registrato in `demo-3/CREDITS.md`.
 
 ## 8. Risorse e riferimenti

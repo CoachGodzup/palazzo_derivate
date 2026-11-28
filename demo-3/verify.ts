@@ -74,6 +74,26 @@ export function normalizeExpression(input: string): string {
     .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, (digit) => SUPERSCRIPTS[digit] ?? digit);
 }
 
+/**
+ * MathLive scrive i prodotti impliciti senza spazi (`2xsqrt(x)`): una sequenza
+ * di lettere va divisa nei nomi noti. Se resta un pezzo sconosciuto, la
+ * sequenza rimane intera e risulta non supportata.
+ */
+function splitIdentifiers(letters: string): string[] {
+  const names = ["x", ...Object.keys(FUNCTIONS), ...Object.keys(CONSTANTS)].sort(
+    (a, b) => b.length - a.length,
+  );
+  const parts: string[] = [];
+  let rest = letters;
+  while (rest) {
+    const name = names.find((candidate) => rest.startsWith(candidate));
+    if (!name) return [letters];
+    parts.push(name);
+    rest = rest.slice(name.length);
+  }
+  return parts;
+}
+
 function tokenize(source: string): Token[] {
   const tokens: Token[] = [];
   let index = 0;
@@ -100,7 +120,9 @@ function tokenize(source: string): Token[] {
     if (/[a-z]/.test(char)) {
       let end = index;
       while (end < source.length && /[a-z]/.test(source[end])) end += 1;
-      tokens.push({ kind: "ident", value: source.slice(index, end) });
+      for (const value of splitIdentifiers(source.slice(index, end))) {
+        tokens.push({ kind: "ident", value });
+      }
       index = end;
       continue;
     }

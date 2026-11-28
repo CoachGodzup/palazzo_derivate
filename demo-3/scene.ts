@@ -1,5 +1,6 @@
 /**
- * Illustrazione cartoon della Corte delle Meridiane (tema "fiaba solare").
+ * Scene della demo 3: cornice comune e illustrazione cartoon della Corte delle
+ * Meridiane (tema "fiaba solare"). La torre degli ingranaggi è in `tower.ts`.
  *
  * La scena è divisa in livelli SVG sovrapposti che condividono lo stesso
  * `viewBox`: lo sfondo e un livello per meccanismo. Ogni livello è un elemento
@@ -7,7 +8,8 @@
  * I colori dell'illustrazione sono qui; quelli dell'interfaccia in `theme.css`.
  */
 
-export type MechanismKind = "sigil" | "gear" | "fountain" | "gate";
+/** Tipo di meccanismo: la chiave del suo disegno dentro la scena. */
+export type MechanismKind = string;
 
 interface Placement {
   x: number;
@@ -21,7 +23,17 @@ interface Layout {
   places: Record<MechanismKind, Placement>;
 }
 
-export const LANDSCAPE: Layout = {
+export interface SceneDefinition {
+  layouts: { landscape: Layout; portrait: Layout };
+  background: () => string;
+  artwork: Record<MechanismKind, () => string>;
+  /** Ordine di sovrapposizione, dal fondo al primo piano. */
+  layers: MechanismKind[];
+  /** Icone dei pulsanti, come markup. */
+  icons: Record<MechanismKind, string>;
+}
+
+const LANDSCAPE: Layout = {
   focus: { x: 150, y: 70, width: 980, height: 590 },
   places: {
     gate: { x: 640, y: 0, scale: 1 },
@@ -31,7 +43,7 @@ export const LANDSCAPE: Layout = {
   },
 };
 
-export const PORTRAIT: Layout = {
+const PORTRAIT: Layout = {
   focus: { x: 370, y: 60, width: 540, height: 760 },
   places: {
     gate: { x: 640, y: 0, scale: 1 },
@@ -388,29 +400,49 @@ function gate(): string {
   );
 }
 
-const ARTWORK: Record<MechanismKind, () => string> = { gate, sigil, fountain, gear: gears };
+/** Piccole icone disegnate, una per tipo di meccanismo. */
+const COURT_ICONS: Record<MechanismKind, string> = {
+  sigil:
+    '<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="7"/><path d="M16 2v5M16 25v5M2 16h5M25 16h5M6 6l4 4M22 22l4 4M26 6l-4 4M10 22l-4 4"/></svg>',
+  gear: '<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="8"/><circle cx="16" cy="16" r="2.5"/><path d="M16 3v5M16 24v5M3 16h5M24 16h5M7 7l3.5 3.5M21.500 21.500L25 25M25 7l-3.500 3.500M10.500 21.500L7 25"/></svg>',
+  fountain:
+    '<svg viewBox="0 0 32 32"><path d="M16 15V6M16 7c-4-5-8-1-8 3M16 7c4-5 8-1 8 3M5 18h22c-1 6-5 9-11 9S6 24 5 18z"/></svg>',
+  gate: '<svg viewBox="0 0 32 32"><path d="M7 29V15c0-8 4-12 9-12s9 4 9 12v14zM16 5v24"/></svg>',
+};
 
-/** Ordine di sovrapposizione: la porta sta dietro, la fontana davanti. */
-const LAYERS: MechanismKind[] = ["gate", "sigil", "gear", "fountain"];
+export const COURT: SceneDefinition = {
+  layouts: { landscape: LANDSCAPE, portrait: PORTRAIT },
+  background,
+  artwork: { gate, sigil, fountain, gear: gears },
+  // La porta sta dietro, la fontana davanti.
+  layers: ["gate", "sigil", "gear", "fountain"],
+  icons: COURT_ICONS,
+};
 
-export function mountScene(container: HTMLElement): void {
+export function mountScene(container: HTMLElement, scene: SceneDefinition): void {
   const svg = (className: string, content: string, kind?: MechanismKind): string =>
     `<svg class="layer ${className}"${kind ? ` data-kind="${kind}"` : ""} xmlns="http://www.w3.org/2000/svg" focusable="false">${content}</svg>`;
   container.innerHTML =
-    svg("layer-background", background()) +
-    LAYERS.map((kind) =>
-      svg("layer-mechanism", `<g class="place">${ARTWORK[kind]()}</g>`, kind),
-    ).join("");
+    svg("layer-background", scene.background()) +
+    scene.layers
+      .map((kind) =>
+        svg("layer-mechanism", `<g class="place">${scene.artwork[kind]?.() ?? ""}</g>`, kind),
+      )
+      .join("");
 }
 
 /**
  * Adatta il `viewBox` perché l'area di gioco stia sempre tra l'HUD e i
  * pulsanti, qualunque sia la proporzione dello schermo.
  */
-export function frameScene(container: HTMLElement, insets: { top: number; bottom: number }): void {
+export function frameScene(
+  container: HTMLElement,
+  scene: SceneDefinition,
+  insets: { top: number; bottom: number },
+): void {
   const { clientWidth: width, clientHeight: height } = container;
   if (width === 0 || height === 0) return;
-  const layout = width / height < 1.1 ? PORTRAIT : LANDSCAPE;
+  const layout = width / height < 1.1 ? scene.layouts.portrait : scene.layouts.landscape;
   const { focus, places } = layout;
   const freeHeight = Math.max(height * 0.35, height - insets.top - insets.bottom);
   const scale = Math.min(width / focus.width, freeHeight / focus.height);
@@ -421,9 +453,10 @@ export function frameScene(container: HTMLElement, insets: { top: number; bottom
   const y = focus.y + focus.height / 2 - (insets.top + freeHeight / 2) / scale;
   for (const layer of container.querySelectorAll<SVGSVGElement>("svg.layer")) {
     layer.setAttribute("viewBox", `${x} ${y} ${viewWidth} ${viewHeight}`);
-    const kind = layer.dataset.kind as MechanismKind | undefined;
+    const kind = layer.dataset.kind;
     if (!kind) continue;
     const place = places[kind];
+    if (!place) continue;
     layer
       .querySelector(".place")
       ?.setAttribute("transform", `translate(${place.x} ${place.y}) scale(${place.scale})`);

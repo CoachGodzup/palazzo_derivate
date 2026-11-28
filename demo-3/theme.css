@@ -3,8 +3,8 @@
  * `rooms.json`, applicato come `data-theme` sull'elemento `html`.
  * Le decisioni di stile sono in `docs/design/style.md`.
  *
- * Oggi esiste solo "fiaba-solare". Un nuovo tema ridefinisce le stesse
- * variabili in un blocco `:root[data-theme="..."]`.
+ * "fiaba-solare" definisce tutte le variabili; "officina" parte dalle stesse e
+ * ridefinisce solo quelle diverse. Un nuovo tema segue lo stesso schema.
  */
 @font-face {
   font-family: Fredoka;
@@ -20,7 +20,8 @@
   src: url("./assets/fonts/fredoka-700.woff2") format("woff2");
 }
 
-:root[data-theme="fiaba-solare"] {
+:root[data-theme="fiaba-solare"],
+:root[data-theme="officina"] {
   color-scheme: light;
 
   /* Colori del tema */
@@ -90,6 +91,10 @@
   --keycap-secondary-border: var(--theme-ink-soft);
   --keycap-secondary-border-bottom: var(--theme-ink);
   --variant-panel-background: var(--theme-paper-light);
+}
+
+:root[data-theme="officina"] {
+  --theme-sky: #a9784f;
 }
 
 ::selection,
