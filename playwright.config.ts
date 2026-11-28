@@ -20,14 +20,25 @@ export default defineConfig({
     locale: "it-IT",
     colorScheme: "dark",
   },
-  webServer: {
-    command: "npm run dev",
-    url: `${baseURL}/api/health`,
-    reuseExistingServer: !process.env.CI,
-    timeout: 120_000,
-    stdout: "pipe",
-    stderr: "pipe",
-  },
+  webServer: [
+    {
+      command: "npm run dev",
+      url: `${baseURL}/api/health`,
+      reuseExistingServer: !process.env.CI,
+      timeout: 120_000,
+      stdout: "pipe",
+      stderr: "pipe",
+    },
+    {
+      // Demo-3 statica, su una porta dedicata per non urtare `dev:demo3`.
+      command: "npm run dev:demo3 -- --port 5185 --strictPort",
+      url: "http://127.0.0.1:5185",
+      reuseExistingServer: !process.env.CI,
+      timeout: 120_000,
+      stdout: "pipe",
+      stderr: "pipe",
+    },
+  ],
   outputDir: "test-results",
   projects: [
     {

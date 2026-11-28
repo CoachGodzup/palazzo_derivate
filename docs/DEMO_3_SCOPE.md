@@ -51,6 +51,8 @@ Verifica SymPy reale, account e classi, dashboard docente, sessione di gioco con
 
 ## Revisione
 
+I test automatici in `tests/e2e/demo-3.spec.ts` coprono, su desktop e portrait, errori e indizi, completamento in ordine libero, ripresa, reset e visibilità dei meccanismi. Resta manuale il giudizio su disegno e animazioni.
+
 1. Aprire la pagina su desktop e a 390×844 px.
 2. Verificare che la scena sia sbiadita all'inizio, che i quattro meccanismi restino visibili tra HUD e pulsanti e che i pulsanti siano 2×2 su portrait.
 3. Risolvere un meccanismo e verificare che, chiuso il dialogo, si accenda nella scena e compaia la sua stella.

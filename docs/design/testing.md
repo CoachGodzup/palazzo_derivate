@@ -18,10 +18,13 @@ Esegue:
 2. `npm run test:unit` — tutti i test unitari TypeScript;
 3. `npm run test:e2e:smoke` — solo il progetto `desktop-chromium` con i test taggati `@smoke`.
 
+La suite E2E copre demo-1 (`tests/e2e/palazzo.spec.ts`, con il backend reale) e demo-3 (`tests/e2e/demo-3.spec.ts`). Playwright avvia entrambi i server: demo-1 sulla porta 5173 e demo-3 sulla 5185, per non urtare `npm run dev:demo3`.
+
 I test API e unitari costano poco e restano completi anche in locale. Il sottoinsieme E2E copre i percorsi critici del feedback e del flusso:
 
 - errore, sintassi e indizio senza blocco, con shake e stato `is-error`;
-- completamento della corte con forme equivalenti, stato `is-correct`, apertura della porta.
+- completamento della corte con forme equivalenti, stato `is-correct`, apertura della porta;
+- in demo-3, accensione di un meccanismo, ripresa dopo reload e reset.
 
 Comandi utili:
 
