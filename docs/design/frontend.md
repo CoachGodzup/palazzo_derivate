@@ -1,5 +1,7 @@
 # Frontend
 
+> **Nota del 30 novembre 2026.** Le demo sono state riunite nel gioco (`game/`, perimetro in `docs/GIOCO.md`), che continua la demo-3. Demo-1 e demo-2 sono archiviate nel tag git `archivio-demo-1-2-4`: i riferimenti a loro qui sotto descrivono quell'archivio. Dove il testo parla di demo-3, `demo-3/rooms.json` o `demo-3/…`, oggi valgono il gioco, `content/campaign.json` e `game/…`.
+
 Decisioni su composizione HTML/TypeScript, Phaser, MathLive e accessibilità. La verifica resta sul server; il client non conosce le soluzioni.
 
 ## Tastiera matematica

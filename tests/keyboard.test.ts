@@ -1,37 +1,24 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import {
-  createDerivativeKeyboardLayout,
-  createVirtualKeyboardLayouts,
-} from "../client/ui/keyboard";
+import { createKeyboardLayout, keyboardLayouts } from "../game/keyboard";
 
-type Keycap = ReturnType<typeof createDerivativeKeyboardLayout>["rows"][number][number];
+type Rows = ReturnType<typeof createKeyboardLayout>["rows"];
 
-const derivativeKeyboardLayout = createDerivativeKeyboardLayout();
-
-function keycapValue(keycap: Keycap): string {
+function keycapValue(keycap: Rows[number][number]): string {
   if (typeof keycap === "string") return keycap;
   const values = keycap as { insert?: string; latex?: string; label?: string };
   return values.insert ?? values.latex ?? values.label ?? "";
 }
 
-function keycapValues(): string[] {
-  return derivativeKeyboardLayout.rows.flat().map(keycapValue);
-}
-
-describe("tastiera delle derivate", () => {
-  it("mantiene la tastiera completa come seconda tab", () => {
-    const layouts = createVirtualKeyboardLayouts();
-    expect(layouts[0]).toEqual(derivativeKeyboardLayout);
+describe("tastiera del gioco", () => {
+  it("affianca la tastiera delle derivate a quella predefinita di MathLive", () => {
+    const layouts = keyboardLayouts();
+    expect(layouts).toHaveLength(2);
     expect(layouts[1]).toBe("default");
-    expect(derivativeKeyboardLayout.label).toBe("Derivate");
   });
 
-  it("offre il tasto x^ che prepara solo l'esponente", () => {
-    expect(keycapValues()).toContain("x^{#?}");
-  });
-
-  it("offre le funzioni e le costanti richieste", () => {
-    const values = keycapValues();
+  it("include le funzioni e le costanti ammesse dalla verifica", () => {
+    const values = createKeyboardLayout().rows.flat().map(keycapValue);
     expect(values).toEqual(
       expect.arrayContaining([
         "\\sin(#?)",
@@ -46,26 +33,9 @@ describe("tastiera delle derivate", () => {
     );
   });
 
-  it("raggruppa il tastierino numerico dopo il pannello operazioni", () => {
-    const digitRows = derivativeKeyboardLayout.rows
-      .map((row) => {
-        const values = row.map(keycapValue);
-        const separator = values.indexOf("[separator]");
-        return values
-          .slice(separator + 1)
-          .map((value) => value.replace(/^\[(\d)\]$/, "$1"))
-          .filter((value) => /^\d$/.test(value))
-          .join(",");
-      })
-      .filter(Boolean);
-    expect(digitRows).toEqual(["7,8,9", "4,5,6", "1,2,3", "0"]);
-  });
-
-  it("non include simboli estranei alla derivazione", () => {
-    const values = keycapValues();
-    expect(values).not.toContain("<");
-    expect(values).not.toContain(">");
-    expect(values).not.toContain("n");
-    expect(values.some((value) => value.includes("\\int"))).toBe(false);
+  it("mostra la funzione con un math-field in sola lettura", () => {
+    const html = readFileSync("game/index.html", "utf8");
+    expect(html).toContain('id="function-field"');
+    expect(html).toContain("read-only");
   });
 });

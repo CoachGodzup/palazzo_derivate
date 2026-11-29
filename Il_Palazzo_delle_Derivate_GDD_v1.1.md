@@ -101,10 +101,7 @@ Ogni capitolo corrisponde a un'ora del giorno: il giocatore entra nel palazzo al
 
 **Nota curricolare:** la presenza e l'ordine di logaritmi, esponenziali e funzioni trigonometriche dovranno essere adattati al programma effettivamente svolto dalla classe. I capitoli 4 e 5 possono essere scambiati senza toccare il resto. I meccanismi segreti possono introdurre approfondimenti come parametri, derivate successive e funzioni definite a tratti.
 
-**Stato rispetto alle demo:**
-
-- La **demo-2** segue questa suddivisione, con 32 enigmi principali e 8 segreti (disattivati). Blocca l'uscita fino al terzo meccanismo; non cambia ancora tavolozza con l'ora.
-- La **demo-3** ha la corte delle meridiane (capitolo 0) e la torre degli ingranaggi (capitolo 2). L'uscita si sblocca dopo gli altri tre meccanismi. Mancano le altre stanze e l'esplorazione interattiva dello gnomone (0.1).
+**Stato nel gioco (30 novembre 2026):** le demo sono state riunite in un solo gioco (`docs/GIOCO.md`) che segue questa suddivisione: otto capitoli in sequenza, quattro meccanismi principali per stanza, uscita bloccata fino al terzo meccanismo, un tema per ora del giorno. Corte (0) e torre (2) sono illustrate, gli altri capitoli usano una schermata semplice. I meccanismi segreti sono nei contenuti ma non ancora visibili; manca l'esplorazione interattiva dello gnomone (0.1).
 
 ## 5. Struttura di una stanza e ciclo di gioco
 

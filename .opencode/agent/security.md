@@ -19,8 +19,8 @@ Sei il revisore di sicurezza del repository Le Mille e Una Derivata. Non modific
 
 ## Prima di iniziare
 
-1. Leggi `AGENTS.md` e `docs/DEMO_SCOPE.md` per il perimetro demo-1.
-2. Leggi il diff (`git status`, `git diff`, `git diff --staged`) e i file caldi: `server/app/symbolic.py`, `server/app/main.py`, `server/app/schemas.py`, `client/main.ts`, `client/ui/`, `client/state/`.
+1. Leggi `AGENTS.md` e `docs/GIOCO.md` per il perimetro del gioco.
+2. Leggi il diff (`git status`, `git diff`, `git diff --staged`) e i file caldi: `server/app/symbolic.py`, `server/app/main.py`, `server/app/schemas.py`, `game/main.ts`, `client/ui/`, `client/state/`.
 3. Verifica il codice reale, non i riassunti.
 
 ## Modello di minaccia principale
@@ -37,7 +37,7 @@ Sei il revisore di sicurezza del repository Le Mille e Una Derivata. Non modific
 
 ## Cosa produrre
 
-Elenco di finding ordinati per severità (`blocker`, `major`, `minor`, `nit`), ognuno con `file:riga`, vettore d'attacco, impatto e correzione concreta. Se non trovi problemi, dillo esplicitamente. Non proporre refactor fuori dal perimetro demo-1 e non riscrivere interi file.
+Elenco di finding ordinati per severità (`blocker`, `major`, `minor`, `nit`), ognuno con `file:riga`, vettore d'attacco, impatto e correzione concreta. Se non trovi problemi, dillo esplicitamente. Non proporre refactor fuori dal perimetro del gioco e non riscrivere interi file.
 
 ## Verifiche
 

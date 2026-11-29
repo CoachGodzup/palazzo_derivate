@@ -1,6 +1,6 @@
 /*
  * Temi della demo 3: ogni stanza sceglie il proprio con il campo `theme` di
- * `rooms.json`, applicato come `data-theme` sull'elemento `html`.
+ * `content/campaign.json`, applicato come `data-theme` sull'elemento `html`.
  * Le decisioni di stile sono in `docs/design/style.md`.
  *
  * "fiaba-solare" definisce tutte le variabili; "officina" parte dalle stesse e
@@ -21,7 +21,9 @@
 }
 
 :root[data-theme="fiaba-solare"],
-:root[data-theme="officina"] {
+:root[data-theme="officina"],
+:root[data-theme="tramonto"],
+:root[data-theme="notte"] {
   color-scheme: light;
 
   /* Colori del tema */
@@ -95,6 +97,15 @@
 
 :root[data-theme="officina"] {
   --theme-sky: #a9784f;
+}
+
+/* Le ore della sera cambiano solo il cielo: l'interfaccia resta di pergamena. */
+:root[data-theme="tramonto"] {
+  --theme-sky: #e8875a;
+}
+
+:root[data-theme="notte"] {
+  --theme-sky: #22305a;
 }
 
 ::selection,

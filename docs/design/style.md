@@ -1,6 +1,8 @@
 # Stile grafico
 
-Documento delle decisioni di stile grafico. Le regole di perimetro restano in `docs/DEMO_SCOPE.md`; questo file descrive le palette colori, gli sfondi e le animazioni visive del gioco.
+> **Nota del 30 novembre 2026.** Le demo sono state riunite nel gioco (`game/`, perimetro in `docs/GIOCO.md`), che continua la demo-3. Demo-1 e demo-2 sono archiviate nel tag git `archivio-demo-1-2-4`: i riferimenti a loro qui sotto descrivono quell'archivio. Dove il testo parla di demo-3, `demo-3/rooms.json` o `demo-3/…`, oggi valgono il gioco, `content/campaign.json` e `game/…`.
+
+Documento delle decisioni di stile grafico. Le regole di perimetro restano in `docs/GIOCO.md`; questo file descrive le palette colori, gli sfondi e le animazioni visive del gioco.
 
 Stato: **implementato in demo-1, demo-2 e demo-3**, con due linguaggi visivi. La demo-1 (scena Phaser e `client/styles.css`) e la demo-2 (`demo-2/theme.css`) usano la palette Retro 82; la demo-3 usa lo stile cartoon per stanza descritto nella sezione 7.
 
@@ -229,6 +231,6 @@ Stato: **implementato in demo-3** per i temi «fiaba solare» (corte) e «offici
 - Asset e licenze di demo-3: `demo-3/CREDITS.md`
 - Feedback e celebrazione: `docs/design/gameplay.md`
 - Interfaccia e MathLive: `docs/design/frontend.md`
-- Perimetro demo-2: `docs/DEMO_2_SCOPE.md`
-- Perimetro demo-3: `docs/DEMO_3_SCOPE.md`
+- Perimetro demo-2: il tag `archivio-demo-1-2-4`
+- Perimetro demo-3: `docs/GIOCO.md`
 - GDD direzione artistica: `Il_Palazzo_delle_Derivate_GDD_v1.1.md`, sezione 2.1 Direzione artistica

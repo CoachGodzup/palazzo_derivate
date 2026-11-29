@@ -1,9 +1,9 @@
 /**
- * Verifica locale della demo statica.
+ * Verifica di prova, usata quando il backend SymPy non c'è (per esempio online
+ * su GitHub Pages).
  *
- * Non è il motore simbolico del gioco vero: confronta la risposta con la
- * derivata attesa su un insieme di punti, accettando forme algebriche
- * equivalenti. Serve solo alla demo GitHub Pages, che non ha backend.
+ * Non è il motore simbolico: confronta la risposta con la derivata attesa su
+ * un insieme di punti, accettando forme algebriche equivalenti.
  */
 
 export type VerificationStatus =

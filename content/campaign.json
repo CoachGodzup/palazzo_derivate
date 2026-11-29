@@ -1,23 +1,35 @@
 {
-  "version": "demo-2.2",
-  "title": "Le Mille e Una Derivata · Campagna completa",
-  "subtitle": "Demo statica · 8 capitoli · 32 meccanismi · nessun backend",
-  "teacher": {
-    "secretRooms": false
-  },
-  "chapters": [
+  "version": "gioco-1",
+  "title": "Le Mille e Una Derivata",
+  "rooms": [
     {
       "id": "c0",
-      "number": "0",
-      "name": "La corte delle meridiane",
-      "theme": "Alba · significato della derivata e prime regole",
+      "number": 0,
+      "slug": "corte",
+      "name": "La Corte delle Meridiane",
+      "hour": "Alba",
+      "theme": "fiaba-solare",
+      "scene": "court",
       "intro": "All'alba entri nella corte delle meridiane. Il sole è sorto, ma l'ombra dello gnomone non si muove: il Visir ha fermato il tempo, e solo tu puoi rimetterlo in cammino.",
       "outro": "L'ombra riprende a camminare. Sulla soglia c'è una pagina strappata, firmata dall'apprendista: “la derivata di 5 è 5”. Tu ora sai che non è vero.",
-      "rooms": [
+      "copy": {
+        "eyebrow": "Capitolo 0 · Alba",
+        "welcomeTitle": "Quattro meccanismi,\nun solo risveglio.",
+        "welcomeCopy": "I primi tre meccanismi si risvegliano in qualunque ordine; la porta si apre per ultima.",
+        "enter": "Entra nella corte",
+        "completeState": "La corte ha ritrovato il suo tempo",
+        "completionEyebrow": "La corte torna a respirare",
+        "completionTitle": "La via è aperta.",
+        "admire": "Ammira la corte",
+        "resetToast": "La corte è tornata al suo silenzio iniziale.",
+        "exitUnlocked": "La porta delle meridiane ora si può aprire.",
+        "next": "Scendi nel cortile delle fontane"
+      },
+      "mechanisms": [
         {
           "id": "c0-r1",
           "name": "Lo gnomone",
-          "kind": "Meccanismo",
+          "kind": "gnomon",
           "icon": "✧",
           "functionDisplay": "x²",
           "functionSympy": "x^2",
@@ -27,7 +39,6 @@
           "rule": "Potenza",
           "difficulty": 1,
           "targetSeconds": 60,
-          "secret": false,
           "hints": [
             "La derivata misura quanto cambia f quando x cambia di poco.",
             "Per una potenza xⁿ la regola è n·xⁿ⁻¹.",
@@ -37,7 +48,7 @@
         {
           "id": "c0-r2",
           "name": "Il passo dell'ombra",
-          "kind": "Meccanismo",
+          "kind": "step",
           "icon": "↗",
           "functionDisplay": "4x + 1",
           "functionSympy": "4*x+1",
@@ -47,7 +58,6 @@
           "rule": "Pendenza costante",
           "difficulty": 1,
           "targetSeconds": 60,
-          "secret": false,
           "hints": [
             "La derivata di una retta è la sua pendenza.",
             "La pendenza di 4x + 1 è il coefficiente 4.",
@@ -57,7 +67,7 @@
         {
           "id": "c0-r3",
           "name": "Il sigillo solare",
-          "kind": "Meccanismo",
+          "kind": "sigil",
           "icon": "✦",
           "functionDisplay": "x² + 2x",
           "functionSympy": "x^2+2*x",
@@ -67,7 +77,6 @@
           "rule": "Potenze e somme",
           "difficulty": 2,
           "targetSeconds": 90,
-          "secret": false,
           "hints": [
             "Deriva x² e 2x separatamente, poi somma.",
             "La derivata di x² è 2x.",
@@ -77,17 +86,16 @@
         {
           "id": "c0-r4",
           "name": "La porta delle meridiane",
-          "kind": "Uscita",
+          "kind": "gate",
           "icon": "⌘",
           "functionDisplay": "3x² − 5x + 4",
           "functionSympy": "3*x^2-5*x+4",
           "functionLatex": "3x^{2}-5x+4",
           "derivativeSympy": "6*x-5",
-          "prompt": "La porta reca un polinomio. Ogni termine deve essere derivato: apri il passaggio verso il cortile delle fontane.",
+          "prompt": "La porta delle meridiane reca un polinomio. Ogni termine deve essere derivato per spalancare le ante.",
           "rule": "Potenze e somme",
           "difficulty": 2,
           "targetSeconds": 120,
-          "secret": false,
           "hints": [
             "Deriva un termine alla volta: la derivata di una somma è la somma delle derivate.",
             "Per 3x² moltiplica 3 per 2 e abbassa l'esponente; per −5x resta il coefficiente −5.",
@@ -98,7 +106,7 @@
         {
           "id": "c0-s1",
           "name": "Il margine della pergamena",
-          "kind": "Meccanismo segreto",
+          "kind": "secret",
           "icon": "❖",
           "functionDisplay": "x³ − 3x",
           "functionSympy": "x^3-3*x",
@@ -108,27 +116,43 @@
           "rule": "Potenze e somme",
           "difficulty": 1,
           "targetSeconds": 90,
-          "secret": true,
           "hints": [
             "Deriva separatamente x³ e −3x.",
             "La derivata di x³ è 3x²; quella di −3x è −3.",
             "La derivata di una costante è sempre zero."
-          ]
+          ],
+          "secret": true
         }
       ]
     },
     {
       "id": "c1",
-      "number": "1",
+      "number": 1,
+      "slug": "fontane",
       "name": "Il cortile delle fontane",
-      "theme": "Mattina · potenze, polinomi, radicali e potenze negative",
+      "hour": "Mattina",
+      "theme": "fiaba-solare",
+      "scene": "plain",
       "intro": "A metà mattina scendi nel cortile, dove i getti delle fontane sono congelati a metà volo. Accanto alla vasca c'è un'altra pagina dell'apprendista: “Per derivare 3x⁴ basta abbassare l'esponente: 3x³.”",
       "outro": "L'ultimo getto riprende a salire, e il suo mormorio ti accompagna verso la torre degli ingranaggi.",
-      "rooms": [
+      "copy": {
+        "eyebrow": "Capitolo 1 · Mattina",
+        "welcomeTitle": "Quattro getti,\nun solo cortile.",
+        "welcomeCopy": "I primi tre meccanismi si risvegliano in qualunque ordine; la grande fontana si riapre per ultima.",
+        "enter": "Entra nel cortile",
+        "completeState": "Le fontane hanno ritrovato il loro ritmo",
+        "completionEyebrow": "L'acqua torna a cantare",
+        "completionTitle": "I getti risalgono.",
+        "admire": "Ammira il cortile",
+        "resetToast": "Le fontane sono di nuovo ferme.",
+        "exitUnlocked": "La grande fontana ora si può riaprire.",
+        "next": "Sali alla torre degli ingranaggi"
+      },
+      "mechanisms": [
         {
           "id": "c1-r1",
           "name": "La fontana asciutta",
-          "kind": "Meccanismo",
+          "kind": "m1",
           "icon": "≈",
           "functionDisplay": "5x⁴ − 3x² + 7x − 2",
           "functionSympy": "5*x^4-3*x^2+7*x-2",
@@ -138,7 +162,6 @@
           "rule": "Potenze e somme",
           "difficulty": 1,
           "targetSeconds": 90,
-          "secret": false,
           "hints": [
             "Deriva termine per termine: 5x⁴, −3x², 7x e −2.",
             "Per ogni potenza moltiplica per l'esponente e abbassalo di uno.",
@@ -148,7 +171,7 @@
         {
           "id": "c1-r2",
           "name": "I canali ostruiti",
-          "kind": "Meccanismo",
+          "kind": "m2",
           "icon": "≋",
           "functionDisplay": "2x⁵ − 4x⁻² + 3",
           "functionSympy": "2*x^5-4*x^(-2)+3",
@@ -158,7 +181,6 @@
           "rule": "Potenze negative",
           "difficulty": 2,
           "targetSeconds": 120,
-          "secret": false,
           "hints": [
             "x⁻² è una potenza come le altre: porta −2 davanti al coefficiente.",
             "Derivando −4x⁻² ottieni −4·(−2)x⁻³, cioè 8x⁻³.",
@@ -168,7 +190,7 @@
         {
           "id": "c1-r3",
           "name": "Il pozzo delle radici",
-          "kind": "Meccanismo",
+          "kind": "m3",
           "icon": "√",
           "functionDisplay": "3√x + 2x^(3/2)",
           "functionSympy": "3*sqrt(x)+2*x^(3/2)",
@@ -178,7 +200,6 @@
           "rule": "Radicali",
           "difficulty": 2,
           "targetSeconds": 150,
-          "secret": false,
           "hints": [
             "Riscrivi √x come x^(1/2), così ogni addendo è una potenza.",
             "La derivata di x^(1/2) è (1/2)x^(−1/2), cioè 1/(2√x).",
@@ -188,7 +209,7 @@
         {
           "id": "c1-r4",
           "name": "La grande fontana",
-          "kind": "Uscita",
+          "kind": "m4",
           "icon": "✺",
           "functionDisplay": "2(x³ − 1) + 5√x − 4/x²",
           "functionSympy": "2*(x^3-1)+5*sqrt(x)-4/x^2",
@@ -198,7 +219,6 @@
           "rule": "Potenze, radicali e frazioni",
           "difficulty": 3,
           "targetSeconds": 210,
-          "secret": false,
           "hints": [
             "Il 2 davanti alla parentesi moltiplica la derivata di x³ − 1; scrivi √x come x^(1/2) e 4/x² come 4x⁻².",
             "Deriva i tre addendi separatamente, poi somma i risultati.",
@@ -209,7 +229,7 @@
         {
           "id": "c1-s1",
           "name": "La vasca nascosta",
-          "kind": "Meccanismo segreto",
+          "kind": "secret",
           "icon": "❖",
           "functionDisplay": "x⁻³ + 5x^(1/3)",
           "functionSympy": "x^(-3)+5*x^(1/3)",
@@ -219,27 +239,43 @@
           "rule": "Potenze negative e frazionarie",
           "difficulty": 3,
           "targetSeconds": 180,
-          "secret": true,
           "hints": [
             "Applica n·xⁿ⁻¹ anche a n = −3 e n = 1/3.",
             "Per x⁻³ ottieni −3x⁻⁴.",
             "Per 5x^(1/3) moltiplica 5 per 1/3 e abbassa l'esponente a −2/3."
-          ]
+          ],
+          "secret": true
         }
       ]
     },
     {
       "id": "c2",
-      "number": "2",
+      "number": 2,
+      "slug": "torre",
       "name": "La torre degli ingranaggi",
-      "theme": "Mezzogiorno · regola del prodotto",
+      "hour": "Mezzogiorno",
+      "theme": "officina",
+      "scene": "tower",
       "intro": "A mezzogiorno le ruote della torre sono ferme, e su una trovi un'altra pagina dell'apprendista: “Il moto di due ruote è il prodotto dei loro moti.” Non fidarti.",
       "outro": "Le ruote tornano a trascinarsi a vicenda, e una scala scende verso la sala del tesoro.",
-      "rooms": [
+      "copy": {
+        "eyebrow": "Capitolo 2 · Mezzogiorno",
+        "welcomeTitle": "Due ruote,\nun solo movimento.",
+        "welcomeCopy": "Qui ogni funzione è un prodotto. Il grande meccanismo si avvia per ultimo, dopo gli altri tre.",
+        "enter": "Entra nella torre",
+        "completeState": "La torre è di nuovo in moto",
+        "completionEyebrow": "La torre trema",
+        "completionTitle": "Gli ingranaggi girano.",
+        "admire": "Ammira la torre",
+        "resetToast": "La torre è di nuovo ferma.",
+        "exitUnlocked": "Il grande meccanismo ora si può avviare.",
+        "next": "Scendi nella sala del tesoro"
+      },
+      "mechanisms": [
         {
           "id": "c2-r1",
           "name": "La prima coppia",
-          "kind": "Meccanismo",
+          "kind": "pair",
           "icon": "⚙",
           "functionDisplay": "(x² + 3)(x³ − 1)",
           "functionSympy": "(x^2+3)*(x^3-1)",
@@ -249,7 +285,6 @@
           "rule": "Regola del prodotto",
           "difficulty": 2,
           "targetSeconds": 150,
-          "secret": false,
           "hints": [
             "Riconosci due funzioni moltiplicate: f = x² + 3 e g = x³ − 1.",
             "La regola è f′g + fg′: deriva un fattore alla volta.",
@@ -259,7 +294,7 @@
         {
           "id": "c2-r2",
           "name": "La ruota eccentrica",
-          "kind": "Meccanismo",
+          "kind": "eccentric",
           "icon": "⚙",
           "functionDisplay": "(2x³ − x)(x² + 4)",
           "functionSympy": "(2*x^3-x)*(x^2+4)",
@@ -269,7 +304,6 @@
           "rule": "Regola del prodotto",
           "difficulty": 2,
           "targetSeconds": 150,
-          "secret": false,
           "hints": [
             "Poni f = 2x³ − x e g = x² + 4.",
             "Calcola f′ = 6x² − 1 e g′ = 2x.",
@@ -279,7 +313,7 @@
         {
           "id": "c2-r3",
           "name": "La ruota e la radice",
-          "kind": "Meccanismo",
+          "kind": "root",
           "icon": "⚙",
           "functionDisplay": "(x² + 1)√x",
           "functionSympy": "(x^2+1)*sqrt(x)",
@@ -289,7 +323,6 @@
           "rule": "Prodotto e radicali",
           "difficulty": 3,
           "targetSeconds": 180,
-          "secret": false,
           "hints": [
             "Tratta √x come x^(1/2) se ti aiuta a derivare il secondo fattore.",
             "f′ = 2x e g′ = 1/(2√x).",
@@ -299,7 +332,7 @@
         {
           "id": "c2-r4",
           "name": "Il grande meccanismo",
-          "kind": "Uscita",
+          "kind": "great",
           "icon": "⚙",
           "functionDisplay": "(3x² − 2x + 1)(2x³ + 5x)",
           "functionSympy": "(3*x^2-2*x+1)*(2*x^3+5*x)",
@@ -309,7 +342,6 @@
           "rule": "Regola del prodotto",
           "difficulty": 3,
           "targetSeconds": 210,
-          "secret": false,
           "hints": [
             "Scegli f = 3x² − 2x + 1 e g = 2x³ + 5x.",
             "f′ = 6x − 2 e g′ = 6x² + 5.",
@@ -320,7 +352,7 @@
         {
           "id": "c2-s1",
           "name": "L'ingranaggio nascosto",
-          "kind": "Meccanismo segreto",
+          "kind": "secret",
           "icon": "❖",
           "functionDisplay": "(x² + 2x)(3x − 1)",
           "functionSympy": "(x^2+2*x)*(3*x-1)",
@@ -330,27 +362,43 @@
           "rule": "Regola del prodotto",
           "difficulty": 2,
           "targetSeconds": 150,
-          "secret": true,
           "hints": [
             "Poni f = x² + 2x e g = 3x − 1.",
             "f′ = 2x + 2 e g′ = 3.",
             "Somma (2x + 2)(3x − 1) e 3(x² + 2x)."
-          ]
+          ],
+          "secret": true
         }
       ]
     },
     {
       "id": "c3",
-      "number": "3",
+      "number": 3,
+      "slug": "tesoro",
       "name": "La sala del tesoro dei quaranta ladroni",
-      "theme": "Primo pomeriggio · regola del quoziente",
+      "hour": "Primo pomeriggio",
+      "theme": "officina",
+      "scene": "plain",
       "intro": "Nel primo pomeriggio scendi sotto il palazzo, dove il bottino dei quaranta ladroni è sigillato nella roccia. Fra le monete c'è un'altra pagina: “Per sapere come cambia la parte di ciascuno, dividi come cambia il bottino per come cambiano i ladroni.”",
       "outro": "Apriti sesamo: la roccia si apre, e la scala risale verso il bazar mentre il sole cala.",
-      "rooms": [
+      "copy": {
+        "eyebrow": "Capitolo 3 · Primo pomeriggio",
+        "welcomeTitle": "Un bottino,\nquaranta ladroni.",
+        "welcomeCopy": "Qui ogni funzione è un quoziente. «Apriti sesamo» si pronuncia per ultimo, dopo gli altri tre forzieri.",
+        "enter": "Entra nella sala",
+        "completeState": "Il tesoro è di nuovo diviso",
+        "completionEyebrow": "La roccia si muove",
+        "completionTitle": "Apriti sesamo.",
+        "admire": "Ammira il tesoro",
+        "resetToast": "Il tesoro è di nuovo sigillato.",
+        "exitUnlocked": "Ora puoi pronunciare «Apriti sesamo».",
+        "next": "Risali al bazar degli alchimisti"
+      },
+      "mechanisms": [
         {
           "id": "c3-r1",
           "name": "Il primo forziere",
-          "kind": "Meccanismo",
+          "kind": "m1",
           "icon": "▣",
           "functionDisplay": "(x² + 3)/(x + 1)",
           "functionSympy": "(x^2+3)/(x+1)",
@@ -360,7 +408,6 @@
           "rule": "Regola del quoziente",
           "difficulty": 2,
           "targetSeconds": 150,
-          "secret": false,
           "hints": [
             "Poni f = x² + 3 e g = x + 1.",
             "La regola è (f′g − fg′)/g².",
@@ -370,7 +417,7 @@
         {
           "id": "c3-r2",
           "name": "La bilancia del cambiavalute",
-          "kind": "Meccanismo",
+          "kind": "m2",
           "icon": "⚖",
           "functionDisplay": "(2x³ − 1)/(3x² + 2)",
           "functionSympy": "(2*x^3-1)/(3*x^2+2)",
@@ -380,7 +427,6 @@
           "rule": "Regola del quoziente",
           "difficulty": 2,
           "targetSeconds": 180,
-          "secret": false,
           "hints": [
             "Numeratore f = 2x³ − 1, denominatore g = 3x² + 2.",
             "f′ = 6x² e g′ = 6x.",
@@ -390,7 +436,7 @@
         {
           "id": "c3-r3",
           "name": "Lo scrigno delle radici",
-          "kind": "Meccanismo",
+          "kind": "m3",
           "icon": "▣",
           "functionDisplay": "√x/(x² + 1)",
           "functionSympy": "sqrt(x)/(x^2+1)",
@@ -400,7 +446,6 @@
           "rule": "Quoziente e radicali",
           "difficulty": 3,
           "targetSeconds": 210,
-          "secret": false,
           "hints": [
             "Deriva √x come x^(1/2): ottieni 1/(2√x).",
             "Il denominatore è x² + 1, con derivata 2x.",
@@ -410,7 +455,7 @@
         {
           "id": "c3-r4",
           "name": "Apriti sesamo",
-          "kind": "Uscita",
+          "kind": "m4",
           "icon": "⌘",
           "functionDisplay": "(x³ − 2x + 1)/(x² + 3x + 2)",
           "functionSympy": "(x^3-2*x+1)/(x^2+3*x+2)",
@@ -420,7 +465,6 @@
           "rule": "Regola del quoziente",
           "difficulty": 3,
           "targetSeconds": 240,
-          "secret": false,
           "hints": [
             "f = x³ − 2x + 1, quindi f′ = 3x² − 2.",
             "g = x² + 3x + 2, quindi g′ = 2x + 3.",
@@ -431,7 +475,7 @@
         {
           "id": "c3-s1",
           "name": "Il forziere senza fondo",
-          "kind": "Meccanismo segreto",
+          "kind": "secret",
           "icon": "❖",
           "functionDisplay": "(x + 1)/(x² + 1)",
           "functionSympy": "(x+1)/(x^2+1)",
@@ -441,27 +485,43 @@
           "rule": "Regola del quoziente",
           "difficulty": 2,
           "targetSeconds": 150,
-          "secret": true,
           "hints": [
             "f = x + 1 e g = x² + 1.",
             "f′ = 1 e g′ = 2x.",
             "Il numeratore è 1·(x² + 1) − (x + 1)·2x."
-          ]
+          ],
+          "secret": true
         }
       ]
     },
     {
       "id": "c4",
-      "number": "4",
+      "number": 4,
+      "slug": "bazar",
       "name": "Il bazar degli alchimisti",
-      "theme": "Tramonto · esponenziali e logaritmi",
+      "hour": "Tramonto",
+      "theme": "tramonto",
+      "scene": "plain",
       "intro": "Al tramonto il bazar è silenzioso: le pozioni non fermentano e non svaniscono più. Su un banco c'è un'altra pagina: “eˣ è una potenza come le altre: (eˣ)′ = x·eˣ⁻¹.”",
       "outro": "L'ultima ampolla torna limpida, e sopra l'osservatorio si accendono le prime stelle.",
-      "rooms": [
+      "copy": {
+        "eyebrow": "Capitolo 4 · Tramonto",
+        "welcomeTitle": "Pozioni che crescono,\npozioni che svaniscono.",
+        "welcomeCopy": "I primi tre meccanismi si risvegliano in qualunque ordine; il composto proibito si prepara per ultimo.",
+        "enter": "Entra nel bazar",
+        "completeState": "Le ampolle sono tornate vive",
+        "completionEyebrow": "Il bazar ribolle",
+        "completionTitle": "L'ultima ampolla è limpida.",
+        "admire": "Ammira il bazar",
+        "resetToast": "Le pozioni sono di nuovo ferme.",
+        "exitUnlocked": "Il composto proibito ora si può preparare.",
+        "next": "Sali all'osservatorio celeste"
+      },
+      "mechanisms": [
         {
           "id": "c4-r1",
           "name": "L'ampolla che fermenta",
-          "kind": "Meccanismo",
+          "kind": "m1",
           "icon": "⚗",
           "functionDisplay": "4eˣ − 3 ln x",
           "functionSympy": "4*exp(x)-3*ln(x)",
@@ -471,7 +531,6 @@
           "rule": "Esponenziali e logaritmi",
           "difficulty": 1,
           "targetSeconds": 90,
-          "secret": false,
           "hints": [
             "La derivata di una differenza è la differenza delle derivate: lavora su un termine alla volta.",
             "La derivata di eˣ è eˣ; quella di ln x è 1/x.",
@@ -481,7 +540,7 @@
         {
           "id": "c4-r2",
           "name": "Il distillatore",
-          "kind": "Meccanismo",
+          "kind": "m2",
           "icon": "⚗",
           "functionDisplay": "x² eˣ",
           "functionSympy": "x^2*exp(x)",
@@ -491,7 +550,6 @@
           "rule": "Prodotto ed esponenziali",
           "difficulty": 2,
           "targetSeconds": 150,
-          "secret": false,
           "hints": [
             "Riconosci due funzioni moltiplicate: f = x² e g = eˣ.",
             "f′ = 2x, mentre g′ = eˣ.",
@@ -501,7 +559,7 @@
         {
           "id": "c4-r3",
           "name": "L'essenza che svanisce",
-          "kind": "Meccanismo",
+          "kind": "m3",
           "icon": "⚗",
           "functionDisplay": "ln x / x",
           "functionSympy": "ln(x)/x",
@@ -511,7 +569,6 @@
           "rule": "Quoziente e logaritmi",
           "difficulty": 2,
           "targetSeconds": 180,
-          "secret": false,
           "hints": [
             "Poni f = ln x e g = x.",
             "f′ = 1/x e g′ = 1.",
@@ -521,7 +578,7 @@
         {
           "id": "c4-r4",
           "name": "Il composto proibito",
-          "kind": "Uscita",
+          "kind": "m4",
           "icon": "⚗",
           "functionDisplay": "(eˣ + 1)/(eˣ − 1)",
           "functionSympy": "(exp(x)+1)/(exp(x)-1)",
@@ -531,7 +588,6 @@
           "rule": "Quoziente ed esponenziali",
           "difficulty": 3,
           "targetSeconds": 240,
-          "secret": false,
           "hints": [
             "f = eˣ + 1 e g = eˣ − 1 hanno entrambi derivata eˣ.",
             "Il numeratore è eˣ(eˣ − 1) − eˣ(eˣ + 1).",
@@ -542,7 +598,7 @@
         {
           "id": "c4-s1",
           "name": "Il registro dello speziale",
-          "kind": "Meccanismo segreto",
+          "kind": "secret",
           "icon": "❖",
           "functionDisplay": "x ln x − x",
           "functionSympy": "x*ln(x)-x",
@@ -552,27 +608,43 @@
           "rule": "Prodotto e logaritmi",
           "difficulty": 2,
           "targetSeconds": 150,
-          "secret": true,
           "hints": [
             "Il primo termine è un prodotto: x per ln x.",
             "La sua derivata è 1·ln x + x·(1/x).",
             "Non dimenticare di sottrarre la derivata di x, cioè 1."
-          ]
+          ],
+          "secret": true
         }
       ]
     },
     {
       "id": "c5",
-      "number": "5",
+      "number": 5,
+      "slug": "osservatorio",
       "name": "L'osservatorio celeste",
-      "theme": "Notte · funzioni trigonometriche",
+      "hour": "Notte",
+      "theme": "notte",
+      "scene": "plain",
       "intro": "È notte, e in cima alla torre gli astri sono fermi nel cielo. Sul cannocchiale qualcuno ha lasciato un'altra pagina: “Il coseno si deriva nel seno: (cos x)′ = sin x.”",
       "outro": "Le sfere riprendono a girare, e una porta d'argento si apre sul palazzo degli specchi.",
-      "rooms": [
+      "copy": {
+        "eyebrow": "Capitolo 5 · Notte",
+        "welcomeTitle": "Astri fermi,\nun cielo da riavviare.",
+        "welcomeCopy": "I primi tre meccanismi si risvegliano in qualunque ordine; il cannocchiale si punta per ultimo.",
+        "enter": "Entra nell'osservatorio",
+        "completeState": "Gli astri hanno ripreso il loro giro",
+        "completionEyebrow": "Il cielo si muove",
+        "completionTitle": "Le sfere girano.",
+        "admire": "Ammira il cielo",
+        "resetToast": "Gli astri sono di nuovo fermi.",
+        "exitUnlocked": "Il cannocchiale ora si può puntare.",
+        "next": "Entra nel palazzo degli specchi"
+      },
+      "mechanisms": [
         {
           "id": "c5-r1",
           "name": "La volta stellata",
-          "kind": "Meccanismo",
+          "kind": "m1",
           "icon": "✶",
           "functionDisplay": "2 cos x − 4 sin x",
           "functionSympy": "2*cos(x)-4*sin(x)",
@@ -582,7 +654,6 @@
           "rule": "Seno e coseno",
           "difficulty": 1,
           "targetSeconds": 90,
-          "secret": false,
           "hints": [
             "Deriva un termine alla volta, tenendo i coefficienti.",
             "La derivata di cos x è −sin x.",
@@ -592,7 +663,7 @@
         {
           "id": "c5-r2",
           "name": "Il planetario",
-          "kind": "Meccanismo",
+          "kind": "m2",
           "icon": "✶",
           "functionDisplay": "x² sin x",
           "functionSympy": "x^2*sin(x)",
@@ -602,13 +673,12 @@
           "rule": "Prodotto e trigonometria",
           "difficulty": 2,
           "targetSeconds": 150,
-          "secret": false,
           "hints": ["Poni f = x² e g = sin x.", "f′ = 2x e g′ = cos x.", "La derivata è f′g + fg′."]
         },
         {
           "id": "c5-r3",
           "name": "Il moto degli astri",
-          "kind": "Meccanismo",
+          "kind": "m3",
           "icon": "✶",
           "functionDisplay": "eˣ cos x",
           "functionSympy": "exp(x)*cos(x)",
@@ -618,7 +688,6 @@
           "rule": "Prodotto, esponenziali e trigonometria",
           "difficulty": 2,
           "targetSeconds": 150,
-          "secret": false,
           "hints": [
             "Poni f = eˣ e g = cos x.",
             "f′ = eˣ e g′ = −sin x.",
@@ -628,7 +697,7 @@
         {
           "id": "c5-r4",
           "name": "Il cannocchiale",
-          "kind": "Uscita",
+          "kind": "m4",
           "icon": "⌘",
           "functionDisplay": "sin x / cos x",
           "functionSympy": "sin(x)/cos(x)",
@@ -638,7 +707,6 @@
           "rule": "Quoziente e trigonometria",
           "difficulty": 3,
           "targetSeconds": 210,
-          "secret": false,
           "hints": [
             "Poni f = sin x e g = cos x.",
             "Il numeratore è f′g − fg′ = cos²x − sin x·(−sin x).",
@@ -649,7 +717,7 @@
         {
           "id": "c5-s1",
           "name": "La doppia orbita",
-          "kind": "Meccanismo segreto",
+          "kind": "secret",
           "icon": "❖",
           "functionDisplay": "sin x · cos x",
           "functionSympy": "sin(x)*cos(x)",
@@ -659,27 +727,43 @@
           "rule": "Prodotto e trigonometria",
           "difficulty": 2,
           "targetSeconds": 150,
-          "secret": true,
           "hints": [
             "Poni f = sin x e g = cos x.",
             "f′ = cos x e g′ = −sin x.",
             "Sommando f′g e fg′ ottieni una differenza di quadrati."
-          ]
+          ],
+          "secret": true
         }
       ]
     },
     {
       "id": "c6",
-      "number": "6",
+      "number": 6,
+      "slug": "specchi",
       "name": "Il palazzo degli specchi",
-      "theme": "Notte fonda · regola della catena e composizioni",
+      "hour": "Notte fonda",
+      "theme": "notte",
+      "scene": "plain",
       "intro": "A notte fonda entri fra gli specchi, dove ogni riflesso ne contiene un altro e nessuno si muove. Su una cornice c'è l'ultima pagina scritta: “Lo specchio si deriva, il riflesso no: (sin 2x)′ = cos 2x.”",
       "outro": "Gli specchi si allineano e mostrano una stanza che prima non c'era: la Camera del Tempo.",
-      "rooms": [
+      "copy": {
+        "eyebrow": "Capitolo 6 · Notte fonda",
+        "welcomeTitle": "Un riflesso\ndentro un riflesso.",
+        "welcomeCopy": "I primi tre specchi si allineano in qualunque ordine; la sala degli echi risponde per ultima.",
+        "enter": "Entra fra gli specchi",
+        "completeState": "Gli specchi sono di nuovo allineati",
+        "completionEyebrow": "I riflessi si muovono",
+        "completionTitle": "Gli specchi si allineano.",
+        "admire": "Ammira gli specchi",
+        "resetToast": "Gli specchi sono di nuovo immobili.",
+        "exitUnlocked": "La sala degli echi ora risponde.",
+        "next": "Entra nella Camera del Tempo"
+      },
+      "mechanisms": [
         {
           "id": "c6-r1",
           "name": "Lo specchio a cinque facce",
-          "kind": "Meccanismo",
+          "kind": "m1",
           "icon": "◫",
           "functionDisplay": "(3x² + 1)⁵",
           "functionSympy": "(3*x^2+1)^5",
@@ -689,7 +773,6 @@
           "rule": "Regola della catena",
           "difficulty": 2,
           "targetSeconds": 180,
-          "secret": false,
           "hints": [
             "Pensa alla funzione come [g(x)]⁵ con g(x) = 3x² + 1.",
             "La derivata è 5[g(x)]⁴ · g′(x).",
@@ -699,7 +782,7 @@
         {
           "id": "c6-r2",
           "name": "Lo specchio infranto",
-          "kind": "Meccanismo",
+          "kind": "m2",
           "icon": "◫",
           "functionDisplay": "√(4x³ − 2x + 1)",
           "functionSympy": "sqrt(4*x^3-2*x+1)",
@@ -709,7 +792,6 @@
           "rule": "Catena e radicali",
           "difficulty": 2,
           "targetSeconds": 180,
-          "secret": false,
           "hints": [
             "Scrivi la radice come potenza 1/2.",
             "La derivata esterna porta un fattore 1/(2√g).",
@@ -719,7 +801,7 @@
         {
           "id": "c6-r3",
           "name": "La galleria dei suoni",
-          "kind": "Meccanismo",
+          "kind": "m3",
           "icon": "◫",
           "functionDisplay": "sin(2x² + 3x)",
           "functionSympy": "sin(2*x^2+3*x)",
@@ -729,7 +811,6 @@
           "rule": "Catena e trigonometria",
           "difficulty": 2,
           "targetSeconds": 180,
-          "secret": false,
           "hints": [
             "La derivata di sin u è cos u · u′.",
             "Qui u = 2x² + 3x, quindi u′ = 4x + 3.",
@@ -739,7 +820,7 @@
         {
           "id": "c6-r4",
           "name": "La sala degli echi",
-          "kind": "Uscita",
+          "kind": "m4",
           "icon": "◫",
           "functionDisplay": "3e^(2x) − ln(x² + 1)",
           "functionSympy": "3*exp(2*x)-ln(x^2+1)",
@@ -749,7 +830,6 @@
           "rule": "Catena, esponenziali e logaritmi",
           "difficulty": 3,
           "targetSeconds": 210,
-          "secret": false,
           "hints": [
             "Deriva separatamente 3e^(2x) e ln(x² + 1): in entrambi c'è una funzione interna.",
             "La derivata di e^u è e^u·u′, con u = 2x.",
@@ -760,7 +840,7 @@
         {
           "id": "c6-s1",
           "name": "Lo specchio senza riflesso",
-          "kind": "Meccanismo segreto",
+          "kind": "secret",
           "icon": "❖",
           "functionDisplay": "e^(x² + 1) cos(3x)",
           "functionSympy": "exp(x^2+1)*cos(3*x)",
@@ -770,27 +850,42 @@
           "rule": "Prodotto e catena",
           "difficulty": 3,
           "targetSeconds": 240,
-          "secret": true,
           "hints": [
             "Poni f = e^(x² + 1) e g = cos(3x).",
             "f′ = e^(x² + 1) · 2x e g′ = −3 sin(3x).",
             "Raccogli e^(x² + 1) nella somma f′g + fg′."
-          ]
+          ],
+          "secret": true
         }
       ]
     },
     {
       "id": "c7",
-      "number": "7",
+      "number": 7,
+      "slug": "camera",
       "name": "La Camera del Tempo",
-      "theme": "Fuori dal tempo · combinazioni di regole e prova finale",
+      "hour": "Fuori dal tempo",
+      "theme": "notte",
+      "scene": "plain",
       "intro": "Fuori dal tempo ti aspetta un vecchio con un quaderno in mano, e riconosci la grafia di tutte le pagine. È il Visir, il primo apprendista del Maestro, e l'ultima pagina del suo quaderno è bianca.",
       "outro": "La clessidra si riempie, il Visir torna a invecchiare e fuori dal palazzo del sultano spunta l'alba. E ora, apprendista, che cosa scriverai sulla pagina bianca?",
-      "rooms": [
+      "copy": {
+        "eyebrow": "Capitolo 7 · Fuori dal tempo",
+        "welcomeTitle": "L'ultimo sigillo\ndel quaderno.",
+        "welcomeCopy": "I primi tre meccanismi si risvegliano in qualunque ordine; l'enigma finale si apre per ultimo.",
+        "enter": "Entra nella Camera",
+        "completeState": "Il tempo scorre di nuovo",
+        "completionEyebrow": "La clessidra è piena",
+        "completionTitle": "Il tempo riparte.",
+        "admire": "Ammira la Camera",
+        "resetToast": "La Camera è di nuovo fuori dal tempo.",
+        "exitUnlocked": "L'enigma finale ora si può affrontare."
+      },
+      "mechanisms": [
         {
           "id": "c7-r1",
           "name": "Il primo ingranaggio del tempo",
-          "kind": "Meccanismo",
+          "kind": "m1",
           "icon": "⏳",
           "functionDisplay": "x² e^(−x)",
           "functionSympy": "x^2*exp(-x)",
@@ -800,7 +895,6 @@
           "rule": "Prodotto e catena",
           "difficulty": 3,
           "targetSeconds": 180,
-          "secret": false,
           "hints": [
             "Poni f = x² e g = e⁻ˣ.",
             "f′ = 2x e g′ = −e⁻ˣ.",
@@ -810,7 +904,7 @@
         {
           "id": "c7-r2",
           "name": "La clessidra",
-          "kind": "Meccanismo",
+          "kind": "m2",
           "icon": "⏳",
           "functionDisplay": "ln(x² + 1) / x",
           "functionSympy": "ln(x^2+1)/x",
@@ -820,7 +914,6 @@
           "rule": "Quoziente e catena",
           "difficulty": 3,
           "targetSeconds": 240,
-          "secret": false,
           "hints": [
             "Poni f = ln(x² + 1) e g = x.",
             "Per f serve la catena: f′ = 2x/(x² + 1).",
@@ -830,7 +923,7 @@
         {
           "id": "c7-r3",
           "name": "L'orbita spezzata",
-          "kind": "Meccanismo",
+          "kind": "m3",
           "icon": "⏳",
           "functionDisplay": "cos²(x³ − 2x)",
           "functionSympy": "cos(x^3-2*x)^2",
@@ -840,7 +933,6 @@
           "rule": "Catena su più livelli",
           "difficulty": 3,
           "targetSeconds": 240,
-          "secret": false,
           "hints": [
             "Parti dall'esterno: la derivata di u² è 2u·u′, con u = cos(x³ − 2x).",
             "Per u′ serve ancora la catena: la derivata di cos v è −sin v·v′.",
@@ -850,7 +942,7 @@
         {
           "id": "c7-r4",
           "name": "L'enigma finale",
-          "kind": "Uscita",
+          "kind": "m4",
           "icon": "✦",
           "functionDisplay": "[(x² + 1)³ · sin(2x)] / eˣ",
           "functionSympy": "((x^2+1)^3*sin(2*x))/exp(x)",
@@ -860,7 +952,6 @@
           "rule": "Tutte le regole",
           "difficulty": 3,
           "targetSeconds": 300,
-          "secret": false,
           "hints": [
             "Considera il quoziente tra (x² + 1)³ sin(2x) e eˣ.",
             "Deriva prima il prodotto al numeratore: servono catena e regola del prodotto.",
@@ -871,7 +962,7 @@
         {
           "id": "c7-s1",
           "name": "La camera oltre il tempo",
-          "kind": "Meccanismo segreto",
+          "kind": "secret",
           "icon": "❖",
           "functionDisplay": "e^(sin(x²))",
           "functionSympy": "exp(sin(x^2))",
@@ -881,12 +972,12 @@
           "rule": "Catena su più livelli",
           "difficulty": 3,
           "targetSeconds": 180,
-          "secret": true,
           "hints": [
             "Individua i tre livelli: esponenziale, seno e quadrato.",
             "La derivata di e^u è e^u·u′, con u = sin(x²).",
             "u′ = cos(x²)·2x."
-          ]
+          ],
+          "secret": true
         }
       ]
     }

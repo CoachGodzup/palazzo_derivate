@@ -1,32 +1,76 @@
 import { describe, expect, it } from "vitest";
-import campaign from "../demo-2/campaign.json";
-import { equivalentExpressions, verifyDerivative } from "../demo-2/verify";
+import { readFileSync } from "node:fs";
+import campaign from "../content/campaign.json";
+import { PLAIN_KINDS } from "../game/plain";
+import { equivalentExpressions, verifyDerivative } from "../game/verify";
 
-const rooms = campaign.chapters.flatMap((chapter) => chapter.rooms);
+interface Mechanism {
+  id: string;
+  kind: string;
+  functionSympy: string;
+  derivativeSympy: string;
+  exit?: boolean;
+  secret?: boolean;
+}
 
-describe("demo 2 · contenuti", () => {
+const chapters = campaign.rooms;
+const mechanismsOf = (index: number): Mechanism[] => chapters[index].mechanisms;
+const all = chapters.flatMap((_, index) => mechanismsOf(index));
+
+describe("contenuti della campagna", () => {
   it("contiene otto capitoli con quattro meccanismi principali e uno segreto", () => {
-    expect(campaign.chapters).toHaveLength(8);
-    for (const chapter of campaign.chapters) {
+    expect(chapters).toHaveLength(8);
+    chapters.forEach((chapter, index) => {
       expect(
-        chapter.rooms.map((room) => room.secret),
+        mechanismsOf(index).map((m) => m.secret === true),
         chapter.name,
       ).toEqual([false, false, false, false, true]);
-    }
+    });
   });
 
   it("ha come uscita soltanto il quarto meccanismo di ogni capitolo", () => {
-    for (const chapter of campaign.chapters) {
+    chapters.forEach((chapter, index) => {
       expect(
-        chapter.rooms.map((room) => "exit" in room && room.exit),
+        mechanismsOf(index).map((m) => m.exit === true),
         chapter.name,
       ).toEqual([false, false, false, true, false]);
+    });
+  });
+
+  it("numera i capitoli in ordine, con indirizzi e testi propri", () => {
+    expect(chapters.map((chapter) => chapter.number)).toEqual([0, 1, 2, 3, 4, 5, 6, 7]);
+    expect(new Set(chapters.map((chapter) => chapter.slug)).size).toBe(8);
+    for (const chapter of chapters) {
+      expect(chapter.intro, chapter.name).not.toMatch(/^Racconta|«/);
+      expect(chapter.outro, chapter.name).not.toMatch(/^Racconta|«/);
     }
+    // Solo l'ultimo capitolo non ha un pulsante verso il successivo.
+    expect(chapters.map((chapter) => "next" in chapter.copy)).toEqual([
+      ...Array<boolean>(7).fill(true),
+      false,
+    ]);
+  });
+
+  it("dà a ogni scena i tipi di meccanismo che sa disegnare", () => {
+    const kinds: Record<string, string[]> = {
+      court: ["gnomon", "step", "sigil", "gate"],
+      tower: ["pair", "eccentric", "root", "great"],
+      plain: PLAIN_KINDS,
+    };
+    chapters.forEach((chapter, index) => {
+      const main = mechanismsOf(index).filter((m) => !m.secret);
+      expect(
+        main.map((m) => m.kind),
+        chapter.name,
+      ).toEqual(kinds[chapter.scene]);
+    });
   });
 
   it("introduce le funzioni nuove prima della regola della catena", () => {
     const functions = (index: number): string =>
-      campaign.chapters[index].rooms.map((room) => room.functionSympy).join(" ");
+      mechanismsOf(index)
+        .map((m) => m.functionSympy)
+        .join(" ");
     for (const index of [0, 1, 2, 3]) {
       expect(functions(index)).not.toMatch(/exp|ln|sin|cos/);
     }
@@ -39,27 +83,33 @@ describe("demo 2 · contenuti", () => {
     }
   });
 
-  it("tiene i meccanismi segreti nei contenuti ma disattivati dal docente", () => {
-    expect(campaign.teacher.secretRooms).toBe(false);
-    expect(new Set(rooms.map((room) => room.id)).size).toBe(rooms.length);
+  it("ha identificativi unici", () => {
+    expect(new Set(all.map((m) => m.id)).size).toBe(all.length);
   });
 
   it("accetta la derivata attesa di ogni meccanismo", () => {
-    for (const room of rooms) {
-      const result = verifyDerivative(room.derivativeSympy, room.derivativeSympy);
-      expect(result.status, room.id).toBe("correct");
+    for (const mechanism of all) {
+      const result = verifyDerivative(mechanism.derivativeSympy, mechanism.derivativeSympy);
+      expect(result.status, mechanism.id).toBe("correct");
     }
   });
 
   it("non accetta la funzione di partenza come sua derivata", () => {
-    for (const room of rooms) {
-      const result = verifyDerivative(room.functionSympy, room.derivativeSympy);
-      expect(result.status, room.id).toBe("incorrect");
+    for (const mechanism of all) {
+      const result = verifyDerivative(mechanism.functionSympy, mechanism.derivativeSympy);
+      expect(result.status, mechanism.id).toBe("incorrect");
+    }
+  });
+
+  it("reindirizza al gioco gli indirizzi delle vecchie demo", () => {
+    for (const demo of ["demo-2", "demo-3", "demo-4"]) {
+      const html = readFileSync(`game/public/${demo}/index.html`, "utf8");
+      expect(html).toContain('http-equiv="refresh" content="0; url=../"');
     }
   });
 });
 
-describe("demo 2 · verifica locale", () => {
+describe("verifica di prova", () => {
   it("accetta forme equivalenti non semplificate", () => {
     expect(equivalentExpressions("6*x-5", "3*2*x-5")).toBe(true);
     expect(equivalentExpressions("9*x^2+6*x-2", "6*x*(x+1)+3*x^2-2")).toBe(true);

@@ -1,6 +1,6 @@
 ---
 name: palazzo-demo
-description: Use when implementing, debugging or reviewing Le Mille e Una Derivata, demo-1, Phaser rooms, MathLive answers, SymPy verification, puzzle JSON or local game progress.
+description: Use when implementing, debugging or reviewing Le Mille e Una Derivata, the game in `game/` (eight chapters), MathLive answers, SymPy verification, puzzle JSON or local game progress.
 ---
 
 # Le Mille e Una Derivata — Demo workflow
@@ -9,9 +9,9 @@ Use this skill for gameplay and math changes in this repository.
 
 ## Before editing
 
-1. Read `AGENTS.md` and `docs/DEMO_SCOPE.md`.
-2. Check the current contract in `client/types.ts` and `server/app/schemas.py`.
-3. Keep the three services separate: Phaser renders and animates; HTML/MathLive collects input; FastAPI/SymPy validates.
+1. Read `AGENTS.md` and `docs/GIOCO.md`.
+2. Check the current contract in `game/main.ts` and `server/app/schemas.py`.
+3. Keep the three services separate: the scenes in `game/` render and animate; HTML/MathLive collects input; FastAPI/SymPy validates (the local `game/verify.ts` is only a fallback when there is no backend).
 4. Treat `content/demo.json` as the only source of puzzle content. Do not duplicate formulas or expected answers in the client.
 
 ## Implementing a puzzle or mechanism
@@ -45,4 +45,4 @@ Run `npm run build` and `npm run test:local` before reporting completion locally
 
 ## Finish
 
-Report what is playable, test results, startup URL and any remaining limitations. Do not claim the campaign, accounts, teacher dashboard or server persistence are implemented in demo-1.
+Report what is playable, test results, startup URL and any remaining limitations. Do not claim the teacher panel, accounts, online backend or server persistence are implemented: today the game runs SymPy only locally (`npm run dev`) and uses the local check online.

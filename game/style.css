@@ -1184,3 +1184,85 @@ kbd {
     opacity: 0.18;
   }
 }
+
+/* --- Schermata semplice (capitoli senza stanza disegnata) ----------------- */
+
+.plain-glow {
+  fill: #ffd23f;
+  opacity: 0.55;
+}
+
+.plain-glyph {
+  fill: var(--theme-ink);
+  font-family: var(--theme-font);
+  font-size: 92px;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.plain-icon {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  color: var(--theme-ink);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* --- Mappa del palazzo ---------------------------------------------------- */
+
+.map-list {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.map-list a,
+.map-list .map-static {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 10px;
+  align-items: center;
+  min-height: 48px;
+  padding: 6px 12px;
+  border: 3px solid var(--theme-ink);
+  border-radius: 14px;
+  background: var(--theme-paper-light);
+  color: var(--theme-ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.map-list a:hover,
+.map-list a:focus-visible {
+  background: var(--theme-paper);
+}
+
+.map-list .map-mark {
+  grid-row: 1 / 3;
+  color: var(--theme-accent);
+  font-size: 20px;
+  text-align: center;
+}
+
+.map-list small {
+  color: var(--theme-ink-soft);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.map-item.is-current .map-static {
+  border-color: var(--theme-accent);
+  background: var(--theme-paper);
+}
+
+.map-item:not(.is-current) .map-static {
+  opacity: 0.6;
+}

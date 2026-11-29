@@ -1,7 +1,8 @@
 import "mathlive";
 import type { MathfieldElement } from "mathlive";
-import roomData from "./rooms.json";
-import { demoKeyboardLayouts } from "./keyboard";
+import campaign from "../content/campaign.json";
+import { keyboardLayouts } from "./keyboard";
+import { plainScene } from "./plain";
 import { COURT, frameScene, mountScene, type MechanismKind, type SceneDefinition } from "./scene";
 import { TOWER } from "./tower";
 import { verifyDerivative, type VerificationStatus } from "./verify";
@@ -22,6 +23,8 @@ interface Mechanism {
   targetSeconds: number;
   /** Il meccanismo d'uscita si sblocca dopo tutti gli altri. */
   exit?: boolean;
+  /** Meccanismo segreto: nei contenuti, ma il gioco non lo mostra ancora. */
+  secret?: boolean;
   hints: string[];
 }
 
@@ -36,32 +39,29 @@ interface RoomCopy {
   admire: string;
   resetToast: string;
   exitUnlocked: string;
-}
-
-interface RoomLink {
-  room: string;
-  label: string;
+  /** Pulsante verso il capitolo successivo; manca nell'ultimo. */
+  next?: string;
 }
 
 interface Room {
   id: string;
+  number: number;
   /** Valore di `?stanza=` nell'indirizzo. */
   slug: string;
   name: string;
+  hour: string;
   theme: string;
+  /** `court`, `tower` oppure `plain` per la schermata semplice. */
   scene: string;
   intro: string;
   outro: string;
   copy: RoomCopy;
-  previous?: RoomLink;
-  next?: RoomLink;
   mechanisms: Mechanism[];
 }
 
-interface RoomData {
+interface Campaign {
   version: string;
   title: string;
-  subtitle: string;
   rooms: Room[];
 }
 
@@ -82,22 +82,33 @@ interface DemoState {
 
 const SCENES: Record<string, SceneDefinition> = { court: COURT, tower: TOWER };
 
-const data = roomData as RoomData;
+const data = campaign as Campaign;
 
+const mainMechanisms = (target: Room): Mechanism[] => target.mechanisms.filter((m) => !m.secret);
+const storageKey = (target: Room): string => `palazzo-derivate:gioco:${target.slug}`;
+
+/**
+ * Senza `?stanza=` il gioco riprende dal primo capitolo non ancora completato.
+ * Con `?stanza=` apre quel capitolo anche se è chiuso: serve a rivedere le
+ * stanze una alla volta finché non c'è il pannello insegnante.
+ */
 function selectRoom(): Room {
   const slug = new URLSearchParams(window.location.search).get("stanza");
-  const found = data.rooms.find((candidate) => candidate.slug === slug) ?? data.rooms[0];
-  if (!found) throw new Error("Nessuna stanza configurata.");
+  const found =
+    data.rooms.find((candidate) => candidate.slug === slug) ??
+    data.rooms.find((candidate) => !isStoredRoomComplete(candidate)) ??
+    data.rooms[0];
+  if (!found) throw new Error("Nessun capitolo configurato.");
   return found;
 }
 
 const room = selectRoom();
-const scene = SCENES[room.scene] ?? COURT;
-const mechanisms = room.mechanisms;
-// La prima stanza conserva le chiavi storiche, così i progressi salvati restano validi.
-const KEY_SUFFIX = room === data.rooms[0] ? "" : `:${room.slug}`;
-const STORAGE_KEY = `palazzo-derivate:demo3${KEY_SUFFIX}`;
-const ENTERED_KEY = `palazzo-derivate:demo3-entered${KEY_SUFFIX}`;
+const roomIndex = data.rooms.indexOf(room);
+const nextRoom = data.rooms[roomIndex + 1];
+const mechanisms = mainMechanisms(room);
+const scene = SCENES[room.scene] ?? plainScene(mechanisms.map((mechanism) => mechanism.icon));
+const STORAGE_KEY = storageKey(room);
+const ENTERED_KEY = `palazzo-derivate:gioco-entered:${room.slug}`;
 const MAX_SCORE = mechanisms.length * 100;
 
 function element<T extends HTMLElement = HTMLElement>(id: string): T {
@@ -118,21 +129,21 @@ function emptyProgress(): MechanismProgress {
   };
 }
 
-function freshState(): DemoState {
+function freshState(target: Room = room): DemoState {
   return {
     version: data.version,
-    mechanisms: Object.fromEntries(mechanisms.map((m) => [m.id, emptyProgress()])),
+    mechanisms: Object.fromEntries(mainMechanisms(target).map((m) => [m.id, emptyProgress()])),
   };
 }
 
-function loadState(): DemoState {
+function loadState(target: Room = room): DemoState {
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return freshState();
+    const raw = window.localStorage.getItem(storageKey(target));
+    if (!raw) return freshState(target);
     const saved = JSON.parse(raw) as Partial<DemoState>;
-    if (saved.version !== data.version || !saved.mechanisms) return freshState();
-    const state = freshState();
-    for (const mechanism of mechanisms) {
+    if (saved.version !== data.version || !saved.mechanisms) return freshState(target);
+    const state = freshState(target);
+    for (const mechanism of mainMechanisms(target)) {
       const candidate = saved.mechanisms[mechanism.id];
       if (!candidate || typeof candidate !== "object") continue;
       state.mechanisms[mechanism.id] = {
@@ -147,8 +158,20 @@ function loadState(): DemoState {
     }
     return state;
   } catch {
-    return freshState();
+    return freshState(target);
   }
+}
+
+/** Un capitolo è completo quando tutti i suoi meccanismi principali sono risolti. */
+function isStoredRoomComplete(target: Room): boolean {
+  const saved = loadState(target);
+  return mainMechanisms(target).every((m) => saved.mechanisms[m.id]?.solved === true);
+}
+
+/** Il primo capitolo è sempre aperto; gli altri dopo il completamento del precedente. */
+function isRoomOpen(index: number): boolean {
+  const previous = data.rooms[index - 1];
+  return !previous || isStoredRoomComplete(previous);
 }
 
 function counter(value: unknown): number {
@@ -468,11 +491,51 @@ function showCompletion(): void {
   element("final-time").textContent = formatTime(totalActiveMs());
   const dialog = element<HTMLDialogElement>("completion-dialog");
   if (!dialog.open) dialog.showModal();
-  element<HTMLButtonElement>(room.next ? "next-room" : "close-completion").focus();
+  element<HTMLButtonElement>(nextRoom ? "next-room" : "close-completion").focus();
 }
 
-function submitAnswer(): void {
-  if (!activeMechanismId) return;
+interface VerificationResult {
+  status: VerificationStatus;
+  message: string;
+}
+
+/**
+ * La verifica simbolica vera è il backend SymPy (`/api`), presente in sviluppo
+ * con `npm run dev`. Online, su GitHub Pages, il backend non c'è: si usa la
+ * verifica di prova locale di `verify.ts`.
+ */
+const backendAvailable: Promise<boolean> = (async () => {
+  try {
+    const response = await fetch("/api/health", { signal: AbortSignal.timeout(2500) });
+    if (!response.ok) return false;
+    const body = (await response.json()) as { status?: string };
+    return body.status === "ok";
+  } catch {
+    return false;
+  }
+})();
+
+async function verify(mechanism: Mechanism, answer: string): Promise<VerificationResult> {
+  if (await backendAvailable) {
+    try {
+      const response = await fetch(`/api/puzzles/${encodeURIComponent(mechanism.id)}/verify`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ answer }),
+        signal: AbortSignal.timeout(10_000),
+      });
+      if (response.ok) return (await response.json()) as VerificationResult;
+    } catch {
+      // Se il backend non risponde si ripiega sulla verifica locale.
+    }
+  }
+  return verifyDerivative(answer, mechanism.derivativeSympy);
+}
+
+let verifying = false;
+
+async function submitAnswer(): Promise<void> {
+  if (!activeMechanismId || verifying) return;
   const mechanism = mechanisms.find((m) => m.id === activeMechanismId);
   if (!mechanism) return;
   const progress = progressOf(mechanism.id);
@@ -486,7 +549,17 @@ function submitAnswer(): void {
 
   const exit = mechanisms.find((m) => m.exit);
   const exitWasLocked = exit !== undefined && isLocked(exit);
-  const result = verifyDerivative(answer, mechanism.derivativeSympy);
+  verifying = true;
+  const submit = element<HTMLButtonElement>("submit-answer");
+  submit.disabled = true;
+  let result: VerificationResult;
+  try {
+    result = await verify(mechanism, answer);
+  } finally {
+    verifying = false;
+    submit.disabled = false;
+  }
+  if (activeMechanismId !== mechanism.id) return;
   const score = recordAttempt(mechanism, result.status);
   showFeedback(result);
   if (result.status === "correct") {
@@ -547,7 +620,7 @@ function bind(): void {
   answer.mathVirtualKeyboardPolicy = "auto";
   const keyboard = window.mathVirtualKeyboard;
   keyboard.container = dialog;
-  keyboard.layouts = [...demoKeyboardLayouts()];
+  keyboard.layouts = [...keyboardLayouts()];
   const syncKeyboardSpace = (): void => {
     dialog.style.paddingBottom = keyboard.visible ? `${keyboard.boundingRect.height}px` : "";
   };
@@ -566,6 +639,15 @@ function bind(): void {
   element("close-rules").addEventListener("click", () => {
     element<HTMLDialogElement>("rules-dialog").close();
   });
+  element("map-button").addEventListener("click", () => {
+    renderMap();
+    const map = element<HTMLDialogElement>("map-dialog");
+    if (!map.open) map.showModal();
+    element<HTMLButtonElement>("close-map").focus();
+  });
+  element("close-map").addEventListener("click", () => {
+    element<HTMLDialogElement>("map-dialog").close();
+  });
   element("close-puzzle").addEventListener("click", () => dialog.close());
   element("hint-button").addEventListener("click", revealHint);
   element("keyboard-button").addEventListener("click", () => {
@@ -575,7 +657,7 @@ function bind(): void {
   });
   element("answer-form").addEventListener("submit", (event) => {
     event.preventDefault();
-    submitAnswer();
+    void submitAnswer();
   });
   answer.addEventListener("keydown", (event) => {
     if (event.key === "Enter" && !event.shiftKey) {
@@ -629,9 +711,42 @@ function goToRoom(slug: string): void {
   window.location.search = `?stanza=${encodeURIComponent(slug)}`;
 }
 
+/** Mappa del palazzo: gli otto capitoli, con quelli completati, aperti e chiusi. */
+function renderMap(): void {
+  const list = element<HTMLOListElement>("map-list");
+  list.replaceChildren();
+  data.rooms.forEach((target, index) => {
+    const complete = target === room ? isRoomComplete() : isStoredRoomComplete(target);
+    const open = isRoomOpen(index);
+    const item = document.createElement("li");
+    const current = target === room;
+    item.className = `map-item${complete ? " is-complete" : ""}${current ? " is-current" : ""}`;
+    const label = `${target.number} · ${target.name}`;
+    const hour = document.createElement("small");
+    hour.textContent = `${target.hour}${complete ? " · completato" : open ? "" : " · chiuso"}`;
+    const mark = document.createElement("span");
+    mark.className = "map-mark";
+    mark.setAttribute("aria-hidden", "true");
+    mark.textContent = complete ? "★" : current ? "●" : open ? "›" : "🔒";
+    if (open && !current) {
+      const link = document.createElement("a");
+      link.href = `?stanza=${target.slug}`;
+      link.append(mark, document.createTextNode(label), hour);
+      item.append(link);
+    } else {
+      const span = document.createElement("span");
+      span.className = "map-static";
+      if (current) span.setAttribute("aria-current", "page");
+      span.append(mark, document.createTextNode(label), hour);
+      item.append(span);
+    }
+    list.append(item);
+  });
+}
+
 /** Scrive i testi che cambiano da una stanza all'altra. */
 function applyRoomCopy(): void {
-  const { copy, previous, next } = room;
+  const { copy } = room;
   document.title = `${data.title} · ${room.name}`;
   const texts: Record<string, string> = {
     "welcome-eyebrow": copy.eyebrow,
@@ -646,19 +761,11 @@ function applyRoomCopy(): void {
   };
   for (const [id, text] of Object.entries(texts)) element(id).textContent = text;
 
-  const link = element<HTMLAnchorElement>("room-link");
-  const target = next ?? previous;
-  link.parentElement!.hidden = !target;
-  if (target) {
-    link.href = `?stanza=${target.room}`;
-    link.textContent = next ? `${target.label} →` : `← ${target.label}`;
-  }
-
   const nextButton = element<HTMLButtonElement>("next-room");
-  nextButton.hidden = !next;
-  if (next) {
-    element("next-room-label").textContent = next.label;
-    nextButton.addEventListener("click", () => goToRoom(next.room));
+  nextButton.hidden = !nextRoom;
+  if (nextRoom) {
+    element("next-room-label").textContent = copy.next ?? `Prosegui: ${nextRoom.name}`;
+    nextButton.addEventListener("click", () => goToRoom(nextRoom.slug));
     // Con una stanza successiva il passaggio è l'azione principale.
     element("close-completion").className = "text-button";
   }
@@ -675,6 +782,12 @@ function start(): void {
   for (const id of ["room-stage", "hud", "device-row"]) observer.observe(element(id));
   frame();
   showWelcome();
+  void backendAvailable.then((available) => {
+    element("verify-mode").textContent = available
+      ? "La verifica usa il motore simbolico SymPy: accetta ogni forma equivalente, anche non semplificata."
+      : "Verifica di prova: confronta la tua risposta con la derivata attesa in diversi punti, quindi accetta forme equivalenti, anche non semplificate. La verifica simbolica con SymPy è attiva quando il gioco gira con il suo server.";
+    document.documentElement.dataset.verify = available ? "sympy" : "locale";
+  });
 }
 
 start();

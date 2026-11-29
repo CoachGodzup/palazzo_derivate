@@ -27,7 +27,7 @@ verificata, ti fermi e lo segnali.
 
 ## Prima di iniziare
 
-1. Leggi `AGENTS.md`, `docs/DEMO_SCOPE.md` e la skill
+1. Leggi `AGENTS.md`, `docs/GIOCO.md` e la skill
    `.opencode/skills/deploy-online/SKILL.md`.
 2. Leggi `package.json`, `git log` e l'ultimo tag:
    ```bash
@@ -62,11 +62,6 @@ verificata, ti fermi e lo segnali.
    npm run test:api
    npm run test:unit
    ```
-   Per la demo-4, se `godot` è disponibile:
-   ```bash
-   godot --headless --path demo-4 --script res://tests/test_touch_controls.gd
-   godot --headless --path demo-4 --script res://tests/test_mobile_controls.gd
-   ```
 3. **Deploy online**: usa lo script, che si occupa di commit, push, attesa del
    workflow Pages e verifica delle URL:
    ```bash
@@ -84,15 +79,15 @@ verificata, ti fermi e lo segnali.
    ```
    In alternativa usa il server MCP `release`, ma non creare due release per lo
    stesso tag.
-6. **Verifica finale**: apri o interroga con `curl` home, `/demo-2/`, `/demo-3/`,
-   `/demo-4/` e la pagina della release. Controlla che il tag punti al commit
+6. **Verifica finale**: apri o interroga con `curl` la home (il gioco) e la
+   pagina della release. Controlla che il tag punti al commit
    giusto (`git rev-parse vX.Y.Z^{commit}`).
 
 ## Cosa riportare
 
 - Versione e tag creati, commit di riferimento.
 - Esito dei test e del workflow Pages con numero di run.
-- URL della release e delle demo online.
+- URL della release e del gioco online.
 - Eventuali limiti noti o passaggi rimandati.
 - Se qualcosa fallisce: punto esatto, comando, output rilevante e proposta di
   correzione. Non dichiarare "online" senza una verifica HTTP riuscita.
@@ -104,7 +99,6 @@ verificata, ti fermi e lo segnali.
   forzare il deploy, oppure `gh workflow run deploy-pages.yml --ref main`; non
   creare una release vuota.
 - **Solo documentazione**: `PATCH` o `MINOR` secondo impatto, release normale.
-- **Demo-4**: l'export Web Godot avviene nel workflow CI, non in locale; verifica
-  che `/demo-4/` serva `index.js`, `index.wasm` e `index.pck`.
+- **Demo-4**: il prototipo 3D Godot non è più pubblicato né compilato in CI.
 - **Rollback**: revert del commit problematico su `main`, nuovo deploy e nuova
   patch release; non cancellare il tag della release rotta senza chiedere.

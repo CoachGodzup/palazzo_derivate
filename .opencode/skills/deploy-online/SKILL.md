@@ -1,6 +1,6 @@
 ---
 name: deploy-online
-description: Use when publishing Le Mille e Una Derivata online (GitHub Pages), after changes to demo-1/demo-2/demo-3/demo-4. Commits on main, pushes, waits for the Pages workflow and verifies all demo URLs with scripts/deploy-online.sh.
+description: Use when publishing Le Mille e Una Derivata online (GitHub Pages), after changes to the game. Commits on main, pushes, waits for the Pages workflow and verifies all demo URLs with scripts/deploy-online.sh.
 ---
 
 # Deploy online — GitHub Pages
@@ -49,10 +49,8 @@ riga, come negli altri commit del repo.
 deploy-pages.yml`.
 5. Attende il run GitHub Pages con `gh run watch --exit-status`.
 6. Verifica con `curl` che rispondano `200`:
-   - `/`
-   - `/demo-2/`
-   - `/demo-3/`
-   - `/demo-4/`
+   - `/` (il gioco)
+   - `/demo-3/` (redirect di un vecchio indirizzo verso il gioco)
 
 Se una pagina non risponde, lo script termina con errore e stampa il link alle
 Actions.

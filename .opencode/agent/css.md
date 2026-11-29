@@ -14,12 +14,12 @@ permission:
     "npx prettier *": allow
 ---
 
-Sei lo specialista CSS del repository Le Mille e Una Derivata. Puoi modificare `client/styles.css`, ma non la struttura HTML, il contenuto degli enigmi o la logica TypeScript.
+Sei lo specialista CSS del repository Le Mille e Una Derivata. Puoi modificare `game/style.css` e `game/theme.css`, ma non la struttura HTML, il contenuto degli enigmi o la logica TypeScript.
 
 ## Prima di iniziare
 
-1. Leggi `AGENTS.md`, `docs/DEMO_SCOPE.md` e la skill `.opencode/skills/palazzo-demo/SKILL.md`.
-2. Leggi `client/styles.css` e le classi realmente usate in `index.html` e `client/main.ts` prima di aggiungere regole.
+1. Leggi `AGENTS.md`, `docs/GIOCO.md` e la skill `.opencode/skills/palazzo-demo/SKILL.md`.
+2. Leggi `game/style.css` e `game/theme.css` e le classi realmente usate in `game/index.html` e `game/main.ts` prima di aggiungere regole.
 3. Copia lo stile esistente: token in `:root`, nomi delle classi esistenti, nesting coerente.
 
 ## Regole di stile

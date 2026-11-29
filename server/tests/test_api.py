@@ -2,21 +2,12 @@ from pathlib import Path
 
 import pytest
 
-from app.content import load_content
+from app.content import load_campaign
 
-PUBLIC_DEMO_KEYS = {"version", "chapter", "room", "intro", "outro", "puzzles"}
-PUBLIC_PUZZLE_KEYS = {
-    "id",
-    "order",
-    "title",
-    "short_title",
-    "mechanism",
-    "prompt",
-    "function_latex",
-    "hints",
-    "target_seconds",
-    "difficulty",
-}
+# Meccanismi della campagna usati nei test (content/campaign.json).
+POLYNOMIAL = "c0-r4"  # 3x² − 5x + 4, la porta delle meridiane
+PRODUCT = "c2-r1"  # (x² + 3)(x³ − 1), la prima coppia
+RADICAL = "c1-r3"  # 3√x + 2x^(3/2), il pozzo delle radici
 
 
 def verify(client, puzzle_id: str, answer: str, lang: str | None = None):
@@ -35,45 +26,43 @@ def test_health(client):
     assert response.json() == {"status": "ok"}
 
 
-def test_public_demo_has_only_public_fields(client):
-    response = client.get("/api/demo")
-    assert response.status_code == 200
-    payload = response.json()
-    assert set(payload) == PUBLIC_DEMO_KEYS
-    assert payload["version"] == "demo-1"
-    assert payload["chapter"] == "Capitolo I · Il cortile delle fontane"
-    assert payload["room"] == "La Corte delle Meridiane"
-    assert [puzzle["order"] for puzzle in payload["puzzles"]] == [1, 2, 3]
-
-    for puzzle in payload["puzzles"]:
-        assert set(puzzle) == PUBLIC_PUZZLE_KEYS
-        assert "function_sympy" not in puzzle
-        assert "derivative_sympy" not in puzzle
-        assert len(puzzle["hints"]) == 3
-        assert all(isinstance(hint, str) and hint for hint in puzzle["hints"])
-
-
-def test_content_loads_independently_from_cwd(monkeypatch):
+def test_campaign_loads_independently_from_cwd(monkeypatch):
     monkeypatch.chdir(Path(__file__).parent)
-    content = load_content()
-    assert content.version == "demo-1"
-    assert [puzzle.id for puzzle in content.puzzles] == [
-        "c1-sigillo",
-        "c1-ingranaggi",
-        "c1-fontana",
-    ]
+    campaign = load_campaign()
+    assert campaign.version == "gioco-1"
+    # Otto capitoli, quattro meccanismi principali e uno segreto ciascuno.
+    assert len(campaign.mechanisms) == 40
+    assert {POLYNOMIAL, PRODUCT, RADICAL} <= set(campaign.mechanisms)
 
 
-def test_demo_falls_back_to_italian_for_unknown_language(client):
-    response = client.get("/api/demo?lang=xx")
-    assert response.status_code == 200
-    payload = response.json()
-    assert payload["chapter"] == "Capitolo I · Il cortile delle fontane"
-    assert payload["puzzles"][0]["title"] == "Il sigillo solare"
+def test_wrong_declared_derivative_stops_loading(tmp_path):
+    broken = tmp_path / "campaign.json"
+    broken.write_text(
+        '{"version": "x", "rooms": [{"id": "c0", "mechanisms": [{"id": "m", "rule": "Potenza",'
+        ' "functionSympy": "x^2", "derivativeSympy": "x"}]}]}',
+        encoding="utf-8",
+    )
+    with pytest.raises(RuntimeError):
+        load_campaign(broken)
+
+
+@pytest.mark.parametrize(
+    ("puzzle_id", "answer"),
+    [
+        ("c3-r1", "((2x)(x+1)-(x^2+3))/(x+1)^2"),
+        ("c4-r2", "2x*exp(x)+x^2*exp(x)"),
+        ("c5-r4", "1/cos(x)^2"),
+        ("c6-r1", "30x(3x^2+1)^4"),
+        ("c7-s1", "cos(x^2)*2x*exp(sin(x^2))"),
+    ],
+)
+def test_every_chapter_is_verified_by_sympy(client, puzzle_id, answer):
+    result = verify(client, puzzle_id, answer)
+    assert result["status"] == "correct"
 
 
 def test_feedback_comes_from_the_language_catalog(client):
-    result = verify(client, "c1-sigillo", "6x+", lang="it")
+    result = verify(client, POLYNOMIAL, "6x+", lang="it")
     assert result["status"] == "syntax_error"
     assert result["message"] == (
         "La sintassi non è completa: controlla parentesi, operatori e frazioni."
@@ -81,14 +70,14 @@ def test_feedback_comes_from_the_language_catalog(client):
 
 
 def test_unknown_language_on_verify_uses_italian(client):
-    result = verify(client, "c1-sigillo", "6*x-5", lang="xx")
+    result = verify(client, POLYNOMIAL, "6*x-5", lang="xx")
     assert result["status"] == "correct"
     assert result["message"] == "Corretto: il meccanismo si riattiva!"
 
 
 @pytest.mark.parametrize("answer", ["6*x-5", "6x - 5", "-5+6*x"])
 def test_polynomial_equivalences(client, answer):
-    result = verify(client, "c1-sigillo", answer)
+    result = verify(client, POLYNOMIAL, answer)
     assert result["status"] == "correct"
     assert result["feedback_category"] is None
 
@@ -96,14 +85,14 @@ def test_polynomial_equivalences(client, answer):
 @pytest.mark.parametrize(
     "answer",
     [
-        "9*x^2+6*x-2",
-        "6*x*(x+1)+3*x^2-2",
-        "3*x^2+6*x*(x+1)-2",
-        "(3*x^2-2)+6*x*(x+1)",
+        "5*x^4+9*x^2-2*x",
+        "2*x*(x^3-1)+3*x^2*(x^2+3)",
+        "3x^2(x^2+3)+2x(x^3-1)",
+        "(x^3-1)*2*x+(x^2+3)*3*x^2",
     ],
 )
 def test_product_equivalences(client, answer):
-    result = verify(client, "c1-ingranaggi", answer)
+    result = verify(client, PRODUCT, answer)
     assert result["status"] == "correct"
 
 
@@ -116,7 +105,7 @@ def test_product_equivalences(client, answer):
     ],
 )
 def test_radical_equivalences(client, answer):
-    result = verify(client, "c1-fontana", answer)
+    result = verify(client, RADICAL, answer)
     assert result["status"] == "correct"
 
 
@@ -136,13 +125,13 @@ def test_radical_equivalences(client, answer):
 )
 def test_radical_equivalences_with_decimals(client, answer):
     """La derivata della fontana resta corretta in qualunque notazione."""
-    result = verify(client, "c1-fontana", answer)
+    result = verify(client, RADICAL, answer)
     assert result["status"] == "correct"
     assert result["feedback_category"] is None
 
 
 def test_radical_decimal_answer_still_must_be_equivalent(client):
-    result = verify(client, "c1-fontana", "3x^0.5+3/(2sqrt(x))+0.001")
+    result = verify(client, RADICAL, "3x^0.5+3/(2sqrt(x))+0.001")
     assert result["status"] == "incorrect"
     assert result["feedback_category"] is None
 
@@ -152,13 +141,13 @@ def test_radical_decimal_answer_still_must_be_equivalent(client):
     ["6*x-5^", "6*x-5^{}", "6*x-5^(())", "6*x-5^  "],
 )
 def test_empty_exponent_is_ignored(client, answer):
-    result = verify(client, "c1-sigillo", answer)
+    result = verify(client, POLYNOMIAL, answer)
     assert result["status"] == "correct"
     assert result["feedback_category"] is None
 
 
 def test_incorrect_answer_has_generic_feedback(client):
-    result = verify(client, "c1-sigillo", "6*x+5")
+    result = verify(client, POLYNOMIAL, "6*x+5")
     assert result == {
         "status": "incorrect",
         "message": "La derivata non è equivalente: rivedi la regola applicata e i calcoli.",
@@ -167,26 +156,26 @@ def test_incorrect_answer_has_generic_feedback(client):
 
 
 def test_reliable_product_rule_error_has_specific_feedback(client):
-    result = verify(client, "c1-ingranaggi", "6*x")
+    result = verify(client, PRODUCT, "2x*3x^2")
     assert result["status"] == "incorrect"
     assert result["feedback_category"] == "product_rule"
 
 
 def test_other_product_error_is_not_overdiagnosed(client):
-    result = verify(client, "c1-ingranaggi", "6*x+1")
+    result = verify(client, PRODUCT, "6*x^3+1")
     assert result["status"] == "incorrect"
     assert result["feedback_category"] is None
 
 
 def test_broken_syntax(client):
-    result = verify(client, "c1-sigillo", "6*x+")
+    result = verify(client, POLYNOMIAL, "6*x+")
     assert result["status"] == "syntax_error"
     assert result["feedback_category"] is None
 
 
 @pytest.mark.parametrize("answer", ["tan(x)", "x+y", "Derivative(x^2,x)", "Integral(x,x)"])
 def test_unsupported_functions_symbols_and_calculus_constructs(client, answer):
-    result = verify(client, "c1-sigillo", answer)
+    result = verify(client, POLYNOMIAL, answer)
     assert result["status"] == "unsupported_expression"
     assert result["feedback_category"] is None
 
@@ -205,20 +194,20 @@ def test_unsupported_functions_symbols_and_calculus_constructs(client, answer):
     ],
 )
 def test_malicious_or_non_finite_inputs_are_controlled(client, answer):
-    result = verify(client, "c1-sigillo", answer)
+    result = verify(client, POLYNOMIAL, answer)
     assert result["status"] in {"syntax_error", "unsupported_expression"}
     assert result["feedback_category"] is None
 
 
 @pytest.mark.parametrize("answer", ["", "   \t"])
 def test_empty_input_is_a_controlled_syntax_error(client, answer):
-    result = verify(client, "c1-sigillo", answer)
+    result = verify(client, POLYNOMIAL, answer)
     assert result["status"] == "syntax_error"
 
 
 def test_overlong_input_returns_422(client):
     response = client.post(
-        "/api/puzzles/c1-sigillo/verify",
+        f"/api/puzzles/{POLYNOMIAL}/verify",
         json={"answer": "1" * 241},
     )
     assert response.status_code == 422
@@ -234,7 +223,7 @@ def test_overlong_input_returns_422(client):
     ],
 )
 def test_resource_limits_are_controlled(client, answer):
-    result = verify(client, "c1-sigillo", answer)
+    result = verify(client, POLYNOMIAL, answer)
     assert result["status"] == "unsupported_expression"
 
 
@@ -246,7 +235,7 @@ def test_unknown_puzzle_returns_404(client):
 
 def test_vite_development_origin_is_allowed(client):
     response = client.options(
-        "/api/demo",
+        "/api/health",
         headers={
             "Origin": "http://localhost:5173",
             "Access-Control-Request-Method": "GET",
@@ -258,7 +247,7 @@ def test_vite_development_origin_is_allowed(client):
 
 def test_unrelated_origin_is_not_allowed(client):
     response = client.options(
-        "/api/demo",
+        "/api/health",
         headers={
             "Origin": "https://example.com",
             "Access-Control-Request-Method": "GET",

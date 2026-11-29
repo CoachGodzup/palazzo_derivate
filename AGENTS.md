@@ -4,56 +4,52 @@
 
 Escape room didattica per studenti della scuola superiore. La matematica deve produrre conseguenze visibili nel mondo di gioco: non trasformare la stanza in un eserciziario con una cornice fantasy.
 
-La milestone corrente è la **vertical slice demo-1**: ingresso, una stanza, tre derivate progressive, verifica simbolica, reazioni dei meccanismi, porta finale, indizi, punteggio e ripresa locale. Non ampliare il perimetro con account, classi, dashboard o campagna completa senza richiesta esplicita.
+Dal 30 novembre 2026 c'è **un solo gioco** (`game/`, pubblicato a `/`): otto capitoli dai contenuti di `content/campaign.json`, verifica SymPy quando gira il backend, verifica di prova altrimenti. Il prossimo passo, importante, è il **pannello docente** (`/docente/`, requisiti in `docs/design/teacher-sessions.md`). Non ampliare il perimetro con account, classi o altro senza richiesta esplicita.
 
 ## Stato dei percorsi
 
-- **2D — in sviluppo.** È il percorso attivo: demo-1 (Phaser 3 + MathLive + FastAPI/SymPy), demo-2 e demo-3 (statiche, verifica mock locale). Qui si concentra il lavoro corrente.
-- **3D Godot — futuro sviluppo.** `demo-4/` (Godot 4, export Web) è un prototipo congelato e fuori dal perimetro corrente: non modificarlo, non ampliarlo e non usarlo come riferimento architetturale senza richiesta esplicita. Il suo perimetro resta documentato in `docs/DEMO_4_SCOPE.md` come traccia per il futuro.
+- **2D — in sviluppo.** Il gioco in `game/` (TypeScript + MathLive, senza framework) con il backend FastAPI/SymPy in `server/`. Qui si concentra il lavoro corrente.
+- **Pannello docente — da costruire.** Richiederà un backend ospitato online: GitHub Pages pubblica solo file statici.
+- **3D Godot — futuro sviluppo.** `demo-4/` (Godot 4) è un prototipo congelato, non pubblicato e fuori dalla CI: non modificarlo, non ampliarlo e non usarlo come riferimento architetturale senza richiesta esplicita. Perimetro in `docs/DEMO_4_SCOPE.md`.
+- **Archivio.** Demo-1 (Phaser), demo-2 (campagna a schede) e la vecchia pubblicazione separata delle demo sono nel tag git `archivio-demo-1-2-4`.
 
 ## Fonti e precedenza
 
-1. `docs/DEMO_SCOPE.md`: perimetro operativo e criteri di accettazione correnti della demo-1.
-2. `docs/DEMO_2_SCOPE.md`: perimetro della demo-2 statica (campagna mock, verifica locale, pubblicazione su `/demo-2/`).
-3. `docs/DEMO_3_SCOPE.md`: perimetro della demo-3 statica (due stanze da quattro meccanismi, stile cartoon e scena che torna a colori; pubblicazione su `/demo-3/`).
-4. `transcript_architecture_requirements.md`: vincoli tecnici decisi (Phaser 3, MathLive sopra il canvas, FastAPI, SymPy, mobile portrait, contenuti configurabili).
-5. `Il_Palazzo_delle_Derivate_GDD_v1.1.md`: design aggiornato.
-6. `Il_Palazzo_delle_Derivate_GDD_v1-1.pdf`: GDD v1.0, riferimento storico in caso di divergenze.
+1. `docs/GIOCO.md`: perimetro operativo, navigazione, verifica, salvataggio e criteri di revisione del gioco.
+2. `docs/design/`: decisioni di design per area.
+3. `transcript_architecture_requirements.md`: vincoli tecnici decisi (MathLive, FastAPI, SymPy, mobile portrait, contenuti configurabili). Phaser non è più usato.
+4. `Il_Palazzo_delle_Derivate_GDD_v1.1.md`: design aggiornato.
+5. `Il_Palazzo_delle_Derivate_GDD_v1-1.pdf`: GDD v1.0, riferimento storico in caso di divergenze.
 
-Se modifichi architettura, struttura, comandi, workflow o perimetro descritti qui o in `docs/DEMO_SCOPE.md`, aggiorna contestualmente la documentazione.
+Se modifichi architettura, struttura, comandi, workflow o perimetro descritti qui o in `docs/GIOCO.md`, aggiorna contestualmente la documentazione.
 
 ## Struttura
 
-- `client/main.ts`: composizione dell'applicazione e coordinamento UI/API/stato/scena.
-- `demo-2/`: demo statica della campagna (8 capitoli, 32 meccanismi principali; 8 meccanismi segreti presenti nei contenuti ma disattivati dal docente), con input MathLive, verifica mock locale e tema Retro 82 in `demo-2/theme.css`; build separata in `dist/demo-2/` tramite `vite.demo2.config.ts`.
-- `demo-3/`: demo statica di due stanze in stile cartoon (La Corte delle Meridiane e La torre degli ingranaggi, `?stanza=torre`): contenuti in `demo-3/rooms.json`, cornice delle scene a livelli e corte in `demo-3/scene.ts`, torre composta da immagini in `demo-3/tower.ts`, tema per stanza in `demo-3/theme.css`, asset CC0/OFL in `demo-3/assets/` (licenze in `demo-3/CREDITS.md`); build separata in `dist/demo-3/` tramite `vite.demo3.config.ts`.
-- `client/game/`: scena Phaser, animazioni e interazioni del mondo.
-- `client/ui/`: dialoghi e componenti HTML, incluso MathLive.
-- `client/state/`: progresso e persistenza locale.
-- `client/types.ts`: contratti condivisi lato client.
-- `content/demo.json`: sorgente dei dati non testuali della demo (id, meccanismi, funzioni, derivate attese, tempi, difficoltà).
-- `content/locales/it.json`: sorgente unica di tutte le scritte del gioco (interfaccia, dialoghi, scena, feedback e testi degli enigmi). Per ora esiste solo l'italiano; le altre lingue useranno lo stesso schema con un nuovo file nella stessa cartella.
-- `server/app/`: API FastAPI, validazione dei contenuti e motore simbolico.
+- `game/`: il gioco. `main.ts` (stato, navigazione fra capitoli, mappa, dialoghi, verifica), `scene.ts` (cornice delle scene a livelli e corte disegnata), `tower.ts` (torre composta da immagini), `plain.ts` (schermata semplice per i capitoli senza stanza disegnata), `verify.ts` (verifica di prova), `keyboard.ts` (tastiera MathLive), `theme.css` (temi per ora del giorno), `style.css`, `assets/` (CC0/OFL, licenze in `game/CREDITS.md`), `public/` (redirect dei vecchi indirizzi delle demo).
+- `content/campaign.json`: sorgente unica dei contenuti, letta dal gioco e dal backend (capitoli, testi, meccanismi, funzioni, derivate attese, indizi).
+- `content/locales/it.json`: messaggi del backend (feedback della verifica). Le altre lingue useranno lo stesso schema con un nuovo file.
+- `server/app/`: API FastAPI (`/api/health`, `POST /api/puzzles/{id}/verify`), caricamento e controllo della campagna (`content.py`), motore simbolico (`symbolic.py`).
 - `server/tests/`: test API e matematici.
-- `tests/`: test unitari TypeScript ed end-to-end Playwright.
-- `docs/`: scope e guida di revisione; `docs/design/` raccoglie le decisioni di design (`frontend.md` per input e tastiera, `gameplay.md` per il feedback, `narrative.md` per storia, personaggi e regole dei testi narrativi, `style.md` per le palette, lo stile cartoon, gli sfondi e i meccanismi, `backend.md` per parser, verifica simbolica ed equivalenza delle risposte, `audio.md` per la musica procedurale, `testing.md` per la strategia locale/CI, `teacher-sessions.md` per accesso docente e sessioni di gioco — requisiti futuri post demo-1, `level-design.md` per il linguaggio visivo arabo-moresco × steampunk e il workflow asset/skybox/pavimenti della demo-4 Godot).
-- `.github/workflows/ci.yml`: suite completa (lint, build, API, unit, E2E desktop + portrait) su push e pull request; `deploy-pages.yml` resta dedicato al deploy.
-- `Makefile`: solo per la demo-3; `make` / `make corte` la avviano e aprono nel browser, `make stop` la spegne.
-- `scripts/deploy-online.sh`: pubblica su GitHub Pages partendo da `main` (test, build, commit, push, attesa del workflow e verifica di `/`, `/demo-2/`, `/demo-3/`, `/demo-4/`).
+- `tests/`: test unitari (contenuti, verifica di prova, tastiera) ed end-to-end Playwright (`tests/e2e/game.spec.ts`).
+- `docs/`: `GIOCO.md` e `docs/design/` con le decisioni di design (`frontend.md` per input e tastiera, `gameplay.md` per il feedback, `narrative.md` per storia, personaggi e regole dei testi narrativi, `style.md` per palette, stile cartoon, sfondi e meccanismi, `backend.md` per parser, verifica simbolica ed equivalenza delle risposte, `audio.md` per la musica procedurale (archiviata con la demo-1), `testing.md` per la strategia locale/CI, `teacher-sessions.md` per accesso docente e sessioni di gioco, `level-design.md` per il linguaggio visivo della demo-4 Godot).
+- `demo-4/`: prototipo 3D Godot congelato, non pubblicato.
+- `.github/workflows/ci.yml`: suite completa (lint, build, API, unit, E2E desktop + portrait) su push e pull request; `deploy-pages.yml` pubblica `dist/` su GitHub Pages.
+- `Makefile`: `make` avvia gioco e backend e apre il browser, `make statico` solo il gioco con la verifica di prova, `make stop` spegne.
+- `scripts/deploy-online.sh`: pubblica su GitHub Pages partendo da `main` (test, build, commit, push, attesa del workflow e verifica di `/` e di un vecchio indirizzo).
 - `.opencode/skills/`: workflow specialistici OpenCode (`palazzo-demo` per gameplay e verifica, `deploy-online` per pubblicare su GitHub Pages).
 - `.opencode/agent/`: subagenti specialistici:
   - `code-review.md`: code review (sola lettura, esegue lint e test);
   - `security.md`: revisione di sicurezza (sola lettura);
-  - `css.md`: stile e responsive di `client/styles.css`;
-  - `frontend.md`: TypeScript/Phaser/MathLive e test client;
+  - `css.md`: stile e responsive del gioco;
+  - `frontend.md`: TypeScript/MathLive e test client;
   - `backend.md`: FastAPI/SymPy, parser con whitelist e test pytest;
   - `database.md`: guardiano del perimetro senza DB; supporto a un futuro Supabase di test;
-  - `level-designer.md`: level design della demo-4 Godot 3D — commistione arabo-moresco × steampunk, import/abbinamento asset, skybox, pavimenti e gradini (demo-4 = futuro sviluppo, non perimetro corrente).
+  - `level-designer.md`: level design della demo-4 Godot 3D (futuro sviluppo, non perimetro corrente).
   - `release.md`: release manager — verifica completa, deploy su GitHub Pages, tag semver e GitHub Release con controllo finale delle URL online.
 
 MCP in `opencode.json`: `playwright` e `chrome-devtools` per il browser, `context7` per le documentazioni, `github` per repository e avvisi di sicurezza, `godot` per avviare/eseguire il progetto demo-4 e leggerne l'output, `release` per creare release GitHub (usa il token di `gh`). Il server `supabase` è predisposto in sola lettura ma disabilitato finché non esiste un progetto di test (`project_ref`).
 
-MathLive rimane un elemento HTML nel `dialog`, mai disegnato dentro il canvas Phaser. La UI HTML replica le azioni essenziali del canvas per consentire uso da tastiera e touch.
+MathLive rimane un elemento HTML nel `dialog`. Ogni meccanismo della scena ha il suo pulsante HTML, così il gioco si usa anche da tastiera e touch.
 
 ## Avvio e verifica
 
@@ -65,7 +61,7 @@ UV_PROJECT_ENVIRONMENT=.venv uv sync --project server
 npm run dev
 ```
 
-Aprire `http://localhost:5173`; API su `http://localhost:8000`, documentazione OpenAPI su `/docs`. Per la sola demo-2 statica: `npm run dev:demo2`, pagina su `http://localhost:5174`.
+Aprire `http://localhost:5173` (oppure `make`); API su `http://localhost:8000`, documentazione OpenAPI su `/docs`. Per provare il gioco come online, senza backend: `make statico`.
 
 ```bash
 npm run build
@@ -91,18 +87,18 @@ I test E2E avviano automaticamente i servizi se non sono già attivi. Non usare 
 - Usare esclusivamente il parser con whitelist in `server/app/symbolic.py`; nessun `eval`, namespace implicito o esecuzione di codice utente.
 - Conservare i limiti di lunghezza, complessità ed esponenti. Errori sintattici, espressioni non supportate e risposte errate devono avere stati distinti.
 - Non inventare diagnosi didattiche: il feedback specifico è ammesso solo per errori riconosciuti in modo affidabile.
-- Non esporre `function_sympy` o `derivative_sympy` tramite `/api/demo`.
+- Il backend non espone `functionSympy` o `derivativeSympy` in nessuna risposta. Nella versione statica le derivate attese stanno in `content/campaign.json` perché servono alla verifica di prova: è un limite noto, da superare quando il backend sarà online.
+- Al suo avvio il backend controlla con SymPy ogni derivata dichiarata nella campagna: non aggirare questo controllo.
 
 ## Progressione e accessibilità
 
 - Nessun game over e nessun blocco dovuto a punteggio o aiuti.
-- L'ordine demo-1 è sequenziale: sigillo → ingranaggi → fontana.
-- In demo-2 e demo-3 i primi tre meccanismi di una stanza sono in ordine libero; il quarto (campo `exit` nei contenuti) si sblocca dopo gli altri tre.
+- I capitoli si aprono in sequenza; dentro una stanza i primi tre meccanismi sono in ordine libero e il quarto (campo `exit`) si sblocca dopo gli altri tre.
 - Gli indizi sono progressivi, facoltativi e registrati localmente; il punteggio non è una misura diretta dell'apprendimento.
 - Persistenza in `localStorage` con versione contenuto; nessun dato personale.
 - Target touch di almeno 44 px, focus visibile, messaggi testuali oltre al colore, dialoghi con focus nativo e supporto `prefers-reduced-motion`.
 - Layout desktop e smartphone verticale sono entrambi criteri di accettazione.
-- Le scene di demo-1 e la corte di demo-3 sono disegnate in codice; dalla torre in poi la demo-3 usa asset pronti e disegna solo se indispensabile (`docs/design/style.md`, sezione 7). Sono ammessi asset esterni solo con licenza CC0 o OFL verificata e registrata in un `CREDITS.md` (per demo-3: `demo-3/assets/` e `demo-3/CREDITS.md`), controllandone la resa responsive.
+- La corte è disegnata in codice; dalla torre in poi le stanze usano asset pronti e disegnano solo se indispensabile (`docs/design/style.md`, sezione 7). I capitoli non ancora illustrati usano la schermata semplice. Sono ammessi asset esterni solo con licenza CC0 o OFL verificata e registrata in `game/CREDITS.md`, controllandone la resa responsive.
 
 ## Documentazione del design
 
@@ -112,4 +108,4 @@ Ogni modifica di design va registrata nel design document dell'area interessata,
 
 TypeScript strict e Python tipizzato, moduli piccoli, dipendenze minime, copiare lo stile esistente. Non duplicare i dati degli enigmi nel client. Evitare framework UI e database finché non richiesti.
 
-Dopo una modifica al gameplay verificare almeno: forma espansa, forma equivalente non semplificata, risposta errata, sintassi non valida, indizio registrato, ripresa dopo reload e apertura della porta. Eseguire build e test pertinenti prima della consegna.
+Dopo una modifica al gameplay verificare almeno: forma espansa, forma equivalente non semplificata, risposta errata, sintassi non valida, indizio registrato, ripresa dopo reload, apertura dell'uscita e passaggio al capitolo successivo, sia con il backend sia con la verifica di prova. Eseguire build e test pertinenti prima della consegna.

@@ -2,7 +2,7 @@
 
 > **Stato:** requisiti futuri (post demo-1). Nessuna di queste funzionalità è
 > prevista nella vertical slice corrente; il perimetro demo-1 resta quello di
-> `DEMO_SCOPE.md` (in questa stessa cartella).
+> `GIOCO.md` (in questa stessa cartella).
 
 ## Attori
 

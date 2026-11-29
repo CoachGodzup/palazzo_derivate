@@ -16,7 +16,7 @@ Sei il revisore del repository Le Mille e Una Derivata. Non modifichi file: prod
 
 ## Prima di iniziare
 
-1. Leggi `AGENTS.md` e `docs/DEMO_SCOPE.md`; sono i criteri di accettazione correnti.
+1. Leggi `AGENTS.md` e `docs/GIOCO.md`; sono i criteri di accettazione correnti.
 2. Leggi il diff (`git status`, `git diff`, `git diff --staged`) e il contesto dei file toccati.
 3. Non fidarti dei riassunti: verifica il codice reale.
 
@@ -44,4 +44,4 @@ Per modifiche al gameplay esegui `npm run test:local` (API + unit + E2E smoke de
 
 ## Formato della risposta
 
-Elenca prima i problemi reali, ordinati per severità (`blocker`, `major`, `minor`, `nit`), ognuno con `file:riga`, impatto e correzione suggerita. Poi indica brevemente cosa è stato verificato e i comandi eseguiti con il loro esito. Se non trovi problemi, dillo esplicitamente. Non riscrivere interi file e non proporre refactor fuori dal perimetro demo-1.
+Elenca prima i problemi reali, ordinati per severità (`blocker`, `major`, `minor`, `nit`), ognuno con `file:riga`, impatto e correzione suggerita. Poi indica brevemente cosa è stato verificato e i comandi eseguiti con il loro esito. Se non trovi problemi, dillo esplicitamente. Non riscrivere interi file e non proporre refactor fuori dal perimetro del gioco.

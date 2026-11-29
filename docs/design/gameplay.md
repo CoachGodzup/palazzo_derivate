@@ -1,6 +1,8 @@
 # Gameplay e feedback
 
-Documento delle decisioni di game design. Le regole di perimetro restano in `docs/DEMO_SCOPE.md`; questo file descrive come il gioco comunica l'esito delle azioni al giocatore.
+> **Nota del 30 novembre 2026.** Le demo sono state riunite nel gioco (`game/`, perimetro in `docs/GIOCO.md`), che continua la demo-3. Demo-1 e demo-2 sono archiviate nel tag git `archivio-demo-1-2-4`: i riferimenti a loro qui sotto descrivono quell'archivio. Dove il testo parla di demo-3, `demo-3/rooms.json` o `demo-3/…`, oggi valgono il gioco, `content/campaign.json` e `game/…`.
+
+Documento delle decisioni di game design. Le regole di perimetro restano in `docs/GIOCO.md`; questo file descrive come il gioco comunica l'esito delle azioni al giocatore.
 
 ## Sistema di feedback v0.2
 
@@ -70,7 +72,7 @@ Regola invariante: il feedback specifico è ammesso **solo** per errori riconosc
 
 ## Completamento della stanza — feedback di successo
 
-Stato: **implementato in demo-3** (`demo-3/`), come evoluzione del feedback v0.2. Questa sezione è la fonte di riferimento per il flusso di completamento; `style.md` e `DEMO_3_SCOPE.md` vi rimandano.
+Stato: **implementato in demo-3** (`demo-3/`), come evoluzione del feedback v0.2. Questa sezione è la fonte di riferimento per il flusso di completamento; `style.md` e `docs/GIOCO.md` vi rimandano.
 
 Il completamento di una stanza non può passare inosservato. Dopo l'ultima risposta corretta, il gioco conferma il traguardo con un segnale inequivocabile e articolato:
 

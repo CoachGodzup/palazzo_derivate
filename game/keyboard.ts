@@ -1,14 +1,10 @@
 import type { VirtualKeyboardLayout } from "mathlive";
 
 /**
- * Tastiera delle derivate per le demo statiche.
- *
- * Deve restare allineata al modello della demo 1 (`client/ui/keyboard.ts`):
- * stesse funzioni, costanti e disposizione. La demo 3 la importa da qui per
- * evitare che le due copie divergano di nuovo. `tests/static-keyboard.test.ts`
- * verifica la parità dei tasti con la demo 1.
+ * Tastiera delle derivate del gioco: funzioni, costanti e disposizione che il
+ * dialogo dell'enigma offre sopra MathLive.
  */
-export function createDemoKeyboardLayout() {
+export function createKeyboardLayout() {
   return {
     id: "derivatives-demo",
     label: "Derivate",
@@ -62,6 +58,6 @@ export function createDemoKeyboardLayout() {
   } satisfies VirtualKeyboardLayout;
 }
 
-export function demoKeyboardLayouts() {
-  return [createDemoKeyboardLayout(), "default"] as const;
+export function keyboardLayouts() {
+  return [createKeyboardLayout(), "default"] as const;
 }

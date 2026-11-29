@@ -1,9 +1,11 @@
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.content import get_content
-from app.i18n import DEFAULT_LOCALE, message, resolve_locale
-from app.schemas import HealthResponse, PublicDemo, VerifyRequest, VerifyResponse
+from app.content import get_campaign
+from app.i18n import message, resolve_locale
+from app.schemas import HealthResponse, VerifyRequest, VerifyResponse
 from app.symbolic import (
     ExpressionError,
     expected_derivative,
@@ -12,7 +14,16 @@ from app.symbolic import (
     parse_expression,
 )
 
-app = FastAPI(title="Le Mille e Una Derivata API", version="demo-1")
+
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    # Carica e controlla subito tutta la campagna: un errore nei contenuti
+    # ferma l'avvio invece di comparire alla prima risposta di uno studente.
+    get_campaign()
+    yield
+
+
+app = FastAPI(title="Le Mille e Una Derivata API", version="gioco-1", lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
@@ -28,15 +39,10 @@ def health() -> HealthResponse:
     return HealthResponse(status="ok")
 
 
-@app.get("/api/demo", response_model=PublicDemo)
-def demo(lang: str = DEFAULT_LOCALE) -> PublicDemo:
-    return get_content(resolve_locale(lang)).to_public()
-
-
 @app.post("/api/puzzles/{puzzle_id}/verify", response_model=VerifyResponse)
 def verify_answer(puzzle_id: str, request: VerifyRequest) -> VerifyResponse:
     lang = resolve_locale(request.lang)
-    puzzle = next((item for item in get_content(lang).puzzles if item.id == puzzle_id), None)
+    puzzle = get_campaign().mechanisms.get(puzzle_id)
     if puzzle is None:
         raise HTTPException(status_code=404, detail=message("puzzleNotFound", lang))
 
@@ -57,7 +63,7 @@ def verify_answer(puzzle_id: str, request: VerifyRequest) -> VerifyResponse:
             feedback_category=None,
         )
 
-    if puzzle.feedback_profile == "product_rule" and is_product_rule_error(
+    if puzzle.product_rule_feedback and is_product_rule_error(
         answer, puzzle.function_sympy
     ):
         return VerifyResponse(

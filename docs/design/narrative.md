@@ -2,7 +2,7 @@
 
 Questo documento raccoglie le decisioni su storia, personaggi e testi narrativi. Approvato il 29 novembre 2026: sostituisce la premessa della sezione 2 del GDD e chiude tre decisioni della sezione 14 (protagonista, antagonista, Sabbia del Tempo). Struttura dei capitoli ed enigmi restano quelli delle sezioni 4 e 7 del GDD.
 
-Stato: **intro e outro scritti per tutti gli otto capitoli** (demo-2) e mostrati nella demo-3 per la corte e la torre. Sono ancora proposte le pagine del quaderno da cliccare nella scena, la clessidra e la voce di Sherazade negli indizi.
+Stato: **intro e outro scritti e mostrati per tutti gli otto capitoli** del gioco. Sono ancora proposte le pagine del quaderno da cliccare nella scena, la clessidra e la voce di Sherazade negli indizi.
 
 ## 1. L'idea: l'istante rubato
 
@@ -22,7 +22,7 @@ Ruolo nel gioco:
 
 - **apre ogni capitolo**: l'intro della stanza è la sua voce («Racconta Sherazade: «…»»);
 - **chiude ogni capitolo** con l'outro, che lega la stanza a quella successiva;
-- **dà il primo indizio**: il livello 1 della sezione 8.2 del GDD («indizio ambientale») è un suo commento, che orienta lo sguardo senza nominare la regola (proposta, non ancora in demo-3);
+- **dà il primo indizio**: il livello 1 della sezione 8.2 del GDD («indizio ambientale») è un suo commento, che orienta lo sguardo senza nominare la regola (proposta, non ancora nel gioco);
 - **mette in guardia** dalle pagine del quaderno (sezione 3): «non tutto ciò che è scritto è vero»;
 - **chiude la campagna** (sezione 5).
 
@@ -77,12 +77,11 @@ Poi la cornice si chiude. Fuori dal palazzo del sultano spunta l'alba, e la mill
 - **Outro**: una o due frasi, voce di Sherazade, che accompagnano alla stanza successiva.
 - **Forma nei contenuti**: `intro` e `outro` sono il solo testo narrato, senza virgolette basse né attribuzione; le aggiunge l'interfaccia («Racconta Sherazade»). Le citazioni interne usano le virgolette alte “ ”.
 - **Pagina del quaderno**: una frase falsa, firmata «l'apprendista». Mai attribuita al Visir prima del capitolo 7.
-- **Testi dell'interfaccia** (`copy` in demo-3): istruzioni di gioco, senza voce narrante.
+- **Testi dell'interfaccia** (`copy` nei contenuti): istruzioni di gioco, senza voce narrante.
 - Niente scene di dialogo lunghe: in classe la storia accompagna gli enigmi, non li interrompe (GDD, sezione 2).
 
-## 7. Stato nelle demo
+## 7. Stato nel gioco
 
-- **demo-3**: il benvenuto mostra l'intro come racconto di Sherazade, il riepilogo di completamento mostra l'outro allo stesso modo. Nella corte l'outro contiene la prima pagina del quaderno, nella torre l'intro contiene la seconda. La torre porta direttamente alla sala del tesoro perché il cortile delle fontane non c'è ancora.
-- **demo-2**: intro e outro di tutti gli otto capitoli seguono questo documento; l'intro compare nell'intestazione del capitolo con l'attribuzione «Racconta Sherazade», l'outro non è ancora mostrato.
-- **demo-1**: testi della vertical slice non aggiornati (stanza diversa dalla campagna).
+- Intro e outro di tutti gli otto capitoli sono in `content/campaign.json`. Il benvenuto mostra l'intro come racconto di Sherazade, il riepilogo di completamento l'outro.
+- Nella corte l'outro contiene la prima pagina del quaderno; negli altri capitoli la pagina sta nell'intro.
 - **Da fare**: pagina del quaderno come oggetto cliccabile nella scena, clessidra nell'HUD, primo indizio con la voce di Sherazade.

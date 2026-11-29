@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Pubblica le demo su GitHub Pages partendo da `main`.
+# Pubblica il gioco su GitHub Pages partendo da `main`.
 #
 # Il deploy online è il workflow `.github/workflows/deploy-pages.yml`, che parte
 # a ogni push su `main`. Questo script prepara il commit, pusha, attende la fine
@@ -12,7 +12,7 @@
 #   scripts/deploy-online.sh --full-checks -m "feat: modifica grande"
 #
 # Opzioni:
-#   -m, --message TESTO   messaggio di commit (default: "chore: aggiorna demo online")
+#   -m, --message TESTO   messaggio di commit (default: "chore: aggiorna il gioco online")
 #       --skip-checks     salta build e test unitari
 #       --full-checks     esegue anche lint, test API e test E2E smoke
 #       --no-wait         non attende né verifica il deploy
@@ -26,7 +26,7 @@ cd "$ROOT"
 REMOTE="${REMOTE:-origin}"
 BRANCH="${BRANCH:-main}"
 PAGES_BASE="${PAGES_BASE:-https://coachgodzup.github.io/palazzo_derivate}"
-MESSAGE="chore: aggiorna demo online"
+MESSAGE="chore: aggiorna il gioco online"
 CHECK_MODE="default"
 WAIT_DEPLOY=1
 
@@ -113,7 +113,7 @@ case "$CHECK_MODE" in
 esac
 
 if [[ "$CHECK_MODE" != "skip" ]]; then
-  echo "▶ Build locale (demo 1, 2 e 3)"
+  echo "▶ Build locale del gioco"
   npm run build
 fi
 
@@ -186,7 +186,7 @@ gh run watch "$RUN_ID" --exit-status --interval 10
 
 echo "▶ Verifico le pagine online"
 FAILED=0
-for path in / /demo-2/ /demo-3/ /demo-4/; do
+for path in / /demo-3/; do
   url="${PAGES_BASE}${path}?deploy=${SHORT_SHA}"
   code=""
   for _ in $(seq 1 12); do

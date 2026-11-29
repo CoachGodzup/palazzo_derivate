@@ -12,7 +12,7 @@ principale (Phaser 3 + MathLive + FastAPI + SymPy). Dimostra la stessa idea dell
 demo-3 — una stanza, quattro meccanismi, completamento → reazione — ma in un mondo
 3D low-poly navigabile in prima persona.
 
-URL previsto su GitHub Pages: `https://coachgodzup.github.io/palazzo_derivate/demo-4/`.
+Non più pubblicato dal 30 novembre 2026: il prototipo resta nel repository, fuori dalla CI e da GitHub Pages; l’ultimo export online è nel tag `archivio-demo-1-2-4`.
 
 Flusso: benvenuto → esplorazione libera → interagisci con un meccanismo (E o clic)
 → calcola la derivata → se corretta il meccanismo si anima → risolti tutti e quattro

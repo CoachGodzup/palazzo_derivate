@@ -18,13 +18,14 @@ Esegue:
 2. `npm run test:unit` — tutti i test unitari TypeScript;
 3. `npm run test:e2e:smoke` — solo il progetto `desktop-chromium` con i test taggati `@smoke`.
 
-La suite E2E copre demo-1 (`tests/e2e/palazzo.spec.ts`, con il backend reale) e demo-3 (`tests/e2e/demo-3.spec.ts`). Playwright avvia entrambi i server: demo-1 sulla porta 5173 e demo-3 sulla 5185, per non urtare `npm run dev:demo3`.
+La suite E2E (`tests/e2e/game.spec.ts`) prova il gioco con il backend reale: Playwright avvia `npm run dev` (gioco sulla porta 5173 e API sulla 8000) e aspetta `/api/health`. Le risposte passano quindi dalla verifica SymPy; la verifica di prova (`game/verify.ts`) è coperta dai test unitari.
 
 I test API e unitari costano poco e restano completi anche in locale. Il sottoinsieme E2E copre i percorsi critici del feedback e del flusso:
 
 - errore, sintassi e indizio senza blocco, con shake e stato `is-error`;
 - completamento della corte con forme equivalenti, stato `is-correct`, apertura della porta;
-- in demo-3, nella corte accensione di un meccanismo, ripresa dopo reload e reset; nella torre completamento dei quattro meccanismi.
+- nella corte ripresa dopo reload e reset; nella torre completamento dei quattro meccanismi (smoke);
+- passaggio al capitolo successivo, schermata semplice, mappa con capitoli chiusi e feedback SymPy sull'errore del prodotto (suite completa).
 
 Comandi utili:
 

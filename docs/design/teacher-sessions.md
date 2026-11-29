@@ -1,8 +1,11 @@
 # Accesso docente e sessioni di gioco
 
-Stato: **requisiti futuri (post demo-1)**. Non implementato; non modifica il
-perimetro demo-1 descritto in `docs/DEMO_SCOPE.md`. I requisiti funzionali sono
-in `docs/policy_accesso_prof_e_gestione_sessione_gioco.md`.
+Stato: **prossimo passo, non ancora implementato**. Il pannello docente sarà la
+seconda parte del prodotto, a `/docente/`, accanto al gioco (`docs/GIOCO.md`).
+Richiede un backend ospitato online: GitHub Pages pubblica solo file statici.
+I requisiti funzionali sono in
+`docs/policy_accesso_prof_e_gestione_sessione_gioco.md`; le domande aperte in
+`../domande_sessione_di_gioco.md`, fuori dal repository.
 
 ## Decisioni confermate
 
@@ -75,10 +78,15 @@ Il GDD §11.1 non copre la sessione multigiocatore. Servono entità aggiuntive:
   enigma, eventuale pausa/riprendi lato docente.
 - **Formato di export:** CSV (come da GDD §12) o JSON; elenco esatto dei campi.
 
-## Meccanismi segreti nella demo-2
+## Meccanismi segreti
 
-La demo statica conserva un meccanismo segreto per capitolo ma lo disattiva con
-`campaign.teacher.secretRooms: false` in `demo-2/campaign.json`. Quando il
-pannello docente esisterà, lo stesso interruttore potrà riattivarli: il client
-filtra già i meccanismi segreti, li esclude da punteggio e completamento e
-nasconde la sezione dedicata.
+`content/campaign.json` conserva un meccanismo segreto per capitolo (`secret:
+true`). Il backend li sa già verificare; il gioco per ora li esclude da scena,
+punteggio e completamento. Il pannello docente deciderà se attivarli per una
+sessione.
+
+## Capitoli aperti
+
+Oggi i capitoli si aprono in sequenza e `?stanza=` apre un capitolo anche se è
+chiuso (scorciatoia di revisione). Il pannello docente potrà scegliere quali
+capitoli sono disponibili in una sessione.

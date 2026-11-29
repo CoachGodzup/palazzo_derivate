@@ -62,6 +62,15 @@ ricevono il messaggio generico.
 - una risposta quasi corretta (`+0.001`) che deve restare `incorrect`, per
   evitare che la normalizzazione dei decimali allarghi l'accettazione.
 
-Il test E2E continua a usare il backend reale: lo stub statico
-(`client/stub.ts`) resta un ripiego per la demo su GitHub Pages e accetta solo
-le forme documentate in `docs/DEMO_SCOPE.md`.
+Il test E2E continua a usare il backend reale. Senza backend (online su GitHub
+Pages) il gioco ripiega sulla verifica di prova `game/verify.ts`, che confronta
+su punti campione e non sostituisce SymPy.
+
+## Contenuti verificati
+
+Il backend legge `content/campaign.json`, la stessa sorgente del gioco, e
+verifica tutti i meccanismi della campagna, segreti compresi
+(`POST /api/puzzles/{id}/verify`). All'avvio controlla con SymPy che ogni
+`derivativeSympy` sia la derivata di `functionSympy`: un errore nei contenuti
+ferma il server. Il feedback specifico su (fg)′ = f′g′ vale solo per i
+meccanismi la cui `rule` nomina il prodotto.

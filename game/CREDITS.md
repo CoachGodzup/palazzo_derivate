@@ -1,6 +1,6 @@
 # Demo-3 — Crediti e licenze degli asset
 
-Tutti i file in `demo-3/assets/` sono elencati qui. Sono ammessi solo asset con
+Tutti i file in `game/assets/` sono elencati qui. Sono ammessi solo asset con
 licenza CC0 o OFL verificata.
 
 ## Interfaccia — `assets/ui/`
@@ -58,7 +58,7 @@ https://opengameart.org/content/new-platformer-pack. Testo della licenza in
 Viste frontali ortografiche dei modelli del pack **Desert Mosque and Madrasa
 Courtyard** ([3dassets.dev](https://3dassets.dev/packs/desert-mosque-and-madrasa-courtyard)),
 licenza **CC0 1.0**, già presenti in `demo-4/assets/models/`. Sono immagini PNG
-generate una volta sola (200 px per metro): la demo non carica modelli 3D.
+generate una volta sola (200 px per metro): il gioco non carica modelli 3D.
 Colori scaldati; contorno `#3a2418` aggiunto dove indicato.
 
 | File             | Modello (`.glb`)          | Ritocco                          |

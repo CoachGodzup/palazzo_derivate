@@ -6,16 +6,23 @@ Un gioco educativo per imparare le derivate: un'escape room ambientata in un pal
 
 ## Stato
 
-- **2D — in sviluppo.** Percorso attivo:
-  - demo-1: Phaser 3 + MathLive + FastAPI/SymPy (`npm run dev`);
-  - demo-2: campagna statica in otto capitoli (`npm run dev:demo2`);
-  - demo-3: La Corte delle Meridiane e La torre degli ingranaggi, statiche (`npm run dev:demo3`, oppure `make` per aprirla subito nel browser).
-- **3D Godot — futuro sviluppo.** `demo-4/` (Godot 4, export Web) è un prototipo
-  congelato, fuori dal perimetro corrente. Vedi `docs/DEMO_4_SCOPE.md`.
+- **Il gioco — in sviluppo.** Otto capitoli, un'ora del giorno ciascuno, in `game/`, con contenuti in `content/campaign.json`. Corte e torre sono stanze illustrate, gli altri capitoli usano per ora una schermata semplice. Online: https://coachgodzup.github.io/palazzo_derivate/
+- **Pannello docente — prossimo passo.** Requisiti in `docs/design/teacher-sessions.md`.
+- **3D Godot — futuro sviluppo.** `demo-4/` è un prototipo congelato e non pubblicato. Vedi `docs/DEMO_4_SCOPE.md`.
+- Le demo precedenti (demo-1 Phaser, demo-2 a schede, demo-3) sono archiviate nel tag git `archivio-demo-1-2-4`.
+
+## Avvio
+
+```bash
+npm install
+UV_PROJECT_ENVIRONMENT=.venv uv sync --project server
+make            # gioco e backend SymPy, apre il browser su http://localhost:5173
+make statico    # solo il gioco, con la verifica di prova come online
+```
 
 ## Documentazione
 
 - `AGENTS.md`: istruzioni operative, struttura, comandi e regole.
+- `docs/GIOCO.md`: perimetro e criteri di revisione del gioco.
 - `Il_Palazzo_delle_Derivate_GDD_v1.1.md`: game design document.
-- `docs/DEMO_SCOPE.md`, `docs/DEMO_2_SCOPE.md`, `docs/DEMO_3_SCOPE.md`: perimetro delle demo.
-- `docs/design/`: decisioni di design per area (stile, gameplay, frontend, backend, audio, test).
+- `docs/design/`: decisioni di design per area (narrazione, stile, gameplay, frontend, backend, test, sessioni docente).

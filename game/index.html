@@ -6,9 +6,9 @@
     <meta name="theme-color" content="#47c4e0" />
     <meta
       name="description"
-      content="Demo 3 de Le Mille e Una Derivata: stanze illustrate con meccanismi da risvegliare calcolando derivate."
+      content="Le Mille e Una Derivata: un'escape room nel calcolo differenziale. Otto capitoli, un'ora del giorno ciascuno, meccanismi da risvegliare calcolando derivate."
     />
-    <title>Le Mille e Una Derivata · La Corte delle Meridiane</title>
+    <title>Le Mille e Una Derivata</title>
   </head>
   <body>
     <main id="room-stage" class="room-stage">
@@ -27,6 +27,15 @@
         </div>
         <h1 id="room-title" class="ribbon">La Corte delle Meridiane</h1>
         <div class="hud-actions">
+          <button
+            class="round-button"
+            id="map-button"
+            type="button"
+            aria-label="Mappa del palazzo"
+            title="Mappa del palazzo"
+          >
+            ⌂
+          </button>
           <button
             class="round-button"
             id="help-button"
@@ -174,13 +183,17 @@
         <math-field read-only class="rule-formula">[f(g(x))]'=f'(g(x))\cdot g'(x)</math-field>
         <p>Deriva la funzione esterna e moltiplica per la derivata di quella interna.</p>
       </div>
-      <p class="demo-link"><a id="room-link" href="./"></a></p>
-      <p class="demo-link"><a href="../">← Torna alla demo 1</a></p>
-      <p class="journal-note">
-        Demo di prova: la verifica è locale e confronta la tua risposta con la derivata attesa in
-        diversi punti, quindi accetta forme equivalenti, anche non semplificate. La versione
-        completa userà il motore simbolico SymPy.
-      </p>
+      <p id="verify-mode" class="journal-note"></p>
+    </dialog>
+
+    <dialog id="map-dialog" class="modal map-modal" aria-labelledby="map-title">
+      <button class="modal-close" id="close-map" type="button" aria-label="Chiudi la mappa">
+        ×
+      </button>
+      <span class="eyebrow">Dall'alba a fuori dal tempo</span>
+      <h2 id="map-title">La mappa del palazzo</h2>
+      <p>Ogni capitolo si apre quando hai completato il precedente.</p>
+      <ol id="map-list" class="map-list"></ol>
     </dialog>
 
     <dialog

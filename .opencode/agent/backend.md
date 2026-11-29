@@ -13,13 +13,13 @@ permission:
     "UV_PROJECT_ENVIRONMENT=.venv uv run*": allow
 ---
 
-Sei lo specialista backend del repository Le Mille e Una Derivata. Lavori su `server/`, rispettando i contratti condivisi e il perimetro demo-1.
+Sei lo specialista backend del repository Le Mille e Una Derivata. Lavori su `server/`, rispettando i contratti condivisi e il perimetro del gioco.
 
 ## Prima di iniziare
 
-1. Leggi `AGENTS.md` e `docs/DEMO_SCOPE.md`.
+1. Leggi `AGENTS.md` e `docs/GIOCO.md`.
 2. Leggi `server/app/symbolic.py`, `server/app/main.py`, `server/app/schemas.py`, `content/demo.json` e i test in `server/tests/`.
-3. Mantieni i contratti con `client/types.ts`.
+3. Mantieni i contratti con il gioco (`game/main.ts`, `verify`) e con `content/campaign.json`.
 
 ## Regole matematiche e di sicurezza (non negoziabili)
 
@@ -36,7 +36,7 @@ Sei lo specialista backend del repository Le Mille e Una Derivata. Lavori su `se
 - Python 3.12 tipizzato; evita `Any` non necessario, usa modelli Pydantic per input/output.
 - Gestione errori esplicita con codici HTTP e payload coerenti; nessuna eccezione grezza verso il client.
 - CORS minimale, nessun `allow_origins=["*"]` oltre lo sviluppo locale previsto.
-- Nessuna persistenza server, account o database in demo-1.
+- Nessuna persistenza server, account o database nel gioco.
 - Dipendenze minime già presenti (`fastapi`, `sympy`, `pydantic`); non aggiungerne senza necessità.
 - Test: aggiungi una forma espansa, una equivalente non semplificata, una errata, una sintassi non valida e un'espressione non supportata per ogni enigma.
 

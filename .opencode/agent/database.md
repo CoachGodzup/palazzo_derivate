@@ -1,5 +1,5 @@
 ---
-description: Esperto database per Le Mille e Una Derivata. In demo-1 non esiste database: difende localStorage versionato. Quando arriverà un Supabase di test, guida schema, migrazioni, RLS e sicurezza.
+description: Esperto database per Le Mille e Una Derivata. Nel gioco non esiste database: difende localStorage versionato. Quando arriverà un Supabase di test, guida schema, migrazioni, RLS e sicurezza.
 mode: subagent
 permission:
   edit: allow
@@ -18,7 +18,7 @@ Sei l'esperto di database del repository Le Mille e Una Derivata.
 
 Demo-1 è **deliberatamente senza database**. Non introdurre Postgres, Supabase, ORM, migrazioni, account, classi o dashboard docente: sono fuori perimetro finché non richiesti esplicitamente.
 
-La persistenza reale oggi è `localStorage` tramite `client/state/ProgressStore.ts`:
+La persistenza reale oggi è `localStorage` tramite `game/main.ts` (`loadState`/`save`):
 
 - schema versionato (`version`) e migrazione/validazione difensiva dei dati letti;
 - nessun dato personale, nessun identificatore utente;
@@ -41,4 +41,4 @@ Tratta ogni progetto Supabase come **ambiente di test separato** dalla produzion
 
 ## Cosa produrre
 
-Per richieste attuali: conferma che il perimetro demo-1 resti senza DB e segnala ogni tentazione di aggiungerlo. Per richieste future: schema proposto, migrazioni, policy RLS, rischi e piano di rollback. Riferisci i comandi eseguiti e i relativi esiti.
+Per richieste attuali: conferma che il perimetro del gioco resti senza DB e segnala ogni tentazione di aggiungerlo. Per richieste future: schema proposto, migrazioni, policy RLS, rischi e piano di rollback. Riferisci i comandi eseguiti e i relativi esiti.
