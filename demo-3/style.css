@@ -597,37 +597,55 @@ math-field:focus-visible {
   animation: bounce-in 1s cubic-bezier(0.3, 1.6, 0.5, 1) 0.2s;
 }
 
-.tutorial-steps {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-  margin: 18px 0;
-}
-
-.tutorial-steps > div {
-  padding: 10px;
-  border: 3px solid var(--theme-ink);
-  border-radius: 14px;
+.tale {
+  margin: 0 0 14px;
+  padding: 12px 16px;
+  border-left: 4px solid var(--theme-accent);
+  border-radius: 4px 14px 14px 4px;
   background: var(--theme-paper-light);
+  text-align: left;
 }
 
-.tutorial-steps > div > span {
+.tale blockquote {
+  margin: 0;
+  font-size: 16px;
+  font-style: italic;
+  line-height: 1.45;
+}
+
+.tale figcaption {
+  margin-top: 6px;
   color: var(--theme-accent);
-  font-size: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-align: right;
+  text-transform: uppercase;
+}
+
+.tutorial-steps {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.tutorial-steps li {
+  padding: 4px 12px;
+  border: 3px solid var(--theme-ink);
+  border-radius: 999px;
+  background: var(--theme-paper-light);
+  font-size: 15px;
   font-weight: 700;
 }
 
-.tutorial-steps p {
-  margin: 0;
-  font-size: 13px;
+.tutorial-steps li > span {
+  color: var(--theme-accent);
 }
 
-.tutorial-steps strong {
-  display: block;
-  font-size: 16px;
-}
-
-.modal .mock-note,
 .modal .modal-footnote,
 .modal .score-note,
 .modal .mastery-note,
@@ -1128,8 +1146,12 @@ kbd {
   }
 
   .tutorial-steps {
-    grid-template-columns: 1fr;
     gap: 6px;
+  }
+
+  .tutorial-steps li {
+    padding: 3px 9px;
+    font-size: 14px;
   }
 
   math-field {

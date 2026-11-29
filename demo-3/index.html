@@ -56,30 +56,20 @@
       <div class="modal-ornament" aria-hidden="true">✦</div>
       <span id="welcome-eyebrow" class="eyebrow"></span>
       <h2 id="welcome-title"></h2>
-      <p id="room-intro"></p>
+      <figure class="tale">
+        <blockquote id="room-intro"></blockquote>
+        <figcaption>Racconta Sherazade</figcaption>
+      </figure>
+      <ol class="tutorial-steps" aria-label="Come si gioca">
+        <li><span>01</span> Scegli</li>
+        <li><span>02</span> Deriva</li>
+        <li><span>03</span> Risveglia</li>
+      </ol>
       <p id="welcome-copy"></p>
-      <div class="tutorial-steps">
-        <div>
-          <span>01</span>
-          <p><strong>Scegli</strong><span id="pick-step"></span></p>
-        </div>
-        <div>
-          <span>02</span>
-          <p><strong>Deriva</strong><span>Scrivi liberamente f′(x).</span></p>
-        </div>
-        <div>
-          <span>03</span>
-          <p><strong>Risveglia</strong><span id="wake-step"></span></p>
-        </div>
-      </div>
-      <p class="mock-note">
-        Questa è una demo mock: la verifica è locale e accetta forme equivalenti, ma non sostituisce
-        il motore simbolico SymPy della versione completa.
-      </p>
       <button id="enter-button" class="primary-button" type="button">
         <span id="enter-label"></span><span aria-hidden="true">→</span>
       </button>
-      <p class="modal-footnote">Nessun game over · Indizi disponibili · Progresso locale</p>
+      <p class="modal-footnote">Nessun game over · Indizi sempre disponibili</p>
     </dialog>
 
     <dialog id="puzzle-dialog" class="modal puzzle-modal" aria-labelledby="puzzle-title">
@@ -187,8 +177,9 @@
       <p class="demo-link"><a id="room-link" href="./"></a></p>
       <p class="demo-link"><a href="../">← Torna alla demo 1</a></p>
       <p class="journal-note">
-        In questa demo la verifica confronta la tua risposta con la derivata attesa in diversi
-        punti: puoi usare forme equivalenti, anche non semplificate.
+        Demo di prova: la verifica è locale e confronta la tua risposta con la derivata attesa in
+        diversi punti, quindi accetta forme equivalenti, anche non semplificate. La versione
+        completa userà il motore simbolico SymPy.
       </p>
     </dialog>
 
@@ -200,7 +191,10 @@
       <div class="completion-burst" aria-hidden="true">✦</div>
       <span id="completion-eyebrow" class="eyebrow"></span>
       <h2 id="completion-title"></h2>
-      <p id="completion-copy"></p>
+      <figure class="tale">
+        <blockquote id="room-outro"></blockquote>
+        <figcaption>Racconta Sherazade</figcaption>
+      </figure>
       <div class="final-score"><span id="final-score">0</span><small>/ 400 PUNTI</small></div>
       <div class="completion-stats">
         <div><strong id="final-attempts">0</strong><span>Tentativi</span></div>

@@ -11,8 +11,8 @@
       "number": "0",
       "name": "La corte delle meridiane",
       "theme": "Alba · significato della derivata e prime regole",
-      "intro": "All'alba l'ombra dello gnomone comincia a muoversi. Qui il viaggiatore impara a leggere la pendenza di una curva e a riconoscere la derivata come la velocità con cui qualcosa cambia.",
-      "outro": "La porta delle meridiane si apre. Oltre la soglia, l'acqua del cortile comincia a mormorare.",
+      "intro": "All'alba entri nella corte delle meridiane. Il sole è sorto, ma l'ombra dello gnomone non si muove: il Visir ha fermato il tempo, e solo tu puoi rimetterlo in cammino.",
+      "outro": "L'ombra riprende a camminare. Sulla soglia c'è una pagina strappata, firmata dall'apprendista: “la derivata di 5 è 5”. Tu ora sai che non è vero.",
       "rooms": [
         {
           "id": "c0-r1",
@@ -122,8 +122,8 @@
       "number": "1",
       "name": "Il cortile delle fontane",
       "theme": "Mattina · potenze, polinomi, radicali e potenze negative",
-      "intro": "È mattina e le fontane non seguono più il ritmo del sole. Ripristina i quattro meccanismi del cortile calcolando le derivate che ne governano il movimento.",
-      "outro": "L'ultimo getto riprende a salire. La porta del cortile si apre verso la torre degli ingranaggi.",
+      "intro": "A metà mattina scendi nel cortile, dove i getti delle fontane sono congelati a metà volo. Accanto alla vasca c'è un'altra pagina dell'apprendista: “Per derivare 3x⁴ basta abbassare l'esponente: 3x³.”",
+      "outro": "L'ultimo getto riprende a salire, e il suo mormorio ti accompagna verso la torre degli ingranaggi.",
       "rooms": [
         {
           "id": "c1-r1",
@@ -233,8 +233,8 @@
       "number": "2",
       "name": "La torre degli ingranaggi",
       "theme": "Mezzogiorno · regola del prodotto",
-      "intro": "Nella torre, due ruote dentate si muovono insieme: il moto dell'una dipende dal moto dell'altra. La derivata di un prodotto non è il prodotto delle derivate.",
-      "outro": "Gli ingranaggi si incastrano con un clic profondo. La torre trema e apre una scala che scende alla sala del tesoro.",
+      "intro": "A mezzogiorno le ruote della torre sono ferme, e su una trovi un'altra pagina dell'apprendista: “Il moto di due ruote è il prodotto dei loro moti.” Non fidarti.",
+      "outro": "Le ruote tornano a trascinarsi a vicenda, e una scala scende verso la sala del tesoro.",
       "rooms": [
         {
           "id": "c2-r1",
@@ -344,8 +344,8 @@
       "number": "3",
       "name": "La sala del tesoro dei quaranta ladroni",
       "theme": "Primo pomeriggio · regola del quoziente",
-      "intro": "Sotto il palazzo il bottino va spartito fra i ladroni. La parte di ciascuno dipende da quanto cresce il bottino e da quanti diventano i ladroni: serve la regola del quoziente.",
-      "outro": "La roccia si apre e la scala risale verso il bazar, dove il sole sta calando.",
+      "intro": "Nel primo pomeriggio scendi sotto il palazzo, dove il bottino dei quaranta ladroni è sigillato nella roccia. Fra le monete c'è un'altra pagina: “Per sapere come cambia la parte di ciascuno, dividi come cambia il bottino per come cambiano i ladroni.”",
+      "outro": "Apriti sesamo: la roccia si apre, e la scala risale verso il bazar mentre il sole cala.",
       "rooms": [
         {
           "id": "c3-r1",
@@ -455,8 +455,8 @@
       "number": "4",
       "name": "Il bazar degli alchimisti",
       "theme": "Tramonto · esponenziali e logaritmi",
-      "intro": "Al tramonto le ampolle del bazar ribollono. Alcune pozioni fermentano, altre svaniscono: dietro la crescita e il decadimento ci sono esponenziali e logaritmi.",
-      "outro": "L'ultima ampolla torna limpida. Una scala sale all'osservatorio, mentre in cielo compaiono le prime stelle.",
+      "intro": "Al tramonto il bazar è silenzioso: le pozioni non fermentano e non svaniscono più. Su un banco c'è un'altra pagina: “eˣ è una potenza come le altre: (eˣ)′ = x·eˣ⁻¹.”",
+      "outro": "L'ultima ampolla torna limpida, e sopra l'osservatorio si accendono le prime stelle.",
       "rooms": [
         {
           "id": "c4-r1",
@@ -566,8 +566,8 @@
       "number": "5",
       "name": "L'osservatorio celeste",
       "theme": "Notte · funzioni trigonometriche",
-      "intro": "È notte e in cima alla torre gli astri hanno perso il loro ciclo. Seno e coseno governano le orbite: derivali per rimetterle in moto.",
-      "outro": "Le sfere riprendono a girare. Una porta d'argento conduce al palazzo degli specchi.",
+      "intro": "È notte, e in cima alla torre gli astri sono fermi nel cielo. Sul cannocchiale qualcuno ha lasciato un'altra pagina: “Il coseno si deriva nel seno: (cos x)′ = sin x.”",
+      "outro": "Le sfere riprendono a girare, e una porta d'argento si apre sul palazzo degli specchi.",
       "rooms": [
         {
           "id": "c5-r1",
@@ -673,8 +673,8 @@
       "number": "6",
       "name": "Il palazzo degli specchi",
       "theme": "Notte fonda · regola della catena e composizioni",
-      "intro": "Gli specchi moltiplicano le immagini e le funzioni si annidano una dentro l'altra. Per attraversare la sala bisogna derivare anche ciò che sta all'interno.",
-      "outro": "Gli specchi si allineano e il riflesso mostra una stanza che non c'era. La via per la Camera del Tempo è aperta.",
+      "intro": "A notte fonda entri fra gli specchi, dove ogni riflesso ne contiene un altro e nessuno si muove. Su una cornice c'è l'ultima pagina scritta: “Lo specchio si deriva, il riflesso no: (sin 2x)′ = cos 2x.”",
+      "outro": "Gli specchi si allineano e mostrano una stanza che prima non c'era: la Camera del Tempo.",
       "rooms": [
         {
           "id": "c6-r1",
@@ -784,8 +784,8 @@
       "number": "7",
       "name": "La Camera del Tempo",
       "theme": "Fuori dal tempo · combinazioni di regole e prova finale",
-      "intro": "La Camera del Tempo è il cuore del palazzo: qui tutte le regole si intrecciano. Il Visir ha spezzato l'ultimo sigillo e il tempo scorre all'indietro.",
-      "outro": "Il meccanismo centrale si ferma, poi riparte nel verso giusto. Le Mille e Una Derivata hanno ritrovato il loro ritmo.",
+      "intro": "Fuori dal tempo ti aspetta un vecchio con un quaderno in mano, e riconosci la grafia di tutte le pagine. È il Visir, il primo apprendista del Maestro, e l'ultima pagina del suo quaderno è bianca.",
+      "outro": "La clessidra si riempie, il Visir torna a invecchiare e fuori dal palazzo del sultano spunta l'alba. E ora, apprendista, che cosa scriverai sulla pagina bianca?",
       "rooms": [
         {
           "id": "c7-r1",

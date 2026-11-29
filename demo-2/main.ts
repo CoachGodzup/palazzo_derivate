@@ -296,7 +296,7 @@ function renderChapterHero(chapter: Chapter): void {
   element("chapter-number").textContent = chapter.number;
   element("chapter-theme").textContent = chapter.theme;
   element("chapter-title").textContent = chapter.name;
-  element("chapter-intro").textContent = chapter.intro;
+  element("chapter-intro").textContent = `Racconta Sherazade: «${chapter.intro}»`;
   element("chapter-fraction").textContent = `${solved} / ${main.length}`;
   element("chapter-progress-bar").style.width = `${formatPercent(solved, main.length)}%`;
 }

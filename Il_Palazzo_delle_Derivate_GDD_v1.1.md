@@ -5,7 +5,7 @@
 **Versione:** 1.1 — Markdown  
 **Base documentale:** GDD v1.0 del 2 novembre 2026 e decisioni recuperate dalla conversazione *Concept escape room derivate*.  
 **Stato:** documento di lavoro per avviare una Proof of Concept (PoC).  
-**Revisione del 29 novembre 2026:** nuova suddivisione della campagna (sezioni 4 e 7): un capitolo per ora del giorno, una stanza da quattro meccanismi per capitolo, esponenziali e logaritmi nel bazar, quoziente nella sala del tesoro. La narrazione verrà rivista a parte.
+**Revisione del 29 novembre 2026:** nuova suddivisione della campagna (sezioni 4 e 7): un capitolo per ora del giorno, una stanza da quattro meccanismi per capitolo, esponenziali e logaritmi nel bazar, quoziente nella sala del tesoro. La narrazione è stata rivista a parte: le decisioni sono in `docs/design/narrative.md`.
 
 > **Nota sulla ricostruzione:** non è stato possibile recuperare il transcript integrale, parola per parola, della vecchia chat. È stato però recuperato il GDD v1.0 prodotto al termine della conversazione e il riepilogo delle decisioni prese. Questo documento riorganizza e rende utilizzabile quel materiale; non presenta come decisioni definitive le opzioni che nel GDD originale risultavano ancora aperte.
 
@@ -36,6 +36,8 @@ Il principio guida è che la matematica costituisca il gameplay. Il calcolo non 
 
 ## 2. Premessa narrativa e direzione artistica
 
+> **Aggiornamento del 29 novembre 2026:** la storia è definita in `docs/design/narrative.md`, che prevale su questa sezione. In sintesi: Sherazade racconta la campagna come la mille-e-unesima notte; il giocatore è l'ultimo apprendista del Maestro delle Ore; il Visir, che vuole fermare il tempo in un istante perfetto, si rivela nella Camera del Tempo come il primo apprendista del Maestro.
+
 Un antico sovrano costruì un palazzo nel quale ogni ambiente rappresentava una legge della natura: la meridiana il passare del tempo, le fontane il movimento, gli ingranaggi le variazioni che si trascinano a vicenda, il tesoro la spartizione, le ampolle degli alchimisti la crescita e il decadimento, l'osservatorio il moto ciclico degli astri e gli specchi le trasformazioni. Un Visir ha alterato il funzionamento del palazzo nel tentativo di controllare il Tempo. Il protagonista deve attraversare le stanze sigillate e raggiungere la Camera del Tempo.
 
 Ogni capitolo può essere introdotto da un personaggio o da un breve racconto, evitando di interrompere troppo spesso il flusso degli enigmi.
@@ -50,7 +52,7 @@ Ogni capitolo può essere introdotto da un personaggio o da un breve racconto, e
 
 > **Aggiornamento:** demo-1 e demo-2 usano la palette Retro 82 (blu notte, arancio, verde acqua, rosso acceso); demo-3 usa uno stile cartoon per stanza («fiaba solare»). Le scelte correnti sono in `docs/design/style.md`, che prevale su questa sezione.
 
-Il protagonista e la caratterizzazione definitiva dell'antagonista non erano ancora stati scelti: si vedano le decisioni aperte.
+Protagonista e antagonista sono stati scelti il 29 novembre 2026: si veda `docs/design/narrative.md`.
 
 ## 3. Obiettivi didattici
 
@@ -305,7 +307,7 @@ Il riconoscimento degli errori richiede un'analisi strutturale della risposta e 
 
 ## 9. Progressione, punteggi e ricompense
 
-La **Sabbia del Tempo** è una risorsa narrativa utilizzabile per suggerimenti o riattivazioni di dispositivi. Non deve bloccare l'accesso alle stanze successive né generare game over punitivi.
+La **Sabbia del Tempo** è una risorsa solo narrativa: ogni meccanismo risolto la restituisce alla clessidra del palazzo (`docs/design/narrative.md`, sezione 4); non si spende per suggerimenti. Non deve bloccare l'accesso alle stanze successive né generare game over punitivi.
 
 ### 9.1 Punteggio proposto per stanza
 
@@ -437,10 +439,10 @@ Questi punti erano esplicitamente lasciati alla discussione nel GDD v1.0 e non v
 
 | Decisione | Opzioni / nota |
 |---|---|
-| Protagonista | Giovane avventuriero agile, ispirato a *Prince of Persia*, oppure apprendista sapiente più vicino alle *Mille e una notte*. |
-| Antagonista | Visir ricorrente in scena oppure figura misteriosa presente attraverso messaggi e illusioni. |
+| Protagonista | **Deciso** (`docs/design/narrative.md`): l'ultimo apprendista del Maestro delle Ore, senza nome né volto, raccontato in seconda persona da Sherazade. |
+| Antagonista | **Deciso** (`docs/design/narrative.md`): il Visir non si vede fino alla Camera del Tempo, dove si rivela come il primo apprendista del Maestro. |
 | Fallimento | Preferibile evitare game over punitivi; eventuali trappole potrebbero riportare all'inizio della stanza con penalità contenuta. |
-| Sabbia del Tempo | Risorsa consumabile per aiuti e dispositivi oppure valuta narrativa per suggerimenti e ricompense. |
+| Sabbia del Tempo | **Deciso** (`docs/design/narrative.md`): risorsa solo narrativa che riempie la clessidra del palazzo; non si spende per gli indizi. |
 | Programma matematico | Confermare ordine e presenza di logaritmi, esponenziali e trigonometriche in base al percorso scolastico; i capitoli 4 e 5 sono scambiabili. |
 | Stanza del quoziente | Sala del tesoro dei quaranta ladroni (proposta corrente) oppure biblioteca proibita, purché i meccanismi abbiano forma di frazione, per esempio una pagina sopra e una sotto. |
 | Enigmi segreti | Valutare approfondimenti diversi (derivate seconde, parametri, funzioni a tratti): oggi la verifica ammette solo la derivata prima nella variabile `x`. |

@@ -61,7 +61,7 @@ Struttura della pagina, flusso, uscita bloccata, verifica mock, punteggio (`/ 40
 
 - La torre annuncia la via «verso la sala del tesoro», stanza non ancora presente.
 - Lo gnomone è un normale esercizio su `x²`: l'esplorazione interattiva del rapporto incrementale e della tangente (GDD, 0.1) non è ancora presente.
-- Il campo `outro` di stanza e il campo `icon` di meccanismo sono nei contenuti ma l'interfaccia non li mostra: le icone vengono dalla scena.
+- Il campo `icon` di meccanismo è nei contenuti ma l'interfaccia non lo mostra: le icone vengono dalla scena.
 - Il colore `theme-color` del browser, definito in `index.html`, resta quello della corte anche nella torre.
 
 ## Stile grafico
@@ -71,6 +71,7 @@ I punti seguenti descrivono la corte; la torre usa la stessa cornice, con le dif
 - **Tema «fiaba solare»**, scelto dal campo `room.theme`; variabili in `demo-3/theme.css`.
 - **Scena a tutto schermo** disegnata in SVG da `demo-3/scene.ts`: sbiadita finché la stanza non è risolta, con una disposizione dedicata agli schermi verticali.
 - **Interfaccia da gioco**: punteggio con una stella per meccanismo, titolo su nastro, pulsanti `?` e ricomincia, quattro pulsanti dei meccanismi in basso, dialoghi su pergamena.
+- **Benvenuto compatto**, pensato per stare su uno smartphone senza scorrere: titolo, racconto di Sherazade, i tre passi (Scegli · Deriva · Risveglia) come etichette su una riga, la regola d'uscita della stanza (`copy.welcomeCopy`) e il pulsante d'ingresso. La nota sulla verifica mock è nel taccuino delle regole.
 - **Un meccanismo risolto si accende nella scena**: l'ombra dello gnomone percorre il quadrante accelerando, quella sulla pietra graduata avanza di tratti uguali, il sole si sveglia, la porta si spalanca.
 - **Completamento**: la corte torna a colori, un lampo di luce attraversa la scena, i pulsanti scivolano via e compare il **riepilogo di completamento** (punteggio `/ 400`), come descritto in `docs/design/gameplay.md`, «Completamento della stanza».
 - **Asset**: interfaccia da UI Pack Adventure di Kenney (CC0) e font Fredoka (OFL), elencati in `demo-3/CREDITS.md`.
@@ -90,7 +91,7 @@ La demo è interamente statica: non chiama FastAPI e non usa SymPy.
 ## Contenuti
 
 - Sorgente unica dei contenuti: `demo-3/rooms.json`.
-- Campi per stanza: `id`, `slug`, `name`, `theme`, `scene` (`court` | `tower`), `intro`, `outro`, `copy` (testi dell'interfaccia), `previous` / `next` facoltativi, `mechanisms`.
+- Campi per stanza: `id`, `slug`, `name`, `theme`, `scene` (`court` | `tower`), `intro` e `outro` (racconto di Sherazade, mostrato nel benvenuto e nel riepilogo di completamento; regole dei testi in `docs/design/narrative.md`), `copy` (testi dell'interfaccia: `eyebrow`, `welcomeTitle`, `welcomeCopy` con la regola d'uscita della stanza, `enter`, `completeState`, `completionEyebrow`, `completionTitle`, `admire`, `resetToast`, `exitUnlocked`), `previous` / `next` facoltativi, `mechanisms`.
 - Campi per meccanismo: `id`, `name`, `kind` (corte: `gnomon` | `step` | `sigil` | `gate`; torre: `pair` | `eccentric` | `root` | `great`), `icon`, `functionDisplay`, `functionSympy`, `functionLatex`, `derivativeSympy`, `prompt`, `rule`, `difficulty`, `targetSeconds`, `exit`, `hints`.
 - Torre: la prima coppia, la ruota eccentrica, la ruota e la radice, il grande meccanismo. Funzioni, derivate e indizi sono quelli del capitolo 2 di `demo-2/campaign.json`.
 - Corte: lo gnomone (`x²`), il passo dell'ombra (`4x+1`), il sigillo solare (`x²+2x`), la porta delle meridiane (`3x²−5x+4`). Funzioni, derivate e indizi sono quelli del capitolo 0 di `demo-2/campaign.json`. Gli identificativi (`c0-r1` … `c0-r4`) sono nuovi: i progressi salvati per la corte precedente vengono ignorati, quelli della torre restano.

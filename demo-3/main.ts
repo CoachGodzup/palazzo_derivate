@@ -29,13 +29,10 @@ interface RoomCopy {
   eyebrow: string;
   welcomeTitle: string;
   welcomeCopy: string;
-  pickStep: string;
-  wakeStep: string;
   enter: string;
   completeState: string;
   completionEyebrow: string;
   completionTitle: string;
-  completionCopy: string;
   admire: string;
   resetToast: string;
   exitUnlocked: string;
@@ -308,7 +305,6 @@ function renderPanel(): void {
     }),
   );
   element("room-title").textContent = room.name;
-  element("room-intro").textContent = room.intro;
   element("scene-state").textContent = isRoomComplete()
     ? room.copy.completeState
     : `${solved} / ${mechanisms.length} meccanismi riattivati`;
@@ -641,12 +637,11 @@ function applyRoomCopy(): void {
     "welcome-eyebrow": copy.eyebrow,
     "welcome-title": copy.welcomeTitle,
     "welcome-copy": copy.welcomeCopy,
-    "pick-step": copy.pickStep,
-    "wake-step": copy.wakeStep,
     "enter-label": copy.enter,
     "completion-eyebrow": copy.completionEyebrow,
     "completion-title": copy.completionTitle,
-    "completion-copy": copy.completionCopy,
+    "room-intro": `«${room.intro}»`,
+    "room-outro": `«${room.outro}»`,
     "admire-label": copy.admire,
   };
   for (const [id, text] of Object.entries(texts)) element(id).textContent = text;
