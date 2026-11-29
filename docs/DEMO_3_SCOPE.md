@@ -13,7 +13,7 @@ Al completamento della corte il riepilogo propone di salire alla torre. La torre
 
 URL previsto su GitHub Pages: `https://coachgodzup.github.io/palazzo_derivate/demo-3/`.
 
-Flusso: benvenuto → osservazione → quattro meccanismi (in ordine libero) → completamento → la corte torna a colori.
+Flusso: benvenuto → osservazione → tre meccanismi in ordine libero → l'uscita si sblocca → completamento → la corte torna a colori.
 
 ## Differenze tra le due stanze
 
@@ -28,7 +28,7 @@ La corte è il tutorial (capitolo 0 del GDD), la torre è il capitolo 2. Il capi
 | 3         | sigillo, potenze e somme            | 2, 90 s            | ruota e radice, prodotto e radicali     | 3, 180 s           |
 | 4         | porta, potenze e somme              | 2, 120 s           | grande meccanismo, prodotto di polinomi | 3, 210 s           |
 
-La corte introduce la derivata con parabole, rette e polinomi di secondo grado; la torre insiste sulla regola del prodotto con difficoltà crescente. La somma dei tempi indicativi è 330 s per la corte e 690 s per la torre. La complessità è mostrata su una scala di tre rombi. Nelle due stanze i meccanismi si risolvono in ordine libero: il vincolo del meccanismo d'uscita previsto dal GDD non è ancora implementato.
+La corte introduce la derivata con parabole, rette e polinomi di secondo grado; la torre insiste sulla regola del prodotto con difficoltà crescente. La somma dei tempi indicativi è 330 s per la corte e 690 s per la torre. La complessità è mostrata su una scala di tre rombi. In entrambe le stanze i primi tre meccanismi si risolvono in ordine libero; il quarto, d'uscita (porta delle meridiane e grande meccanismo), si sblocca dopo gli altri tre. Finché è bloccato il pulsante è disattivato e lo dice a parole; allo sblocco un avviso lo annuncia (`copy.exitUnlocked`).
 
 ### Scena e animazioni
 
@@ -55,7 +55,7 @@ Nella torre la ruota eccentrica gira senza la rotazione di avvio delle altre ruo
 
 ### Cosa è uguale
 
-Struttura della pagina, flusso, ordine libero, verifica mock, punteggio (`/ 400`), tre indizi per meccanismo, tastiera, taccuino delle regole, lampo di luce, ritardo del riepilogo e variabili dell'interfaccia: il tema «officina» ridefinisce solo il colore di fondo `--theme-sky`.
+Struttura della pagina, flusso, uscita bloccata, verifica mock, punteggio (`/ 400`), tre indizi per meccanismo, tastiera, taccuino delle regole, lampo di luce, ritardo del riepilogo e variabili dell'interfaccia: il tema «officina» ridefinisce solo il colore di fondo `--theme-sky`.
 
 ### Limiti noti
 
@@ -91,7 +91,7 @@ La demo è interamente statica: non chiama FastAPI e non usa SymPy.
 
 - Sorgente unica dei contenuti: `demo-3/rooms.json`.
 - Campi per stanza: `id`, `slug`, `name`, `theme`, `scene` (`court` | `tower`), `intro`, `outro`, `copy` (testi dell'interfaccia), `previous` / `next` facoltativi, `mechanisms`.
-- Campi per meccanismo: `id`, `name`, `kind` (corte: `gnomon` | `step` | `sigil` | `gate`; torre: `pair` | `eccentric` | `root` | `great`), `icon`, `functionDisplay`, `functionSympy`, `functionLatex`, `derivativeSympy`, `prompt`, `rule`, `difficulty`, `targetSeconds`, `hints`.
+- Campi per meccanismo: `id`, `name`, `kind` (corte: `gnomon` | `step` | `sigil` | `gate`; torre: `pair` | `eccentric` | `root` | `great`), `icon`, `functionDisplay`, `functionSympy`, `functionLatex`, `derivativeSympy`, `prompt`, `rule`, `difficulty`, `targetSeconds`, `exit`, `hints`.
 - Torre: la prima coppia, la ruota eccentrica, la ruota e la radice, il grande meccanismo. Funzioni, derivate e indizi sono quelli del capitolo 2 di `demo-2/campaign.json`.
 - Corte: lo gnomone (`x²`), il passo dell'ombra (`4x+1`), il sigillo solare (`x²+2x`), la porta delle meridiane (`3x²−5x+4`). Funzioni, derivate e indizi sono quelli del capitolo 0 di `demo-2/campaign.json`. Gli identificativi (`c0-r1` … `c0-r4`) sono nuovi: i progressi salvati per la corte precedente vengono ignorati, quelli della torre restano.
 - I testi sono in italiano e vivono nel file dei contenuti perché questa demo è un prototipo separato dal catalogo i18n della demo-1.
@@ -112,7 +112,7 @@ Verifica SymPy reale, account e classi, dashboard docente, sessione di gioco con
 
 ## Revisione
 
-I test automatici in `tests/e2e/demo-3.spec.ts` coprono, su desktop e portrait, errori e indizi, completamento in ordine libero, ripresa, reset e visibilità dei meccanismi; per la torre anche progressi separati, immagini caricate e passaggio dalla corte. Resta manuale il giudizio su disegno e animazioni.
+I test automatici in `tests/e2e/demo-3.spec.ts` coprono, su desktop e portrait, errori e indizi, uscita bloccata fino al terzo meccanismo, completamento, ripresa, reset e visibilità dei meccanismi; per la torre anche progressi separati, immagini caricate e passaggio dalla corte. Resta manuale il giudizio su disegno e animazioni.
 
 1. Aprire la pagina su desktop e a 390×844 px.
 2. Verificare che la scena sia sbiadita all'inizio, che i quattro meccanismi restino visibili tra HUD e pulsanti e che i pulsanti siano 2×2 su portrait.

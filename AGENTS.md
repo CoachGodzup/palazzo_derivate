@@ -97,6 +97,7 @@ I test E2E avviano automaticamente i servizi se non sono già attivi. Non usare 
 
 - Nessun game over e nessun blocco dovuto a punteggio o aiuti.
 - L'ordine demo-1 è sequenziale: sigillo → ingranaggi → fontana.
+- In demo-2 e demo-3 i primi tre meccanismi di una stanza sono in ordine libero; il quarto (campo `exit` nei contenuti) si sblocca dopo gli altri tre.
 - Gli indizi sono progressivi, facoltativi e registrati localmente; il punteggio non è una misura diretta dell'apprendimento.
 - Persistenza in `localStorage` con versione contenuto; nessun dato personale.
 - Target touch di almeno 44 px, focus visibile, messaggi testuali oltre al colore, dialoghi con focus nativo e supporto `prefers-reduced-motion`.

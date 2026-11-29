@@ -92,7 +92,8 @@
             "Deriva un termine alla volta: la derivata di una somma è la somma delle derivate.",
             "Per 3x² moltiplica 3 per 2 e abbassa l'esponente; per −5x resta il coefficiente −5.",
             "La derivata della costante 4 è zero."
-          ]
+          ],
+          "exit": true
         },
         {
           "id": "c0-s1",
@@ -202,7 +203,8 @@
             "Il 2 davanti alla parentesi moltiplica la derivata di x³ − 1; scrivi √x come x^(1/2) e 4/x² come 4x⁻².",
             "Deriva i tre addendi separatamente, poi somma i risultati.",
             "Controlla coefficienti e segni: 2·3 = 6, 5·(1/2) = 5/2 e −4·(−2) = 8."
-          ]
+          ],
+          "exit": true
         },
         {
           "id": "c1-s1",
@@ -312,7 +314,8 @@
             "Scegli f = 3x² − 2x + 1 e g = 2x³ + 5x.",
             "f′ = 6x − 2 e g′ = 6x² + 5.",
             "Sviluppa f′g + fg′ e raccogli i termini dello stesso grado."
-          ]
+          ],
+          "exit": true
         },
         {
           "id": "c2-s1",
@@ -422,7 +425,8 @@
             "f = x³ − 2x + 1, quindi f′ = 3x² − 2.",
             "g = x² + 3x + 2, quindi g′ = 2x + 3.",
             "Sviluppa f′g − fg′ con attenzione ai segni e lascia g² al denominatore."
-          ]
+          ],
+          "exit": true
         },
         {
           "id": "c3-s1",
@@ -532,7 +536,8 @@
             "f = eˣ + 1 e g = eˣ − 1 hanno entrambi derivata eˣ.",
             "Il numeratore è eˣ(eˣ − 1) − eˣ(eˣ + 1).",
             "Semplifica: resta −2eˣ al numeratore, con (eˣ − 1)² al denominatore."
-          ]
+          ],
+          "exit": true
         },
         {
           "id": "c4-s1",
@@ -638,7 +643,8 @@
             "Poni f = sin x e g = cos x.",
             "Il numeratore è f′g − fg′ = cos²x − sin x·(−sin x).",
             "Ricorda che cos²x + sin²x = 1."
-          ]
+          ],
+          "exit": true
         },
         {
           "id": "c5-s1",
@@ -748,7 +754,8 @@
             "Deriva separatamente 3e^(2x) e ln(x² + 1): in entrambi c'è una funzione interna.",
             "La derivata di e^u è e^u·u′, con u = 2x.",
             "La derivata di ln u è u′/u, con u = x² + 1."
-          ]
+          ],
+          "exit": true
         },
         {
           "id": "c6-s1",
@@ -858,7 +865,8 @@
             "Considera il quoziente tra (x² + 1)³ sin(2x) e eˣ.",
             "Deriva prima il prodotto al numeratore: servono catena e regola del prodotto.",
             "Il numeratore della derivata è f′eˣ − feˣ; raccogli e⁻ˣ e semplifica."
-          ]
+          ],
+          "exit": true
         },
         {
           "id": "c7-s1",

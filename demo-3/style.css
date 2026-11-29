@@ -464,6 +464,16 @@ math-field:focus-visible {
   border-image-source: var(--theme-button);
 }
 
+/* L'uscita bloccata resta leggibile: cambia l'icona, non il contrasto del testo. */
+.device.is-locked {
+  cursor: not-allowed;
+  transform: none;
+}
+
+.device.is-locked .device-icon {
+  opacity: 0.4;
+}
+
 .device-icon {
   grid-area: icon;
   width: 34px;

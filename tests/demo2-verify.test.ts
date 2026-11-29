@@ -15,6 +15,15 @@ describe("demo 2 · contenuti", () => {
     }
   });
 
+  it("ha come uscita soltanto il quarto meccanismo di ogni capitolo", () => {
+    for (const chapter of campaign.chapters) {
+      expect(
+        chapter.rooms.map((room) => "exit" in room && room.exit),
+        chapter.name,
+      ).toEqual([false, false, false, true, false]);
+    }
+  });
+
   it("introduce le funzioni nuove prima della regola della catena", () => {
     const functions = (index: number): string =>
       campaign.chapters[index].rooms.map((room) => room.functionSympy).join(" ");

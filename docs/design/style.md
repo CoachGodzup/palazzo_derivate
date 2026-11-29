@@ -149,7 +149,7 @@ La reazione di ogni meccanismo parte quando il dialogo dell'enigma si chiude, co
 
 Stato: **implementato in demo-1 e demo-3**, con meccanismi diversi.
 
-La demo-1 ha tre meccanismi in ordine obbligato (**sigillo → ingranaggi → fontana**) e la porta come esito finale. La demo-3 segue il tutorial del GDD (capitolo 0): ingranaggi e fontana appartengono ora alla torre e al cortile delle fontane, e nella corte li sostituiscono lo gnomone e il passo dell'ombra. I quattro meccanismi sono risolvibili in ordine libero.
+La demo-1 ha tre meccanismi in ordine obbligato (**sigillo → ingranaggi → fontana**) e la porta come esito finale. La demo-3 segue il tutorial del GDD (capitolo 0): ingranaggi e fontana appartengono ora alla torre e al cortile delle fontane, e nella corte li sostituiscono lo gnomone e il passo dell'ombra. In demo-3 il quarto meccanismo di ogni stanza è l'uscita e si sblocca dopo gli altri tre, risolvibili in ordine libero.
 
 | Meccanismo                           | demo-1 (`mechanism`) | demo-3 (`kind`) | demo-4 (`kind`)         |
 | ------------------------------------ | -------------------- | --------------- | ----------------------- |

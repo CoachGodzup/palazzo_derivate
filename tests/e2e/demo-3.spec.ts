@@ -53,18 +53,25 @@ test.describe("demo-3, corte cartoon", () => {
   test("ogni risposta accende il meccanismo e l'ultima completa la corte", async ({ page }) => {
     await enterCourt(page);
 
-    // Ordine libero e forme equivalenti non semplificate.
-    await solve(page, /porta delle meridiane/, "3\\cdot 2x-5");
-    await expect(litLayer(page, "gate")).toHaveCount(1);
-    await expect(page.locator(".star.is-lit")).toHaveCount(1);
-    await expect(page.locator(".room-stage")).not.toHaveClass(/is-complete/);
+    const gate = page.locator("#device-row").getByRole("button", { name: /porta delle meridiane/ });
+    await expect(gate).toBeDisabled();
 
+    // Ordine libero fra i primi tre e forme equivalenti non semplificate.
     await solve(page, /sigillo solare/, "2(x+1)");
     await expect(litLayer(page, "sigil")).toHaveCount(1);
+    await expect(page.locator(".star.is-lit")).toHaveCount(1);
     await solve(page, /passo dell'ombra/, "4");
     await expect(litLayer(page, "step")).toHaveCount(1);
+    await expect(gate).toBeDisabled();
     await solve(page, /Lo gnomone/, "x+x");
     await expect(litLayer(page, "gnomon")).toHaveCount(1);
+    await expect(page.locator("#toast")).toContainText("ora si può aprire");
+    await expect(gate).toBeEnabled();
+    await expect(page.locator(".room-stage")).not.toHaveClass(/is-complete/);
+
+    // L'uscita chiude la stanza.
+    await solve(page, /porta delle meridiane/, "3\\cdot 2x-5");
+    await expect(litLayer(page, "gate")).toHaveCount(1);
 
     await expect(page.locator(".room-stage")).toHaveClass(/is-complete/);
     await expect(page.locator("#completion-dialog")).toBeVisible({ timeout: 8_000 });
@@ -127,6 +134,8 @@ test.describe("demo-3, torre degli ingranaggi", () => {
 
   test("i quattro prodotti rimettono in moto la torre @smoke", async ({ page }) => {
     await enterTower(page);
+    const great = page.locator("#device-row").getByRole("button", { name: /grande meccanismo/ });
+    await expect(great).toBeDisabled();
 
     await solve(page, /prima coppia/, "2x(x^{3}-1)+3x^{2}(x^{2}+3)");
     await expect(litLayer(page, "pair")).toHaveCount(1);
@@ -134,6 +143,7 @@ test.describe("demo-3, torre degli ingranaggi", () => {
     await expect(litLayer(page, "eccentric")).toHaveCount(1);
     await solve(page, /ruota e la radice/, "2x\\sqrt{x}+\\frac{x^{2}+1}{2\\sqrt{x}}");
     await expect(litLayer(page, "root")).toHaveCount(1);
+    await expect(great).toBeEnabled();
     await solve(page, /grande meccanismo/, "30x^{4}-16x^{3}+51x^{2}-20x+5");
     await expect(litLayer(page, "great")).toHaveCount(1);
 

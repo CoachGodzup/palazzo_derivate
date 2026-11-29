@@ -9,7 +9,7 @@ URL previsto su GitHub Pages: `https://coachgodzup.github.io/palazzo_derivate/de
 - Un capitolo è una stanza, ambientata a un'ora del giorno: corte delle meridiane (alba), cortile delle fontane (mattina), torre degli ingranaggi (mezzogiorno), sala del tesoro dei quaranta ladroni (primo pomeriggio), bazar degli alchimisti (tramonto), osservatorio celeste (notte), palazzo degli specchi (notte fonda), Camera del Tempo (fuori dal tempo). L'ora è scritta nell'intestazione del capitolo; la tavolozza è la stessa per tutti.
 - Esponenziali e logaritmi arrivano nel bazar, seno e coseno nell'osservatorio, la regola della catena negli specchi.
 - Navigazione per capitoli: il capitolo successivo si sblocca completando tutti i meccanismi principali del precedente.
-- I meccanismi principali di un capitolo si possono affrontare in ordine libero, compreso quello d'uscita (il quarto): il GDD prevede che chiuda la stanza, ma la demo non lo blocca ancora. Quando il docente riattiva i segreti, il meccanismo segreto si sblocca completando tutti i principali.
+- I primi tre meccanismi di un capitolo si possono affrontare in ordine libero; il quarto, d'uscita (campo `exit`), si sblocca quando gli altri tre sono risolti. Quando il docente riattiva i segreti, il meccanismo segreto si sblocca completando tutti i principali.
 - I meccanismi segreti non sono necessari per proseguire né per il completamento della campagna.
 
 ## Verifica mock
@@ -28,7 +28,7 @@ La demo è interamente statica: non chiama FastAPI e non usa SymPy.
 ## Contenuti
 
 - Sorgente unica dei contenuti: `demo-2/campaign.json`.
-- Campi principali per meccanismo (nel file l'elenco di ogni capitolo si chiama `rooms`): `id`, `name`, `functionSympy`, `functionLatex`, `derivativeSympy`, `functionDisplay`, `prompt`, `rule`, `difficulty`, `targetSeconds`, `secret`, `hints`.
+- Campi principali per meccanismo (nel file l'elenco di ogni capitolo si chiama `rooms`): `id`, `name`, `functionSympy`, `functionLatex`, `derivativeSympy`, `functionDisplay`, `prompt`, `rule`, `difficulty`, `targetSeconds`, `secret`, `exit`, `hints`.
 - Configurazione docente in `campaign.teacher`: `secretRooms` abilita i meccanismi segreti. In demo resta `false`.
 - Tema colori: `demo-2/theme.css` applica la palette Retro 82 (`docs/design/style.md`) a interfaccia, selezione del testo e tastiera MathLive. È importabile da altre pagine.
 - Le derivate attese sono state validate con SymPy in fase di redazione; la verifica a runtime resta quella mock descritta sopra.

@@ -85,14 +85,15 @@
             "Deriva un termine alla volta: la derivata di una somma è la somma delle derivate.",
             "Per 3x² moltiplica 3 per 2 e abbassa l'esponente; per −5x resta il coefficiente −5.",
             "La derivata della costante 4 è zero."
-          ]
+          ],
+          "exit": true
         }
       ],
       "scene": "court",
       "copy": {
         "eyebrow": "Demo 3 · Prima stanza",
         "welcomeTitle": "Quattro meccanismi,\nun solo risveglio.",
-        "welcomeCopy": "Scrivi la derivata, guarda il meccanismo svegliarsi e, quando tutti e quattro saranno accesi, la corte tornerà in vita.",
+        "welcomeCopy": "Scrivi la derivata e guarda il meccanismo svegliarsi. Quando i primi tre saranno accesi si sbloccherà la porta, e con lei la corte tornerà in vita.",
         "pickStep": "Un meccanismo della corte.",
         "wakeStep": "La corte si colora.",
         "enter": "Entra nella corte",
@@ -101,7 +102,8 @@
         "completionTitle": "La via è aperta.",
         "completionCopy": "Il sole è sveglio, le ombre camminano sulla pietra e la porta delle meridiane si spalanca.",
         "admire": "Ammira la corte",
-        "resetToast": "La corte è tornata al suo silenzio iniziale."
+        "resetToast": "La corte è tornata al suo silenzio iniziale.",
+        "exitUnlocked": "La porta delle meridiane ora si può aprire."
       },
       "next": {
         "room": "torre",
@@ -119,7 +121,7 @@
       "copy": {
         "eyebrow": "Demo 3 · Seconda stanza",
         "welcomeTitle": "Due ruote,\nun solo movimento.",
-        "welcomeCopy": "Qui ogni funzione è un prodotto. Scrivi la derivata e rimetti in moto le ruote: con tutti e quattro i meccanismi accesi, la torre ripartirà.",
+        "welcomeCopy": "Qui ogni funzione è un prodotto. Scrivi la derivata e rimetti in moto le ruote: con tre meccanismi accesi si sblocca il grande meccanismo, che fa ripartire la torre.",
         "pickStep": "Un meccanismo della torre.",
         "wakeStep": "La torre si rimette in moto.",
         "enter": "Entra nella torre",
@@ -128,7 +130,8 @@
         "completionTitle": "Gli ingranaggi girano.",
         "completionCopy": "Le ruote si incastrano con un clic profondo, le torce si accendono e il portale si apre verso la sala del tesoro.",
         "admire": "Ammira la torre",
-        "resetToast": "La torre è di nuovo ferma."
+        "resetToast": "La torre è di nuovo ferma.",
+        "exitUnlocked": "Il grande meccanismo ora si può avviare."
       },
       "previous": {
         "room": "corte",
@@ -209,7 +212,8 @@
             "Scegli f = 3x² − 2x + 1 e g = 2x³ + 5x.",
             "f′ = 6x − 2 e g′ = 6x² + 5.",
             "Sviluppa f′g + fg′ e raccogli i termini dello stesso grado."
-          ]
+          ],
+          "exit": true
         }
       ]
     }

@@ -74,7 +74,7 @@ Al termine del percorso, lo studente dovrebbe essere in grado di:
 
 ## 4. Struttura della campagna
 
-La campagna prevede 8 capitoli. **Ogni capitolo è una stanza**: una scena fissa con **quattro meccanismi**, ciascuno legato a un enigma, più un meccanismo segreto facoltativo. In tutto sono 32 enigmi principali e 8 segreti, con 8 ambienti da illustrare. È lo schema già sperimentato nella demo-3. La progressione è sequenziale tra capitoli; dentro la stanza i meccanismi possono essere risolti in ordine libero, salvo il meccanismo d'uscita, che chiude la stanza.
+La campagna prevede 8 capitoli. **Ogni capitolo è una stanza**: una scena fissa con **quattro meccanismi**, ciascuno legato a un enigma, più un meccanismo segreto facoltativo. In tutto sono 32 enigmi principali e 8 segreti, con 8 ambienti da illustrare. È lo schema già sperimentato nella demo-3. La progressione è sequenziale tra capitoli; dentro la stanza i primi tre meccanismi possono essere risolti in ordine libero; il quarto, d'uscita, si sblocca quando gli altri tre sono risolti e chiude la stanza.
 
 Ogni capitolo corrisponde a un'ora del giorno: il giocatore entra nel palazzo all'alba e raggiunge la Camera del Tempo dopo la notte fonda.
 
@@ -101,8 +101,8 @@ Ogni capitolo corrisponde a un'ora del giorno: il giocatore entra nel palazzo al
 
 **Stato rispetto alle demo:**
 
-- La **demo-2** segue questa suddivisione, con 32 enigmi principali e 8 segreti (disattivati). Non blocca ancora il meccanismo d'uscita e non cambia tavolozza con l'ora.
-- La **demo-3** ha la corte delle meridiane (capitolo 0) e la torre degli ingranaggi (capitolo 2). Mancano le altre stanze, il vincolo del meccanismo d'uscita e l'esplorazione interattiva dello gnomone (0.1).
+- La **demo-2** segue questa suddivisione, con 32 enigmi principali e 8 segreti (disattivati). Blocca l'uscita fino al terzo meccanismo; non cambia ancora tavolozza con l'ora.
+- La **demo-3** ha la corte delle meridiane (capitolo 0) e la torre degli ingranaggi (capitolo 2). L'uscita si sblocca dopo gli altri tre meccanismi. Mancano le altre stanze e l'esplorazione interattiva dello gnomone (0.1).
 
 ## 5. Struttura di una stanza e ciclo di gioco
 

@@ -20,6 +20,8 @@ interface Mechanism {
   rule: string;
   difficulty: number;
   targetSeconds: number;
+  /** Il meccanismo d'uscita si sblocca dopo tutti gli altri. */
+  exit?: boolean;
   hints: string[];
 }
 
@@ -36,6 +38,7 @@ interface RoomCopy {
   completionCopy: string;
   admire: string;
   resetToast: string;
+  exitUnlocked: string;
 }
 
 interface RoomLink {
@@ -210,6 +213,11 @@ function isRoomComplete(): boolean {
   return solvedCount() === mechanisms.length;
 }
 
+function isLocked(mechanism: Mechanism): boolean {
+  if (!mechanism.exit || progressOf(mechanism.id).solved) return false;
+  return mechanisms.some((other) => !other.exit && !progressOf(other.id).solved);
+}
+
 function render(): void {
   renderDeviceRow();
   renderPanel();
@@ -250,12 +258,20 @@ function deviceCard(mechanism: Mechanism): HTMLButtonElement {
   const progress = progressOf(mechanism.id);
   const button = document.createElement("button");
   button.type = "button";
-  button.className = `device${progress.solved ? " is-solved" : ""}`;
+  const locked = isLocked(mechanism);
+  button.className = `device${progress.solved ? " is-solved" : ""}${locked ? " is-locked" : ""}`;
+  button.disabled = locked;
   button.dataset.kind = mechanism.kind;
   button.dataset.mechanismId = mechanism.id;
   button.setAttribute(
     "aria-label",
-    `${mechanism.name}. ${progress.solved ? `Riattivato con ${progress.score} punti` : "Da riattivare"}.`,
+    `${mechanism.name}. ${
+      progress.solved
+        ? `Riattivato con ${progress.score} punti`
+        : locked
+          ? "Bloccato: si sblocca dopo gli altri tre meccanismi"
+          : "Da riattivare"
+    }.`,
   );
   button.addEventListener("click", () => openPuzzle(mechanism));
 
@@ -272,7 +288,9 @@ function deviceCard(mechanism: Mechanism): HTMLButtonElement {
   status.className = "device-status";
   status.textContent = progress.solved
     ? `★ acceso · ${progress.score} punti`
-    : `spento · ${mechanism.rule}`;
+    : locked
+      ? "bloccato · prima gli altri tre"
+      : `spento · ${mechanism.rule}`;
 
   button.append(icon, name, status);
   return button;
@@ -297,6 +315,7 @@ function renderPanel(): void {
 }
 
 function openPuzzle(mechanism: Mechanism): void {
+  if (isLocked(mechanism)) return;
   activeMechanismId = mechanism.id;
   const progress = progressOf(mechanism.id);
   if (progress.startedAt === null) {
@@ -469,6 +488,8 @@ function submitAnswer(): void {
     return;
   }
 
+  const exit = mechanisms.find((m) => m.exit);
+  const exitWasLocked = exit !== undefined && isLocked(exit);
   const result = verifyDerivative(answer, mechanism.derivativeSympy);
   const score = recordAttempt(mechanism, result.status);
   showFeedback(result);
@@ -477,7 +498,8 @@ function submitAnswer(): void {
     element<HTMLButtonElement>("submit-answer").disabled = true;
     setSubmitLabel("Completato", "✓");
     element("answer-row").classList.add("is-correct");
-    showToast(`«${mechanism.name}» si è riattivato. +${score} punti.`, "✓", true);
+    const unlocked = exitWasLocked && !isLocked(exit) ? ` ${room.copy.exitUnlocked}` : "";
+    showToast(`«${mechanism.name}» si è riattivato. +${score} punti.${unlocked}`, "✓", true);
     render();
     completeRoomIfDone();
     window.setTimeout(() => {

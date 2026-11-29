@@ -19,6 +19,8 @@ interface Room {
   difficulty: number;
   targetSeconds: number;
   secret: boolean;
+  /** Il meccanismo d'uscita si sblocca dopo gli altri principali. */
+  exit?: boolean;
   hints: string[];
 }
 
@@ -184,9 +186,17 @@ function isChapterUnlocked(chapter: Chapter): boolean {
   return isChapterComplete(campaign.chapters[index - 1]);
 }
 
+function isExitOpen(chapter: Chapter): boolean {
+  return mainRooms(chapter)
+    .filter((room) => !room.exit)
+    .every((room) => state.rooms[room.id]?.solved);
+}
+
 function isRoomUnlocked(room: Room, chapter: Chapter): boolean {
   if (!isChapterUnlocked(chapter)) return false;
-  return !room.secret || isChapterComplete(chapter);
+  if (state.rooms[room.id]?.solved) return true;
+  if (room.secret) return isChapterComplete(chapter);
+  return !room.exit || isExitOpen(chapter);
 }
 
 function totalSolved(): number {
@@ -327,7 +337,15 @@ function roomCard(room: Room, chapter: Chapter): HTMLButtonElement {
   button.disabled = !unlocked;
   button.setAttribute(
     "aria-label",
-    `${room.name}. ${progress.solved ? `Completato con ${progress.score} punti` : unlocked ? "Da attivare" : "Bloccato"}.`,
+    `${room.name}. ${
+      progress.solved
+        ? `Completato con ${progress.score} punti`
+        : unlocked
+          ? "Da attivare"
+          : room.exit
+            ? "Bloccato: si sblocca dopo gli altri tre meccanismi"
+            : "Bloccato"
+    }.`,
   );
   button.addEventListener("click", () => openPuzzle(room));
 
@@ -347,7 +365,9 @@ function roomCard(room: Room, chapter: Chapter): HTMLButtonElement {
         : "DA ATTIVARE"
       : room.secret
         ? "COMPLETA IL CAPITOLO"
-        : "BLOCCATO";
+        : room.exit
+          ? "DOPO GLI ALTRI TRE"
+          : "BLOCCATO";
   top.append(icon, status);
 
   const label = document.createElement("span");
@@ -586,11 +606,17 @@ function showRoomComplete(
   element("room-complete-name").textContent = room.name;
   element("room-complete-score").textContent = `+${score} punti`;
   const isLastChapter = chapterIndex(chapter.id) === campaign.chapters.length - 1;
+  const exit = main.find((item) => item.exit);
+  // L'uscita si è appena sbloccata se questo era l'ultimo degli altri meccanismi.
+  const exitOpened =
+    !room.exit && !room.secret && exit && !state.rooms[exit.id].solved && isExitOpen(chapter);
   element("room-complete-note").textContent = next
     ? `Capitolo ${next.number} sbloccato: ${next.name}.`
-    : isChapterComplete(chapter) && isLastChapter
-      ? "Il palazzo ha ritrovato il suo tempo. Campagna completata!"
-      : `Capitolo ${chapter.number} · ${solvedIn(main)} di ${main.length} meccanismi riattivati.`;
+    : exitOpened
+      ? `L'uscita si è sbloccata: «${exit.name}».`
+      : isChapterComplete(chapter) && isLastChapter
+        ? "Il palazzo ha ritrovato il suo tempo. Campagna completata!"
+        : `Capitolo ${chapter.number} · ${solvedIn(main)} di ${main.length} meccanismi riattivati.`;
   const dialog = element<HTMLDialogElement>("room-complete-dialog");
   if (!dialog.open) dialog.showModal();
   element<HTMLButtonElement>("room-complete-continue").focus();
