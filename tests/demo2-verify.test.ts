@@ -5,21 +5,47 @@ import { equivalentExpressions, verifyDerivative } from "../demo-2/verify";
 const rooms = campaign.chapters.flatMap((chapter) => chapter.rooms);
 
 describe("demo 2 · contenuti", () => {
-  it("contiene sei capitoli, ventiquattro stanze principali e sei stanze segrete", () => {
-    expect(campaign.chapters).toHaveLength(6);
-    expect(rooms.filter((room) => !room.secret)).toHaveLength(24);
-    expect(rooms.filter((room) => room.secret)).toHaveLength(6);
+  it("contiene otto capitoli con quattro meccanismi principali e uno segreto", () => {
+    expect(campaign.chapters).toHaveLength(8);
+    for (const chapter of campaign.chapters) {
+      expect(
+        chapter.rooms.map((room) => room.secret),
+        chapter.name,
+      ).toEqual([false, false, false, false, true]);
+    }
   });
 
-  it("tiene le stanze segrete nei contenuti ma disattivate dal docente", () => {
+  it("introduce le funzioni nuove prima della regola della catena", () => {
+    const functions = (index: number): string =>
+      campaign.chapters[index].rooms.map((room) => room.functionSympy).join(" ");
+    for (const index of [0, 1, 2, 3]) {
+      expect(functions(index)).not.toMatch(/exp|ln|sin|cos/);
+    }
+    expect(functions(4)).toMatch(/exp/);
+    expect(functions(4)).not.toMatch(/sin|cos/);
+    expect(functions(5)).toMatch(/sin/);
+    // Prima degli specchi le funzioni elementari hanno solo `x` come argomento.
+    for (const index of [4, 5]) {
+      expect(functions(index)).not.toMatch(/(exp|ln|sin|cos)\((?!x\))/);
+    }
+  });
+
+  it("tiene i meccanismi segreti nei contenuti ma disattivati dal docente", () => {
     expect(campaign.teacher.secretRooms).toBe(false);
     expect(new Set(rooms.map((room) => room.id)).size).toBe(rooms.length);
   });
 
-  it("accetta la derivata attesa di ogni stanza", () => {
+  it("accetta la derivata attesa di ogni meccanismo", () => {
     for (const room of rooms) {
       const result = verifyDerivative(room.derivativeSympy, room.derivativeSympy);
       expect(result.status, room.id).toBe("correct");
+    }
+  });
+
+  it("non accetta la funzione di partenza come sua derivata", () => {
+    for (const room of rooms) {
+      const result = verifyDerivative(room.functionSympy, room.derivativeSympy);
+      expect(result.status, room.id).toBe("incorrect");
     }
   });
 });
@@ -42,6 +68,14 @@ describe("demo 2 · verifica locale", () => {
     expect(equivalentExpressions("x*cos(x)", "xcos(x)")).toBe(true);
     expect(equivalentExpressions("exp(1)*x", "ex")).toBe(true);
     expect(verifyDerivative("2xy", "2*x").status).toBe("unsupported_expression");
+  });
+
+  it("legge la potenza scritta sul nome della funzione, come cos^2(x)", () => {
+    expect(equivalentExpressions("1/cos(x)^2", "(1)/(cos ^2(x))")).toBe(true);
+    expect(equivalentExpressions("1/cos(x)^2", "1+tan^2(x)")).toBe(true);
+    expect(equivalentExpressions("cos(x)^2-sin(x)^2", "cos^2x-sin^(2)(x)")).toBe(true);
+    expect(verifyDerivative("sin^2(x)", "cos(x)^2").status).toBe("incorrect");
+    expect(verifyDerivative("sin^-1(x)", "cos(x)").status).toBe("unsupported_expression");
   });
 
   it("distingue sintassi incompleta e funzione non supportata", () => {

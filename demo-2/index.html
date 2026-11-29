@@ -6,9 +6,9 @@
     <meta name="theme-color" content="#05182e" />
     <meta
       name="description"
-      content="Demo statica della campagna di Le Mille e Una Derivata: sei capitoli, ventiquattro stanze e verifica locale delle derivate."
+      content="Demo statica della campagna di Le Mille e Una Derivata: otto capitoli, trentadue meccanismi e verifica locale delle derivate."
     />
-    <title>Le Mille e Una Derivata · Demo sei capitoli</title>
+    <title>Le Mille e Una Derivata · Demo otto capitoli</title>
   </head>
   <body>
     <div id="app" class="campaign-app">
@@ -21,9 +21,9 @@
           </span>
         </a>
         <div class="topbar-actions">
-          <span class="demo-badge">DEMO 02 · SEI CAPITOLI</span>
+          <span class="demo-badge">DEMO 02 · OTTO CAPITOLI</span>
           <div class="score-chip" aria-label="Punteggio attuale">
-            <span id="hud-score">0</span><small id="hud-max">/ 2400</small>
+            <span id="hud-score">0</span><small id="hud-max">/ 3200</small>
           </div>
           <button
             class="icon-button"
@@ -50,12 +50,12 @@
         <nav class="chapter-rail" aria-label="Capitoli della campagna">
           <div class="rail-heading">
             <span class="eyebrow">Il palazzo</span>
-            <strong id="campaign-fraction">0 / 24</strong>
+            <strong id="campaign-fraction">0 / 32</strong>
           </div>
           <div id="chapter-list" class="chapter-list"></div>
           <div id="rail-note" class="rail-note">
             <span aria-hidden="true">✦</span>
-            <p>Le stanze segrete si aprono completando le stanze principali del capitolo.</p>
+            <p>I meccanismi segreti si aprono completando quelli principali del capitolo.</p>
           </div>
           <a class="rail-link" href="../">← Torna alla demo 01</a>
         </nav>
@@ -65,7 +65,7 @@
             <div class="chapter-number" id="chapter-number" aria-hidden="true">0</div>
             <div class="chapter-heading">
               <span class="eyebrow" id="chapter-theme">Tutorial</span>
-              <h1 id="chapter-title">La stanza del viaggiatore</h1>
+              <h1 id="chapter-title">La corte delle meridiane</h1>
               <p id="chapter-intro"></p>
             </div>
             <div class="chapter-meter">
@@ -81,17 +81,17 @@
             <div>
               <span class="eyebrow">Il palazzo ha ritrovato il suo tempo</span>
               <h2>Hai attraversato Le Mille e Una Derivata.</h2>
-              <p>Le 24 stanze principali sono completate. Il percorso è concluso.</p>
+              <p>I 32 meccanismi principali sono riattivati. Il percorso è concluso.</p>
             </div>
             <strong id="complete-score">0 punti</strong>
           </div>
 
           <div class="stage-section-heading">
             <div>
-              <span class="eyebrow">Stanze principali</span>
+              <span class="eyebrow">La stanza del capitolo</span>
               <h2>Meccanismi da riattivare</h2>
             </div>
-            <span id="stage-progress" class="stage-progress">0 / 24</span>
+            <span id="stage-progress" class="stage-progress">0 / 4</span>
           </div>
           <div id="room-grid" class="room-grid" aria-live="polite"></div>
 
@@ -99,13 +99,13 @@
             <div class="stage-section-heading">
               <div>
                 <span class="eyebrow">Facoltative</span>
-                <h2 id="secret-title">Stanze segrete</h2>
+                <h2 id="secret-title">Meccanismi segreti</h2>
               </div>
               <span id="secret-progress" class="stage-progress">0 / 1</span>
             </div>
             <p class="secret-note">
-              Una stanza segreta per capitolo. Non servono per proseguire: sono una deviazione per
-              chi vuole mettersi alla prova con forme inattese.
+              Un meccanismo segreto per capitolo. Non serve per proseguire: è una deviazione per chi
+              vuole mettersi alla prova con forme inattese.
             </p>
             <div id="secret-grid" class="room-grid"></div>
           </section>
@@ -123,16 +123,16 @@
 
     <dialog id="welcome-dialog" class="modal welcome-modal" aria-labelledby="welcome-title">
       <div class="modal-ornament" aria-hidden="true">✦</div>
-      <span class="eyebrow">Demo 02 · Sei capitoli</span>
-      <h2 id="welcome-title">Sei capitoli,<br />una sola demo.</h2>
+      <span class="eyebrow">Demo 02 · Otto capitoli</span>
+      <h2 id="welcome-title">Dall'alba<br />a notte fonda.</h2>
       <p>
-        Sei capitoli e ventiquattro stanze principali. Esplora il palazzo, scegli una stanza, scrivi
-        la derivata e osserva il meccanismo reagire.
+        Otto capitoli, un'ora del giorno ciascuno, e trentadue meccanismi. Esplora il palazzo,
+        scegli un meccanismo, scrivi la derivata e osservalo reagire.
       </p>
       <div class="tutorial-steps">
         <div>
           <span>01</span>
-          <p><strong>Scegli</strong><span>Un capitolo e una stanza dal palazzo.</span></p>
+          <p><strong>Scegli</strong><span>Un capitolo e un meccanismo.</span></p>
         </div>
         <div>
           <span>02</span>
@@ -272,16 +272,16 @@
         <p>Deriva la funzione esterna e moltiplica per la derivata di quella interna.</p>
       </div>
       <div class="rule-card">
-        <span>Funzioni celesti</span>
-        <div class="rule-formulas">
-          <math-field read-only class="rule-formula"
-            >(e^x)'=e^x\quad(\ln x)'=\frac{1}{x}</math-field
-          >
-          <math-field read-only class="rule-formula"
-            >(\sin x)'=\cos x\quad(\cos x)'=-\sin x</math-field
-          >
-        </div>
+        <span>Funzioni del bazar</span>
+        <math-field read-only class="rule-formula">(e^x)'=e^x\quad(\ln x)'=\frac{1}{x}</math-field>
         <p>Logaritmi e radici richiedono attenzione al dominio.</p>
+      </div>
+      <div class="rule-card">
+        <span>Funzioni celesti</span>
+        <math-field read-only class="rule-formula"
+          >(\sin x)'=\cos x\quad(\cos x)'=-\sin x</math-field
+        >
+        <p>Attenzione al segno meno nella derivata del coseno.</p>
       </div>
       <p class="journal-note">
         In questa demo la verifica confronta la tua risposta con la derivata attesa in diversi
@@ -292,7 +292,7 @@
     <dialog id="confirm-dialog" class="modal confirm-modal" aria-labelledby="confirm-title">
       <span class="eyebrow">Ricominciare</span>
       <h2 id="confirm-title">Cancellare il progresso?</h2>
-      <p>Stanze, punteggio e indizi torneranno allo stato iniziale.</p>
+      <p>Meccanismi, punteggio e indizi torneranno allo stato iniziale.</p>
       <div class="confirm-actions">
         <button id="cancel-reset" class="secondary-button" type="button">Continua a giocare</button>
         <button id="confirm-reset" class="danger-button" type="button">Sì, ricomincia</button>

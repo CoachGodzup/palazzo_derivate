@@ -8,83 +8,83 @@
       "slug": "corte",
       "name": "La Corte delle Meridiane",
       "theme": "fiaba-solare",
-      "intro": "Il Visir ha fermato il tempo della corte: quattro meccanismi dormono sotto un sole immobile. Riporta in vita il sigillo, gli ingranaggi, la fontana e la porta delle meridiane per restituire alla corte il suo ritmo.",
-      "outro": "La corte riprende a vivere: il sole si sveglia, l'acqua scorre, gli ingranaggi girano e la porta si apre sul palazzo.",
+      "intro": "Il Visir ha fermato il tempo della corte: quattro meccanismi dormono sotto un sole immobile. Risveglia lo gnomone, il passo dell'ombra, il sigillo solare e la porta delle meridiane per far ripartire il giorno.",
+      "outro": "La corte riprende a vivere: il sole si sveglia, le ombre tornano a camminare e la porta si apre sul palazzo.",
       "mechanisms": [
         {
-          "id": "sigillo",
+          "id": "c0-r1",
+          "name": "Lo gnomone",
+          "kind": "gnomon",
+          "icon": "✧",
+          "functionDisplay": "x²",
+          "functionSympy": "x^2",
+          "functionLatex": "x^{2}",
+          "derivativeSympy": "2*x",
+          "prompt": "L'ombra dello gnomone si allunga seguendo una parabola. La derivata dice con quale velocità cambia in ogni istante: trova f′(x).",
+          "rule": "Potenza",
+          "difficulty": 1,
+          "targetSeconds": 60,
+          "hints": [
+            "La derivata misura quanto cambia f quando x cambia di poco.",
+            "Per una potenza xⁿ la regola è n·xⁿ⁻¹.",
+            "Qui n = 2: porta il 2 davanti alla x e abbassa l'esponente di uno."
+          ]
+        },
+        {
+          "id": "c0-r2",
+          "name": "Il passo dell'ombra",
+          "kind": "step",
+          "icon": "↗",
+          "functionDisplay": "4x + 1",
+          "functionSympy": "4*x+1",
+          "functionLatex": "4x+1",
+          "derivativeSympy": "4",
+          "prompt": "Qui l'ombra avanza a passo costante, lungo una retta. Il ritmo non cambia: quale derivata descrive questo passo?",
+          "rule": "Pendenza costante",
+          "difficulty": 1,
+          "targetSeconds": 60,
+          "hints": [
+            "La derivata di una retta è la sua pendenza.",
+            "La pendenza di 4x + 1 è il coefficiente 4.",
+            "La costante 1 non cambia la pendenza: la sua derivata è zero."
+          ]
+        },
+        {
+          "id": "c0-r3",
           "name": "Il sigillo solare",
           "kind": "sigil",
           "icon": "✦",
+          "functionDisplay": "x² + 2x",
+          "functionSympy": "x^2+2*x",
+          "functionLatex": "x^{2}+2x",
+          "derivativeSympy": "2*x+2",
+          "prompt": "Il sigillo unisce una curva e una retta. Deriva i due termini per riallineare i raggi del sole.",
+          "rule": "Potenze e somme",
+          "difficulty": 2,
+          "targetSeconds": 90,
+          "hints": [
+            "Deriva x² e 2x separatamente, poi somma.",
+            "La derivata di x² è 2x.",
+            "La derivata di 2x è 2."
+          ]
+        },
+        {
+          "id": "c0-r4",
+          "name": "La porta delle meridiane",
+          "kind": "gate",
+          "icon": "⌘",
           "functionDisplay": "3x² − 5x + 4",
           "functionSympy": "3*x^2-5*x+4",
           "functionLatex": "3x^{2}-5x+4",
           "derivativeSympy": "6*x-5",
-          "prompt": "Il sigillo inciso nella pietra reca un polinomio. Ogni termine va derivato per riallineare i raggi del sole.",
+          "prompt": "La porta delle meridiane reca un polinomio. Ogni termine deve essere derivato per spalancare le ante.",
           "rule": "Potenze e somme",
-          "difficulty": 1,
-          "targetSeconds": 90,
+          "difficulty": 2,
+          "targetSeconds": 120,
           "hints": [
             "Deriva un termine alla volta: la derivata di una somma è la somma delle derivate.",
             "Per 3x² moltiplica 3 per 2 e abbassa l'esponente; per −5x resta il coefficiente −5.",
             "La derivata della costante 4 è zero."
-          ]
-        },
-        {
-          "id": "ingranaggi",
-          "name": "Gli ingranaggi gemelli",
-          "kind": "gear",
-          "icon": "⚙",
-          "functionDisplay": "(3x² − 2)(x + 1)",
-          "functionSympy": "(3*x^2-2)*(x+1)",
-          "functionLatex": "(3x^{2}-2)(x+1)",
-          "derivativeSympy": "9*x^2+6*x-2",
-          "prompt": "Due ruote dentate girano insieme: il moto dell'una dipende da quello dell'altra. Applica la regola del prodotto per rimetterle in marcia.",
-          "rule": "Regola del prodotto",
-          "difficulty": 2,
-          "targetSeconds": 150,
-          "hints": [
-            "Riconosci due funzioni moltiplicate: f = 3x² − 2 e g = x + 1.",
-            "La regola è f′g + fg′: deriva un fattore alla volta.",
-            "f′ = 6x e g′ = 1. Sviluppa e raccogli i termini simili."
-          ]
-        },
-        {
-          "id": "fontana",
-          "name": "La fontana del tempo",
-          "kind": "fountain",
-          "icon": "≈",
-          "functionDisplay": "3√x + 2x^(3/2)",
-          "functionSympy": "3*sqrt(x)+2*x^(3/2)",
-          "functionLatex": "3\\sqrt{x}+2x^{\\frac{3}{2}}",
-          "derivativeSympy": "3/(2*sqrt(x))+3*sqrt(x)",
-          "prompt": "Dal bacino sale un ritmo fatto di radici e potenze frazionarie. Trova la derivata per far scorrere di nuovo l'acqua.",
-          "rule": "Radicali",
-          "difficulty": 2,
-          "targetSeconds": 150,
-          "hints": [
-            "Riscrivi √x come x^(1/2), così ogni addendo è una potenza.",
-            "La derivata di x^(1/2) è (1/2)x^(−1/2), cioè 1/(2√x).",
-            "La derivata di 2x^(3/2) è 3x^(1/2), cioè 3√x."
-          ]
-        },
-        {
-          "id": "porta",
-          "name": "La porta delle meridiane",
-          "kind": "gate",
-          "icon": "⌘",
-          "functionDisplay": "2x⁵ − 4x⁻² + 3",
-          "functionSympy": "2*x^5-4*x^(-2)+3",
-          "functionLatex": "2x^{5}-4x^{-2}+3",
-          "derivativeSympy": "10*x^4+8/x^3",
-          "prompt": "La porta è sbarrata da un'iscrizione con potenze negative. La stessa regola delle potenze vale anche quando l'esponente scende sotto zero.",
-          "rule": "Potenze negative",
-          "difficulty": 2,
-          "targetSeconds": 150,
-          "hints": [
-            "x⁻² è una potenza come le altre: porta −2 davanti al coefficiente.",
-            "Derivando −4x⁻² ottieni −4·(−2)x⁻³, cioè 8x⁻³.",
-            "Puoi scrivere 8x⁻³ oppure 8/x³: sono la stessa espressione per x ≠ 0."
           ]
         }
       ],
@@ -99,7 +99,7 @@
         "completeState": "La corte ha ritrovato il suo tempo",
         "completionEyebrow": "La corte torna a respirare",
         "completionTitle": "La via è aperta.",
-        "completionCopy": "Il sole è sveglio, gli ingranaggi girano, l'acqua scorre e la porta delle meridiane si spalanca.",
+        "completionCopy": "Il sole è sveglio, le ombre camminano sulla pietra e la porta delle meridiane si spalanca.",
         "admire": "Ammira la corte",
         "resetToast": "La corte è tornata al suo silenzio iniziale."
       },
@@ -115,7 +115,7 @@
       "theme": "officina",
       "scene": "tower",
       "intro": "Nella torre, due ruote dentate si muovono insieme: il moto dell'una dipende dal moto dell'altra. La derivata di un prodotto non è il prodotto delle derivate.",
-      "outro": "Gli ingranaggi si incastrano con un clic profondo. La torre trema e apre la via verso la biblioteca.",
+      "outro": "Gli ingranaggi si incastrano con un clic profondo. La torre trema e apre la via verso la sala del tesoro.",
       "copy": {
         "eyebrow": "Demo 3 · Seconda stanza",
         "welcomeTitle": "Due ruote,\nun solo movimento.",
@@ -126,7 +126,7 @@
         "completeState": "La torre è di nuovo in moto",
         "completionEyebrow": "La torre trema",
         "completionTitle": "Gli ingranaggi girano.",
-        "completionCopy": "Le ruote si incastrano con un clic profondo, le torce si accendono e il portale si apre verso la biblioteca.",
+        "completionCopy": "Le ruote si incastrano con un clic profondo, le torce si accendono e il portale si apre verso la sala del tesoro.",
         "admire": "Ammira la torre",
         "resetToast": "La torre è di nuovo ferma."
       },

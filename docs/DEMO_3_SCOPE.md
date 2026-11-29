@@ -4,10 +4,10 @@
 
 La demo-3 mette in pratica lo stile cartoon descritto in [`docs/design/style.md`](./design/style.md) (sezione 7) in due stanze illustrate, spente all'inizio, con quattro meccanismi da risvegliare ciascuna. Non sostituisce la vertical slice `demo-1` né la campagna `demo-2`; isola e dimostra il linguaggio visivo in scene compiute.
 
-| Stanza                    | Indirizzo               | Tema         | Argomento                   |
-| ------------------------- | ----------------------- | ------------ | --------------------------- |
-| La Corte delle Meridiane  | `/demo-3/`              | fiaba solare | potenze, prodotto, radicali |
-| La torre degli ingranaggi | `/demo-3/?stanza=torre` | officina     | regola del prodotto         |
+| Stanza                    | Indirizzo               | Tema         | Argomento                         |
+| ------------------------- | ----------------------- | ------------ | --------------------------------- |
+| La Corte delle Meridiane  | `/demo-3/`              | fiaba solare | tutorial: derivata e prime regole |
+| La torre degli ingranaggi | `/demo-3/?stanza=torre` | officina     | regola del prodotto               |
 
 Al completamento della corte il riepilogo propone di salire alla torre. La torre è raggiungibile anche dal taccuino delle regole e dall'indirizzo, senza blocchi: serve a rivedere le stanze una alla volta. Le altre stanze della campagna non sono ancora incluse.
 
@@ -15,14 +15,63 @@ URL previsto su GitHub Pages: `https://coachgodzup.github.io/palazzo_derivate/de
 
 Flusso: benvenuto → osservazione → quattro meccanismi (in ordine libero) → completamento → la corte torna a colori.
 
+## Differenze tra le due stanze
+
+La corte è il tutorial (capitolo 0 del GDD), la torre è il capitolo 2. Il capitolo 1, il cortile delle fontane, non è ancora presente.
+
+### Matematica
+
+| Posizione | Corte: meccanismo, regola           | Complessità, tempo | Torre: meccanismo, regola               | Complessità, tempo |
+| --------- | ----------------------------------- | ------------------ | --------------------------------------- | ------------------ |
+| 1         | gnomone, potenza                    | 1, 60 s            | prima coppia, prodotto                  | 2, 150 s           |
+| 2         | passo dell'ombra, pendenza costante | 1, 60 s            | ruota eccentrica, prodotto              | 2, 150 s           |
+| 3         | sigillo, potenze e somme            | 2, 90 s            | ruota e radice, prodotto e radicali     | 3, 180 s           |
+| 4         | porta, potenze e somme              | 2, 120 s           | grande meccanismo, prodotto di polinomi | 3, 210 s           |
+
+La corte introduce la derivata con parabole, rette e polinomi di secondo grado; la torre insiste sulla regola del prodotto con difficoltà crescente. La somma dei tempi indicativi è 330 s per la corte e 690 s per la torre. La complessità è mostrata su una scala di tre rombi. Nelle due stanze i meccanismi si risolvono in ordine libero: il vincolo del meccanismo d'uscita previsto dal GDD non è ancora implementato.
+
+### Scena e animazioni
+
+| Aspetto                 | Corte                                                                 | Torre                                                           |
+| ----------------------- | --------------------------------------------------------------------- | --------------------------------------------------------------- |
+| Costruzione             | SVG disegnato in `scene.ts`                                           | immagini pronte composte da `tower.ts`                          |
+| Ambiente                | cortile all'aperto: cielo, cupole, mura, palme                        | interno: muro a mattoni, colonne, finestre, catene              |
+| Icone dei pulsanti      | disegni a tratto, un solo colore                                      | sprite a colori, anche a meccanismo spento                      |
+| Sfondo al completamento | torna a colori                                                        | torna a colori e si accendono le torce                          |
+| Disposizione verticale  | porta e gnomone in alto, sigillo e passo dell'ombra in basso          | portale e leva con ruota in alto, coppia ed eccentrica in basso |
+| Meccanismi accesi       | ombra sul quadrante, ombra a tacche, sole sveglio, porta sul giardino | ruote, contrappeso, leva, portale sul cielo                     |
+
+Nella torre la ruota eccentrica gira senza la rotazione di avvio delle altre ruote.
+
+### Interfaccia, navigazione e salvataggio
+
+| Aspetto                       | Corte                                                      | Torre                                  |
+| ----------------------------- | ---------------------------------------------------------- | -------------------------------------- |
+| Testi della stanza            | `room.copy` della corte                                    | `room.copy` della torre                |
+| Riepilogo di completamento    | «Sali alla torre» principale, «Ammira la corte» secondario | solo «Ammira la torre»                 |
+| Link nel taccuino             | «Sali alla torre degli ingranaggi →»                       | «← Torna alla corte»                   |
+| Chiave del progresso          | `palazzo-derivate:demo3`                                   | `palazzo-derivate:demo3:torre`         |
+| Chiave di ingresso (sessione) | `palazzo-derivate:demo3-entered`                           | `palazzo-derivate:demo3-entered:torre` |
+
+### Cosa è uguale
+
+Struttura della pagina, flusso, ordine libero, verifica mock, punteggio (`/ 400`), tre indizi per meccanismo, tastiera, taccuino delle regole, lampo di luce, ritardo del riepilogo e variabili dell'interfaccia: il tema «officina» ridefinisce solo il colore di fondo `--theme-sky`.
+
+### Limiti noti
+
+- La torre annuncia la via «verso la sala del tesoro», stanza non ancora presente.
+- Lo gnomone è un normale esercizio su `x²`: l'esplorazione interattiva del rapporto incrementale e della tangente (GDD, 0.1) non è ancora presente.
+- Il campo `outro` di stanza e il campo `icon` di meccanismo sono nei contenuti ma l'interfaccia non li mostra: le icone vengono dalla scena.
+- Il colore `theme-color` del browser, definito in `index.html`, resta quello della corte anche nella torre.
+
 ## Stile grafico
 
-I punti seguenti descrivono la corte; la torre usa la stessa cornice e le differenze indicate in `docs/design/style.md`, sezione 7.
+I punti seguenti descrivono la corte; la torre usa la stessa cornice, con le differenze elencate sopra e in `docs/design/style.md`, sezioni 3.1 e 7.
 
 - **Tema «fiaba solare»**, scelto dal campo `room.theme`; variabili in `demo-3/theme.css`.
 - **Scena a tutto schermo** disegnata in SVG da `demo-3/scene.ts`: sbiadita finché la stanza non è risolta, con una disposizione dedicata agli schermi verticali.
 - **Interfaccia da gioco**: punteggio con una stella per meccanismo, titolo su nastro, pulsanti `?` e ricomincia, quattro pulsanti dei meccanismi in basso, dialoghi su pergamena.
-- **Un meccanismo risolto si accende nella scena**: il sole si sveglia, gli ingranaggi girano, la fontana zampilla, la porta si spalanca.
+- **Un meccanismo risolto si accende nella scena**: l'ombra dello gnomone percorre il quadrante accelerando, quella sulla pietra graduata avanza di tratti uguali, il sole si sveglia, la porta si spalanca.
 - **Completamento**: la corte torna a colori, un lampo di luce attraversa la scena, i pulsanti scivolano via e compare il **riepilogo di completamento** (punteggio `/ 400`), come descritto in `docs/design/gameplay.md`, «Completamento della stanza».
 - **Asset**: interfaccia da UI Pack Adventure di Kenney (CC0) e font Fredoka (OFL), elencati in `demo-3/CREDITS.md`.
 
@@ -42,9 +91,9 @@ La demo è interamente statica: non chiama FastAPI e non usa SymPy.
 
 - Sorgente unica dei contenuti: `demo-3/rooms.json`.
 - Campi per stanza: `id`, `slug`, `name`, `theme`, `scene` (`court` | `tower`), `intro`, `outro`, `copy` (testi dell'interfaccia), `previous` / `next` facoltativi, `mechanisms`.
-- Campi per meccanismo: `id`, `name`, `kind` (corte: `sigil` | `gear` | `fountain` | `gate`; torre: `pair` | `eccentric` | `root` | `great`), `icon`, `functionDisplay`, `functionSympy`, `functionLatex`, `derivativeSympy`, `prompt`, `rule`, `difficulty`, `targetSeconds`, `hints`.
+- Campi per meccanismo: `id`, `name`, `kind` (corte: `gnomon` | `step` | `sigil` | `gate`; torre: `pair` | `eccentric` | `root` | `great`), `icon`, `functionDisplay`, `functionSympy`, `functionLatex`, `derivativeSympy`, `prompt`, `rule`, `difficulty`, `targetSeconds`, `hints`.
 - Torre: la prima coppia, la ruota eccentrica, la ruota e la radice, il grande meccanismo. Funzioni, derivate e indizi sono quelli del capitolo 2 di `demo-2/campaign.json`.
-- Corte: il sigillo solare (`3x²−5x+4`), gli ingranaggi gemelli (`(3x²−2)(x+1)`), la fontana del tempo (`3√x+2x^(3/2)`), la porta delle meridiane (`2x⁵−4x⁻²+3`).
+- Corte: lo gnomone (`x²`), il passo dell'ombra (`4x+1`), il sigillo solare (`x²+2x`), la porta delle meridiane (`3x²−5x+4`). Funzioni, derivate e indizi sono quelli del capitolo 0 di `demo-2/campaign.json`. Gli identificativi (`c0-r1` … `c0-r4`) sono nuovi: i progressi salvati per la corte precedente vengono ignorati, quelli della torre restano.
 - I testi sono in italiano e vivono nel file dei contenuti perché questa demo è un prototipo separato dal catalogo i18n della demo-1.
 
 ## Build e pubblicazione
@@ -74,3 +123,4 @@ I test automatici in `tests/e2e/demo-3.spec.ts` coprono, su desktop e portrait, 
 7. Verificare indizi progressivi, punteggio, ripresa dopo reload e reset.
 8. Verificare che con `prefers-reduced-motion` le animazioni si riducano a cambi di stato, mentre il riepilogo di completamento resti leggibile.
 9. Verificare che ogni file in `demo-3/assets/` sia elencato in `demo-3/CREDITS.md`.
+10. Ripetere i punti 1–8 sulla torre (`?stanza=torre`): le torce si accendono solo a stanza completata, il portale si apre sul cielo e il riepilogo non propone una stanza successiva.

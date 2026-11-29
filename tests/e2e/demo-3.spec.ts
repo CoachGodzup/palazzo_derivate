@@ -35,10 +35,10 @@ test.describe("demo-3, corte cartoon", () => {
     await enterCourt(page);
     await openPuzzle(page, /sigillo solare/);
 
-    await answer(page, "6x+");
+    await answer(page, "2x+");
     await expect(page.locator("#verification-feedback")).toHaveClass(/syntax_error/);
 
-    await answer(page, "6x");
+    await answer(page, "2x");
     await expect(page.locator("#verification-feedback")).toHaveClass(/incorrect/);
     await expect(page.locator("#answer-row")).toHaveClass(/is-error/);
 
@@ -54,17 +54,17 @@ test.describe("demo-3, corte cartoon", () => {
     await enterCourt(page);
 
     // Ordine libero e forme equivalenti non semplificate.
-    await solve(page, /porta delle meridiane/, "10x^{4}+8x^{-3}");
+    await solve(page, /porta delle meridiane/, "3\\cdot 2x-5");
     await expect(litLayer(page, "gate")).toHaveCount(1);
     await expect(page.locator(".star.is-lit")).toHaveCount(1);
     await expect(page.locator(".room-stage")).not.toHaveClass(/is-complete/);
 
-    await solve(page, /sigillo solare/, "3\\cdot 2x-5");
+    await solve(page, /sigillo solare/, "2(x+1)");
     await expect(litLayer(page, "sigil")).toHaveCount(1);
-    await solve(page, /ingranaggi gemelli/, "6x(x+1)+3x^{2}-2");
-    await expect(litLayer(page, "gear")).toHaveCount(1);
-    await solve(page, /fontana del tempo/, "\\frac{3+6x}{2\\sqrt{x}}");
-    await expect(litLayer(page, "fountain")).toHaveCount(1);
+    await solve(page, /passo dell'ombra/, "4");
+    await expect(litLayer(page, "step")).toHaveCount(1);
+    await solve(page, /Lo gnomone/, "x+x");
+    await expect(litLayer(page, "gnomon")).toHaveCount(1);
 
     await expect(page.locator(".room-stage")).toHaveClass(/is-complete/);
     await expect(page.locator("#completion-dialog")).toBeVisible({ timeout: 8_000 });
@@ -75,7 +75,7 @@ test.describe("demo-3, corte cartoon", () => {
 
   test("ripristina la corte dopo un reload e la spegne con il reset @smoke", async ({ page }) => {
     await enterCourt(page);
-    await solve(page, /sigillo solare/, "6x-5");
+    await solve(page, /sigillo solare/, "2x+2");
 
     await page.reload();
     await expect(litLayer(page, "sigil")).toHaveCount(1);
@@ -185,12 +185,47 @@ test.describe("demo-3, torre degli ingranaggi", () => {
     await page.screenshot({ path: `artifacts/demo3-torre-${test.info().project.name}.png` });
   });
 
+  test("la tastiera ha bordi marroni e tasti grandi", async ({ page }) => {
+    await enterTower(page);
+    await openPuzzle(page, /prima coppia/);
+    await page.getByRole("button", { name: /Tastiera matematica/ }).click();
+    await expect(page.locator(".ML__keyboard.is-visible")).toBeVisible();
+    await expect(page.locator(".MLK__layer.is-visible .MLK__keycap").first()).toBeVisible();
+
+    const layout = await page.evaluate(() => {
+      const backdrop = document.querySelector<HTMLElement>(".puzzle-modal .MLK__backdrop")!;
+      const keys = [
+        ...document.querySelectorAll<HTMLElement>(
+          ".puzzle-modal .MLK__layer.is-visible .MLK__rows > .MLK__row > div:not(.separator)",
+        ),
+      ];
+      const border = getComputedStyle(backdrop);
+      const key = getComputedStyle(keys[0]);
+      return {
+        backdropBorder: `${border.borderTopWidth} ${border.borderTopColor}`,
+        keyBorder: `${key.borderTopWidth} ${key.borderTopColor}`,
+        keyBottomBorder: `${key.borderBottomWidth} ${key.borderBottomColor}`,
+        smallKeys: keys.filter((element) => {
+          const box = element.getBoundingClientRect();
+          return box.width < 44 || box.height < 44;
+        }).length,
+        overflowX: document.documentElement.scrollWidth - innerWidth,
+      };
+    });
+
+    expect(layout.backdropBorder).toBe("4px rgb(58, 36, 24)");
+    expect(layout.keyBorder).toBe("2px rgb(107, 74, 51)");
+    expect(layout.keyBottomBorder).toBe("4px rgb(58, 36, 24)");
+    expect(layout.smallKeys).toBe(0);
+    expect(layout.overflowX).toBeLessThanOrEqual(1);
+  });
+
   test("dalla corte completata si sale alla torre", async ({ page }) => {
     await enterCourt(page);
-    await solve(page, /sigillo solare/, "6x-5");
-    await solve(page, /ingranaggi gemelli/, "9x^{2}+6x-2");
-    await solve(page, /fontana del tempo/, "\\frac{3+6x}{2\\sqrt{x}}");
-    await solve(page, /porta delle meridiane/, "10x^{4}+8x^{-3}");
+    await solve(page, /Lo gnomone/, "2x");
+    await solve(page, /passo dell'ombra/, "4");
+    await solve(page, /sigillo solare/, "2x+2");
+    await solve(page, /porta delle meridiane/, "6x-5");
 
     await page.getByRole("button", { name: /Sali alla torre/ }).click();
     await expect(page).toHaveURL(/stanza=torre/);

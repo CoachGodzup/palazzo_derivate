@@ -14,7 +14,7 @@ La milestone corrente è la **vertical slice demo-1**: ingresso, una stanza, tre
 ## Fonti e precedenza
 
 1. `docs/DEMO_SCOPE.md`: perimetro operativo e criteri di accettazione correnti della demo-1.
-2. `docs/DEMO_2_SCOPE.md`: perimetro della demo-2 statica (campagna ridotta mock, verifica locale, pubblicazione su `/demo-2/`).
+2. `docs/DEMO_2_SCOPE.md`: perimetro della demo-2 statica (campagna mock, verifica locale, pubblicazione su `/demo-2/`).
 3. `docs/DEMO_3_SCOPE.md`: perimetro della demo-3 statica (due stanze da quattro meccanismi, stile cartoon e scena che torna a colori; pubblicazione su `/demo-3/`).
 4. `transcript_architecture_requirements.md`: vincoli tecnici decisi (Phaser 3, MathLive sopra il canvas, FastAPI, SymPy, mobile portrait, contenuti configurabili).
 5. `Il_Palazzo_delle_Derivate_GDD_v1.1.md`: design aggiornato.
@@ -25,7 +25,7 @@ Se modifichi architettura, struttura, comandi, workflow o perimetro descritti qu
 ## Struttura
 
 - `client/main.ts`: composizione dell'applicazione e coordinamento UI/API/stato/scena.
-- `demo-2/`: demo statica della campagna ridotta (6 capitoli, 24 stanze principali; 6 stanze segrete presenti nei contenuti ma disattivate dal docente), con input MathLive, verifica mock locale e tema Retro 82 in `demo-2/theme.css`; build separata in `dist/demo-2/` tramite `vite.demo2.config.ts`.
+- `demo-2/`: demo statica della campagna (8 capitoli, 32 meccanismi principali; 8 meccanismi segreti presenti nei contenuti ma disattivati dal docente), con input MathLive, verifica mock locale e tema Retro 82 in `demo-2/theme.css`; build separata in `dist/demo-2/` tramite `vite.demo2.config.ts`.
 - `demo-3/`: demo statica di due stanze in stile cartoon (La Corte delle Meridiane e La torre degli ingranaggi, `?stanza=torre`): contenuti in `demo-3/rooms.json`, cornice delle scene a livelli e corte in `demo-3/scene.ts`, torre composta da immagini in `demo-3/tower.ts`, tema per stanza in `demo-3/theme.css`, asset CC0/OFL in `demo-3/assets/` (licenze in `demo-3/CREDITS.md`); build separata in `dist/demo-3/` tramite `vite.demo3.config.ts`.
 - `client/game/`: scena Phaser, animazioni e interazioni del mondo.
 - `client/ui/`: dialoghi e componenti HTML, incluso MathLive.

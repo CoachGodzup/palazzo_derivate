@@ -75,7 +75,7 @@ Stato: **implementato in demo-3** (`demo-3/`), come evoluzione del feedback v0.2
 Il completamento di una stanza non può passare inosservato. Dopo l'ultima risposta corretta, il gioco conferma il traguardo con un segnale inequivocabile e articolato:
 
 - **Lampo di luce**: la scena emette un lampo radiale (in demo-3 bianco e oro) nel momento in cui l'ultimo meccanismo si attiva, cioè alla chiusura della modale dell'enigma, e lo sfondo torna a colori. È solo un rinforzo visivo, non l'unico canale: rispetta `prefers-reduced-motion` e si riduce a un cambio di stato.
-- **Riepilogo di completamento**: una modale mostra «La via è aperta.», il punteggio totale (massimo `100 × numero di meccanismi`), i tentativi totali, gli indizi usati e il tempo attivo. Appare **dopo** che la scena ha iniziato ad animarsi e la modale dell'enigma si è chiusa: il giocatore prima _vede_ la reazione, poi _legge_ l'esito.
+- **Riepilogo di completamento**: una modale mostra il titolo della stanza (`copy.completionTitle`: «La via è aperta.» nella corte, «Gli ingranaggi girano.» nella torre), il punteggio totale (massimo `100 × numero di meccanismi`), i tentativi totali, gli indizi usati e il tempo attivo. Appare **dopo** che la scena ha iniziato ad animarsi e la modale dell'enigma si è chiusa: il giocatore prima _vede_ la reazione, poi _legge_ l'esito.
 - **Statistiche aggregate**: tentativi, indizi e tempo sono sommati sui meccanismi della stanza. Il punteggio resta una misura della partita, non dell'apprendimento (nota di padronanza già presente).
 
 Vincoli invariati:

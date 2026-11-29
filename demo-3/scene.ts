@@ -38,8 +38,8 @@ const LANDSCAPE: Layout = {
   places: {
     gate: { x: 640, y: 0, scale: 1 },
     sigil: { x: 300, y: 450, scale: 0.95 },
-    fountain: { x: 640, y: 545, scale: 0.74 },
-    gear: { x: 945, y: 462, scale: 1 },
+    gnomon: { x: 640, y: 545, scale: 0.74 },
+    step: { x: 945, y: 462, scale: 1 },
   },
 };
 
@@ -48,8 +48,8 @@ const PORTRAIT: Layout = {
   places: {
     gate: { x: 640, y: 0, scale: 1 },
     sigil: { x: 462, y: 705, scale: 0.7 },
-    fountain: { x: 640, y: 545, scale: 0.7 },
-    gear: { x: 808, y: 718, scale: 0.7 },
+    gnomon: { x: 640, y: 545, scale: 0.7 },
+    step: { x: 808, y: 718, scale: 0.7 },
   },
 };
 
@@ -62,9 +62,8 @@ const STONE_SHADE = "#dc9f66";
 const TERRA = "#b9683d";
 const BLUE = "#1f7fb5";
 const TEAL = "#27a9a1";
-const WATER = "#6fe0f2";
-const FOAM = "#ffffff";
-const DRY = "#c79a68";
+const WHITE = "#ffffff";
+const SHADOW = "#4a2c45";
 
 const stroke = (width = 5): string =>
   `stroke="${INK}" stroke-width="${width}" stroke-linejoin="round" stroke-linecap="round"`;
@@ -249,7 +248,7 @@ function sigil(): string {
     `<g class="snore" fill="${INK}" font-weight="700"><text x="72" y="-98" font-size="38">z</text><text x="102" y="-128" font-size="27">z</text></g>`;
   const awake =
     [-25, 25]
-      .map((x) => ellipse(x, -12, 10, 15, INK, 1) + circle(x + 3, -18, 4, FOAM, 0))
+      .map((x) => ellipse(x, -12, 10, 15, INK, 1) + circle(x + 3, -18, 4, WHITE, 0))
       .join("") +
     shape("M -32 16 Q 0 62 32 16 Q 0 28 -32 16 Z", "#a8392b", 4) +
     group("sparkles", sparkle(-132, -66) + sparkle(130, 52, 0.8) + sparkle(112, -108, 0.6));
@@ -268,51 +267,39 @@ function sigil(): string {
   );
 }
 
-/** Ruota dentata centrata in (0, 0), così ruota attorno al proprio perno. */
-function cog(r: number, teeth: number, fill: string): string {
-  const step = (2 * Math.PI) / teeth;
-  const polar = (angle: number, radius: number): string =>
-    `${(radius * Math.cos(angle)).toFixed(1)} ${(radius * Math.sin(angle)).toFixed(1)}`;
-  const points = range(0, teeth - 1, 1)
-    .flatMap((i) =>
-      [
-        [0, r],
-        [0.18, r + 20],
-        [0.48, r + 20],
-        [0.66, r],
-      ].map(([fraction = 0, radius = 0]) => polar(i * step + fraction * step, radius)),
+/**
+ * Il passo dell'ombra: un obelisco e una pietra graduata. Accesa, l'ombra
+ * avanza di tratti uguali, perché lungo una retta la pendenza non cambia.
+ */
+function shadowStep(): string {
+  const marks = [-14, 33, 80, 127];
+  const notches = marks.map((x) => line(`M ${x - 5} 66 L ${x + 3} 96`, STONE_SHADE, 5)).join("");
+  const studs = marks
+    .map(
+      (x) =>
+        group("when-off", circle(x, 108, 6, STONE_SHADE, 3)) +
+        group("when-on", circle(x, 108, 7, LIGHT, 3)),
     )
-    .join(" ");
-  const spokes = range(0, 5, 1)
-    .map((k) => line(`M 0 0 L ${polar((k * Math.PI) / 3, r - 18)}`, fill, 12))
     .join("");
-  return `<polygon points="${points}" fill="${fill}" ${stroke()}/>${circle(0, 0, r - 14, "#8a5a2b", 4)}${spokes}${circle(0, 0, 17, "#7a4a22")}<circle cx="-5" cy="-5" r="4" fill="#fff3c4"/>`;
-}
+  // L'origine del gruppo dell'ombra è il piede dell'obelisco: da lì si allunga.
+  const shade = `<g transform="translate(-66 80)"><g class="shadow-step"><path d="M 0 -11 L 179 -8 L 193 0 L 183 11 L 0 11 Z" fill="${SHADOW}" opacity="0.62"/></g></g>`;
+  const obelisk =
+    shape("M -94 80 L -84 -76 L -68 -108 L -52 -76 L -42 80 Z", STONE) +
+    `<path d="M -66 -100 L -55 -75 L -46 76 L -62 76 Z" fill="${STONE_SHADE}"/>` +
+    shape("M -84 -76 L -68 -108 L -52 -76 Z", GOLD, 4) +
+    shape("M -88 -14 L -48 -14 L -46 14 L -90 14 Z", BLUE, 4) +
+    shape("M -68 -13 L -57 0 L -68 13 L -79 0 Z", "#ffd56b", 2.5);
 
-/** Ingranaggi gemelli sul loro basamento. Centro dell'ingranaggio grande in (0, 0). */
-function gears(): string {
   return (
-    shape("M -70 140 L -30 55 L 90 55 L 130 140 Z", TERRA) +
-    group("cog cog-large", cog(66, 11, "#f0a93b")) +
-    `<g transform="translate(93 -68)">${group("cog cog-small", cog(40, 8, "#d9822b"))}</g>` +
-    group("when-on sparkles", sparkle(-96, -74, 0.8) + sparkle(142, -128, 0.6))
+    shape("M -92 140 L -76 112 L 112 112 L 130 140 Z", TERRA) +
+    shape("M -112 98 L 150 98 L 150 118 L -112 118 Z", TERRA) +
+    shape("M -96 62 L 134 62 L 150 98 L -112 98 Z", STONE) +
+    notches +
+    shade +
+    studs +
+    group("bounce", obelisk) +
+    group("when-on sparkles", sparkle(-130, -84, 0.8) + sparkle(112, -20, 0.6))
   );
-}
-
-function jet(d: string, width = 10): string {
-  return (
-    line(d, INK, width + 8) +
-    line(d, WATER, width) +
-    `<path class="flow" d="${d}" fill="none" stroke="${FOAM}" stroke-width="3" stroke-linecap="round" stroke-dasharray="10 14"/>`
-  );
-}
-
-function drop(x: number, y: number, size = 1): string {
-  return `<g class="drop">${shape(
-    `M ${x} ${y - 12 * size} Q ${x + 11 * size} ${y + 4 * size} ${x} ${y + 8 * size} Q ${x - 11 * size} ${y + 4 * size} ${x} ${y - 12 * size} Z`,
-    WATER,
-    3,
-  )}</g>`;
 }
 
 function star8(x: number, y: number, size: number): string {
@@ -326,46 +313,46 @@ function star8(x: number, y: number, size: number): string {
   return `<g transform="translate(${x} ${y}) scale(${size})"><polygon points="${points}" fill="${GOLD}" ${stroke(18)}/></g>`;
 }
 
-/** Fontana del tempo a due vasche. La base della vasca grande è a y = 154. */
-function fountain(): string {
-  const basin =
-    shape("M -128 88 L -114 140 L -58 154 L 58 154 L 114 140 L 128 88 Z", BLUE) +
-    [-84, -28, 28, 84].map((x) => star8(x, 128, 0.2)).join("") +
-    shape("M -136 88 L -64 66 L 64 66 L 136 88 L 64 110 L -64 110 Z", STONE);
-  const poolPath = "M -110 88 L -58 75 L 58 75 L 110 88 L 58 101 L -58 101 Z";
-  const pool =
-    group("when-off", shape(poolPath, DRY, 4)) +
-    group(
-      "when-on",
-      shape(poolPath, WATER, 4) + line("M -70 85 q 18 -7 42 -5 M 24 93 q 16 4 36 -1", FOAM, 4),
+/**
+ * Lo gnomone: una meridiana su un tamburo di pietra. Accesa, l'ombra percorre
+ * il quadrante sempre più in fretta. La base del tamburo è a y = 154.
+ */
+function gnomon(): string {
+  // Il quadrante è disegnato come un cerchio e poi schiacciato: così l'ombra,
+  // ruotando, segue l'ellisse in prospettiva.
+  const flat = (content: string): string =>
+    `<g transform="translate(0 34) scale(1 0.4)">${content}</g>`;
+  const hours = range(0, 330, 30)
+    .map(
+      (angle) =>
+        `<g transform="rotate(${angle})">${line("M 0 -108 L 0 -88", angle % 90 ? BLUE : INK, 8)}</g>`,
+    )
+    .join("");
+  const ray = (opacity: number): string =>
+    `<path d="M -7 0 L -30 100 Q 0 112 30 100 L 7 0 Z" fill="${SHADOW}" opacity="${opacity}"/>`;
+  const drum =
+    shape("M -140 34 L -112 128 L 112 128 L 140 34 Z", BLUE) +
+    [-76, -26, 26, 76].map((x) => star8(x, 100, 0.2)).join("") +
+    `<rect x="-136" y="126" width="272" height="28" rx="9" fill="${TERRA}" ${stroke()}/>`;
+  const dial =
+    ellipse(0, 40, 146, 60, TERRA) +
+    ellipse(0, 34, 140, 56, STONE) +
+    flat(circle(0, 0, 118, LIGHT, 5) + hours) +
+    flat(
+      group("when-off", `<g transform="rotate(-48)">${ray(0.3)}</g>`) +
+        group("when-on", group("shadow-sweep", ray(0.72))),
     );
-  const bowl = (y: number, rx: number): string =>
-    group("when-off", ellipse(0, y, rx, 9, DRY, 3)) +
-    group("when-on", ellipse(0, y, rx, 9, WATER, 3));
-  const stand =
-    shape("M -22 84 Q -8 52 -16 22 L 16 22 Q 8 52 22 84 Z", STONE) +
-    shape("M -86 8 Q -64 46 0 46 Q 64 46 86 8 Z", TEAL) +
-    ellipse(0, 8, 86, 17, STONE) +
-    bowl(7, 68) +
-    shape("M -12 4 Q -4 -22 -10 -44 L 10 -44 Q 4 -22 12 4 Z", STONE) +
-    shape("M -50 -56 Q -36 -30 0 -30 Q 36 -30 50 -56 Z", BLUE) +
-    ellipse(0, -56, 50, 11, STONE) +
-    group("when-off", ellipse(0, -57, 37, 5, DRY, 3)) +
-    group("when-on", ellipse(0, -57, 37, 5, WATER, 3)) +
-    shape("M -8 -60 L -6 -82 L 6 -82 L 8 -60 Z", GOLD, 4) +
-    shape("M 0 -122 Q 24 -100 14 -88 Q 0 -76 -14 -88 Q -24 -100 0 -122 Z", GOLD);
-  const water =
-    jet("M -42 -52 Q -74 -46 -70 2") +
-    jet("M 42 -52 Q 74 -46 70 2") +
-    jet("M -78 12 Q -112 24 -104 82") +
-    jet("M 78 12 Q 112 24 104 82") +
-    jet("M -4 -120 Q -26 -158 -52 -112", 7) +
-    jet("M 4 -120 Q 26 -158 52 -112", 7) +
-    drop(0, -152) +
-    drop(-66, -96, 0.7) +
-    drop(66, -96, 0.7);
+  const blade =
+    shape("M -8 40 L 54 24 L -8 -92 Z", "#f0a93b") +
+    shape("M -18 36 L -8 40 L -8 -92 Z", "#b9772a", 4) +
+    circle(-9, -96, 9, GOLD, 4);
 
-  return basin + pool + group("bounce", stand + group("when-on water", water));
+  return (
+    drum +
+    dial +
+    group("bounce", blade) +
+    group("when-on sparkles", sparkle(-128, -58, 0.8) + sparkle(112, -76))
+  );
 }
 
 /** Porta delle meridiane. Origine in alto al centro (x = 640 nella scena). */
@@ -404,18 +391,18 @@ function gate(): string {
 const COURT_ICONS: Record<MechanismKind, string> = {
   sigil:
     '<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="7"/><path d="M16 2v5M16 25v5M2 16h5M25 16h5M6 6l4 4M22 22l4 4M26 6l-4 4M10 22l-4 4"/></svg>',
-  gear: '<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="8"/><circle cx="16" cy="16" r="2.5"/><path d="M16 3v5M16 24v5M3 16h5M24 16h5M7 7l3.5 3.5M21.500 21.500L25 25M25 7l-3.500 3.500M10.500 21.500L7 25"/></svg>',
-  fountain:
-    '<svg viewBox="0 0 32 32"><path d="M16 15V6M16 7c-4-5-8-1-8 3M16 7c4-5 8-1 8 3M5 18h22c-1 6-5 9-11 9S6 24 5 18z"/></svg>',
+  step: '<svg viewBox="0 0 32 32"><path d="M5 25V9l3-5 3 5v16zM3 25h8M15 25h3M21.500 25h3M28 25h1"/></svg>',
+  gnomon:
+    '<svg viewBox="0 0 32 32"><ellipse cx="16" cy="23" rx="13" ry="6"/><path d="M14 23V4l10 17zM14 23l-7 2"/></svg>',
   gate: '<svg viewBox="0 0 32 32"><path d="M7 29V15c0-8 4-12 9-12s9 4 9 12v14zM16 5v24"/></svg>',
 };
 
 export const COURT: SceneDefinition = {
   layouts: { landscape: LANDSCAPE, portrait: PORTRAIT },
   background,
-  artwork: { gate, sigil, fountain, gear: gears },
-  // La porta sta dietro, la fontana davanti.
-  layers: ["gate", "sigil", "gear", "fountain"],
+  artwork: { gate, sigil, gnomon, step: shadowStep },
+  // La porta sta dietro, lo gnomone davanti.
+  layers: ["gate", "sigil", "step", "gnomon"],
   icons: COURT_ICONS,
 };
 

@@ -24,7 +24,7 @@ I test API e unitari costano poco e restano completi anche in locale. Il sottoin
 
 - errore, sintassi e indizio senza blocco, con shake e stato `is-error`;
 - completamento della corte con forme equivalenti, stato `is-correct`, apertura della porta;
-- in demo-3, accensione di un meccanismo, ripresa dopo reload e reset.
+- in demo-3, nella corte accensione di un meccanismo, ripresa dopo reload e reset; nella torre completamento dei quattro meccanismi.
 
 Comandi utili:
 

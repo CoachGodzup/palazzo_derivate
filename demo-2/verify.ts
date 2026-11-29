@@ -237,20 +237,44 @@ class Parser {
       if (!fn) {
         throw new ExpressionError("unsupported", `Funzione non supportata: ${token.value}`);
       }
-      if (this.peek().kind === "paren" && (this.peek() as { value?: string }).value === "(") {
-        this.take();
-        const argument = this.parseSum();
-        const close = this.take();
-        if (close.kind !== "paren" || close.value !== ")") {
-          throw new ExpressionError("syntax", "Parentesi non chiuse.");
-        }
-        return fn(argument);
-      }
-      // Forma breve, per esempio "sin x" o "sqrt x".
-      const argument = this.parseUnary();
-      return fn(argument);
+      const power = this.parseFunctionPower();
+      return Math.pow(this.parseArgument(fn), power);
     }
     throw new ExpressionError("syntax", "Espressione incompleta.");
+  }
+
+  /**
+   * Esponente scritto sul nome della funzione, come in "cos^2(x)". Solo interi
+   * positivi: "sin^-1" indicherebbe la funzione inversa, che non è supportata.
+   */
+  private parseFunctionPower(): number {
+    const token = this.peek();
+    if (token.kind !== "op" || token.value !== "^") return 1;
+    this.take();
+    const sign = this.peek();
+    if (sign.kind === "op" && sign.value === "-") {
+      throw new ExpressionError("unsupported", "Funzione inversa non supportata.");
+    }
+    const power = this.parsePrimary();
+    if (!Number.isInteger(power) || power < 1) {
+      throw new ExpressionError("unsupported", "Esponente di funzione non supportato.");
+    }
+    return power;
+  }
+
+  private parseArgument(fn: (value: number) => number): number {
+    const token = this.peek();
+    if (token.kind === "paren" && token.value === "(") {
+      this.take();
+      const argument = this.parseSum();
+      const close = this.take();
+      if (close.kind !== "paren" || close.value !== ")") {
+        throw new ExpressionError("syntax", "Parentesi non chiuse.");
+      }
+      return fn(argument);
+    }
+    // Forma breve, per esempio "sin x" o "sqrt x".
+    return fn(this.parseUnary());
   }
 
   private startsPrimary(token: Token): boolean {

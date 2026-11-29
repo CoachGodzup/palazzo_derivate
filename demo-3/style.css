@@ -146,18 +146,6 @@ math-field:focus-visible {
   }
 }
 
-.layer.is-on .cog-large {
-  animation:
-    spin-up 0.9s cubic-bezier(0.3, 1.5, 0.5, 1),
-    spin 8s linear 0.9s infinite;
-}
-
-.layer.is-on .cog-small {
-  animation:
-    spin-up 0.9s cubic-bezier(0.3, 1.5, 0.5, 1) reverse,
-    spin 5s linear 0.9s infinite reverse;
-}
-
 @keyframes spin-up {
   from {
     transform: rotate(-120deg);
@@ -170,45 +158,39 @@ math-field:focus-visible {
   }
 }
 
-.layer.is-on .water {
-  animation: water-rise 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) 0.2s backwards;
+/* Passo dell'ombra: corta da spenta, poi avanza di tratti uguali. */
+.layer .shadow-step {
+  transform: scaleX(0.27);
 }
 
-@keyframes water-rise {
+.layer.is-on .shadow-step {
+  transform: none;
+  animation: shadow-step 4s steps(4, jump-none) infinite;
+}
+
+/* Da una tacca alla successiva: gli estremi sono la prima e l'ultima. */
+@keyframes shadow-step {
   from {
-    transform: scale(0.4, 0.1);
+    transform: scaleX(0.27);
+  }
+}
+
+/* Gnomone: l'ombra percorre il quadrante accelerando. */
+.layer.is-on .shadow-sweep {
+  animation: shadow-sweep 5s cubic-bezier(0.55, 0.05, 0.9, 0.55) infinite;
+}
+
+@keyframes shadow-sweep {
+  from {
+    transform: rotate(-115deg);
     opacity: 0;
   }
-}
-
-.layer.is-on .flow {
-  animation: flow 0.8s linear infinite;
-}
-
-@keyframes flow {
-  to {
-    stroke-dashoffset: -48;
-  }
-}
-
-.layer.is-on .drop {
-  animation: drop 1.3s ease-in infinite;
-}
-
-.layer.is-on .drop:nth-of-type(even) {
-  animation-delay: 0.5s;
-}
-
-@keyframes drop {
-  from {
-    transform: translateY(-8px);
-    opacity: 0;
-  }
-  30% {
+  12%,
+  90% {
     opacity: 1;
   }
   to {
-    transform: translateY(34px);
+    transform: rotate(115deg);
     opacity: 0;
   }
 }
@@ -799,6 +781,43 @@ math-field::part(menu-toggle) {
   inset: 0;
   width: 100vw;
   height: 100dvh;
+}
+
+/*
+ * Tastiera della torre (tema "officina"): cornice di legno come la scena e
+ * tasti più grandi. `--keycap-width` è calcolato sul container di MathLive
+ * (`cqw`) invece del 10% fisso, così ogni riga da otto tasti usa tutta la
+ * larghezza disponibile, anche su uno schermo da 390 px.
+ */
+:root[data-theme="officina"] .puzzle-modal .ML__keyboard {
+  --keyboard-background: var(--theme-sand);
+  --keyboard-border: var(--theme-ink);
+  --keyboard-horizontal-rule: 3px solid var(--theme-ink);
+  --keycap-gap: 3px;
+  --keycap-height: 58px;
+  --keycap-max-width: 120px;
+  /* MathLive sottrae un gap alla larghezza: va riaggiunto per riempire la riga. */
+  --keycap-width: min(123px, calc((100cqw - 7 * var(--keycap-gap)) / 8 + var(--keycap-gap)));
+  --keycap-font-size: clamp(20px, 5.5cqw, 28px);
+  --keycap-border: var(--theme-ink-soft);
+  --keycap-border-bottom: var(--theme-ink);
+  --keycap-secondary-border: var(--theme-ink-soft);
+  --keycap-secondary-border-bottom: var(--theme-ink);
+}
+
+:root[data-theme="officina"] .puzzle-modal .MLK__backdrop {
+  border: 4px solid var(--theme-ink);
+  border-bottom: 0;
+  border-radius: 18px 18px 0 0;
+  box-shadow: 0 -4px 0 var(--theme-ink-soft);
+}
+
+:root[data-theme="officina"] .puzzle-modal .MLK__rows > .MLK__row > div:not(.separator) {
+  border: 2px solid var(--theme-ink-soft);
+  border-bottom-width: 4px;
+  border-bottom-color: var(--theme-ink);
+  border-radius: 12px;
+  box-shadow: 0 3px 0 var(--theme-ink-soft);
 }
 
 .editor-tools {

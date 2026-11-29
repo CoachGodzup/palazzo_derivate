@@ -52,6 +52,6 @@ Per valutare la demo: chiarezza del ciclo osserva–calcola–attiva, qualità d
 
 ## Altre demo
 
-- demo-2, campagna ridotta statica: [`DEMO_2_SCOPE.md`](./DEMO_2_SCOPE.md).
+- demo-2, campagna statica: [`DEMO_2_SCOPE.md`](./DEMO_2_SCOPE.md).
 - demo-3, una stanza con quattro meccanismi: [`DEMO_3_SCOPE.md`](./DEMO_3_SCOPE.md).
 - demo-4, prototipo 3D Godot (congelato): [`DEMO_4_SCOPE.md`](./DEMO_4_SCOPE.md).

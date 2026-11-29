@@ -8,7 +8,7 @@ Un gioco educativo per imparare le derivate: un'escape room ambientata in un pal
 
 - **2D — in sviluppo.** Percorso attivo:
   - demo-1: Phaser 3 + MathLive + FastAPI/SymPy (`npm run dev`);
-  - demo-2: campagna ridotta statica (`npm run dev:demo2`);
+  - demo-2: campagna statica in otto capitoli (`npm run dev:demo2`);
   - demo-3: La Corte delle Meridiane e La torre degli ingranaggi, statiche (`npm run dev:demo3`, oppure `make` per aprirla subito nel browser).
 - **3D Godot — futuro sviluppo.** `demo-4/` (Godot 4, export Web) è un prototipo
   congelato, fuori dal perimetro corrente. Vedi `docs/DEMO_4_SCOPE.md`.

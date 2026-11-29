@@ -4,7 +4,8 @@
 
 **Versione:** 1.1 — Markdown  
 **Base documentale:** GDD v1.0 del 2 novembre 2026 e decisioni recuperate dalla conversazione *Concept escape room derivate*.  
-**Stato:** documento di lavoro per avviare una Proof of Concept (PoC).
+**Stato:** documento di lavoro per avviare una Proof of Concept (PoC).  
+**Revisione del 29 novembre 2026:** nuova suddivisione della campagna (sezioni 4 e 7): un capitolo per ora del giorno, una stanza da quattro meccanismi per capitolo, esponenziali e logaritmi nel bazar, quoziente nella sala del tesoro. La narrazione verrà rivista a parte.
 
 > **Nota sulla ricostruzione:** non è stato possibile recuperare il transcript integrale, parola per parola, della vecchia chat. È stato però recuperato il GDD v1.0 prodotto al termine della conversazione e il riepilogo delle decisioni prese. Questo documento riorganizza e rende utilizzabile quel materiale; non presenta come decisioni definitive le opzioni che nel GDD originale risultavano ancora aperte.
 
@@ -26,16 +27,16 @@ Il principio guida è che la matematica costituisca il gameplay. Il calcolo non 
 | Genere | Escape room / puzzle adventure didattico |
 | Destinatari | Studenti della scuola superiore, indicativamente quarto e quinto anno |
 | Modalità | Giocatore singolo |
-| Visuale | 2D, stanze a schermata fissa |
+| Visuale | 2D, stanze a schermata fissa, una per capitolo |
 | Piattaforma prevista | Browser desktop |
 | Input | Mouse e tastiera |
 | Meccanica centrale | Derivazione simbolica con inserimento libero |
 | Durata indicativa | 2–4 ore per la campagna iniziale, da verificare con playtest |
-| Struttura prevista | 8 capitoli, 32 stanze principali e 8 stanze segrete facoltative |
+| Struttura prevista | 8 capitoli, ciascuno una stanza con 4 meccanismi: 32 enigmi principali e 8 enigmi segreti facoltativi |
 
 ## 2. Premessa narrativa e direzione artistica
 
-Un antico sovrano costruì un palazzo nel quale ogni ambiente rappresentava una legge della natura: le fontane il movimento, gli ingranaggi le variazioni, gli specchi le trasformazioni e l'osservatorio il moto degli astri. Un Visir ha alterato il funzionamento del palazzo nel tentativo di controllare il Tempo. Il protagonista deve attraversare le stanze sigillate e raggiungere la Camera del Tempo.
+Un antico sovrano costruì un palazzo nel quale ogni ambiente rappresentava una legge della natura: la meridiana il passare del tempo, le fontane il movimento, gli ingranaggi le variazioni che si trascinano a vicenda, il tesoro la spartizione, le ampolle degli alchimisti la crescita e il decadimento, l'osservatorio il moto ciclico degli astri e gli specchi le trasformazioni. Un Visir ha alterato il funzionamento del palazzo nel tentativo di controllare il Tempo. Il protagonista deve attraversare le stanze sigillate e raggiungere la Camera del Tempo.
 
 Ogni capitolo può essere introdotto da un personaggio o da un breve racconto, evitando di interrompere troppo spesso il flusso degli enigmi.
 
@@ -45,6 +46,7 @@ Ogni capitolo può essere introdotto da un personaggio o da un breve racconto, e
 - **Meccanismi:** ottone, rame, ingranaggi, astrolabi, serrature e contrappesi.
 - **Interfaccia:** pergamene, iscrizioni, sigilli e simboli luminosi.
 - **Palette proposta:** blu notte per gli ambienti, oro per i meccanismi, turchese per la magia, rosso scuro per pericoli e trappole.
+- **Arco della giornata:** ogni capitolo si svolge a un'ora diversa, dall'alba alla notte fonda, fino alla Camera del Tempo che sta fuori dal tempo. Luce e tavolozza cambiano di conseguenza e accompagnano il tema del Visir che vuole controllare il Tempo. L'ora di ciascun capitolo è nella tabella della sezione 4; i temi visivi della demo-3 si collocano così: «fiaba solare» per alba e mattina, «officina» per la torre di mezzogiorno, «notte magica» per osservatorio, specchi e Camera del Tempo.
 
 > **Aggiornamento:** demo-1 e demo-2 usano la palette Retro 82 (blu notte, arancio, verde acqua, rosso acceso); demo-3 usa uno stile cartoon per stanza («fiaba solare»). Le scelte correnti sono in `docs/design/style.md`, che prevale su questa sezione.
 
@@ -72,32 +74,48 @@ Al termine del percorso, lo studente dovrebbe essere in grado di:
 
 ## 4. Struttura della campagna
 
-La proposta iniziale prevede 8 capitoli, 32 stanze principali e 8 stanze segrete facoltative. La progressione è sequenziale tra capitoli; all'interno di un capitolo alcune stanze possono essere affrontate in ordine variabile.
+La campagna prevede 8 capitoli. **Ogni capitolo è una stanza**: una scena fissa con **quattro meccanismi**, ciascuno legato a un enigma, più un meccanismo segreto facoltativo. In tutto sono 32 enigmi principali e 8 segreti, con 8 ambienti da illustrare. È lo schema già sperimentato nella demo-3. La progressione è sequenziale tra capitoli; dentro la stanza i meccanismi possono essere risolti in ordine libero, salvo il meccanismo d'uscita, che chiude la stanza.
 
-| Capitolo | Nome | Tema matematico | Stanze |
-|---:|---|---|---:|
-| 0 | La stanza del viaggiatore | Tutorial: significato della derivata e prime regole | 2 |
-| 1 | Il cortile delle fontane | Potenze, polinomi, radicali e potenze negative | 5 |
-| 2 | Il bazar degli alchimisti | Somme, differenze, coefficienti e parentesi | 4 |
-| 3 | La torre degli ingranaggi | Regola del prodotto | 4 |
-| 4 | La biblioteca proibita | Regola del quoziente | 4 |
-| 5 | L'osservatorio celeste | Esponenziali, logaritmi e funzioni trigonometriche | 4 |
-| 6 | Il palazzo degli specchi | Regola della catena e composizioni | 4 |
-| 7 | La Camera del Tempo | Combinazioni di regole e prova finale | 5 |
+Ogni capitolo corrisponde a un'ora del giorno: il giocatore entra nel palazzo all'alba e raggiunge la Camera del Tempo dopo la notte fonda.
 
-**Nota curricolare:** la presenza e l'ordine di logaritmi, esponenziali e funzioni trigonometriche dovranno essere adattati al programma effettivamente svolto dalla classe. Le stanze segrete possono introdurre approfondimenti come parametri, derivate successive e funzioni definite a tratti.
+| Capitolo | Stanza | Ora | Tema matematico | Metafora del meccanismo |
+|---:|---|---|---|---|
+| 0 | La corte delle meridiane | Alba | Tutorial: rapporto incrementale, pendenza della tangente, prime regole | L'ombra dello gnomone si sposta: la derivata è la velocità con cui cambia |
+| 1 | Il cortile delle fontane | Mattina | Potenze, polinomi, radicali, potenze negative; somme, coefficienti e parentesi | Gli zampilli disegnano parabole; ogni termine è un getto |
+| 2 | La torre degli ingranaggi | Mezzogiorno | Regola del prodotto | Due ruote si trascinano a vicenda: f′g + fg′ |
+| 3 | La sala del tesoro dei quaranta ladroni | Primo pomeriggio | Regola del quoziente | Il bottino si spartisce fra i ladroni, e cambiano sia il bottino sia i ladroni |
+| 4 | Il bazar degli alchimisti | Tramonto | Esponenziali e logaritmi; ripasso di prodotto e quoziente | Le pozioni fermentano o svaniscono: crescita e decadimento |
+| 5 | L'osservatorio celeste, in cima alla torre | Notte | Funzioni trigonometriche; ripasso di prodotto e quoziente | Gli astri tornano ciclicamente: seno e coseno |
+| 6 | Il palazzo degli specchi | Notte fonda | Regola della catena e composizioni | Un riflesso dentro un riflesso: una funzione dentro un'altra |
+| 7 | La Camera del Tempo | Fuori dal tempo | Combinazione di tutte le regole e prova finale | Tutti i meccanismi del palazzo insieme |
+
+**Criteri della suddivisione:**
+
+- **Una regola nuova per capitolo.** Le funzioni elementari (capitoli 4 e 5) arrivano prima della regola della catena (capitolo 6), così lo studente non impara nello stesso momento le derivate di base e la composizione.
+- **Ripasso a spirale.** Nei capitoli 4 e 5 alcuni meccanismi riprendono prodotto e quoziente con le funzioni nuove, per esempio `x^2*sin(x)` o `(exp(x)+1)/(exp(x)-1)`.
+- **Nessuna funzione composta prima del capitolo 6.** Espressioni come `exp(2*x)` richiedono la catena e stanno quindi nel capitolo 6 o 7.
+- **La metafora spiega la regola.** L'ambiente suggerisce perché la regola ha quella forma, ma non dice quale regola applicare (sezione 5.2, punto 3).
+- **Linearità dentro i polinomi.** Somme, differenze, coefficienti e parentesi non hanno un capitolo proprio: sono già necessari per derivare i polinomi del capitolo 1.
+
+**Nota curricolare:** la presenza e l'ordine di logaritmi, esponenziali e funzioni trigonometriche dovranno essere adattati al programma effettivamente svolto dalla classe. I capitoli 4 e 5 possono essere scambiati senza toccare il resto. I meccanismi segreti possono introdurre approfondimenti come parametri, derivate successive e funzioni definite a tratti.
+
+**Stato rispetto alle demo:**
+
+- La **demo-2** segue questa suddivisione, con 32 enigmi principali e 8 segreti (disattivati). Non blocca ancora il meccanismo d'uscita e non cambia tavolozza con l'ora.
+- La **demo-3** ha la corte delle meridiane (capitolo 0) e la torre degli ingranaggi (capitolo 2). Mancano le altre stanze, il vincolo del meccanismo d'uscita e l'esplorazione interattiva dello gnomone (0.1).
 
 ## 5. Struttura di una stanza e ciclo di gioco
 
 ### 5.1 Elementi di una stanza
 
-Ogni stanza dovrebbe contenere:
+Ogni stanza, cioè ogni capitolo, dovrebbe contenere:
 
 - **Ingresso:** punto di partenza e breve descrizione della situazione.
-- **Ambiente:** scena fissa con elementi visivi riconoscibili.
+- **Ambiente:** scena fissa con elementi visivi riconoscibili, illuminata secondo l'ora del capitolo; spenta all'inizio, torna a colori quando tutti i meccanismi sono risolti.
 - **Oggetti:** pergamene, leve, libri e dispositivi interattivi.
-- **Enigma:** uno o più problemi matematici contestualizzati.
-- **Uscita:** porta o passaggio che si sblocca al completamento degli enigmi richiesti.
+- **Meccanismi:** quattro dispositivi, ciascuno con un enigma matematico contestualizzato; uno dei quattro è il meccanismo d'uscita.
+- **Meccanismo segreto:** facoltativo, nascosto nella scena, con un approfondimento.
+- **Uscita:** porta o passaggio che si sblocca al completamento dei quattro meccanismi.
 
 ### 5.2 Ciclo di interazione
 
@@ -151,95 +169,105 @@ Il giocatore deve poter scrivere liberamente la derivata, senza risposte multipl
 
 ## 7. Elenco dei capitoli e degli enigmi
 
-Gli esercizi seguenti sono la proposta contenuta nel GDD v1.0. Sono esempi iniziali da validare matematicamente e didatticamente; non costituiscono ancora un database definitivo degli enigmi.
+Gli esercizi seguenti sono una proposta da validare matematicamente e didatticamente; non costituiscono ancora un database definitivo degli enigmi. Riprendono quelli del GDD v1.0 e della demo-2, ridistribuiti secondo la sezione 4. Per ogni capitolo l'ultimo meccanismo dell'elenco è quello d'uscita. Le funzioni usano solo `sqrt`, `exp`, `ln`, `sin` e `cos`, ammesse dal parser della demo-1.
 
-### Capitolo 0 — La stanza del viaggiatore
+### Capitolo 0 — La corte delle meridiane (alba)
 
-**Obiettivo:** tutorial su rapporto incrementale, derivata in un punto e pendenza della tangente.
+**Obiettivo:** tutorial su rapporto incrementale, derivata in un punto, pendenza della tangente e prime regole.
 
-| Stanza | Contenuto |
+| Meccanismo | Contenuto |
 |---|---|
-| 0.1 — La pergamena | Esplorazione interattiva del rapporto incrementale e della tangente. |
-| 0.2 — La prima serratura | `f(x) = 3*x^2 - 5*x + 4`; risultato atteso: `f'(x) = 6*x - 5`. |
+| 0.1 — Lo gnomone | Esplorazione interattiva del rapporto incrementale e della tangente su `x^2`: l'ombra si sposta più in fretta o più piano. |
+| 0.2 — Il passo dell'ombra | `4*x + 1`: pendenza costante. |
+| 0.3 — Il sigillo solare | `x^2 + 2*x` |
+| 0.4 — La porta delle meridiane | `3*x^2 - 5*x + 4`; risultato atteso: `6*x - 5`. |
+| Segreto — Il margine della pergamena | `x^3 - 3*x` |
 
-### Capitolo 1 — Il cortile delle fontane
+### Capitolo 1 — Il cortile delle fontane (mattina)
 
-**Obiettivo:** potenze, polinomi, radicali e potenze negative.
+**Obiettivo:** potenze, polinomi, radicali e potenze negative, con somme, coefficienti e parentesi.
 
-| Stanza | Contenuto |
+| Meccanismo | Contenuto |
 |---|---|
 | 1.1 — La fontana asciutta | `5*x^4 - 3*x^2 + 7*x - 2` |
 | 1.2 — I canali ostruiti | `2*x^5 - 4*x^(-2) + 3` |
 | 1.3 — Il pozzo delle radici | `3*sqrt(x) + 2*x^(3/2)` |
-| 1.4 — Le tre valvole | `2/x^3 + 5*sqrt(x) - 4*x^2` |
-| 1.5 — La grande fontana | Prova composta con potenze intere e frazionarie. |
+| 1.4 — La grande fontana | `2*(x^3 - 1) + 5*sqrt(x) - 4/x^2`: parentesi, coefficienti, potenze frazionarie e negative. |
+| Segreto — La vasca nascosta | `x^(-3) + 5*x^(1/3)` |
 
-### Capitolo 2 — Il bazar degli alchimisti
-
-**Obiettivo:** consolidamento di somme, differenze, coefficienti e parentesi.
-
-| Stanza | Contenuto |
-|---|---|
-| 2.1 — Il laboratorio | `4*(3*x^3 - 2*x + 1)` |
-| 2.2 — Le ampolle | `(x^2 + 1) + (3*x^4 - 5*x)` |
-| 2.3 — La bilancia | `2*(x^3 - 1) - 3*(2*x^2 + 4*x)` |
-| 2.4 — Il composto proibito | Espressioni miste con parentesi e coefficienti frazionari. |
-
-### Capitolo 3 — La torre degli ingranaggi
+### Capitolo 2 — La torre degli ingranaggi (mezzogiorno)
 
 **Obiettivo:** regola del prodotto, `(fg)' = f'g + fg'`.
 
-| Stanza | Contenuto |
+| Meccanismo | Contenuto |
 |---|---|
-| 3.1 | `(x^2 + 3)*(x^3 - 1)` |
-| 3.2 | `(2*x^3 - x)*(x^2 + 4)` |
-| 3.3 | `(x^2 + 1)*sqrt(x)` |
-| 3.4 | `(3*x^2 - 2*x + 1)*(2*x^3 + 5*x)` |
+| 2.1 — La prima coppia | `(x^2 + 3)*(x^3 - 1)` |
+| 2.2 — La ruota eccentrica | `(2*x^3 - x)*(x^2 + 4)` |
+| 2.3 — La ruota e la radice | `(x^2 + 1)*sqrt(x)` |
+| 2.4 — Il grande meccanismo | `(3*x^2 - 2*x + 1)*(2*x^3 + 5*x)` |
+| Segreto — L'ingranaggio nascosto | `(x^2 + 2*x)*(3*x - 1)` |
 
-### Capitolo 4 — La biblioteca proibita
+### Capitolo 3 — La sala del tesoro dei quaranta ladroni (primo pomeriggio)
 
 **Obiettivo:** regola del quoziente, `(f/g)' = (f'g - fg')/g^2`.
 
-| Stanza | Contenuto |
+La sala è sotto il palazzo. Il numeratore è il bottino, il denominatore i ladroni che se lo spartiscono: la parte di ciascuno cresce se cresce il bottino e cala se crescono i ladroni, da cui il segno meno.
+
+| Meccanismo | Contenuto |
 |---|---|
-| 4.1 | `(x^2 + 3)/(x + 1)` |
-| 4.2 | `(2*x^3 - 1)/(3*x^2 + 2)` |
-| 4.3 | `sqrt(x)/(x^2 + 1)` |
-| 4.4 | `(x^3 - 2*x + 1)/(x^2 + 3*x + 2)` |
+| 3.1 — Il primo forziere | `(x^2 + 3)/(x + 1)` |
+| 3.2 — La bilancia del cambiavalute | `(2*x^3 - 1)/(3*x^2 + 2)` |
+| 3.3 — Lo scrigno delle radici | `sqrt(x)/(x^2 + 1)` |
+| 3.4 — Apriti sesamo | `(x^3 - 2*x + 1)/(x^2 + 3*x + 2)` |
+| Segreto — Il forziere senza fondo | `(x + 1)/(x^2 + 1)` |
 
-### Capitolo 5 — L'osservatorio celeste
+### Capitolo 4 — Il bazar degli alchimisti (tramonto)
 
-**Obiettivo:** derivate di esponenziali, logaritmi e funzioni trigonometriche.
+**Obiettivo:** derivate di esponenziali e logaritmi; ripasso di prodotto e quoziente.
 
-| Stanza | Contenuto |
+| Meccanismo | Contenuto |
 |---|---|
-| 5.1 — La sfera solare | `3*exp(2*x) - 4*sin(x)` |
-| 5.2 — La volta stellata | `2*cos(x) + 5*ln(x)` |
-| 5.3 — Il planetario | `x^2*sin(x)` |
-| 5.4 — Il moto degli astri | `exp(x)*cos(x)` |
+| 4.1 — L'ampolla che fermenta | `4*exp(x) - 3*ln(x)` |
+| 4.2 — Il distillatore | `x^2*exp(x)` |
+| 4.3 — L'essenza che svanisce | `ln(x)/x` |
+| 4.4 — Il composto proibito | `(exp(x) + 1)/(exp(x) - 1)` |
+| Segreto — Il registro dello speziale | `x*ln(x) - x`; risultato atteso: `ln(x)`. |
 
-### Capitolo 6 — Il palazzo degli specchi
+### Capitolo 5 — L'osservatorio celeste (notte)
+
+**Obiettivo:** derivate delle funzioni trigonometriche; ripasso di prodotto e quoziente.
+
+| Meccanismo | Contenuto |
+|---|---|
+| 5.1 — La volta stellata | `2*cos(x) - 4*sin(x)` |
+| 5.2 — Il planetario | `x^2*sin(x)` |
+| 5.3 — Il moto degli astri | `exp(x)*cos(x)` |
+| 5.4 — Il cannocchiale | `sin(x)/cos(x)`; risultato atteso: `1/cos(x)^2`. |
+| Segreto — La doppia orbita | `sin(x)*cos(x)`; da riconoscere anche come `cos(x)^2 - sin(x)^2`. |
+
+### Capitolo 6 — Il palazzo degli specchi (notte fonda)
 
 **Obiettivo:** regola della catena, `[f(g(x))]' = f'(g(x))*g'(x)`.
 
-| Stanza | Contenuto |
+| Meccanismo | Contenuto |
 |---|---|
-| 6.1 | `(3*x^2 + 1)^5` |
-| 6.2 | `sqrt(4*x^3 - 2*x + 1)` |
-| 6.3 | `sin(2*x^2 + 3*x)` |
-| 6.4 | `exp(x^2 + 1)*cos(3*x)` |
+| 6.1 — Lo specchio a cinque facce | `(3*x^2 + 1)^5` |
+| 6.2 — Lo specchio infranto | `sqrt(4*x^3 - 2*x + 1)` |
+| 6.3 — La galleria dei suoni | `sin(2*x^2 + 3*x)` |
+| 6.4 — La sala degli echi | `3*exp(2*x) - ln(x^2 + 1)` |
+| Segreto — Lo specchio senza riflesso | `exp(x^2 + 1)*cos(3*x)` |
 
-### Capitolo 7 — La Camera del Tempo
+### Capitolo 7 — La Camera del Tempo (fuori dal tempo)
 
 **Obiettivo:** combinazione di regole e verifica finale senza suggerimenti obbligatori.
 
-| Stanza | Contenuto |
+| Meccanismo | Contenuto |
 |---|---|
-| 7.1 | Polinomio con radicali e potenze negative. |
-| 7.2 | Prodotto di funzioni composte. |
-| 7.3 | Quoziente con funzioni esponenziali. |
-| 7.4 | Funzione trigonometrica composta. |
-| 7.5 — Enigma finale | `f(x) = ((x^2 + 1)^3 * sin(2*x))/exp(x)` |
+| 7.1 — Il primo ingranaggio del tempo | `x^2*exp(-x)`: prodotto con una funzione composta. |
+| 7.2 — La clessidra | `ln(x^2 + 1)/x`: quoziente con una funzione composta. |
+| 7.3 — L'orbita spezzata | `cos(x^3 - 2*x)^2`: composizione su due livelli. |
+| 7.4 — Enigma finale | `f(x) = ((x^2 + 1)^3 * sin(2*x))/exp(x)` |
+| Segreto — La camera oltre il tempo | `exp(sin(x^2))`: composizione su tre livelli. |
 
 ## 8. Difficoltà, aiuti e feedback
 
@@ -388,7 +416,7 @@ Il percorso di sviluppo proposto è incrementale: prima si valida il nucleo mate
 | 2. Prima stanza | Ambiente, oggetti, porta, pergamene e animazioni. | Una stanza completa e giocabile. |
 | 3. Vertical slice | Tutorial e tre stanze, progressione, salvataggi e punteggi. | Esperienza breve dall'inizio alla fine. |
 | 4. Dashboard | Classi, profili, statistiche ed esportazione. | Insegnante in grado di consultare i risultati. |
-| 5. Campagna | Otto capitoli, stanze segrete, narrazione e bilanciamento. | Versione completa da testare in classe. |
+| 5. Campagna | Otto capitoli, enigmi segreti, narrazione e bilanciamento. | Versione completa da testare in classe. |
 
 ### 13.1 Test di accettazione iniziali
 
@@ -413,7 +441,9 @@ Questi punti erano esplicitamente lasciati alla discussione nel GDD v1.0 e non v
 | Antagonista | Visir ricorrente in scena oppure figura misteriosa presente attraverso messaggi e illusioni. |
 | Fallimento | Preferibile evitare game over punitivi; eventuali trappole potrebbero riportare all'inizio della stanza con penalità contenuta. |
 | Sabbia del Tempo | Risorsa consumabile per aiuti e dispositivi oppure valuta narrativa per suggerimenti e ricompense. |
-| Programma matematico | Confermare ordine e presenza di logaritmi, esponenziali e trigonometriche in base al percorso scolastico. |
+| Programma matematico | Confermare ordine e presenza di logaritmi, esponenziali e trigonometriche in base al percorso scolastico; i capitoli 4 e 5 sono scambiabili. |
+| Stanza del quoziente | Sala del tesoro dei quaranta ladroni (proposta corrente) oppure biblioteca proibita, purché i meccanismi abbiano forma di frazione, per esempio una pagina sopra e una sotto. |
+| Enigmi segreti | Valutare approfondimenti diversi (derivate seconde, parametri, funzioni a tratti): oggi la verifica ammette solo la derivata prima nella variabile `x`. |
 | Durata e bilanciamento | Da misurare con playtest; la stima di 2–4 ore è provvisoria. |
 
 ## 15. Espansione futura: I Segreti del Tempo
@@ -445,8 +475,8 @@ Una piccola applicazione browser con:
 
 ### 16.2 Fuori dallo scope della prima PoC
 
-- campagna completa da 32 stanze;
-- otto stanze segrete;
+- campagna completa da 8 stanze e 32 enigmi;
+- otto enigmi segreti;
 - dashboard docente completa;
 - sistema definitivo di account e gestione classi;
 - bilanciamento finale di punteggi, medaglie e Sabbia del Tempo;

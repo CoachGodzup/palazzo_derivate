@@ -62,8 +62,8 @@ const campaign: Campaign = campaignData;
 const STORAGE_KEY = "palazzo-derivate:demo2";
 const ENTERED_KEY = "palazzo-derivate:demo2-entered";
 /**
- * Le stanze segrete restano nei contenuti ma sono disattivate dal docente.
- * Il pannello docente (post demo) potrà riaccenderle senza toccare il codice.
+ * I meccanismi segreti restano nei contenuti ma sono disattivati dal docente.
+ * Il pannello docente (post demo) potrà riaccenderli senza toccare il codice.
  */
 const secretRoomsEnabled = campaign.teacher?.secretRooms === true;
 const allRooms = campaign.chapters
@@ -211,8 +211,8 @@ function formatPercent(value: number, total: number): number {
 
 function roomPosition(room: Room, chapter: Chapter): string {
   const mainIndex = chapter.rooms.filter((item) => !item.secret).indexOf(room);
-  if (room.secret) return `Capitolo ${chapter.number} · Segreta`;
-  return `Capitolo ${chapter.number} · Stanza ${mainIndex + 1}`;
+  if (room.secret) return `Capitolo ${chapter.number} · Segreto`;
+  return `Capitolo ${chapter.number} · Meccanismo ${mainIndex + 1}`;
 }
 
 function render(): void {
@@ -240,7 +240,7 @@ function renderChapterList(): void {
       "aria-label",
       `Capitolo ${chapter.number}, ${chapter.name}. ${solvedIn(mainRooms(chapter))} di ${
         mainRooms(chapter).length
-      } stanze completate${secretSolved ? `, ${secretSolved} stanza segreta` : ""}. ${
+      } meccanismi riattivati${secretSolved ? `, ${secretSolved} segreto` : ""}. ${
         unlocked ? "Apri il capitolo" : "Bloccato"
       }`,
     );
@@ -259,7 +259,7 @@ function renderChapterList(): void {
     const name = document.createElement("strong");
     name.textContent = chapter.name;
     const meta = document.createElement("small");
-    meta.textContent = `${solvedIn(mainRooms(chapter))}/${mainRooms(chapter).length} stanze${
+    meta.textContent = `${solvedIn(mainRooms(chapter))}/${mainRooms(chapter).length} meccanismi${
       secretSolved ? " · ✦" : ""
     }`;
     copy.append(name, meta);
@@ -327,7 +327,7 @@ function roomCard(room: Room, chapter: Chapter): HTMLButtonElement {
   button.disabled = !unlocked;
   button.setAttribute(
     "aria-label",
-    `${room.name}. ${progress.solved ? `Completata con ${progress.score} punti` : unlocked ? "Da attivare" : "Bloccata"}.`,
+    `${room.name}. ${progress.solved ? `Completato con ${progress.score} punti` : unlocked ? "Da attivare" : "Bloccato"}.`,
   );
   button.addEventListener("click", () => openPuzzle(room));
 
@@ -343,11 +343,11 @@ function roomCard(room: Room, chapter: Chapter): HTMLButtonElement {
     ? `${progress.score} PUNTI`
     : unlocked
       ? room.secret
-        ? "SEGRETA"
+        ? "SEGRETO"
         : "DA ATTIVARE"
       : room.secret
         ? "COMPLETA IL CAPITOLO"
-        : "BLOCCATA";
+        : "BLOCCATO";
   top.append(icon, status);
 
   const label = document.createElement("span");
@@ -430,7 +430,7 @@ function openPuzzle(room: Room): void {
   if (progress.solved) {
     showFeedback({
       status: "correct",
-      message: "Questa stanza è già attiva. Puoi rivedere gli indizi consultati.",
+      message: "Questo meccanismo è già attivo. Puoi rivedere gli indizi consultati.",
     });
   } else {
     window.setTimeout(() => answer.focus(), 80);
@@ -590,7 +590,7 @@ function showRoomComplete(
     ? `Capitolo ${next.number} sbloccato: ${next.name}.`
     : isChapterComplete(chapter) && isLastChapter
       ? "Il palazzo ha ritrovato il suo tempo. Campagna completata!"
-      : `Capitolo ${chapter.number} · ${solvedIn(main)} di ${main.length} stanze riattivate.`;
+      : `Capitolo ${chapter.number} · ${solvedIn(main)} di ${main.length} meccanismi riattivati.`;
   const dialog = element<HTMLDialogElement>("room-complete-dialog");
   if (!dialog.open) dialog.showModal();
   element<HTMLButtonElement>("room-complete-continue").focus();

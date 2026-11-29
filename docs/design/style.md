@@ -88,10 +88,10 @@ Ogni stanza dispone di uno **sfondo spento** che funge da contesto visivo e che 
 
 ### 2.1 Specifiche tecniche
 
-- **Formato**: SVG generato in codice (demo-3, `scene.ts`) oppure immagine PNG/WebP con licenza verificata, adattabile da schermi larghi fino a 360 px in verticale.
+- **Formato**: SVG generato in codice (demo-3, corte: `scene.ts`), immagini pronte posizionate in livelli SVG (demo-3, torre: `tower.ts`) oppure immagine PNG/WebP con licenza verificata, adattabile da schermi larghi fino a 360 px in verticale.
 - **Stato spento**: la demo-3 applica a sfondo e meccanismi `saturate(0.25) sepia(0.3)` (scena sbiadita e polverosa); la demo-1 applica al canvas Phaser `saturate()` progressiva (0,12 → 1). Testo e pulsanti restano fuori dal filtro.
 - **Inquadratura**: l'area di gioco deve restare sempre visibile. La demo-3 calcola il `viewBox` in modo che i meccanismi stiano tra l'HUD e i pulsanti, con una disposizione dedicata agli schermi verticali.
-- **Caricamento**: gli sfondi potranno essere definiti in `content/demo.json` per ogni stanza nel campo `backgroundImage`. Oggi la demo-3 genera la scena nel proprio modulo e non legge ancora quel campo.
+- **Caricamento**: gli sfondi potranno essere definiti in `content/demo.json` per ogni stanza nel campo `backgroundImage`. Oggi la demo-3 compone ogni scena nel proprio modulo (`scene.ts`, `tower.ts`) e non legge ancora quel campo.
 
 ### 2.2 Comportamento animato al completamento
 
@@ -121,14 +121,23 @@ I pulsanti hanno un target minimo di 44×44 px. La scena è decorativa (`aria-hi
 
 ### 3.1 Stati del meccanismo
 
-La tabella descrive la corte; i meccanismi della torre sono nella sezione 7.
+Corte delle Meridiane:
 
-| Meccanismo            | Spento                | Acceso                                 |
-| --------------------- | --------------------- | -------------------------------------- |
-| Sigillo solare        | il sole dorme («z z») | si sveglia, sorride e ruota i raggi    |
-| Ingranaggi gemelli    | fermi                 | scatto elastico, poi girano            |
-| Fontana del tempo     | vasche asciutte       | l'acqua sale e scorre, con gli spruzzi |
-| Porta delle meridiane | ante chiuse           | le ante si spalancano sul giardino     |
+| Meccanismo            | Spento                               | Acceso                                              |
+| --------------------- | ------------------------------------ | --------------------------------------------------- |
+| Lo gnomone            | quadrante con un'ombra tenue e ferma | l'ombra percorre il quadrante, sempre più in fretta |
+| Il passo dell'ombra   | ombra corta ai piedi dell'obelisco   | l'ombra avanza di una tacca alla volta              |
+| Sigillo solare        | il sole dorme («z z»)                | si sveglia, sorride e ruota i raggi                 |
+| Porta delle meridiane | ante chiuse                          | le ante si spalancano sul giardino                  |
+
+Torre degli ingranaggi:
+
+| Meccanismo           | Spento                            | Acceso                                          |
+| -------------------- | --------------------------------- | ----------------------------------------------- |
+| La prima coppia      | due ruote ferme                   | scatto elastico, poi girano in versi opposti    |
+| La ruota eccentrica  | ruote ferme, contrappeso in basso | gira fuori centro, il contrappeso sale e scende |
+| La ruota e la radice | leva a sinistra, ruota ferma      | la leva si sposta a destra, la ruota gira       |
+| Il grande meccanismo | tre ruote ferme, ante chiuse      | le ruote girano e il portale si apre sul cielo  |
 
 La risposta errata fa tremare il campo di inserimento (300–400 ms) e mostra sempre un messaggio.
 
@@ -138,16 +147,18 @@ La reazione di ogni meccanismo parte quando il dialogo dell'enigma si chiude, co
 
 ## 4. Meccanismi della Corte delle Meridiane
 
-Stato: **implementato in demo-1 e demo-3**.
+Stato: **implementato in demo-1 e demo-3**, con meccanismi diversi.
 
-La demo-1 ha tre meccanismi in ordine obbligato (**sigillo → ingranaggi → fontana**) e la porta come esito finale. La demo-3 aggiunge la porta come quarto meccanismo e li rende risolvibili in ordine libero.
+La demo-1 ha tre meccanismi in ordine obbligato (**sigillo → ingranaggi → fontana**) e la porta come esito finale. La demo-3 segue il tutorial del GDD (capitolo 0): ingranaggi e fontana appartengono ora alla torre e al cortile delle fontane, e nella corte li sostituiscono lo gnomone e il passo dell'ombra. I quattro meccanismi sono risolvibili in ordine libero.
 
-| Meccanismo            | Colore in demo-1           | demo-1 (`mechanism`) | demo-3 (`kind`) | demo-4 (`kind`)         |
-| --------------------- | -------------------------- | -------------------- | --------------- | ----------------------- |
-| Sigillo solare        | `#faa968` (arancio)        | `seal`               | `sigil`         | `sigil`                 |
-| Ingranaggi gemelli    | `#3f8f8a` (verde acqua)    | `gears`              | `gear`          | `gears`                 |
-| Fontana del tempo     | `#028391` (verde petrolio) | `fountain`           | `fountain`      | `hourglass` (Clessidra) |
-| Porta delle meridiane | —                          | esito finale         | `gate`          | `gate`                  |
+| Meccanismo                           | demo-1 (`mechanism`) | demo-3 (`kind`) | demo-4 (`kind`)         |
+| ------------------------------------ | -------------------- | --------------- | ----------------------- |
+| Lo gnomone                           | —                    | `gnomon`        | —                       |
+| Il passo dell'ombra                  | —                    | `step`          | —                       |
+| Sigillo solare (`#faa968` in demo-1) | `seal`               | `sigil`         | `sigil`                 |
+| Ingranaggi gemelli (`#3f8f8a`)       | `gears`              | —               | `gears`                 |
+| Fontana del tempo (`#028391`)        | `fountain`           | —               | `hourglass` (Clessidra) |
+| Porta delle meridiane                | esito finale         | `gate`          | `gate`                  |
 
 Quando tutti i meccanismi della stanza sono risolti, la corte torna a colori e la porta finale si apre.
 
@@ -192,12 +203,12 @@ Quando tutti i meccanismi della stanza sono risolti, la corte torna a colori e l
 | Demo   | Ambito                                  | Implementazione                                                  |
 | ------ | --------------------------------------- | ---------------------------------------------------------------- |
 | demo-1 | Vertical slice, scena Phaser            | `client/styles.css` + scena Phaser con saturazione progressiva   |
-| demo-2 | Campagna a 6 capitoli, interfaccia HTML | `demo-2/theme.css`: palette, selezione, tastiera, card, feedback |
-| demo-3 | Una stanza con quattro meccanismi       | `demo-3/theme.css` (fiaba solare), `scene.ts`, asset CC0/OFL     |
+| demo-2 | Campagna a 8 capitoli, interfaccia HTML | `demo-2/theme.css`: palette, selezione, tastiera, card, feedback |
+| demo-3 | Due stanze da quattro meccanismi        | `demo-3/theme.css`, `scene.ts`, `tower.ts`, asset CC0/OFL        |
 
 ## 7. Stile cartoon per stanza (demo-3)
 
-Stato: **implementato in demo-3** per il tema «fiaba solare».
+Stato: **implementato in demo-3** per i temi «fiaba solare» (corte) e «officina» (torre). Rispetto a «fiaba solare», «officina» cambia il colore del cielo e la tastiera virtuale; cornici, pulsanti, font e gli altri colori dell'interfaccia restano comuni.
 
 - **Un tema per stanza**: il campo `theme` di ogni stanza in `demo-3/rooms.json` diventa l'attributo `data-theme` dell'elemento `html` e seleziona le variabili di `demo-3/theme.css`. Esistono «fiaba solare» e «officina»; «notte magica» è prevista per stanze future.
 - **Fiaba solare** (default): cortile arabo-moresco di giorno, cielo turchese, sabbia, terracotta, maiolica blu e ottone.
@@ -208,6 +219,7 @@ Stato: **implementato in demo-3** per il tema «fiaba solare».
 - **Oggetti**: sprite 2D di Kenney (New Platformer Pack), con contorno scuro riportato al colore `#3a2418`.
 - **Scenario**: sono ammesse viste frontali dei modelli architettonici CC0 della demo-4 (muro, maiolica, finestre, colonne, portale), con colori scaldati e contorno scuro. Gli oggetti della demo-4 non si usano.
 - **Officina** (torre degli ingranaggi): muro a mattoni caldi, pavimento di sabbia, colonne e portale centrale. Accesi: ruote in ottone, rame e turchese che girano, contrappeso che sale e scende, leva spostata, ante aperte sul cielo. Le torce si accendono solo a stanza completata.
+- **Tastiera della torre**: cornice superiore in legno scuro (`--theme-ink`) e tasti con bordo marrone (`--theme-ink-soft`) su fondo sabbia, come la scena. Le righe usano tutta la larghezza disponibile: tasti di 58 px di altezza e almeno 44 px di larghezza anche a 390 px, con raggio 12 px e ombra bassa. La corte mantiene la tastiera comune del tema «fiaba solare».
 - **Asset**: solo CC0 o OFL verificati, in `demo-3/assets/`, ognuno registrato in `demo-3/CREDITS.md`.
 
 ## 8. Risorse e riferimenti
