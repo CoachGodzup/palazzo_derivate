@@ -1,12 +1,15 @@
+// Lo stile va caricato prima di MathLive: dichiara i font matematici
+// (`--ML__static-fonts`), che MathLive altrimenti cerca in una cartella che
+// Vite non serve.
+import "./style.css";
 import "mathlive";
 import type { MathfieldElement } from "mathlive";
 import campaign from "../content/campaign.json";
-import { keyboardLayouts } from "./keyboard";
+import { mountKeyboard } from "./keyboard";
 import { plainScene } from "./plain";
 import { COURT, frameScene, mountScene, type MechanismKind, type SceneDefinition } from "./scene";
 import { TOWER } from "./tower";
 import { verifyDerivative, type VerificationStatus } from "./verify";
-import "./style.css";
 
 interface Mechanism {
   id: string;
@@ -373,7 +376,11 @@ function openPuzzle(mechanism: Mechanism): void {
       message: "Questo meccanismo è già attivo. Puoi rivedere gli indizi consultati.",
     });
   } else {
-    window.setTimeout(() => answer.focus(), 80);
+    window.setTimeout(() => {
+      answer.focus();
+      // Su uno schermo basso, risposta, tastierino e verifica restano a portata.
+      submit.scrollIntoView({ block: "nearest" });
+    }, 80);
   }
 }
 
@@ -617,15 +624,12 @@ function showWelcome(force = false): void {
 function bind(): void {
   const dialog = element<HTMLDialogElement>("puzzle-dialog");
   const answer = element<MathfieldElement>("answer-field");
-  answer.mathVirtualKeyboardPolicy = "auto";
-  const keyboard = window.mathVirtualKeyboard;
-  keyboard.container = dialog;
-  keyboard.layouts = [...keyboardLayouts()];
-  const syncKeyboardSpace = (): void => {
-    dialog.style.paddingBottom = keyboard.visible ? `${keyboard.boundingRect.height}px` : "";
-  };
-  keyboard.addEventListener("virtual-keyboard-toggle", syncKeyboardSpace);
-  keyboard.addEventListener("geometrychange", syncKeyboardSpace);
+  mountKeyboard({
+    field: answer,
+    pad: element("math-pad"),
+    accelerators: element("accelerators"),
+    switches: [...document.querySelectorAll<HTMLButtonElement>(".keyboard-switch button")],
+  });
 
   element("enter-button").addEventListener("click", () => {
     sessionStorage.setItem(ENTERED_KEY, "1");
@@ -650,11 +654,6 @@ function bind(): void {
   });
   element("close-puzzle").addEventListener("click", () => dialog.close());
   element("hint-button").addEventListener("click", revealHint);
-  element("keyboard-button").addEventListener("click", () => {
-    if (window.mathVirtualKeyboard.visible) window.mathVirtualKeyboard.hide();
-    else window.mathVirtualKeyboard.show();
-    answer.focus();
-  });
   element("answer-form").addEventListener("submit", (event) => {
     event.preventDefault();
     void submitAnswer();
@@ -675,7 +674,6 @@ function bind(): void {
     true,
   );
   dialog.addEventListener("close", () => {
-    window.mathVirtualKeyboard.hide();
     renderScene();
     const mechanismId = activeMechanismId;
     activeMechanismId = null;

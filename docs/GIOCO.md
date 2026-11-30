@@ -46,7 +46,7 @@ Navigazione:
 
 - HUD: punteggio con una stella per meccanismo, titolo su nastro, pulsanti mappa, regole (taccuino) e ricomincia.
 - **Benvenuto compatto**, pensato per uno smartphone senza scorrere: titolo, racconto di Sherazade, i tre passi (Scegli · Deriva · Risveglia) su una riga, la regola d'uscita della stanza (`copy.welcomeCopy`) e il pulsante d'ingresso.
-- Dialogo dell'enigma con MathLive: funzione in un `<math-field>` in sola lettura, risposta libera, tastiera delle derivate (`keyboard.ts`), tre indizi progressivi.
+- Dialogo dell'enigma con MathLive: funzione in un `<math-field>` in sola lettura, risposta libera, tastierino matematico o tastiera del dispositivo con scorciatoie, a scelta del giocatore (`keyboard.ts`), tre indizi progressivi.
 - Riepilogo di completamento: outro di Sherazade, punteggio `/ 400`, tentativi, indizi, tempo attivo; pulsante verso il capitolo successivo, «Ammira…» e «Ricomincia la stanza».
 - Il taccuino delle regole dice quale verifica è attiva.
 

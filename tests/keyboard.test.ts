@@ -1,36 +1,44 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { createKeyboardLayout, keyboardLayouts } from "../game/keyboard";
-
-type Rows = ReturnType<typeof createKeyboardLayout>["rows"];
-
-function keycapValue(keycap: Rows[number][number]): string {
-  if (typeof keycap === "string") return keycap;
-  const values = keycap as { insert?: string; latex?: string; label?: string };
-  return values.insert ?? values.latex ?? values.label ?? "";
-}
+import { ACCELERATORS, PAD_ROWS } from "../game/keyboard";
 
 describe("tastiera del gioco", () => {
-  it("affianca la tastiera delle derivate a quella predefinita di MathLive", () => {
-    const layouts = keyboardLayouts();
-    expect(layouts).toHaveLength(2);
-    expect(layouts[1]).toBe("default");
+  it("dispone il tastierino in righe da sette tasti", () => {
+    expect(PAD_ROWS).toHaveLength(4);
+    for (const row of PAD_ROWS) expect(row).toHaveLength(7);
   });
 
-  it("include le funzioni e le costanti ammesse dalla verifica", () => {
-    const values = createKeyboardLayout().rows.flat().map(keycapValue);
-    expect(values).toEqual(
+  it("include le funzioni e le strutture usate dalla campagna", () => {
+    const inserts = PAD_ROWS.flat().map((key) => key.insert ?? key.command);
+    expect(inserts).toEqual(
       expect.arrayContaining([
         "\\sin(#?)",
         "\\cos(#?)",
         "\\tan(#?)",
         "\\ln(#?)",
-        "\\log(#?)",
-        "\\exp(#?)",
-        "e",
-        "\\pi",
+        "e^{x}",
+        "\\sqrt{#0}",
+        "\\frac{#@}{#?}",
+        "moveToSuperscript",
+        "deleteBackward",
+        "moveToPreviousChar",
+        "moveToNextChar",
       ]),
     );
+    for (const digit of "0123456789") expect(inserts).toContain(digit);
+  });
+
+  it("offre pochi acceleratori per la tastiera del dispositivo", () => {
+    expect(ACCELERATORS.map((key) => key.insert ?? key.command)).toEqual([
+      "moveToSuperscript",
+      "\\sqrt{#0}",
+      "\\frac{#@}{#?}",
+      "moveToNextChar",
+    ]);
+  });
+
+  it("ogni tasto ha un nome leggibile", () => {
+    for (const key of [...PAD_ROWS.flat(), ...ACCELERATORS]) expect(key.name).not.toBe("");
   });
 
   it("mostra la funzione con un math-field in sola lettura", () => {

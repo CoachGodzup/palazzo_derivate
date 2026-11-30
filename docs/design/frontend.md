@@ -6,18 +6,30 @@ Decisioni su composizione HTML/TypeScript, Phaser, MathLive e accessibilità. La
 
 ## Tastiera matematica
 
-Stato: **implementato** in `client/ui/keyboard.ts`, configurato da `MathDialog`.
+Stato: **implementato** in `game/keyboard.ts` (30 novembre 2026). Sostituisce la tastiera virtuale di MathLive, che restava sovrapposta al dialogo come pannello fisso: su smartphone copriva risposta e pulsante «Verifica», portava tab inutili (simboli, lettere, greco) e aveva uno stile proprio, piatto, diverso dal gioco.
 
-La tastiera virtuale MathLive è organizzata in due gruppi di tab:
+**Due modalità**, scelte con l'interruttore «Matematica / Sistema» accanto a «La tua derivata» e ricordate in `localStorage` (`palazzo-tastiera`). Al primo avvio: «Matematica» sui dispositivi touch (`pointer: coarse`), «Sistema» con mouse e tastiera fisica.
 
-1. **Derivate** (prima tab): layout essenziale dedicato agli enigmi demo-1. La prima riga raccoglie le funzioni `sin`, `cos`, `tan`, `ln`, `log`, `exp` e le costanti `e` e `π`, che inseriscono la funzione con parentesi e segnaposto già pronti. Il classico tastierino numerico resta raggruppato a destra (7–9, 4–6, 1–3, 0), mentre le operazioni formano un pannello a sinistra con `x`, potenza rapida `x^`, radice, parentesi, frazione, moltiplicazione, divisione, somma, sottrazione, frecce e backspace. Sono esclusi simboli non pertinenti alla derivazione dei polinomi e delle radici, come confronti, `n`, integrali e insiemi. Il pannello di modifica laterale di MathLive è disattivato per ridurre il rumore visivo.
-2. **123** e le tab standard MathLive (simboli, lettere, greco): restano disponibili come tastiera completa di fallback, senza perdere funzioni già offerte.
+1. **Matematica.** Un tastierino HTML dentro il dialogo, subito sotto la risposta e sopra «Verifica e attiva»: niente sovrapposizioni. Quattro righe da sette tasti, cifre a destra come in un tastierino numerico:
 
-Il tasto `x^` inserisce `x^{#?}`: l'esponente è già pronto e selezionato, quindi il giocatore deve digitare solo il valore. La tastiera fisica continua a funzionare e il valore inviato al server resta `getValue("ascii-math")`.
+   |     |     |     |     |     |     |     |
+   | --- | --- | --- | --- | --- | --- | --- |
+   | sin | cos | tan | ln  | 7   | 8   | 9   |
+   | eˣ  | √   | a/b | □ⁿ  | 4   | 5   | 6   |
+   | x   | x²  | (   | )   | 1   | 2   | 3   |
+   | +   | −   | ·   | ←   | →   | 0   | ⌫   |
 
-Il menu contestuale del campo MathLive è nascosto (`::part(menu-toggle)`): voci come «Insert Matrix» o «Change background» non servono agli enigmi e confondono l'inserimento. Restano disponibili la tastiera fisica e la tastiera matematica dedicata.
+   Ci sono solo le funzioni usate dalla campagna (`log`, `exp`, `π` e la `e` isolata sono stati tolti: `eˣ` inserisce `e^{x}`). `□ⁿ` porta in esponente ciò che precede il cursore (comando MathLive `moveToSuperscript`), quindi serve anche per `(x²+1)²`; `x²` inserisce direttamente il quadrato, il caso più frequente. Le frecce servono a uscire da esponenti, radici e denominatori su touch. I tasti eseguono `insert` o `executeCommand` sul `math-field`; il `pointerdown` è annullato così il focus resta nel campo. Il campo interno di MathLive ha `inputmode="none"`: su touch la tastiera di sistema non si apre.
 
-Vincoli invariati: MathLive resta un elemento HTML dentro il `dialog`, il focus resta nativo, i target touch non scendono sotto 44 px e il layout non introduce overflow sul portrait.
+2. **Sistema.** Il tastierino sparisce; il campo riceve `inputmode="text"` e su touch si apre la tastiera del dispositivo. Sotto la risposta restano quattro scorciatoie per ciò che è scomodo da digitare: `□ⁿ`, `√`, `a/b`, `→` (sulle tastiere dei telefoni manca la freccia per uscire da un esponente). Su desktop un promemoria ricorda `^`, `sqrt` e `/`.
+
+**Stile.** Tasti a fumetto come il resto dell'interfaccia: bordo `--theme-ink` da 3 px con fondo da 6 px che si schiaccia alla pressione, angoli da 12 px, Fredoka. Colori per gruppo: cifre e operatori su `--theme-paper-light` (operatori in corsivo Georgia come `f′(x) =`), funzioni su `--theme-paper` con testo `--theme-accent-deep`, azioni (`□ⁿ`, frecce, cancella) su `--theme-sand`. L'interruttore è una pillola con la voce attiva in `--theme-accent`.
+
+**Layout.** I tasti misurano almeno 44 px da 390 px di larghezza in su (sotto, fino a 320 px, scendono a circa 40 px). Per guadagnare spazio il dialogo supera il `max-width` predefinito del browser (`calc(100vw - 20px)`) e su smartphone il tastierino invade di 3 px il margine interno. All'apertura di un enigma il dialogo scorre quanto basta perché «Verifica e attiva» sia visibile: su uno schermo da 360×640 restano a vista funzione, risposta, tastierino e verifica. Con l'enigma già risolto tastierino e scorciatoie sono attenuati e non rispondono.
+
+La tastiera fisica funziona sempre e il valore inviato resta `getValue("ascii-math")`. I font matematici arrivano solo da `mathlive/fonts.css`: `--ML__static-fonts` in `style.css`, caricato prima di MathLive in `main.ts`, evita che MathLive li cerchi in una cartella che Vite non serve (prima finiva in un errore in console). Il menu contestuale e il pulsante della tastiera virtuale del campo MathLive sono nascosti (`::part(menu-toggle)`, `::part(virtual-keyboard-toggle)`).
+
+Vincoli invariati: MathLive resta un elemento HTML dentro il `dialog`, il focus resta nativo e il layout non introduce overflow sul portrait.
 
 ## Modello HTML degli input nelle demo statiche
 
@@ -26,7 +38,7 @@ Stato: **implementato** in demo-2 e demo-3, allineato alla demo-1.
 - Il dialogo enigma mostra la funzione da derivare in un `<math-field id="function-field" read-only>`, alimentato con `functionLatex` dei contenuti: stessa resa tipografica della demo-1, nessun testo semplice.
 - La risposta resta un secondo `<math-field id="answer-field">` con `virtual-keyboard-policy="auto"`; il valore inviato alla verifica locale è sempre `getValue("ascii-math")`.
 - La tastiera delle derivate è una sola per le demo statiche (`demo-2/keyboard.ts`, importata da `demo-3/keyboard.ts`) e replica tasti e disposizione di `client/ui/keyboard.ts`: stesse funzioni (`sin`, `cos`, `tan`, `ln`, `log`, `exp`), costanti (`e`, `π`), potenza rapida e tastierino numerico. `tests/static-keyboard.test.ts` impedisce nuove divergenze.
-- La tastiera è agganciata al `dialog` e il pulsante «Tastiera matematica» la mostra/nasconde riportando il focus sulla risposta.
+- Dal 30 novembre 2026 la tastiera è un tastierino HTML del gioco (sezione «Tastiera matematica» sopra), non più la tastiera virtuale MathLive.
 - I campi secondari restano disattivati: la funzione è in sola lettura e, quando la stanza o il meccanismo è risolto, risposta e pulsante di verifica sono disabilitati.
 - Il tema copre anche gli input. Demo-2 (Retro 82, `demo-2/theme.css`): bordo arancione sul focus, fondo `--r82-bg-darker`. Demo-3 (fiaba solare, `demo-3/theme.css`): campo chiaro con bordo rosso scuro e alone turchese sul focus, tastiera color sabbia. In entrambe la selezione resta leggibile.
 

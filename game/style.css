@@ -10,6 +10,11 @@
   box-sizing: border-box;
 }
 
+/* I font di MathLive arrivano da `mathlive/fonts.css`: non deve cercarli altrove. */
+:root {
+  --ML__static-fonts: true;
+}
+
 html,
 body {
   min-width: 320px;
@@ -519,6 +524,8 @@ math-field:focus-visible {
 
 .modal {
   width: min(620px, calc(100vw - 20px));
+  /* Il massimo predefinito del browser toglie altri 22 px su uno smartphone. */
+  max-width: calc(100vw - 20px);
   max-height: calc(100dvh - 24px);
   padding: 6px 18px;
   overflow-x: hidden;
@@ -539,11 +546,6 @@ math-field:focus-visible {
     opacity: 0;
     transform: translateY(24px) scale(0.92);
   }
-}
-
-/* Il filtro creerebbe un nuovo riferimento per la tastiera `position: fixed`. */
-.puzzle-modal {
-  filter: none;
 }
 
 .modal::backdrop {
@@ -727,7 +729,8 @@ math-field::part(container) {
   background: transparent;
 }
 
-math-field::part(menu-toggle) {
+math-field::part(menu-toggle),
+math-field::part(virtual-keyboard-toggle) {
   display: none;
 }
 
@@ -748,19 +751,16 @@ math-field::part(menu-toggle) {
 
 .answer-heading {
   display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
   justify-content: space-between;
-  align-items: baseline;
-  margin: 18px 0 6px;
+  align-items: center;
+  margin: 14px 0 8px;
 }
 
 .answer-heading label {
   font-size: 17px;
   font-weight: 700;
-}
-
-.answer-heading span {
-  color: var(--theme-ink-soft);
-  font-size: 12px;
 }
 
 .answer-row {
@@ -804,57 +804,121 @@ math-field::part(menu-toggle) {
   }
 }
 
-.puzzle-modal .ML__keyboard {
-  position: fixed;
-  inset: 0;
-  width: 100vw;
-  height: 100dvh;
+/* --- Tastiera matematica (`keyboard.ts`) --------------------------------- */
+
+.keyboard-switch {
+  display: inline-flex;
+  flex-shrink: 0;
+  padding: 2px;
+  border: 3px solid var(--theme-ink);
+  border-radius: 999px;
+  background: var(--theme-paper-light);
 }
 
-/*
- * Tastiera della torre (tema "officina"): cornice di legno come la scena e
- * tasti più grandi. `--keycap-width` è calcolato sul container di MathLive
- * (`cqw`) invece del 10% fisso, così ogni riga da otto tasti usa tutta la
- * larghezza disponibile, anche su uno schermo da 390 px.
- */
-:root[data-theme="officina"] .puzzle-modal .ML__keyboard {
-  --keyboard-background: var(--theme-sand);
-  --keyboard-border: var(--theme-ink);
-  --keyboard-horizontal-rule: 3px solid var(--theme-ink);
-  --keycap-gap: 3px;
-  --keycap-height: 58px;
-  --keycap-max-width: 120px;
-  /* MathLive sottrae un gap alla larghezza: va riaggiunto per riempire la riga. */
-  --keycap-width: min(123px, calc((100cqw - 7 * var(--keycap-gap)) / 8 + var(--keycap-gap)));
-  --keycap-font-size: clamp(20px, 5.5cqw, 28px);
-  --keycap-border: var(--theme-ink-soft);
-  --keycap-border-bottom: var(--theme-ink);
-  --keycap-secondary-border: var(--theme-ink-soft);
-  --keycap-secondary-border-bottom: var(--theme-ink);
+.keyboard-switch button {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--theme-ink-soft);
+  font-size: 14px;
+  font-weight: 700;
+  position: relative;
 }
 
-:root[data-theme="officina"] .puzzle-modal .MLK__backdrop {
-  border: 4px solid var(--theme-ink);
-  border-bottom: 0;
-  border-radius: 18px 18px 0 0;
-  box-shadow: 0 -4px 0 var(--theme-ink-soft);
+.keyboard-switch button[aria-pressed="true"] {
+  background: var(--theme-accent);
+  color: var(--theme-cream);
 }
 
-:root[data-theme="officina"] .puzzle-modal .MLK__rows > .MLK__row > div:not(.separator) {
-  border: 2px solid var(--theme-ink-soft);
-  border-bottom-width: 4px;
-  border-bottom-color: var(--theme-ink);
+/* La pillola è alta 36 px: l'area di tocco arriva a 44 px con il bordo e il margine. */
+.keyboard-switch button::after {
+  content: "";
+  position: absolute;
+  inset: -6px 0;
+}
+
+.math-pad {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  margin: 10px 0 12px;
+}
+
+.pad-key {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  height: 52px;
+  padding: 0;
+  border: 3px solid var(--theme-ink);
+  border-bottom-width: 6px;
   border-radius: 12px;
-  box-shadow: 0 3px 0 var(--theme-ink-soft);
+  background: var(--theme-paper-light);
+  color: var(--theme-ink);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+  user-select: none;
+  -webkit-user-select: none;
+  transition:
+    transform 0.08s ease,
+    border-bottom-width 0.08s ease;
 }
 
-.editor-tools {
+.pad-key.is-digit {
+  font-size: 24px;
+}
+
+.pad-key.is-function {
+  background: var(--theme-paper);
+  color: var(--theme-accent-deep);
+  font-size: 19px;
+}
+
+.pad-key.is-operator {
+  font:
+    italic 24px Georgia,
+    serif;
+}
+
+.pad-key.is-action {
+  background: var(--theme-sand);
+}
+
+.pad-key:hover {
+  background-color: var(--theme-cream);
+}
+
+.pad-key:active {
+  border-bottom-width: 3px;
+  transform: translateY(3px);
+}
+
+/* Enigma già risolto: il campo è disattivato e i tasti non servono. */
+#answer-form:has(#answer-field[disabled]) :is(.math-pad, .accelerators) {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.accelerators {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 12px;
-  justify-content: space-between;
+  gap: 6px 8px;
   align-items: center;
-  margin: 6px 0 10px;
+  margin: 8px 0 12px;
+}
+
+.accelerators .pad-key {
+  width: 56px;
+  height: 46px;
+  font-size: 20px;
+}
+
+.typing-tips {
+  margin-left: auto;
+  color: var(--theme-ink-soft);
   font-size: 13px;
 }
 
@@ -1158,8 +1222,42 @@ kbd {
     font-size: 23px;
   }
 
-  .editor-tools > span {
+  .typing-tips {
     display: none;
+  }
+
+  .puzzle-modal .puzzle-prompt {
+    font-size: 15px;
+  }
+
+  .formula-board {
+    padding: 6px 10px;
+  }
+
+  .formula-row {
+    min-height: 44px;
+  }
+
+  .answer-row {
+    min-height: 60px;
+  }
+
+  /* Sette tasti da 44 px nei 326 px del dialogo su uno schermo da 390 px. */
+  .math-pad {
+    gap: 3px;
+    margin: 8px -3px 10px;
+  }
+
+  .pad-key {
+    height: 48px;
+  }
+
+  .pad-key.is-function {
+    font-size: 17px;
+  }
+
+  .pad-key.is-operator {
+    font-size: 20px;
   }
 
   .toast {

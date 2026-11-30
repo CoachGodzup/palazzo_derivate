@@ -25,7 +25,7 @@ Se modifichi architettura, struttura, comandi, workflow o perimetro descritti qu
 
 ## Struttura
 
-- `game/`: il gioco. `main.ts` (stato, navigazione fra capitoli, mappa, dialoghi, verifica), `scene.ts` (cornice delle scene a livelli e corte disegnata), `tower.ts` (torre composta da immagini), `plain.ts` (schermata semplice per i capitoli senza stanza disegnata), `verify.ts` (verifica di prova), `keyboard.ts` (tastiera MathLive), `theme.css` (temi per ora del giorno), `style.css`, `assets/` (CC0/OFL, licenze in `game/CREDITS.md`), `public/` (redirect dei vecchi indirizzi delle demo).
+- `game/`: il gioco. `main.ts` (stato, navigazione fra capitoli, mappa, dialoghi, verifica), `scene.ts` (cornice delle scene a livelli e corte disegnata), `tower.ts` (torre composta da immagini), `plain.ts` (schermata semplice per i capitoli senza stanza disegnata), `verify.ts` (verifica di prova), `keyboard.ts` (tastierino matematico e scorciatoie per la tastiera di sistema), `theme.css` (temi per ora del giorno), `style.css`, `assets/` (CC0/OFL, licenze in `game/CREDITS.md`), `public/` (redirect dei vecchi indirizzi delle demo).
 - `content/campaign.json`: sorgente unica dei contenuti, letta dal gioco e dal backend (capitoli, testi, meccanismi, funzioni, derivate attese, indizi).
 - `content/locales/it.json`: messaggi del backend (feedback della verifica). Le altre lingue useranno lo stesso schema con un nuovo file.
 - `server/app/`: API FastAPI (`/api/health`, `POST /api/puzzles/{id}/verify`), caricamento e controllo della campagna (`content.py`), motore simbolico (`symbolic.py`).

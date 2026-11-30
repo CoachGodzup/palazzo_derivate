@@ -64,35 +64,6 @@
   --highlight-text: rgba(154, 219, 230, 0.4);
   --contains-highlight-background-color: rgba(255, 200, 61, 0.3);
   --contains-highlight-color: var(--theme-ink);
-
-  /* MathLive: tastiera virtuale */
-  --keyboard-accent-color: var(--theme-accent);
-  --keyboard-background: var(--theme-sand);
-  --keyboard-border: var(--theme-ink);
-  --keyboard-horizontal-rule: 2px solid var(--theme-ink);
-  --keyboard-toolbar-text: var(--theme-ink);
-  --keyboard-toolbar-text-active: var(--theme-accent-deep);
-  --keyboard-toolbar-background-hover: var(--theme-paper);
-  --keycap-background: var(--theme-paper-light);
-  --keycap-background-hover: var(--theme-paper);
-  --keycap-background-active: var(--theme-selection);
-  --keycap-background-pressed: var(--theme-selection);
-  --keycap-border: var(--theme-ink-soft);
-  --keycap-border-bottom: var(--theme-ink);
-  --keycap-text: var(--theme-ink);
-  --keycap-text-hover: var(--theme-ink);
-  --keycap-text-active: var(--theme-ink);
-  --keycap-text-pressed: var(--theme-ink);
-  --keycap-shift-text: var(--theme-ink);
-  --keycap-primary-background: var(--theme-accent);
-  --keycap-primary-text: var(--theme-cream);
-  --keycap-primary-background-hover: var(--theme-accent);
-  --keycap-secondary-background: var(--theme-paper);
-  --keycap-secondary-background-hover: var(--theme-selection);
-  --keycap-secondary-text: var(--theme-ink);
-  --keycap-secondary-border: var(--theme-ink-soft);
-  --keycap-secondary-border-bottom: var(--theme-ink);
-  --variant-panel-background: var(--theme-paper-light);
 }
 
 :root[data-theme="officina"] {

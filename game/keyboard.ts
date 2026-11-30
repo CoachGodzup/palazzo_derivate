@@ -1,63 +1,172 @@
-import type { VirtualKeyboardLayout } from "mathlive";
+import type { MathfieldElement } from "mathlive";
 
 /**
- * Tastiera delle derivate del gioco: funzioni, costanti e disposizione che il
- * dialogo dell'enigma offre sopra MathLive.
+ * Tastiera delle derivate: un tastierino HTML dentro il dialogo dell'enigma,
+ * disegnato come il resto del gioco, al posto della tastiera virtuale MathLive.
+ *
+ * Due modalità, scelte dal giocatore e ricordate in `localStorage`:
+ * - "matematica": tastierino completo sotto la risposta; sui dispositivi touch
+ *   la tastiera di sistema non si apre;
+ * - "dispositivo": la tastiera di sistema (o quella fisica) più pochi tasti
+ *   acceleratori per ciò che è scomodo da digitare (potenze, radici, frazioni,
+ *   uscita da esponenti e denominatori).
+ * Decisioni in `docs/design/frontend.md`, sezione «Tastiera matematica».
  */
-export function createKeyboardLayout() {
-  return {
-    id: "derivatives-demo",
-    label: "Derivate",
-    tooltip: "Tastiera essenziale per le derivate",
-    displayEditToolbar: false,
-    rows: [
-      [
-        { latex: "\\sin", insert: "\\sin(#?)", label: "sin", tooltip: "Seno" },
-        { latex: "\\cos", insert: "\\cos(#?)", label: "cos", tooltip: "Coseno" },
-        { latex: "\\tan", insert: "\\tan(#?)", label: "tan", tooltip: "Tangente" },
-        { latex: "\\ln", insert: "\\ln(#?)", label: "ln", tooltip: "Logaritmo naturale" },
-        { latex: "\\log", insert: "\\log(#?)", label: "log", tooltip: "Logaritmo" },
-        { latex: "\\exp", insert: "\\exp(#?)", label: "exp", tooltip: "Esponenziale" },
-        { latex: "e", label: "e", tooltip: "Numero di Nepero" },
-        { latex: "\\pi", label: "π", tooltip: "Pi greco" },
-      ],
-      [
-        { latex: "x", tooltip: "Variabile x" },
-        {
-          latex: "x^{#?}",
-          label: "x^",
-          class: "small",
-          tooltip: "Potenza di x: scrivi solo l'esponente",
-        },
-        "\\sqrt{#0}",
-        "[separator]",
-        "[7]",
-        "[8]",
-        "[9]",
-      ],
-      [
-        "[(]",
-        "[)]",
-        { latex: "\\frac{#@}{#?}", class: "small" },
-        "[separator]",
-        "[4]",
-        "[5]",
-        "[6]",
-      ],
-      ["\\times", "[/]", "-", "[separator]", "[1]", "[2]", "[3]"],
-      [
-        "+",
-        "[left]",
-        "[right]",
-        "[separator]",
-        "[0]",
-        "[.]",
-        { label: "[backspace]", class: "action hide-shift" },
-      ],
-    ],
-  } satisfies VirtualKeyboardLayout;
+
+type KeyboardMode = "matematica" | "dispositivo";
+
+export interface PadKey {
+  /** Testo del tasto. */
+  label: string;
+  /** Nome letto dagli screen reader e mostrato come suggerimento. */
+  name: string;
+  /** LaTeX da inserire; `#?` è il segnaposto selezionato, `#@` la selezione. */
+  insert?: string;
+  /** Comando MathLive da eseguire al posto dell'inserimento. */
+  command?: "deleteBackward" | "moveToPreviousChar" | "moveToNextChar" | "moveToSuperscript";
+  /** Gruppo visivo: cifre, funzioni, operatori, azioni. */
+  kind: "digit" | "function" | "operator" | "action";
 }
 
-export function keyboardLayouts() {
-  return [createKeyboardLayout(), "default"] as const;
+const key = (label: string, name: string, kind: PadKey["kind"], insert: string): PadKey => ({
+  label,
+  name,
+  kind,
+  insert,
+});
+
+const action = (label: string, name: string, command: PadKey["command"]): PadKey => ({
+  label,
+  name,
+  kind: "action",
+  command,
+});
+
+const digit = (value: string): PadKey => key(value, value, "digit", value);
+
+const POWER = action("□ⁿ", "Esponente", "moveToSuperscript");
+const SQRT = key("√", "Radice quadrata", "operator", "\\sqrt{#0}");
+const FRACTION = key("a/b", "Frazione", "operator", "\\frac{#@}{#?}");
+const RIGHT = action("→", "Sposta a destra", "moveToNextChar");
+
+/**
+ * Quattro righe da sette colonne: entra in 326 px (dialogo su uno schermo da
+ * 390 px) con tasti da almeno 44 px. Le cifre stanno a destra come in un
+ * tastierino numerico; le funzioni sono solo quelle che la campagna usa.
+ */
+export const PAD_ROWS: readonly (readonly PadKey[])[] = [
+  [
+    key("sin", "Seno", "function", "\\sin(#?)"),
+    key("cos", "Coseno", "function", "\\cos(#?)"),
+    key("tan", "Tangente", "function", "\\tan(#?)"),
+    key("ln", "Logaritmo naturale", "function", "\\ln(#?)"),
+    digit("7"),
+    digit("8"),
+    digit("9"),
+  ],
+  [
+    key("eˣ", "e alla x", "function", "e^{x}"),
+    SQRT,
+    FRACTION,
+    POWER,
+    digit("4"),
+    digit("5"),
+    digit("6"),
+  ],
+  [
+    key("x", "x", "operator", "x"),
+    key("x²", "x al quadrato", "operator", "x^2"),
+    key("(", "Parentesi aperta", "operator", "("),
+    key(")", "Parentesi chiusa", "operator", ")"),
+    digit("1"),
+    digit("2"),
+    digit("3"),
+  ],
+  [
+    key("+", "Più", "operator", "+"),
+    key("−", "Meno", "operator", "-"),
+    key("·", "Per", "operator", "\\cdot"),
+    action("←", "Sposta a sinistra", "moveToPreviousChar"),
+    RIGHT,
+    digit("0"),
+    action("⌫", "Cancella", "deleteBackward"),
+  ],
+];
+
+/** Tasti sotto la risposta quando si usa la tastiera del dispositivo. */
+export const ACCELERATORS: readonly PadKey[] = [POWER, SQRT, FRACTION, RIGHT];
+
+const STORAGE_KEY = "palazzo-tastiera";
+
+function initialMode(): KeyboardMode {
+  const saved = localStorage.getItem(STORAGE_KEY);
+  if (saved === "matematica" || saved === "dispositivo") return saved;
+  // Al primo avvio: tastierino sui touch, tastiera fisica col mouse.
+  return window.matchMedia("(pointer: coarse)").matches ? "matematica" : "dispositivo";
+}
+
+function keyButton(padKey: PadKey, field: MathfieldElement): HTMLButtonElement {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = `pad-key is-${padKey.kind}`;
+  button.textContent = padKey.label;
+  button.title = padKey.name;
+  if (padKey.label !== padKey.name) button.setAttribute("aria-label", padKey.name);
+  // Il focus resta nel campo: niente tastiera di sistema che si apre e si chiude.
+  button.addEventListener("pointerdown", (event) => event.preventDefault());
+  button.addEventListener("click", () => {
+    if (field.disabled) return;
+    if (padKey.command) field.executeCommand(padKey.command);
+    else if (padKey.insert) field.insert(padKey.insert, { selectionMode: "placeholder" });
+    field.focus();
+  });
+  return button;
+}
+
+/** Collega tastierino, acceleratori e selettore di modalità al campo risposta. */
+export function mountKeyboard(options: {
+  field: MathfieldElement;
+  pad: HTMLElement;
+  accelerators: HTMLElement;
+  switches: readonly HTMLButtonElement[];
+}): void {
+  const { field, pad, accelerators, switches } = options;
+  // La tastiera virtuale di MathLive non si apre mai: la sostituisce il tastierino.
+  field.mathVirtualKeyboardPolicy = "manual";
+
+  pad.replaceChildren(...PAD_ROWS.flat().map((padKey) => keyButton(padKey, field)));
+  accelerators.prepend(...ACCELERATORS.map((padKey) => keyButton(padKey, field)));
+
+  let current = initialMode();
+  // Il campo di MathLive riceve i tasti da un elemento interno con
+  // `inputmode="none"`: con la tastiera del dispositivo serve "text".
+  const syncInputMode = (): void => {
+    const sink = field.shadowRoot?.querySelector<HTMLElement>('[part="keyboard-sink"]');
+    sink?.setAttribute("inputmode", current === "dispositivo" ? "text" : "none");
+  };
+  field.addEventListener("focusin", syncInputMode);
+
+  const apply = (mode: KeyboardMode, refocus: boolean): void => {
+    current = mode;
+    syncInputMode();
+    pad.hidden = mode !== "matematica";
+    accelerators.hidden = mode !== "dispositivo";
+    for (const button of switches) {
+      button.setAttribute("aria-pressed", String(button.dataset.mode === mode));
+    }
+    if (refocus) {
+      // Riprendere il focus fa comparire (o sparire) la tastiera di sistema.
+      field.blur();
+      field.focus();
+    }
+  };
+
+  for (const button of switches) {
+    button.addEventListener("click", () => {
+      const mode = button.dataset.mode === "dispositivo" ? "dispositivo" : "matematica";
+      localStorage.setItem(STORAGE_KEY, mode);
+      apply(mode, !field.disabled);
+    });
+  }
+  apply(current, false);
 }

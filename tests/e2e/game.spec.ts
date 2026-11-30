@@ -195,26 +195,32 @@ test.describe("torre degli ingranaggi", () => {
     await page.screenshot({ path: `artifacts/demo3-torre-${test.info().project.name}.png` });
   });
 
-  test("la tastiera ha bordi marroni e tasti grandi", async ({ page }) => {
+  test("il tastierino scrive la risposta e si può sostituire con la tastiera di sistema", async ({
+    page,
+  }) => {
     await enterTower(page);
     await openPuzzle(page, /prima coppia/);
-    await page.getByRole("button", { name: /Tastiera matematica/ }).click();
-    await expect(page.locator(".ML__keyboard.is-visible")).toBeVisible();
-    await expect(page.locator(".MLK__layer.is-visible .MLK__keycap").first()).toBeVisible();
+    await page.locator('.keyboard-switch [data-mode="matematica"]').click();
+    const pad = page.locator("#math-pad");
+    await expect(pad).toBeVisible();
+    for (const name of ["2", "x", "Esponente", "3"]) {
+      await pad.getByRole("button", { name, exact: true }).click();
+    }
+    await expect
+      .poll(() =>
+        page
+          .locator("#answer-field")
+          .evaluate((field) =>
+            (field as HTMLElement & { getValue(format: string): string }).getValue("ascii-math"),
+          ),
+      )
+      .toBe("2x^3");
 
     const layout = await page.evaluate(() => {
-      const backdrop = document.querySelector<HTMLElement>(".puzzle-modal .MLK__backdrop")!;
-      const keys = [
-        ...document.querySelectorAll<HTMLElement>(
-          ".puzzle-modal .MLK__layer.is-visible .MLK__rows > .MLK__row > div:not(.separator)",
-        ),
-      ];
-      const border = getComputedStyle(backdrop);
+      const keys = [...document.querySelectorAll<HTMLElement>("#math-pad .pad-key")];
       const key = getComputedStyle(keys[0]);
       return {
-        backdropBorder: `${border.borderTopWidth} ${border.borderTopColor}`,
         keyBorder: `${key.borderTopWidth} ${key.borderTopColor}`,
-        keyBottomBorder: `${key.borderBottomWidth} ${key.borderBottomColor}`,
         smallKeys: keys.filter((element) => {
           const box = element.getBoundingClientRect();
           return box.width < 44 || box.height < 44;
@@ -222,12 +228,27 @@ test.describe("torre degli ingranaggi", () => {
         overflowX: document.documentElement.scrollWidth - innerWidth,
       };
     });
-
-    expect(layout.backdropBorder).toBe("4px rgb(58, 36, 24)");
-    expect(layout.keyBorder).toBe("2px rgb(107, 74, 51)");
-    expect(layout.keyBottomBorder).toBe("4px rgb(58, 36, 24)");
+    expect(layout.keyBorder).toBe("3px rgb(58, 36, 24)");
     expect(layout.smallKeys).toBe(0);
     expect(layout.overflowX).toBeLessThanOrEqual(1);
+    await expect(page.getByRole("button", { name: /Verifica e attiva/ })).toBeInViewport();
+
+    // Tastiera di sistema: il tastierino sparisce, restano le scorciatoie.
+    await page.locator('.keyboard-switch [data-mode="dispositivo"]').click();
+    await expect(pad).toBeHidden();
+    await expect(page.locator("#accelerators .pad-key")).toHaveCount(4);
+    const inputMode = await page
+      .locator("#answer-field")
+      .evaluate((field) =>
+        field.shadowRoot?.querySelector('[part="keyboard-sink"]')?.getAttribute("inputmode"),
+      );
+    expect(inputMode).toBe("text");
+
+    // La scelta resta dopo il reload.
+    await page.reload();
+    await openPuzzle(page, /prima coppia/);
+    await expect(page.locator("#accelerators")).toBeVisible();
+    await expect(pad).toBeHidden();
   });
 
   test("usa la verifica SymPy del backend", async ({ page }) => {

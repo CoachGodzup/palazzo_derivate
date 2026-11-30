@@ -210,7 +210,7 @@ Quando tutti i meccanismi della stanza sono risolti, la corte torna a colori e l
 
 ## 7. Stile cartoon per stanza (demo-3)
 
-Stato: **implementato in demo-3** per i temi «fiaba solare» (corte) e «officina» (torre). Rispetto a «fiaba solare», «officina» cambia il colore del cielo e la tastiera virtuale; cornici, pulsanti, font e gli altri colori dell'interfaccia restano comuni.
+Stato: **implementato in demo-3** per i temi «fiaba solare» (corte) e «officina» (torre). Rispetto a «fiaba solare», «officina» cambia il colore del cielo; cornici, pulsanti, font e gli altri colori dell'interfaccia restano comuni.
 
 - **Un tema per stanza**: il campo `theme` di ogni stanza in `demo-3/rooms.json` diventa l'attributo `data-theme` dell'elemento `html` e seleziona le variabili di `demo-3/theme.css`. Esistono «fiaba solare» e «officina»; «notte magica» è prevista per stanze future.
 - **Fiaba solare** (default): cortile arabo-moresco di giorno, cielo turchese, sabbia, terracotta, maiolica blu e ottone.
@@ -221,7 +221,7 @@ Stato: **implementato in demo-3** per i temi «fiaba solare» (corte) e «offici
 - **Oggetti**: sprite 2D di Kenney (New Platformer Pack), con contorno scuro riportato al colore `#3a2418`.
 - **Scenario**: sono ammesse viste frontali dei modelli architettonici CC0 della demo-4 (muro, maiolica, finestre, colonne, portale), con colori scaldati e contorno scuro. Gli oggetti della demo-4 non si usano.
 - **Officina** (torre degli ingranaggi): muro a mattoni caldi, pavimento di sabbia, colonne e portale centrale. Accesi: ruote in ottone, rame e turchese che girano, contrappeso che sale e scende, leva spostata, ante aperte sul cielo. Le torce si accendono solo a stanza completata.
-- **Tastiera della torre**: cornice superiore in legno scuro (`--theme-ink`) e tasti con bordo marrone (`--theme-ink-soft`) su fondo sabbia, come la scena. Le righe usano tutta la larghezza disponibile: tasti di 58 px di altezza e almeno 44 px di larghezza anche a 390 px, con raggio 12 px e ombra bassa. La corte mantiene la tastiera comune del tema «fiaba solare».
+- **Tastiera**: dal 30 novembre 2026 è un tastierino del gioco uguale in tutti i temi, con tasti a fumetto (bordo `--theme-ink`, fondo spesso, raggio 12 px) e colori per gruppo; dettagli in `docs/design/frontend.md`, sezione «Tastiera matematica». La vecchia tastiera della torre su MathLive non esiste più.
 - **Asset**: solo CC0 o OFL verificati, in `demo-3/assets/`, ognuno registrato in `demo-3/CREDITS.md`.
 
 ## 8. Risorse e riferimenti
