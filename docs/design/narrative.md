@@ -1,87 +1,157 @@
 # Narrazione
 
-Questo documento raccoglie le decisioni su storia, personaggi e testi narrativi. Approvato il 29 novembre 2026: sostituisce la premessa della sezione 2 del GDD e chiude tre decisioni della sezione 14 (protagonista, antagonista, Sabbia del Tempo). Struttura dei capitoli ed enigmi restano quelli delle sezioni 4 e 7 del GDD.
+Questo documento raccoglie le decisioni su storia, personaggi e testi narrativi.
 
-Stato: **intro e outro scritti e mostrati per tutti gli otto capitoli** del gioco. Sono ancora proposte le pagine del quaderno da cliccare nella scena, la clessidra e la voce di Sherazade negli indizi.
+- **29 novembre 2026**: approvata la storia «l'istante rubato», con Sherazade narratrice e il quaderno del Visir. Sostituisce la premessa della sezione 2 del GDD.
+- **5 dicembre 2026**: integrato il canovaccio «Il Palazzo delle Derivate» del 2 dicembre (fonte conservata in `docs/design/fonti/canovaccio-2026-12-02.md`). L'utente ha scelto la **fusione**: Sherazade resta la cornice, dal canovaccio arrivano il viaggiatore, il Custode e la Voce del Palazzo. Cambiano anche l'ordine e l'elenco delle sale, descritti in `docs/design/campaign.md`.
+
+Stato: la revisione del 5 dicembre è **decisa ma non ancora nel gioco**. Oggi `content/campaign.json` ha ancora i testi e l'ordine del 29 novembre; il piano di lavoro è in `campaign.md`, sezione 6.
 
 ## 1. L'idea: l'istante rubato
 
-Il Visir vuole fermare il tempo in un istante perfetto, in cui niente cambi più. In termini matematici vuole un palazzo con derivata zero ovunque. Il giocatore fa il contrario: rimette in moto ogni stanza misurando come le cose cambiano.
+Il Visir vuole fermare il tempo in un istante perfetto, in cui niente cambi più: in termini matematici, un palazzo con derivata zero ovunque. Il giocatore fa il contrario e rimette in moto ogni stanza misurando come cambiano le cose.
 
-Il Visir credeva che, per possedere un istante, bisognasse fermarlo. Il giocatore scopre che la derivata è il modo di cogliere un istante senza fermarlo. Il tema coincide con la matematica: non è una cornice aggiunta sopra.
+Il Visir credeva che per possedere un istante bisognasse fermarlo. Il giocatore scopre che la derivata permette di cogliere un istante senza fermarlo. Il canovaccio lo dice con la frase che fa da motivo ricorrente del gioco:
 
-## 2. Personaggi
+> «Non hai restituito al mondo il tempo. Hai soltanto compreso come stava cambiando.»
 
-### Sherazade, la narratrice
+Il conflitto è fra due idee, non fra due spade. Per il Visir ciò che cambia va fermato; per il giocatore ciò che cambia può essere compreso.
 
-Tutta la campagna è il racconto della mille-e-unesima notte. Sherazade lo racconta al sultano Shahriyār, e la sua vita dipende da quel racconto: se la storia si ferma, all'alba lei muore. Per questo è l'opposto del Visir. Lui vuole fermare il tempo; lei sopravvive solo se la storia continua.
+## 2. Il mondo
 
-Sherazade racconta in seconda persona («entri nella corte…»): chiede a chi ascolta di immaginarsi apprendista. Così il «tu» dei testi è insieme il protagonista del racconto e il giocatore.
+Il palazzo fu costruito secoli fa dal **Maestro delle Ore**, matematico e astronomo, per un sovrano illuminato. Non era una reggia ma una macchina per comprendere il mondo: ogni sala custodisce un fenomeno (l'ombra, l'acqua, le miscele, gli ingranaggi, i riflessi, il vento, gli astri), e tutte sono collegate al **Meccanismo del Tempo**, nella Camera del Tempo.
 
-Ruolo nel gioco:
+Il Meccanismo non crea il tempo e non lo possiede: ne rende visibile il ritmo. Il Visir ne ha alterato l'equilibrio e il palazzo si è fermato a metà di un'azione: una goccia sospesa sopra la vasca, una tenda gonfia di un vento che non c'è più, un ingranaggio fermo fra un dente e l'altro, un'ombra che non appartiene ad alcuna ora, stelle immobili. Le porte si sono sigillate: si riaprono solo ripristinando i meccanismi.
 
-- **apre ogni capitolo**: l'intro della stanza è la sua voce («Racconta Sherazade: «…»»);
-- **chiude ogni capitolo** con l'outro, che lega la stanza a quella successiva;
-- **dà il primo indizio**: il livello 1 della sezione 8.2 del GDD («indizio ambientale») è un suo commento, che orienta lo sguardo senza nominare la regola (proposta, non ancora nel gioco);
-- **mette in guardia** dalle pagine del quaderno (sezione 3): «non tutto ciò che è scritto è vero»;
-- **chiude la campagna** (sezione 5).
+## 3. Personaggi
 
-Il nome è nella forma italiana tradizionale, Sherazade, più leggibile per gli studenti di Shahrazād.
+Nel gioco parlano quattro voci, sempre distinguibili per posto e per aspetto (sezione 7).
 
-### Il giocatore, l'ultimo apprendista
+### Sherazade, la narratrice (cornice)
 
-È l'ultimo apprendista del Maestro delle Ore, l'astronomo che costruì il palazzo, in cui ogni ambiente rappresenta una legge della natura (sezione 2 del GDD). Non ha nome né volto: le scene sono fisse e non serve un avatar.
+Tutta la campagna è il racconto della mille-e-unesima notte. Sherazade lo racconta al sultano Shahriyār, e la sua vita dipende da quel racconto: se la storia si ferma, all'alba lei muore. Per questo è l'opposto del Visir: lui vuole fermare il tempo, lei sopravvive solo se la storia continua.
 
-### Il Visir, il primo apprendista
+Racconta in seconda persona («entri nella corte…»): il «tu» dei testi è insieme il protagonista e chi gioca.
 
-Fu il primo allievo del Maestro. Dopo la morte del Maestro divenne visir del sultano, e per paura di perdere ciò che amava (il maestro, la giovinezza, gli istanti) decise di fermare il tempo. Fino al capitolo 6 non si vede: si avvertono solo le sue opere, cioè le stanze ferme. Compare di persona solo nella Camera del Tempo.
+- **Apre e chiude ogni capitolo**: intro e outro sono la sua voce.
+- **Racconta il prologo** (sezione 5) e **chiude la campagna** (sezione 6).
 
-## 3. Il quaderno dell'apprendista
+Il nome resta nella forma italiana tradizionale, Sherazade, più leggibile di Shahrazād.
 
-In ogni stanza c'è una pagina strappata da un vecchio quaderno, firmata soltanto «l'apprendista». Ogni pagina riporta una regola sbagliata, scritta come se fosse vera. Il giocatore pensa che sia di un apprendista venuto prima di lui, e impara a non fidarsene.
+### Il viaggiatore, che diventa l'ultimo apprendista (protagonista)
 
-Nella Camera del Tempo si scopre che il quaderno è del Visir: quelle pagine sono gli errori che lui stesso fece da studente e che non corresse mai. Aveva imparato le regole a memoria, non il loro senso.
+Un giovane viaggiatore arriva al palazzo seguendo una leggenda e trova la porta socchiusa. Non è un principe né un sapiente: è curioso, e impara osservando, provando, sbagliando e chiedendo. Parte dalla stessa condizione di chi gioca.
 
-Le pagine servono l'obiettivo didattico 5 (individuare e correggere errori tipici) e vengono dalla tabella 8.3 del GDD. Mostrano la trappola senza suggerire la regola corretta, come chiede la sezione 5.2, punto 3. Sono testi fissi dei contenuti: non sono diagnosi della risposta dello studente.
+Dopo la prima stanza il Custode comincia a chiamarlo «apprendista»: alla fine sarà l'ultimo apprendista del Maestro, dopo il Visir. Non ha nome né volto, perché le scene sono fisse e un avatar non serve.
 
-| #   | Stanza                 | Ora              | Cosa trova il giocatore                 | Pagina del quaderno (falsa)                                                     |
-| --- | ---------------------- | ---------------- | --------------------------------------- | ------------------------------------------------------------------------------- |
-| 0   | Corte delle meridiane  | Alba             | L'ombra dello gnomone è inchiodata      | «Anche ciò che sta fermo cammina: la derivata di 5 è 5.»                        |
-| 1   | Cortile delle fontane  | Mattina          | I getti sono congelati a metà volo      | «Per derivare 3x⁴ basta abbassare l'esponente: 3x³.»                            |
-| 2   | Torre degli ingranaggi | Mezzogiorno      | Le ruote sono bloccate l'una nell'altra | «Il moto di due ruote è il prodotto dei loro moti: (fg)′ = f′g′.»               |
-| 3   | Sala del tesoro        | Primo pomeriggio | Il bottino è sigillato nella roccia     | «La parte di ciascuno cambia come il bottino diviso i ladroni: (f/g)′ = f′/g′.» |
-| 4   | Bazar degli alchimisti | Tramonto         | Le pozioni non fermentano né svaniscono | «eˣ è una potenza come le altre: (eˣ)′ = x·eˣ⁻¹.»                               |
-| 5   | Osservatorio celeste   | Notte            | Gli astri sono fermi                    | «Il coseno si deriva nel seno: (cos x)′ = sin x.»                               |
-| 6   | Palazzo degli specchi  | Notte fonda      | I riflessi non si muovono più           | «Lo specchio si deriva, il riflesso no: (sin 2x)′ = cos 2x.»                    |
-| 7   | Camera del Tempo       | Fuori dal tempo  | Il Visir in persona                     | L'ultima pagina è bianca (sezione 5)                                            |
+### Il Custode (guida in scena)
 
-Nella scena ogni pagina è un oggetto da cliccare, una delle «pergamene» della sezione 5.1 del GDD, e non un meccanismo: non dà punti e non blocca nulla.
+È un vecchio astronomo che serviva il Maestro ed è rimasto nel palazzo dopo il blocco. Conosce le sale e i meccanismi, ma da solo non riesce a riattivarli. Il suo nome è ancora da decidere.
 
-## 4. La Sabbia del Tempo
+È il personaggio del tutorial, e la sua presenza cala man mano che il giocatore diventa autonomo:
 
-Il Visir ha svuotato la grande clessidra del palazzo. Ogni meccanismo risolto restituisce un po' di sabbia; la clessidra nell'HUD si riempie da una stanza all'altra e nella Camera del Tempo, quando è piena, il tempo riparte.
+| Capitoli                       | Il Custode                                                                                    |
+| ------------------------------ | --------------------------------------------------------------------------------------------- |
+| 0 Corte                        | stanco e quasi rassegnato; mostra la lezione della tangente (`campaign.md`, sezione 4)        |
+| 1–3 Fontane, Bazar, Ingranaggi | ritrova speranza; una battuta all'ingresso che dice dove guardare, mai quale regola applicare |
+| 4–5 Specchi, Vento e Campane   | una parola o nessuna: lascia osservare e dedurre                                              |
+| 6 Osservatorio                 | era il suo luogo; racconta il legame fra il Maestro e il Meccanismo, poi resta lì             |
+| 7 Camera                       | assente: il giocatore affronta la prova finale da solo                                        |
 
-È una risorsa solo narrativa: non si spende per gli indizi e non condiziona lo sblocco, coerente con la progressione non punitiva (GDD, 3.1 e 9).
+Il Custode non fa lezione: dice ciò che serve nel momento in cui serve. Le sue battute non contengono soluzioni né nominano la regola della stanza.
 
-## 5. Il finale
+### La Voce del Palazzo (contrappunto)
 
-Nella Camera del Tempo il Visir appare per la prima volta: un vecchio fermo dentro un istante che dura da anni. Ha in mano il quaderno, e il giocatore riconosce la grafia delle pagine. L'ultima pagina è bianca: è quella in cui l'apprendista avrebbe dovuto scrivere che cosa aveva capito, e non l'ha mai scritta.
+È una presenza frammentaria che si manifesta come iscrizione o eco, con una frase breve e ambigua per capitolo, quando la stanza torna a muoversi. Non dà soluzioni. Suggerisce che il palazzo è più antico di quanto sembri, che il costruttore aveva previsto un guasto, che ogni movimento è una variazione.
 
-L'enigma finale è il suo ultimo sigillo. Quando il giocatore lo risolve la clessidra si riempie e il tempo riparte. Il Visir non viene sconfitto: torna a invecchiare come tutti, e capisce di aver avuto davanti, per tutta la vita, lo strumento per cogliere l'istante senza fermarlo.
+**Chi è**: il Maestro delle Ore, o ciò che di lui è rimasto nel Meccanismo. Lo si scopre solo nel finale. Fino ad allora nessun testo lo dice.
+
+### Il Visir, il primo apprendista (antagonista)
+
+Fu il primo allievo del Maestro. Dopo la morte del Maestro divenne visir del sultano e, per paura di perdere ciò che amava (il maestro, la giovinezza, gli istanti), decise di fermare il tempo. Il suo errore è anche un errore di comprensione: crede che conoscere il cambiamento significhi poterlo annullare.
+
+Fino al capitolo 6 non si vede: si avvertono solo le sue opere, le stanze ferme e le pagine del quaderno. Compare di persona solo nella Camera del Tempo.
+
+## 4. Il quaderno dell'apprendista
+
+Nel canovaccio il Visir lascia nel palazzo «iscrizioni ingannevoli». Nel gioco queste iscrizioni sono le pagine strappate di un vecchio quaderno, firmate soltanto «l'apprendista»: ogni pagina riporta una regola sbagliata, scritta come se fosse vera. Il giocatore pensa che sia di un apprendista venuto prima di lui, e impara a non fidarsene.
+
+Nella Camera del Tempo si scopre che il quaderno è del Visir: quelle pagine sono gli errori che lui stesso fece da studente e non corresse mai. Aveva imparato le regole a memoria, non il loro senso.
+
+Le pagine servono l'obiettivo didattico 5 (individuare e correggere errori tipici) e vengono dalla tabella 8.3 del GDD. Mostrano la trappola senza suggerire la regola corretta (GDD, sezione 5.2, punto 3). Sono testi fissi dei contenuti, non diagnosi della risposta dello studente. Ognuna riguarda la regola nuova della propria sala:
+
+| #   | Sala                           | Pagina del quaderno (falsa)                                                                |
+| --- | ------------------------------ | ------------------------------------------------------------------------------------------ |
+| 0   | Corte delle meridiane          | «Anche ciò che sta fermo cammina: la derivata di 5 è 5.»                                   |
+| 1   | Cortile delle fontane          | «Per derivare 3x⁴ basta abbassare l'esponente: 3x³.»                                       |
+| 2   | Bazar degli alchimisti         | «Se mescoli due essenze, il loro cambiamento è il prodotto dei cambiamenti: (fg)′ = f′g′.» |
+| 3   | Torre degli ingranaggi         | «La ruota esterna si deriva, quella interna gira da sola: ((2x + 1)³)′ = 3(2x + 1)².»      |
+| 4   | Galleria degli specchi         | «Il riflesso di una frazione è la frazione dei riflessi: (f/g)′ = f′/g′.»                  |
+| 5   | Sale del Vento e delle Campane | «eˣ è una potenza come le altre: (eˣ)′ = x·eˣ⁻¹.»                                          |
+| 6   | Osservatorio celeste           | «Il coseno si deriva nel seno: (cos x)′ = sin x.»                                          |
+| 7   | Camera del Tempo               | L'ultima pagina è bianca (sezione 6)                                                       |
+
+Nella scena ogni pagina sarà un oggetto da cliccare, una delle «pergamene» della sezione 5.1 del GDD, e non un meccanismo: non dà punti e non blocca nulla. Finché non lo è, la pagina si mostra nel benvenuto (nella corte, nel riepilogo finale).
+
+## 5. Prologo
+
+Una breve sequenza in tre tavole, raccontata da Sherazade, prima del benvenuto della corte. Si vede solo al primo avvio, ha sempre il pulsante «Salta» e si può rivedere dal taccuino.
+
+1. È la mille-e-unesima notte, e Sherazade comincia un nuovo racconto: c'era una volta un palazzo costruito dal Maestro delle Ore, dove ogni sala custodiva una legge del mondo.
+2. Ma il Visir ne alterò il cuore, il Meccanismo del Tempo: le fontane si fermarono a metà del getto, le ruote fra un dente e l'altro, le stelle in mezzo al cielo.
+3. Molti anni dopo un giovane viaggiatore, seguendo una vecchia leggenda, trovò la porta socchiusa. Quel viaggiatore sei tu.
+
+**Come si vede (prova del 6 dicembre 2026, `game/prologue.ts`).** È un libro illustrato a tutto schermo: una copertina con il palazzo e il pulsante «Ascolta il racconto», poi tre tavole di Edmund Dulac (1907, pubblico dominio) in cornice dorata, con il testo di Sherazade sotto ciascuna, «Avanti» e «Salta». La musica è _Suspended time_, un brano del progetto con strumenti arabi (gritz16, generato con Suno), e parte solo dopo il clic sulla copertina. Ambiente e musica della stanza tacciono finché il prologo è aperto (`gameAudio.hold`). Per ora si apre solo con `?prologo`; quando mostrarlo da solo (primo avvio) resta da decidere. Le tavole d'epoca sono il registro del racconto di Sherazade, mentre le sale restano cartoon: i due stili non si mescolano dentro la stessa schermata. Crediti in `game/CREDITS.md`, sezione Prologo.
+
+## 6. Il finale
+
+Nella Camera del Tempo il Visir appare per la prima volta: un vecchio fermo dentro un istante che dura da anni. Ha in mano il quaderno, e il giocatore riconosce la grafia delle pagine. L'ultima pagina è bianca: è quella in cui l'apprendista avrebbe dovuto scrivere che cosa aveva capito, e non l'ha mai scritta. Il Visir difende la sua idea: «Qui niente cambia, e niente si perde.»
+
+L'enigma finale è il suo ultimo sigillo. Quando il giocatore lo risolve il tempo riparte: l'acqua cade, le ombre avanzano, le ruote girano, le stelle si muovono. Il Visir non viene sconfitto: torna a invecchiare come tutti, e capisce di aver avuto davanti, per tutta la vita, lo strumento per cogliere l'istante senza fermarlo.
+
+La Voce si rivela: è il Maestro delle Ore, che aveva previsto che qualcuno sarebbe arrivato, e ripete la sua frase, che ora ha il suo senso pieno. Il giocatore non diventa padrone del tempo: ha imparato a comprenderne il movimento.
 
 Poi la cornice si chiude. Fuori dal palazzo del sultano spunta l'alba, e la mille-e-unesima notte è finita. Sherazade è salva, perché il racconto non si è fermato. Le sue ultime parole sono per chi ascolta: «Anche tu sei l'ultimo apprendista. Che cosa scriverai sulla pagina bianca?»
 
-## 6. Regole per i testi
+## 7. Testi per capitolo
 
-- **Intro**: al massimo due frasi, voce di Sherazade, seconda persona. Dice cosa è fermo e quale ora è; non nomina la regola da applicare. Finché le pagine del quaderno non sono oggetti nella scena, la pagina della stanza sta nell'intro (nella corte, nell'outro).
-- **Outro**: una o due frasi, voce di Sherazade, che accompagnano alla stanza successiva.
-- **Forma nei contenuti**: `intro` e `outro` sono il solo testo narrato, senza virgolette basse né attribuzione; le aggiunge l'interfaccia («Racconta Sherazade»). Le citazioni interne usano le virgolette alte “ ”.
-- **Pagina del quaderno**: una frase falsa, firmata «l'apprendista». Mai attribuita al Visir prima del capitolo 7.
-- **Testi dell'interfaccia** (`copy` nei contenuti): istruzioni di gioco, senza voce narrante.
-- Niente scene di dialogo lunghe: in classe la storia accompagna gli enigmi, non li interrompe (GDD, sezione 2).
+Bozze approvabili, da portare in `content/campaign.json` (campi in `campaign.md`, sezione 5). «Custode» è la battuta del benvenuto, «Voce» la frase al completamento della stanza.
 
-## 7. Stato nel gioco
+| #   | Sala            | Intro (Sherazade)                                                                                                                                      | Custode                                                                                                                                       | Voce                                                                                                                                       | Outro (Sherazade)                                                                                                                                         |
+| --- | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0   | Corte           | All'alba varchi la porta socchiusa ed entri nella corte delle meridiane. Il sole è sorto, ma l'ombra dello gnomone non si muove.                       | Finalmente qualcuno! Il tempo si è fermato… Tre meccanismi, tre movimenti perduti; poi la porta. _Dopo lo gnomone:_ Guarda! L'ombra si muove! | _Dopo lo gnomone:_ Non hai restituito al mondo il tempo. Hai soltanto compreso come stava cambiando.                                       | L'ombra riprende a camminare, e il Custode ti chiama per la prima volta apprendista. Sulla soglia c'è una pagina strappata.                               |
+| 1   | Fontane         | A metà mattina scendi nel cortile delle fontane, dove i getti sono congelati a metà volo e le ruote idrauliche non girano più.                         | L'acqua era il primo orologio del palazzo, apprendista. Ogni getto cambia a modo suo: guardali uno per uno.                                   | L'acqua non è mai la stessa, eppure la fontana resta.                                                                                      | L'ultimo getto riprende a salire, e il suo mormorio ti accompagna verso il bazar degli alchimisti.                                                        |
+| 2   | Bazar           | A mezzogiorno il bazar degli alchimisti è immobile: le ampolle non fermentano, i fornelli non scaldano, le essenze non svaniscono.                     | Qui gli alchimisti mescolavano e separavano le sostanze. Guarda bene che cosa cambia in ogni miscela.                                         | Ciò che si mescola cambia insieme.                                                                                                         | L'ultima ampolla torna limpida, e dal fondo del bazar senti il primo scatto delle ruote dentate.                                                          |
+| 3   | Torre           | Nel primo pomeriggio sali nella torre degli ingranaggi, dove ogni ruota è ferma fra un dente e l'altro.                                                | Il Maestro costruiva così: una ruota ne trascina un'altra, e quella un'altra ancora.                                                          | Nessuna ruota gira da sola.                                                                                                                | Le ruote tornano a trascinarsi a vicenda, e una scala ti porta alla galleria degli specchi mentre il sole cala.                                           |
+| 4   | Specchi         | Al tramonto entri nella galleria degli specchi: ogni riflesso ne contiene un altro, e nessuno si muove.                                                | Non fidarti di ciò che vedi qui dentro.                                                                                                       | Ciò che appare non è ciò che è. Guarda dentro.                                                                                             | Gli specchi si allineano, e oltre l'ultimo senti il vento che torna a cercare le campane.                                                                 |
+| 5   | Vento e Campane | È notte, e nelle sale del vento le tende restano gonfie di un soffio che non c'è più. Le campane sono ferme a metà dell'oscillazione.                  | Ascolta.                                                                                                                                      | Anche ciò che non vedi sta cambiando.                                                                                                      | Le campane suonano la mezzanotte, e il Custode ti guida su per le scale dell'osservatorio.                                                                |
+| 6   | Osservatorio    | A notte fonda raggiungi l'osservatorio in cima al palazzo, dove le stelle sono inchiodate alla volta.                                                  | Qui il Maestro guardava il cielo, e da qui copiò il moto del suo Meccanismo. Oltre questa porta dovrai andare da solo.                        | Il cielo non si è mai fermato. Si è fermato chi lo guardava.                                                                               | Le sfere riprendono a girare, e sotto la cupola si apre una porta che prima non c'era: la Camera del Tempo.                                               |
+| 7   | Camera          | Fuori dal tempo ti aspetta un vecchio con un quaderno in mano, e riconosci la grafia di tutte le pagine. È il Visir, il primo apprendista del Maestro. | _Parla il Visir:_ Qui niente cambia, e niente si perde. Perché vuoi rovinarlo?                                                                | Ero il Maestro delle Ore, e sapevo che saresti arrivato. Non hai restituito al mondo il tempo: hai soltanto compreso come stava cambiando. | Il tempo riparte, il Visir torna a invecchiare e fuori dal palazzo del sultano spunta l'alba. E ora, apprendista, che cosa scriverai sulla pagina bianca? |
 
-- Intro e outro di tutti gli otto capitoli sono in `content/campaign.json`. Il benvenuto mostra l'intro come racconto di Sherazade, il riepilogo di completamento l'outro.
-- Nella corte l'outro contiene la prima pagina del quaderno; negli altri capitoli la pagina sta nell'intro.
-- **Da fare**: pagina del quaderno come oggetto cliccabile nella scena, clessidra nell'HUD, primo indizio con la voce di Sherazade.
+La sala del tesoro, ora stanza segreta (`campaign.md`, sezione 3), conserva i suoi testi; il suo intro perde la pagina del quaderno, che passa al bazar in un'altra forma.
+
+## 8. Regole per i testi
+
+- **Intro**: al massimo due frasi, voce di Sherazade, seconda persona. Dice che cosa è fermo e che ora è; non nomina la regola da applicare. Non contiene più la pagina del quaderno, che ha un campo suo.
+- **Outro**: una o due frasi di Sherazade che accompagnano alla sala successiva.
+- **Custode**: una o due frasi, in prima persona, rivolte al giocatore. Dice dove guardare, mai quale regola applicare né il risultato. Si accorcia di capitolo in capitolo (sezione 3).
+- **Voce**: una frase, al massimo due, enigmatica. Mai un suggerimento sull'esercizio. Il suo nome non si dice prima del finale.
+- **Pagina del quaderno**: una frase falsa firmata «l'apprendista», mai attribuita al Visir prima del capitolo 7.
+- **Forma nei contenuti**: i testi narrativi sono scritti senza virgolette basse né attribuzione: le aggiunge l'interfaccia («Racconta Sherazade», «Il Custode», «La Voce del Palazzo»). Le citazioni interne usano le virgolette alte “ ”.
+- **Testi dell'interfaccia** (`copy`): istruzioni di gioco, senza voce narrante.
+- **Tono**: fiabesco ma non infantile, con un filo di mistero e un'ironia leggera affidata ai personaggi. Niente lezioni travestite da dialogo e niente scene lunghe: in classe la storia accompagna gli enigmi, non li interrompe.
+- **Racconto dalla scena**: la trasformazione della stanza (spenta → accesa, a colori al completamento) racconta più del testo. Se un'immagine basta, il testo si toglie.
+
+## 9. Come si vedono le voci
+
+- **Sherazade**: corsivo nel benvenuto e nel riepilogo, introdotta da «Racconta Sherazade» (come oggi).
+- **Custode** e **Visir**: fumetto nel benvenuto, sotto il racconto, con il nome in testa. Il ritratto resta facoltativo: si aggiunge solo se esiste un asset CC0 adatto, altrimenti basta il nome.
+- **Voce del Palazzo**: iscrizione dorata, centrata, nel riepilogo di completamento sopra l'outro; nella corte compare anche dopo lo gnomone, come breve avviso in scena.
+- **Pagina del quaderno**: foglio strappato con la firma «l'apprendista».
+
+## 10. Da decidere
+
+1. Nomi del Custode e del Visir (il viaggiatore resta senza nome).
+2. Primo indizio con la voce del Custode nei capitoli 0–3: proposta, oggi gli indizi sono testi dell'interfaccia.
+3. La Sabbia del Tempo: la clessidra nell'HUD che si riempie di meccanismo in meccanismo e, piena, fa ripartire il tempo nella Camera. È solo narrativa: non si spende per gli indizi e non condiziona lo sblocco (GDD, 3.1 e 9). Resta proposta.
+4. Contenuto narrativo delle stanze segrete (appunti del Maestro, l'ascesa del Visir): non deve servire a capire il finale.

@@ -6,6 +6,7 @@
 **Base documentale:** GDD v1.0 del 2 novembre 2026 e decisioni recuperate dalla conversazione *Concept escape room derivate*.  
 **Stato:** documento di lavoro per avviare una Proof of Concept (PoC).  
 **Revisione del 29 novembre 2026:** nuova suddivisione della campagna (sezioni 4 e 7): un capitolo per ora del giorno, una stanza da quattro meccanismi per capitolo, esponenziali e logaritmi nel bazar, quoziente nella sala del tesoro. La narrazione è stata rivista a parte: le decisioni sono in `docs/design/narrative.md`.
+**Revisione del 5 dicembre 2026:** integrato il canovaccio narrativo del 2 dicembre. Nuovo ordine delle sale (Meridiane, Fontane, Bazar, Ingranaggi, Specchi, Vento e Campane, Osservatorio, Camera), la sala del tesoro diventa stanza segreta, esercizi ridistribuiti: le sezioni 4 e 7 sono superate da `docs/design/campaign.md`; personaggi (Custode, Voce del Palazzo) in `docs/design/narrative.md`.
 
 > **Nota sulla ricostruzione:** non è stato possibile recuperare il transcript integrale, parola per parola, della vecchia chat. È stato però recuperato il GDD v1.0 prodotto al termine della conversazione e il riepilogo delle decisioni prese. Questo documento riorganizza e rende utilizzabile quel materiale; non presenta come decisioni definitive le opzioni che nel GDD originale risultavano ancora aperte.
 
@@ -75,6 +76,8 @@ Al termine del percorso, lo studente dovrebbe essere in grado di:
 - **Padronanza distinta dalla prestazione:** velocità e punteggio non equivalgono automaticamente ad apprendimento.
 
 ## 4. Struttura della campagna
+
+> **Superata il 5 dicembre 2026** da `docs/design/campaign.md` (ordine delle sale ed esercizi). Il testo che segue resta come riferimento storico.
 
 La campagna prevede 8 capitoli. **Ogni capitolo è una stanza**: una scena fissa con **quattro meccanismi**, ciascuno legato a un enigma, più un meccanismo segreto facoltativo. In tutto sono 32 enigmi principali e 8 segreti, con 8 ambienti da illustrare. È lo schema già sperimentato nella demo-3. La progressione è sequenziale tra capitoli; dentro la stanza i primi tre meccanismi possono essere risolti in ordine libero; il quarto, d'uscita, si sblocca quando gli altri tre sono risolti e chiude la stanza.
 
@@ -167,6 +170,8 @@ Il giocatore deve poter scrivere liberamente la derivata, senza risposte multipl
 **Esempio di equivalenza:** per la funzione `(3*x^2 - 2)*(x + 1)`, il sistema deve accettare sia `9*x^2 + 6*x - 2` sia `6*x*(x + 1) + 3*x^2 - 2`, se equivalenti nel dominio considerato.
 
 ## 7. Elenco dei capitoli e degli enigmi
+
+> **Superata il 5 dicembre 2026** da `docs/design/campaign.md` (ordine delle sale ed esercizi). Il testo che segue resta come riferimento storico.
 
 Gli esercizi seguenti sono una proposta da validare matematicamente e didatticamente; non costituiscono ancora un database definitivo degli enigmi. Riprendono quelli del GDD v1.0 e della demo-2, ridistribuiti secondo la sezione 4. Per ogni capitolo l'ultimo meccanismo dell'elenco è quello d'uscita. Le funzioni usano solo `sqrt`, `exp`, `ln`, `sin` e `cos`, ammesse dal parser della demo-1.
 
