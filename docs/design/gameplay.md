@@ -28,7 +28,7 @@ Altri dettagli del feedback:
 - il riquadro di successo nel form è più ampio e marcato di quello di errore;
 - la runa e il punteggio compaiono con una breve animazione di espansione;
 - niente toast duplicato: la celebrazione è il messaggio principale;
-- suono breve e gradevole, se l'audio è disponibile e non è stato disattivato (non ancora in demo-2);
+- suono breve e gradevole, se l'audio è disponibile e non è stato disattivato (`audio.md`);
 - chiusura automatica del dialogo al termine dell'animazione.
 
 Vincoli: durata contenuta, uscita immediata disponibile, rispetto di `prefers-reduced-motion` (in quel caso le animazioni si riducono a cambi di stato e resta il messaggio testuale) e del muto di sistema. Il successo resta comunicato anche senza audio e senza colore.
@@ -94,7 +94,7 @@ Vincoli invariati:
 - Focus e annunci accessibili: il messaggio di esito va annunciato (regione live) e il focus torna all'input dopo un errore. Il dialogo mantiene il focus nativo.
 - Rispetto di `prefers-reduced-motion`: shake, particelle e pulse del pulsante sono sostituiti da cambi di stato statici e dal solo testo.
 - Suono opzionale, breve, disattivabile e non necessario per capire l'esito.
-- La musica di sottofondo è procedurale e si controlla dal pulsante `♪` della barra superiore (vedi `audio.md`); non sostituisce il feedback dell'esito.
+- Musica ed effetti si spengono dal pulsante `♪` della barra superiore o, separatamente, dal taccuino (vedi `audio.md`); non sostituiscono il feedback dell'esito.
 - Target touch invariati (≥ 44 px); il pulsante suggerimento evidenziato resta pienamente utilizzabile da tastiera e touch.
 
 ## Checklist v0.2

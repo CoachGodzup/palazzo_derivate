@@ -411,6 +411,27 @@ math-field:focus-visible {
   transform: translateY(-2px) rotate(-6deg);
 }
 
+/* Suoni spenti: la nota resta, barrata. */
+.audio-button {
+  position: relative;
+}
+
+.audio-button[aria-pressed="false"] {
+  color: var(--theme-ink-soft);
+}
+
+.audio-button[aria-pressed="false"]::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 24%;
+  width: 52%;
+  height: 4px;
+  border-radius: 2px;
+  background: currentColor;
+  transform: rotate(-45deg);
+}
+
 .scene-state {
   grid-area: state;
   justify-self: center;
@@ -440,6 +461,42 @@ math-field:focus-visible {
 .room-stage.is-complete .device-row {
   transform: translateY(140%);
   visibility: hidden;
+}
+
+/* Passaggio alla stanza successiva: sale al posto dei pulsanti dei meccanismi. */
+.room-next {
+  position: absolute;
+  z-index: 2;
+  right: 3%;
+  bottom: 24px;
+  left: 3%;
+  display: flex;
+  justify-content: center;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(40px);
+  pointer-events: none;
+  transition:
+    opacity 0.5s ease,
+    transform 0.6s cubic-bezier(0.3, 1.6, 0.5, 1),
+    visibility 0s 0.6s;
+}
+
+.room-stage.is-complete .room-next {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+  transition-delay: 1.3s;
+}
+
+/* Con il riepilogo aperto il passaggio sta solo nel dialogo. */
+body:has(#completion-dialog[open]) .room-next {
+  visibility: hidden;
+}
+
+.room-next .primary-button {
+  min-width: min(100%, 340px);
 }
 
 .device {
@@ -1020,6 +1077,42 @@ kbd {
   background: var(--theme-paper-light);
 }
 
+.audio-settings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border: 3px solid var(--theme-ink);
+  border-radius: 14px;
+  background: var(--theme-paper-light);
+}
+
+.audio-settings legend {
+  padding: 0 6px;
+  color: var(--theme-accent);
+  font-weight: 700;
+}
+
+.audio-settings label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-weight: 600;
+}
+
+.audio-settings input {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--theme-accent);
+}
+
+.audio-settings .journal-note {
+  flex-basis: 100%;
+  margin: 0;
+}
+
 .rule-card > span {
   color: var(--theme-accent);
   font-weight: 700;
@@ -1262,6 +1355,44 @@ kbd {
 
   .toast {
     top: 138px;
+  }
+}
+
+/* Telefoni stretti: quattro pulsanti rotondi e il punteggio sulla stessa riga. */
+@media (max-width: 400px) {
+  .hud {
+    column-gap: 8px;
+  }
+
+  .hud-actions {
+    gap: 4px;
+  }
+
+  .round-button {
+    width: 44px;
+    height: 44px;
+    font-size: 21px;
+  }
+
+  .score-panel {
+    gap: 6px;
+    padding: 4px 8px;
+  }
+
+  .stars {
+    gap: 2px;
+  }
+
+  .star {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+/* Sotto i 340 px le stelle (decorative) lasciano posto ai pulsanti. */
+@media (max-width: 340px) {
+  .stars {
+    display: none;
   }
 }
 

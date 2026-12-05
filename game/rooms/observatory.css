@@ -1,0 +1,276 @@
+/*
+ * L'osservatorio celeste: astrolabio che gira, planetario, cometa in orbita,
+ * cannocchiale che s'inclina. Solo `transform` e `opacity`; tutto fermo con
+ * `prefers-reduced-motion`. Le classi hanno il prefisso `os-`. Le rotazioni
+ * partono dall'origine locale del gruppo (`transform-origin: 0 0`): la
+ * posizione sta sempre in un `<g>` esterno.
+ */
+
+/* Muro, colonne e pavimento di notte: più scuri e freddi del giorno. */
+.os-hall {
+  filter: brightness(0.62) saturate(0.8) hue-rotate(-14deg);
+}
+
+/* Astrolabio: la rete gira lenta, le stelline brillano a fasi sfasate. */
+.os-rete {
+  transform-origin: 0 0;
+}
+
+.layer.is-on .os-rete {
+  animation: os-turn 36s linear infinite;
+}
+
+@keyframes os-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.os-star {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.layer.is-on .os-star {
+  animation: os-twinkle 2.4s ease-in-out infinite;
+}
+
+.layer.is-on .os-star.p1 {
+  animation-delay: -0.6s;
+}
+
+.layer.is-on .os-star.p2 {
+  animation-delay: -1.2s;
+}
+
+.layer.is-on .os-star.p3 {
+  animation-delay: -1.8s;
+}
+
+.os-glow {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.layer.is-on .os-glow {
+  animation: os-glow 2.4s ease-in-out infinite;
+}
+
+.layer.is-on .os-glow.p1 {
+  animation-delay: -0.6s;
+}
+
+.layer.is-on .os-glow.p2 {
+  animation-delay: -1.2s;
+}
+
+.layer.is-on .os-glow.p3 {
+  animation-delay: -1.8s;
+}
+
+@keyframes os-twinkle {
+  50% {
+    transform: scale(1.25);
+  }
+}
+
+@keyframes os-glow {
+  0%,
+  100% {
+    transform: scale(0.7);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+}
+
+/* Planetario: ogni braccio parte da un angolo (`--a`) e gira attorno al mozzo. */
+.os-arm {
+  transform-origin: 0 0;
+  transform: rotate(var(--a, 0deg));
+}
+
+.layer.is-on .os-arm.a1 {
+  animation: os-orbit 18s linear infinite;
+}
+
+.layer.is-on .os-arm.a2 {
+  animation: os-orbit 11s linear infinite reverse;
+}
+
+.layer.is-on .os-arm.a3 {
+  animation: os-orbit 6s linear infinite;
+}
+
+@keyframes os-orbit {
+  from {
+    transform: rotate(var(--a, 0deg));
+  }
+  to {
+    transform: rotate(calc(var(--a, 0deg) + 360deg));
+  }
+}
+
+/* Il braccio principale si allunga e si accorcia, e il pianeta lo segue. */
+.os-reach-arm,
+.os-reach-planet {
+  transform-origin: 0 0;
+}
+
+.layer.is-on .os-reach-arm {
+  animation: os-reach-arm 5s ease-in-out infinite alternate;
+}
+
+.layer.is-on .os-reach-planet {
+  animation: os-reach-planet 5s ease-in-out infinite alternate;
+}
+
+@keyframes os-reach-arm {
+  from {
+    transform: scaleX(0.72);
+  }
+  to {
+    transform: scaleX(1.12);
+  }
+}
+
+@keyframes os-reach-planet {
+  from {
+    transform: translateX(-28px);
+  }
+  to {
+    transform: translateX(14px);
+  }
+}
+
+.os-sun {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.layer.is-on .os-sun {
+  animation: os-sun 3.2s ease-in-out infinite;
+}
+
+@keyframes os-sun {
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+/* Cometa: ellisse da due oscillazioni sfasate di un quarto di periodo. */
+.layer.is-on .os-comet-x {
+  animation: os-comet-x 3.2s ease-in-out infinite alternate;
+}
+
+.layer.is-on .os-comet-y {
+  animation: os-comet-y 3.2s ease-in-out -1.6s infinite alternate;
+}
+
+@keyframes os-comet-x {
+  from {
+    transform: translateX(-58px);
+  }
+  to {
+    transform: translateX(58px);
+  }
+}
+
+@keyframes os-comet-y {
+  from {
+    transform: translateY(-30px);
+  }
+  to {
+    transform: translateY(30px);
+  }
+}
+
+/* La testa cresce e si illumina (e^x), poi ricomincia. */
+.os-head {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.layer.is-on .os-head {
+  animation: os-grow 9s ease-in infinite;
+}
+
+@keyframes os-grow {
+  0% {
+    transform: scale(0.45);
+    opacity: 0.6;
+  }
+  90% {
+    transform: scale(1.3);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.45);
+    opacity: 0.6;
+  }
+}
+
+.os-twirl {
+  transform-origin: 0 0;
+}
+
+.layer.is-on .os-twirl {
+  animation: os-turn 7s linear infinite;
+}
+
+/* Cannocchiale: s'inclina con un'oscillazione elastica attorno alla fascetta. */
+.os-tube {
+  transform-origin: 0 0;
+  transform: rotate(-7deg);
+  transition: transform 1.5s cubic-bezier(0.3, 1.45, 0.5, 1) 0.15s;
+}
+
+.layer.is-on .os-tube {
+  transform: rotate(-56deg);
+}
+
+.os-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.layer.is-on .os-pulse {
+  animation: os-pulse 2s ease-in-out infinite;
+}
+
+@keyframes os-pulse {
+  50% {
+    transform: scale(1.2) rotate(20deg);
+    opacity: 0.75;
+  }
+}
+
+.layer-background .os-polestar {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: os-pulse 4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .layer.is-on .os-rete,
+  .layer.is-on .os-star,
+  .layer.is-on .os-glow,
+  .layer.is-on .os-arm,
+  .layer.is-on .os-reach-arm,
+  .layer.is-on .os-reach-planet,
+  .layer.is-on .os-sun,
+  .layer.is-on .os-comet-x,
+  .layer.is-on .os-comet-y,
+  .layer.is-on .os-head,
+  .layer.is-on .os-twirl,
+  .layer.is-on .os-pulse,
+  .layer-background .os-polestar {
+    animation: none;
+  }
+
+  .os-tube {
+    transition: none;
+  }
+}

@@ -1,33 +1,65 @@
 # Audio
 
-> **Nota del 30 novembre 2026.** Le demo sono state riunite nel gioco (`game/`, perimetro in `docs/GIOCO.md`), che continua la demo-3. Demo-1 e demo-2 sono archiviate nel tag git `archivio-demo-1-2-4`: i riferimenti a loro qui sotto descrivono quell'archivio. Dove il testo parla di demo-3, `demo-3/rooms.json` o `demo-3/…`, oggi valgono il gioco, `content/campaign.json` e `game/…`.
+Decisioni su musica, suoni d'ambiente ed effetti sonori del gioco (`game/`). Codice in `game/audio.ts`, file in `game/assets/audio/`, licenze in `game/CREDITS.md`.
 
-Decisioni sulla musica e sui suoni della demo. Restano valide le regole di perimetro in `docs/GIOCO.md` e il vincolo di non introdurre asset esterni senza licenza verificata.
+> Fino al 30 novembre 2026 la demo-1 aveva una musica procedurale (Web Audio, scala Hijaz, oud simulato), archiviata con il tag `archivio-demo-1-2-4` in `client/audio/AmbientMusic.ts`. Il gioco ora usa file audio veri; quel codice resta recuperabile se servisse una musica senza file.
 
-## Musica ambientale
+## Fonti e licenze (decise il 2 dicembre 2026)
 
-Stato: **implementato** in `client/audio/AmbientMusic.ts`.
+- **Effetti sonori**: pacchetti CC0 di Kenney presi da OpenGameArt (Interface Sounds, RPG Sound Pack, Music Jingles).
+- **Ambiente**: registrazioni CC0 da OpenGameArt (JaggedStone, isaiah658).
+- **Musica**: brani pubblicati su Pixabay dall'account del progetto (gritz16), senza Content ID, così un docente che registra la lezione non riceve reclami.
+- Formato **mp3** (lo leggono tutti i browser); `.ogg` è accettato in alternativa, ma a parità di nome vince l'mp3.
+- Ogni file va elencato in `game/CREDITS.md`: un test lo controlla per gli effetti.
 
-La corte usa una musica di sottofondo **procedurale**, generata con la Web Audio API: nessun file audio, nessun asset esterno e nessun peso aggiuntivo nel build.
+## Effetti
 
-- Scala **Hijaz** su re (re, mi bemolle, fa diesis, sol, la, si bemolle, do), che dà il colore orientaleggiante senza campioni o registrazioni.
-- Melodia lenta a 68 BPM (ottavi), con pause e fioriture occasionali all'ottava.
-- Timbro di liuto/oud simulato con oscillatori triangolari e sinusoidali filtrati e inviluppo a pizzico.
-- Bordone continuo su re/la/re e percussione leggera di cornice (`dum`/`tek`) con rumore filtrato.
-- Volume complessivo contenuto e dissolvenza in ingresso di 2,5 s; il brano non copre i dialoghi né il feedback.
+| Nome       | Quando suona                                                                                                               |
+| ---------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `click`    | pulsanti grandi (entra, verifica, prosegui, conferme), scelta della tastiera, ricomincia la stanza, riaccensione dei suoni |
+| `open`     | si apre un enigma                                                                                                          |
+| `close`    | si chiude un enigma con × o Esc                                                                                            |
+| `page`     | ingresso nella stanza, taccuino delle regole, mappa                                                                        |
+| `hint`     | si rivela un indizio                                                                                                       |
+| `wrong`    | risposta sbagliata o vuota: suono morbido, mai punitivo                                                                    |
+| `solved`   | un meccanismo si riattiva                                                                                                  |
+| `unlock`   | l'uscita si sblocca (poco dopo `solved`)                                                                                   |
+| `complete` | si apre il riepilogo di fine capitolo                                                                                      |
+
+Per cambiare un effetto basta sostituire `game/assets/audio/sfx/<nome>.mp3`; il volume relativo di ciascuno è in `SFX_GAIN` (`game/audio.ts`). Un file mancante non dà errori: quell'effetto tace.
+
+## Musica
+
+Il brano di un capitolo si cerca in `game/assets/audio/music/` in quest'ordine:
+
+1. `<slug>.mp3`, lo slug del capitolo (`corte`, `fontane`, `torre`, `tesoro`, `bazar`, `osservatorio`, `specchi`, `camera`);
+2. `<tema>.mp3`, il tema del capitolo (`fiaba-solare`, `officina`, `tramonto`, `notte`);
+3. `palazzo.mp3`, il brano comune.
+
+Il prologo ha un brano suo, `music/prologo.mp3`, che `game/prologue.ts` suona da sé con una dissolvenza propria, sempre rispettando le scelte di musica del taccuino. Senza nessuno di questi file il capitolo è senza musica. Il brano va in loop, entra con una dissolvenza di 2,5 s e resta basso (`MUSIC_VOLUME`) per non coprire gli effetti. Indicazioni per i brani: strumenti acustici (oud, qanun, ney, percussioni a cornice), niente voce, loop senza stacco, 1–3 minuti, mp3 128 kbps.
+
+## Ambiente
+
+Ogni stanza ha un loop d'ambiente che segue il suo stato:
+
+- **spento**, finché la stanza non è completata: vento basso e gocce d'acqua, il palazzo addormentato;
+- **acceso**, quando l'ultimo meccanismo riaccende la stanza: uccelli all'aperto.
+
+Il passaggio è una dissolvenza incrociata di 4 s, che parte quando la scena si riaccende (1,5 s dopo la risposta giusta). Ricominciare la stanza torna allo spento; una stanza già completata riparte dall'acceso. I loop suonano da un buffer Web Audio, senza lo stacco che `<audio loop>` lascia negli mp3, e saltano i 30 ms di silenzio che l'encoder aggiunge ai due capi.
+
+I file si cercano in `game/assets/audio/ambient/` come la musica: `<slug>-<stato>.mp3`, poi `<tema>-<stato>.mp3`, poi `<stato>.mp3` (`spento.mp3`, `acceso.mp3`). Così si possono dare in seguito suoni propri a una stanza (ingranaggi nella torre) o a un tema (grilli per la notte). Volume in `AMBIENT_VOLUME`, sotto la musica.
 
 ## Controlli e accessibilità
 
-- Pulsante `#audio-button` nella barra superiore, target 44 px, icona `♪` con barra diagonale quando la musica non è attiva.
-- `aria-pressed` riflette lo stato **udibile**, non solo la preferenza; etichetta «Attiva la musica» / «Disattiva la musica».
-- Preferenza salvata in `localStorage` con chiave `palazzo-derivate:audio` (`on` / `off`); nessun dato personale.
-- Default: musica attiva, ma l'avvio richiede un gesto dell'utente (pulsante «Entra nella corte» o il toggle stesso) per rispettare le policy di autoplay dei browser.
-- Se il contesto audio non è disponibile o viene rifiutato, il gioco funziona normalmente in silenzio e il pulsante resta in stato disattivato.
-- Con la scheda in secondo piano la musica viene sospesa e ripresa al ritorno.
-- Il reset della demo ferma la musica, coerentemente con il ritorno alla schermata iniziale.
+- Pulsante `♪` (`#audio-button`) nell'HUD: spegne e riaccende tutti i suoni; barrato quando sono spenti. `aria-pressed` riflette lo stato.
+- Nel taccuino delle regole: caselle separate per **Musica**, **Ambiente** ed **Effetti sonori**.
+- Scelte salvate in `localStorage`: `palazzo-derivate:audio` (generale), `palazzo-derivate:audio:musica`, `palazzo-derivate:audio:ambiente`, `palazzo-derivate:audio:effetti`, valori `on` / `off`. Default: tutto attivo.
+- L'audio parte al primo gesto del giocatore (clic o tasto), come chiedono i browser. Se il contesto audio non è disponibile, il gioco resta muto senza errori.
+- Con la scheda in secondo piano l'audio si sospende e riprende al ritorno.
+- Il volume della musica passa da un nodo Web Audio, perché su iOS `audio.volume` non ha effetto.
 
 ## Vincoli
 
-- La musica è di sottofondo: non deve mai bloccare input, focus o lettura del testo.
-- Non serve per capire l'esito degli enigmi; il feedback resta testuale e visivo.
-- Nessun asset audio esterno finché licenza e resa non sono verificate.
+- Nessun suono serve per capire l'esito: feedback testuale e visivo restano completi (`gameplay.md`).
+- L'audio non blocca mai input, focus o lettura del testo.
+- Peso contenuto: effetti sotto i 100 KB in tutto, ambiente circa 1 MB (mono 64 kbps); musica e ambiente si caricano solo nel capitolo che li usa, il loop acceso solo dopo il primo gesto.

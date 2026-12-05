@@ -46,6 +46,16 @@
             ?
           </button>
           <button
+            class="round-button audio-button"
+            id="audio-button"
+            type="button"
+            aria-pressed="true"
+            aria-label="Suoni attivi"
+            title="Suoni attivi"
+          >
+            ♪
+          </button>
+          <button
             class="round-button"
             id="reset-button"
             type="button"
@@ -59,6 +69,13 @@
       </header>
 
       <div id="device-row" class="device-row" aria-label="Meccanismi della stanza"></div>
+
+      <!-- Compare a stanza completata, quando i pulsanti dei meccanismi sono scesi. -->
+      <div class="room-next">
+        <button id="room-next-button" class="primary-button" type="button">
+          <span id="room-next-label"></span><span aria-hidden="true">→</span>
+        </button>
+      </div>
     </main>
 
     <dialog id="welcome-dialog" class="modal welcome-modal" aria-labelledby="welcome-title">
@@ -203,6 +220,15 @@
         <p>Deriva la funzione esterna e moltiplica per la derivata di quella interna.</p>
       </div>
       <p id="verify-mode" class="journal-note"></p>
+      <fieldset class="audio-settings">
+        <legend>Suoni</legend>
+        <label><input type="checkbox" id="audio-music" /> Musica</label>
+        <label><input type="checkbox" id="audio-ambient" /> Ambiente</label>
+        <label><input type="checkbox" id="audio-sfx" /> Effetti sonori</label>
+        <p id="audio-note" class="journal-note">
+          Il gioco si capisce anche in silenzio: ogni esito è scritto sullo schermo.
+        </p>
+      </fieldset>
     </dialog>
 
     <dialog id="map-dialog" class="modal map-modal" aria-labelledby="map-title">

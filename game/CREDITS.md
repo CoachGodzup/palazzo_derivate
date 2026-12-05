@@ -1,7 +1,7 @@
-# Demo-3 — Crediti e licenze degli asset
+# Il gioco — Crediti e licenze degli asset
 
 Tutti i file in `game/assets/` sono elencati qui. Sono ammessi solo asset con
-licenza CC0 o OFL verificata.
+licenza CC0 o OFL verificata, più i brani musicali pubblicati dal progetto stesso su Pixabay (sezione Musica) e le opere di pubblico dominio in Italia e negli Stati Uniti, con fonte verificata (sezione Prologo).
 
 ## Interfaccia — `assets/ui/`
 
@@ -76,3 +76,248 @@ Colori scaldati; contorno `#3a2418` aggiunto dove indicato.
 La scena della corte e le icone dei suoi meccanismi sono disegnate per questo
 progetto in `scene.ts`: non usano asset esterni. Le icone della torre sono gli
 sprite elencati sopra.
+
+## Le sale del palazzo
+
+Asset delle sale in `game/rooms/`, scaricati da OpenGameArt (autore Kenney,
+licenza **CC0 1.0**). Testo della licenza in ogni cartella `assets/<sala>/`.
+
+### Cielo comune — `assets/sky/`
+
+**Background Elements Redux**, **Particle Pack** e **Planets** di Kenney
+(https://www.kenney.nl), licenza **CC0 1.0**, scaricati da OpenGameArt. Testo
+della licenza in `assets/sky/LICENSE-Kenney.txt`. I gradienti dell'ora, i raggi
+di luce e gli aloni sono disegnati in codice (`rooms/sky.ts`), come raccordi.
+
+| File                                                       | Originale                                                                        | Ritocco                                                    |
+| ---------------------------------------------------------- | -------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| `cloud1.png`, `cloud2.png`, `cloud3.png`                   | Background Elements Redux, `cloudN.png` (Retina)                                 | nessuno                                                    |
+| `cloudN-warm.png`                                          | come sopra                                                                       | moltiplicate per un rosa pesca (tramonto)                  |
+| `cloud1-night.png`, `cloud2-night.png`                     | come sopra                                                                       | moltiplicate per un blu lavanda (notte)                    |
+| `moon.png`, `moonFull.png`, `sun.png`                      | Background Elements Redux (Retina)                                               | nessuno                                                    |
+| `sun-orange.png`                                           | `sun.png`                                                                        | moltiplicato per un arancio                                |
+| `skyline-day.png`, `-dusk.png`, `-night.png`               | `towerSmall`, `castleSmall`, `towerSmallAlt`, `tower`, `castleSmallAlt` (Retina) | affiancati e mescolati al colore dell'ora (sagome lontane) |
+| `glint-a.png`, `-b.png`, `-c.png`                          | Particle Pack, `star_05`, `star_06`, `star_07`                                   | luminanza usata come trasparenza, tinta crema; 128 px      |
+| `glow.png`                                                 | Particle Pack, `flare_01`                                                        | luminanza usata come trasparenza, tinta oro; 128 px        |
+| `planet2.png`, `planet5.png`, `planet7.png`, `planet9.png` | Planets, `Planets/planet0N.png`                                                  | ridotti a 256 px                                           |
+
+### Cortile delle fontane — `assets/fountains/`
+
+**New Platformer Pack**, **Fish Pack**, **Background Elements Redux** e
+**Pirate Pack** di Kenney (https://www.kenney.nl), licenza **CC0 1.0**,
+scaricati da OpenGameArt. Testo delle licenze (identiche) in
+`assets/fountains/LICENSE-Kenney.txt`. Negli SVG il contorno scuro (`#353541`, o
+il tono più scuro del pesce) è diventato `#3a2418`. La sala usa anche asset già
+presenti: `assets/tower/arch/` (muro, maiolica, colonne, portale e ante),
+`assets/tower/kenney/` (pavimento, cielo della porta, stella) e il cielo di
+`rooms/sky.ts`. Disegnati in codice, perché nessun pack li ha: il velo d'acqua
+del salsabil con la lastra inclinata (un trapezio con sponde e incisioni a V),
+le capsule d'acqua nei tubi e i fili d'acqua, le leve delle valvole, il cerchio
+di legno della noria (raccordo: nessun pack ha una ruota a raggi), le righe di
+riflesso, il riflesso del portale (lo stesso portale rovesciato e accorciato) e
+le aperture ad arco a ferro di cavallo nel muro (`fountains.ts`).
+
+| File                                                            | Originale                                                                 | Ritocco                                                                |
+| --------------------------------------------------------------- | ------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `water.svg`, `water_top.svg`                                    | New Platformer Pack, `Vector/Tiles/` (stesso nome)                        | contorno                                                               |
+| `terrain_sand_horizontal_left.svg`, `_middle.svg`, `_right.svg` | New Platformer Pack, `Vector/Tiles/` (stesso nome)                        | contorno; cornici delle vasche e coronamento                           |
+| `bush.svg`                                                      | New Platformer Pack, `Vector/Tiles/bush.svg`                              | contorno                                                               |
+| `bucket.svg`                                                    | New Platformer Pack, `Vector/Tiles/weight.svg`                            | contorno; grigi → legno (i secchi della noria)                         |
+| `plank.svg`                                                     | New Platformer Pack, `Vector/Tiles/terrain_sand_horizontal_middle.svg`    | contorno; sabbia → legno (raggi e cavalletto della noria)              |
+| `pipe_h.png`, `pipe_v.png`, `valve_hub.png`                     | Pirate Pack, `PNG/Retina/Tiles/tile_16.png`, `tile_15.png`, `tile_14.png` | grigi → ottone con mappa dei toni dalla luminanza (contorno `#3a2418`) |
+| `fish_orange.svg`                                               | Fish Pack, `Vector/fish_orange_outline.svg`                               | contorno scuro del pesce → `#3a2418`                                   |
+| `fish_skeleton.svg`                                             | Fish Pack, `Vector/fish_orange_skeleton_outline.svg`                      | contorno                                                               |
+| `bubble_ring.svg`, `bubble_dot.svg`                             | Fish Pack, `Vector/bubble_c.svg`, `bubble_b.svg`                          | nessuno                                                                |
+| `palm.png`                                                      | Background Elements Redux, `PNG/Retina/treePalm.png`                      | nessuno                                                                |
+
+### Sala del tesoro — `assets/treasure/`
+
+**New Platformer Pack** di Kenney (https://opengameart.org/content/new-platformer-pack),
+licenza **CC0 1.0**, scaricato da OpenGameArt; testo in
+`assets/treasure/LICENSE-Kenney.txt`. Negli SVG di Kenney il contorno scuro
+(`#353541`) è diventato `#3a2418`.
+
+**Forziere**: «FreeArt Treasure Chest» di **spriteattack** (Sprite Attack),
+https://opengameart.org/content/treasure-chests, licenza **CC0 1.0**
+(https://creativecommons.org/publicdomain/zero/1.0/), verificata il 2026-12-02.
+Nota: **licenza dichiarata sulla pagina** di OpenGameArt; l'archivio scaricato
+non contiene un file di licenza. Nota in `assets/treasure/LICENSE-spriteattack.txt`.
+
+La sala usa anche asset già presenti: `assets/tower/arch/column.png` (pilastri e
+fusto della bilancia), `assets/tower/kenney/` (pavimento, catena, stella, torce)
+e il cielo di `rooms/sky.ts`.
+
+| File                                   | Originale                                                                                        | Ritocco                                                                                                              |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------- |
+| `chest_closed.svg`, `chest_open.svg`   | spriteattack, `FreeArt_treasurchest.svg` (primo e terzo forziere del foglio)                     | ritaglio con `viewBox` (via cornice tratteggiata e marchio), metadati Inkscape tolti, contorno `#000000` → `#3a2418` |
+| `rock_center.svg`                      | New Platformer Pack, `Vector/Tiles/terrain_stone_block_center.svg`                               | pietra scaldata: `#CFD5DA→#e0b47a`, `#BBC4CB→#c99a62`, `#A6B2BB→#ad7f4c`                                             |
+| `boulder.svg`                          | `Vector/Tiles/rock.svg`                                                                          | scaldato come la roccia, contorno                                                                                    |
+| `bricks.svg`                           | `Vector/Tiles/bricks_brown.svg`                                                                  | contorno                                                                                                             |
+| `ladder_mid.svg`                       | `Vector/Tiles/ladder_mid.svg`                                                                    | contorno; legno scurito (`#DE7E4F→#b8683f`, `#BD6341→#9a512f`, `#9F5438→#7f4128`)                                    |
+| `beam.svg`                             | `Vector/Tiles/bridge.svg`                                                                        | contorno (allungato in scena)                                                                                        |
+| `casket_closed.svg`, `casket_open.svg` | `Vector/Tiles/block_strong_empty.svg`, `block_strong_empty_active.svg`                           | contorno                                                                                                             |
+| `lock_red.svg`                         | `Vector/Tiles/lock_red.svg`                                                                      | contorno                                                                                                             |
+| `gem_rossa/blu/verde/gialla.svg`       | `Vector/Tiles/gem_red/blue/green/yellow.svg`                                                     | contorno                                                                                                             |
+| `dust.png`                             | Particle Pack, `PNG/dirt_02.png` (https://opengameart.org/content/particle-pack-80-sprites, CC0) | luminanza usata come trasparenza, tinta sabbia `#e8c48a` (Pillow)                                                    |
+
+Disegnati in codice, perché nessun pack li ha o per raccordo: i piatti della
+bilancia (scodella d'ottone con tre cordicelle; il giogo è `beam.svg`, il fusto
+`column.png`, le catene quelle della torre), le monete (ellissi d'oro, in tinta
+con quelle del forziere di spriteattack), i mucchi di monete, le nicchie ad arco
+e la fessura dello spiraglio nella roccia, la cornice scavata e la crepa
+dell'uscita, le ombre e i raggi di luce (`treasure.ts`).
+
+### Bazar degli alchimisti — `assets/bazaar/`
+
+_Da completare._
+
+### Osservatorio celeste — `assets/observatory/`
+
+**Physics Assets**, **New Platformer Pack**, **Background Elements Redux**,
+**Particle Pack** e **Planets** di Kenney (https://www.kenney.nl), licenza
+**CC0 1.0**, scaricati da OpenGameArt. I cinque testi di licenza sono
+concatenati in `assets/observatory/LICENSE-Kenney.txt`. La sala usa anche asset
+già presenti: `assets/tower/arch/` (muro, maiolica, colonne, portale e ante),
+`assets/tower/kenney/` (pavimento e rete dell'astrolabio, `gear_brass.svg`),
+`assets/fountains/terrain_sand_horizontal_middle.svg` (cornici) e il cielo di
+`rooms/sky.ts` (`sun.png`, `glow.png`). Disegnati in codice, perché nessun pack
+li ha: l'anello graduato di astrolabio e oblò (cerchi con contorno e tacche), i
+dischi blu notte con le stelline, il fusto di planetario, oblò e cannocchiale, il
+cielo notturno dietro le ante del portale e le aperture ad arco nel muro
+(`observatory.ts`). Nessun pack ha una cupola né un telescopio: il cannocchiale
+è un composito di pezzi di ottone del Physics Assets.
+
+| File                                                   | Originale                                                        | Ritocco                                                           |
+| ------------------------------------------------------ | ---------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `tube.png`, `band.png`, `lens_ring.png`                | Physics Assets, `PNG/Metal elements/elementMetal013/027/004.png` | grigi → ottone per luminanza, contorno `#3a2418` (tubo più scuro) |
+| `base_triangle.png`, `hub_ring.png`                    | Physics Assets, `elementMetal000/004.png`                        | come sopra                                                        |
+| `arm_long.png`, `arm_thin.png`                         | Physics Assets, `elementMetal013.png`, `elementMetal029.png`     | come sopra                                                        |
+| `counterweight.svg`, `star.svg`                        | New Platformer Pack, `Vector/Tiles/weight.svg`, `star.svg`       | contorno; grigi → ottone (contrappeso)                            |
+| `planet03.png`, `planet05.png`, `planet08.png`         | Planets, `Planets/planet03/05/08.png`                            | contorno `#3a2418` di 5 px, ridotti a 160 px                      |
+| `moon_full.png`                                        | Background Elements Redux, `PNG/Retina/moonFull.png`             | nessuno                                                           |
+| `glint_star05.png`, `glint_star06.png`, `polestar.png` | Particle Pack, `star_05.png`, `star_06.png`, `magic_03.png`      | luminanza → trasparenza, tinta crema/oro                          |
+| `orbit_ring.png`, `trail_twirl.png`, `comet_head.png`  | Particle Pack, `circle_02.png`, `twirl_01.png`, `flare_01.png`   | luminanza → trasparenza, tinta azzurra/oro                        |
+
+### Palazzo degli specchi — `assets/mirrors/`
+
+**Physics Assets**, **Puzzle Pack II**, **New Platformer Pack**, **Particle Pack**
+e **Game Icons** di Kenney (https://www.kenney.nl), licenza **CC0 1.0**, scaricati
+da OpenGameArt. Testi delle licenze in `assets/mirrors/LICENSE-Kenney.txt`. Il
+vetro è ricolorato in ottone per tutta la sala: contorno `#A0BDC2` → `#3a2418`,
+cornice chiara `#E9FCFF` → `#f2d48a`, cornice scura `#DCF2F5` → `#c99a4a`. Gli SVG
+di vetro sono sprite isolati dal foglio unico `Vector/vector_materialGlass.svg`.
+La sala usa anche asset già presenti: `assets/tower/arch/` (muro, maiolica,
+colonne, portale e ante, scuriti verso l'indaco con un filtro `feColorMatrix` in
+`mirrors.ts`, senza copiare i file), `assets/tower/kenney/` (pavimento),
+`assets/fountains/terrain_sand_horizontal_middle.svg` (coronamento), `assets/sky/moonFull.png` e il cielo
+di `rooms/sky.ts`. Disegnati in codice, come raccordi: i fondi indaco degli
+specchi, lo zoccolo d'ottone, il telaio delle canne, il tunnel viola dietro le
+ante e le aperture ad arco nel muro (`mirrors.ts`).
+
+| File                                                           | Originale                                                            | Ritocco                                                               |
+| -------------------------------------------------------------- | -------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| `facets_pane.svg`                                              | Physics Assets, lastra di vetro 70×220 (`Layer0_31`)                 | vetro in ottone                                                       |
+| `shattered_pane_whole.svg`                                     | Physics Assets, lastra di vetro intera 140×220 (`Layer0_30`)         | vetro in ottone                                                       |
+| `shattered_pane_cracked.svg`                                   | Physics Assets, lastra incrinata (`Layer0_44`, `elementGlass054`)    | vetro in ottone; `viewBox` sulla sola lastra                          |
+| `shattered_shard_a.svg`, `_b.svg`, `_c.svg`                    | Physics Assets, `Debris/debrisGlass_1..3` (`Layer0_46..48`)          | contorno                                                              |
+| `sounds_chime_bar.svg`                                         | Physics Assets, lastra 70×220 (`Layer0_29`)                          | vetro in ottone                                                       |
+| `echoes_frame_tall.svg`, `mirror_frame_wall.svg`               | Physics Assets, cornici vuote 140×220 (`Layer0_9`, `Layer0_17`)      | vetro in ottone                                                       |
+| `icon_facets.svg`, `icon_echoes.svg`                           | come `facets_pane.svg` e `echoes_frame_tall.svg`                     | aggiunto un rettangolo indaco dietro il vetro (icona dei pulsanti)    |
+| `sounds_chain.svg`                                             | Physics Assets, catena (`Layer0`)                                    | contorno `#353541` → `#3a2418`; grigi → ottone                        |
+| `crest.png`                                                    | Puzzle Pack II, `Tiles grey/tileGrey_41.png`                         | grigi → argento caldo, bordo `#3a2418` (stemma della faccia centrale) |
+| `mosaic_diamond.png`, `mosaic_octagon.png`, `mosaic_star4.png` | Puzzle Pack II, `Tiles grey/tileGrey_40`, `_42`, `_44`               | grigi → argento caldo, bordo `#3a2418` (fascia di specchietti)        |
+| `mosaic_diamond_blue.png`                                      | Puzzle Pack II, `Tiles blue/tileBlue_40.png`                         | bordo `#3a2418`                                                       |
+| `note.png`                                                     | Game Icons, `PNG/White/2x/musicOn.png`                               | colorata in oro con contorno `#3a2418`                                |
+| `wave_ring.png`                                                | Particle Pack, `circle_02.png`                                       | luminanza → trasparenza, tinta crema, 256 px                          |
+| `echo_ring.png`                                                | Particle Pack, `circle_03.png`                                       | luminanza → trasparenza, tinta `#d9e6ff`, 256 px                      |
+| `glint_star8.png`, `light_streak.png`                          | Particle Pack, `particleWhite_6`, `particleWhite_5` (Puzzle Pack II) | luminanza → trasparenza, tinta crema                                  |
+
+### Camera del Tempo — `assets/time/`
+
+**Particle Pack**, **Generic Items #1** e **New Platformer Pack** di Kenney
+(https://www.kenney.nl), licenza **CC0 1.0**, scaricati da OpenGameArt; testo
+delle licenze in `assets/time/LICENSE-Kenney.txt`. La sala riusa inoltre
+`assets/tower/` (ruote, casse, pavimento, stella, muro, maiolica, colonne,
+portale e ante) e `assets/sky/` (pianeti, alone, sole dell'alba), importandoli
+dal loro percorso.
+
+**Sand Clock** (la grande clessidra), autore **sonild**, pubblicata su
+OpenGameArt il 29 febbraio 2016: https://opengameart.org/content/sand-clock.
+Licenza **CC0 1.0** (https://creativecommons.org/publicdomain/zero/1.0/),
+verificata il **2026-12-02**. Nota: la licenza è dichiarata sulla pagina
+dell'opera; il download è un SVG singolo, senza archivio né file di licenza
+(nota in `assets/time/LICENSE-SandClock.txt`). Lo SVG è stato controllato: niente
+script, attributi `on*`, `foreignObject` o riferimenti esterni.
+
+Disegnati in codice, perché nessun pack li ha: il leggio di legno, il gradiente
+dell'alba dietro le ante, il disco viola dietro il sigillo, i granelli che
+scendono nel collo della clessidra, le ombre sotto gli oggetti e il velo viola
+sopra muro e pavimento (`time.ts`). Il Visir non è disegnato: resta il quaderno.
+
+| File             | Originale                                                 | Ritocco                                                                                   |
+| ---------------- | --------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| `sandclock.svg`  | Sand Clock di sonild, `Sand clock svg_1.svg`              | `viewBox` stretto; stili in attributi; contorno `#3a2418`; vetro lilla, basi e sabbia oro |
+| `lock.svg`       | New Platformer Pack, `Vector/Items/lock_yellow.svg`       | contorno `#353541` → `#3a2418`                                                            |
+| `seal-ring.png`  | Particle Pack, `PNG (Transparent)/magic_02.png`           | luminanza come trasparenza, tinta oro, ridotto a 256 px                                   |
+| `orbit-arc.png`  | Particle Pack, `twirl_01.png`                             | luminanza come trasparenza, tinta crema `#fff1c8`, ridotto a 256 px                       |
+| `orbit-ring.png` | Particle Pack, `circle_02.png`                            | luminanza come trasparenza, tinta crema `#fff1c8`, ridotto a 256 px                       |
+| `book.png`       | Generic Items #1, `PNG/Colored/genericItem_color_032.png` | ×2; copertina blu → bordeaux; contorno `#3a2418`                                          |
+| `quill.png`      | Generic Items #1, `PNG/Colored/genericItem_color_029.png` | ×2; contorno `#3a2418`                                                                    |
+
+## Prologo — `assets/prologue/`
+
+Tavole di **Edmund Dulac** (1882–1953) per _Stories from the Arabian Nights_,
+trad. Laurence Housman, Hodder and Stoughton, 1907. **Pubblico dominio**: in
+Italia dal 2024 (70 anni dalla morte dell'autore), negli Stati Uniti perché
+pubblicate prima del 1929. File presi da Wikimedia Commons, scansioni
+dell'Internet Archive; ritocco comune: ridimensionate a 1200 px sul lato lungo,
+JPEG qualità 72.
+
+| File            | Originale su Wikimedia Commons                                      | Soggetto nel prologo |
+| --------------- | ------------------------------------------------------------------- | -------------------- |
+| `copertina.jpg` | `File:Stories from the Arabian nights - London 1907 - plate 07.jpg` | il palazzo           |
+| `tavola-1.jpg`  | `File:Stories from the Arabian nights - frontipiece.jpg`            | Sherazade            |
+| `tavola-2.jpg`  | `File:Stories from the Arabian nights - London 1907 - plate 03.jpg` | il Visir             |
+| `tavola-3.jpg`  | `File:Stories from the Arabian nights - London 1907 - plate 16.jpg` | il viaggiatore       |
+
+## Effetti sonori — `assets/audio/sfx/`
+
+Pacchetti di Kenney (https://www.kenney.nl), licenza **CC0 1.0**, scaricati da
+OpenGameArt (utente kenney). Testo della licenza in
+`assets/audio/sfx/LICENSE-Kenney.txt`. Ogni file è convertito in mp3 mono 96
+kbps con volume uniformato (ffmpeg `loudnorm`), senza altri ritocchi.
+
+| File           | Originale              | Pacchetto                                                              |
+| -------------- | ---------------------- | ---------------------------------------------------------------------- |
+| `click.mp3`    | `select_001.ogg`       | Interface Sounds — https://opengameart.org/content/interface-sounds    |
+| `open.mp3`     | `bookFlip3.ogg`        | RPG Sound Pack                                                         |
+| `close.mp3`    | `bookFlip3.ogg`        | RPG Sound Pack                                                         |
+| `hint.mp3`     | `question_001.ogg`     | Interface Sounds                                                       |
+| `wrong.mp3`    | `drop_002.ogg`         | Interface Sounds                                                       |
+| `unlock.mp3`   | `confirmation_002.ogg` | Interface Sounds                                                       |
+| `page.mp3`     | `bookFlip1.ogg`        | RPG Sound Pack — https://opengameart.org/content/50-rpg-sound-effects  |
+| `solved.mp3`   | `jingles_STEEL10.ogg`  | Music Jingles — https://opengameart.org/content/85-short-music-jingles |
+| `complete.mp3` | `jingles_STEEL02.ogg`  | Music Jingles                                                          |
+
+## Ambiente — `assets/audio/ambient/`
+
+Registrazioni **CC0 1.0** da OpenGameArt, convertite in mp3 mono 64 kbps con
+volume alzato in modo uniforme.
+
+| File                 | Originale               | Autore e pagina                                                         | Ritocco                                                 |
+| -------------------- | ----------------------- | ----------------------------------------------------------------------- | ------------------------------------------------------- |
+| `ambient/spento.mp3` | `dungeon_ambient_1.ogg` | JaggedStone — https://opengameart.org/content/loopable-dungeon-ambience | nessuno (già in loop)                                   |
+| `ambient/acceso.mp3` | `birds-isaiah658.ogg`   | isaiah658 — https://opengameart.org/content/ambient-bird-sounds         | loop con dissolvenza incrociata di 3 s fra coda e testa |
+
+## Musica — `assets/audio/music/`
+
+Brani pubblicati su Pixabay dall'account del progetto (gritz16), senza Content
+ID, compreso il brano del prologo. Per ogni file indicare qui titolo, pagina e capitolo.
+
+| File          | Brano                                                   | Pagina                       | Capitolo                                               |
+| ------------- | ------------------------------------------------------- | ---------------------------- | ------------------------------------------------------ |
+| `prologo.mp3` | _Suspended time_, gritz16 (progetto), generato con Suno | pagina Pixabay da aggiungere | prologo: brano intero (185 s), normalizzato a −18 LUFS |
+
+Prima di _Suspended time_ il prologo usava una trascrizione per pianoforte della
+_Shéhérazade_ di Rimsky-Korsakov (CC0, Wikimedia Commons), sostituita perché
+si voleva un suono con strumenti arabi.

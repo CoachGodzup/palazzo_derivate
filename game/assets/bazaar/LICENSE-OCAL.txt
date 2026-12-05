@@ -1,0 +1,8 @@
+Le ampolle (tracciati inclusi in game/rooms/bazaar.ts) derivano dal set
+«CC0 Potion Icons», autore matheod, Openclipart 194632
+(https://openclipart.org/detail/194632), distribuito via OpenGameArt
+(https://opengameart.org/content/cc0-potion-icons).
+Licenza: CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/),
+licenza dichiarata sulla pagina; l'archivio contiene solo un file con la fonte.
+Verificata il 2026-12-02. Ritocchi: contorno #3a2418 piu' spesso, gradienti
+sostituiti da tinte piene.

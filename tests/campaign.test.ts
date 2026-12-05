@@ -54,7 +54,13 @@ describe("contenuti della campagna", () => {
   it("dà a ogni scena i tipi di meccanismo che sa disegnare", () => {
     const kinds: Record<string, string[]> = {
       court: ["gnomon", "step", "sigil", "gate"],
+      fountains: ["dry", "channels", "well", "grand"],
       tower: ["pair", "eccentric", "root", "great"],
+      treasure: ["chest", "scale", "casket", "sesame"],
+      bazaar: ["flask", "still", "essence", "compound"],
+      observatory: ["vault", "orrery", "orbits", "telescope"],
+      mirrors: ["facets", "shattered", "sounds", "echoes"],
+      time: ["firstgear", "hourglass", "orbit", "final"],
       plain: PLAIN_KINDS,
     };
     chapters.forEach((chapter, index) => {

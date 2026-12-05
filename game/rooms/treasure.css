@@ -1,0 +1,327 @@
+/*
+ * La sala del tesoro: monete che salgono, bilancia che si smorza, gemme che
+ * escono dallo scrigno, roccia che scivola. Solo `transform` e `opacity`; tutto
+ * fermo (o già a riposo) con `prefers-reduced-motion`. Le classi hanno il
+ * prefisso `tr-`.
+ */
+
+/* --- Forziere: le monete salgono girando e si dissolvono ------------------- */
+
+.layer.is-on .tr-coin {
+  animation: tr-coin 3.2s ease-out infinite both;
+}
+
+@keyframes tr-coin {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  65% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--dx), -250px);
+    opacity: 0;
+  }
+}
+
+.layer.is-on .tr-coin-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: tr-flip 0.9s ease-in-out infinite;
+}
+
+@keyframes tr-flip {
+  50% {
+    transform: scaleX(0.18);
+  }
+}
+
+/* --- Bilancia: il giogo si smorza verso l'equilibrio ------------------------ */
+
+.tr-beam {
+  transform: rotate(-13deg);
+}
+
+.tr-hang {
+  transform: rotate(13deg);
+}
+
+.layer.is-on .tr-beam {
+  animation:
+    tr-damp 3.6s ease-in-out both,
+    tr-bob 5s ease-in-out 3.6s infinite;
+}
+
+.layer.is-on .tr-hang {
+  animation:
+    tr-damp-inverse 3.6s ease-in-out both,
+    tr-bob-inverse 5s ease-in-out 3.6s infinite;
+}
+
+@keyframes tr-damp {
+  0% {
+    transform: rotate(-13deg);
+  }
+  14% {
+    transform: rotate(9deg);
+  }
+  28% {
+    transform: rotate(-6deg);
+  }
+  42% {
+    transform: rotate(4deg);
+  }
+  56% {
+    transform: rotate(-2.4deg);
+  }
+  70% {
+    transform: rotate(1.4deg);
+  }
+  85% {
+    transform: rotate(-0.6deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes tr-damp-inverse {
+  0% {
+    transform: rotate(13deg);
+  }
+  14% {
+    transform: rotate(-9deg);
+  }
+  28% {
+    transform: rotate(6deg);
+  }
+  42% {
+    transform: rotate(-4deg);
+  }
+  56% {
+    transform: rotate(2.4deg);
+  }
+  70% {
+    transform: rotate(-1.4deg);
+  }
+  85% {
+    transform: rotate(0.6deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes tr-bob {
+  25% {
+    transform: rotate(1.2deg);
+  }
+  75% {
+    transform: rotate(-1.2deg);
+  }
+}
+
+@keyframes tr-bob-inverse {
+  25% {
+    transform: rotate(-1.2deg);
+  }
+  75% {
+    transform: rotate(1.2deg);
+  }
+}
+
+/* --- Scrigno: il lucchetto salta, le gemme salgono in arco ------------------ */
+
+.layer.is-on .tr-lock-pop {
+  animation: tr-lock 1.3s cubic-bezier(0.3, 0.7, 0.5, 1) both;
+}
+
+@keyframes tr-lock {
+  0% {
+    transform: translate(0, 0) rotate(0);
+    opacity: 1;
+  }
+  40% {
+    transform: translate(10px, -96px) rotate(150deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(46px, 70px) rotate(320deg);
+    opacity: 0;
+  }
+}
+
+.layer.is-on .tr-gem-x {
+  animation: tr-gem-x 5s linear infinite both;
+}
+
+.layer.is-on .tr-gem-y {
+  animation: tr-gem-y 5s ease-out infinite both;
+}
+
+.layer.is-on .tr-gem-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: tr-gem-spin 5s linear infinite both;
+}
+
+@keyframes tr-gem-x {
+  to {
+    transform: translateX(var(--dx));
+  }
+}
+
+@keyframes tr-gem-y {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  72% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-210px);
+    opacity: 0;
+  }
+}
+
+@keyframes tr-gem-spin {
+  to {
+    transform: rotate(260deg);
+  }
+}
+
+/* --- Sesamo: la roccia trema e scivola nel muro ----------------------------- */
+
+.layer.is-on .tr-half-l {
+  animation: tr-slide-l 1.9s cubic-bezier(0.4, 0, 0.3, 1) 0.1s both;
+}
+
+.layer.is-on .tr-half-r {
+  animation: tr-slide-r 1.9s cubic-bezier(0.4, 0, 0.3, 1) 0.1s both;
+}
+
+@keyframes tr-slide-l {
+  0% {
+    transform: translateX(0);
+  }
+  8% {
+    transform: translateX(-3px);
+  }
+  16% {
+    transform: translateX(3px);
+  }
+  24% {
+    transform: translateX(-2px);
+  }
+  32% {
+    transform: translateX(2px);
+  }
+  40% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-110px);
+  }
+}
+
+@keyframes tr-slide-r {
+  0% {
+    transform: translateX(0);
+  }
+  8% {
+    transform: translateX(3px);
+  }
+  16% {
+    transform: translateX(-3px);
+  }
+  24% {
+    transform: translateX(2px);
+  }
+  32% {
+    transform: translateX(-2px);
+  }
+  40% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(110px);
+  }
+}
+
+.tr-dust {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.layer.is-on .tr-dust {
+  animation: tr-dust 2.2s ease-out 0.5s both;
+}
+
+@keyframes tr-dust {
+  0% {
+    transform: translateY(0) scale(0.5);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(-26px) scale(1.35);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tr-beam,
+  .layer.is-on .tr-beam,
+  .tr-hang,
+  .layer.is-on .tr-hang {
+    animation: none;
+    transform: none;
+  }
+
+  .layer.is-on .tr-coin {
+    animation: none;
+    transform: translate(calc(var(--dx) * 0.5), var(--dy));
+  }
+
+  .layer.is-on .tr-coin-spin,
+  .layer.is-on .tr-gem-spin,
+  .layer.is-on .tr-dust {
+    animation: none;
+  }
+
+  .layer.is-on .tr-lock-pop {
+    animation: none;
+    opacity: 0;
+  }
+
+  .layer.is-on .tr-gem-x {
+    animation: none;
+    transform: translateX(var(--dx));
+  }
+
+  .layer.is-on .tr-gem-y {
+    animation: none;
+    transform: translateY(var(--dy));
+  }
+
+  .layer.is-on .tr-half-l {
+    animation: none;
+    transform: translateX(-110px);
+  }
+
+  .layer.is-on .tr-half-r {
+    animation: none;
+    transform: translateX(110px);
+  }
+}

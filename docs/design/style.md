@@ -234,3 +234,50 @@ Stato: **implementato in demo-3** per i temi «fiaba solare» (corte) e «offici
 - Perimetro demo-2: il tag `archivio-demo-1-2-4`
 - Perimetro demo-3: `docs/GIOCO.md`
 - GDD direzione artistica: `Il_Palazzo_delle_Derivate_GDD_v1.1.md`, sezione 2.1 Direzione artistica
+
+## 9. Le sale del palazzo (capitoli 1, 3–7)
+
+Stato: **in corso**. Ogni capitolo ha un modulo in `game/rooms/` (`fountains.ts`, `treasure.ts`, `bazaar.ts`, `observatory.ts`, `mirrors.ts`, `time.ts`) registrato in `SCENES` di `main.ts`; finché una sala non è illustrata il modulo usa la schermata semplice con i tipi di meccanismo definitivi.
+
+### 9.1 L'idea: una notte che passa dalle finestre
+
+Tutte le stanze sono sale dello stesso palazzo, viste di fronte come la torre. Cambia ciò che si vede **fuori**: dietro archi, finestre e cupole c'è il cielo dell'ora del capitolo, e capitolo dopo capitolo il giocatore vede passare il giorno e poi la mille-e-unesima notte di Sherazade, fino al cielo «fuori dal tempo» della Camera.
+
+| Capitolo       | Ora              | Cielo fuori dalle aperture                                        |
+| -------------- | ---------------- | ----------------------------------------------------------------- |
+| 1 Fontane      | Mattina          | turchese chiaro, nuvole bianche, palme e cupole lontane           |
+| 3 Tesoro       | Primo pomeriggio | sottoterra: solo uno spiraglio caldo in alto, luce dorata         |
+| 4 Bazar        | Tramonto         | arancio → rosa, sole basso, sagome di cupole e minareti           |
+| 5 Osservatorio | Notte            | blu notte, luna, stelle e pianeti                                 |
+| 6 Specchi      | Notte fonda      | indaco quasi nero, poche stelle, la luna riflessa negli specchi   |
+| 7 Camera       | Fuori dal tempo  | viola cosmico con stelle ferme; a stanza completata spunta l'alba |
+
+Il cielo è il modulo comune `game/rooms/sky.ts` (`sky(hour)`), così le ore restano coerenti fra le sale.
+
+> **Da aggiornare (5 dicembre 2026).** Con il nuovo ordine delle sale (`campaign.md`) le ore cambiano: bazar a mezzogiorno, torre nel primo pomeriggio, specchi al tramonto, Vento e Campane di notte, osservatorio a notte fonda; il tesoro diventa stanza segreta e tiene il suo cielo sotterraneo. La tabella qui sopra descrive ancora le sale come sono disegnate oggi.
+
+### 9.2 Composizione della scena
+
+- **Tre piani**: cielo (dietro), sala (muro, colonne, archi, pavimento), meccanismi (davanti, sul pavimento). Cielo e sala stanno in `background()`, ogni meccanismo nel proprio livello.
+- **Coordinate condivise** con la torre: pavimento a `FLOOR = 522`, fasce di sfondo da `x = -1300` a `2600` per coprire gli schermi larghi, ripetizioni verso l'alto per quelli verticali. Inquadratura `focus` come la torre (orizzontale `150, 70, 980, 590`; verticale `370, 60, 540, 760`).
+- **Uscita al centro** (`x = 640`, origine in alto, come `great` e `gate`), gli altri tre meccanismi davanti, a sinistra, in centro-basso e a destra; in verticale si stringono sotto l'uscita a scala 0,7.
+- **Stato spento**: lo dà il filtro comune `--theme-faded`; il disegno spento deve comunque raccontare cosa è fermo (acqua assente, forziere chiuso, astri immobili). **Acceso**: ciò che la derivata misura si mette in moto (acqua che scorre, monete che salgono, fumo, orbite che girano), con l'ingresso elastico `.bounce` e le scintille `when-on`.
+- **Stanza completata**: oltre al lampo comune, la sala ha un dettaglio che si accende solo a stanza completa (come le torce della torre), di solito nel cielo.
+
+### 9.3 Asset
+
+- **Solo asset pronti**: pack 2D di Kenney (CC0), più le viste frontali dello scenario CC0 già usate dalla torre (`game/assets/tower/arch/`). Un SVG disegnato a mano è ammesso solo per raccordi (un rettangolo di cielo, un'ombra, un riflesso) o se nessun pack ha l'oggetto, e va dichiarato nei crediti.
+- **Pack usati** (scaricati da OpenGameArt, autore Kenney, licenza CC0 verificata): New Platformer Pack, Background Elements Redux, Platformer Art Deluxe, Particle Pack, Planets, Space Shooter Redux, Fish Pack, Pirate Pack, Game Icons.
+- **Ritocchi uniformi**: contorno degli sprite al colore `#3a2418` (come la torre), colori scaldati verso la palette della sala; nessuno sprite in pixel art o con contorno grigio freddo.
+- **File**: ogni sala ha `game/assets/<sala>/` e la propria sezione in `game/CREDITS.md` (file, originale, ritocco). Animazioni e regole proprie della sala stanno in `game/rooms/<sala>.css`, importato dal modulo, e rispettano `prefers-reduced-motion`.
+
+### 9.4 Meccanismi delle sale
+
+| Sala         | Tipi (`kind`)                              | Spento → acceso (proposta, da confermare nella sala)                                                                                                                                                                                                                                                                                                   |
+| ------------ | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Fontane      | `dry`, `channels`, `well`, `grand`         | salsabil: lastra inclinata secca → velo d'acqua che scende nella vasca; condotte di ottone sul muro con valvole chiuse → valvole che girano e acqua nei tubi verso salsabil e noria; noria ferma → gira lenta, secchi pieni e acquedotto; specchio d'acqua secco davanti al portale → canale e vasca piena che riflette, ante aperte (sala illustrata) |
+| Tesoro       | `chest`, `scale`, `casket`, `sesame`       | forziere chiuso → monete che salgono; bilancia ferma → piatti che oscillano; scrigno chiuso → gemme; roccia chiusa → si apre                                                                                                                                                                                                                           |
+| Bazar        | `flask`, `still`, `essence`, `compound`    | ampolla ferma → bolle; alambicco freddo → fuoco e gocce; essenza → fumo che svanisce; composto → fiamma colorata                                                                                                                                                                                                                                       |
+| Osservatorio | `vault`, `orrery`, `orbits`, `telescope`   | stelle spente → brillano; planetario fermo → gira; astri fermi → orbitano; cannocchiale chiuso → la cupola si apre                                                                                                                                                                                                                                     |
+| Specchi      | `facets`, `shattered`, `sounds`, `echoes`  | specchi spenti → riflessi; specchio rotto → si ricompone; galleria muta → onde; eco → riflessi ripetuti                                                                                                                                                                                                                                                |
+| Camera       | `firstgear`, `hourglass`, `orbit`, `final` | ingranaggio fermo → gira; clessidra vuota → sabbia che scende; orbita spezzata → si chiude; sigillo → il tempo riparte e spunta l'alba                                                                                                                                                                                                                 |

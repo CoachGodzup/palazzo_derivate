@@ -1,0 +1,228 @@
+/*
+ * Il cortile delle fontane: idraulica che scorre quieta (velo d'acqua, tubi,
+ * valvole, noria, specchio d'acqua). Solo `transform` e `opacity`; tutto fermo
+ * con `prefers-reduced-motion`. Le classi hanno il prefisso `fo-` e agiscono
+ * solo dentro un livello acceso.
+ */
+
+/* Onde: la riga di tessere d'acqua scorre di una tessera (64) e ricomincia. */
+.layer.is-on .fo-wave {
+  animation: fo-wave 4s linear infinite;
+}
+
+.layer.is-on .fo-wave-fast {
+  animation-duration: 2s;
+}
+
+@keyframes fo-wave {
+  to {
+    transform: translateX(-64px);
+  }
+}
+
+/* Il velo d'acqua del salsabil scende lento sulla lastra. */
+.layer.is-on .fo-veil {
+  animation: fo-veil 3.2s linear infinite;
+}
+
+@keyframes fo-veil {
+  to {
+    transform: translateY(64px);
+  }
+}
+
+.layer.is-on .fo-streak {
+  animation: fo-streak 2.6s ease-in infinite;
+}
+
+.layer.is-on .fo-streak.t2 {
+  animation-duration: 3.4s;
+  animation-delay: -1.4s;
+}
+
+@keyframes fo-streak {
+  0% {
+    transform: translateY(-4px);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(46px);
+    opacity: 0;
+  }
+}
+
+/* Il pesce nuota piano avanti e indietro e si volta alle estremità. */
+.layer.is-on .fo-fish {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: fo-swim 8s ease-in-out infinite;
+}
+
+@keyframes fo-swim {
+  0% {
+    transform: translateX(-30px) scaleX(1);
+  }
+  48% {
+    transform: translateX(30px) scaleX(1);
+  }
+  50% {
+    transform: translateX(30px) scaleX(-1);
+  }
+  98% {
+    transform: translateX(-30px) scaleX(-1);
+  }
+  100% {
+    transform: translateX(-30px) scaleX(1);
+  }
+}
+
+/* Le bolle salgono e svaniscono. */
+.layer.is-on .fo-bubble {
+  animation: fo-bubble 3s ease-in infinite;
+}
+
+.layer.is-on .fo-bubble.t2 {
+  animation-duration: 3.8s;
+  animation-delay: -1.5s;
+}
+
+@keyframes fo-bubble {
+  0% {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-24px);
+    opacity: 0;
+  }
+}
+
+/* Le valvole girano di un quarto con un'oscillazione elastica. */
+.fo-valve {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  transition: transform 1s cubic-bezier(0.3, 1.6, 0.5, 1) 0.1s;
+}
+
+.layer.is-on .fo-valve {
+  transform: rotate(90deg);
+}
+
+/* L'acqua nei tubi: capsule che scorrono (passo 36). */
+.layer.is-on .fo-pipe-r {
+  animation: fo-pipe-r 1.6s linear infinite;
+}
+
+.layer.is-on .fo-pipe-l {
+  animation: fo-pipe-l 1.6s linear infinite;
+}
+
+.layer.is-on .fo-pipe-u {
+  animation: fo-pipe-u 1.6s linear infinite;
+}
+
+.layer.is-on .fo-pipe-d {
+  animation: fo-pipe-d 1.6s linear infinite;
+}
+
+@keyframes fo-pipe-r {
+  to {
+    transform: translateX(36px);
+  }
+}
+
+@keyframes fo-pipe-l {
+  to {
+    transform: translateX(-36px);
+  }
+}
+
+@keyframes fo-pipe-u {
+  to {
+    transform: translateY(-36px);
+  }
+}
+
+@keyframes fo-pipe-d {
+  to {
+    transform: translateY(36px);
+  }
+}
+
+/* Il filo d'acqua che cade e la cascatella dell'acquedotto. */
+.layer.is-on .fo-stream,
+.layer.is-on .fo-pour {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: fo-stream 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes fo-stream {
+  from {
+    transform: scaleY(0.78);
+  }
+}
+
+.layer.is-on .fo-rill {
+  animation: fo-rill 1.4s linear infinite;
+}
+
+@keyframes fo-rill {
+  from {
+    transform: translateY(-12px);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.8;
+  }
+  to {
+    transform: translateY(44px);
+    opacity: 0;
+  }
+}
+
+/* La noria gira lenta; i secchi si contro-ruotano e restano dritti. */
+.layer.is-on .fo-noria {
+  animation: fo-noria 26s linear infinite;
+}
+
+.layer.is-on .fo-bucket-up {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: fo-noria 26s linear infinite reverse;
+}
+
+@keyframes fo-noria {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .layer.is-on .fo-wave,
+  .layer.is-on .fo-veil,
+  .layer.is-on .fo-streak,
+  .layer.is-on .fo-fish,
+  .layer.is-on .fo-bubble,
+  .layer.is-on .fo-pipe-r,
+  .layer.is-on .fo-pipe-l,
+  .layer.is-on .fo-pipe-u,
+  .layer.is-on .fo-pipe-d,
+  .layer.is-on .fo-stream,
+  .layer.is-on .fo-pour,
+  .layer.is-on .fo-rill,
+  .layer.is-on .fo-noria,
+  .layer.is-on .fo-bucket-up {
+    animation: none;
+  }
+
+  .fo-valve {
+    transition: none;
+  }
+}

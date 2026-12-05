@@ -1,0 +1,94 @@
+/*
+ * Cielo comune (`sky.ts`): movimenti lenti e dissolvenze degli elementi
+ * `when-on`. Solo `transform` e `opacity`; tutto fermo con
+ * `prefers-reduced-motion: reduce`.
+ */
+
+/* Gli elementi del cielo che si accendono a stanza completata sfumano invece
+   di comparire di colpo: la regola base (`.layer .when-on`) li nasconde. */
+.layer-background .sky-fade.when-on {
+  display: inline;
+  opacity: 0;
+  transition: opacity 2.4s ease 0.5s;
+}
+
+.room-stage.is-complete .layer-background .sky-fade.when-on {
+  opacity: 1;
+}
+
+.layer-background .sky-drift {
+  animation: sky-drift 90s ease-in-out infinite alternate;
+}
+
+.layer-background .sky-drift-slow {
+  animation: sky-drift 140s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes sky-drift {
+  to {
+    transform: translateX(70px);
+  }
+}
+
+.layer-background .sky-twinkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sky-twinkle 3.4s ease-in-out infinite;
+}
+
+.layer-background .sky-twinkle.t2 {
+  animation-duration: 4.6s;
+  animation-delay: -1.3s;
+}
+
+.layer-background .sky-twinkle.t3 {
+  animation-duration: 2.7s;
+  animation-delay: -2.1s;
+}
+
+@keyframes sky-twinkle {
+  50% {
+    opacity: 0.35;
+    transform: scale(0.7);
+  }
+}
+
+.layer-background .sky-shaft {
+  animation: sky-shaft 7s ease-in-out infinite alternate;
+}
+
+@keyframes sky-shaft {
+  to {
+    opacity: 0.72;
+  }
+}
+
+.layer-background .sky-mote {
+  transform-box: fill-box;
+  animation: sky-mote 9s ease-in-out infinite alternate;
+}
+
+.layer-background .sky-mote.t2 {
+  animation-duration: 12s;
+  animation-delay: -4s;
+}
+
+@keyframes sky-mote {
+  to {
+    transform: translate(18px, -26px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .layer-background .sky-fade.when-on {
+    transition: none;
+  }
+
+  .layer-background .sky-drift,
+  .layer-background .sky-drift-slow,
+  .layer-background .sky-twinkle,
+  .layer-background .sky-shaft,
+  .layer-background .sky-mote {
+    animation: none;
+  }
+}

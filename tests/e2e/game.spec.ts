@@ -281,14 +281,32 @@ test.describe("campagna", () => {
     await expect(page.locator("#room-title")).toHaveText("Il cortile delle fontane");
   });
 
-  test("la schermata semplice accende i medaglioni", async ({ page }) => {
+  test("chi ammira la stanza completata trova in basso il passaggio alla successiva", async ({
+    page,
+  }) => {
+    await enterCourt(page);
+    await solve(page, /Lo gnomone/, "2x");
+    await solve(page, /passo dell'ombra/, "4");
+    await solve(page, /sigillo solare/, "2x+2");
+    await solve(page, /porta delle meridiane/, "6x-5");
+
+    await page.getByRole("button", { name: /Ammira la corte/ }).click();
+    await expect(page.locator("#completion-dialog")).not.toBeVisible();
+    const next = page.locator("#room-next-button");
+    await expect(next).toBeVisible();
+    await expect(next).toContainText("Scendi nel cortile delle fontane");
+    await next.click();
+    await expect(page).toHaveURL(/stanza=fontane/);
+  });
+
+  test("il cortile delle fontane accende il pozzo delle radici", async ({ page }) => {
     await page.goto("/?stanza=fontane");
     await page.getByRole("button", { name: /Entra nel cortile/ }).click();
     await expect(page.locator(".layer-mechanism")).toHaveCount(4);
     await expect(page.locator("#device-row .device")).toHaveCount(4);
 
     await solve(page, /pozzo delle radici/, "\\frac{3}{2\\sqrt{x}}+3\\sqrt{x}");
-    await expect(litLayer(page, "m3")).toHaveCount(1);
+    await expect(litLayer(page, "well")).toHaveCount(1);
   });
 
   test("la mappa mostra gli otto capitoli e chiude quelli non ancora raggiunti", async ({
@@ -302,5 +320,36 @@ test.describe("campagna", () => {
     await expect(map.locator('[aria-current="page"]')).toContainText("La Corte delle Meridiane");
     await expect(map.locator("a")).toHaveCount(0);
     await expect(map.locator(".map-item").nth(1)).toContainText("chiuso");
+  });
+});
+
+test.describe("suoni", () => {
+  test("il pulsante ♪ spegne tutto e il taccuino sceglie musica ed effetti", async ({ page }) => {
+    await enterCourt(page);
+    const button = page.locator("#audio-button");
+    await expect(button).toHaveAttribute("aria-pressed", "true");
+
+    await button.click();
+    await expect(button).toHaveAttribute("aria-pressed", "false");
+    await page.reload();
+    await expect(page.locator("#audio-button")).toHaveAttribute("aria-pressed", "false");
+
+    await page.getByRole("button", { name: "Consulta le regole" }).click();
+    const music = page.getByRole("checkbox", { name: "Musica" });
+    const ambient = page.getByRole("checkbox", { name: "Ambiente" });
+    const sfx = page.getByRole("checkbox", { name: "Effetti sonori" });
+    await expect(music).not.toBeChecked();
+    await expect(ambient).not.toBeChecked();
+    await expect(sfx).not.toBeChecked();
+
+    await sfx.check();
+    await expect(sfx).toBeChecked();
+    await expect(music).not.toBeChecked();
+    await expect(ambient).not.toBeChecked();
+    await expect(page.locator("#audio-button")).toHaveAttribute("aria-pressed", "true");
+    const stored = await page.evaluate(() => ({ ...localStorage }));
+    expect(stored["palazzo-derivate:audio:effetti"]).toBe("on");
+    expect(stored["palazzo-derivate:audio:musica"]).toBe("off");
+    expect(stored["palazzo-derivate:audio:ambiente"]).toBe("off");
   });
 });

@@ -41,9 +41,12 @@ function medallion(glyph: string): string {
   );
 }
 
-/** Crea la scena per i quattro meccanismi principali di un capitolo. */
-export function plainScene(glyphs: string[]): SceneDefinition {
-  const kinds = PLAIN_KINDS.slice(0, glyphs.length);
+/**
+ * Crea la scena per i quattro meccanismi principali di un capitolo. `kinds`
+ * permette a una stanza non ancora illustrata di usare già i propri tipi.
+ */
+export function plainScene(glyphs: string[], allKinds = PLAIN_KINDS): SceneDefinition {
+  const kinds = allKinds.slice(0, glyphs.length);
   const row = (y: number, xs: number[], scale: number) =>
     Object.fromEntries(kinds.map((kind, i) => [kind, { x: xs[i] ?? 640, y, scale }]));
   return {
@@ -56,8 +59,11 @@ export function plainScene(glyphs: string[]): SceneDefinition {
         focus: { x: 370, y: 120, width: 540, height: 600 },
         places: {
           ...row(FLOOR - 40, [500, 780, 500, 780], 1),
-          m1: { x: 500, y: FLOOR - 250, scale: 1 },
-          m2: { x: 780, y: FLOOR - 250, scale: 1 },
+          ...Object.fromEntries(
+            kinds
+              .slice(0, 2)
+              .map((kind, i) => [kind, { x: [500, 780][i], y: FLOOR - 250, scale: 1 }]),
+          ),
         },
       },
     },

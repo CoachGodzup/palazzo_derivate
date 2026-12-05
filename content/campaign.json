@@ -132,7 +132,7 @@
       "name": "Il cortile delle fontane",
       "hour": "Mattina",
       "theme": "fiaba-solare",
-      "scene": "plain",
+      "scene": "fountains",
       "intro": "A metà mattina scendi nel cortile, dove i getti delle fontane sono congelati a metà volo. Accanto alla vasca c'è un'altra pagina dell'apprendista: “Per derivare 3x⁴ basta abbassare l'esponente: 3x³.”",
       "outro": "L'ultimo getto riprende a salire, e il suo mormorio ti accompagna verso la torre degli ingranaggi.",
       "copy": {
@@ -152,7 +152,7 @@
         {
           "id": "c1-r1",
           "name": "La fontana asciutta",
-          "kind": "m1",
+          "kind": "dry",
           "icon": "≈",
           "functionDisplay": "5x⁴ − 3x² + 7x − 2",
           "functionSympy": "5*x^4-3*x^2+7*x-2",
@@ -171,7 +171,7 @@
         {
           "id": "c1-r2",
           "name": "I canali ostruiti",
-          "kind": "m2",
+          "kind": "channels",
           "icon": "≋",
           "functionDisplay": "2x⁵ − 4x⁻² + 3",
           "functionSympy": "2*x^5-4*x^(-2)+3",
@@ -190,7 +190,7 @@
         {
           "id": "c1-r3",
           "name": "Il pozzo delle radici",
-          "kind": "m3",
+          "kind": "well",
           "icon": "√",
           "functionDisplay": "3√x + 2x^(3/2)",
           "functionSympy": "3*sqrt(x)+2*x^(3/2)",
@@ -209,7 +209,7 @@
         {
           "id": "c1-r4",
           "name": "La grande fontana",
-          "kind": "m4",
+          "kind": "grand",
           "icon": "✺",
           "functionDisplay": "2(x³ − 1) + 5√x − 4/x²",
           "functionSympy": "2*(x^3-1)+5*sqrt(x)-4/x^2",
@@ -378,7 +378,7 @@
       "name": "La sala del tesoro dei quaranta ladroni",
       "hour": "Primo pomeriggio",
       "theme": "officina",
-      "scene": "plain",
+      "scene": "treasure",
       "intro": "Nel primo pomeriggio scendi sotto il palazzo, dove il bottino dei quaranta ladroni è sigillato nella roccia. Fra le monete c'è un'altra pagina: “Per sapere come cambia la parte di ciascuno, dividi come cambia il bottino per come cambiano i ladroni.”",
       "outro": "Apriti sesamo: la roccia si apre, e la scala risale verso il bazar mentre il sole cala.",
       "copy": {
@@ -398,7 +398,7 @@
         {
           "id": "c3-r1",
           "name": "Il primo forziere",
-          "kind": "m1",
+          "kind": "chest",
           "icon": "▣",
           "functionDisplay": "(x² + 3)/(x + 1)",
           "functionSympy": "(x^2+3)/(x+1)",
@@ -417,7 +417,7 @@
         {
           "id": "c3-r2",
           "name": "La bilancia del cambiavalute",
-          "kind": "m2",
+          "kind": "scale",
           "icon": "⚖",
           "functionDisplay": "(2x³ − 1)/(3x² + 2)",
           "functionSympy": "(2*x^3-1)/(3*x^2+2)",
@@ -436,7 +436,7 @@
         {
           "id": "c3-r3",
           "name": "Lo scrigno delle radici",
-          "kind": "m3",
+          "kind": "casket",
           "icon": "▣",
           "functionDisplay": "√x/(x² + 1)",
           "functionSympy": "sqrt(x)/(x^2+1)",
@@ -455,7 +455,7 @@
         {
           "id": "c3-r4",
           "name": "Apriti sesamo",
-          "kind": "m4",
+          "kind": "sesame",
           "icon": "⌘",
           "functionDisplay": "(x³ − 2x + 1)/(x² + 3x + 2)",
           "functionSympy": "(x^3-2*x+1)/(x^2+3*x+2)",
@@ -501,7 +501,7 @@
       "name": "Il bazar degli alchimisti",
       "hour": "Tramonto",
       "theme": "tramonto",
-      "scene": "plain",
+      "scene": "bazaar",
       "intro": "Al tramonto il bazar è silenzioso: le pozioni non fermentano e non svaniscono più. Su un banco c'è un'altra pagina: “eˣ è una potenza come le altre: (eˣ)′ = x·eˣ⁻¹.”",
       "outro": "L'ultima ampolla torna limpida, e sopra l'osservatorio si accendono le prime stelle.",
       "copy": {
@@ -521,7 +521,7 @@
         {
           "id": "c4-r1",
           "name": "L'ampolla che fermenta",
-          "kind": "m1",
+          "kind": "flask",
           "icon": "⚗",
           "functionDisplay": "4eˣ − 3 ln x",
           "functionSympy": "4*exp(x)-3*ln(x)",
@@ -540,7 +540,7 @@
         {
           "id": "c4-r2",
           "name": "Il distillatore",
-          "kind": "m2",
+          "kind": "still",
           "icon": "⚗",
           "functionDisplay": "x² eˣ",
           "functionSympy": "x^2*exp(x)",
@@ -559,7 +559,7 @@
         {
           "id": "c4-r3",
           "name": "L'essenza che svanisce",
-          "kind": "m3",
+          "kind": "essence",
           "icon": "⚗",
           "functionDisplay": "ln x / x",
           "functionSympy": "ln(x)/x",
@@ -578,7 +578,7 @@
         {
           "id": "c4-r4",
           "name": "Il composto proibito",
-          "kind": "m4",
+          "kind": "compound",
           "icon": "⚗",
           "functionDisplay": "(eˣ + 1)/(eˣ − 1)",
           "functionSympy": "(exp(x)+1)/(exp(x)-1)",
@@ -624,7 +624,7 @@
       "name": "L'osservatorio celeste",
       "hour": "Notte",
       "theme": "notte",
-      "scene": "plain",
+      "scene": "observatory",
       "intro": "È notte, e in cima alla torre gli astri sono fermi nel cielo. Sul cannocchiale qualcuno ha lasciato un'altra pagina: “Il coseno si deriva nel seno: (cos x)′ = sin x.”",
       "outro": "Le sfere riprendono a girare, e una porta d'argento si apre sul palazzo degli specchi.",
       "copy": {
@@ -644,7 +644,7 @@
         {
           "id": "c5-r1",
           "name": "La volta stellata",
-          "kind": "m1",
+          "kind": "vault",
           "icon": "✶",
           "functionDisplay": "2 cos x − 4 sin x",
           "functionSympy": "2*cos(x)-4*sin(x)",
@@ -663,7 +663,7 @@
         {
           "id": "c5-r2",
           "name": "Il planetario",
-          "kind": "m2",
+          "kind": "orrery",
           "icon": "✶",
           "functionDisplay": "x² sin x",
           "functionSympy": "x^2*sin(x)",
@@ -678,7 +678,7 @@
         {
           "id": "c5-r3",
           "name": "Il moto degli astri",
-          "kind": "m3",
+          "kind": "orbits",
           "icon": "✶",
           "functionDisplay": "eˣ cos x",
           "functionSympy": "exp(x)*cos(x)",
@@ -697,7 +697,7 @@
         {
           "id": "c5-r4",
           "name": "Il cannocchiale",
-          "kind": "m4",
+          "kind": "telescope",
           "icon": "⌘",
           "functionDisplay": "sin x / cos x",
           "functionSympy": "sin(x)/cos(x)",
@@ -743,7 +743,7 @@
       "name": "Il palazzo degli specchi",
       "hour": "Notte fonda",
       "theme": "notte",
-      "scene": "plain",
+      "scene": "mirrors",
       "intro": "A notte fonda entri fra gli specchi, dove ogni riflesso ne contiene un altro e nessuno si muove. Su una cornice c'è l'ultima pagina scritta: “Lo specchio si deriva, il riflesso no: (sin 2x)′ = cos 2x.”",
       "outro": "Gli specchi si allineano e mostrano una stanza che prima non c'era: la Camera del Tempo.",
       "copy": {
@@ -763,7 +763,7 @@
         {
           "id": "c6-r1",
           "name": "Lo specchio a cinque facce",
-          "kind": "m1",
+          "kind": "facets",
           "icon": "◫",
           "functionDisplay": "(3x² + 1)⁵",
           "functionSympy": "(3*x^2+1)^5",
@@ -782,7 +782,7 @@
         {
           "id": "c6-r2",
           "name": "Lo specchio infranto",
-          "kind": "m2",
+          "kind": "shattered",
           "icon": "◫",
           "functionDisplay": "√(4x³ − 2x + 1)",
           "functionSympy": "sqrt(4*x^3-2*x+1)",
@@ -801,7 +801,7 @@
         {
           "id": "c6-r3",
           "name": "La galleria dei suoni",
-          "kind": "m3",
+          "kind": "sounds",
           "icon": "◫",
           "functionDisplay": "sin(2x² + 3x)",
           "functionSympy": "sin(2*x^2+3*x)",
@@ -820,7 +820,7 @@
         {
           "id": "c6-r4",
           "name": "La sala degli echi",
-          "kind": "m4",
+          "kind": "echoes",
           "icon": "◫",
           "functionDisplay": "3e^(2x) − ln(x² + 1)",
           "functionSympy": "3*exp(2*x)-ln(x^2+1)",
@@ -866,7 +866,7 @@
       "name": "La Camera del Tempo",
       "hour": "Fuori dal tempo",
       "theme": "notte",
-      "scene": "plain",
+      "scene": "time",
       "intro": "Fuori dal tempo ti aspetta un vecchio con un quaderno in mano, e riconosci la grafia di tutte le pagine. È il Visir, il primo apprendista del Maestro, e l'ultima pagina del suo quaderno è bianca.",
       "outro": "La clessidra si riempie, il Visir torna a invecchiare e fuori dal palazzo del sultano spunta l'alba. E ora, apprendista, che cosa scriverai sulla pagina bianca?",
       "copy": {
@@ -885,7 +885,7 @@
         {
           "id": "c7-r1",
           "name": "Il primo ingranaggio del tempo",
-          "kind": "m1",
+          "kind": "firstgear",
           "icon": "⏳",
           "functionDisplay": "x² e^(−x)",
           "functionSympy": "x^2*exp(-x)",
@@ -904,7 +904,7 @@
         {
           "id": "c7-r2",
           "name": "La clessidra",
-          "kind": "m2",
+          "kind": "hourglass",
           "icon": "⏳",
           "functionDisplay": "ln(x² + 1) / x",
           "functionSympy": "ln(x^2+1)/x",
@@ -923,7 +923,7 @@
         {
           "id": "c7-r3",
           "name": "L'orbita spezzata",
-          "kind": "m3",
+          "kind": "orbit",
           "icon": "⏳",
           "functionDisplay": "cos²(x³ − 2x)",
           "functionSympy": "cos(x^3-2*x)^2",
@@ -942,7 +942,7 @@
         {
           "id": "c7-r4",
           "name": "L'enigma finale",
-          "kind": "m4",
+          "kind": "final",
           "icon": "✦",
           "functionDisplay": "[(x² + 1)³ · sin(2x)] / eˣ",
           "functionSympy": "((x^2+1)^3*sin(2*x))/exp(x)",

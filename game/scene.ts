@@ -391,7 +391,8 @@ function gate(): string {
 const COURT_ICONS: Record<MechanismKind, string> = {
   sigil:
     '<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="7"/><path d="M16 2v5M16 25v5M2 16h5M25 16h5M6 6l4 4M22 22l4 4M26 6l-4 4M10 22l-4 4"/></svg>',
-  step: '<svg viewBox="0 0 32 32"><path d="M5 25V9l3-5 3 5v16zM3 25h8M15 25h3M21.500 25h3M28 25h1"/></svg>',
+  // Una scala di tacche: l'ombra avanza di un passo alla volta.
+  step: '<svg viewBox="0 0 32 32"><circle cx="8" cy="8" r="3"/><path d="M3 27h7v-5h7v-5h7v-5h5M24 6l4 4-4 4"/></svg>',
   gnomon:
     '<svg viewBox="0 0 32 32"><ellipse cx="16" cy="23" rx="13" ry="6"/><path d="M14 23V4l10 17zM14 23l-7 2"/></svg>',
   gate: '<svg viewBox="0 0 32 32"><path d="M7 29V15c0-8 4-12 9-12s9 4 9 12v14zM16 5v24"/></svg>',

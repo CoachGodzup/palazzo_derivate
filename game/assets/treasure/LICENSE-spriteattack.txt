@@ -1,0 +1,12 @@
+FreeArt Treasure Chest (chest_closed.svg, chest_open.svg)
+
+Autore: spriteattack (Sprite Attack)
+Pagina: https://opengameart.org/content/treasure-chests
+Licenza: CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/)
+
+Licenza dichiarata sulla pagina di OpenGameArt; l'archivio scaricato non
+contiene un file di licenza. Verificato il 2026-12-02.
+
+Ritocchi: dal file originale FreeArt_treasurchest.svg sono ritagliati, con
+il viewBox, il forziere chiuso e quello aperto; tolti i metadati di Inkscape;
+contorno nero (#000000) portato a #3a2418.

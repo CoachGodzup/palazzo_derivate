@@ -25,13 +25,13 @@ Se modifichi architettura, struttura, comandi, workflow o perimetro descritti qu
 
 ## Struttura
 
-- `game/`: il gioco. `main.ts` (stato, navigazione fra capitoli, mappa, dialoghi, verifica), `scene.ts` (cornice delle scene a livelli e corte disegnata), `tower.ts` (torre composta da immagini), `plain.ts` (schermata semplice per i capitoli senza stanza disegnata), `verify.ts` (verifica di prova), `keyboard.ts` (tastierino matematico e scorciatoie per la tastiera di sistema), `theme.css` (temi per ora del giorno), `style.css`, `assets/` (CC0/OFL, licenze in `game/CREDITS.md`), `public/` (redirect dei vecchi indirizzi delle demo).
+- `game/`: il gioco. `main.ts` (stato, navigazione fra capitoli, mappa, dialoghi, verifica), `scene.ts` (cornice delle scene a livelli e corte disegnata), `tower.ts` (torre composta da immagini), `rooms/` (le altre sale illustrate, una per capitolo, e il cielo comune `sky.ts`; stile in `docs/design/style.md`, sezione 9), `plain.ts` (schermata semplice per i capitoli senza stanza disegnata), `preview.ts` (modalità anteprima `?anteprima` per rivedere le sale), `verify.ts` (verifica di prova), `keyboard.ts` (tastierino matematico e scorciatoie per la tastiera di sistema), `theme.css` (temi per ora del giorno), `style.css`, `assets/` (CC0/OFL, licenze in `game/CREDITS.md`), `public/` (redirect dei vecchi indirizzi delle demo).
 - `content/campaign.json`: sorgente unica dei contenuti, letta dal gioco e dal backend (capitoli, testi, meccanismi, funzioni, derivate attese, indizi).
 - `content/locales/it.json`: messaggi del backend (feedback della verifica). Le altre lingue useranno lo stesso schema con un nuovo file.
 - `server/app/`: API FastAPI (`/api/health`, `POST /api/puzzles/{id}/verify`), caricamento e controllo della campagna (`content.py`), motore simbolico (`symbolic.py`).
 - `server/tests/`: test API e matematici.
 - `tests/`: test unitari (contenuti, verifica di prova, tastiera) ed end-to-end Playwright (`tests/e2e/game.spec.ts`).
-- `docs/`: `GIOCO.md` e `docs/design/` con le decisioni di design (`frontend.md` per input e tastiera, `gameplay.md` per il feedback, `narrative.md` per storia, personaggi e regole dei testi narrativi, `style.md` per palette, stile cartoon, sfondi e meccanismi, `backend.md` per parser, verifica simbolica ed equivalenza delle risposte, `audio.md` per la musica procedurale (archiviata con la demo-1), `testing.md` per la strategia locale/CI, `teacher-sessions.md` per accesso docente e sessioni di gioco, `level-design.md` per il linguaggio visivo della demo-4 Godot).
+- `docs/`: `GIOCO.md` e `docs/design/` con le decisioni di design (`frontend.md` per input e tastiera, `gameplay.md` per il feedback, `narrative.md` per storia, personaggi e regole dei testi narrativi, `campaign.md` per ordine delle sale, ore ed esercizi di ogni capitolo, `fonti/` per i documenti di partenza (il canovaccio narrativo del 2 dicembre), `style.md` per palette, stile cartoon, sfondi e meccanismi, `backend.md` per parser, verifica simbolica ed equivalenza delle risposte, `audio.md` per musica ed effetti sonori del gioco, `testing.md` per la strategia locale/CI, `teacher-sessions.md` per accesso docente e sessioni di gioco, `level-design.md` per il linguaggio visivo della demo-4 Godot).
 - `demo-4/`: prototipo 3D Godot congelato, non pubblicato.
 - `.github/workflows/ci.yml`: suite completa (lint, build, API, unit, E2E desktop + portrait) su push e pull request; `deploy-pages.yml` pubblica `dist/` su GitHub Pages.
 - `Makefile`: `make` avvia gioco e backend e apre il browser, `make statico` solo il gioco con la verifica di prova, `make stop` spegne.
@@ -46,6 +46,8 @@ Se modifichi architettura, struttura, comandi, workflow o perimetro descritti qu
   - `database.md`: guardiano del perimetro senza DB; supporto a un futuro Supabase di test;
   - `level-designer.md`: level design della demo-4 Godot 3D (futuro sviluppo, non perimetro corrente).
   - `release.md`: release manager — verifica completa, deploy su GitHub Pages, tag semver e GitHub Release con controllo finale delle URL online.
+
+Per Claude Code: `.claude/agents/asset-scout.md` (modello Opus) cerca e verifica gli asset CC0 di una sala e consegna un brief; `.claude/agents/room-builder.md` (modello Sonnet) costruisce la sala in `game/rooms/` da quel brief, con verifica visiva desktop e verticale.
 
 MCP in `opencode.json`: `playwright` e `chrome-devtools` per il browser, `context7` per le documentazioni, `github` per repository e avvisi di sicurezza, `godot` per avviare/eseguire il progetto demo-4 e leggerne l'output, `release` per creare release GitHub (usa il token di `gh`). Il server `supabase` è predisposto in sola lettura ma disabilitato finché non esiste un progetto di test (`project_ref`).
 

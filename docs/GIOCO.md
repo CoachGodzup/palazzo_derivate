@@ -20,7 +20,7 @@ Flusso di una stanza: benvenuto con il racconto di Sherazade → osservazione �
 | #   | Capitolo                                | Ora              | Scena              | Indirizzo              |
 | --- | --------------------------------------- | ---------------- | ------------------ | ---------------------- |
 | 0   | La Corte delle Meridiane                | Alba             | illustrata         | `?stanza=corte`        |
-| 1   | Il cortile delle fontane                | Mattina          | schermata semplice | `?stanza=fontane`      |
+| 1   | Il cortile delle fontane                | Mattina          | illustrata         | `?stanza=fontane`      |
 | 2   | La torre degli ingranaggi               | Mezzogiorno      | illustrata         | `?stanza=torre`        |
 | 3   | La sala del tesoro dei quaranta ladroni | Primo pomeriggio | schermata semplice | `?stanza=tesoro`       |
 | 4   | Il bazar degli alchimisti               | Tramonto         | schermata semplice | `?stanza=bazar`        |
@@ -33,6 +33,7 @@ Navigazione:
 - senza `?stanza=` il gioco riprende dal primo capitolo non completato;
 - la **mappa del palazzo** (pulsante ⌂ nell'HUD) mostra gli otto capitoli: completati (★), corrente, aperti (link) e chiusi (🔒);
 - con `?stanza=` si apre un capitolo anche se è chiuso: è una scorciatoia di revisione, finché il pannello docente non deciderà quali capitoli aprire;
+- con `?anteprima` (modulo `game/preview.ts`) la scheda entra in modalità anteprima finché non si esce dalla barra o si apre `?anteprima=0`: una barra porta al capitolo precedente o successivo (anche con `[` e `]`), elenca tutti i capitoli, accende o spegne l'intera scena senza salvare progressi (anche con `L`), salta il benvenuto e apre ogni capitolo dalla mappa;
 - il riepilogo di completamento propone il capitolo successivo (`copy.next`); l'ultimo capitolo non ne ha.
 
 ## Scene
@@ -48,7 +49,8 @@ Navigazione:
 - **Benvenuto compatto**, pensato per uno smartphone senza scorrere: titolo, racconto di Sherazade, i tre passi (Scegli · Deriva · Risveglia) su una riga, la regola d'uscita della stanza (`copy.welcomeCopy`) e il pulsante d'ingresso.
 - Dialogo dell'enigma con MathLive: funzione in un `<math-field>` in sola lettura, risposta libera, tastierino matematico o tastiera del dispositivo con scorciatoie, a scelta del giocatore (`keyboard.ts`), tre indizi progressivi.
 - Riepilogo di completamento: outro di Sherazade, punteggio `/ 400`, tentativi, indizi, tempo attivo; pulsante verso il capitolo successivo, «Ammira…» e «Ricomincia la stanza».
-- Il taccuino delle regole dice quale verifica è attiva.
+- Il taccuino delle regole dice quale verifica è attiva e contiene le scelte dei suoni.
+- **Suoni** (`audio.ts`, `docs/design/audio.md`): effetti di Kenney per enigma, indizi, errori, riattivazione e completamento; ambiente che passa da «spento» ad «acceso» quando la stanza si riaccende; musica per capitolo se c'è il file in `assets/audio/music/`. Il pulsante ♪ dell'HUD spegne tutto; nel taccuino musica, ambiente ed effetti si scelgono separatamente.
 
 ## Verifica delle risposte
 
@@ -86,7 +88,7 @@ Il workflow `deploy-pages.yml` pubblica `dist/` su GitHub Pages a ogni push su `
 
 ## Fuori scope per ora
 
-Pannello docente e sessioni (prossimo passo), backend ospitato online, meccanismi segreti, illustrazione dei sei capitoli in schermata semplice, pagine del quaderno cliccabili, clessidra nell'HUD, voce di Sherazade negli indizi, audio, account e classi, versione 3D.
+Pannello docente e sessioni (prossimo passo), backend ospitato online, meccanismi segreti, illustrazione dei sei capitoli in schermata semplice, pagine del quaderno cliccabili, clessidra nell'HUD, voce di Sherazade negli indizi, account e classi, versione 3D.
 
 ## Revisione
 

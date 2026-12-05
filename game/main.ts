@@ -5,9 +5,18 @@ import "./style.css";
 import "mathlive";
 import type { MathfieldElement } from "mathlive";
 import campaign from "../content/campaign.json";
+import { ambientFor, gameAudio, musicFor } from "./audio";
 import { mountKeyboard } from "./keyboard";
 import { plainScene } from "./plain";
+import { initPreview, isPreview } from "./preview";
+import { prologueRequested, showPrologue } from "./prologue";
 import { COURT, frameScene, mountScene, type MechanismKind, type SceneDefinition } from "./scene";
+import { BAZAAR } from "./rooms/bazaar";
+import { FOUNTAINS } from "./rooms/fountains";
+import { MIRRORS } from "./rooms/mirrors";
+import { OBSERVATORY } from "./rooms/observatory";
+import { TIME } from "./rooms/time";
+import { TREASURE } from "./rooms/treasure";
 import { TOWER } from "./tower";
 import { verifyDerivative, type VerificationStatus } from "./verify";
 
@@ -54,7 +63,7 @@ interface Room {
   name: string;
   hour: string;
   theme: string;
-  /** `court`, `tower` oppure `plain` per la schermata semplice. */
+  /** Chiave di `SCENES` (`court`, `tower`, …) oppure `plain` per la schermata semplice. */
   scene: string;
   intro: string;
   outro: string;
@@ -83,7 +92,16 @@ interface DemoState {
   mechanisms: Record<string, MechanismProgress>;
 }
 
-const SCENES: Record<string, SceneDefinition> = { court: COURT, tower: TOWER };
+const SCENES: Record<string, SceneDefinition> = {
+  court: COURT,
+  fountains: FOUNTAINS,
+  tower: TOWER,
+  treasure: TREASURE,
+  bazaar: BAZAAR,
+  observatory: OBSERVATORY,
+  mirrors: MIRRORS,
+  time: TIME,
+};
 
 const data = campaign as Campaign;
 
@@ -369,7 +387,10 @@ function openPuzzle(mechanism: Mechanism): void {
   feedback.className = "feedback";
   renderHints(mechanism, progress);
 
-  if (!dialog.open) dialog.showModal();
+  if (!dialog.open) {
+    gameAudio.play("open");
+    dialog.showModal();
+  }
   if (progress.solved) {
     showFeedback({
       status: "correct",
@@ -407,6 +428,7 @@ function revealHint(): void {
   if (progress.solved || progress.hintsUsed >= mechanism.hints.length) return;
   progress.hintsUsed += 1;
   save();
+  gameAudio.play("hint");
   renderHints(mechanism, progress);
 }
 
@@ -454,6 +476,7 @@ function resetAnswerState(): void {
 }
 
 function playError(): void {
+  gameAudio.play("wrong");
   const row = element("answer-row");
   row.classList.remove("is-correct", "is-error", "is-shaking");
   void row.offsetWidth;
@@ -488,6 +511,7 @@ function completeRoomIfDone(): void {
   renderPanel();
   // Il lampo di luce parte alla chiusura della modale dell'enigma; il
   // riepilogo compare dopo che la scena ha iniziato ad animarsi.
+  window.setTimeout(() => gameAudio.setAmbient("acceso"), 1500);
   window.setTimeout(showCompletion, 3200);
 }
 
@@ -497,7 +521,10 @@ function showCompletion(): void {
   element("final-hints").textContent = String(totalHints());
   element("final-time").textContent = formatTime(totalActiveMs());
   const dialog = element<HTMLDialogElement>("completion-dialog");
-  if (!dialog.open) dialog.showModal();
+  if (!dialog.open) {
+    gameAudio.play("complete");
+    dialog.showModal();
+  }
   element<HTMLButtonElement>(nextRoom ? "next-room" : "close-completion").focus();
 }
 
@@ -574,7 +601,10 @@ async function submitAnswer(): Promise<void> {
     element<HTMLButtonElement>("submit-answer").disabled = true;
     setSubmitLabel("Completato", "✓");
     element("answer-row").classList.add("is-correct");
-    const unlocked = exitWasLocked && !isLocked(exit) ? ` ${room.copy.exitUnlocked}` : "";
+    const exitUnlocked = exitWasLocked && !isLocked(exit);
+    const unlocked = exitUnlocked ? ` ${room.copy.exitUnlocked}` : "";
+    gameAudio.play("solved");
+    if (exitUnlocked) window.setTimeout(() => gameAudio.play("unlock"), 1200);
     showToast(`«${mechanism.name}» si è riattivato. +${score} punti.${unlocked}`, "✓", true);
     render();
     completeRoomIfDone();
@@ -609,6 +639,7 @@ function resetRoom(): void {
   element<HTMLDialogElement>("confirm-dialog").close();
   render();
   renderScene();
+  gameAudio.setAmbient("spento");
   showToast(room.copy.resetToast, "↻");
   showWelcome(true);
 }
@@ -634,9 +665,11 @@ function bind(): void {
   element("enter-button").addEventListener("click", () => {
     sessionStorage.setItem(ENTERED_KEY, "1");
     element<HTMLDialogElement>("welcome-dialog").close();
+    gameAudio.play("page");
   });
   element("help-button").addEventListener("click", () => {
     const rules = element<HTMLDialogElement>("rules-dialog");
+    gameAudio.play("page");
     if (!rules.open) rules.showModal();
     element<HTMLButtonElement>("close-rules").focus();
   });
@@ -646,13 +679,17 @@ function bind(): void {
   element("map-button").addEventListener("click", () => {
     renderMap();
     const map = element<HTMLDialogElement>("map-dialog");
+    gameAudio.play("page");
     if (!map.open) map.showModal();
     element<HTMLButtonElement>("close-map").focus();
   });
   element("close-map").addEventListener("click", () => {
     element<HTMLDialogElement>("map-dialog").close();
   });
-  element("close-puzzle").addEventListener("click", () => dialog.close());
+  element("close-puzzle").addEventListener("click", () => {
+    gameAudio.play("close");
+    dialog.close();
+  });
   element("hint-button").addEventListener("click", revealHint);
   element("answer-form").addEventListener("submit", (event) => {
     event.preventDefault();
@@ -669,6 +706,7 @@ function bind(): void {
     (event) => {
       if (event.key !== "Escape" || !dialog.open) return;
       event.preventDefault();
+      gameAudio.play("close");
       dialog.close();
     },
     true,
@@ -683,6 +721,7 @@ function bind(): void {
   });
 
   element("reset-button").addEventListener("click", () => {
+    gameAudio.play("click");
     if (solvedCount() === 0) {
       resetRoom();
       return;
@@ -703,6 +742,74 @@ function bind(): void {
     element<HTMLDialogElement>("completion-dialog").close();
     resetRoom();
   });
+}
+
+/**
+ * Suoni: il pulsante ♪ dell'HUD spegne e riaccende tutto; nel taccuino musica,
+ * ambiente ed effetti si scelgono separatamente. L'audio si sblocca al primo
+ * gesto. L'ambiente segue la stanza: un loop finché è spenta, un altro quando
+ * è riaccesa.
+ */
+function bindAudio(): void {
+  gameAudio.setTrack(musicFor(room.slug, room.theme));
+  gameAudio.setAmbientTracks({
+    spento: ambientFor(room.slug, room.theme, "spento"),
+    acceso: ambientFor(room.slug, room.theme, "acceso"),
+  });
+  gameAudio.setAmbient(isRoomComplete() ? "acceso" : "spento");
+  const unlock = (): void => {
+    void gameAudio.unlock().then(() => gameAudio.preload());
+  };
+  document.addEventListener("pointerdown", unlock, { capture: true, passive: true });
+  document.addEventListener("keydown", unlock, { capture: true });
+  // Clic sui pulsanti grandi (entra, verifica, prosegui, conferme) e sulla scelta della tastiera.
+  document.addEventListener("click", (event) => {
+    const target = event.target instanceof Element ? event.target : null;
+    const cta = target?.closest<HTMLButtonElement>(
+      ".primary-button, .secondary-button, .danger-button, .keyboard-switch button",
+    );
+    if (cta && !cta.disabled) gameAudio.play("click");
+  });
+  document.addEventListener("visibilitychange", () => {
+    gameAudio.setHidden(document.visibilityState === "hidden");
+  });
+
+  const button = element<HTMLButtonElement>("audio-button");
+  const boxes = {
+    music: element<HTMLInputElement>("audio-music"),
+    ambient: element<HTMLInputElement>("audio-ambient"),
+    sfx: element<HTMLInputElement>("audio-sfx"),
+  };
+  const channels = Object.keys(boxes) as (keyof typeof boxes)[];
+  const sync = (): void => {
+    const on = gameAudio.isOn("master") && channels.some((channel) => gameAudio.isOn(channel));
+    const label = on ? "Suoni attivi: spegni" : "Suoni spenti: accendi";
+    button.setAttribute("aria-pressed", String(on));
+    button.setAttribute("aria-label", label);
+    button.title = label;
+    for (const channel of channels) {
+      boxes[channel].checked = gameAudio.isOn("master") && gameAudio.isOn(channel);
+    }
+  };
+  gameAudio.onChange(sync);
+  sync();
+  button.addEventListener("click", () => {
+    const on = button.getAttribute("aria-pressed") === "true";
+    gameAudio.set("master", !on);
+    if (!on) gameAudio.play("click");
+  });
+  for (const channel of channels) {
+    boxes[channel].addEventListener("change", () => {
+      const checked = boxes[channel].checked;
+      // Dal taccuino si può riaccendere un canale anche con l'audio generale spento.
+      if (checked && !gameAudio.isOn("master")) {
+        for (const other of channels) gameAudio.set(other, other === channel);
+        gameAudio.set("master", true);
+      } else {
+        gameAudio.set(channel, checked);
+      }
+    });
+  }
 }
 
 function goToRoom(slug: string): void {
@@ -726,7 +833,8 @@ function renderMap(): void {
     mark.className = "map-mark";
     mark.setAttribute("aria-hidden", "true");
     mark.textContent = complete ? "★" : current ? "●" : open ? "›" : "🔒";
-    if (open && !current) {
+    // In anteprima ogni capitolo si può aprire dalla mappa.
+    if ((open || isPreview) && !current) {
       const link = document.createElement("a");
       link.href = `?stanza=${target.slug}`;
       link.append(mark, document.createTextNode(label), hour);
@@ -767,6 +875,17 @@ function applyRoomCopy(): void {
     // Con una stanza successiva il passaggio è l'azione principale.
     element("close-completion").className = "text-button";
   }
+
+  // Mentre si ammira la stanza completata, in basso resta il passaggio alla
+  // successiva; nell'ultimo capitolo riapre il riepilogo.
+  element("room-next-label").textContent = nextRoom
+    ? (copy.next ?? `Prosegui: ${nextRoom.name}`)
+    : "Rivedi il riepilogo";
+  element("room-next-button").addEventListener("click", () => {
+    gameAudio.play("click");
+    if (nextRoom) goToRoom(nextRoom.slug);
+    else showCompletion();
+  });
 }
 
 function start(): void {
@@ -774,12 +893,16 @@ function start(): void {
   applyRoomCopy();
   mountScene(element("scene"), scene);
   bind();
+  bindAudio();
   render();
   renderScene();
   const observer = new ResizeObserver(frame);
   for (const id of ["room-stage", "hud", "device-row"]) observer.observe(element(id));
   frame();
-  showWelcome();
+  // Con `?prologo` il racconto di Sherazade precede il benvenuto della stanza.
+  if (prologueRequested()) showPrologue(() => showWelcome(true));
+  else showWelcome();
+  initPreview(data.rooms, room.slug);
   void backendAvailable.then((available) => {
     element("verify-mode").textContent = available
       ? "La verifica usa il motore simbolico SymPy: accetta ogni forma equivalente, anche non semplificata."
