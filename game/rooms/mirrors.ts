@@ -1,33 +1,36 @@
 /**
- * Il palazzo degli specchi (capitolo 6, notte fonda).
+ * La galleria degli specchi (capitolo 4, tramonto).
  *
- * Una loggia notturna sotto `sky("notte-fonda")`: archi a ferro di cavallo su
- * colonne, e in ogni arcata uno specchio in cornice d'ottone che da acceso
- * riflette la luna (si accendono tutti insieme a stanza completata, insieme al
- * grande alone della luna nel cielo). Una fascia di specchietti (l'āyina-kārī)
- * corre sotto il cornicione. I quattro meccanismi sono:
+ * Una loggia al tramonto sotto `sky("tramonto")`: archi a ferro di cavallo su
+ * colonne, e in ogni arcata uno specchio in cornice d'ottone. Spenti, gli
+ * specchi sono lastre color prugna, vuote; a stanza completata riflettono tutti
+ * il sole basso (si accendono insieme alle stelle e alla falce di luna che il
+ * cielo mostra a quell'ora). Una fascia di specchietti (l'āyina-kārī) corre
+ * sotto il cornicione. I quattro meccanismi sono:
  *
  * - `facets`: uno specchio a cinque facce, come un paravento. Spento le facce
- *   sono scure e vuote; acceso la luna compare in tutte, una dopo l'altra, e
+ *   sono scure e vuote; acceso il sole compare in tutte, una dopo l'altra, e
  *   nella faccia centrale c'è un riflesso più piccolo dentro il riflesso (la
- *   funzione dentro la funzione: `(3x² + 1)⁵`); un lampo passa sulle facce;
- * - `shattered`: uno specchio incrinato che mostra solo metà luna, con le
- *   schegge a terra; acceso le schegge risalgono, la lastra torna intera e la
- *   luna appare tutta;
- * - `twin` (il riflesso doppio; disegno provvisorio della vecchia galleria dei suoni): una galleria di canne di vetro appese a un telaio. Spenta pende
- *   muta; accesa le canne oscillano con fasi diverse, da ognuna partono anelli
- *   d'onda e salgono note;
+ *   funzione dentro la funzione: `((x - 1)/(x + 1))⁵`); un lampo passa sulle
+ *   facce;
+ * - `shattered`: uno specchio incrinato che mostra solo mezzo sole, con le
+ *   schegge a terra; acceso le schegge risalgono, la lastra torna intera e il
+ *   sole appare tutto;
+ * - `twin` (il riflesso doppio, prodotto con una catena dentro): due specchi
+ *   affacciati e legati da una catenella, ognuno con un riflesso più piccolo
+ *   dentro il riflesso. Spenti i due riflessi sono fermi e scuri; accesi si
+ *   riempiono di sole e oscillano insieme, a tempo, mentre la catena pulsa;
  * - `echoes` (l'uscita): il portale con davanti le ante. Spento ha le ante
  *   chiuse e un solo specchio buio sopra; acceso le ante si aprono e dentro
  *   compaiono cornici annidate sempre più piccole (gli echi) che portano al
  *   viola della Camera del Tempo, mentre un anello si espande.
  *
- * Scenario (muro, colonne, portale e ante) da `assets/tower/arch/`, scurito
- * verso l'indaco con un filtro (`feColorMatrix`) senza copiare i file. Il vetro
- * viene da Physics Assets di Kenney (`assets/mirrors/`), le cornici sono
- * ricolorate in ottone. Si disegnano in codice solo i raccordi: i fondi indaco
- * degli specchi, il telaio delle canne, la plinto d'ottone e il tunnel
- * viola dietro le ante. Crediti in `CREDITS.md`.
+ * Scenario (muro, colonne, portale e ante) da `assets/tower/arch/`, virato al
+ * rosa del tramonto con un filtro (`feColorMatrix`) senza copiare i file. Il
+ * vetro viene da Physics Assets di Kenney (`assets/mirrors/`), le cornici sono
+ * ricolorate in ottone. Si disegnano in codice solo i raccordi: i fondi prugna
+ * e i bagliori dei vetri, la plinto d'ottone e il tunnel viola dietro le
+ * ante. Crediti in `CREDITS.md`.
  */
 import "./mirrors.css";
 import type { SceneDefinition } from "../scene";
@@ -39,21 +42,19 @@ import facetPane from "../assets/mirrors/facets_pane.svg";
 import glintStar from "../assets/mirrors/glint_star8.png";
 import iconEchoes from "../assets/mirrors/icon_echoes.svg";
 import iconFacets from "../assets/mirrors/icon_facets.svg";
+import iconTwin from "../assets/mirrors/icon_twin.svg";
 import lightStreak from "../assets/mirrors/light_streak.png";
 import mirrorFrame from "../assets/mirrors/mirror_frame_wall.svg";
 import mosaicBlue from "../assets/mirrors/mosaic_diamond_blue.png";
 import mosaicOctagon from "../assets/mirrors/mosaic_octagon.png";
 import mosaicStar from "../assets/mirrors/mosaic_star4.png";
-import note from "../assets/mirrors/note.png";
 import paneCracked from "../assets/mirrors/shattered_pane_cracked.svg";
 import paneWhole from "../assets/mirrors/shattered_pane_whole.svg";
 import shardA from "../assets/mirrors/shattered_shard_a.svg";
 import shardB from "../assets/mirrors/shattered_shard_b.svg";
 import shardC from "../assets/mirrors/shattered_shard_c.svg";
-import chain from "../assets/mirrors/sounds_chain.svg";
-import chimeBar from "../assets/mirrors/sounds_chime_bar.svg";
-import waveRing from "../assets/mirrors/wave_ring.png";
-import moonFull from "../assets/sky/moonFull.png";
+import twinChain from "../assets/mirrors/twin_chain.svg";
+import sunOrange from "../assets/sky/sun-orange.png";
 import column from "../assets/tower/arch/column.png";
 import dado from "../assets/tower/arch/dado.png";
 import doorLeft from "../assets/tower/arch/door-left.png";
@@ -69,17 +70,18 @@ const FLOOR = 522;
 /** Cima del muro basso: da qui in su la loggia è aperta sul cielo. */
 const WALL_TOP = 412;
 const INK = "#3a2418";
-const INDIGO = "#2a2550";
-const DEEP = "#1a1640";
+/** Vetro spento: prugna del tramonto, più scura nel fondo dei riflessi. */
+const PLUM = "#4a2a68";
+const DEEP = "#2f1a4a";
 const BRASS = "#d6a64f";
 
 /**
- * Scurisce verso l'indaco ciò che è dello scenario della torre (moltiplica i
+ * Vira al rosa del tramonto ciò che è dello scenario della torre (moltiplica i
  * canali): evita di copiare i file. Il filtro sta nello sfondo e nel livello
  * dell'uscita, ognuno con il proprio id.
  */
-const nightFilter = (id: string): string =>
-  `<defs><filter id="${id}" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.52 0 0 0 0  0 0.48 0 0 0  0 0 0.8 0 0  0 0 0 1 0"/></filter></defs>`;
+const duskFilter = (id: string): string =>
+  `<defs><filter id="${id}" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.86 0 0 0 0  0 0.6 0 0 0  0 0 0.72 0 0  0 0 0 1 0"/></filter></defs>`;
 
 const image = (
   href: string,
@@ -90,7 +92,7 @@ const image = (
   extra = "",
 ): string =>
   `<image href="${href}" x="${x}" y="${y}" width="${width}" height="${height}" preserveAspectRatio="none"${extra}/>`;
-const night = (id: string): string => ` filter="url(#${id})"`;
+const dusk = (id: string): string => ` filter="url(#${id})"`;
 const group = (className: string, content: string, extra = ""): string =>
   `<g class="${className}"${extra}>${content}</g>`;
 const at = (x: number, y: number, content: string): string =>
@@ -109,11 +111,19 @@ function tiled(
   w: number,
   h: number,
   height = h,
-  filter = "mi-night",
+  filter = "mi-dusk",
 ): string {
   return (
-    `<defs><pattern id="${id}" x="0" y="${y}" width="${w}" height="${h}" patternUnits="userSpaceOnUse">${image(href, 0, 0, w + 0.5, h + 0.5, night(filter))}</pattern></defs>` +
+    `<defs><pattern id="${id}" x="0" y="${y}" width="${w}" height="${h}" patternUnits="userSpaceOnUse">${image(href, 0, 0, w + 0.5, h + 0.5, dusk(filter))}</pattern></defs>` +
     rect(-1300, y, 3900, height, `url(#${id})`)
+  );
+}
+
+/** Vetro acceso: il cielo del tramonto riflesso, dal viola all'oro in basso. */
+function warmGlass(id: string, x: number, y: number, w: number, h: number): string {
+  return (
+    `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a3b8c"/><stop offset="0.5" stop-color="#e0668a"/><stop offset="0.82" stop-color="#ff9a52"/><stop offset="1" stop-color="#ffd27a"/></linearGradient></defs>` +
+    rect(x, y, w, h, `url(#${id})`)
   );
 }
 
@@ -122,26 +132,27 @@ const sparkle = (x: number, y: number, size = 34): string =>
 
 /* --- Sfondo: cielo, loggia con specchi, muro basso, pavimento ------------- */
 
-/** Specchio nell'arcata: fondo indaco, luna riflessa a stanza completata. */
+/** Specchio nell'arcata: vetro prugna; a stanza completata riflette il sole basso. */
 function wallMirror(c: number, i: number): string {
   const W = 107;
   const H = 168;
   const x = c - W / 2;
   const y = 244;
   const inner = { x: x + 6, y: y + 6, w: W - 12, h: H - 12 };
-  // La luna si sposta un poco da uno specchio all'altro, come vista di scorcio.
+  // Il sole si sposta un poco da uno specchio all'altro, come visto di scorcio.
   const shift = ((i * 37) % 31) - 15;
-  const moon = clip(
+  const sun = clip(
     inner.x,
     inner.y,
     inner.w,
     inner.h,
-    image(moonFull, inner.w / 2 - 30 + shift * 0.5, 34 + ((i * 17) % 23), 60) +
+    warmGlass(`mi-wall-glass-${i}`, 0, 0, inner.w, inner.h) +
+      image(sunOrange, inner.w / 2 - 28 + shift * 0.5, inner.h - 74 - ((i * 17) % 19), 56) +
       image(glintStar, inner.w - 36, 16, 22, 22, ' opacity="0.9"'),
   );
   return (
-    rect(inner.x, inner.y, inner.w, inner.h, INDIGO) +
-    group("when-on", moon) +
+    rect(inner.x, inner.y, inner.w, inner.h, PLUM) +
+    group("when-on", sun) +
     image(mirrorFrame, x, y, W, H)
   );
 }
@@ -172,14 +183,14 @@ function arcade(): string {
     )
     .join("");
   const columns = piers
-    .map((p) => image(column, p - PIER / 2, 208, PIER, WALL_TOP + 4 - 208, night("mi-night")))
+    .map((p) => image(column, p - PIER / 2, 208, PIER, WALL_TOP + 4 - 208, dusk("mi-dusk")))
     .join("");
   const mirrors = bays.map((c, i) => wallMirror(c, i)).join("");
   // Cornicione: fascia di specchietti (diamanti azzurri, ottagoni e stelle).
   const T = 34;
   const mosaic =
     `<defs><pattern id="mi-mosaic" x="0" y="0" width="${T * 4}" height="38" patternUnits="userSpaceOnUse">` +
-    rect(0, 0, T * 4 + 1, 38, INDIGO) +
+    rect(0, 0, T * 4 + 1, 38, PLUM) +
     [mosaicOctagon, mosaicBlue, mosaicStar, mosaicBlue]
       .map((href, k) => image(href, k * T + 0.5, 2, T - 1, T - 1))
       .join("") +
@@ -192,13 +203,13 @@ function arcade(): string {
 
 function background(): string {
   return [
-    sky("notte-fonda"),
-    nightFilter("mi-night"),
+    sky("tramonto"),
+    duskFilter("mi-dusk"),
     arcade(),
     // Muro basso con dado di maiolica e coronamento di sabbia.
     tiled("mi-low-wall", wall, WALL_TOP, 240, 336, FLOOR - WALL_TOP),
     tiled("mi-dado", dado, FLOOR - 64, 178, 64),
-    `<defs><pattern id="mi-coping" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">${image(rimMiddle, 0, 0, 40.5, 40, night("mi-night"))}</pattern></defs>` +
+    `<defs><pattern id="mi-coping" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">${image(rimMiddle, 0, 0, 40.5, 40, dusk("mi-dusk"))}</pattern></defs>` +
       rect(-1300, WALL_TOP - 20, 3900, 40, "url(#mi-coping)"),
     tiled("mi-floor", floorCenter, FLOOR + 63, 64, 64, 1100),
     tiled("mi-ledge", floorTop, FLOOR, 64, 64),
@@ -232,13 +243,13 @@ function facets(): string {
     const iw = w - 14;
     const ih = h - 14;
     const delay = (rank[i] ?? 0) * 0.28;
-    // Riflesso: la luna; nella centrale anche una lastra piccola con la sua luna.
-    let reflection = image(moonFull, iw / 2 - 22, 22, 44);
+    // Riflesso: il sole basso; nella centrale anche una lastra piccola con il suo sole.
+    let reflection = image(sunOrange, iw / 2 - 22, ih - 78, 44);
     if (i === 2) {
       reflection =
-        image(moonFull, iw / 2 - 24, 20, 48) +
-        rect(iw / 2 - 16, ih - 74, 32, 58, INDIGO) +
-        image(moonFull, iw / 2 - 9, ih - 58, 18) +
+        image(sunOrange, iw / 2 - 24, 24, 48) +
+        rect(iw / 2 - 16, ih - 74, 32, 58, "#ff9a52") +
+        image(sunOrange, iw / 2 - 9, ih - 58, 18) +
         image(facetPane, iw / 2 - 19, ih - 80, 38, 70);
     }
     const inside = clip(
@@ -246,7 +257,9 @@ function facets(): string {
       y + 7,
       iw,
       ih,
-      rect(0, 0, iw, ih, DEEP) + group("mi-moon", reflection, ` style="--d:${delay + 0.35}s"`),
+      rect(0, 0, iw, ih, DEEP) +
+        group("when-on", warmGlass(`mi-facet-glass-${i}`, 0, 0, iw, ih)) +
+        group("mi-sun", reflection, ` style="--d:${delay + 0.35}s"`),
     );
     return group(
       "mi-pane bounce",
@@ -284,8 +297,8 @@ function facets(): string {
 
 /**
  * Lo specchio infranto: una lastra in cornice d'ottone su uno zoccolo. Spenta è
- * incrinata e riflette mezza luna, con le schegge a terra; accesa le schegge
- * risalgono, la lastra è intera e la luna appare tutta.
+ * incrinata e riflette mezzo sole, con le schegge a terra; accesa le schegge
+ * risalgono, la lastra è intera e il sole appare tutto.
  */
 function shattered(): string {
   const W = 118;
@@ -294,8 +307,8 @@ function shattered(): string {
   const y = -13 - H;
   const iw = W - 14;
   const ih = H - 16;
-  const moonX = iw / 2 - 32;
-  const moonY = 46;
+  const sunX = iw / 2 - 32;
+  const sunY = 46;
   const halfClip = `<defs><clipPath id="mi-half"><rect x="0" y="0" width="${iw / 2}" height="${ih}"/></clipPath></defs>`;
   const inside = clip(
     x + 7,
@@ -303,8 +316,11 @@ function shattered(): string {
     iw,
     ih,
     rect(0, 0, iw, ih, DEEP) +
-      `<g clip-path="url(#mi-half)">${image(moonFull, moonX, moonY, 64)}</g>` +
-      group("mi-moon-full", image(moonFull, moonX, moonY, 64)) +
+      `<g clip-path="url(#mi-half)">${image(sunOrange, sunX, sunY, 64)}</g>` +
+      group(
+        "mi-sun-full",
+        warmGlass("mi-shattered-glass", 0, 0, iw, ih) + image(sunOrange, sunX, sunY, 64),
+      ) +
       group("mi-glint", image(glintStar, iw - 44, 22, 30)),
   );
   // Le schegge: posizione a terra e punto verso cui risalgono (verso la lastra).
@@ -340,69 +356,58 @@ function shattered(): string {
   );
 }
 
-/** Colori delle canne: dietro il vetro, che è semitrasparente. */
-const CHIME_TINTS = ["#46b8b0", "#f0b84a", "#e8809e", "#8f78e0", "#5cc0ea"];
-
 /**
- * La galleria dei suoni: un telaio d'ottone con cinque canne di vetro appese
- * con catenelle, sempre più lunghe. Origine al centro del piede.
+ * Il riflesso doppio: due specchi affacciati su uno zoccolo, legati da una
+ * catenella; in ognuno un riflesso più piccolo dentro il riflesso (il prodotto
+ * di x per una radice che contiene un polinomio). Origine al centro del piede.
  */
 function twin(): string {
-  const RAIL = -176;
-  const spacing = 46;
-  const lengths = [72, 86, 100, 114, 128];
-  const swing = (i: number): string => {
-    const x = (i - 2) * spacing;
-    const len = lengths[i] ?? 100;
-    const w = 36;
-    const top = 28;
-    const inner = { x: -w / 2 + 4, y: top + 4, w: w - 8, h: len - 8 };
-    const amplitude = 2.5 + i * 1.5;
-    const body =
-      rect(inner.x, inner.y, inner.w, inner.h, INDIGO, ' class="when-off"') +
-      rect(inner.x, inner.y, inner.w, inner.h, CHIME_TINTS[i] ?? "#46b8b0", ' class="when-on"') +
-      image(chimeBar, -w / 2, top, w, len) +
-      image(chain, -8, 0, 16, 36);
-    return at(
-      x,
-      RAIL + 6,
-      group(
-        "mi-swing",
-        body,
-        ` style="--a:${amplitude}deg;--d:${-i * 0.7}s;--t:${2.8 + i * 0.25}s"`,
-      ),
+  const W = 108;
+  const H = 172;
+  const cx = 70;
+  const y = -13 - H;
+  const iw = W - 14;
+  const ih = H - 14;
+  const mirror = (side: -1 | 1): string => {
+    const x = side * cx - W / 2;
+    const id = side < 0 ? "l" : "r";
+    // Riflesso e riflesso nel riflesso: si muovono insieme (stessa fase).
+    const reflection =
+      image(sunOrange, iw / 2 - 26, ih - 62, 52) +
+      rect(iw / 2 - 22, 22, 44, 70, "#e0668a") +
+      image(sunOrange, iw / 2 - 11, 52, 22) +
+      image(echoFrame, iw / 2 - 28, 12, 56, 88);
+    const inside = clip(
+      x + 7,
+      y + 7,
+      iw,
+      ih,
+      rect(0, 0, iw, ih, DEEP) +
+        // Spento: la sagoma scura del riflesso e la cornice interna, ferme.
+        group(
+          "when-off",
+          rect(iw / 2 - 22, 22, 44, 70, PLUM) +
+            `<circle cx="${iw / 2}" cy="${ih - 36}" r="24" fill="${PLUM}"/>` +
+            image(echoFrame, iw / 2 - 28, 12, 56, 88),
+        ) +
+        group("when-on", warmGlass(`mi-twin-glass-${id}`, 0, 0, iw, ih)) +
+        group("when-on", group("mi-sway", reflection)),
     );
+    return inside + image(mirrorFrame, x, y, W, H);
   };
-  const ringsMarkup = [0, 2, 4]
-    .map((i) =>
-      at(
-        (i - 2) * spacing,
-        -34,
-        `<g class="mi-ring" style="--d:${i * 0.45}s">${image(waveRing, -50, -50, 100, 100, ' opacity="0.9"')}</g>`,
-      ),
-    )
-    .join("");
-  const notes = [
-    [-70, -200, 0],
-    [8, -214, 1.1],
-    [74, -196, 2.2],
-  ]
-    .map(([nx = 0, ny = 0, d = 0]) =>
-      at(nx, ny, `<g class="mi-note" style="--d:${d}s">${image(note, -22, -22, 44)}</g>`),
-    )
-    .join("");
-  const post = (px: number): string =>
-    `<rect x="${px - 7}" y="${RAIL}" width="14" height="${-RAIL}" rx="5" fill="${BRASS}" stroke="${INK}" stroke-width="4"/>` +
-    `<circle cx="${px}" cy="${RAIL - 3}" r="9" fill="#f2d48a" stroke="${INK}" stroke-width="4"/>`;
-  const px = 124;
+  const link = at(
+    0,
+    -96,
+    group("mi-link", `<g transform="rotate(90)">${image(twinChain, -9, -22, 18, 44)}</g>`),
+  );
   return (
     `<ellipse cx="0" cy="-2" rx="150" ry="9" fill="${INK}" opacity="0.22"/>` +
-    plinth(px + 20) +
-    post(-px) +
-    post(px) +
-    `<rect x="${-px}" y="${RAIL - 2}" width="${px * 2}" height="14" rx="6" fill="${BRASS}" stroke="${INK}" stroke-width="4"/>` +
-    [0, 1, 2, 3, 4].map(swing).join("") +
-    group("when-on", ringsMarkup + notes)
+    plinth(148) +
+    group("bounce", mirror(-1) + mirror(1) + link) +
+    group(
+      "when-on sparkles",
+      sparkle(-130, -190, 34) + sparkle(132, -150, 28) + sparkle(0, -210, 24),
+    )
   );
 }
 
@@ -430,7 +435,7 @@ function echoes(): string {
           door.y,
           door.half,
           door.height,
-          night("mi-night-x"),
+          dusk("mi-dusk-x"),
         ),
       ),
     );
@@ -472,8 +477,8 @@ function echoes(): string {
     at(0, door.y + 105, rect(-44, -70, 88, 140, "#1a1640") + image(echoFrame, -50, -78, 100, 157)),
   );
   return (
-    nightFilter("mi-night-x") +
-    image(portal, -width / 2, top, width, height, night("mi-night-x")) +
+    duskFilter("mi-dusk-x") +
+    image(portal, -width / 2, top, width, height, dusk("mi-dusk-x")) +
     tunnelView +
     leaf(-1) +
     leaf(1) +
@@ -493,16 +498,16 @@ export const MIRRORS: SceneDefinition = {
         echoes: { x: 640, y: 0, scale: 1 },
         facets: { x: 290, y: 612, scale: 0.88 },
         shattered: { x: 1000, y: 612, scale: 0.9 },
-        twin: { x: 640, y: 654, scale: 0.74 },
+        twin: { x: 640, y: 654, scale: 0.9 },
       },
     },
     portrait: {
       focus: { x: 370, y: 60, width: 540, height: 760 },
       places: {
         echoes: { x: 640, y: 0, scale: 1 },
-        facets: { x: 448, y: 790, scale: 0.62 },
-        shattered: { x: 842, y: 790, scale: 0.7 },
-        twin: { x: 648, y: 806, scale: 0.56 },
+        facets: { x: 482, y: 790, scale: 0.52 },
+        shattered: { x: 842, y: 790, scale: 0.68 },
+        twin: { x: 662, y: 806, scale: 0.55 },
       },
     },
   },
@@ -517,7 +522,7 @@ export const MIRRORS: SceneDefinition = {
   icons: {
     facets: icon(iconFacets),
     shattered: icon(paneCracked),
-    twin: icon(note),
+    twin: icon(iconTwin),
     echoes: icon(iconEchoes),
   },
 };

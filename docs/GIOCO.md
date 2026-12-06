@@ -17,17 +17,17 @@ Otto capitoli, uno per ora del giorno, dall'alba alla Camera del Tempo (GDD, sez
 
 Flusso di una stanza: benvenuto con il racconto di Sherazade, la battuta del Custode (del Visir nella Camera) → osservazione, con la pagina strappata del quaderno da trovare nella scena → tre meccanismi in ordine libero → l'uscita si sblocca → passaggio: una tavola di Dulac con la frase della Voce del Palazzo e l'outro di Sherazade (nella Camera il finale in tre tavole) → riepilogo con il pulsante verso il capitolo successivo. Ordine, ore ed esercizi dal 5 dicembre 2026: `docs/design/campaign.md`; storia e voci: `docs/design/narrative.md`.
 
-| #   | Capitolo                                | Ora              | Scena                              | Indirizzo              |
-| --- | --------------------------------------- | ---------------- | ---------------------------------- | ---------------------- |
-| 0   | La Corte delle Meridiane                | Alba             | illustrata                         | `?stanza=corte`        |
-| 1   | Il cortile delle fontane                | Mattina          | illustrata                         | `?stanza=fontane`      |
-| 2   | Il bazar degli alchimisti               | Mezzogiorno      | illustrata                         | `?stanza=bazar`        |
-| 3   | La torre degli ingranaggi               | Primo pomeriggio | illustrata                         | `?stanza=torre`        |
-| 4   | La galleria degli specchi               | Tramonto         | illustrata (cielo ancora notturno) | `?stanza=specchi`      |
-| 5   | Le sale del Vento e delle Campane       | Notte            | schermata semplice                 | `?stanza=campane`      |
-| 6   | L'osservatorio celeste                  | Notte fonda      | illustrata                         | `?stanza=osservatorio` |
-| 7   | La Camera del Tempo                     | Fuori dal tempo  | illustrata                         | `?stanza=camera`       |
-| —   | La sala del tesoro dei quaranta ladroni | Stanza segreta   | illustrata                         | `?stanza=tesoro`       |
+| #   | Capitolo                                | Ora              | Scena                   | Indirizzo              |
+| --- | --------------------------------------- | ---------------- | ----------------------- | ---------------------- |
+| 0   | La Corte delle Meridiane                | Alba             | illustrata              | `?stanza=corte`        |
+| 1   | Il cortile delle fontane                | Mattina          | illustrata              | `?stanza=fontane`      |
+| 2   | Il bazar degli alchimisti               | Mezzogiorno      | illustrata              | `?stanza=bazar`        |
+| 3   | La torre degli ingranaggi               | Primo pomeriggio | illustrata              | `?stanza=torre`        |
+| 4   | La galleria degli specchi               | Tramonto         | illustrata, al tramonto | `?stanza=specchi`      |
+| 5   | Le sale del Vento e delle Campane       | Notte            | illustrata (`bells`)    | `?stanza=campane`      |
+| 6   | L'osservatorio celeste                  | Notte fonda      | illustrata              | `?stanza=osservatorio` |
+| 7   | La Camera del Tempo                     | Fuori dal tempo  | illustrata              | `?stanza=camera`       |
+| —   | La sala del tesoro dei quaranta ladroni | Stanza segreta   | illustrata              | `?stanza=tesoro`       |
 
 La sala del tesoro è una **stanza segreta** (`"secret": true`): fuori dalla sequenza, dalla mappa e dallo sblocco dei capitoli, raggiungibile solo dall'indirizzo e dall'anteprima finché il pannello docente non deciderà come aprirla.
 
@@ -44,7 +44,7 @@ Navigazione:
 ## Scene
 
 - **Illustrate**: la corte (`scene.ts`, disegnata in codice), la torre (`tower.ts`) e le sale in `game/rooms/`, composte da immagini pronte. Spente all'inizio, si accendono meccanismo per meccanismo e tornano a colori al completamento.
-- **Schermata semplice** (`plain.ts`) per i capitoli senza stanza disegnata (oggi le sale del Vento e delle Campane): cielo del colore dell'ora, pavimento di Kenney e un medaglione per meccanismo con il suo simbolo (campo `icon`). Un medaglione risolto si accende con un alone dorato. Quando una stanza viene disegnata, il capitolo cambia `scene` e i `kind` dei meccanismi; il resto del gioco non cambia.
+- **Schermata semplice** (`plain.ts`) per i capitoli senza stanza disegnata (oggi nessuno: resta per i capitoli futuri): cielo del colore dell'ora, pavimento di Kenney e un medaglione per meccanismo con il suo simbolo (campo `icon`). Un medaglione risolto si accende con un alone dorato. Quando una stanza viene disegnata, il capitolo cambia `scene` e i `kind` dei meccanismi; il resto del gioco non cambia.
 - **Temi** (`theme.css`, campo `theme`): «fiaba-solare» (alba, mattina), «officina» (mezzogiorno, pomeriggio), «tramonto», «notte» (notte, notte fonda, Camera del Tempo). Tramonto e notte cambiano solo il cielo.
 - Le nuove stanze si illustrano una alla volta con asset pronti (Kenney 2D) e SVG disegnati solo se indispensabili (`docs/design/style.md`, sezione 7).
 
@@ -97,10 +97,10 @@ Il workflow `deploy-pages.yml` pubblica `dist/` su GitHub Pages a ogni push su `
 
 ## Fuori scope per ora
 
-Pannello docente e sessioni (prossimo passo), backend ospitato online, meccanismi segreti, illustrazione delle sale del Vento e delle Campane, cielo del tramonto negli specchi, clessidra nell'HUD, account e classi, versione 3D.
+Pannello docente e sessioni (prossimo passo), backend ospitato online, meccanismi segreti, clessidra nell'HUD, account e classi, versione 3D.
 
 ## Revisione
 
-I test E2E (`tests/e2e/game.spec.ts`, desktop e portrait) girano con il backend e coprono: errori, sintassi e indizi; completamento di corte e torre; ripresa e reset; visibilità dei meccanismi e immagini caricate; tastiera; verifica SymPy con feedback sul prodotto (nel bazar); passaggio dalla corte alle fontane e ripresa dal primo capitolo non completato; salto con ⏭ e fumetto del Custode; pagina del quaderno nella scena, nel taccuino e corretta nel riepilogo della corte; schermata semplice delle campane e stanza segreta del tesoro; mappa con capitoli chiusi; prologo alla prima visita della corte e dal taccuino; lezione della tangente prima del primo gnomone e dal taccuino; tavola del passaggio con la frase della Voce. I test unitari controllano contenuti (anche la progressione di `campaign.md`), verifica di prova, tastiera e redirect delle vecchie demo; quelli del backend (`server/tests/`) la verifica simbolica su tutta la campagna.
+I test E2E (`tests/e2e/game.spec.ts`, desktop e portrait) girano con il backend e coprono: errori, sintassi e indizi; completamento di corte e torre; ripresa e reset; visibilità dei meccanismi e immagini caricate; tastiera; verifica SymPy con feedback sul prodotto (nel bazar); passaggio dalla corte alle fontane e ripresa dal primo capitolo non completato; salto con ⏭ e fumetto del Custode; pagina del quaderno nella scena, nel taccuino e corretta nel riepilogo della corte; sala illustrata delle campane e stanza segreta del tesoro; mappa con capitoli chiusi; prologo alla prima visita della corte e dal taccuino; lezione della tangente prima del primo gnomone e dal taccuino; tavola del passaggio con la frase della Voce. I test unitari controllano contenuti (anche la progressione di `campaign.md`), verifica di prova, tastiera e redirect delle vecchie demo; quelli del backend (`server/tests/`) la verifica simbolica su tutta la campagna.
 
 Restano manuali il giudizio su disegno e animazioni e il controllo della build statica (verifica di prova attiva, `data-verify="locale"`).

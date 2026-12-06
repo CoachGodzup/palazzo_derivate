@@ -1,0 +1,300 @@
+/*
+ * Le sale del Vento e delle Campane: tenda al vento, campana che oscilla,
+ * carillon che gira, grande campana che risuona. Solo `transform` e `opacity`;
+ * tutto fermo con `prefers-reduced-motion`. Classi con prefisso `bl-`. Le
+ * rotazioni partono dall'origine locale del gruppo (`transform-origin: 0 0`):
+ * la posizione sta sempre in un `<g>` esterno. Lo spento è una posa ferma:
+ * la tenda gonfia, la campana inclinata a metà oscillazione.
+ */
+
+/* Muro, colonne e pavimento di notte: più scuri e freddi del giorno. */
+.bl-hall {
+  filter: brightness(0.6) saturate(0.8) hue-rotate(-14deg);
+}
+
+/* Tenda: gonfia e ferma; al vento ondeggia (skew + respiro, periodico). */
+.bl-cloth {
+  transform-origin: 0 0;
+  transform: scale(1.05, 1);
+}
+
+.layer.is-on .bl-cloth {
+  animation: bl-sway 3.2s ease-in-out infinite alternate;
+}
+
+@keyframes bl-sway {
+  from {
+    transform: skewX(-7deg) scale(1.04, 1);
+  }
+  to {
+    transform: skewX(7deg) scale(0.9, 1);
+  }
+}
+
+.bl-wind {
+  opacity: 0;
+}
+
+.layer.is-on .bl-wind {
+  animation: bl-gust 2.4s ease-in-out infinite;
+}
+
+.layer.is-on .bl-wind.p1 {
+  animation-delay: -0.8s;
+}
+
+.layer.is-on .bl-wind.p2 {
+  animation-delay: -1.6s;
+}
+
+@keyframes bl-gust {
+  0% {
+    transform: translateX(-30px);
+    opacity: 0;
+  }
+  30%,
+  70% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateX(150px);
+    opacity: 0;
+  }
+}
+
+/* Campane: spente sono ferme a metà oscillazione; accese vanno da una parte
+   all'altra ad andamento sinusoidale, il battaglio le insegue sfasato. */
+.bl-swing,
+.bl-clapper,
+.bl-small {
+  transform-origin: 0 0;
+}
+
+.bl-bell {
+  transform: rotate(-24deg);
+}
+
+.bl-bell .bl-clapper {
+  transform: rotate(16deg);
+}
+
+.bl-great {
+  transform: rotate(0deg);
+}
+
+.layer.is-on .bl-bell {
+  animation: bl-swing-a 2.8s ease-in-out infinite alternate;
+}
+
+.layer.is-on .bl-bell .bl-clapper {
+  animation: bl-clapper-a 2.8s ease-in-out infinite alternate;
+}
+
+.layer.is-on .bl-great {
+  animation: bl-swing-b 3.6s ease-in-out infinite alternate;
+}
+
+.layer.is-on .bl-great .bl-clapper {
+  animation: bl-clapper-b 3.6s ease-in-out infinite alternate;
+}
+
+@keyframes bl-swing-a {
+  from {
+    transform: rotate(-24deg);
+  }
+  to {
+    transform: rotate(24deg);
+  }
+}
+
+@keyframes bl-clapper-a {
+  from {
+    transform: rotate(16deg);
+  }
+  to {
+    transform: rotate(-16deg);
+  }
+}
+
+@keyframes bl-swing-b {
+  from {
+    transform: rotate(-17deg);
+  }
+  to {
+    transform: rotate(17deg);
+  }
+}
+
+@keyframes bl-clapper-b {
+  from {
+    transform: rotate(12deg);
+  }
+  to {
+    transform: rotate(-12deg);
+  }
+}
+
+/* Onde sonore della grande campana. */
+.bl-wave {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+}
+
+.layer.is-on .bl-wave {
+  animation: bl-ring 3.6s ease-out infinite;
+}
+
+.layer.is-on .bl-wave.p1 {
+  animation-delay: -1.2s;
+}
+
+.layer.is-on .bl-wave.p2 {
+  animation-delay: -2.4s;
+}
+
+@keyframes bl-ring {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+
+/* Carillon: la ruota gira, le campanelle oscillano sfasate, salgono note. */
+.bl-wheel {
+  transform-origin: 0 0;
+}
+
+.layer.is-on .bl-wheel {
+  animation: bl-turn 8s linear infinite;
+}
+
+@keyframes bl-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.layer.is-on .bl-small {
+  animation: bl-tinkle 1.4s ease-in-out infinite alternate;
+}
+
+.layer.is-on .bl-small.p1 {
+  animation-delay: -0.47s;
+}
+
+.layer.is-on .bl-small.p2 {
+  animation-delay: -0.93s;
+}
+
+@keyframes bl-tinkle {
+  from {
+    transform: rotate(-16deg);
+  }
+  to {
+    transform: rotate(16deg);
+  }
+}
+
+.bl-note {
+  opacity: 0;
+}
+
+.layer.is-on .bl-note {
+  animation: bl-rise 3s ease-out infinite;
+}
+
+.layer.is-on .bl-note.p1 {
+  animation-delay: -1s;
+}
+
+.layer.is-on .bl-note.p2 {
+  animation-delay: -2s;
+}
+
+@keyframes bl-rise {
+  0% {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-60px);
+    opacity: 0;
+  }
+}
+
+/* A stanza completata: nastri e foglie attraversano le finestre. */
+.bl-drift {
+  animation: bl-fly var(--dur, 16s) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes bl-fly {
+  from {
+    transform: translateX(-300px);
+  }
+  to {
+    transform: translateX(1500px);
+  }
+}
+
+.bl-bob {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bl-flutter 2.6s ease-in-out infinite alternate;
+}
+
+.bl-bob.p1 {
+  animation-duration: 3.1s;
+  animation-delay: -1s;
+}
+
+.bl-bob.p2 {
+  animation-duration: 2.2s;
+  animation-delay: -0.5s;
+}
+
+@keyframes bl-flutter {
+  from {
+    transform: translateY(-26px) rotate(-14deg);
+  }
+  to {
+    transform: translateY(26px) rotate(14deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .layer.is-on .bl-cloth,
+  .layer.is-on .bl-wind,
+  .layer.is-on .bl-bell,
+  .layer.is-on .bl-bell .bl-clapper,
+  .layer.is-on .bl-great,
+  .layer.is-on .bl-great .bl-clapper,
+  .layer.is-on .bl-wave,
+  .layer.is-on .bl-wheel,
+  .layer.is-on .bl-small,
+  .layer.is-on .bl-note,
+  .bl-drift,
+  .bl-bob {
+    animation: none;
+  }
+
+  .layer.is-on .bl-bell {
+    transform: rotate(14deg);
+  }
+
+  .layer.is-on .bl-note {
+    opacity: 1;
+  }
+
+  .bl-drift {
+    transform: translateX(300px);
+  }
+}

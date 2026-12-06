@@ -384,11 +384,12 @@ test.describe("campagna", () => {
     await expect(page.locator("#collection-count")).toContainText("1 pagina su 7");
   });
 
-  test("le campane usano la schermata semplice e il tesoro resta segreto", async ({ page }) => {
+  test("le campane sono illustrate e il tesoro resta segreto", async ({ page }) => {
     await page.goto("/?stanza=campane");
     await expect(page.locator("#welcome-eyebrow")).toHaveText("Capitolo 5 · Notte");
     await page.getByRole("button", { name: /Entra nelle sale/ }).click();
     await expect(page.locator("#device-row .device")).toHaveCount(4);
+    await expect(page.locator('.layer[data-kind="greatbell"]')).toHaveCount(1);
 
     await page.goto("/?stanza=tesoro");
     await expect(page.locator("#welcome-eyebrow")).toContainText("Stanza segreta");

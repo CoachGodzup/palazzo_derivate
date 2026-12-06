@@ -169,7 +169,34 @@ dell'uscita, le ombre e i raggi di luce (`treasure.ts`).
 
 ### Bazar degli alchimisti — `assets/bazaar/`
 
-_Da completare._
+**Pirate Pack**, **Platformer Pack: Medieval Expansion**, **New Platformer Pack**
+e **Background Elements Redux** di Kenney (https://www.kenney.nl), licenza
+**CC0 1.0**, scaricati da OpenGameArt; i testi di licenza sono concatenati in
+`assets/bazaar/LICENSE-Kenney.txt`. Le ampolle vengono invece dal set **CC0
+Potion Icons** (autore matheod, Openclipart 194632, via OpenGameArt, CC0 1.0 dichiarata
+sulla pagina; testo in `assets/bazaar/LICENSE-OCAL.txt`): di quel set restano
+solo i tracciati del vetro e del tappo (`rooms/bazaar-paths.ts`), con gradienti
+e contorno sottile sostituiti da tinte piene e contorno `#3a2418`. La sala usa
+anche asset già presenti: `assets/tower/arch/` (colonne, maiolica, portale e
+ante), `assets/tower/kenney/` (pavimento, `block_planks.svg` per le casse,
+`gear_brass.svg` dietro le ante, `star.svg`) e `assets/treasure/bricks.svg`
+(mattoni). Il cielo non c'è: la sala è coperta. Disegnati in codice, perché
+nessun pack li ha: liquidi e riflessi delle ampolle, bolle, tubo di ottone del
+distillatore, carboni, soffitto e spiraglio di luce con il suo raggio
+(`bazaar.ts`).
+
+| File                                                | Originale                                                                     | Ritocco                                                    |
+| --------------------------------------------------- | ----------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| `fire_a.png`, `fire_b.png`                          | Pirate Pack, `Vector/shipsMiscellaneous_vector.svg` (fiamma grande e piccola) | esportate in PNG, contorno `#3a2418` (Pillow)              |
+| `flame_green_a/b.png`, `flame_violet_a/b.png`       | le stesse fiamme                                                              | ricolorate per luminanza (verde smeraldo, viola), contorno |
+| `sail_red.png`, `sail_saffron.png`, `sail_teal.png` | Pirate Pack, `shipsMiscellaneous_vector.svg` (vela crema)                     | ricolorata in tre tinte, contorno; usata come tenda        |
+| `tripod.png`                                        | Platformer Pack Medieval, `Vector/medieval_vector.svg` (braciere spento)      | contorno `#3a2418`                                         |
+| `shelf.svg`                                         | New Platformer Pack, `Vector/Tiles/bridge.svg`                                | contorno, tinta del legno                                  |
+| `smoke_a.png`, `smoke_b.png`                        | Background Elements Redux, `cloud6.png` e `cloud8.png`                        | tinta lilla `#c9a6d8` per luminanza (Pillow)               |
+| `drop.svg`                                          | disegnato in codice (un percorso, contorno `#3a2418`)                         | nessun pack ha una goccia con contorno                     |
+| `icon_flask.svg`                                    | tracciati di `bazaar-paths.ts` (Potion Icons, CC0)                            | icona del pulsante: vetro, liquido rosso e tappo           |
+
+Animazioni in `rooms/bazaar.css` (bolle, fuoco, gocce, fumo, ruota).
 
 ### Osservatorio celeste — `assets/observatory/`
 
@@ -200,41 +227,56 @@ cielo notturno dietro le ante del portale e le aperture ad arco nel muro
 
 ### Galleria degli specchi — `assets/mirrors/`
 
-**Physics Assets**, **Puzzle Pack II**, **New Platformer Pack**, **Particle Pack**
-e **Game Icons** di Kenney (https://www.kenney.nl), licenza **CC0 1.0**, scaricati
+**Physics Assets**, **Puzzle Pack II** e **Particle Pack** di Kenney (https://www.kenney.nl), licenza **CC0 1.0**, scaricati
 da OpenGameArt. Testi delle licenze in `assets/mirrors/LICENSE-Kenney.txt`. Il
 vetro è ricolorato in ottone per tutta la sala: contorno `#A0BDC2` → `#3a2418`,
 cornice chiara `#E9FCFF` → `#f2d48a`, cornice scura `#DCF2F5` → `#c99a4a`. Gli SVG
 di vetro sono sprite isolati dal foglio unico `Vector/vector_materialGlass.svg`.
 La sala usa anche asset già presenti: `assets/tower/arch/` (muro, maiolica,
-colonne, portale e ante, scuriti verso l'indaco con un filtro `feColorMatrix` in
+colonne, portale e ante, virati al rosa del tramonto con un filtro `feColorMatrix` in
 `mirrors.ts`, senza copiare i file), `assets/tower/kenney/` (pavimento),
-`assets/fountains/terrain_sand_horizontal_middle.svg` (coronamento), `assets/sky/moonFull.png` e il cielo
-di `rooms/sky.ts`. Disegnati in codice, come raccordi: i fondi indaco degli
-specchi, lo zoccolo d'ottone, il telaio delle canne, il tunnel viola dietro le
-ante e le aperture ad arco nel muro (`mirrors.ts`).
+`assets/fountains/terrain_sand_horizontal_middle.svg` (coronamento), `assets/sky/sun-orange.png` (il sole riflesso) e il cielo
+di `rooms/sky.ts` (`tramonto`). Disegnati in codice, come raccordi: i fondi prugna e
+i gradienti di tramonto dei vetri, lo zoccolo d'ottone, il tunnel viola dietro le
+ante e le aperture ad arco nel muro (`mirrors.ts`); l'icona `icon_twin.svg` è
+composta con due copie della cornice di `mirror_frame_wall.svg`.
 
-| File                                                           | Originale                                                            | Ritocco                                                               |
-| -------------------------------------------------------------- | -------------------------------------------------------------------- | --------------------------------------------------------------------- |
-| `facets_pane.svg`                                              | Physics Assets, lastra di vetro 70×220 (`Layer0_31`)                 | vetro in ottone                                                       |
-| `shattered_pane_whole.svg`                                     | Physics Assets, lastra di vetro intera 140×220 (`Layer0_30`)         | vetro in ottone                                                       |
-| `shattered_pane_cracked.svg`                                   | Physics Assets, lastra incrinata (`Layer0_44`, `elementGlass054`)    | vetro in ottone; `viewBox` sulla sola lastra                          |
-| `shattered_shard_a.svg`, `_b.svg`, `_c.svg`                    | Physics Assets, `Debris/debrisGlass_1..3` (`Layer0_46..48`)          | contorno                                                              |
-| `sounds_chime_bar.svg`                                         | Physics Assets, lastra 70×220 (`Layer0_29`)                          | vetro in ottone                                                       |
-| `echoes_frame_tall.svg`, `mirror_frame_wall.svg`               | Physics Assets, cornici vuote 140×220 (`Layer0_9`, `Layer0_17`)      | vetro in ottone                                                       |
-| `icon_facets.svg`, `icon_echoes.svg`                           | come `facets_pane.svg` e `echoes_frame_tall.svg`                     | aggiunto un rettangolo indaco dietro il vetro (icona dei pulsanti)    |
-| `sounds_chain.svg`                                             | Physics Assets, catena (`Layer0`)                                    | contorno `#353541` → `#3a2418`; grigi → ottone                        |
-| `crest.png`                                                    | Puzzle Pack II, `Tiles grey/tileGrey_41.png`                         | grigi → argento caldo, bordo `#3a2418` (stemma della faccia centrale) |
-| `mosaic_diamond.png`, `mosaic_octagon.png`, `mosaic_star4.png` | Puzzle Pack II, `Tiles grey/tileGrey_40`, `_42`, `_44`               | grigi → argento caldo, bordo `#3a2418` (fascia di specchietti)        |
-| `mosaic_diamond_blue.png`                                      | Puzzle Pack II, `Tiles blue/tileBlue_40.png`                         | bordo `#3a2418`                                                       |
-| `note.png`                                                     | Game Icons, `PNG/White/2x/musicOn.png`                               | colorata in oro con contorno `#3a2418`                                |
-| `wave_ring.png`                                                | Particle Pack, `circle_02.png`                                       | luminanza → trasparenza, tinta crema, 256 px                          |
-| `echo_ring.png`                                                | Particle Pack, `circle_03.png`                                       | luminanza → trasparenza, tinta `#d9e6ff`, 256 px                      |
-| `glint_star8.png`, `light_streak.png`                          | Particle Pack, `particleWhite_6`, `particleWhite_5` (Puzzle Pack II) | luminanza → trasparenza, tinta crema                                  |
+| File                                                           | Originale                                                            | Ritocco                                                                      |
+| -------------------------------------------------------------- | -------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| `facets_pane.svg`                                              | Physics Assets, lastra di vetro 70×220 (`Layer0_31`)                 | vetro in ottone                                                              |
+| `shattered_pane_whole.svg`                                     | Physics Assets, lastra di vetro intera 140×220 (`Layer0_30`)         | vetro in ottone                                                              |
+| `shattered_pane_cracked.svg`                                   | Physics Assets, lastra incrinata (`Layer0_44`, `elementGlass054`)    | vetro in ottone; `viewBox` sulla sola lastra                                 |
+| `shattered_shard_a.svg`, `_b.svg`, `_c.svg`                    | Physics Assets, `Debris/debrisGlass_1..3` (`Layer0_46..48`)          | contorno                                                                     |
+| `echoes_frame_tall.svg`, `mirror_frame_wall.svg`               | Physics Assets, cornici vuote 140×220 (`Layer0_9`, `Layer0_17`)      | vetro in ottone                                                              |
+| `icon_facets.svg`, `icon_echoes.svg`                           | come `facets_pane.svg` e `echoes_frame_tall.svg`                     | aggiunto un rettangolo indaco dietro il vetro (icona dei pulsanti)           |
+| `twin_chain.svg`                                               | Physics Assets, catena (`Layer0`; ex `sounds_chain.svg`)             | contorno `#353541` → `#3a2418`; grigi → ottone (catenella fra i due specchi) |
+| `icon_twin.svg`                                                | cornice `mirror_frame_wall.svg`, due copie affiancate                | fondo prugna e due soli arancio dietro il vetro (icona dei pulsanti)         |
+| `crest.png`                                                    | Puzzle Pack II, `Tiles grey/tileGrey_41.png`                         | grigi → argento caldo, bordo `#3a2418` (stemma della faccia centrale)        |
+| `mosaic_diamond.png`, `mosaic_octagon.png`, `mosaic_star4.png` | Puzzle Pack II, `Tiles grey/tileGrey_40`, `_42`, `_44`               | grigi → argento caldo, bordo `#3a2418` (fascia di specchietti)               |
+| `mosaic_diamond_blue.png`                                      | Puzzle Pack II, `Tiles blue/tileBlue_40.png`                         | bordo `#3a2418`                                                              |
+| `echo_ring.png`                                                | Particle Pack, `circle_03.png`                                       | luminanza → trasparenza, tinta `#d9e6ff`, 256 px                             |
+| `glint_star8.png`, `light_streak.png`                          | Particle Pack, `particleWhite_6`, `particleWhite_5` (Puzzle Pack II) | luminanza → trasparenza, tinta crema                                         |
 
 ### Sale del Vento e delle Campane — `assets/bells/`
 
-_Da completare._
+Nessun pack di Kenney ha campane, tende o carillon: gli sprite di questa sala
+sono **disegnati in SVG semplice** nello stile della demo-3 (contorno `#3a2418`,
+colori pieni) e sono opera del progetto, senza licenza esterna. La sala riusa
+inoltre, senza copiarli, gli asset della torre (`assets/tower/arch/`: muro,
+colonne, portale, ante; `assets/tower/kenney/`: pavimento, stella),
+`assets/fountains/terrain_sand_horizontal_middle.svg` (davanzali) e il cielo
+comune (`assets/sky/`).
+
+| File                                                    | Origine                                                          |
+| ------------------------------------------------------- | ---------------------------------------------------------------- |
+| `bell_bronze.svg`, `bell_copper.svg`, `bell_teal.svg`   | disegnati in SVG (campana in tre colori: bronzo, rame, turchese) |
+| `curtain.svg`                                           | disegnato in SVG (tenda bombata con orlo a onde)                 |
+| `carillon_wheel.svg`                                    | disegnato in SVG (ruota con pioli)                               |
+| `ribbon_gold.svg`, `ribbon_rose.svg`, `ribbon_teal.svg` | disegnati in SVG (nastri portati dal vento)                      |
+| `leaf.svg`, `note.svg`                                  | disegnati in SVG (foglia, nota musicale)                         |
+
+Anche telai di legno, asta, anelli, battagli e onde sonore sono disegnati in
+codice (`rooms/bells.ts`).
 
 ### Camera del Tempo — `assets/time/`
 
