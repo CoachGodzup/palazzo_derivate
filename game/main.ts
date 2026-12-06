@@ -10,6 +10,7 @@ import { mountKeyboard } from "./keyboard";
 import { plainScene } from "./plain";
 import { initPreview, isPreview } from "./preview";
 import { prologueRequested, showPassage, showPrologue } from "./prologue";
+import { showTangentLesson, tangentLessonSeen } from "./tangent";
 import { COURT, frameScene, mountScene, type MechanismKind, type SceneDefinition } from "./scene";
 import { BAZAAR } from "./rooms/bazaar";
 import { BELLS } from "./rooms/bells";
@@ -38,6 +39,8 @@ interface Mechanism {
   exit?: boolean;
   /** Meccanismo segreto: nei contenuti, ma il gioco non lo mostra ancora. */
   secret?: boolean;
+  /** Lezione che precede il primo tentativo (`tangente`: lo gnomone della corte). */
+  lesson?: "tangente";
   hints: string[];
 }
 
@@ -478,6 +481,11 @@ function renderPanel(): void {
 
 function openPuzzle(mechanism: Mechanism): void {
   if (isLocked(mechanism)) return;
+  // La prima volta il Custode mostra la tangente, poi si apre l'enigma.
+  if (mechanism.lesson === "tangente" && !tangentLessonSeen() && !progressOf(mechanism.id).solved) {
+    showTangentLesson(() => openPuzzle(mechanism));
+    return;
+  }
   activeMechanismId = mechanism.id;
   const progress = progressOf(mechanism.id);
   if (progress.startedAt === null) {
@@ -820,6 +828,10 @@ function bind(): void {
   });
   element("close-rules").addEventListener("click", () => {
     element<HTMLDialogElement>("rules-dialog").close();
+  });
+  element("replay-tangent").addEventListener("click", () => {
+    element<HTMLDialogElement>("rules-dialog").close();
+    showTangentLesson(() => element<HTMLButtonElement>("help-button").focus());
   });
   element("replay-prologue").addEventListener("click", () => {
     element<HTMLDialogElement>("rules-dialog").close();

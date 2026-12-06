@@ -50,6 +50,7 @@
           "id": "c0-r1",
           "name": "Lo gnomone",
           "kind": "gnomon",
+          "lesson": "tangente",
           "icon": "✧",
           "functionDisplay": "x²",
           "functionSympy": "x^2",

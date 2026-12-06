@@ -3,11 +3,17 @@ import { expect, test, type Page } from "@playwright/test";
 // Il gioco gira con il backend (`npm run dev`): le risposte passano dalla
 // verifica SymPy vera, non da quella di prova.
 
-// Il prologo si apre da solo alla prima visita: nei test lo si considera già visto,
-// tranne in quelli che lo provano.
+// Il prologo e la lezione della tangente si aprono da soli la prima volta: nei
+// test si considerano già visti, tranne in quelli che li provano.
 test.beforeEach(async ({ page }, testInfo) => {
-  if (testInfo.title.includes("prologo")) return;
-  await page.addInitScript(() => localStorage.setItem("palazzo-derivate:prologo-visto", "1"));
+  const { title } = testInfo;
+  await page.addInitScript(
+    ([prologue, tangent]) => {
+      if (prologue) localStorage.setItem("palazzo-derivate:prologo-visto", "1");
+      if (tangent) localStorage.setItem("palazzo-derivate:tangente-vista", "1");
+    },
+    [!title.includes("prologo"), !title.includes("tangente")],
+  );
 });
 
 /** Chiude la tavola di Sherazade che conclude il capitolo e apre il riepilogo. */
@@ -430,6 +436,45 @@ test.describe("cornice", () => {
     await page.goto("/?stanza=fontane");
     await expect(page.locator("#welcome-dialog")).toBeVisible();
     await expect(page.locator("dialog.book")).toHaveCount(0);
+  });
+});
+
+test.describe("lezione della tangente", () => {
+  test("la tangente precede il primo gnomone e si rivede dal taccuino", async ({ page }) => {
+    await enterCourt(page);
+    await page
+      .locator("#device-row")
+      .getByRole("button", { name: /Lo gnomone/ })
+      .click();
+    const lesson = page.locator(".tangent-modal");
+    await expect(lesson).toBeVisible();
+    // Con Q lontano il rapporto incrementale in x = 1 vale 3; vicinissimo, circa 2.
+    await expect(lesson.locator(".tangent-ratio")).toContainText("3");
+    const slider = lesson.getByRole("slider");
+    await slider.fill("4");
+    await expect(lesson.locator(".tangent-ratio")).toContainText("2,001");
+    await expect(lesson.locator('td[data-x="1"]')).toHaveText("circa 2");
+    // In x = 2 la pendenza cambia; la regola non è mai scritta.
+    await lesson.getByLabel("x = 2").check();
+    await slider.fill("4");
+    await expect(lesson.locator('td[data-x="2"]')).toHaveText("circa 4");
+    await expect(lesson).not.toContainText("2x");
+    await lesson.getByRole("button", { name: /Ho capito/ }).click();
+    await expect(page.locator("#puzzle-dialog")).toBeVisible();
+
+    // La seconda volta lo gnomone apre subito l'enigma.
+    await page.keyboard.press("Escape");
+    await page
+      .locator("#device-row")
+      .getByRole("button", { name: /Lo gnomone/ })
+      .click();
+    await expect(page.locator("#puzzle-dialog")).toBeVisible();
+    await expect(lesson).toHaveCount(0);
+    await page.keyboard.press("Escape");
+
+    await page.getByRole("button", { name: "Consulta le regole" }).click();
+    await page.getByRole("button", { name: /Rivedi la lezione della tangente/ }).click();
+    await expect(lesson).toBeVisible();
   });
 });
 
