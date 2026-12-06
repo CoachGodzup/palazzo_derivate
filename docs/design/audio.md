@@ -32,7 +32,7 @@ Per cambiare un effetto basta sostituire `game/assets/audio/sfx/<nome>.mp3`; il 
 
 Il brano di un capitolo si cerca in `game/assets/audio/music/` in quest'ordine:
 
-1. `<slug>.mp3`, lo slug del capitolo (`corte`, `fontane`, `torre`, `tesoro`, `bazar`, `osservatorio`, `specchi`, `camera`);
+1. `<slug>.mp3`, lo slug del capitolo (`corte`, `fontane`, `bazar`, `torre`, `specchi`, `campane`, `osservatorio`, `camera`, più la stanza segreta `tesoro`);
 2. `<tema>.mp3`, il tema del capitolo (`fiaba-solare`, `officina`, `tramonto`, `notte`);
 3. `palazzo.mp3`, il brano comune.
 

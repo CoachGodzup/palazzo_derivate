@@ -15,40 +15,46 @@ URL pubblico: `https://coachgodzup.github.io/palazzo_derivate/`. I vecchi indiri
 
 Otto capitoli, uno per ora del giorno, dall'alba alla Camera del Tempo (GDD, sezione 4). Ogni capitolo è una stanza con quattro meccanismi: i primi tre si risolvono in ordine libero, il quarto (`exit`) si sblocca dopo gli altri tre e chiude la stanza. Ogni capitolo si apre quando il precedente è completato.
 
-Flusso di una stanza: benvenuto con il racconto di Sherazade → osservazione → tre meccanismi in ordine libero → l'uscita si sblocca → completamento con l'outro di Sherazade → pulsante verso il capitolo successivo.
+Flusso di una stanza: benvenuto con il racconto di Sherazade, la battuta del Custode (del Visir nella Camera) e la pagina del quaderno → osservazione → tre meccanismi in ordine libero → l'uscita si sblocca → completamento con la Voce del Palazzo e l'outro di Sherazade → pulsante verso il capitolo successivo. Ordine, ore ed esercizi dal 5 dicembre 2026: `docs/design/campaign.md`; storia e voci: `docs/design/narrative.md`.
 
-| #   | Capitolo                                | Ora              | Scena              | Indirizzo              |
-| --- | --------------------------------------- | ---------------- | ------------------ | ---------------------- |
-| 0   | La Corte delle Meridiane                | Alba             | illustrata         | `?stanza=corte`        |
-| 1   | Il cortile delle fontane                | Mattina          | illustrata         | `?stanza=fontane`      |
-| 2   | La torre degli ingranaggi               | Mezzogiorno      | illustrata         | `?stanza=torre`        |
-| 3   | La sala del tesoro dei quaranta ladroni | Primo pomeriggio | schermata semplice | `?stanza=tesoro`       |
-| 4   | Il bazar degli alchimisti               | Tramonto         | schermata semplice | `?stanza=bazar`        |
-| 5   | L'osservatorio celeste                  | Notte            | schermata semplice | `?stanza=osservatorio` |
-| 6   | Il palazzo degli specchi                | Notte fonda      | schermata semplice | `?stanza=specchi`      |
-| 7   | La Camera del Tempo                     | Fuori dal tempo  | schermata semplice | `?stanza=camera`       |
+| #   | Capitolo                                | Ora              | Scena                              | Indirizzo              |
+| --- | --------------------------------------- | ---------------- | ---------------------------------- | ---------------------- |
+| 0   | La Corte delle Meridiane                | Alba             | illustrata                         | `?stanza=corte`        |
+| 1   | Il cortile delle fontane                | Mattina          | illustrata                         | `?stanza=fontane`      |
+| 2   | Il bazar degli alchimisti               | Mezzogiorno      | illustrata                         | `?stanza=bazar`        |
+| 3   | La torre degli ingranaggi               | Primo pomeriggio | illustrata                         | `?stanza=torre`        |
+| 4   | La galleria degli specchi               | Tramonto         | illustrata (cielo ancora notturno) | `?stanza=specchi`      |
+| 5   | Le sale del Vento e delle Campane       | Notte            | schermata semplice                 | `?stanza=campane`      |
+| 6   | L'osservatorio celeste                  | Notte fonda      | illustrata                         | `?stanza=osservatorio` |
+| 7   | La Camera del Tempo                     | Fuori dal tempo  | illustrata                         | `?stanza=camera`       |
+| —   | La sala del tesoro dei quaranta ladroni | Stanza segreta   | illustrata                         | `?stanza=tesoro`       |
+
+La sala del tesoro è una **stanza segreta** (`"secret": true`): fuori dalla sequenza, dalla mappa e dallo sblocco dei capitoli, raggiungibile solo dall'indirizzo e dall'anteprima finché il pannello docente non deciderà come aprirla.
 
 Navigazione:
 
-- senza `?stanza=` il gioco riprende dal primo capitolo non completato;
-- la **mappa del palazzo** (pulsante ⌂ nell'HUD) mostra gli otto capitoli: completati (★), corrente, aperti (link) e chiusi (🔒);
+- senza `?stanza=` il gioco riprende dal primo capitolo non completato (le stanze segrete non contano);
+- la **mappa del palazzo** (pulsante ⌂ nell'HUD) mostra gli otto capitoli: completati (★), corrente, aperti (link) e chiusi (🔒); le stanze segrete non compaiono;
+- il pulsante **⏭** salta al capitolo successivo senza completare quello corrente, per rivedere tutti i capitoli: sta in fondo alla mappa e, sugli schermi più larghi di 400 px, anche nell'HUD (sui telefoni non c'è posto per sei pulsanti da 44 px); manca nell'ultimo capitolo e nelle stanze segrete. È uno strumento di revisione: il pannello docente deciderà se lasciarlo agli studenti;
+- con `?prologo` il racconto di Sherazade (tavole di Dulac e musica, `game/prologue.ts`) precede il benvenuto; ha «Salta» e «Musica sì/no», e la scelta della musica è la stessa del taccuino;
 - con `?stanza=` si apre un capitolo anche se è chiuso: è una scorciatoia di revisione, finché il pannello docente non deciderà quali capitoli aprire;
 - con `?anteprima` (modulo `game/preview.ts`) la scheda entra in modalità anteprima finché non si esce dalla barra o si apre `?anteprima=0`: una barra porta al capitolo precedente o successivo (anche con `[` e `]`), elenca tutti i capitoli, accende o spegne l'intera scena senza salvare progressi (anche con `L`), salta il benvenuto e apre ogni capitolo dalla mappa;
-- il riepilogo di completamento propone il capitolo successivo (`copy.next`); l'ultimo capitolo non ne ha.
+- il riepilogo di completamento propone il capitolo successivo (`copy.next`); l'ultimo capitolo e le stanze segrete non ne hanno.
 
 ## Scene
 
-- **Illustrate**: la corte (`scene.ts`, disegnata in codice) e la torre (`tower.ts`, composta da immagini pronte). Spente all'inizio, si accendono meccanismo per meccanismo e tornano a colori al completamento.
-- **Schermata semplice** (`plain.ts`) per i capitoli senza stanza disegnata: cielo del colore dell'ora, pavimento di Kenney e un medaglione per meccanismo con il suo simbolo (campo `icon`). Un medaglione risolto si accende con un alone dorato. Quando una stanza viene disegnata, il capitolo cambia `scene` e i `kind` dei meccanismi; il resto del gioco non cambia.
+- **Illustrate**: la corte (`scene.ts`, disegnata in codice), la torre (`tower.ts`) e le sale in `game/rooms/`, composte da immagini pronte. Spente all'inizio, si accendono meccanismo per meccanismo e tornano a colori al completamento.
+- **Schermata semplice** (`plain.ts`) per i capitoli senza stanza disegnata (oggi le sale del Vento e delle Campane): cielo del colore dell'ora, pavimento di Kenney e un medaglione per meccanismo con il suo simbolo (campo `icon`). Un medaglione risolto si accende con un alone dorato. Quando una stanza viene disegnata, il capitolo cambia `scene` e i `kind` dei meccanismi; il resto del gioco non cambia.
 - **Temi** (`theme.css`, campo `theme`): «fiaba-solare» (alba, mattina), «officina» (mezzogiorno, pomeriggio), «tramonto», «notte» (notte, notte fonda, Camera del Tempo). Tramonto e notte cambiano solo il cielo.
 - Le nuove stanze si illustrano una alla volta con asset pronti (Kenney 2D) e SVG disegnati solo se indispensabili (`docs/design/style.md`, sezione 7).
 
 ## Interfaccia
 
-- HUD: punteggio con una stella per meccanismo, titolo su nastro, pulsanti mappa, regole (taccuino) e ricomincia.
-- **Benvenuto compatto**, pensato per uno smartphone senza scorrere: titolo, racconto di Sherazade, i tre passi (Scegli · Deriva · Risveglia) su una riga, la regola d'uscita della stanza (`copy.welcomeCopy`) e il pulsante d'ingresso.
+- HUD: punteggio con una stella per meccanismo, titolo su nastro, pulsanti mappa, salto al capitolo successivo (⏭), regole (taccuino), suoni e ricomincia.
+- **Benvenuto compatto**, pensato per uno smartphone senza scorrere: titolo, racconto di Sherazade, fumetto del Custode o del Visir, pagina del quaderno firmata «l'apprendista», i tre passi (Scegli · Deriva · Risveglia) su una riga, la regola d'uscita della stanza (`copy.welcomeCopy`) e il pulsante d'ingresso.
+- **Battute in scena**: le battute legate a un meccanismo (`lines` con `when: "solved:<id>"`, oggi solo dopo lo gnomone) compaiono in un fumetto proprio in basso, separato dagli avvisi di gioco.
 - Dialogo dell'enigma con MathLive: funzione in un `<math-field>` in sola lettura, risposta libera, tastierino matematico o tastiera del dispositivo con scorciatoie, a scelta del giocatore (`keyboard.ts`), tre indizi progressivi.
-- Riepilogo di completamento: outro di Sherazade, punteggio `/ 400`, tentativi, indizi, tempo attivo; pulsante verso il capitolo successivo, «Ammira…» e «Ricomincia la stanza».
+- Riepilogo di completamento: Voce del Palazzo, outro di Sherazade, pagina del quaderno se il capitolo la mostra alla fine (`pageAt: "complete"`, nella corte), punteggio `/ 400`, tentativi, indizi, tempo attivo; pulsante verso il capitolo successivo, «Ammira…» e «Ricomincia la stanza».
 - Il taccuino delle regole dice quale verifica è attiva e contiene le scelte dei suoni.
 - **Suoni** (`audio.ts`, `docs/design/audio.md`): effetti di Kenney per enigma, indizi, errori, riattivazione e completamento; ambiente che passa da «spento» ad «acceso» quando la stanza si riaccende; musica per capitolo se c'è il file in `assets/audio/music/`. Il pulsante ♪ dell'HUD spegne tutto; nel taccuino musica, ambiente ed effetti si scelgono separatamente.
 
@@ -63,7 +69,7 @@ Navigazione:
 ## Punteggio e salvataggio
 
 - Per meccanismo: 50 primo tentativo, 25 senza indizi, 15 senza errori, 10 entro il tempo indicativo (massimo 400 per stanza). Nessun blocco dovuto a punteggio, errori o indizi.
-- Progresso per capitolo in `localStorage`, chiave `palazzo-derivate:gioco:<slug>`, con la versione dei contenuti (`gioco-1`): cambiando versione i progressi ripartono. I progressi delle vecchie demo non vengono ripresi.
+- Progresso per capitolo in `localStorage`, chiave `palazzo-derivate:gioco:<slug>`, con la versione dei contenuti (`gioco-2` dal 5 dicembre 2026): cambiando versione i progressi ripartono. I progressi delle vecchie demo non vengono ripresi.
 - Ingresso nella stanza in `sessionStorage` (`palazzo-derivate:gioco-entered:<slug>`), per non riproporre il benvenuto a ogni ricarica.
 
 ## Contenuti
@@ -71,7 +77,7 @@ Navigazione:
 Sorgente unica: `content/campaign.json`, letta dal gioco e dal backend.
 
 - Campagna: `version`, `title`, `rooms` (gli otto capitoli in ordine).
-- Capitolo: `id`, `number`, `slug`, `name`, `hour`, `theme`, `scene` (`court` | `tower` | `plain`), `intro`, `outro` (racconto di Sherazade, regole in `docs/design/narrative.md`), `copy` (testi dell'interfaccia: `eyebrow`, `welcomeTitle`, `welcomeCopy`, `enter`, `completeState`, `completionEyebrow`, `completionTitle`, `admire`, `resetToast`, `exitUnlocked`, `next` facoltativo), `mechanisms`.
+- Capitolo: `id`, `number`, `slug`, `name`, `hour`, `theme`, `scene` (`court` | `tower` | `fountains` | `bazaar` | `mirrors` | `observatory` | `time` | `treasure` | `plain`), `secret` facoltativo (stanza segreta), `intro`, `outro` (racconto di Sherazade), `page` (pagina del quaderno) e `pageAt` facoltativo, `lines` (battute: `who` = `custode` | `visir` | `voce`, `when` = `welcome` | `complete` | `solved:<id>`, `text`; regole in `docs/design/narrative.md`), `copy` (testi dell'interfaccia: `eyebrow`, `welcomeTitle`, `welcomeCopy`, `enter`, `completeState`, `completionEyebrow`, `completionTitle`, `admire`, `resetToast`, `exitUnlocked`, `next` facoltativo), `mechanisms`.
 - Meccanismo: `id`, `name`, `kind` (corte: `gnomon` | `step` | `sigil` | `gate`; torre: `pair` | `eccentric` | `root` | `great`; schermata semplice: `m1` … `m4`; segreti: `secret`), `icon`, `functionDisplay`, `functionSympy`, `functionLatex`, `derivativeSympy`, `prompt`, `rule`, `difficulty`, `targetSeconds`, `hints`, `exit` e `secret` facoltativi.
 - I meccanismi segreti sono nei contenuti e il backend li sa verificare, ma il gioco non li mostra: li attiverà il pannello docente.
 - Il file contiene le derivate attese: nella versione statica servono alla verifica di prova. Il backend non le espone in nessuna risposta.
@@ -88,10 +94,10 @@ Il workflow `deploy-pages.yml` pubblica `dist/` su GitHub Pages a ogni push su `
 
 ## Fuori scope per ora
 
-Pannello docente e sessioni (prossimo passo), backend ospitato online, meccanismi segreti, illustrazione dei sei capitoli in schermata semplice, pagine del quaderno cliccabili, clessidra nell'HUD, voce di Sherazade negli indizi, account e classi, versione 3D.
+Pannello docente e sessioni (prossimo passo), backend ospitato online, meccanismi segreti, illustrazione delle sale del Vento e delle Campane, cielo del tramonto negli specchi, lezione della tangente nella corte, prologo al primo avvio, pagine del quaderno cliccabili, clessidra nell'HUD, account e classi, versione 3D.
 
 ## Revisione
 
-I test E2E (`tests/e2e/game.spec.ts`, desktop e portrait) girano con il backend e coprono: errori, sintassi e indizi; completamento di corte e torre; ripresa e reset; visibilità dei meccanismi e immagini caricate; tastiera; verifica SymPy con feedback sul prodotto; passaggio dalla corte alle fontane e ripresa dal primo capitolo non completato; schermata semplice; mappa con capitoli chiusi. I test unitari controllano contenuti, verifica di prova, tastiera e redirect delle vecchie demo; quelli del backend (`server/tests/`) la verifica simbolica su tutta la campagna.
+I test E2E (`tests/e2e/game.spec.ts`, desktop e portrait) girano con il backend e coprono: errori, sintassi e indizi; completamento di corte e torre; ripresa e reset; visibilità dei meccanismi e immagini caricate; tastiera; verifica SymPy con feedback sul prodotto (nel bazar); passaggio dalla corte alle fontane e ripresa dal primo capitolo non completato; salto con ⏭, fumetto del Custode e pagina del quaderno; schermata semplice delle campane e stanza segreta del tesoro; mappa con capitoli chiusi. I test unitari controllano contenuti (anche la progressione di `campaign.md`), verifica di prova, tastiera e redirect delle vecchie demo; quelli del backend (`server/tests/`) la verifica simbolica su tutta la campagna.
 
 Restano manuali il giudizio su disegno e animazioni e il controllo della build statica (verifica di prova attiva, `data-verify="locale"`).

@@ -1,8 +1,8 @@
 /**
- * L'osservatorio celeste (capitolo 5, notte).
+ * L'osservatorio celeste (capitolo 6, notte fonda).
  *
  * Una sala-loggia con archi a ferro di cavallo aperti sul cielo della notte
- * (`sky("notte")`: luna, stelle, pianeti); muro e pavimento sono quelli della
+ * (`sky("notte-fonda")`: luna, stelle, pianeti); muro e pavimento sono quelli della
  * torre, scuriti e raffreddati da un filtro. Dentro lavorano gli astri:
  *
  * - `vault`: la rete di un astrolabio appesa al muro, dentro un anello
@@ -134,7 +134,7 @@ function hall(): string {
 
 function background(): string {
   return [
-    sky("notte"),
+    sky("notte-fonda"),
     // Muro, colonne e pavimento, scuriti dal filtro di `observatory.css`.
     group("os-hall", hall()),
     // A stanza completata la stella polare si accende sopra il portale.

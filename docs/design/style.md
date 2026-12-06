@@ -254,7 +254,7 @@ Tutte le stanze sono sale dello stesso palazzo, viste di fronte come la torre. C
 
 Il cielo è il modulo comune `game/rooms/sky.ts` (`sky(hour)`), così le ore restano coerenti fra le sale.
 
-> **Da aggiornare (5 dicembre 2026).** Con il nuovo ordine delle sale (`campaign.md`) le ore cambiano: bazar a mezzogiorno, torre nel primo pomeriggio, specchi al tramonto, Vento e Campane di notte, osservatorio a notte fonda; il tesoro diventa stanza segreta e tiene il suo cielo sotterraneo. La tabella qui sopra descrive ancora le sale come sono disegnate oggi.
+> **Da aggiornare (5 dicembre 2026).** Con il nuovo ordine delle sale (`campaign.md`) le ore cambiano: bazar a mezzogiorno, torre nel primo pomeriggio, specchi al tramonto, Vento e Campane di notte, osservatorio a notte fonda; il tesoro diventa stanza segreta e tiene il suo cielo sotterraneo. La tabella qui sopra descrive ancora le sale come sono disegnate oggi. Già fatto: l'osservatorio usa `sky("notte-fonda")`; il bazar non mostra il cielo e va bene a mezzogiorno. Da fare: gli specchi, costruiti attorno alla luna riflessa, vanno ripensati per il tramonto.
 
 ### 9.2 Composizione della scena
 

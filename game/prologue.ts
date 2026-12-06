@@ -84,6 +84,7 @@ export function showPrologue(onDone: () => void): void {
     <nav class="prologue-controls">
       <ol class="prologue-dots" aria-hidden="true">${PLATES.map(() => "<li></li>").join("")}</ol>
       <button class="prologue-next" type="button">Avanti <span aria-hidden="true">›</span></button>
+      <button class="prologue-music" type="button" aria-pressed="true"></button>
       <button class="prologue-skip" type="button">Salta</button>
     </nav>
     <p class="prologue-credit">Tavole di Edmund Dulac (1907) · Musica: <i>Suspended time</i></p>`;
@@ -103,7 +104,34 @@ export function showPrologue(onDone: () => void): void {
   const music = new Audio(themeUrl);
   music.preload = "auto";
   music.volume = 0;
-  const musicWanted = gameAudio.isOn("master") && gameAudio.isOn("music");
+  const musicOn = (): boolean => gameAudio.isOn("master") && gameAudio.isOn("music");
+
+  // Musica sì/no: è la stessa scelta del taccuino, quindi vale anche nelle stanze.
+  const musicButton = q<HTMLButtonElement>(".prologue-music");
+  const renderMusicButton = (): void => {
+    const on = musicOn();
+    musicButton.setAttribute("aria-pressed", String(on));
+    musicButton.innerHTML = on
+      ? '<span aria-hidden="true">♪</span> Musica sì'
+      : '<span aria-hidden="true">♪</span> Musica no';
+    musicButton.title = on ? "Spegni la musica" : "Accendi la musica";
+  };
+  renderMusicButton();
+  musicButton.addEventListener("click", () => {
+    const on = !musicOn();
+    if (on && !gameAudio.isOn("master")) gameAudio.set("master", true);
+    gameAudio.set("music", on);
+    renderMusicButton();
+    if (index < 0) return;
+    if (on) {
+      void music.play().then(
+        () => fade(music, MUSIC_VOLUME, FADE_IN_MS),
+        () => undefined,
+      );
+    } else {
+      void fade(music, 0, 400).then(() => music.pause());
+    }
+  });
 
   let index = -1;
   let finished = false;
@@ -143,7 +171,7 @@ export function showPrologue(onDone: () => void): void {
 
   q<HTMLButtonElement>(".prologue-start").addEventListener("click", () => {
     gameAudio.play("page");
-    if (musicWanted) {
+    if (musicOn()) {
       void music.play().then(
         () => fade(music, MUSIC_VOLUME, FADE_IN_MS),
         () => undefined,

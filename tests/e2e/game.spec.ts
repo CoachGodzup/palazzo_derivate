@@ -100,9 +100,10 @@ test.describe("corte delle meridiane", () => {
 
     const layout = await page.evaluate(() => {
       const row = document.getElementById("device-row")!.getBoundingClientRect();
-      const buttons = [...document.querySelectorAll(".device, .round-button")].map((button) =>
-        button.getBoundingClientRect(),
-      );
+      // Solo i pulsanti mostrati: sugli schermi stretti il salto ⏭ sta nella mappa.
+      const buttons = [...document.querySelectorAll(".device, .round-button")]
+        .filter((button) => button.getClientRects().length > 0)
+        .map((button) => button.getBoundingClientRect());
       const hidden = [...document.querySelectorAll<SVGSVGElement>(".layer-mechanism")]
         .filter((layer) => {
           const art = layer.querySelector(".place")!.getBoundingClientRect();
@@ -132,30 +133,30 @@ test.describe("torre degli ingranaggi", () => {
     await expect(page.locator("#welcome-dialog")).not.toBeVisible();
   }
 
-  test("i quattro prodotti rimettono in moto la torre @smoke", async ({ page }) => {
+  test("la regola della catena rimette in moto la torre @smoke", async ({ page }) => {
     await enterTower(page);
     const great = page.locator("#device-row").getByRole("button", { name: /grande meccanismo/ });
     await expect(great).toBeDisabled();
 
-    await solve(page, /prima coppia/, "2x(x^{3}-1)+3x^{2}(x^{2}+3)");
+    await solve(page, /prima coppia/, "30x(3x^{2}+1)^{4}");
     await expect(litLayer(page, "pair")).toHaveCount(1);
-    await solve(page, /ruota eccentrica/, "10x^{4}+21x^{2}-4");
+    await solve(page, /ruota eccentrica/, "\\frac{-6x}{(x^{2}+1)^{4}}");
     await expect(litLayer(page, "eccentric")).toHaveCount(1);
-    await solve(page, /ruota e la radice/, "2x\\sqrt{x}+\\frac{x^{2}+1}{2\\sqrt{x}}");
+    await solve(page, /ruota e la radice/, "\\frac{6x^{2}-1}{\\sqrt{4x^{3}-2x+1}}");
     await expect(litLayer(page, "root")).toHaveCount(1);
     await expect(great).toBeEnabled();
-    await solve(page, /grande meccanismo/, "30x^{4}-16x^{3}+51x^{2}-20x+5");
+    await solve(page, /grande meccanismo/, "6x(x^{2}+1)^{2}(2x-1)^{2}+4(x^{2}+1)^{3}(2x-1)");
     await expect(litLayer(page, "great")).toHaveCount(1);
 
     await expect(page.locator(".room-stage")).toHaveClass(/is-complete/);
     await expect(page.locator("#completion-dialog")).toBeVisible({ timeout: 8_000 });
     await expect(page.locator("#final-score")).toHaveText("400");
-    await expect(page.locator("#next-room")).toContainText("Scendi nella sala del tesoro");
+    await expect(page.locator("#next-room")).toContainText("Entra nella galleria degli specchi");
   });
 
   test("ha progressi separati dalla corte", async ({ page }) => {
     await enterTower(page);
-    await solve(page, /prima coppia/, "2x(x^{3}-1)+3x^{2}(x^{2}+3)");
+    await solve(page, /prima coppia/, "30x(3x^{2}+1)^{4}");
 
     await page.goto("/");
     await expect(page.locator("#hud-score")).toHaveText("0");
@@ -252,10 +253,11 @@ test.describe("torre degli ingranaggi", () => {
   });
 
   test("usa la verifica SymPy del backend", async ({ page }) => {
-    await enterTower(page);
+    // Il prodotto ora sta nel bazar: lì il backend riconosce l'errore (fg)′ = f′g′.
+    await page.goto("/?stanza=bazar");
+    await page.getByRole("button", { name: /Entra nel bazar/ }).click();
     await expect(page.locator("html")).toHaveAttribute("data-verify", "sympy");
-    // Feedback specifico del backend sull'errore (fg)′ = f′g′.
-    await openPuzzle(page, /prima coppia/);
+    await openPuzzle(page, /ampolla che fermenta/);
     await answer(page, "2x\\cdot 3x^{2}");
     await expect(page.locator("#verification-feedback")).toContainText(
       "Hai moltiplicato le derivate dei due fattori",
@@ -271,7 +273,11 @@ test.describe("campagna", () => {
     await solve(page, /sigillo solare/, "2x+2");
     await solve(page, /porta delle meridiane/, "6x-5");
 
-    await page.getByRole("button", { name: /Scendi nel cortile delle fontane/ }).click();
+    // Il passaggio si prende dal riepilogo: il pulsante in fondo alla stanza ha lo
+    // stesso testo e compare per un attimo prima che il riepilogo si apra.
+    const completion = page.locator("#completion-dialog");
+    await expect(completion).toBeVisible({ timeout: 8_000 });
+    await completion.getByRole("button", { name: /Scendi nel cortile delle fontane/ }).click();
     await expect(page).toHaveURL(/stanza=fontane/);
     await expect(page.locator("#room-title")).toHaveText("Il cortile delle fontane");
     await expect(page.locator("#welcome-eyebrow")).toHaveText("Capitolo 1 · Mattina");
@@ -307,6 +313,34 @@ test.describe("campagna", () => {
 
     await solve(page, /pozzo delle radici/, "\\frac{3}{2\\sqrt{x}}+3\\sqrt{x}");
     await expect(litLayer(page, "well")).toHaveCount(1);
+  });
+
+  test("⏭ nella mappa salta al capitolo successivo senza completare il corrente", async ({
+    page,
+  }) => {
+    await enterCourt(page);
+    // Il salto c'è sempre nella mappa; nell'HUD solo sugli schermi larghi.
+    await page.getByRole("button", { name: "Mappa del palazzo" }).click();
+    await page
+      .locator("#map-dialog")
+      .getByRole("button", { name: /Salta al capitolo successivo/ })
+      .click();
+    await expect(page).toHaveURL(/stanza=fontane/);
+    await expect(page.locator("#room-title")).toHaveText("Il cortile delle fontane");
+    // Il custode parla nel benvenuto, la pagina del quaderno è firmata dall'apprendista.
+    await expect(page.locator("#welcome-line")).toContainText("Il Custode");
+    await expect(page.locator("#welcome-page")).toContainText("l'apprendista");
+  });
+
+  test("le campane usano la schermata semplice e il tesoro resta segreto", async ({ page }) => {
+    await page.goto("/?stanza=campane");
+    await expect(page.locator("#welcome-eyebrow")).toHaveText("Capitolo 5 · Notte");
+    await page.getByRole("button", { name: /Entra nelle sale/ }).click();
+    await expect(page.locator("#device-row .device")).toHaveCount(4);
+
+    await page.goto("/?stanza=tesoro");
+    await expect(page.locator("#welcome-eyebrow")).toContainText("Stanza segreta");
+    await expect(page.locator("#skip-button")).toBeHidden();
   });
 
   test("la mappa mostra gli otto capitoli e chiude quelli non ancora raggiunti", async ({

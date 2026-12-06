@@ -55,6 +55,19 @@ interface RoomCopy {
   next?: string;
 }
 
+interface RoomLine {
+  who: "custode" | "visir" | "voce";
+  /** `welcome`, `complete` oppure `solved:<id del meccanismo>`. */
+  when: string;
+  text: string;
+}
+
+const SPEAKERS: Record<RoomLine["who"], string> = {
+  custode: "Il Custode",
+  visir: "Il Visir",
+  voce: "La Voce del Palazzo",
+};
+
 interface Room {
   id: string;
   number: number;
@@ -65,8 +78,16 @@ interface Room {
   theme: string;
   /** Chiave di `SCENES` (`court`, `tower`, …) oppure `plain` per la schermata semplice. */
   scene: string;
+  /** Stanza segreta: fuori dalla sequenza dei capitoli e dalla mappa. */
+  secret?: boolean;
   intro: string;
   outro: string;
+  /** Pagina falsa del quaderno dell'apprendista (`docs/design/narrative.md`, sezione 4). */
+  page?: string;
+  /** Dove si legge la pagina: nel benvenuto (predefinito) o nel riepilogo finale. */
+  pageAt?: "welcome" | "complete";
+  /** Battute dei personaggi: nel benvenuto, a un meccanismo risolto o al completamento. */
+  lines?: RoomLine[];
   copy: RoomCopy;
   mechanisms: Mechanism[];
 }
@@ -104,6 +125,8 @@ const SCENES: Record<string, SceneDefinition> = {
 };
 
 const data = campaign as Campaign;
+/** I capitoli in ordine di gioco; le stanze segrete ne restano fuori. */
+const sequence = data.rooms.filter((candidate) => !candidate.secret);
 
 const mainMechanisms = (target: Room): Mechanism[] => target.mechanisms.filter((m) => !m.secret);
 const storageKey = (target: Room): string => `palazzo-derivate:gioco:${target.slug}`;
@@ -117,15 +140,16 @@ function selectRoom(): Room {
   const slug = new URLSearchParams(window.location.search).get("stanza");
   const found =
     data.rooms.find((candidate) => candidate.slug === slug) ??
-    data.rooms.find((candidate) => !isStoredRoomComplete(candidate)) ??
-    data.rooms[0];
+    sequence.find((candidate) => !isStoredRoomComplete(candidate)) ??
+    sequence[0];
   if (!found) throw new Error("Nessun capitolo configurato.");
   return found;
 }
 
 const room = selectRoom();
-const roomIndex = data.rooms.indexOf(room);
-const nextRoom = data.rooms[roomIndex + 1];
+const roomIndex = sequence.indexOf(room);
+/** Il capitolo successivo; una stanza segreta non ne ha. */
+const nextRoom = roomIndex < 0 ? undefined : sequence[roomIndex + 1];
 const mechanisms = mainMechanisms(room);
 const scene = SCENES[room.scene] ?? plainScene(mechanisms.map((mechanism) => mechanism.icon));
 const STORAGE_KEY = storageKey(room);
@@ -191,7 +215,7 @@ function isStoredRoomComplete(target: Room): boolean {
 
 /** Il primo capitolo è sempre aperto; gli altri dopo il completamento del precedente. */
 function isRoomOpen(index: number): boolean {
-  const previous = data.rooms[index - 1];
+  const previous = sequence[index - 1];
   return !previous || isStoredRoomComplete(previous);
 }
 
@@ -606,6 +630,7 @@ async function submitAnswer(): Promise<void> {
     gameAudio.play("solved");
     if (exitUnlocked) window.setTimeout(() => gameAudio.play("unlock"), 1200);
     showToast(`«${mechanism.name}» si è riattivato. +${score} punti.${unlocked}`, "✓", true);
+    speakLines(`solved:${mechanism.id}`);
     render();
     completeRoomIfDone();
     window.setTimeout(() => {
@@ -812,6 +837,35 @@ function bindAudio(): void {
   }
 }
 
+function linesFor(when: string): RoomLine[] {
+  return (room.lines ?? []).filter((line) => line.when === when);
+}
+
+let speechTimer = 0;
+
+/**
+ * Le battute legate a un meccanismo risolto compaiono in un fumetto proprio,
+ * una dopo l'altra, senza coprire gli avvisi di gioco.
+ */
+function speakLines(when: string): void {
+  const lines = linesFor(when);
+  const bubble = element("speech-bubble");
+  const show = (index: number): void => {
+    const line = lines[index];
+    if (!line) {
+      bubble.hidden = true;
+      return;
+    }
+    element("speech-bubble-text").textContent = `«${line.text}»`;
+    element("speech-bubble-who").textContent = SPEAKERS[line.who];
+    bubble.classList.toggle("is-voice", line.who === "voce");
+    bubble.hidden = false;
+    speechTimer = window.setTimeout(() => show(index + 1), 5200);
+  };
+  window.clearTimeout(speechTimer);
+  if (lines.length) speechTimer = window.setTimeout(() => show(0), 1800);
+}
+
 function goToRoom(slug: string): void {
   window.location.search = `?stanza=${encodeURIComponent(slug)}`;
 }
@@ -820,7 +874,7 @@ function goToRoom(slug: string): void {
 function renderMap(): void {
   const list = element<HTMLOListElement>("map-list");
   list.replaceChildren();
-  data.rooms.forEach((target, index) => {
+  sequence.forEach((target, index) => {
     const complete = target === room ? isRoomComplete() : isStoredRoomComplete(target);
     const open = isRoomOpen(index);
     const item = document.createElement("li");
@@ -866,6 +920,41 @@ function applyRoomCopy(): void {
     "admire-label": copy.admire,
   };
   for (const [id, text] of Object.entries(texts)) element(id).textContent = text;
+
+  // Battuta di benvenuto (Custode o Visir) e voce del palazzo al completamento.
+  const welcomeLine = linesFor("welcome")[0];
+  element("welcome-line").hidden = !welcomeLine;
+  if (welcomeLine) {
+    element("welcome-line-text").textContent = `«${welcomeLine.text}»`;
+    element("welcome-line-who").textContent = SPEAKERS[welcomeLine.who];
+  }
+  const voice = linesFor("complete")[0];
+  element("room-voice").hidden = !voice;
+  if (voice) element("room-voice-text").textContent = voice.text;
+  // La pagina del quaderno sta nel benvenuto, oppure nel riepilogo (nella corte).
+  const pageAtEnd = room.pageAt === "complete";
+  for (const [id, show] of [
+    ["welcome-page", Boolean(room.page) && !pageAtEnd],
+    ["completion-page", Boolean(room.page) && pageAtEnd],
+  ] as const) {
+    element(id).hidden = !show;
+    if (show) element(`${id}-text`).textContent = `“${room.page}”`;
+  }
+
+  // Salto al capitolo successivo, per rivedere tutti i capitoli senza risolverli:
+  // nell'HUD (non sugli schermi stretti, dove non c'è posto) e sempre nella mappa.
+  const skip = element<HTMLButtonElement>("skip-button");
+  const mapSkip = element<HTMLButtonElement>("map-skip");
+  skip.hidden = mapSkip.hidden = !nextRoom;
+  if (nextRoom) {
+    const label = `Salta al capitolo successivo: ${nextRoom.name}`;
+    skip.title = label;
+    skip.setAttribute("aria-label", label);
+    element("map-skip-label").textContent = label;
+    for (const button of [skip, mapSkip]) {
+      button.addEventListener("click", () => goToRoom(nextRoom.slug));
+    }
+  }
 
   const nextButton = element<HTMLButtonElement>("next-room");
   nextButton.hidden = !nextRoom;

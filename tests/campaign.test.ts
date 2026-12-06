@@ -13,41 +13,65 @@ interface Mechanism {
   secret?: boolean;
 }
 
-const chapters = campaign.rooms;
+interface Chapter {
+  name: string;
+  slug: string;
+  scene: string;
+  secret?: boolean;
+  mechanisms: Mechanism[];
+}
+
+const rooms: Chapter[] = campaign.rooms;
+/** I capitoli in sequenza; le stanze segrete stanno a parte. */
+const chapters = rooms.filter((room) => !room.secret);
+const secretRooms = rooms.filter((room) => room.secret);
 const mechanismsOf = (index: number): Mechanism[] => chapters[index].mechanisms;
-const all = chapters.flatMap((_, index) => mechanismsOf(index));
+const all = rooms.flatMap((room) => room.mechanisms);
 
 describe("contenuti della campagna", () => {
   it("contiene otto capitoli con quattro meccanismi principali e uno segreto", () => {
     expect(chapters).toHaveLength(8);
-    chapters.forEach((chapter, index) => {
+    for (const room of rooms) {
       expect(
-        mechanismsOf(index).map((m) => m.secret === true),
-        chapter.name,
+        room.mechanisms.map((m) => m.secret === true),
+        room.name,
       ).toEqual([false, false, false, false, true]);
-    });
+    }
   });
 
   it("ha come uscita soltanto il quarto meccanismo di ogni capitolo", () => {
-    chapters.forEach((chapter, index) => {
+    for (const room of rooms) {
       expect(
-        mechanismsOf(index).map((m) => m.exit === true),
-        chapter.name,
+        room.mechanisms.map((m) => m.exit === true),
+        room.name,
       ).toEqual([false, false, false, true, false]);
-    });
+    }
   });
 
   it("numera i capitoli in ordine, con indirizzi e testi propri", () => {
-    expect(chapters.map((chapter) => chapter.number)).toEqual([0, 1, 2, 3, 4, 5, 6, 7]);
-    expect(new Set(chapters.map((chapter) => chapter.slug)).size).toBe(8);
-    for (const chapter of chapters) {
+    expect(campaign.rooms.filter((room) => !("secret" in room)).map((room) => room.number)).toEqual(
+      [0, 1, 2, 3, 4, 5, 6, 7],
+    );
+    expect(chapters.map((chapter) => chapter.slug)).toEqual([
+      "corte",
+      "fontane",
+      "bazar",
+      "torre",
+      "specchi",
+      "campane",
+      "osservatorio",
+      "camera",
+    ]);
+    expect(new Set(rooms.map((room) => room.slug)).size).toBe(rooms.length);
+    for (const chapter of campaign.rooms) {
       expect(chapter.intro, chapter.name).not.toMatch(/^Racconta|«/);
       expect(chapter.outro, chapter.name).not.toMatch(/^Racconta|«/);
     }
-    // Solo l'ultimo capitolo non ha un pulsante verso il successivo.
-    expect(chapters.map((chapter) => "next" in chapter.copy)).toEqual([
+    // Solo l'ultimo capitolo e le stanze segrete non hanno un pulsante verso il successivo.
+    expect(campaign.rooms.map((room) => "next" in room.copy)).toEqual([
       ...Array<boolean>(7).fill(true),
       false,
+      ...Array<boolean>(secretRooms.length).fill(false),
     ]);
   });
 
@@ -63,30 +87,35 @@ describe("contenuti della campagna", () => {
       time: ["firstgear", "hourglass", "orbit", "final"],
       plain: PLAIN_KINDS,
     };
-    chapters.forEach((chapter, index) => {
-      const main = mechanismsOf(index).filter((m) => !m.secret);
+    for (const room of rooms) {
+      const main = room.mechanisms.filter((m) => !m.secret);
       expect(
         main.map((m) => m.kind),
-        chapter.name,
-      ).toEqual(kinds[chapter.scene]);
-    });
+        room.name,
+      ).toEqual(kinds[room.scene]);
+    }
   });
 
-  it("introduce le funzioni nuove prima della regola della catena", () => {
+  it("segue la progressione di docs/design/campaign.md", () => {
     const functions = (index: number): string =>
       mechanismsOf(index)
         .map((m) => m.functionSympy)
         .join(" ");
-    for (const index of [0, 1, 2, 3]) {
+    // Fino agli specchi solo funzioni algebriche: la catena si impara su polinomi e radici.
+    for (const index of [0, 1, 2, 3, 4]) {
       expect(functions(index)).not.toMatch(/exp|ln|sin|cos/);
     }
-    expect(functions(4)).toMatch(/exp/);
-    expect(functions(4)).not.toMatch(/sin|cos/);
-    expect(functions(5)).toMatch(/sin/);
-    // Prima degli specchi le funzioni elementari hanno solo `x` come argomento.
-    for (const index of [4, 5]) {
-      expect(functions(index)).not.toMatch(/(exp|ln|sin|cos)\((?!x\))/);
-    }
+    // Il bazar porta prodotto e quoziente, la torre la catena.
+    expect(functions(2)).toMatch(/\)\*\(|\)\//);
+    expect(functions(3)).toMatch(/\)\^\d/);
+    // Vento e Campane introducono esponenziali, logaritmi e trigonometria.
+    expect(functions(5)).toMatch(/exp/);
+    expect(functions(5)).toMatch(/ln/);
+    expect(functions(5)).toMatch(/sin|cos/);
+  });
+
+  it("tiene la sala del tesoro come stanza segreta", () => {
+    expect(secretRooms.map((room) => room.slug)).toEqual(["tesoro"]);
   });
 
   it("ha identificativi unici", () => {

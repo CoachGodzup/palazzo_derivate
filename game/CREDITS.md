@@ -314,9 +314,9 @@ volume alzato in modo uniforme.
 Brani pubblicati su Pixabay dall'account del progetto (gritz16), senza Content
 ID, compreso il brano del prologo. Per ogni file indicare qui titolo, pagina e capitolo.
 
-| File          | Brano                                                   | Pagina                       | Capitolo                                               |
-| ------------- | ------------------------------------------------------- | ---------------------------- | ------------------------------------------------------ |
-| `prologo.mp3` | _Suspended time_, gritz16 (progetto), generato con Suno | pagina Pixabay da aggiungere | prologo: brano intero (185 s), normalizzato a −18 LUFS |
+| File          | Brano                                                   | Pagina                                           | Capitolo                                               |
+| ------------- | ------------------------------------------------------- | ------------------------------------------------ | ------------------------------------------------------ |
+| `prologo.mp3` | _Suspended time_, gritz16 (progetto), generato con Suno | https://pixabay.com/music/suspended-time-647249/ | prologo: brano intero (185 s), normalizzato a −18 LUFS |
 
 Prima di _Suspended time_ il prologo usava una trascrizione per pianoforte della
 _Shéhérazade_ di Rimsky-Korsakov (CC0, Wikimedia Commons), sostituita perché

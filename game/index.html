@@ -38,6 +38,15 @@
           </button>
           <button
             class="round-button"
+            id="skip-button"
+            type="button"
+            aria-label="Salta al capitolo successivo"
+            title="Salta al capitolo successivo"
+          >
+            ⏭
+          </button>
+          <button
+            class="round-button"
             id="help-button"
             type="button"
             aria-label="Consulta le regole"
@@ -86,6 +95,14 @@
         <blockquote id="room-intro"></blockquote>
         <figcaption>Racconta Sherazade</figcaption>
       </figure>
+      <figure id="welcome-line" class="speech" hidden>
+        <blockquote id="welcome-line-text"></blockquote>
+        <figcaption id="welcome-line-who"></figcaption>
+      </figure>
+      <aside id="welcome-page" class="notebook-page" hidden>
+        <p id="welcome-page-text"></p>
+        <span class="notebook-sign">l'apprendista</span>
+      </aside>
       <ol class="tutorial-steps" aria-label="Come si gioca">
         <li><span>01</span> Scegli</li>
         <li><span>02</span> Deriva</li>
@@ -239,6 +256,9 @@
       <h2 id="map-title">La mappa del palazzo</h2>
       <p>Ogni capitolo si apre quando hai completato il precedente.</p>
       <ol id="map-list" class="map-list"></ol>
+      <button id="map-skip" class="text-button" type="button" hidden>
+        <span aria-hidden="true">⏭</span> <span id="map-skip-label"></span>
+      </button>
     </dialog>
 
     <dialog
@@ -249,10 +269,18 @@
       <div class="completion-burst" aria-hidden="true">✦</div>
       <span id="completion-eyebrow" class="eyebrow"></span>
       <h2 id="completion-title"></h2>
+      <figure id="room-voice" class="palace-voice" hidden>
+        <blockquote id="room-voice-text"></blockquote>
+        <figcaption>La Voce del Palazzo</figcaption>
+      </figure>
       <figure class="tale">
         <blockquote id="room-outro"></blockquote>
         <figcaption>Racconta Sherazade</figcaption>
       </figure>
+      <aside id="completion-page" class="notebook-page" hidden>
+        <p id="completion-page-text"></p>
+        <span class="notebook-sign">l'apprendista</span>
+      </aside>
       <div class="final-score"><span id="final-score">0</span><small>/ 400 PUNTI</small></div>
       <div class="completion-stats">
         <div><strong id="final-attempts">0</strong><span>Tentativi</span></div>
@@ -278,6 +306,17 @@
         <button id="confirm-reset" class="danger-button" type="button">Sì, ricomincia</button>
       </div>
     </dialog>
+
+    <figure
+      id="speech-bubble"
+      class="speech speech-floating"
+      role="status"
+      aria-live="polite"
+      hidden
+    >
+      <blockquote id="speech-bubble-text"></blockquote>
+      <figcaption id="speech-bubble-who"></figcaption>
+    </figure>
 
     <div id="toast" class="toast" role="status" aria-live="polite" hidden>
       <span id="toast-icon" aria-hidden="true">✦</span><span id="toast-message"></span>

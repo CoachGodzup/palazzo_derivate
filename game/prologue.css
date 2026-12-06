@@ -184,6 +184,7 @@
 }
 
 .prologue-next,
+.prologue-music,
 .prologue-skip {
   min-width: 44px;
   min-height: 44px;
@@ -203,19 +204,25 @@
 }
 
 .prologue-next:hover,
+.prologue-music:hover,
 .prologue-skip:hover {
   filter: brightness(1.12);
 }
 
 .prologue-next:focus-visible,
+.prologue-music:focus-visible,
 .prologue-skip:focus-visible,
 .prologue-start:focus-visible {
   outline: 3px solid #fff;
   outline-offset: 3px;
 }
 
-.prologue-skip {
+.prologue-music {
   margin-left: auto;
+}
+
+.prologue-music[aria-pressed="false"] {
+  opacity: 0.7;
 }
 
 .prologue-credit {

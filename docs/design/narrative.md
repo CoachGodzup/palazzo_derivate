@@ -5,7 +5,7 @@ Questo documento raccoglie le decisioni su storia, personaggi e testi narrativi.
 - **29 novembre 2026**: approvata la storia «l'istante rubato», con Sherazade narratrice e il quaderno del Visir. Sostituisce la premessa della sezione 2 del GDD.
 - **5 dicembre 2026**: integrato il canovaccio «Il Palazzo delle Derivate» del 2 dicembre (fonte conservata in `docs/design/fonti/canovaccio-2026-12-02.md`). L'utente ha scelto la **fusione**: Sherazade resta la cornice, dal canovaccio arrivano il viaggiatore, il Custode e la Voce del Palazzo. Cambiano anche l'ordine e l'elenco delle sale, descritti in `docs/design/campaign.md`.
 
-Stato: la revisione del 5 dicembre è **decisa ma non ancora nel gioco**. Oggi `content/campaign.json` ha ancora i testi e l'ordine del 29 novembre; il piano di lavoro è in `campaign.md`, sezione 6.
+Stato (6 dicembre 2026): i testi della sezione 7 sono in `content/campaign.json` e il gioco li mostra come descritto nella sezione 9 (fumetto del Custode o del Visir nel benvenuto, Voce nel riepilogo, battute dopo lo gnomone in un fumetto in scena). Il prologo si apre con `?prologo`. Restano proposte le pagine del quaderno come oggetti nella scena e la clessidra.
 
 ## 1. L'idea: l'istante rubato
 

@@ -6,7 +6,7 @@ from app.content import load_campaign
 
 # Meccanismi della campagna usati nei test (content/campaign.json).
 POLYNOMIAL = "c0-r4"  # 3x² − 5x + 4, la porta delle meridiane
-PRODUCT = "c2-r1"  # (x² + 3)(x³ − 1), la prima coppia
+PRODUCT = "c2-r1"  # (x² + 3)(x³ − 1), l'ampolla che fermenta nel bazar
 RADICAL = "c1-r3"  # 3√x + 2x^(3/2), il pozzo delle radici
 
 
@@ -29,9 +29,10 @@ def test_health(client):
 def test_campaign_loads_independently_from_cwd(monkeypatch):
     monkeypatch.chdir(Path(__file__).parent)
     campaign = load_campaign()
-    assert campaign.version == "gioco-1"
-    # Otto capitoli, quattro meccanismi principali e uno segreto ciascuno.
-    assert len(campaign.mechanisms) == 40
+    assert campaign.version == "gioco-2"
+    # Otto capitoli più la stanza segreta del tesoro: quattro meccanismi
+    # principali e uno segreto ciascuno.
+    assert len(campaign.mechanisms) == 45
     assert {POLYNOMIAL, PRODUCT, RADICAL} <= set(campaign.mechanisms)
 
 
@@ -49,11 +50,13 @@ def test_wrong_declared_derivative_stops_loading(tmp_path):
 @pytest.mark.parametrize(
     ("puzzle_id", "answer"),
     [
-        ("c3-r1", "((2x)(x+1)-(x^2+3))/(x+1)^2"),
-        ("c4-r2", "2x*exp(x)+x^2*exp(x)"),
-        ("c5-r4", "1/cos(x)^2"),
-        ("c6-r1", "30x(3x^2+1)^4"),
+        ("c2-r3", "(1*(x^2+1)-(x+1)*2x)/(x^2+1)^2"),
+        ("c3-r1", "30x(3x^2+1)^4"),
+        ("c4-r2", "-(2x+1)^(-3/2)"),
+        ("c5-r4", "6exp(2x)-2x/(x^2+1)"),
+        ("c6-r4", "exp(x^2+1)*(2x*cos(3x)-3sin(3x))"),
         ("c7-s1", "cos(x^2)*2x*exp(sin(x^2))"),
+        ("s1-r1", "((2x)(x+1)-(x^2+3))/(x+1)^2"),
     ],
 )
 def test_every_chapter_is_verified_by_sympy(client, puzzle_id, answer):

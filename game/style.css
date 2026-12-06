@@ -1358,8 +1358,13 @@ kbd {
   }
 }
 
-/* Telefoni stretti: quattro pulsanti rotondi e il punteggio sulla stessa riga. */
+/* Telefoni stretti: quattro pulsanti rotondi e il punteggio sulla stessa riga;
+   il salto di capitolo resta nella mappa. */
 @media (max-width: 400px) {
+  #skip-button {
+    display: none;
+  }
+
   .hud {
     column-gap: 8px;
   }
@@ -1494,4 +1499,140 @@ kbd {
 
 .map-item:not(.is-current) .map-static {
   opacity: 0.6;
+}
+
+/* --- Voci della narrazione (docs/design/narrative.md, sezione 9) --- */
+
+.speech {
+  position: relative;
+  margin: 0 0 14px;
+  padding: 10px 14px;
+  border: 2px solid var(--theme-ink);
+  border-radius: 16px;
+  background: var(--theme-cream);
+  text-align: left;
+}
+
+.speech::before {
+  content: "";
+  position: absolute;
+  top: -9px;
+  left: 22px;
+  width: 14px;
+  height: 14px;
+  border-top: 2px solid var(--theme-ink);
+  border-left: 2px solid var(--theme-ink);
+  background: var(--theme-cream);
+  transform: rotate(45deg);
+}
+
+.speech blockquote {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.speech figcaption {
+  margin-top: 4px;
+  color: var(--theme-ink-soft);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.notebook-page {
+  margin: 0 auto 14px;
+  max-width: 30rem;
+  padding: 10px 16px 8px;
+  border-radius: 2px;
+  background: #f4ead2
+    repeating-linear-gradient(0deg, transparent 0 21px, rgb(120 150 190 / 28%) 21px 22px);
+  box-shadow: 0 2px 8px rgb(58 36 24 / 22%);
+  transform: rotate(-1deg);
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  text-align: left;
+}
+
+.notebook-page p {
+  margin: 0;
+  font-size: 15px;
+  font-style: italic;
+  line-height: 22px;
+}
+
+.notebook-sign {
+  display: block;
+  color: var(--theme-ink-soft);
+  font-size: 13px;
+  text-align: right;
+}
+
+.notebook-sign::before {
+  content: "— ";
+}
+
+.palace-voice {
+  margin: 0 0 14px;
+  color: #8a6418;
+  text-align: center;
+}
+
+.palace-voice blockquote {
+  margin: 0;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-size: 17px;
+  font-style: italic;
+  line-height: 1.4;
+  text-shadow: 0 0 12px rgb(240 200 110 / 55%);
+}
+
+.palace-voice figcaption {
+  margin-top: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* Fumetto delle battute in scena: sotto l'avviso di gioco, mai sopra. */
+.speech-floating {
+  position: fixed;
+  bottom: 120px;
+  left: 50%;
+  z-index: 9;
+  width: min(30rem, calc(100vw - 32px));
+  margin: 0;
+  box-shadow: 0 5px 0 rgba(58, 36, 24, 0.35);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.speech-floating.is-voice {
+  border-color: #b08a2c;
+  background: #fff7dc;
+  color: #6e4f12;
+  text-align: center;
+}
+
+.speech-floating.is-voice::before {
+  display: none;
+}
+
+.speech-floating.is-voice blockquote {
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-style: italic;
+}
+
+.speech-floating[hidden] {
+  display: none;
+}
+
+#map-skip {
+  display: block;
+  margin: 12px auto 0;
+}
+
+#map-skip[hidden] {
+  display: none;
 }
