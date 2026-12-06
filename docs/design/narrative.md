@@ -5,7 +5,7 @@ Questo documento raccoglie le decisioni su storia, personaggi e testi narrativi.
 - **29 novembre 2026**: approvata la storia «l'istante rubato», con Sherazade narratrice e il quaderno del Visir. Sostituisce la premessa della sezione 2 del GDD.
 - **5 dicembre 2026**: integrato il canovaccio «Il Palazzo delle Derivate» del 2 dicembre (fonte conservata in `docs/design/fonti/canovaccio-2026-12-02.md`). L'utente ha scelto la **fusione**: Sherazade resta la cornice, dal canovaccio arrivano il viaggiatore, il Custode e la Voce del Palazzo. Cambiano anche l'ordine e l'elenco delle sale, descritti in `docs/design/campaign.md`.
 
-Stato (6 dicembre 2026): i testi della sezione 7 sono in `content/campaign.json` e il gioco li mostra come descritto nella sezione 9 (fumetto del Custode o del Visir nel benvenuto, Voce e outro nella tavola del passaggio, battute dopo lo gnomone in un fumetto in scena). La cornice è completa: prologo alla prima entrata nella corte, un passaggio illustrato alla fine di ogni capitolo, finale in tre tavole (sezioni 5, 6 e 6.1). Restano proposte le pagine del quaderno come oggetti nella scena e la clessidra.
+Stato (6 dicembre 2026): i testi della sezione 7 sono in `content/campaign.json` e il gioco li mostra come descritto nella sezione 9 (fumetto del Custode o del Visir nel benvenuto, Voce e outro nella tavola del passaggio, battute dopo lo gnomone in un fumetto in scena). La cornice è completa: prologo alla prima entrata nella corte, un passaggio illustrato alla fine di ogni capitolo, finale in tre tavole (sezioni 5, 6 e 6.1). Anche il quaderno è nel gioco (sezione 4): pagine da trovare nella scena, corrette a sala completa, raccolte nel taccuino. Resta proposta la clessidra.
 
 ## 1. L'idea: l'istante rubato
 
@@ -91,7 +91,11 @@ Le pagine servono l'obiettivo didattico 5 (individuare e correggere errori tipic
 | 6   | Osservatorio celeste           | «Il coseno si deriva nel seno: (cos x)′ = sin x.»                                          |
 | 7   | Camera del Tempo               | L'ultima pagina è bianca (sezione 6)                                                       |
 
-Nella scena ogni pagina sarà un oggetto da cliccare, una delle «pergamene» della sezione 5.1 del GDD, e non un meccanismo: non dà punti e non blocca nulla. Finché non lo è, la pagina si mostra nel benvenuto (nella corte, nel riepilogo finale).
+Nella scena ogni pagina è un oggetto da cliccare, una delle «pergamene» della sezione 5.1 del GDD, e non un meccanismo: non dà punti e non blocca nulla. È un foglio a righe in alto a sinistra che brilla finché non lo si legge; nella corte compare «sulla soglia» solo a sala completata, come dice l'outro.
+
+**Lo smascheramento.** Finché la sala è spenta la pagina si legge com'è, con l'invito a tenerla («quando la sala si riaccende saprai se aveva ragione»). A sala completata la regola sbagliata compare barrata in rosso, con sotto la correzione a penna (campo `pageFix`), sia nel riepilogo sia riaprendo il foglio. È il momento che mancava: il giocatore vede che aveva ragione a non fidarsi.
+
+**Il filo fra le sale.** Le pagine trovate restano nel taccuino («Le pagine dell'apprendista», con il conto: 3 pagine su 7), cancellate e corrette se la sala è completa. Nella Camera il giocatore riconosce la grafia: il quaderno che ha raccolto pagina per pagina è quello del Visir.
 
 ## 5. Prologo
 

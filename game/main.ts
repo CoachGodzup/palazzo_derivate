@@ -84,7 +84,9 @@ interface Room {
   outro: string;
   /** Pagina falsa del quaderno dell'apprendista (`docs/design/narrative.md`, sezione 4). */
   page?: string;
-  /** Dove si legge la pagina: nel benvenuto (predefinito) o nel riepilogo finale. */
+  /** La correzione, che compare quando la sala è completa. */
+  pageFix?: string;
+  /** Quando la pagina compare nella scena: da subito (predefinito) o a sala completata. */
   pageAt?: "welcome" | "complete";
   /** Battute dei personaggi: nel benvenuto, a un meccanismo risolto o al completamento. */
   lines?: RoomLine[];
@@ -299,6 +301,100 @@ function renderScene(): void {
       ?.classList.toggle("is-on", progressOf(mechanism.id).solved);
   }
   element("room-stage").classList.toggle("is-complete", isRoomComplete());
+  renderPageObject();
+}
+
+/*
+ * Il quaderno dell'apprendista (`docs/design/narrative.md`, sezione 4): in ogni
+ * sala una pagina strappata con una regola sbagliata, da trovare nella scena.
+ * Quando la sala è completa la pagina si mostra cancellata e corretta; le
+ * pagine trovate restano nel taccuino, di sala in sala.
+ */
+const PAGES_KEY = "palazzo-derivate:quaderno";
+
+function foundPages(): Set<string> {
+  try {
+    const raw = JSON.parse(window.localStorage.getItem(PAGES_KEY) ?? "[]") as unknown;
+    return new Set(Array.isArray(raw) ? raw.filter((x): x is string => typeof x === "string") : []);
+  } catch {
+    return new Set();
+  }
+}
+
+function markPageFound(): void {
+  const pages = foundPages();
+  if (pages.has(room.slug)) return;
+  pages.add(room.slug);
+  try {
+    window.localStorage.setItem(PAGES_KEY, JSON.stringify([...pages]));
+  } catch {
+    // Senza localStorage il taccuino ricorda la pagina solo in questa visita.
+  }
+}
+
+function renderPageObject(): void {
+  const button = element<HTMLButtonElement>("page-object");
+  const visible = Boolean(room.page) && (room.pageAt !== "complete" || isRoomComplete());
+  button.hidden = !visible;
+  button.classList.toggle("is-found", foundPages().has(room.slug));
+}
+
+/** Scrive una pagina, cancellata e corretta se la sua sala è completa. */
+function fillPage(
+  sheet: HTMLElement,
+  text: string,
+  fix: string | undefined,
+  corrected: boolean,
+): void {
+  sheet.classList.toggle("is-corrected", corrected);
+  const wrong = sheet.querySelector<HTMLElement>(".notebook-wrong")!;
+  wrong.replaceChildren(document.createElement(corrected ? "s" : "span"));
+  wrong.firstElementChild!.textContent = `“${text}”`;
+  const fixLine = sheet.querySelector<HTMLElement>(".notebook-fix")!;
+  fixLine.hidden = !corrected || !fix;
+  fixLine.textContent = fix ?? "";
+}
+
+function showPage(): void {
+  if (!room.page) return;
+  const complete = isRoomComplete();
+  fillPage(element("page-sheet"), room.page, room.pageFix, complete);
+  element("page-title").textContent = complete ? "La pagina, corretta" : "Una pagina strappata";
+  element("page-note").textContent = complete
+    ? "L'apprendista si sbagliava: ora lo sai anche tu. La pagina resta nel taccuino."
+    : "È firmata «l'apprendista». Tienila: quando la sala si riaccende saprai se aveva ragione.";
+  markPageFound();
+  renderPageObject();
+  gameAudio.play("page");
+  const dialog = element<HTMLDialogElement>("page-dialog");
+  if (!dialog.open) dialog.showModal();
+  element<HTMLButtonElement>("close-page").focus();
+}
+
+/** Le pagine trovate, capitolo per capitolo, nel taccuino. */
+function renderCollection(): void {
+  const found = foundPages();
+  const withPage = sequence.filter((target) => target.page);
+  const list = element<HTMLOListElement>("collection-list");
+  list.replaceChildren();
+  for (const target of withPage.filter((t) => found.has(t.slug))) {
+    const complete = target === room ? isRoomComplete() : isStoredRoomComplete(target);
+    const item = document.createElement("li");
+    const where = document.createElement("small");
+    where.textContent = `${target.number} · ${target.name}`;
+    const sheet = document.createElement("aside");
+    sheet.className = "notebook-page";
+    sheet.innerHTML =
+      '<p class="notebook-wrong"></p><span class="notebook-sign">l\'apprendista</span><p class="notebook-fix" hidden></p>';
+    fillPage(sheet, target.page!, target.pageFix, complete);
+    item.append(where, sheet);
+    list.append(item);
+  }
+  const count = withPage.filter((t) => found.has(t.slug)).length;
+  element("collection-count").textContent =
+    count === 0
+      ? "Non hai ancora trovato pagine strappate. Guarda bene nelle sale."
+      : `Hai trovato ${count} ${count === 1 ? "pagina" : "pagine"} su ${withPage.length}.`;
 }
 
 function frame(): void {
@@ -552,6 +648,11 @@ function completeRoomIfDone(): void {
 }
 
 function showCompletion(): void {
+  if (room.page) {
+    fillPage(element("completion-page"), room.page, room.pageFix, true);
+    markPageFound();
+    renderPageObject();
+  }
   element("final-score").textContent = String(totalScore());
   element("final-attempts").textContent = String(totalAttempts());
   element("final-hints").textContent = String(totalHints());
@@ -704,7 +805,12 @@ function bind(): void {
     element<HTMLDialogElement>("welcome-dialog").close();
     gameAudio.play("page");
   });
+  element("page-object").addEventListener("click", showPage);
+  element("close-page").addEventListener("click", () => {
+    element<HTMLDialogElement>("page-dialog").close();
+  });
   element("help-button").addEventListener("click", () => {
+    renderCollection();
     const rules = element<HTMLDialogElement>("rules-dialog");
     gameAudio.play("page");
     if (!rules.open) rules.showModal();
@@ -943,15 +1049,8 @@ function applyRoomCopy(): void {
     element("welcome-line-text").textContent = `«${welcomeLine.text}»`;
     element("welcome-line-who").textContent = SPEAKERS[welcomeLine.who];
   }
-  // La pagina del quaderno sta nel benvenuto, oppure nel riepilogo (nella corte).
-  const pageAtEnd = room.pageAt === "complete";
-  for (const [id, show] of [
-    ["welcome-page", Boolean(room.page) && !pageAtEnd],
-    ["completion-page", Boolean(room.page) && pageAtEnd],
-  ] as const) {
-    element(id).hidden = !show;
-    if (show) element(`${id}-text`).textContent = `“${room.page}”`;
-  }
+  // La pagina del quaderno, cancellata e corretta, chiude il riepilogo.
+  element("completion-page").hidden = !room.page;
 
   // Salto al capitolo successivo, per rivedere tutti i capitoli senza risolverli:
   // nell'HUD (non sugli schermi stretti, dove non c'è posto) e sempre nella mappa.

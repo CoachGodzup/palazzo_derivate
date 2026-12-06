@@ -79,6 +79,18 @@
 
       <div id="device-row" class="device-row" aria-label="Meccanismi della stanza"></div>
 
+      <!-- La pagina strappata del quaderno: un oggetto da trovare nella scena. -->
+      <button
+        id="page-object"
+        class="page-object"
+        type="button"
+        aria-label="Una pagina strappata del quaderno"
+        title="Una pagina strappata del quaderno"
+        hidden
+      >
+        <span aria-hidden="true">✎</span>
+      </button>
+
       <!-- Compare a stanza completata, quando i pulsanti dei meccanismi sono scesi. -->
       <div class="room-next">
         <button id="room-next-button" class="primary-button" type="button">
@@ -99,10 +111,6 @@
         <blockquote id="welcome-line-text"></blockquote>
         <figcaption id="welcome-line-who"></figcaption>
       </figure>
-      <aside id="welcome-page" class="notebook-page" hidden>
-        <p id="welcome-page-text"></p>
-        <span class="notebook-sign">l'apprendista</span>
-      </aside>
       <ol class="tutorial-steps" aria-label="Come si gioca">
         <li><span>01</span> Scegli</li>
         <li><span>02</span> Deriva</li>
@@ -236,6 +244,11 @@
         <math-field read-only class="rule-formula">[f(g(x))]'=f'(g(x))\cdot g'(x)</math-field>
         <p>Deriva la funzione esterna e moltiplica per la derivata di quella interna.</p>
       </div>
+      <section class="notebook-collection" aria-labelledby="collection-title">
+        <h3 id="collection-title">Le pagine dell'apprendista</h3>
+        <p id="collection-count" class="journal-note"></p>
+        <ol id="collection-list" class="collection-list"></ol>
+      </section>
       <button id="replay-prologue" class="text-button" type="button">
         <span aria-hidden="true">📖</span> Rivedi il prologo di Sherazade
       </button>
@@ -249,6 +262,20 @@
           Il gioco si capisce anche in silenzio: ogni esito è scritto sullo schermo.
         </p>
       </fieldset>
+    </dialog>
+
+    <dialog id="page-dialog" class="modal page-modal" aria-labelledby="page-title">
+      <button class="modal-close" id="close-page" type="button" aria-label="Chiudi la pagina">
+        ×
+      </button>
+      <span class="eyebrow">Il quaderno dell'apprendista</span>
+      <h2 id="page-title">Una pagina strappata</h2>
+      <aside id="page-sheet" class="notebook-page">
+        <p class="notebook-wrong"></p>
+        <span class="notebook-sign">l'apprendista</span>
+        <p class="notebook-fix" id="page-fix" hidden></p>
+      </aside>
+      <p id="page-note" class="journal-note"></p>
     </dialog>
 
     <dialog id="map-dialog" class="modal map-modal" aria-labelledby="map-title">
@@ -273,8 +300,9 @@
       <span id="completion-eyebrow" class="eyebrow"></span>
       <h2 id="completion-title"></h2>
       <aside id="completion-page" class="notebook-page" hidden>
-        <p id="completion-page-text"></p>
+        <p class="notebook-wrong"></p>
         <span class="notebook-sign">l'apprendista</span>
+        <p class="notebook-fix" hidden></p>
       </aside>
       <div class="final-score"><span id="final-score">0</span><small>/ 400 PUNTI</small></div>
       <div class="completion-stats">

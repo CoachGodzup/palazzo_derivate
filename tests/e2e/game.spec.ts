@@ -320,7 +320,15 @@ test.describe("campagna", () => {
     await solve(page, /porta delle meridiane/, "6x-5");
 
     await closePassage(page);
+    // Il riepilogo mostra la pagina della corte cancellata e corretta.
+    const completionPage = page.locator("#completion-page");
+    await expect(completionPage.locator("s")).toContainText("la derivata di 5 è 5");
+    await expect(completionPage.locator(".notebook-fix")).toContainText("(5)′ = 0");
     await page.getByRole("button", { name: /Ammira la corte/ }).click();
+    // La pagina compare sulla soglia solo a sala completata, e risulta già trovata.
+    await expect(
+      page.getByRole("button", { name: "Una pagina strappata del quaderno" }),
+    ).toHaveClass(/is-found/);
     await expect(page.locator("#completion-dialog")).not.toBeVisible();
     const next = page.locator("#room-next-button");
     await expect(next).toBeVisible();
@@ -351,9 +359,23 @@ test.describe("campagna", () => {
       .click();
     await expect(page).toHaveURL(/stanza=fontane/);
     await expect(page.locator("#room-title")).toHaveText("Il cortile delle fontane");
-    // Il custode parla nel benvenuto, la pagina del quaderno è firmata dall'apprendista.
+    // Il custode parla nel benvenuto; la pagina del quaderno è un oggetto nella scena.
     await expect(page.locator("#welcome-line")).toContainText("Il Custode");
-    await expect(page.locator("#welcome-page")).toContainText("l'apprendista");
+    await page.getByRole("button", { name: /Entra nel cortile/ }).click();
+    const sheet = page.getByRole("button", { name: "Una pagina strappata del quaderno" });
+    await expect(sheet).not.toHaveClass(/is-found/);
+    await sheet.click();
+    const dialog = page.locator("#page-dialog");
+    await expect(dialog).toContainText("abbassare l'esponente");
+    await expect(dialog).toContainText("l'apprendista");
+    // Finché la sala è spenta la pagina non è corretta.
+    await expect(dialog.locator(".notebook-fix")).toBeHidden();
+    await dialog.getByRole("button", { name: "Chiudi la pagina" }).click();
+    await expect(sheet).toHaveClass(/is-found/);
+    // Resta nel taccuino.
+    await page.getByRole("button", { name: "Consulta le regole" }).click();
+    await expect(page.locator("#collection-list li")).toHaveCount(1);
+    await expect(page.locator("#collection-count")).toContainText("1 pagina su 7");
   });
 
   test("le campane usano la schermata semplice e il tesoro resta segreto", async ({ page }) => {

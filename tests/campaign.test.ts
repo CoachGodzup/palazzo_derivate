@@ -18,6 +18,8 @@ interface Chapter {
   slug: string;
   scene: string;
   secret?: boolean;
+  page?: string;
+  pageFix?: string;
   mechanisms: Mechanism[];
 }
 
@@ -116,6 +118,19 @@ describe("contenuti della campagna", () => {
 
   it("tiene la sala del tesoro come stanza segreta", () => {
     expect(secretRooms.map((room) => room.slug)).toEqual(["tesoro"]);
+  });
+
+  it("dà una pagina falsa del quaderno, con la sua correzione, a ogni capitolo tranne la Camera", () => {
+    for (const chapter of chapters) {
+      if (chapter.slug === "camera") {
+        // La pagina della Camera è bianca: la scrive chi gioca.
+        expect(chapter.page).toBeUndefined();
+        continue;
+      }
+      expect(chapter.page, chapter.slug).toBeTruthy();
+      expect(chapter.pageFix, chapter.slug).toBeTruthy();
+      expect(chapter.pageFix).not.toBe(chapter.page);
+    }
   });
 
   it("ha identificativi unici", () => {

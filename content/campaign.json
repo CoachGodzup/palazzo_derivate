@@ -13,6 +13,7 @@
       "intro": "All'alba varchi la porta socchiusa ed entri nella corte delle meridiane. Il sole è sorto, ma l'ombra dello gnomone non si muove.",
       "outro": "L'ombra riprende a camminare, e il Custode ti chiama per la prima volta apprendista. Sulla soglia c'è una pagina strappata.",
       "page": "Anche ciò che sta fermo cammina: la derivata di 5 è 5.",
+      "pageFix": "Ciò che sta fermo non cambia: la derivata di una costante è 0, quindi (5)′ = 0.",
       "pageAt": "complete",
       "lines": [
         {
@@ -155,6 +156,7 @@
       "intro": "A metà mattina scendi nel cortile delle fontane, dove i getti sono congelati a metà volo e le ruote idrauliche non girano più.",
       "outro": "L'ultimo getto riprende a salire, e il suo mormorio ti accompagna verso il bazar degli alchimisti.",
       "page": "Per derivare 3x⁴ basta abbassare l'esponente: 3x³.",
+      "pageFix": "L'esponente scende e moltiplica il coefficiente: (3x⁴)′ = 12x³.",
       "lines": [
         {
           "who": "custode",
@@ -291,6 +293,7 @@
       "intro": "A mezzogiorno il bazar degli alchimisti è immobile: le ampolle non fermentano, i fornelli non scaldano, le essenze non svaniscono.",
       "outro": "L'ultima ampolla torna limpida, e dal fondo del bazar senti il primo scatto delle ruote dentate.",
       "page": "Se mescoli due essenze, il loro cambiamento è il prodotto dei cambiamenti: (fg)′ = f′g′.",
+      "pageFix": "Un fattore alla volta, poi somma: (fg)′ = f′g + fg′.",
       "lines": [
         {
           "who": "custode",
@@ -427,6 +430,7 @@
       "intro": "Nel primo pomeriggio sali nella torre degli ingranaggi, dove ogni ruota è ferma fra un dente e l'altro.",
       "outro": "Le ruote tornano a trascinarsi a vicenda, e una scala ti porta alla galleria degli specchi mentre il sole cala.",
       "page": "La ruota esterna si deriva, quella interna gira da sola: ((2x + 1)³)′ = 3(2x + 1)².",
+      "pageFix": "Anche la ruota interna gira: ((2x + 1)³)′ = 3(2x + 1)² · 2.",
       "lines": [
         {
           "who": "custode",
@@ -563,6 +567,7 @@
       "intro": "Al tramonto entri nella galleria degli specchi: ogni riflesso ne contiene un altro, e nessuno si muove.",
       "outro": "Gli specchi si allineano, e oltre l'ultimo senti il vento che torna a cercare le campane.",
       "page": "Il riflesso di una frazione è la frazione dei riflessi: (f/g)′ = f′/g′.",
+      "pageFix": "Il riflesso di una frazione ha la sua regola: (f/g)′ = (f′g − fg′)/g².",
       "lines": [
         {
           "who": "custode",
@@ -699,6 +704,7 @@
       "intro": "È notte, e nelle sale del vento le tende restano gonfie di un soffio che non c'è più. Le campane sono ferme a metà dell'oscillazione.",
       "outro": "Le campane suonano la mezzanotte, e il Custode ti guida su per le scale dell'osservatorio.",
       "page": "eˣ è una potenza come le altre: (eˣ)′ = x·eˣ⁻¹.",
+      "pageFix": "eˣ non è una potenza di x: (eˣ)′ = eˣ, è la sua stessa derivata.",
       "lines": [
         {
           "who": "custode",
@@ -835,6 +841,7 @@
       "intro": "A notte fonda raggiungi l'osservatorio in cima al palazzo, dove le stelle sono inchiodate alla volta.",
       "outro": "Le sfere riprendono a girare, e sotto la cupola si apre una porta che prima non c'era: la Camera del Tempo.",
       "page": "Il coseno si deriva nel seno: (cos x)′ = sin x.",
+      "pageFix": "Il coseno si deriva nel seno cambiato di segno: (cos x)′ = −sin x.",
       "lines": [
         {
           "who": "custode",
