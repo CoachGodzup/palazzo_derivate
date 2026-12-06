@@ -34,7 +34,7 @@ Se modifichi architettura, struttura, comandi, workflow o perimetro descritti qu
 - `docs/`: `GIOCO.md` e `docs/design/` con le decisioni di design (`frontend.md` per input e tastiera, `gameplay.md` per il feedback, `narrative.md` per storia, personaggi e regole dei testi narrativi, `campaign.md` per ordine delle sale, ore ed esercizi di ogni capitolo, `fonti/` per i documenti di partenza (il canovaccio narrativo del 2 dicembre), `style.md` per palette, stile cartoon, sfondi e meccanismi, `backend.md` per parser, verifica simbolica ed equivalenza delle risposte, `audio.md` per musica ed effetti sonori del gioco, `testing.md` per la strategia locale/CI, `teacher-sessions.md` per accesso docente e sessioni di gioco, `level-design.md` per il linguaggio visivo della demo-4 Godot).
 - `demo-4/`: prototipo 3D Godot congelato, non pubblicato.
 - `.github/workflows/ci.yml`: suite completa (lint, build, API, unit, E2E desktop + portrait) su push e pull request; `deploy-pages.yml` pubblica `dist/` su GitHub Pages.
-- `Makefile`: `make` avvia gioco e backend e apre il browser, `make statico` solo il gioco con la verifica di prova, `make stop` spegne.
+- `Makefile`: `make` avvia gioco e backend e apre il browser, `make statico` solo il gioco con la verifica di prova, `make stop` spegne; `make help` elenca gli altri (setup, test, lint, build, anteprima, deploy).
 - `scripts/deploy-online.sh`: pubblica su GitHub Pages partendo da `main` (test, build, commit, push, attesa del workflow e verifica di `/` e di un vecchio indirizzo).
 - `.opencode/skills/`: workflow specialistici OpenCode (`palazzo-demo` per gameplay e verifica, `deploy-online` per pubblicare su GitHub Pages).
 - `.opencode/agent/`: subagenti specialistici:

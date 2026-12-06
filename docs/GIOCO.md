@@ -90,10 +90,10 @@ Sorgente unica: `content/campaign.json`, letta dal gioco e dal backend.
 ```bash
 npm run dev      # gioco su http://localhost:5173 e backend su :8000
 npm run build    # type-check e build statica in dist/
-make             # avvia gioco e backend e apre il browser; make statico, make stop
+make             # avvia gioco e backend e apre il browser; make help per gli altri comandi
 ```
 
-Il workflow `deploy-pages.yml` pubblica `dist/` su GitHub Pages a ogni push su `main`; `scripts/deploy-online.sh` fa test, build, commit, push e verifica le pagine. Godot non fa più parte della pubblicazione.
+Il workflow `deploy-pages.yml` pubblica `dist/` su GitHub Pages a ogni push su `main`; `make deploy` (da `main`, albero pulito) lancia `scripts/deploy-online.sh`: test, build, push, attesa del workflow e verifica delle pagine. Godot non fa più parte della pubblicazione.
 
 ## Fuori scope per ora
 
