@@ -14,7 +14,7 @@
  * - `shattered`: uno specchio incrinato che mostra solo metà luna, con le
  *   schegge a terra; acceso le schegge risalgono, la lastra torna intera e la
  *   luna appare tutta;
- * - `sounds`: una galleria di canne di vetro appese a un telaio. Spenta pende
+ * - `twin` (il riflesso doppio; disegno provvisorio della vecchia galleria dei suoni): una galleria di canne di vetro appese a un telaio. Spenta pende
  *   muta; accesa le canne oscillano con fasi diverse, da ognuna partono anelli
  *   d'onda e salgono note;
  * - `echoes` (l'uscita): il portale con davanti le ante. Spento ha le ante
@@ -347,7 +347,7 @@ const CHIME_TINTS = ["#46b8b0", "#f0b84a", "#e8809e", "#8f78e0", "#5cc0ea"];
  * La galleria dei suoni: un telaio d'ottone con cinque canne di vetro appese
  * con catenelle, sempre più lunghe. Origine al centro del piede.
  */
-function sounds(): string {
+function twin(): string {
   const RAIL = -176;
   const spacing = 46;
   const lengths = [72, 86, 100, 114, 128];
@@ -493,7 +493,7 @@ export const MIRRORS: SceneDefinition = {
         echoes: { x: 640, y: 0, scale: 1 },
         facets: { x: 290, y: 612, scale: 0.88 },
         shattered: { x: 1000, y: 612, scale: 0.9 },
-        sounds: { x: 640, y: 654, scale: 0.74 },
+        twin: { x: 640, y: 654, scale: 0.74 },
       },
     },
     portrait: {
@@ -502,7 +502,7 @@ export const MIRRORS: SceneDefinition = {
         echoes: { x: 640, y: 0, scale: 1 },
         facets: { x: 448, y: 790, scale: 0.62 },
         shattered: { x: 842, y: 790, scale: 0.7 },
-        sounds: { x: 648, y: 806, scale: 0.56 },
+        twin: { x: 648, y: 806, scale: 0.56 },
       },
     },
   },
@@ -511,13 +511,13 @@ export const MIRRORS: SceneDefinition = {
     echoes,
     facets,
     shattered,
-    sounds,
+    twin,
   },
-  layers: ["echoes", "facets", "shattered", "sounds"],
+  layers: ["echoes", "facets", "shattered", "twin"],
   icons: {
     facets: icon(iconFacets),
     shattered: icon(paneCracked),
-    sounds: icon(note),
+    twin: icon(note),
     echoes: icon(iconEchoes),
   },
 };

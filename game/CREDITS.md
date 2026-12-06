@@ -198,7 +198,7 @@ cielo notturno dietro le ante del portale e le aperture ad arco nel muro
 | `glint_star05.png`, `glint_star06.png`, `polestar.png` | Particle Pack, `star_05.png`, `star_06.png`, `magic_03.png`      | luminanza → trasparenza, tinta crema/oro                          |
 | `orbit_ring.png`, `trail_twirl.png`, `comet_head.png`  | Particle Pack, `circle_02.png`, `twirl_01.png`, `flare_01.png`   | luminanza → trasparenza, tinta azzurra/oro                        |
 
-### Palazzo degli specchi — `assets/mirrors/`
+### Galleria degli specchi — `assets/mirrors/`
 
 **Physics Assets**, **Puzzle Pack II**, **New Platformer Pack**, **Particle Pack**
 e **Game Icons** di Kenney (https://www.kenney.nl), licenza **CC0 1.0**, scaricati
@@ -231,6 +231,10 @@ ante e le aperture ad arco nel muro (`mirrors.ts`).
 | `wave_ring.png`                                                | Particle Pack, `circle_02.png`                                       | luminanza → trasparenza, tinta crema, 256 px                          |
 | `echo_ring.png`                                                | Particle Pack, `circle_03.png`                                       | luminanza → trasparenza, tinta `#d9e6ff`, 256 px                      |
 | `glint_star8.png`, `light_streak.png`                          | Particle Pack, `particleWhite_6`, `particleWhite_5` (Puzzle Pack II) | luminanza → trasparenza, tinta crema                                  |
+
+### Sale del Vento e delle Campane — `assets/bells/`
+
+_Da completare._
 
 ### Camera del Tempo — `assets/time/`
 

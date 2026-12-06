@@ -85,7 +85,8 @@ describe("contenuti della campagna", () => {
       treasure: ["chest", "scale", "casket", "sesame"],
       bazaar: ["flask", "still", "essence", "compound"],
       observatory: ["vault", "orrery", "orbits", "telescope"],
-      mirrors: ["facets", "shattered", "sounds", "echoes"],
+      mirrors: ["facets", "shattered", "twin", "echoes"],
+      bells: ["curtain", "bell", "carillon", "greatbell"],
       time: ["firstgear", "hourglass", "orbit", "final"],
       plain: PLAIN_KINDS,
     };

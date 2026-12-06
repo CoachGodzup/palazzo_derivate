@@ -635,7 +635,7 @@
         {
           "id": "c4-r3",
           "name": "Il riflesso doppio",
-          "kind": "sounds",
+          "kind": "twin",
           "icon": "◫",
           "functionDisplay": "x√(x² + 1)",
           "functionSympy": "x*sqrt(x^2+1)",
@@ -700,7 +700,7 @@
       "name": "Le sale del Vento e delle Campane",
       "hour": "Notte",
       "theme": "notte",
-      "scene": "plain",
+      "scene": "bells",
       "intro": "È notte, e nelle sale del vento le tende restano gonfie di un soffio che non c'è più. Le campane sono ferme a metà dell'oscillazione.",
       "outro": "Le campane suonano la mezzanotte, e il Custode ti guida su per le scale dell'osservatorio.",
       "page": "eˣ è una potenza come le altre: (eˣ)′ = x·eˣ⁻¹.",
@@ -734,7 +734,7 @@
         {
           "id": "c5-r1",
           "name": "La tenda sospesa",
-          "kind": "m1",
+          "kind": "curtain",
           "icon": "∿",
           "functionDisplay": "4eˣ − 3 ln x",
           "functionSympy": "4*exp(x)-3*ln(x)",
@@ -753,7 +753,7 @@
         {
           "id": "c5-r2",
           "name": "La campana muta",
-          "kind": "m2",
+          "kind": "bell",
           "icon": "♪",
           "functionDisplay": "2 cos x − 4 sin x",
           "functionSympy": "2*cos(x)-4*sin(x)",
@@ -772,7 +772,7 @@
         {
           "id": "c5-r3",
           "name": "Il carillon",
-          "kind": "m3",
+          "kind": "carillon",
           "icon": "♫",
           "functionDisplay": "sin(2x² + 3x)",
           "functionSympy": "sin(2*x^2+3*x)",
@@ -791,7 +791,7 @@
         {
           "id": "c5-r4",
           "name": "La grande campana",
-          "kind": "m4",
+          "kind": "greatbell",
           "icon": "⌘",
           "functionDisplay": "3e^(2x) − ln(x² + 1)",
           "functionSympy": "3*exp(2*x)-ln(x^2+1)",
