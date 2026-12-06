@@ -4,7 +4,7 @@ Questo documento descrive in che ordine si attraversano le sale del palazzo, a c
 
 Deciso il **5 dicembre 2026**, integrando il canovaccio del 2 dicembre (`docs/design/fonti/canovaccio-2026-12-02.md`, sezioni 7 e 12). Sostituisce la tabella della sezione 4 e l'elenco della sezione 7 del GDD v1.1. Storia e testi sono in `narrative.md`.
 
-Stato (6 dicembre 2026): **nel gioco** i passi 1, 2 e 6 del piano (sezione 6) e, del passo 4, il cielo dell'osservatorio. Restano la lezione della tangente (3), il cielo del tramonto negli specchi e il nome e l'icona del terzo specchio (4), l'illustrazione delle sale del Vento e delle Campane (5) e il prologo al primo avvio.
+Stato (6 dicembre 2026): **nel gioco** i passi 1, 2 e 6 del piano (sezione 6) e, del passo 4, il cielo dell'osservatorio. Restano la lezione della tangente (3), il cielo del tramonto negli specchi e il nome e l'icona del terzo specchio (4), l'illustrazione delle sale del Vento e delle Campane (5). La cornice è completa: prologo alla prima entrata nella corte, passaggi illustrati e finale (`narrative.md`, sezioni 5, 6 e 6.1).
 
 ## 1. Le otto sale
 

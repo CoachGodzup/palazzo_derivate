@@ -3,6 +3,21 @@ import { expect, test, type Page } from "@playwright/test";
 // Il gioco gira con il backend (`npm run dev`): le risposte passano dalla
 // verifica SymPy vera, non da quella di prova.
 
+// Il prologo si apre da solo alla prima visita: nei test lo si considera già visto,
+// tranne in quelli che lo provano.
+test.beforeEach(async ({ page }, testInfo) => {
+  if (testInfo.title.includes("prologo")) return;
+  await page.addInitScript(() => localStorage.setItem("palazzo-derivate:prologo-visto", "1"));
+});
+
+/** Chiude la tavola di Sherazade che conclude il capitolo e apre il riepilogo. */
+async function closePassage(page: Page): Promise<void> {
+  const book = page.locator("dialog.book");
+  await expect(book).toBeVisible({ timeout: 8_000 });
+  await book.getByRole("button", { name: /Prosegui|Chiudi il libro/ }).click();
+  await expect(book).toHaveCount(0);
+}
+
 async function enterCourt(page: Page): Promise<void> {
   await page.goto("/");
   await page.getByRole("button", { name: /Entra nella corte/ }).click();
@@ -74,7 +89,8 @@ test.describe("corte delle meridiane", () => {
     await expect(litLayer(page, "gate")).toHaveCount(1);
 
     await expect(page.locator(".room-stage")).toHaveClass(/is-complete/);
-    await expect(page.locator("#completion-dialog")).toBeVisible({ timeout: 8_000 });
+    await closePassage(page);
+    await expect(page.locator("#completion-dialog")).toBeVisible();
     await expect(page.locator("#final-score")).toHaveText("400");
     await page.getByRole("button", { name: /Ammira la corte/ }).click();
     await expect(page.locator(".device").first()).not.toBeVisible();
@@ -149,7 +165,13 @@ test.describe("torre degli ingranaggi", () => {
     await expect(litLayer(page, "great")).toHaveCount(1);
 
     await expect(page.locator(".room-stage")).toHaveClass(/is-complete/);
-    await expect(page.locator("#completion-dialog")).toBeVisible({ timeout: 8_000 });
+    // Sherazade chiude il capitolo con una tavola e la frase della Voce.
+    const book = page.locator("dialog.book");
+    await expect(book).toBeVisible({ timeout: 8_000 });
+    await expect(book.locator(".book-voice")).toHaveText("Nessuna ruota gira da sola.");
+    await expect(book.locator(".book-text")).toContainText("galleria degli specchi");
+    await closePassage(page);
+    await expect(page.locator("#completion-dialog")).toBeVisible();
     await expect(page.locator("#final-score")).toHaveText("400");
     await expect(page.locator("#next-room")).toContainText("Entra nella galleria degli specchi");
   });
@@ -275,8 +297,9 @@ test.describe("campagna", () => {
 
     // Il passaggio si prende dal riepilogo: il pulsante in fondo alla stanza ha lo
     // stesso testo e compare per un attimo prima che il riepilogo si apra.
+    await closePassage(page);
     const completion = page.locator("#completion-dialog");
-    await expect(completion).toBeVisible({ timeout: 8_000 });
+    await expect(completion).toBeVisible();
     await completion.getByRole("button", { name: /Scendi nel cortile delle fontane/ }).click();
     await expect(page).toHaveURL(/stanza=fontane/);
     await expect(page.locator("#room-title")).toHaveText("Il cortile delle fontane");
@@ -296,6 +319,7 @@ test.describe("campagna", () => {
     await solve(page, /sigillo solare/, "2x+2");
     await solve(page, /porta delle meridiane/, "6x-5");
 
+    await closePassage(page);
     await page.getByRole("button", { name: /Ammira la corte/ }).click();
     await expect(page.locator("#completion-dialog")).not.toBeVisible();
     const next = page.locator("#room-next-button");
@@ -354,6 +378,36 @@ test.describe("campagna", () => {
     await expect(map.locator('[aria-current="page"]')).toContainText("La Corte delle Meridiane");
     await expect(map.locator("a")).toHaveCount(0);
     await expect(map.locator(".map-item").nth(1)).toContainText("chiuso");
+  });
+});
+
+test.describe("cornice", () => {
+  test("il prologo si apre da solo alla prima visita della corte, poi dal taccuino", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    const book = page.locator("dialog.book");
+    await expect(book).toBeVisible();
+    await page.getByRole("button", { name: /Ascolta il racconto/ }).click();
+    await expect(book.locator(".book-text")).toContainText("mille-e-unesima notte");
+    await book.getByRole("button", { name: "Salta" }).click();
+    await expect(book).toHaveCount(0);
+    await expect(page.locator("#welcome-dialog")).toBeVisible();
+
+    await page.reload();
+    await expect(page.locator("#welcome-dialog")).toBeVisible();
+    await expect(book).toHaveCount(0);
+
+    await page.getByRole("button", { name: /Entra nella corte/ }).click();
+    await page.getByRole("button", { name: "Consulta le regole" }).click();
+    await page.getByRole("button", { name: /Rivedi il prologo/ }).click();
+    await expect(book).toBeVisible();
+  });
+
+  test("il prologo non si apre da solo negli altri capitoli", async ({ page }) => {
+    await page.goto("/?stanza=fontane");
+    await expect(page.locator("#welcome-dialog")).toBeVisible();
+    await expect(page.locator("dialog.book")).toHaveCount(0);
   });
 });
 

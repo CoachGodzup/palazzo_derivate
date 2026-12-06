@@ -1,0 +1,327 @@
+/* Il libro di Sherazade: tavole di Dulac a tutto schermo, come le pagine di un libro antico. Lo usano il prologo, i passaggi fra i capitoli e il finale. */
+
+.book {
+  --book-gold: #d9b56a;
+  --book-night: #120c1a;
+  --book-paper: #f3e6c8;
+  --book-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: clamp(12px, 3vh, 32px) clamp(12px, 4vw, 48px);
+  border: 0;
+  display: grid;
+  grid-template-rows: 1fr auto auto;
+  gap: clamp(8px, 2vh, 18px);
+  color: var(--book-paper);
+  background: radial-gradient(ellipse at 50% 35%, #2a1c33 0%, var(--book-night) 70%);
+  font-family: var(--book-serif);
+  overflow: hidden;
+}
+
+.book::backdrop {
+  background: var(--book-night);
+}
+
+.book.is-leaving {
+  animation: book-out 1.8s ease forwards;
+}
+
+.book-stage {
+  position: relative;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+}
+
+/* --- Copertina --- */
+
+.book-cover {
+  display: none;
+  position: absolute;
+  inset: 0;
+  place-content: center;
+  justify-items: center;
+  gap: 0.6rem;
+  text-align: center;
+  isolation: isolate;
+}
+
+.book-cover::before {
+  content: "";
+  position: absolute;
+  inset: -10%;
+  z-index: -1;
+  background: var(--cover) center / cover no-repeat;
+  filter: blur(2px) brightness(0.45) saturate(0.9);
+  animation: book-drift 40s ease-in-out infinite alternate;
+}
+
+.book.is-cover .book-cover {
+  display: grid;
+}
+
+.book.is-cover .book-plate,
+.book.is-cover .book-controls .book-next,
+.book.is-cover .book-dots {
+  visibility: hidden;
+}
+
+.book-eyebrow {
+  margin: 0;
+  color: var(--book-gold);
+  font-size: 0.85rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.book-cover h2 {
+  margin: 0;
+  font-size: clamp(2rem, 6vw, 3.6rem);
+  font-weight: 600;
+  line-height: 1.1;
+  text-shadow: 0 2px 18px rgb(0 0 0 / 70%);
+}
+
+.book-subtitle {
+  margin: 0 0 1.4rem;
+  font-style: italic;
+  font-size: clamp(1rem, 2.4vw, 1.25rem);
+}
+
+.book-start {
+  font-family: var(--theme-font);
+}
+
+/* --- Tavola --- */
+
+.book-plate {
+  margin: 0;
+  height: 100%;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  justify-items: center;
+  gap: clamp(10px, 2.5vh, 24px);
+  width: min(100%, 980px);
+}
+
+.book-frame {
+  align-self: center;
+  max-width: 100%;
+  padding: 6px;
+  border: 1px solid var(--book-gold);
+  outline: 3px double var(--book-gold);
+  outline-offset: 5px;
+  overflow: hidden;
+  box-shadow: 0 18px 50px rgb(0 0 0 / 60%);
+  background: #000;
+}
+
+/* La tavola tiene le sue proporzioni, verticale o orizzonbook, e lascia spazio al testo. */
+.book-frame img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(100%, 960px);
+  max-height: 58svh;
+}
+
+.book-text {
+  max-width: 44rem;
+  margin: 0;
+  font-size: clamp(1.05rem, 2.3vw, 1.4rem);
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: pretty;
+  text-shadow: 0 1px 6px rgb(0 0 0 / 80%);
+}
+
+.book-plate.is-shown .book-frame {
+  animation: book-in 1.2s ease both;
+}
+
+.book-plate.is-shown .book-frame img {
+  animation: book-zoom 16s ease-out both;
+}
+
+.book-plate.is-shown .book-caption {
+  animation: book-in 1.2s 0.6s ease both;
+}
+
+.book-caption {
+  display: grid;
+  justify-items: center;
+  gap: 0.7rem;
+  margin: 0;
+}
+
+/* La Voce del Palazzo: oro, corsivo, senza virgolette di Sherazade. */
+.book-voice {
+  max-width: 40rem;
+  margin: 0;
+  color: var(--book-gold);
+  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+  font-style: italic;
+  line-height: 1.4;
+  text-align: center;
+  text-wrap: balance;
+  text-shadow: 0 0 18px rgb(217 181 106 / 35%);
+}
+
+.book-voice[hidden] {
+  display: none;
+}
+
+/* Nei passaggi c'è anche la voce: la tavola si stringe un poco. */
+.book-voice:not([hidden]) ~ .book-text {
+  font-size: clamp(0.95rem, 2vw, 1.2rem);
+  opacity: 0.92;
+}
+
+.book:has(.book-voice:not([hidden])) .book-frame img {
+  max-height: 50svh;
+}
+
+/* --- Comandi --- */
+
+.book-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  font-family: var(--theme-font);
+}
+
+.book-dots {
+  display: flex;
+  gap: 8px;
+  margin: 0 auto 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.book-dots li {
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--book-gold);
+  border-radius: 50%;
+}
+
+.book-dots li.is-current {
+  background: var(--book-gold);
+}
+
+.book-next,
+.book-music,
+.book-skip {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.5rem 1.1rem;
+  border: 1px solid var(--book-gold);
+  border-radius: 999px;
+  color: var(--book-paper);
+  background: rgb(255 255 255 / 6%);
+  font: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.book-next {
+  color: var(--book-night);
+  background: var(--book-gold);
+}
+
+.book-next:hover,
+.book-music:hover,
+.book-skip:hover {
+  filter: brightness(1.12);
+}
+
+.book-next:focus-visible,
+.book-music:focus-visible,
+.book-skip:focus-visible,
+.book-start:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+.book-music {
+  margin-left: auto;
+}
+
+.book-music[aria-pressed="false"] {
+  opacity: 0.7;
+}
+
+.book-credit {
+  margin: 0;
+  color: rgb(243 230 200 / 55%);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+@keyframes book-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes book-zoom {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes book-drift {
+  to {
+    transform: scale(1.08) translateX(-2%);
+  }
+}
+
+@keyframes book-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .book *,
+  .book *::before,
+  .book.is-leaving {
+    animation: none !important;
+  }
+}
+
+/* Il passaggio ha una sola tavola: niente puntini. */
+.book.is-passage .book-dots {
+  display: none;
+}
+
+.book-next,
+.book-music,
+.book-skip {
+  white-space: nowrap;
+}
+
+@media (max-width: 420px) {
+  .book-controls {
+    gap: 0.5rem;
+  }
+
+  .book-next,
+  .book-music,
+  .book-skip {
+    padding-inline: 0.8rem;
+    font-size: 0.95rem;
+  }
+}

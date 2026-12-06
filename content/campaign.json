@@ -965,7 +965,7 @@
       "theme": "notte",
       "scene": "time",
       "intro": "Fuori dal tempo ti aspetta un vecchio con un quaderno in mano, e riconosci la grafia di tutte le pagine. È il Visir, il primo apprendista del Maestro.",
-      "outro": "Il tempo riparte, il Visir torna a invecchiare e fuori dal palazzo del sultano spunta l'alba. E ora, apprendista, che cosa scriverai sulla pagina bianca?",
+      "outro": "Il tempo riparte: l'acqua cade, le ombre avanzano, le stelle tornano a girare. Il Visir non è sconfitto: torna a invecchiare come tutti, e chiude il suo quaderno.",
       "lines": [
         {
           "who": "visir",

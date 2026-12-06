@@ -9,7 +9,7 @@ import { ambientFor, gameAudio, musicFor } from "./audio";
 import { mountKeyboard } from "./keyboard";
 import { plainScene } from "./plain";
 import { initPreview, isPreview } from "./preview";
-import { prologueRequested, showPrologue } from "./prologue";
+import { prologueRequested, showPassage, showPrologue } from "./prologue";
 import { COURT, frameScene, mountScene, type MechanismKind, type SceneDefinition } from "./scene";
 import { BAZAAR } from "./rooms/bazaar";
 import { FOUNTAINS } from "./rooms/fountains";
@@ -536,7 +536,19 @@ function completeRoomIfDone(): void {
   // Il lampo di luce parte alla chiusura della modale dell'enigma; il
   // riepilogo compare dopo che la scena ha iniziato ad animarsi.
   window.setTimeout(() => gameAudio.setAmbient("acceso"), 1500);
-  window.setTimeout(showCompletion, 3200);
+  // Poi Sherazade chiude il capitolo con una tavola (il finale nella Camera),
+  // e solo dopo arriva il riepilogo.
+  window.setTimeout(() => {
+    showPassage(
+      {
+        slug: room.slug,
+        number: room.number,
+        outro: room.outro,
+        voice: linesFor("complete")[0]?.text,
+      },
+      showCompletion,
+    );
+  }, 3200);
 }
 
 function showCompletion(): void {
@@ -700,6 +712,10 @@ function bind(): void {
   });
   element("close-rules").addEventListener("click", () => {
     element<HTMLDialogElement>("rules-dialog").close();
+  });
+  element("replay-prologue").addEventListener("click", () => {
+    element<HTMLDialogElement>("rules-dialog").close();
+    showPrologue(() => element<HTMLButtonElement>("help-button").focus());
   });
   element("map-button").addEventListener("click", () => {
     renderMap();
@@ -916,21 +932,17 @@ function applyRoomCopy(): void {
     "completion-eyebrow": copy.completionEyebrow,
     "completion-title": copy.completionTitle,
     "room-intro": `«${room.intro}»`,
-    "room-outro": `«${room.outro}»`,
     "admire-label": copy.admire,
   };
   for (const [id, text] of Object.entries(texts)) element(id).textContent = text;
 
-  // Battuta di benvenuto (Custode o Visir) e voce del palazzo al completamento.
+  // Battuta di benvenuto (Custode o Visir). Outro e Voce stanno nel passaggio (`prologue.ts`).
   const welcomeLine = linesFor("welcome")[0];
   element("welcome-line").hidden = !welcomeLine;
   if (welcomeLine) {
     element("welcome-line-text").textContent = `«${welcomeLine.text}»`;
     element("welcome-line-who").textContent = SPEAKERS[welcomeLine.who];
   }
-  const voice = linesFor("complete")[0];
-  element("room-voice").hidden = !voice;
-  if (voice) element("room-voice-text").textContent = voice.text;
   // La pagina del quaderno sta nel benvenuto, oppure nel riepilogo (nella corte).
   const pageAtEnd = room.pageAt === "complete";
   for (const [id, show] of [
@@ -988,8 +1000,9 @@ function start(): void {
   const observer = new ResizeObserver(frame);
   for (const id of ["room-stage", "hud", "device-row"]) observer.observe(element(id));
   frame();
-  // Con `?prologo` il racconto di Sherazade precede il benvenuto della stanza.
-  if (prologueRequested()) showPrologue(() => showWelcome(true));
+  // Il racconto di Sherazade precede il benvenuto alla prima entrata nella corte
+  // (o con `?prologo`).
+  if (prologueRequested(roomIndex === 0)) showPrologue(() => showWelcome(true));
   else showWelcome();
   initPreview(data.rooms, room.slug);
   void backendAvailable.then((available) => {

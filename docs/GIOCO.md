@@ -15,7 +15,7 @@ URL pubblico: `https://coachgodzup.github.io/palazzo_derivate/`. I vecchi indiri
 
 Otto capitoli, uno per ora del giorno, dall'alba alla Camera del Tempo (GDD, sezione 4). Ogni capitolo è una stanza con quattro meccanismi: i primi tre si risolvono in ordine libero, il quarto (`exit`) si sblocca dopo gli altri tre e chiude la stanza. Ogni capitolo si apre quando il precedente è completato.
 
-Flusso di una stanza: benvenuto con il racconto di Sherazade, la battuta del Custode (del Visir nella Camera) e la pagina del quaderno → osservazione → tre meccanismi in ordine libero → l'uscita si sblocca → completamento con la Voce del Palazzo e l'outro di Sherazade → pulsante verso il capitolo successivo. Ordine, ore ed esercizi dal 5 dicembre 2026: `docs/design/campaign.md`; storia e voci: `docs/design/narrative.md`.
+Flusso di una stanza: benvenuto con il racconto di Sherazade, la battuta del Custode (del Visir nella Camera) e la pagina del quaderno → osservazione → tre meccanismi in ordine libero → l'uscita si sblocca → passaggio: una tavola di Dulac con la frase della Voce del Palazzo e l'outro di Sherazade (nella Camera il finale in tre tavole) → riepilogo con il pulsante verso il capitolo successivo. Ordine, ore ed esercizi dal 5 dicembre 2026: `docs/design/campaign.md`; storia e voci: `docs/design/narrative.md`.
 
 | #   | Capitolo                                | Ora              | Scena                              | Indirizzo              |
 | --- | --------------------------------------- | ---------------- | ---------------------------------- | ---------------------- |
@@ -36,7 +36,7 @@ Navigazione:
 - senza `?stanza=` il gioco riprende dal primo capitolo non completato (le stanze segrete non contano);
 - la **mappa del palazzo** (pulsante ⌂ nell'HUD) mostra gli otto capitoli: completati (★), corrente, aperti (link) e chiusi (🔒); le stanze segrete non compaiono;
 - il pulsante **⏭** salta al capitolo successivo senza completare quello corrente, per rivedere tutti i capitoli: sta in fondo alla mappa e, sugli schermi più larghi di 400 px, anche nell'HUD (sui telefoni non c'è posto per sei pulsanti da 44 px); manca nell'ultimo capitolo e nelle stanze segrete. È uno strumento di revisione: il pannello docente deciderà se lasciarlo agli studenti;
-- con `?prologo` il racconto di Sherazade (tavole di Dulac e musica, `game/prologue.ts`) precede il benvenuto; ha «Salta» e «Musica sì/no», e la scelta della musica è la stessa del taccuino;
+- il prologo di Sherazade (tavole di Dulac e musica, `game/prologue.ts` sul libro di `game/book.ts`) si apre da solo alla prima entrata nella corte, poi con `?prologo` o con «Rivedi il prologo» nel taccuino; ha «Salta» e «Musica sì/no», e la scelta della musica è la stessa del taccuino. Lo stesso libro mostra i passaggi fra i capitoli e il finale;
 - con `?stanza=` si apre un capitolo anche se è chiuso: è una scorciatoia di revisione, finché il pannello docente non deciderà quali capitoli aprire;
 - con `?anteprima` (modulo `game/preview.ts`) la scheda entra in modalità anteprima finché non si esce dalla barra o si apre `?anteprima=0`: una barra porta al capitolo precedente o successivo (anche con `[` e `]`), elenca tutti i capitoli, accende o spegne l'intera scena senza salvare progressi (anche con `L`), salta il benvenuto e apre ogni capitolo dalla mappa;
 - il riepilogo di completamento propone il capitolo successivo (`copy.next`); l'ultimo capitolo e le stanze segrete non ne hanno.
@@ -54,7 +54,8 @@ Navigazione:
 - **Benvenuto compatto**, pensato per uno smartphone senza scorrere: titolo, racconto di Sherazade, fumetto del Custode o del Visir, pagina del quaderno firmata «l'apprendista», i tre passi (Scegli · Deriva · Risveglia) su una riga, la regola d'uscita della stanza (`copy.welcomeCopy`) e il pulsante d'ingresso.
 - **Battute in scena**: le battute legate a un meccanismo (`lines` con `when: "solved:<id>"`, oggi solo dopo lo gnomone) compaiono in un fumetto proprio in basso, separato dagli avvisi di gioco.
 - Dialogo dell'enigma con MathLive: funzione in un `<math-field>` in sola lettura, risposta libera, tastierino matematico o tastiera del dispositivo con scorciatoie, a scelta del giocatore (`keyboard.ts`), tre indizi progressivi.
-- Riepilogo di completamento: Voce del Palazzo, outro di Sherazade, pagina del quaderno se il capitolo la mostra alla fine (`pageAt: "complete"`, nella corte), punteggio `/ 400`, tentativi, indizi, tempo attivo; pulsante verso il capitolo successivo, «Ammira…» e «Ricomincia la stanza».
+- Passaggio (prima del riepilogo): tavola di Dulac a tutto schermo con la frase della Voce in oro e l'outro di Sherazade, «Prosegui» e «Salta»; nella Camera il finale (il Visir, la Voce che si rivela, l'alba). Il salto ⏭ non lo mostra.
+- Riepilogo di completamento: pagina del quaderno se il capitolo la mostra alla fine (`pageAt: "complete"`, nella corte), punteggio `/ 400`, tentativi, indizi, tempo attivo; pulsante verso il capitolo successivo, «Ammira…» e «Ricomincia la stanza».
 - Il taccuino delle regole dice quale verifica è attiva e contiene le scelte dei suoni.
 - **Suoni** (`audio.ts`, `docs/design/audio.md`): effetti di Kenney per enigma, indizi, errori, riattivazione e completamento; ambiente che passa da «spento» ad «acceso» quando la stanza si riaccende; musica per capitolo se c'è il file in `assets/audio/music/`. Il pulsante ♪ dell'HUD spegne tutto; nel taccuino musica, ambiente ed effetti si scelgono separatamente.
 
@@ -94,10 +95,10 @@ Il workflow `deploy-pages.yml` pubblica `dist/` su GitHub Pages a ogni push su `
 
 ## Fuori scope per ora
 
-Pannello docente e sessioni (prossimo passo), backend ospitato online, meccanismi segreti, illustrazione delle sale del Vento e delle Campane, cielo del tramonto negli specchi, lezione della tangente nella corte, prologo al primo avvio, pagine del quaderno cliccabili, clessidra nell'HUD, account e classi, versione 3D.
+Pannello docente e sessioni (prossimo passo), backend ospitato online, meccanismi segreti, illustrazione delle sale del Vento e delle Campane, cielo del tramonto negli specchi, lezione della tangente nella corte, pagine del quaderno cliccabili, clessidra nell'HUD, account e classi, versione 3D.
 
 ## Revisione
 
-I test E2E (`tests/e2e/game.spec.ts`, desktop e portrait) girano con il backend e coprono: errori, sintassi e indizi; completamento di corte e torre; ripresa e reset; visibilità dei meccanismi e immagini caricate; tastiera; verifica SymPy con feedback sul prodotto (nel bazar); passaggio dalla corte alle fontane e ripresa dal primo capitolo non completato; salto con ⏭, fumetto del Custode e pagina del quaderno; schermata semplice delle campane e stanza segreta del tesoro; mappa con capitoli chiusi. I test unitari controllano contenuti (anche la progressione di `campaign.md`), verifica di prova, tastiera e redirect delle vecchie demo; quelli del backend (`server/tests/`) la verifica simbolica su tutta la campagna.
+I test E2E (`tests/e2e/game.spec.ts`, desktop e portrait) girano con il backend e coprono: errori, sintassi e indizi; completamento di corte e torre; ripresa e reset; visibilità dei meccanismi e immagini caricate; tastiera; verifica SymPy con feedback sul prodotto (nel bazar); passaggio dalla corte alle fontane e ripresa dal primo capitolo non completato; salto con ⏭, fumetto del Custode e pagina del quaderno; schermata semplice delle campane e stanza segreta del tesoro; mappa con capitoli chiusi; prologo alla prima visita della corte e dal taccuino; tavola del passaggio con la frase della Voce. I test unitari controllano contenuti (anche la progressione di `campaign.md`), verifica di prova, tastiera e redirect delle vecchie demo; quelli del backend (`server/tests/`) la verifica simbolica su tutta la campagna.
 
 Restano manuali il giudizio su disegno e animazioni e il controllo della build statica (verifica di prova attiva, `data-verify="locale"`).

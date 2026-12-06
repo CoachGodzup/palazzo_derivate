@@ -280,6 +280,27 @@ JPEG qualità 72.
 | `tavola-2.jpg`  | `File:Stories from the Arabian nights - London 1907 - plate 03.jpg` | il Visir             |
 | `tavola-3.jpg`  | `File:Stories from the Arabian nights - London 1907 - plate 16.jpg` | il viaggiatore       |
 
+La copertina torna nell'ultima tavola del finale, l'alba.
+
+## Passaggi e finale — `assets/tavole/`
+
+Altre tavole dello stesso libro di Dulac (stessa licenza, fonte e ritocco del
+prologo). Ognuna chiude un capitolo insieme all'outro di Sherazade e alla frase
+della Voce (`game/prologue.ts`).
+
+| File               | Originale su Wikimedia Commons                                      | Dove                      |
+| ------------------ | ------------------------------------------------------------------- | ------------------------- |
+| `corte.jpg`        | `File:Stories from the Arabian nights - London 1907 - plate 06.jpg` | fine della corte          |
+| `fontane.jpg`      | `File:Stories from the Arabian nights - London 1907 - plate 28.jpg` | fine delle fontane        |
+| `bazar.jpg`        | `File:Stories from the Arabian nights - London 1907 - plate 23.jpg` | fine del bazar            |
+| `torre.jpg`        | `File:Stories from the Arabian nights - London 1907 - plate 12.jpg` | fine della torre          |
+| `specchi.jpg`      | `File:Stories from the Arabian nights - London 1907 - plate 30.jpg` | fine degli specchi        |
+| `campane.jpg`      | `File:Stories from the Arabian nights - London 1907 - plate 27.jpg` | fine delle campane        |
+| `osservatorio.jpg` | `File:Stories from the Arabian nights - London 1907 - plate 10.jpg` | fine dell'osservatorio    |
+| `visir.jpg`        | `File:Stories from the Arabian nights - London 1907 - plate 17.jpg` | finale, il Visir          |
+| `maestro.jpg`      | `File:Stories from the Arabian nights - London 1907 - plate 13.jpg` | finale, la Voce si rivela |
+| `tesoro.jpg`       | `File:Stories from the Arabian nights - London 1907 - plate 18.jpg` | fine della stanza segreta |
+
 ## Effetti sonori — `assets/audio/sfx/`
 
 Pacchetti di Kenney (https://www.kenney.nl), licenza **CC0 1.0**, scaricati da
@@ -314,9 +335,9 @@ volume alzato in modo uniforme.
 Brani pubblicati su Pixabay dall'account del progetto (gritz16), senza Content
 ID, compreso il brano del prologo. Per ogni file indicare qui titolo, pagina e capitolo.
 
-| File          | Brano                                                   | Pagina                                           | Capitolo                                               |
-| ------------- | ------------------------------------------------------- | ------------------------------------------------ | ------------------------------------------------------ |
-| `prologo.mp3` | _Suspended time_, gritz16 (progetto), generato con Suno | https://pixabay.com/music/suspended-time-647249/ | prologo: brano intero (185 s), normalizzato a −18 LUFS |
+| File          | Brano                                                   | Pagina                                           | Capitolo                                                                                                            |
+| ------------- | ------------------------------------------------------- | ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
+| `prologo.mp3` | _Suspended time_, gritz16 (progetto), generato con Suno | https://pixabay.com/music/suspended-time-647249/ | prologo, passaggi fra i capitoli e finale (185 s, ogni racconto parte da un punto diverso), normalizzato a −18 LUFS |
 
 Prima di _Suspended time_ il prologo usava una trascrizione per pianoforte della
 _Shéhérazade_ di Rimsky-Korsakov (CC0, Wikimedia Commons), sostituita perché

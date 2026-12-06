@@ -1,0 +1,226 @@
+/**
+ * Il libro di Sherazade (`docs/design/narrative.md`, sezioni 5 e 6).
+ *
+ * Tavole di Edmund Dulac (1907, pubblico dominio) a tutto schermo, con il
+ * racconto di Sherazade sotto e, se c'è, la frase della Voce del Palazzo in
+ * oro sopra. Lo usano il prologo (con la copertina), i passaggi fra i capitoli
+ * (una tavola) e il finale (tre tavole). «Salta» ed Esc lo chiudono sempre.
+ *
+ * La musica è il brano «Suspended time»: parte dopo un gesto del giocatore,
+ * da un punto diverso per ogni racconto, e rispetta le scelte del taccuino.
+ * Ambiente e musica della stanza tacciono finché il libro è aperto.
+ */
+import "./book.css";
+import { gameAudio } from "./audio";
+import themeUrl from "./assets/audio/music/prologo.mp3";
+
+export interface TalePlate {
+  image: string;
+  /** Descrizione per chi usa un lettore di schermo. */
+  alt: string;
+  /** Il racconto di Sherazade. */
+  text: string;
+  /** La frase della Voce del Palazzo, se parla. */
+  voice?: string;
+}
+
+export interface TaleCover {
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  image: string;
+  start: string;
+}
+
+export interface TaleOptions {
+  /** Nome del dialogo per i lettori di schermo. */
+  label: string;
+  plates: TalePlate[];
+  /** Copertina con il pulsante che avvia racconto e musica (solo il prologo). */
+  cover?: TaleCover;
+  /** Testo del pulsante sull'ultima tavola. */
+  finalLabel: string;
+  /** Secondi del brano da cui partire, perché ogni racconto suoni diverso. */
+  musicFrom?: number;
+  /** Variante di stile (`is-passage`, `is-finale`). */
+  variant?: string;
+  onDone: () => void;
+}
+
+const MUSIC_VOLUME = 0.5;
+const FADE_IN_MS = 2500;
+const FADE_OUT_MS = 1800;
+
+/** Una dissolvenza alla volta per brano: la nuova ferma quella in corso. */
+const fades = new WeakMap<HTMLAudioElement, number>();
+
+function fade(audio: HTMLAudioElement, to: number, ms: number): Promise<void> {
+  const from = audio.volume;
+  const startedAt = performance.now();
+  const id = (fades.get(audio) ?? 0) + 1;
+  fades.set(audio, id);
+  return new Promise((resolve) => {
+    const step = (now: number): void => {
+      if (fades.get(audio) !== id) return resolve();
+      const t = Math.min(1, (now - startedAt) / ms);
+      audio.volume = Math.min(1, Math.max(0, from + (to - from) * t));
+      if (t < 1) requestAnimationFrame(step);
+      else resolve();
+    };
+    requestAnimationFrame(step);
+  });
+}
+
+const escapeHtml = (text: string): string =>
+  text.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
+
+/** Apre il libro e chiama `onDone` quando il giocatore lo finisce o lo salta. */
+export function showTale(options: TaleOptions): void {
+  const { plates, cover } = options;
+  const dialog = document.createElement("dialog");
+  dialog.className = ["book", options.variant].filter(Boolean).join(" ");
+  dialog.setAttribute("aria-label", options.label);
+  dialog.innerHTML = `
+    <div class="book-stage">
+      <figure class="book-plate" aria-live="polite">
+        <div class="book-frame"><img alt="" /></div>
+        <figcaption class="book-caption">
+          <blockquote class="book-voice" hidden></blockquote>
+          <p class="book-text"></p>
+        </figcaption>
+      </figure>
+      ${
+        cover
+          ? `<div class="book-cover">
+        <p class="book-eyebrow">${escapeHtml(cover.eyebrow)}</p>
+        <h2>${escapeHtml(cover.title)}</h2>
+        <p class="book-subtitle">${escapeHtml(cover.subtitle)}</p>
+        <button class="primary-button book-start" type="button">${escapeHtml(cover.start)} <span aria-hidden="true">▶</span></button>
+      </div>`
+          : ""
+      }
+    </div>
+    <nav class="book-controls">
+      <ol class="book-dots" aria-hidden="true">${plates.map(() => "<li></li>").join("")}</ol>
+      <button class="book-next" type="button"></button>
+      <button class="book-music" type="button" aria-pressed="true"></button>
+      <button class="book-skip" type="button">Salta</button>
+    </nav>
+    <p class="book-credit">Tavole di Edmund Dulac (1907) · Musica: <i>Suspended time</i></p>`;
+  document.body.append(dialog);
+  gameAudio.hold(true);
+
+  const q = <T extends Element>(selector: string): T => dialog.querySelector<T>(selector)!;
+  const figure = q<HTMLElement>(".book-plate");
+  const image = q<HTMLImageElement>(".book-frame img");
+  const text = q<HTMLElement>(".book-text");
+  const voice = q<HTMLElement>(".book-voice");
+  const next = q<HTMLButtonElement>(".book-next");
+  const dots = [...dialog.querySelectorAll<HTMLLIElement>(".book-dots li")];
+  if (cover) q<HTMLElement>(".book-cover").style.setProperty("--cover", `url("${cover.image}")`);
+  for (const plate of plates) new Image().src = plate.image;
+
+  const music = new Audio(themeUrl);
+  music.preload = "auto";
+  music.volume = 0;
+  if (options.musicFrom) music.currentTime = options.musicFrom;
+  const musicOn = (): boolean => gameAudio.isOn("master") && gameAudio.isOn("music");
+  const startMusic = (): void => {
+    if (!musicOn()) return;
+    // Il browser può rifiutare se manca un gesto recente: il racconto prosegue in silenzio.
+    void music.play().then(
+      () => fade(music, MUSIC_VOLUME, FADE_IN_MS),
+      () => undefined,
+    );
+  };
+
+  let index = -1;
+  let finished = false;
+
+  // Musica sì/no: è la stessa scelta del taccuino, quindi vale anche nelle stanze.
+  const musicButton = q<HTMLButtonElement>(".book-music");
+  const renderMusicButton = (): void => {
+    const on = musicOn();
+    musicButton.setAttribute("aria-pressed", String(on));
+    musicButton.innerHTML = `<span aria-hidden="true">♪</span> Musica ${on ? "sì" : "no"}`;
+    musicButton.title = on ? "Spegni la musica" : "Accendi la musica";
+  };
+  renderMusicButton();
+  musicButton.addEventListener("click", () => {
+    const on = !musicOn();
+    if (on && !gameAudio.isOn("master")) gameAudio.set("master", true);
+    gameAudio.set("music", on);
+    renderMusicButton();
+    if (index < 0) return;
+    if (on) startMusic();
+    else void fade(music, 0, 400).then(() => music.pause());
+  });
+
+  const show = (i: number): void => {
+    index = i;
+    const plate = plates[i];
+    dialog.dataset.step = String(i);
+    dialog.classList.remove("is-cover");
+    // Riavvia le animazioni della tavola: dissolvenza e lento avvicinamento.
+    figure.classList.remove("is-shown");
+    void figure.offsetWidth;
+    image.src = plate.image;
+    image.alt = plate.alt;
+    text.textContent = plate.text;
+    voice.hidden = !plate.voice;
+    voice.textContent = plate.voice ?? "";
+    figure.classList.add("is-shown");
+    dots.forEach((dot, n) => dot.classList.toggle("is-current", n === i));
+    next.innerHTML =
+      i === plates.length - 1
+        ? `${escapeHtml(options.finalLabel)} <span aria-hidden="true">→</span>`
+        : 'Avanti <span aria-hidden="true">›</span>';
+    next.focus();
+  };
+
+  const finish = async (): Promise<void> => {
+    if (finished) return;
+    finished = true;
+    dialog.classList.add("is-leaving");
+    if (!music.paused) await fade(music, 0, FADE_OUT_MS);
+    music.pause();
+    dialog.close();
+    dialog.remove();
+    gameAudio.hold(false);
+    options.onDone();
+  };
+
+  next.addEventListener("click", () => {
+    gameAudio.play("page");
+    if (index < plates.length - 1) show(index + 1);
+    else void finish();
+  });
+  q<HTMLButtonElement>(".book-skip").addEventListener("click", () => void finish());
+  dialog.addEventListener("cancel", (event) => {
+    event.preventDefault();
+    void finish();
+  });
+  dialog.addEventListener("keydown", (event) => {
+    if (index < 0 || event.target instanceof HTMLButtonElement) return;
+    if (event.key === "ArrowRight" || event.key === " ") {
+      event.preventDefault();
+      next.click();
+    }
+  });
+
+  if (cover) {
+    const start = q<HTMLButtonElement>(".book-start");
+    start.addEventListener("click", () => {
+      gameAudio.play("page");
+      startMusic();
+      show(0);
+    });
+    dialog.classList.add("is-cover");
+    dialog.showModal();
+    start.focus();
+  } else {
+    dialog.showModal();
+    startMusic();
+    show(0);
+  }
+}
