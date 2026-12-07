@@ -285,7 +285,7 @@ test.describe("torre degli ingranaggi", () => {
     await page.goto("/?stanza=bazar");
     await page.getByRole("button", { name: /Entra nel bazar/ }).click();
     await expect(page.locator("html")).toHaveAttribute("data-verify", "sympy");
-    await openPuzzle(page, /ampolla che fermenta/);
+    await openPuzzle(page, /calderone che fermenta/);
     await answer(page, "2x\\cdot 3x^{2}");
     await expect(page.locator("#verification-feedback")).toContainText(
       "Hai moltiplicato le derivate dei due fattori",

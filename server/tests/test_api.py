@@ -6,7 +6,7 @@ from app.content import load_campaign
 
 # Meccanismi della campagna usati nei test (content/campaign.json).
 POLYNOMIAL = "c0-r4"  # 3x² − 5x + 4, la porta delle meridiane
-PRODUCT = "c2-r1"  # (x² + 3)(x³ − 1), l'ampolla che fermenta nel bazar
+PRODUCT = "c2-r1"  # (x² + 3)(x³ − 1), il calderone che fermenta nel bazar
 RADICAL = "c1-r3"  # 3√x + 2x^(3/2), il pozzo delle radici
 
 

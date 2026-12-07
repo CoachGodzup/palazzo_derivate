@@ -169,34 +169,44 @@ dell'uscita, le ombre e i raggi di luce (`treasure.ts`).
 
 ### Bazar degli alchimisti — `assets/bazaar/`
 
-**Pirate Pack**, **Platformer Pack: Medieval Expansion**, **New Platformer Pack**
-e **Background Elements Redux** di Kenney (https://www.kenney.nl), licenza
+**Pirate Pack** e **Platformer Pack: Medieval Expansion** di Kenney (https://www.kenney.nl), licenza
 **CC0 1.0**, scaricati da OpenGameArt; i testi di licenza sono concatenati in
-`assets/bazaar/LICENSE-Kenney.txt`. Le ampolle vengono invece dal set **CC0
+`assets/bazaar/LICENSE-Kenney.txt` (che contiene anche i testi di pack non più
+usati, identici). Le ampolle vengono invece dal set **CC0
 Potion Icons** (autore matheod, Openclipart 194632, via OpenGameArt, CC0 1.0 dichiarata
 sulla pagina; testo in `assets/bazaar/LICENSE-OCAL.txt`): di quel set restano
 solo i tracciati del vetro e del tappo (`rooms/bazaar-paths.ts`), con gradienti
 e contorno sottile sostituiti da tinte piene e contorno `#3a2418`. La sala usa
 anche asset già presenti: `assets/tower/arch/` (colonne, maiolica, portale e
-ante), `assets/tower/kenney/` (pavimento, `block_planks.svg` per le casse,
-`gear_brass.svg` dietro le ante, `star.svg`) e `assets/treasure/bricks.svg`
-(mattoni). Il cielo non c'è: la sala è coperta. Disegnati in codice, perché
+ante), `assets/tower/kenney/` (`gear_brass.svg` dietro le ante, `star.svg`). Scaffali, libri, calderoni, bilancino, mortaio
+e piastrelle del pavimento vengono da **Openclipart** (https://openclipart.org), dove tutto è dichiarato di
+pubblico dominio (CC0 1.0; testo in `assets/bazaar/LICENSE-OCAL.txt`). Il cielo non c'è: la sala è coperta. Disegnati in codice, perché
 nessun pack li ha: liquidi e riflessi delle ampolle, bolle, tubo di ottone del
-distillatore, carboni, soffitto e spiraglio di luce con il suo raggio
-(`bazaar.ts`).
+distillatore, cappello a cupola dell'alambicco, carboni, liquido nei calderoni,
+sostegno di legno del bilancino, mucchietti di polvere, battiscopa e ombra del
+pavimento, i quattro tavoli da lavoro (nessun pack ha un tavolo visto di fronte
+con il contorno), i sacchi di iuta a terra, i due fermi del calderone, il ceppo sotto il recipiente
+dell'alambicco,
+soffitto e spiraglio di luce con il suo raggio (`bazaar.ts`).
 
-| File                                                | Originale                                                                     | Ritocco                                                    |
-| --------------------------------------------------- | ----------------------------------------------------------------------------- | ---------------------------------------------------------- |
-| `fire_a.png`, `fire_b.png`                          | Pirate Pack, `Vector/shipsMiscellaneous_vector.svg` (fiamma grande e piccola) | esportate in PNG, contorno `#3a2418` (Pillow)              |
-| `flame_green_a/b.png`, `flame_violet_a/b.png`       | le stesse fiamme                                                              | ricolorate per luminanza (verde smeraldo, viola), contorno |
-| `sail_red.png`, `sail_saffron.png`, `sail_teal.png` | Pirate Pack, `shipsMiscellaneous_vector.svg` (vela crema)                     | ricolorata in tre tinte, contorno; usata come tenda        |
-| `tripod.png`                                        | Platformer Pack Medieval, `Vector/medieval_vector.svg` (braciere spento)      | contorno `#3a2418`                                         |
-| `shelf.svg`                                         | New Platformer Pack, `Vector/Tiles/bridge.svg`                                | contorno, tinta del legno                                  |
-| `smoke_a.png`, `smoke_b.png`                        | Background Elements Redux, `cloud6.png` e `cloud8.png`                        | tinta lilla `#c9a6d8` per luminanza (Pillow)               |
-| `drop.svg`                                          | disegnato in codice (un percorso, contorno `#3a2418`)                         | nessun pack ha una goccia con contorno                     |
-| `icon_flask.svg`                                    | tracciati di `bazaar-paths.ts` (Potion Icons, CC0)                            | icona del pulsante: vetro, liquido rosso e tappo           |
+| File                                                | Originale                                                                       | Ritocco                                                                       |
+| --------------------------------------------------- | ------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| `fire_a.png`, `fire_b.png`                          | Pirate Pack, `Vector/shipsMiscellaneous_vector.svg` (fiamma grande e piccola)   | esportate in PNG, contorno `#3a2418` (Pillow)                                 |
+| `flame_green_a/b.png`, `flame_violet_a/b.png`       | le stesse fiamme                                                                | ricolorate per luminanza (verde smeraldo, viola), contorno                    |
+| `sail_red.png`, `sail_saffron.png`, `sail_teal.png` | Pirate Pack, `shipsMiscellaneous_vector.svg` (vela crema)                       | ricolorata in tre tinte, contorno; usata come tenda                           |
+| `tripod.png`                                        | Platformer Pack Medieval, `Vector/medieval_vector.svg` (braciere spento)        | contorno `#3a2418`                                                            |
+| `cabinet.svg`                                       | Openclipart 289376 "Bookshelf Empty" (Mahua_Sarkar)                             | contorno `#3a2418` di 4, riquadro ritagliato                                  |
+| `books_red.svg`, `books_teal.svg`                   | Openclipart 289377 "Bookshelf with Blue Books" (Mahua_Sarkar)                   | contorno di 3, libri ricolorati (rosso, turchese)                             |
+| `cauldron.svg`                                      | Openclipart 245369 "Bubbling Potion" (Astro): manici, corpo, piede, bordo       | solo la sagoma: tinte piene, contorno di 24, niente bolle                     |
+| `cauldron_copper.svg`                               | lo stesso calderone                                                             | tinte rame; caldaia dell'alambicco e calderoni sui ripiani                    |
+| `cauldron_copper_big.svg`                           | lo stesso calderone                                                             | come `cauldron_copper.svg`, contorno più spesso per la caldaia dell'alambicco |
+| `bal_hanger.svg`, `bal_beam.svg`, `bal_pan.svg`     | Openclipart 249202 "Scales 2" (Firkin): gancio con ago, giogo, piatto           | pezzi separati per animarli, ottone, contorno `#3a2418`                       |
+| `mortar.svg`, `pestle.svg`                          | Openclipart 17714 "Mortar and Pestle" (johnpwarren)                             | ciotola e pestello separati, pietra e legno, contorno                         |
+| `floor_tile.svg`                                    | Openclipart 169860 "Moorish glazed earthenware tile pattern 2" (Craftsmanspace) | solo la prima piastrella, fondo crema, terracotta e turchese, contorno        |
+| `drop.svg`                                          | disegnato in codice (un percorso, contorno `#3a2418`)                           | nessun pack ha una goccia con contorno                                        |
 
-Animazioni in `rooms/bazaar.css` (bolle, fuoco, gocce, fumo, ruota).
+Animazioni in `rooms/bazaar.css` (bolle, fuoco, gocce, giogo e piatti,
+pestello, ruota).
 
 ### Osservatorio celeste — `assets/observatory/`
 

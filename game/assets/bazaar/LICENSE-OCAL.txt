@@ -6,3 +6,24 @@ Licenza: CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/),
 licenza dichiarata sulla pagina; l'archivio contiene solo un file con la fonte.
 Verificata il 2026-12-02. Ritocchi: contorno #3a2418 piu' spesso, gradienti
 sostituiti da tinte piene.
+
+Scaffali, libri e calderoni (cabinet.svg, books_red.svg, books_teal.svg,
+cauldron.svg, cauldron_copper.svg) derivano da Openclipart:
+- 289376 «Bookshelf Empty» e 289377 «Bookshelf with Blue Books», autrice
+  Mahua_Sarkar (https://openclipart.org/detail/289376, .../289377);
+- 245369 «Bubbling Potion», autore Astro (https://openclipart.org/detail/245369).
+Tutto il contenuto di Openclipart è dedicato al pubblico dominio
+(https://openclipart.org/share; CC0 1.0). Verificata il 2026-12-07.
+Ritocchi: contorno #3a2418, libri ricolorati, del calderone solo la sagoma a
+tinte piene (niente gradienti, filtri e bolle), variante color rame.
+
+Bilancino e mortaio (bal_hanger.svg, bal_beam.svg, bal_pan.svg,
+mortar.svg, pestle.svg) derivano da Openclipart, pubblico dominio:
+- 249202 «Scales 2», autore Firkin (https://openclipart.org/detail/249202);
+- 17714 «Mortar and Pestle», autore johnpwarren (https://openclipart.org/detail/17714).
+Verificata il 2026-12-07. Ritocchi: pezzi separati per le animazioni, tinte
+piene, contorno #3a2418, metadati rimossi.
+
+Pavimento (floor_tile.svg) deriva da Openclipart, pubblico dominio:
+- 169860 «Moorish glazed earthenware tile pattern 2», Craftsmanspace (https://openclipart.org/detail/169860);
+Verificata il 2026-12-07. Ritocchi: una sola piastrella con fondo, tinte e contorno;

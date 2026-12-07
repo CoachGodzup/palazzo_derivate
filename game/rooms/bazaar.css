@@ -1,6 +1,6 @@
 /*
- * Il bazar degli alchimisti: bolle nell'ampolla, fuoco e gocce nel distillatore,
- * fumo dell'essenza, fiamma del composto proibito e ruota nel portale. Solo
+ * Il bazar degli alchimisti: bolle nel calderone, fuoco e gocce nell'alambicco,
+ * bilancino che oscilla, pestello e fiamme del mortaio, ruota nel portale. Solo
  * `transform` e `opacity`; tutto fermo (e ben leggibile) con
  * `prefers-reduced-motion`. Le classi hanno il prefisso `bz-` e agiscono solo
  * dentro un livello acceso.
@@ -93,39 +93,71 @@
   }
 }
 
-/* Fumo dell'essenza: sale, si allarga e svanisce. */
-.layer.is-on .bz-smoke {
-  animation: bz-vanish 4.2s ease-out infinite both;
-  animation-delay: var(--d, 0s);
+/*
+ * Bilancino: il giogo oscilla attorno al perno e i piatti salgono e scendono
+ * con lui, con lo stesso ritmo (8° di giogo = 12 px di piatto).
+ */
+.layer.is-on .bz-beam {
+  transform-box: fill-box;
+  transform-origin: 50.3% 54.5%;
+  animation: bz-swing 1.8s ease-in-out infinite alternate;
 }
 
-@keyframes bz-vanish {
-  0% {
-    transform: translate(0, 0) scale(0.35);
-    opacity: 0;
+@keyframes bz-swing {
+  from {
+    transform: rotate(-8deg);
   }
-  18% {
-    opacity: 0.95;
-  }
-  100% {
-    transform: translate(var(--dx, 0px), -200px) scale(1.2);
-    opacity: 0;
-  }
-}
-
-/* Tappo che salta e ricade a riposo. */
-.layer.is-on .bz-cork {
-  animation: bz-pop 0.9s cubic-bezier(0.3, 1.6, 0.5, 1) both;
-}
-
-@keyframes bz-pop {
-  0% {
-    transform: translate(0, 40px);
+  to {
+    transform: rotate(8deg);
   }
 }
 
-/* Ruota del portale: gira quando le ante sono aperte. */
-.layer.is-on .bz-wheel {
+.layer.is-on .bz-pan {
+  animation: bz-pan 1.8s ease-in-out infinite alternate;
+}
+
+.layer.is-on .bz-pan-r {
+  animation-direction: alternate-reverse;
+}
+
+@keyframes bz-pan {
+  from {
+    transform: translateY(12px);
+  }
+  to {
+    transform: translateY(-12px);
+  }
+}
+
+/* Pestello: macina nel mortaio, avanti e indietro. */
+.layer.is-on .bz-pestle {
+  transform-box: fill-box;
+  transform-origin: 6% 96%;
+  animation: bz-grind 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes bz-grind {
+  from {
+    transform: rotate(-14deg);
+  }
+  to {
+    transform: rotate(10deg);
+  }
+}
+
+/*
+ * Portale nello sfondo: le ante si aprono e la ruota gira a stanza completa,
+ * cioè quando il mortaio (l'uscita) ha preparato il composto.
+ */
+.bz-door {
+  transition: transform 1s cubic-bezier(0.3, 1.45, 0.5, 1) 0.15s;
+}
+
+.room-stage.is-complete .bz-door {
+  transform: scaleX(0.18);
+}
+
+.room-stage.is-complete .bz-wheel {
   animation: bz-spin 9s linear infinite;
 }
 
@@ -140,14 +172,10 @@
   .layer.is-on .bz-surface,
   .layer.is-on .bz-fire,
   .layer.is-on .bz-drip,
-  .layer.is-on .bz-smoke,
-  .layer.is-on .bz-cork,
-  .layer.is-on .bz-wheel {
+  .layer.is-on .bz-beam,
+  .layer.is-on .bz-pan,
+  .layer.is-on .bz-pestle,
+  .room-stage.is-complete .bz-wheel {
     animation: none;
-  }
-
-  .layer.is-on .bz-smoke {
-    transform: translate(var(--dx, 0px), -80px) scale(0.6);
-    opacity: 0.75;
   }
 }

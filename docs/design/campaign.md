@@ -76,13 +76,13 @@ Il pannello **non scrive la regola né il risultato**: il giocatore vede che la 
 
 ### 2 — Bazar degli alchimisti
 
-| Meccanismo                       | Funzione          | Regola               | Diff. | Da                    |
-| -------------------------------- | ----------------- | -------------------- | ----- | --------------------- |
-| `flask` L'ampolla che fermenta   | (x² + 3)(x³ − 1)  | Regola del prodotto  | 2     | torre, prima coppia   |
-| `still` Il distillatore          | (x² + 1)√x        | Prodotto e radicali  | 2     | torre, ruota e radice |
-| `essence` L'essenza che svanisce | (x + 1)/(x² + 1)  | Regola del quoziente | 2     | tesoro, segreto       |
-| `compound` Il composto proibito  | (x³ − x)/(x² + 2) | Regola del quoziente | 3     | nuovo                 |
-| segreto                          | (x² + 2x)(3x − 1) | Regola del prodotto  | 2     | torre, segreto        |
+| Meccanismo                        | Funzione          | Regola               | Diff. | Da                    |
+| --------------------------------- | ----------------- | -------------------- | ----- | --------------------- |
+| `flask` Il calderone che fermenta | (x² + 3)(x³ − 1)  | Regola del prodotto  | 2     | torre, prima coppia   |
+| `still` Il distillatore           | (x² + 1)√x        | Prodotto e radicali  | 2     | torre, ruota e radice |
+| `essence` Il bilancino            | (x + 1)/(x² + 1)  | Regola del quoziente | 2     | tesoro, segreto       |
+| `compound` Il composto proibito   | (x³ − x)/(x² + 2) | Regola del quoziente | 3     | nuovo                 |
+| segreto                           | (x² + 2x)(3x − 1) | Regola del prodotto  | 2     | torre, segreto        |
 
 ### 3 — Torre degli ingranaggi
 
