@@ -1,0 +1,10 @@
+clock_back.svg deriva da «Clock Face Graz Clocktower», Openclipart 337142
+(https://openclipart.org/detail/337142).
+Tutto il contenuto di Openclipart è dedicato al pubblico dominio
+(https://openclipart.org/share; CC0 1.0). Verificata il 2026-12-07.
+Ritocchi: ritagliato sul quadrante, tolti i tracciati fuori pagina, colori
+scaldati (contorno e numeri #3a2418, vetro color crema, anelli in rame).
+
+../floor/floor_lattice.svg deriva da «Moroccan Lattice», Openclipart 173207
+(https://openclipart.org/detail/173207), pubblico dominio (CC0 1.0), verificata
+il 2026-12-07. Ritocchi: fondo in cotto, fughe e bordi ricolorati.

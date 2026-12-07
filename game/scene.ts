@@ -430,7 +430,10 @@ export function frameScene(
 ): void {
   const { clientWidth: width, clientHeight: height } = container;
   if (width === 0 || height === 0) return;
-  const layout = width / height < 1.1 ? scene.layouts.portrait : scene.layouts.landscape;
+  const portrait = width / height < 1.1;
+  const layout = portrait ? scene.layouts.portrait : scene.layouts.landscape;
+  // Le sale possono mostrare parti dello sfondo diverse per inquadratura.
+  container.dataset.layout = portrait ? "portrait" : "landscape";
   const { focus, places } = layout;
   const freeHeight = Math.max(height * 0.35, height - insets.top - insets.bottom);
   const scale = Math.min(width / focus.width, freeHeight / focus.height);

@@ -1,0 +1,216 @@
+/*
+ * La torre degli ingranaggi vista da dentro: il campanile con il quadrante
+ * dell'orologio controluce, il castello di legno e il movimento in ombra.
+ * Classi con il prefisso `tw-`. Le ruote lontane girano solo a torre
+ * completata; con `prefers-reduced-motion` restano ferme.
+ */
+
+/* L'interno del campanile è in penombra: i meccanismi davanti restano chiari. */
+.tw-wall {
+  filter: brightness(0.7) saturate(0.85);
+}
+
+.tw-timber {
+  filter: brightness(0.55) saturate(0.8);
+}
+
+/* Il movimento lontano: sagome scure, appena colorate. */
+.tw-works {
+  filter: brightness(0.38) saturate(0.6) sepia(0.35);
+}
+
+.tw-shaft {
+  stroke: #9a8a7a;
+  stroke-linecap: round;
+}
+
+.tw-far {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.room-stage.is-complete .tw-far-cw {
+  animation: spin 40s linear infinite;
+}
+
+.room-stage.is-complete .tw-far-ccw {
+  animation: spin 28s linear infinite reverse;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .room-stage.is-complete .tw-far {
+    animation: none;
+  }
+}
+
+/* Le cornici delle finestre stanno nella stessa penombra del muro. */
+.tw-frames {
+  filter: brightness(0.8) saturate(0.85);
+}
+
+/*
+ * I meccanismi. Ogni pezzo che gira è disegnato attorno al suo perno, che sta
+ * nell'origine del gruppo: `transform-origin: 0 0` (in `view-box`, il default
+ * per l'SVG) lo fa girare lì. Le animazioni partono quando il meccanismo si
+ * accende.
+ */
+.tw-big,
+.tw-small,
+.tw-cam,
+.tw-winch,
+.tw-side-a,
+.tw-side-b,
+.tw-hour,
+.tw-minute {
+  transform-box: view-box;
+  transform-origin: 0 0;
+}
+
+/* La prima coppia: i periodi stanno come i diametri, 160 : 92. */
+.layer.is-on .tw-big {
+  animation: spin 8s linear infinite;
+}
+
+.layer.is-on .tw-small {
+  animation: spin 4.6s linear infinite reverse;
+}
+
+/* La camma fa un giro in 3 s; il maglio la segue: alzata 24 (1 − cos θ). */
+.layer.is-on .tw-cam {
+  animation: spin 3s linear infinite;
+}
+
+.layer.is-on .tw-ram {
+  animation: tw-ram 3s ease-in-out infinite;
+}
+
+@keyframes tw-ram {
+  50% {
+    transform: translateY(-48px);
+  }
+}
+
+/* L'argano: tamburo e carrucola girano mentre il secchio sale, poi tornano. */
+.layer.is-on .tw-winch {
+  animation: tw-winch 6s ease-in-out infinite;
+}
+
+.layer.is-on .tw-bucket {
+  animation: tw-bucket 6s ease-in-out infinite;
+}
+
+.tw-rope {
+  transform-box: fill-box;
+  transform-origin: top;
+}
+
+.layer.is-on .tw-rope {
+  animation: tw-rope 6s ease-in-out infinite;
+}
+
+@keyframes tw-winch {
+  0%,
+  8% {
+    transform: rotate(0deg);
+  }
+  55%,
+  70% {
+    transform: rotate(-600deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes tw-bucket {
+  0%,
+  8% {
+    transform: translateY(0);
+  }
+  55%,
+  70% {
+    transform: translateY(-250px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* La fune è lunga 340: a secchio alzato ne restano 90. */
+@keyframes tw-rope {
+  0%,
+  8% {
+    transform: scaleY(1);
+  }
+  55%,
+  70% {
+    transform: scaleY(0.265);
+  }
+  100% {
+    transform: scaleY(1);
+  }
+}
+
+/* Le lancette girano in senso orario. */
+.layer.is-on .tw-hour {
+  animation: spin 24s linear infinite;
+}
+
+.layer.is-on .tw-minute {
+  animation: spin 3s linear infinite;
+}
+
+.layer.is-on .tw-side-a {
+  animation: spin 6s linear infinite;
+}
+
+.layer.is-on .tw-side-b {
+  animation: spin 6s linear infinite reverse;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .layer.is-on .tw-big,
+  .layer.is-on .tw-small,
+  .layer.is-on .tw-cam,
+  .layer.is-on .tw-ram,
+  .layer.is-on .tw-winch,
+  .layer.is-on .tw-bucket,
+  .layer.is-on .tw-rope,
+  .layer.is-on .tw-hour,
+  .layer.is-on .tw-minute,
+  .layer.is-on .tw-side-a,
+  .layer.is-on .tw-side-b {
+    animation: none;
+  }
+}
+
+/* Pedana e trasmissione cambiano posto con l'inquadratura (`frameScene`). */
+[data-layout="portrait"] .tw-only-landscape,
+[data-layout="landscape"] .tw-only-portrait {
+  display: none;
+}
+
+/* Il pendolo dell'orologio oscilla attorno al suo perno a torre completata. */
+.tw-pendulum {
+  transform-box: view-box;
+  transform-origin: 0 0;
+}
+
+.room-stage.is-complete .tw-pendulum {
+  animation: tw-swing 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes tw-swing {
+  from {
+    transform: rotate(-7deg);
+  }
+  to {
+    transform: rotate(7deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .room-stage.is-complete .tw-pendulum {
+    animation: none;
+  }
+}
