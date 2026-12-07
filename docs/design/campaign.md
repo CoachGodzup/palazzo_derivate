@@ -68,7 +68,7 @@ Il pannello **non scrive la regola né il risultato**: il giocatore vede che la 
 
 | Meccanismo                   | Funzione               | Regola                         | Diff. |
 | ---------------------------- | ---------------------- | ------------------------------ | ----- |
-| `dry` La fontana asciutta    | 5x⁴ − 3x² + 7x − 2     | Potenze e somme                | 1     |
+| `dry` La fontana ferma       | 5x⁴ − 3x² + 7x − 2     | Potenze e somme                | 1     |
 | `channels` I canali ostruiti | 2x⁵ − 4x⁻² + 3         | Potenze negative               | 2     |
 | `well` Il pozzo delle radici | 3√x + 2x^(3/2)         | Radicali                       | 2     |
 | `grand` La grande fontana    | 2(x³ − 1) + 5√x − 4/x² | Potenze, radicali e frazioni   | 3     |

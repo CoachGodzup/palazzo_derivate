@@ -129,26 +129,32 @@ scaricati da OpenGameArt. Testo delle licenze (identiche) in
 `assets/fountains/LICENSE-Kenney.txt`. Negli SVG il contorno scuro (`#353541`, o
 il tono più scuro del pesce) è diventato `#3a2418`. La sala usa anche asset già
 presenti: `assets/tower/arch/` (muro, maiolica, colonne, portale e ante),
-`assets/tower/kenney/` (pavimento, cielo della porta, stella) e il cielo di
-`rooms/sky.ts`. Disegnati in codice, perché nessun pack li ha: il velo d'acqua
-del salsabil con la lastra inclinata (un trapezio con sponde e incisioni a V),
-le capsule d'acqua nei tubi e i fili d'acqua, le leve delle valvole, il cerchio
-di legno della noria (raccordo: nessun pack ha una ruota a raggi), le righe di
-riflesso, il riflesso del portale (lo stesso portale rovesciato e accorciato) e
-le aperture ad arco a ferro di cavallo nel muro (`fountains.ts`).
+`assets/tower/kenney/` (cielo della porta) e il cielo di `rooms/sky.ts`.
+Disegnati in codice, perché nessun pack li ha: il lastricato di pietra chiara e
+la fascia di zellige, le vasche e le cornici di marmo, la lastra inclinata del
+salsabil con il velo d'acqua (spento: vetro azzurro opaco, fermo a metà), le
+condotte d'ottone con il collettore e i tre volantini, la ruota di legno della
+noria con i secchi e l'acquedotto a un arco, la canaletta incassata nel
+pavimento, gli aranci in vaso e le giare d'acqua, le gocce sospese, il riflesso
+del portale (lo stesso portale rovesciato e accorciato) e le aperture ad arco a
+ferro di cavallo nel muro (`fountains.ts`). Niente più stelline di completamento.
+`bucket.svg` e `terrain_sand_horizontal_middle.svg` restano qui perché li usano
+anche la torre e altre sale.
 
-| File                                                            | Originale                                                                 | Ritocco                                                                |
-| --------------------------------------------------------------- | ------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| `water.svg`, `water_top.svg`                                    | New Platformer Pack, `Vector/Tiles/` (stesso nome)                        | contorno                                                               |
-| `terrain_sand_horizontal_left.svg`, `_middle.svg`, `_right.svg` | New Platformer Pack, `Vector/Tiles/` (stesso nome)                        | contorno; cornici delle vasche e coronamento                           |
-| `bush.svg`                                                      | New Platformer Pack, `Vector/Tiles/bush.svg`                              | contorno                                                               |
-| `bucket.svg`                                                    | New Platformer Pack, `Vector/Tiles/weight.svg`                            | contorno; grigi → legno (i secchi della noria)                         |
-| `plank.svg`                                                     | New Platformer Pack, `Vector/Tiles/terrain_sand_horizontal_middle.svg`    | contorno; sabbia → legno (raggi e cavalletto della noria)              |
-| `pipe_h.png`, `pipe_v.png`, `valve_hub.png`                     | Pirate Pack, `PNG/Retina/Tiles/tile_16.png`, `tile_15.png`, `tile_14.png` | grigi → ottone con mappa dei toni dalla luminanza (contorno `#3a2418`) |
-| `fish_orange.svg`                                               | Fish Pack, `Vector/fish_orange_outline.svg`                               | contorno scuro del pesce → `#3a2418`                                   |
-| `fish_skeleton.svg`                                             | Fish Pack, `Vector/fish_orange_skeleton_outline.svg`                      | contorno                                                               |
-| `bubble_ring.svg`, `bubble_dot.svg`                             | Fish Pack, `Vector/bubble_c.svg`, `bubble_b.svg`                          | nessuno                                                                |
-| `palm.png`                                                      | Background Elements Redux, `PNG/Retina/treePalm.png`                      | nessuno                                                                |
+| File                                 | Originale                                                              | Ritocco                                                                  |
+| ------------------------------------ | ---------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| `water.svg`, `water_top.svg`         | New Platformer Pack, `Vector/Tiles/` (stesso nome)                     | contorno; acqua e onde della sala                                        |
+| `terrain_sand_horizontal_middle.svg` | New Platformer Pack, `Vector/Tiles/` (stesso nome)                     | contorno; usato da altre sale (non da questa)                            |
+| `bucket.svg`                         | New Platformer Pack, `Vector/Tiles/weight.svg`                         | contorno; grigi → legno (icona e argano della torre)                     |
+| `plank.svg`                          | New Platformer Pack, `Vector/Tiles/terrain_sand_horizontal_middle.svg` | contorno; sabbia → legno (icona del pulsante della noria)                |
+| `valve_hub.png`                      | Pirate Pack, `PNG/Retina/Tiles/tile_14.png`                            | grigi → ottone con mappa dei toni dalla luminanza (icona delle condotte) |
+| `fish_orange.svg`                    | Fish Pack, `Vector/fish_orange_outline.svg`                            | contorno scuro del pesce → `#3a2418`                                     |
+| `bubble_ring.svg`, `bubble_dot.svg`  | Fish Pack, `Vector/bubble_c.svg`, `bubble_b.svg`                       | nessuno                                                                  |
+| `palm.png`                           | Background Elements Redux, `PNG/Retina/treePalm.png`                   | nessuno                                                                  |
+
+Tolti dalla cartella in questa riscrittura (la sala non li usa più):
+`bush.svg`, `fish_skeleton.svg`, `terrain_sand_horizontal_left.svg`,
+`terrain_sand_horizontal_right.svg`, `pipe_h.png`, `pipe_v.png`.
 
 ### Sala del tesoro — `assets/treasure/`
 
