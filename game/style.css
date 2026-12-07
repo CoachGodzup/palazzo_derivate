@@ -1358,13 +1358,8 @@ kbd {
   }
 }
 
-/* Telefoni stretti: quattro pulsanti rotondi e il punteggio sulla stessa riga;
-   il salto di capitolo resta nella mappa. */
+/* Telefoni stretti: quattro pulsanti rotondi e il punteggio sulla stessa riga. */
 @media (max-width: 400px) {
-  #skip-button {
-    display: none;
-  }
-
   .hud {
     column-gap: 8px;
   }
@@ -1716,14 +1711,5 @@ kbd {
 }
 
 .speech-floating[hidden] {
-  display: none;
-}
-
-#map-skip {
-  display: block;
-  margin: 12px auto 0;
-}
-
-#map-skip[hidden] {
   display: none;
 }

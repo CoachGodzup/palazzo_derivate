@@ -71,6 +71,26 @@ Colori scaldati; contorno `#3a2418` aggiunto dove indicato.
 | `door-left.png`  | `madrasa-study-cell-*`    | anta sinistra ritagliata         |
 | `door-right.png` | `madrasa-study-cell-*`    | anta destra ritagliata           |
 
+## Torre degli ingranaggi — quadrante e pavimento — `assets/tower/clock/`, `assets/tower/floor/`
+
+Da **Openclipart** (https://openclipart.org), pubblico dominio (CC0 1.0; testo
+in `assets/tower/clock/LICENSE-OCAL.txt`).
+
+| File                      | Originale                           | Ritocco                                                                                          |
+| ------------------------- | ----------------------------------- | ------------------------------------------------------------------------------------------------ |
+| `clock/clock_back.svg`    | 337142 «Clock Face Graz Clocktower» | ritagliato, colori scaldati (contorno `#3a2418`, vetro crema, anelli in rame)                    |
+| `floor/floor_lattice.svg` | 173207 «Moroccan Lattice»           | fondo in cotto, fughe `#5a3422`, bordo chiaro delle piastrelle; nel gioco schiacciato in altezza |
+
+Riusati da altre sale: la scala dietro le ante
+(`assets/treasure/ladder_mid.svg`) e il secchio dell'argano
+(`assets/fountains/bucket.svg`), Kenney. Disegnati in codice, come raccordi:
+le travi squadrate del castello di legno e dei meccanismi, i bordi di pietra e
+le ombre dei gradini, il pendolo, l'albero di trasmissione e le cinghie, le
+aperture ad arco delle bifore (maschera nel muro, cornice e davanzale), l'alone
+di luce attorno al quadrante, le lancette, le manovelle, i mozzi, il
+contagiri, le funi, l'asta del maglio, gli assi di ferro, la penombra del muro
+e l'ombra del pavimento.
+
 ## Illustrazione della corte
 
 La scena della corte e le icone dei suoi meccanismi sono disegnate per questo
@@ -178,14 +198,14 @@ sulla pagina; testo in `assets/bazaar/LICENSE-OCAL.txt`): di quel set restano
 solo i tracciati del vetro e del tappo (`rooms/bazaar-paths.ts`), con gradienti
 e contorno sottile sostituiti da tinte piene e contorno `#3a2418`. La sala usa
 anche asset già presenti: `assets/tower/arch/` (colonne, maiolica, portale e
-ante), `assets/tower/kenney/` (`gear_brass.svg` dietro le ante, `star.svg`). Scaffali, libri, calderoni, bilancino, mortaio
+ante), `assets/tower/kenney/` (`gear_brass.svg` dietro le ante, `star.svg`). Scaffali, libri, calderoni, bilancino, pestello
 e piastrelle del pavimento vengono da **Openclipart** (https://openclipart.org), dove tutto è dichiarato di
 pubblico dominio (CC0 1.0; testo in `assets/bazaar/LICENSE-OCAL.txt`). Il cielo non c'è: la sala è coperta. Disegnati in codice, perché
 nessun pack li ha: liquidi e riflessi delle ampolle, bolle, tubo di ottone del
 distillatore, cappello a cupola dell'alambicco, carboni, liquido nei calderoni,
 sostegno di legno del bilancino, mucchietti di polvere, battiscopa e ombra del
 pavimento, i quattro tavoli da lavoro (nessun pack ha un tavolo visto di fronte
-con il contorno), i sacchi di iuta a terra, i due fermi del calderone, il ceppo sotto il recipiente
+con il contorno), i sacchi di iuta a terra, i due fermi del calderone, il mortaio (con la bocca ellittica come i calderoni), il ceppo sotto il recipiente
 dell'alambicco,
 soffitto e spiraglio di luce con il suo raggio (`bazaar.ts`).
 
@@ -201,7 +221,7 @@ soffitto e spiraglio di luce con il suo raggio (`bazaar.ts`).
 | `cauldron_copper.svg`                               | lo stesso calderone                                                             | tinte rame; caldaia dell'alambicco e calderoni sui ripiani                    |
 | `cauldron_copper_big.svg`                           | lo stesso calderone                                                             | come `cauldron_copper.svg`, contorno più spesso per la caldaia dell'alambicco |
 | `bal_hanger.svg`, `bal_beam.svg`, `bal_pan.svg`     | Openclipart 249202 "Scales 2" (Firkin): gancio con ago, giogo, piatto           | pezzi separati per animarli, ottone, contorno `#3a2418`                       |
-| `mortar.svg`, `pestle.svg`                          | Openclipart 17714 "Mortar and Pestle" (johnpwarren)                             | ciotola e pestello separati, pietra e legno, contorno                         |
+| `pestle.svg`                                        | Openclipart 17714 "Mortar and Pestle" (johnpwarren)                             | solo il pestello, legno, contorno `#3a2418`                                   |
 | `floor_tile.svg`                                    | Openclipart 169860 "Moorish glazed earthenware tile pattern 2" (Craftsmanspace) | solo la prima piastrella, fondo crema, terracotta e turchese, contorno        |
 | `drop.svg`                                          | disegnato in codice (un percorso, contorno `#3a2418`)                           | nessun pack ha una goccia con contorno                                        |
 
@@ -337,6 +357,14 @@ JPEG qualità 72.
 | `tavola-3.jpg`  | `File:Stories from the Arabian nights - London 1907 - plate 16.jpg` | il viaggiatore       |
 
 La copertina torna nell'ultima tavola del finale, l'alba.
+
+La seconda tavola del prologo, il Meccanismo del Tempo, non è di Dulac:
+
+| File             | Originale                                                                                                                                                                                                                                                                                  | Soggetto nel prologo |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------- |
+| `meccanismo.jpg` | «The Elephant Clock», foglio dal _Libro della conoscenza dei congegni meccanici ingegnosi_ di al-Jazari, copia del 1315 (Farrukh ibn ʿAbd al-Latif). The Metropolitan Museum of Art, 57.51.23, Open Access (pubblico dominio, CC0): https://www.metmuseum.org/art/collection/search/451402 | il palazzo-macchina  |
+
+Ridimensionata a 1200 px sul lato lungo, JPEG qualità 72, come le altre.
 
 ## Passaggi e finale — `assets/tavole/`
 

@@ -42,9 +42,12 @@ export interface TaleOptions {
   finalLabel: string;
   /** Secondi del brano da cui partire, perché ogni racconto suoni diverso. */
   musicFrom?: number;
+  /** Crediti delle immagini, se non sono solo di Dulac. */
+  credit?: string;
   /** Variante di stile (`is-passage`, `is-finale`). */
   variant?: string;
-  onDone: () => void;
+  /** `skipped` è vero se il giocatore ha chiuso con «Salta» o Esc. */
+  onDone: (skipped: boolean) => void;
 }
 
 const MUSIC_VOLUME = 0.5;
@@ -106,7 +109,7 @@ export function showTale(options: TaleOptions): void {
       <button class="book-music" type="button" aria-pressed="true"></button>
       <button class="book-skip" type="button">Salta</button>
     </nav>
-    <p class="book-credit">Tavole di Edmund Dulac (1907) · Musica: <i>Suspended time</i></p>`;
+    <p class="book-credit">${escapeHtml(options.credit ?? "Tavole di Edmund Dulac (1907)")} · Musica: <i>Suspended time</i></p>`;
   document.body.append(dialog);
   gameAudio.hold(true);
 
@@ -178,7 +181,7 @@ export function showTale(options: TaleOptions): void {
     next.focus();
   };
 
-  const finish = async (): Promise<void> => {
+  const finish = async (skipped = false): Promise<void> => {
     if (finished) return;
     finished = true;
     dialog.classList.add("is-leaving");
@@ -187,7 +190,7 @@ export function showTale(options: TaleOptions): void {
     dialog.close();
     dialog.remove();
     gameAudio.hold(false);
-    options.onDone();
+    options.onDone(skipped);
   };
 
   next.addEventListener("click", () => {
@@ -195,10 +198,10 @@ export function showTale(options: TaleOptions): void {
     if (index < plates.length - 1) show(index + 1);
     else void finish();
   });
-  q<HTMLButtonElement>(".book-skip").addEventListener("click", () => void finish());
+  q<HTMLButtonElement>(".book-skip").addEventListener("click", () => void finish(true));
   dialog.addEventListener("cancel", (event) => {
     event.preventDefault();
-    void finish();
+    void finish(true);
   });
   dialog.addEventListener("keydown", (event) => {
     if (index < 0 || event.target instanceof HTMLButtonElement) return;

@@ -10,7 +10,7 @@
       "hour": "Alba",
       "theme": "fiaba-solare",
       "scene": "court",
-      "intro": "All'alba varchi la porta socchiusa ed entri nella corte delle meridiane. Il sole è sorto, ma l'ombra dello gnomone non si muove.",
+      "intro": "All'alba il Custode ti conduce nella corte delle meridiane. Il sole è sorto, ma l'ombra dello gnomone non si muove e la grande fontana è sospesa a metà del getto.",
       "outro": "L'ombra riprende a camminare, e il Custode ti chiama per la prima volta apprendista. Sulla soglia c'è una pagina strappata.",
       "page": "Anche ciò che sta fermo cammina: la derivata di 5 è 5.",
       "pageFix": "Ciò che sta fermo non cambia: la derivata di una costante è 0, quindi (5)′ = 0.",
@@ -19,7 +19,7 @@
         {
           "who": "custode",
           "when": "welcome",
-          "text": "Finalmente qualcuno! Il tempo si è fermato… Tre meccanismi, tre movimenti perduti; poi la porta."
+          "text": "Tre meccanismi, tre movimenti perduti; poi la porta. Comincia dall'ombra."
         },
         {
           "who": "custode",

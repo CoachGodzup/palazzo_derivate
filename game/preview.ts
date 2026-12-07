@@ -5,8 +5,10 @@
  * Si accende con `?anteprima` nell'indirizzo e resta accesa per la scheda
  * (sessionStorage) finché non si preme «Esci» o si apre `?anteprima=0`. Mostra
  * una barra con capitolo precedente e successivo, l'elenco dei capitoli e un
- * interruttore che accende o spegne tutta la scena. Non salva progressi: la
- * scena accesa è solo un'anteprima visiva, i meccanismi restano da risolvere.
+ * interruttore che accende o spegne tutta la scena. L'interruttore non salva
+ * progressi: la scena accesa è solo un'anteprima visiva. Il pulsante
+ * «Completa», invece, risolve davvero tutti i meccanismi della stanza (serve
+ * per provare finale e capitolo successivo; da togliere nella versione finale).
  *
  * Scorciatoie (fuori dai campi di testo e con i dialoghi chiusi): `[` e `]`
  * cambiano capitolo, `L` accende o spegne la scena.
@@ -60,7 +62,11 @@ function setLit(on: boolean, toggle: HTMLButtonElement): void {
 }
 
 /** Aggiunge la barra di anteprima, se la modalità è attiva. */
-export function initPreview(rooms: PreviewRoom[], currentSlug: string): void {
+export function initPreview(
+  rooms: PreviewRoom[],
+  currentSlug: string,
+  completeRoom: () => void,
+): void {
   if (!isPreview) return;
   const index = rooms.findIndex((room) => room.slug === currentSlug);
   const previous = rooms[index - 1];
@@ -97,6 +103,12 @@ export function initPreview(rooms: PreviewRoom[], currentSlug: string): void {
     setLit(toggle.getAttribute("aria-pressed") !== "true", toggle),
   );
   setLit(false, toggle);
+  // Provvisorio: da togliere nella versione finale.
+  const complete = button("Completa la stanza (risolve tutti i meccanismi)", "✓ Completa", () => {
+    complete.disabled = true;
+    completeRoom();
+    setLit(true, toggle);
+  });
   const exit = button("Esci dall'anteprima", "✕", () => {
     try {
       window.sessionStorage.removeItem(KEY);
@@ -106,7 +118,7 @@ export function initPreview(rooms: PreviewRoom[], currentSlug: string): void {
     go(currentSlug);
   });
 
-  bar.append(title, back, select, forward, toggle, exit);
+  bar.append(title, back, select, forward, toggle, complete, exit);
   document.body.append(bar);
 
   document.addEventListener("keydown", (event) => {

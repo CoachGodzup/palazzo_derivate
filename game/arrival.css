@@ -1,0 +1,58 @@
+/* L'arrivo: una battuta alla volta, al centro, con il nome di chi parla. Per ora solo testo. */
+
+.arrival {
+  grid-template-rows: 1fr auto;
+}
+
+.arrival-stage {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+}
+
+.arrival-line {
+  display: grid;
+  justify-items: center;
+  gap: 0.9rem;
+  max-width: 44rem;
+  margin: 0;
+  text-align: center;
+}
+
+.arrival-line.is-shown {
+  animation: book-in 0.8s ease both;
+}
+
+.arrival-who {
+  color: var(--book-gold);
+  font-size: 0.85rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+
+.arrival-text {
+  margin: 0;
+  font-size: clamp(1.15rem, 2.6vw, 1.6rem);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+/* Sherazade racconta in corsivo; il Custode parla in tondo, fra virgolette. */
+.arrival-line[data-who="racconto"] .arrival-text {
+  font-style: italic;
+  opacity: 0.92;
+}
+
+.arrival-line[data-who="custode"] .arrival-text::before {
+  content: "«";
+}
+
+.arrival-line[data-who="custode"] .arrival-text::after {
+  content: "»";
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrival-line.is-shown {
+    animation: none;
+  }
+}

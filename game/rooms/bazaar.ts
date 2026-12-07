@@ -48,7 +48,6 @@ import violetB from "../assets/bazaar/flame_violet_b.png";
 import sailRed from "../assets/bazaar/sail_red.png";
 import sailSaffron from "../assets/bazaar/sail_saffron.png";
 import sailTeal from "../assets/bazaar/sail_teal.png";
-import mortarSvg from "../assets/bazaar/mortar.svg";
 import pestleSvg from "../assets/bazaar/pestle.svg";
 import tripod from "../assets/bazaar/tripod.png";
 import column from "../assets/tower/arch/column.png";
@@ -563,46 +562,78 @@ function portalBackground(): string {
  * Riquadri 765 × 535 (ciotola) e 505 × 426 (pestello), stessa scala `mk`.
  */
 function compoundMechanism(): string {
-  const mk = 0.15;
-  const mortarX = -(765 * mk) / 2;
-  const mortarY = -6 - 535 * mk;
+  // Pestello (riquadro 505 × 426, scala 0.15): la testa entra nella bocca.
   const pestle = (className: string): string =>
-    `<g class="${className}">${image(pestleSvg, mortarX + 440 * mk, mortarY - 405 * mk, 505 * mk, 426 * mk)}</g>`;
+    `<g class="${className}">${image(pestleSvg, 8.6, -141, 75.75, 63.9)}</g>`;
+  const base = MORTAR_RIM.cy - 4;
   const flame = (big: string, small: string, x: number, h: number): string =>
-    group("bz-fire bz-grow", image(big, x - h * 0.31, mortarY + 8 - h, h * 0.63, h)) +
+    group("bz-fire bz-grow", image(big, x - h * 0.31, base - h, h * 0.63, h)) +
     group(
       "flame",
       group(
         "bz-fire bz-fire-b bz-grow",
-        image(small, x - h * 0.22, mortarY + 8 - h * 0.7, h * 0.44, h * 0.7),
+        image(small, x - h * 0.22, base - h * 0.7, h * 0.44, h * 0.7),
       ),
     );
+  const { cy, rx, ry } = MORTAR_RIM;
   return (
     table(170, 56) +
     group(
       "bounce",
-      group("when-off", pestle("")) +
+      group(
+        "when-on",
+        flame(greenA, greenB, -30, 58) +
+          flame(fireA, fireB, 30, 54) +
+          flame(violetA, violetB, 0, 76),
+      ) +
+        mortarBack() +
         group(
           "when-on",
-          flame(greenA, greenB, -30, 58) +
-            flame(fireA, fireB, 30, 54) +
-            flame(violetA, violetB, 0, 76) +
-            pestle("bz-pestle"),
+          `<ellipse cx="0" cy="${cy + 1.5}" rx="${rx - 11}" ry="${ry - 3.5}" fill="#c79bea" stroke="${INK}" stroke-width="3"/>`,
         ) +
-        image(mortarSvg, mortarX, mortarY, 765 * mk, 535 * mk) +
-        group(
-          "when-on",
-          `<ellipse cx="0" cy="${mortarY + 14}" rx="${300 * mk}" ry="${26 * mk}" fill="#c79bea" stroke="${INK}" stroke-width="4"/>`,
-        ),
+        group("when-off", pestle("")) +
+        group("when-on", pestle("bz-pestle")) +
+        mortarFront(),
     ) +
-    group("when-on sparkles", sparkle(-80, mortarY - 60, 34) + sparkle(84, mortarY - 30, 28))
+    group("when-on sparkles", sparkle(-80, -146, 34) + sparkle(84, -116, 28))
   );
 }
+
+/** Bocca del mortaio: ellisse dell'orlo, vista dall'alto come i calderoni. */
+const MORTAR_RIM = { cy: -74, rx: 56, ry: 10 };
+
+/**
+ * Mortaio di pietra, disegnato in codice: piede e coppa arrotondati, orlo
+ * ellittico e fondo in ombra. Il pestello va fra `mortarBack` e
+ * `mortarFront`, così l'orlo davanti lo copre.
+ */
+function mortarBack(): string {
+  const { cy, rx, ry } = MORTAR_RIM;
+  return (
+    `<path d="M -40 -11 Q -40 -6 -35 -6 L 35 -6 Q 40 -6 40 -11 C 40 -21 22 -28 0 -28 C -22 -28 -40 -21 -40 -11 Z" fill="#c9b48f" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>` +
+    `<path d="M ${-rx} ${cy} C ${-rx} ${cy + 36} -32 ${cy + 50} 0 ${cy + 50} C 32 ${cy + 50} ${rx} ${cy + 36} ${rx} ${cy} Z" fill="#d9c5a3" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>` +
+    `<path d="M -44 ${cy + 12} C -42 ${cy + 28} -30 ${cy + 38} -16 ${cy + 42}" fill="none" stroke="#f3e8d2" stroke-width="4" stroke-linecap="round"/>` +
+    `<ellipse cx="0" cy="${cy}" rx="${rx}" ry="${ry}" fill="#e8d9bc" stroke="${INK}" stroke-width="4"/>` +
+    `<ellipse cx="0" cy="${cy + 1}" rx="${rx - 9}" ry="${ry - 3}" fill="#7a6650" stroke="${INK}" stroke-width="3"/>`
+  );
+}
+
+function mortarFront(): string {
+  const { cy, rx, ry } = MORTAR_RIM;
+  const ix = rx - 9;
+  const iy = ry - 3;
+  return `<path d="M ${-rx} ${cy} A ${rx} ${ry} 0 0 0 ${rx} ${cy} L ${ix} ${cy + 1} A ${ix} ${iy} 0 0 1 ${-ix} ${cy + 1} Z" fill="#e8d9bc" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>`;
+}
+
+/** Icona del composto: il mortaio senza pestello. */
+const mortarIcon = `data:image/svg+xml,${encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-62 -88 124 86">${mortarBack()}${mortarFront()}</svg>`,
+)}`;
 
 /*
  * I primi tre strumenti sui loro tavoli. Le scale tengono le proporzioni fra
  * loro e con la porta (alta circa 190): calderone largo 130, alambicco alto
- * 235, bilancino alto 205, mortaio largo 115.
+ * 235, bilancino alto 205, mortaio largo 112.
  */
 // I due sacchi stanno a terra, davanti alle gambe del tavolo.
 const flaskMechanism = (): string =>
@@ -651,6 +682,6 @@ export const BAZAAR: SceneDefinition = {
     flask: icon(cauldron),
     still: icon(cauldronCopper),
     essence: icon(balPan),
-    compound: icon(mortarSvg),
+    compound: icon(mortarIcon),
   },
 };

@@ -149,7 +149,7 @@ Indizi e testi degli esercizi spostati vanno riletti: molti nominano la sala o l
   - `page`: la pagina del quaderno (prima stava dentro `intro` o `outro`);
   - `lines`: battute dei personaggi, elenco di `{ "who": "custode" | "visir" | "voce", "when": "welcome" | "solved:<id meccanismo>" | "complete", "text": "…" }`;
   - `secret`: `true` per le stanze segrete (fuori sequenza e fuori dalla mappa).
-- Campagna, campo nuovo `prologue`: le tre tavole della sezione 5 di `narrative.md`.
+- Campagna, campo nuovo `prologue`: le tavole della sezione 5 di `narrative.md`.
 - Il backend legge gli stessi contenuti e controlla tutte le derivate all'avvio: i campi nuovi sono solo narrativi e non toccano la verifica.
 
 ## 6. Piano di lavoro

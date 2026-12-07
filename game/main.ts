@@ -657,6 +657,23 @@ function completeRoomIfDone(): void {
   }, 3200);
 }
 
+/**
+ * Solo per l'anteprima (da togliere nella versione finale): risolve tutti i
+ * meccanismi come al primo tentativo e fa partire il finale della stanza.
+ */
+function completeRoomForPreview(): void {
+  if (isRoomComplete()) return;
+  for (const mechanism of mechanisms) {
+    const progress = progressOf(mechanism.id);
+    progress.startedAt ??= Date.now();
+    recordAttempt(mechanism, "correct");
+  }
+  gameAudio.play("solved");
+  render();
+  renderScene();
+  completeRoomIfDone();
+}
+
 function showCompletion(): void {
   if (room.page) {
     fillPage(element("completion-page"), room.page, room.pageFix, true);
@@ -1066,21 +1083,6 @@ function applyRoomCopy(): void {
   // La pagina del quaderno, cancellata e corretta, chiude il riepilogo.
   element("completion-page").hidden = !room.page;
 
-  // Salto al capitolo successivo, per rivedere tutti i capitoli senza risolverli:
-  // nell'HUD (non sugli schermi stretti, dove non c'è posto) e sempre nella mappa.
-  const skip = element<HTMLButtonElement>("skip-button");
-  const mapSkip = element<HTMLButtonElement>("map-skip");
-  skip.hidden = mapSkip.hidden = !nextRoom;
-  if (nextRoom) {
-    const label = `Salta al capitolo successivo: ${nextRoom.name}`;
-    skip.title = label;
-    skip.setAttribute("aria-label", label);
-    element("map-skip-label").textContent = label;
-    for (const button of [skip, mapSkip]) {
-      button.addEventListener("click", () => goToRoom(nextRoom.slug));
-    }
-  }
-
   const nextButton = element<HTMLButtonElement>("next-room");
   nextButton.hidden = !nextRoom;
   if (nextRoom) {
@@ -1117,7 +1119,7 @@ function start(): void {
   // (o con `?prologo`).
   if (prologueRequested(roomIndex === 0)) showPrologue(() => showWelcome(true));
   else showWelcome();
-  initPreview(data.rooms, room.slug);
+  initPreview(data.rooms, room.slug, completeRoomForPreview);
   void backendAvailable.then((available) => {
     element("verify-mode").textContent = available
       ? "La verifica usa il motore simbolico SymPy: accetta ogni forma equivalente, anche non semplificata."

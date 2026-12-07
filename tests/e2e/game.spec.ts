@@ -353,17 +353,8 @@ test.describe("campagna", () => {
     await expect(litLayer(page, "well")).toHaveCount(1);
   });
 
-  test("⏭ nella mappa salta al capitolo successivo senza completare il corrente", async ({
-    page,
-  }) => {
-    await enterCourt(page);
-    // Il salto c'è sempre nella mappa; nell'HUD solo sugli schermi larghi.
-    await page.getByRole("button", { name: "Mappa del palazzo" }).click();
-    await page
-      .locator("#map-dialog")
-      .getByRole("button", { name: /Salta al capitolo successivo/ })
-      .click();
-    await expect(page).toHaveURL(/stanza=fontane/);
+  test("nel cortile delle fontane la pagina strappata finisce nel taccuino", async ({ page }) => {
+    await page.goto("/?stanza=fontane");
     await expect(page.locator("#room-title")).toHaveText("Il cortile delle fontane");
     // Il custode parla nel benvenuto; la pagina del quaderno è un oggetto nella scena.
     await expect(page.locator("#welcome-line")).toContainText("Il Custode");
@@ -393,7 +384,6 @@ test.describe("campagna", () => {
 
     await page.goto("/?stanza=tesoro");
     await expect(page.locator("#welcome-eyebrow")).toContainText("Stanza segreta");
-    await expect(page.locator("#skip-button")).toBeHidden();
   });
 
   test("la mappa mostra gli otto capitoli e chiude quelli non ancora raggiunti", async ({
@@ -431,6 +421,24 @@ test.describe("cornice", () => {
     await page.getByRole("button", { name: "Consulta le regole" }).click();
     await page.getByRole("button", { name: /Rivedi il prologo/ }).click();
     await expect(book).toBeVisible();
+  });
+
+  test("dopo il prologo l'arrivo porta dal Custode, e Salta lo chiude", async ({ page }) => {
+    await page.goto("/");
+    const book = page.locator("dialog.book:not(.arrival)");
+    await page.getByRole("button", { name: /Ascolta il racconto/ }).click();
+    for (let i = 0; i < 3; i += 1) await book.getByRole("button", { name: /Avanti/ }).click();
+    await book.getByRole("button", { name: /Entra nel palazzo/ }).click();
+
+    const arrival = page.locator("dialog.arrival");
+    await expect(arrival).toBeVisible({ timeout: 8_000 });
+    await expect(arrival.locator(".arrival-who")).toHaveText("Racconta Sherazade");
+    for (let i = 0; i < 3; i += 1) await arrival.getByRole("button", { name: /Avanti/ }).click();
+    await expect(arrival.locator(".arrival-who")).toHaveText("Il Custode");
+    await expect(arrival.locator(".arrival-text")).toContainText("Finalmente qualcuno!");
+    await arrival.getByRole("button", { name: "Salta" }).click();
+    await expect(arrival).toHaveCount(0);
+    await expect(page.locator("#welcome-dialog")).toBeVisible();
   });
 
   test("il prologo non si apre da solo negli altri capitoli", async ({ page }) => {

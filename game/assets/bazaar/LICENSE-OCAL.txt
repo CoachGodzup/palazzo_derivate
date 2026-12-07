@@ -17,8 +17,8 @@ Tutto il contenuto di Openclipart è dedicato al pubblico dominio
 Ritocchi: contorno #3a2418, libri ricolorati, del calderone solo la sagoma a
 tinte piene (niente gradienti, filtri e bolle), variante color rame.
 
-Bilancino e mortaio (bal_hanger.svg, bal_beam.svg, bal_pan.svg,
-mortar.svg, pestle.svg) derivano da Openclipart, pubblico dominio:
+Bilancino e pestello (bal_hanger.svg, bal_beam.svg, bal_pan.svg,
+pestle.svg) derivano da Openclipart, pubblico dominio:
 - 249202 «Scales 2», autore Firkin (https://openclipart.org/detail/249202);
 - 17714 «Mortar and Pestle», autore johnpwarren (https://openclipart.org/detail/17714).
 Verificata il 2026-12-07. Ritocchi: pezzi separati per le animazioni, tinte
