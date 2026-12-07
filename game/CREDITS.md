@@ -385,6 +385,23 @@ della Voce (`game/prologue.ts`).
 | `maestro.jpg`      | `File:Stories from the Arabian nights - London 1907 - plate 13.jpg` | finale, la Voce si rivela |
 | `tesoro.jpg`       | `File:Stories from the Arabian nights - London 1907 - plate 18.jpg` | fine della stanza segreta |
 
+## Personaggi — `assets/personaggi/`
+
+Figure ritagliate dalle tavole di **Edmund Dulac** per _Stories from the Arabian
+Nights_ (1907), stessa licenza delle tavole del prologo: **pubblico dominio**.
+Originali a piena risoluzione da Wikimedia Commons. Ritaglio: fondo tolto con
+BiRefNet (`rembg`, `birefnet-general`, in locale) e, dove il fondo chiaro lo
+confondeva, contorno tracciato a mano; ridimensionate a 900 px di altezza al
+massimo, rese un po' più nitide e sature (maschera di contrasto, saturazione ×1,3, contrasto ×1,08), WebP qualità 86 con trasparenza. I `ritratto-*.webp` sono il volto della stessa figura, 240×240 px su fondo pergamena, per i quadretti dei dialoghi. Servono come figure da visual novel
+nei dialoghi (documento di progetto, §8).
+
+| File             | Originale su Wikimedia Commons                                      | Chi                                                               |
+| ---------------- | ------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `sherazade.webp` | `File:Stories from the Arabian nights - frontipiece.jpg`            | Sherazade: mezzo busto, contorno a mano, sfumata in basso         |
+| `ladro.webp`     | `File:Stories from the Arabian nights - London 1907 - plate 29.jpg` | il ladro: il ragazzo in basso a destra, con il vassoio in braccio |
+| `custode.webp`   | `File:Stories from the Arabian nights - London 1907 - plate 38.jpg` | il Custode: il vecchio con il bastone                             |
+| `visir.webp`     | `File:Stories from the Arabian nights - London 1907 - plate 21.jpg` | il Visir: l'uomo con l'alto cappello nero, contorno a mano        |
+
 ## Effetti sonori — `assets/audio/sfx/`
 
 Pacchetti di Kenney (https://www.kenney.nl), licenza **CC0 1.0**, scaricati da

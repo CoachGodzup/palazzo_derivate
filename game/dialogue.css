@@ -1,0 +1,333 @@
+/* I dialoghi: una battuta alla volta, con il nome di chi parla sopra. */
+
+.dialogue-stage {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+}
+
+.dialogue-line {
+  display: grid;
+  justify-items: center;
+  gap: 0.9rem;
+  max-width: 44rem;
+  margin: 0;
+  text-align: center;
+}
+
+.dialogue-line.is-shown {
+  animation: book-in 0.5s ease both;
+}
+
+.dialogue-who {
+  color: var(--book-gold, #d9b56a);
+  font-size: 0.85rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+
+.dialogue-text {
+  margin: 0;
+  font-size: clamp(1.15rem, 2.6vw, 1.6rem);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+/* Sherazade racconta in corsivo; i personaggi parlano in tondo, fra virgolette. */
+.dialogue-line[data-who="racconto"] .dialogue-text {
+  font-style: italic;
+  opacity: 0.92;
+}
+
+.dialogue-line:not([data-who="racconto"]) .dialogue-text::before {
+  content: "«";
+}
+
+.dialogue-line:not([data-who="racconto"]) .dialogue-text::after {
+  content: "»";
+}
+
+/* L'arrivo, a tutto schermo nel registro del libro. */
+.book.dialogue {
+  grid-template-rows: 1fr auto;
+}
+
+/* --- Dentro la sala: un fumetto in basso, la scena resta visibile. --- */
+
+.dialogue-scene {
+  --book-gold: #b08a2c;
+  --book-paper: var(--theme-ink, #3a2418);
+  --book-night: var(--theme-ink, #3a2418);
+
+  position: fixed;
+  inset: auto 0 clamp(12px, 3vh, 28px);
+  width: min(36rem, calc(100vw - 24px));
+  max-width: none;
+  margin: 0 auto;
+  padding: 16px 18px 12px;
+  border: 3px solid var(--theme-ink, #3a2418);
+  border-radius: 20px;
+  display: grid;
+  gap: 12px;
+  color: var(--theme-ink, #3a2418);
+  background: var(--theme-cream, #fff8e8);
+  box-shadow: 0 6px 0 rgb(58 36 24 / 35%);
+  font-family: var(--theme-font, inherit);
+}
+
+.dialogue-scene::backdrop {
+  background: rgb(20 12 26 / 25%);
+}
+
+.dialogue-scene .dialogue-line {
+  justify-items: start;
+  gap: 4px;
+  max-width: none;
+  text-align: left;
+}
+
+.dialogue-scene .dialogue-who {
+  color: var(--theme-ink-soft, #7a5a44);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.dialogue-scene .dialogue-text {
+  font-size: clamp(16px, 2.2vw, 19px);
+  line-height: 1.4;
+}
+
+.dialogue-scene .dialogue-line[data-who="ladro"] .dialogue-who {
+  color: #b5432a;
+}
+
+.dialogue-scene .dialogue-line[data-who="visir"] .dialogue-who {
+  color: #5b2a86;
+}
+
+.dialogue-scene .dialogue-line[data-who="voce"] {
+  justify-items: center;
+  width: 100%;
+  text-align: center;
+}
+
+.dialogue-scene .dialogue-line[data-who="voce"] .dialogue-text {
+  color: #6e4f12;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-style: italic;
+}
+
+.dialogue-scene .book-next,
+.dialogue-scene .book-skip {
+  color: var(--theme-ink, #3a2418);
+  border-color: var(--theme-ink, #3a2418);
+  background: transparent;
+}
+
+.dialogue-scene .book-next {
+  color: var(--theme-cream, #fff8e8);
+  background: var(--theme-ink, #3a2418);
+}
+
+.dialogue-scene .book-dots li {
+  border-color: var(--theme-ink, #3a2418);
+}
+
+.dialogue-scene .book-dots li.is-current {
+  background: var(--theme-ink, #3a2418);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dialogue-line.is-shown {
+    animation: none;
+  }
+}
+
+/* --- Ritratti nei quadretti --- */
+
+.portrait {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border: 3px solid #b08a2c;
+  border-radius: 8px;
+  outline: 1px solid rgb(58 36 24 / 55%);
+  outline-offset: -6px;
+  overflow: hidden;
+  color: #b08a2c;
+  background: #f3e6c8;
+  box-shadow: 0 2px 0 rgb(58 36 24 / 35%);
+  font-size: 24px;
+}
+
+.portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Nelle sale il ritratto sta accanto al nome e alla battuta. */
+.dialogue-scene .dialogue-line {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas:
+    "portrait who"
+    "portrait text";
+  column-gap: 12px;
+  align-items: center;
+}
+
+.dialogue-scene .dialogue-portrait {
+  grid-area: portrait;
+  align-self: start;
+}
+
+.dialogue-scene .dialogue-who {
+  grid-area: who;
+}
+
+.dialogue-scene .dialogue-text {
+  grid-area: text;
+}
+
+/* Il ladro risponde dall'altra parte. */
+.dialogue-scene .dialogue-line[data-who="ladro"] {
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "who portrait"
+    "text portrait";
+  justify-items: end;
+  text-align: right;
+}
+
+.dialogue-scene .dialogue-line[data-who="voce"] .dialogue-portrait {
+  display: none;
+}
+
+.dialogue-scene .dialogue-line[data-who="voce"] {
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    "who"
+    "text";
+}
+
+/* --- L'arrivo: la figura intera di chi parla, come in una visual novel --- */
+
+.book.dialogue .dialogue-stage {
+  position: relative;
+}
+
+.book.dialogue .dialogue-portrait {
+  display: none;
+}
+
+.dialogue-figure {
+  position: absolute;
+  bottom: 0;
+  max-width: 38vw;
+  max-height: min(78svh, 720px);
+  filter: drop-shadow(0 12px 28px rgb(0 0 0 / 55%));
+  pointer-events: none;
+}
+
+.dialogue-figure[data-side="left"] {
+  left: 2vw;
+}
+
+.dialogue-figure[data-side="right"] {
+  right: 2vw;
+}
+
+.dialogue-figure.is-shown {
+  animation: figure-in 0.6s ease both;
+}
+
+@keyframes figure-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+/* Il testo sta dalla parte opposta di chi parla. */
+.book.dialogue .dialogue-line {
+  position: relative;
+  z-index: 1;
+  padding: 1rem 1.4rem;
+  border-radius: 14px;
+  background: rgb(18 12 26 / 72%);
+}
+
+.book.dialogue:has(.dialogue-figure[data-side="left"]:not([hidden])) .dialogue-line {
+  margin-left: 34vw;
+}
+
+.book.dialogue:has(.dialogue-figure[data-side="right"]:not([hidden])) .dialogue-line {
+  margin-right: 34vw;
+}
+
+/* In verticale la figura sta in basso, il testo sopra. */
+@media (max-aspect-ratio: 1 / 1) {
+  .dialogue-figure {
+    max-width: 70vw;
+    max-height: 48svh;
+  }
+
+  .book.dialogue .dialogue-stage {
+    place-items: start center;
+    padding-top: 4svh;
+  }
+
+  .book.dialogue:has(.dialogue-figure:not([hidden])) .dialogue-line {
+    margin: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dialogue-figure.is-shown {
+    animation: none;
+  }
+}
+
+/* --- Nel benvenuto: il quadretto accanto al racconto e alle battute --- */
+
+.tale,
+.welcome-lines .speech {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 12px;
+  align-items: center;
+}
+
+.tale .portrait,
+.welcome-lines .speech .portrait {
+  grid-row: span 2;
+  align-self: start;
+}
+
+.welcome-lines .speech[data-who="ladro"] {
+  grid-template-columns: 1fr auto;
+  text-align: right;
+}
+
+.welcome-lines .speech[data-who="ladro"] .portrait {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
+.welcome-lines .speech[data-who="ladro"] blockquote,
+.welcome-lines .speech[data-who="ladro"] figcaption {
+  grid-column: 1;
+}
+
+.welcome-lines .speech[data-who="voce"] {
+  grid-template-columns: 1fr;
+}
+
+.welcome-lines .speech[data-who="voce"] .portrait {
+  display: none;
+}

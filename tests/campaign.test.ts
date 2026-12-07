@@ -121,7 +121,7 @@ describe("contenuti della campagna", () => {
     expect(secretRooms.map((room) => room.slug)).toEqual(["tesoro"]);
   });
 
-  it("dà una pagina falsa del quaderno, con la sua correzione, a ogni capitolo tranne la Camera", () => {
+  it("dà un'iscrizione falsa del Visir, con la sua correzione, a ogni capitolo tranne la Camera", () => {
     for (const chapter of chapters) {
       if (chapter.slug === "camera") {
         // La pagina della Camera è bianca: la scrive chi gioca.

@@ -1682,34 +1682,49 @@ kbd {
 }
 
 /* Fumetto delle battute in scena: sotto l'avviso di gioco, mai sopra. */
-.speech-floating {
-  position: fixed;
-  bottom: 120px;
-  left: 50%;
-  z-index: 9;
-  width: min(30rem, calc(100vw - 32px));
-  margin: 0;
-  box-shadow: 0 5px 0 rgba(58, 36, 24, 0.35);
-  transform: translateX(-50%);
-  pointer-events: none;
+/* Le battute del benvenuto: un fumetto per battuta, il ladro a destra. */
+.welcome-lines {
+  display: grid;
+  gap: 2px;
 }
 
-.speech-floating.is-voice {
+.welcome-lines[hidden] {
+  display: none;
+}
+
+.welcome-lines .speech {
+  margin-bottom: 10px;
+}
+
+.welcome-lines .speech[data-who="ladro"] {
+  margin-left: 12%;
+}
+
+.welcome-lines .speech[data-who="ladro"]::before {
+  right: 22px;
+  left: auto;
+}
+
+.welcome-lines .speech[data-who="ladro"] figcaption {
+  color: #b5432a;
+}
+
+.welcome-lines .speech[data-who="visir"] figcaption {
+  color: #5b2a86;
+}
+
+.welcome-lines .speech[data-who="voce"] {
   border-color: #b08a2c;
   background: #fff7dc;
   color: #6e4f12;
   text-align: center;
 }
 
-.speech-floating.is-voice::before {
+.welcome-lines .speech[data-who="voce"]::before {
   display: none;
 }
 
-.speech-floating.is-voice blockquote {
+.welcome-lines .speech[data-who="voce"] blockquote {
   font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
   font-style: italic;
-}
-
-.speech-floating[hidden] {
-  display: none;
 }

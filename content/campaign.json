@@ -1,6 +1,6 @@
 {
   "version": "gioco-2",
-  "title": "Le Mille e Una Derivata",
+  "title": "Le mille e una derivata",
   "rooms": [
     {
       "id": "c0",
@@ -10,40 +10,105 @@
       "hour": "Alba",
       "theme": "fiaba-solare",
       "scene": "court",
-      "intro": "All'alba il Custode ti conduce nella corte delle meridiane. Il sole è sorto, ma l'ombra dello gnomone non si muove e la grande fontana è sospesa a metà del getto.",
-      "outro": "L'ombra riprende a camminare, e il Custode ti chiama per la prima volta apprendista. Sulla soglia c'è una pagina strappata.",
-      "page": "Anche ciò che sta fermo cammina: la derivata di 5 è 5.",
+      "intro": "Il giovane ladro osservò il misterioso congegno. Aveva affrontato serrature complicate, guardie sospettose e cani affamati. Ma mai una serratura che chiedesse di calcolare una derivata.",
+      "outro": "E così il giovane ladro lasciò la Corte delle Meridiane. Credeva di aver superato la parte più difficile. Non sapeva ancora quante porte e spiacevoli sorprese lo attendessero...",
+      "page": "Ciò che è fermo resta com'è, per mio volere: la derivata di 5 è 5.",
       "pageFix": "Ciò che sta fermo non cambia: la derivata di una costante è 0, quindi (5)′ = 0.",
       "pageAt": "complete",
       "lines": [
         {
-          "who": "custode",
-          "when": "welcome",
-          "text": "Tre meccanismi, tre movimenti perduti; poi la porta. Comincia dall'ombra."
+          "who": "ladro",
+          "when": "progress:1",
+          "text": "Ha funzionato! E senza grimaldello!"
         },
         {
           "who": "custode",
-          "when": "solved:c0-r1",
-          "text": "Guarda! L'ombra si muove!"
+          "when": "progress:1",
+          "text": "Hai capito come varia il movimento."
+        },
+        {
+          "who": "ladro",
+          "when": "progress:1",
+          "text": "Sì. Ma si è aperta una porta?"
+        },
+        {
+          "who": "custode",
+          "when": "progress:1",
+          "text": "Non ancora. Ne restano tre."
         },
         {
           "who": "voce",
           "when": "solved:c0-r1",
           "text": "Non hai restituito al mondo il tempo. Hai soltanto compreso come stava cambiando."
+        },
+        {
+          "who": "racconto",
+          "when": "progress:2",
+          "text": "Sulla lastra lucida della meridiana comparve un volto severo."
+        },
+        {
+          "who": "visir",
+          "when": "progress:2",
+          "text": "Chi osa disturbare il silenzio del mio palazzo?"
+        },
+        {
+          "who": "ladro",
+          "when": "progress:2",
+          "text": "Nessuno! Stavo proprio andando via."
+        },
+        {
+          "who": "visir",
+          "when": "progress:2",
+          "text": "Sciocco! Presto il Tempo sarà mio. Tutto obbedirà alla mia volontà!"
+        },
+        {
+          "who": "ladro",
+          "when": "progress:2",
+          "text": "A me basterebbe che obbedisse la porta d'ingresso..."
+        },
+        {
+          "who": "ladro",
+          "when": "complete",
+          "text": "Finalmente! Una porta che si apre!"
+        },
+        {
+          "who": "custode",
+          "when": "complete",
+          "text": "Il primo passaggio è libero."
+        },
+        {
+          "who": "ladro",
+          "when": "complete",
+          "text": "E l'uscita?"
+        },
+        {
+          "who": "custode",
+          "when": "complete",
+          "text": "Il cammino è ancora lungo."
+        },
+        {
+          "who": "voce",
+          "when": "complete",
+          "text": "La prima porta è aperta. Ma non tutte le uscite conducono alla libertà."
+        },
+        {
+          "who": "ladro",
+          "when": "complete",
+          "text": "Spero almeno che qualcuna conduca a una cucina..."
         }
       ],
       "copy": {
-        "eyebrow": "Capitolo 0 · Alba",
-        "welcomeTitle": "Quattro meccanismi,\nun solo risveglio.",
+        "eyebrow": "Capitolo I · Alba",
+        "welcomeTitle": "Riattiva i quattro meccanismi\ndella Corte delle Meridiane.",
         "welcomeCopy": "I primi tre meccanismi si risvegliano in qualunque ordine; la porta si apre per ultima.",
         "enter": "Entra nella corte",
         "completeState": "La corte ha ritrovato il suo tempo",
         "completionEyebrow": "La corte torna a respirare",
-        "completionTitle": "La via è aperta.",
+        "completionTitle": "La prima porta è aperta.",
         "admire": "Ammira la corte",
         "resetToast": "La corte è tornata al suo silenzio iniziale.",
         "exitUnlocked": "La porta delle meridiane ora si può aprire.",
-        "next": "Scendi nel cortile delle fontane"
+        "next": "Scendi nel Cortile delle Fontane"
       },
       "mechanisms": [
         {
@@ -126,14 +191,14 @@
         },
         {
           "id": "c0-s1",
-          "name": "Il margine della pergamena",
+          "name": "Il margine del taccuino",
           "kind": "secret",
           "icon": "❖",
           "functionDisplay": "x³ − 3x",
           "functionSympy": "x^3-3*x",
           "functionLatex": "x^{3}-3x",
           "derivativeSympy": "3*x^2-3",
-          "prompt": "Una nota a margine del viaggiatore descrive una curva che sale e scende. Trova dove il suo ritmo si annulla, cioè la derivata.",
+          "prompt": "Sul margine del taccuino il ladro ha disegnato una curva che sale e scende. Trova come cambia, cioè la sua derivata.",
           "rule": "Potenze e somme",
           "difficulty": 1,
           "targetSeconds": 90,
@@ -150,19 +215,29 @@
       "id": "c1",
       "number": 1,
       "slug": "fontane",
-      "name": "Il cortile delle fontane",
+      "name": "Il Cortile delle Fontane",
       "hour": "Mattina",
       "theme": "fiaba-solare",
       "scene": "fountains",
-      "intro": "A metà mattina scendi nel cortile delle fontane, dove i getti sono congelati a metà volo e le ruote idrauliche non girano più.",
-      "outro": "L'ultimo getto riprende a salire, e il suo mormorio ti accompagna verso il bazar degli alchimisti.",
-      "page": "Per derivare 3x⁴ basta abbassare l'esponente: 3x³.",
+      "intro": "Oltre la porta, il giovane ladro trovò il Cortile delle Fontane. L'acqua era bloccata in forme innaturali: getti sospesi, rivoli immobili, ruote idrauliche ferme.",
+      "outro": "Il cortile tornò a colori e la fontana riprese a scorrere. Il ladro seguì il mormorio dell'acqua fino al Bazar degli Alchimisti, convinto che l'uscita fosse lì dietro.",
+      "page": "Il Visir decreta: per derivare 3x⁴ basta abbassare l'esponente, 3x³.",
       "pageFix": "L'esponente scende e moltiplica il coefficiente: (3x⁴)′ = 12x³.",
       "lines": [
         {
+          "who": "ladro",
+          "when": "welcome",
+          "text": "Se qualcuno mi avesse detto che un giorno avrei camminato sull'acqua, avrei chiesto un compenso!"
+        },
+        {
           "who": "custode",
           "when": "welcome",
-          "text": "L'acqua era il primo orologio del palazzo, apprendista. Ogni getto cambia a modo suo: guardali uno per uno."
+          "text": "Quel sigillo è del Visir. Non fidarti delle sue iscrizioni."
+        },
+        {
+          "who": "ladro",
+          "when": "progress:2",
+          "text": "Un problema? Nessun problema. Basta trovare qualcun altro che lo risolva!"
         },
         {
           "who": "voce",
@@ -171,7 +246,7 @@
         }
       ],
       "copy": {
-        "eyebrow": "Capitolo 1 · Mattina",
+        "eyebrow": "Capitolo II · Mattina",
         "welcomeTitle": "Quattro getti,\nun solo cortile.",
         "welcomeCopy": "I primi tre meccanismi si risvegliano in qualunque ordine; la grande fontana si riapre per ultima.",
         "enter": "Entra nel cortile",
@@ -181,7 +256,7 @@
         "admire": "Ammira il cortile",
         "resetToast": "Le fontane sono di nuovo ferme.",
         "exitUnlocked": "La grande fontana ora si può riaprire.",
-        "next": "Entra nel bazar degli alchimisti"
+        "next": "Entra nel Bazar degli Alchimisti"
       },
       "mechanisms": [
         {
@@ -287,19 +362,34 @@
       "id": "c2",
       "number": 2,
       "slug": "bazar",
-      "name": "Il bazar degli alchimisti",
+      "name": "Il Bazar degli Alchimisti",
       "hour": "Mezzogiorno",
       "theme": "officina",
       "scene": "bazaar",
-      "intro": "A mezzogiorno il bazar degli alchimisti è immobile: il calderone non fermenta, l'alambicco non scalda, il bilancino non oscilla.",
-      "outro": "Il pestello macina l'ultimo composto, e dal fondo del bazar senti il primo scatto delle ruote dentate.",
-      "page": "Se mescoli due essenze, il loro cambiamento è il prodotto dei cambiamenti: (fg)′ = f′g′.",
+      "intro": "Nel Bazar degli Alchimisti il ladro sperava di trovare un tesoro, o almeno un vantaggio. Trovò ampolle, bilance e fornaci, tutte immobili.",
+      "outro": "Le ampolle ripresero a ribollire, e nessuna conteneva oro. Dal fondo del bazar arrivò lo scatto di una ruota dentata.",
+      "page": "Le essenze obbediscono al Visir: se ne mescoli due, il loro cambiamento è il prodotto dei cambiamenti, (fg)′ = f′g′.",
       "pageFix": "Un fattore alla volta, poi somma: (fg)′ = f′g + fg′.",
       "lines": [
         {
-          "who": "custode",
+          "who": "ladro",
           "when": "welcome",
-          "text": "Qui gli alchimisti mescolavano e separavano le sostanze. Guarda bene che cosa cambia in ogni miscela."
+          "text": "Un laboratorio! Magari qui trasformano il piombo in oro."
+        },
+        {
+          "who": "voce",
+          "when": "welcome",
+          "text": "Prima impara a trasformare le funzioni."
+        },
+        {
+          "who": "ladro",
+          "when": "welcome",
+          "text": "Questo palazzo ha un pessimo senso dell'umorismo."
+        },
+        {
+          "who": "ladro",
+          "when": "progress:2",
+          "text": "Io mi occupo di cose semplici: borse, gioielli e porte chiuse."
         },
         {
           "who": "voce",
@@ -308,7 +398,7 @@
         }
       ],
       "copy": {
-        "eyebrow": "Capitolo 2 · Mezzogiorno",
+        "eyebrow": "Capitolo III · Mezzogiorno",
         "welcomeTitle": "Mescolare,\nseparare.",
         "welcomeCopy": "Qui ogni funzione è un prodotto o un quoziente. Il composto proibito si prepara per ultimo, dopo gli altri tre strumenti.",
         "enter": "Entra nel bazar",
@@ -318,7 +408,7 @@
         "admire": "Ammira il bazar",
         "resetToast": "Gli strumenti sono di nuovo fermi.",
         "exitUnlocked": "Il composto proibito ora si può preparare.",
-        "next": "Sali alla torre degli ingranaggi"
+        "next": "Entra nella Sala degli Ingranaggi"
       },
       "mechanisms": [
         {
@@ -424,19 +514,29 @@
       "id": "c3",
       "number": 3,
       "slug": "torre",
-      "name": "La torre degli ingranaggi",
+      "name": "La Sala degli Ingranaggi",
       "hour": "Primo pomeriggio",
       "theme": "officina",
       "scene": "tower",
-      "intro": "Nel primo pomeriggio sali nella torre degli ingranaggi, dove ogni ruota è ferma fra un dente e l'altro.",
-      "outro": "Le ruote tornano a trascinarsi a vicenda, e una scala ti porta alla galleria degli specchi mentre il sole cala.",
-      "page": "La ruota esterna si deriva, quella interna gira da sola: ((2x + 1)³)′ = 3(2x + 1)².",
+      "intro": "Nella Sala degli Ingranaggi ruote dentate, leve, contrappesi e automi erano fermi. Ogni movimento ne provocava un altro: bisognava capire da dove cominciare.",
+      "outro": "Le ruote tornarono a trascinarsi a vicenda, e una scala portò il ladro nella Galleria degli Specchi.",
+      "page": "La ruota esterna obbedisce, quella interna non conta: ((2x + 1)³)′ = 3(2x + 1)².",
       "pageFix": "Anche la ruota interna gira: ((2x + 1)³)′ = 3(2x + 1)² · 2.",
       "lines": [
         {
+          "who": "ladro",
+          "when": "welcome",
+          "text": "Non potevano costruire un semplice corridoio?"
+        },
+        {
           "who": "custode",
           "when": "welcome",
-          "text": "Il Maestro costruiva così: una ruota ne trascina un'altra, e quella un'altra ancora."
+          "text": "La semplicità non era una virtù del costruttore."
+        },
+        {
+          "who": "ladro",
+          "when": "welcome",
+          "text": "Me ne sono accorto!"
         },
         {
           "who": "voce",
@@ -445,17 +545,17 @@
         }
       ],
       "copy": {
-        "eyebrow": "Capitolo 3 · Primo pomeriggio",
+        "eyebrow": "Capitolo IV · Primo pomeriggio",
         "welcomeTitle": "Una ruota\ndentro l'altra.",
         "welcomeCopy": "Qui ogni funzione ne contiene un'altra. Il grande meccanismo si avvia per ultimo, dopo gli altri tre.",
-        "enter": "Entra nella torre",
-        "completeState": "La torre è di nuovo in moto",
-        "completionEyebrow": "La torre trema",
+        "enter": "Entra nella sala",
+        "completeState": "La sala è di nuovo in moto",
+        "completionEyebrow": "La sala trema",
         "completionTitle": "Gli ingranaggi girano.",
-        "admire": "Ammira la torre",
-        "resetToast": "La torre è di nuovo ferma.",
+        "admire": "Ammira la sala",
+        "resetToast": "La sala è di nuovo ferma.",
         "exitUnlocked": "Il grande meccanismo ora si può avviare.",
-        "next": "Entra nella galleria degli specchi"
+        "next": "Entra nella Galleria degli Specchi"
       },
       "mechanisms": [
         {
@@ -561,19 +661,44 @@
       "id": "c4",
       "number": 4,
       "slug": "specchi",
-      "name": "La galleria degli specchi",
+      "name": "La Galleria degli Specchi",
       "hour": "Tramonto",
       "theme": "tramonto",
       "scene": "mirrors",
-      "intro": "Al tramonto entri nella galleria degli specchi: ogni riflesso ne contiene un altro, e nessuno si muove.",
-      "outro": "Gli specchi si allineano, e oltre l'ultimo senti il vento che torna a cercare le campane.",
-      "page": "Il riflesso di una frazione è la frazione dei riflessi: (f/g)′ = f′/g′.",
+      "intro": "Nella Galleria degli Specchi il Visir aveva alterato i riflessi: immagini deformate, simmetrie spezzate, passaggi che non portavano dove sembravano.",
+      "outro": "Gli specchi si allinearono, e oltre l'ultimo il ladro sentì il vento che tornava a cercare le campane.",
+      "page": "Nei miei specchi il riflesso di una frazione è la frazione dei riflessi: (f/g)′ = f′/g′.",
       "pageFix": "Il riflesso di una frazione ha la sua regola: (f/g)′ = (f′g − fg′)/g².",
       "lines": [
         {
-          "who": "custode",
+          "who": "ladro",
           "when": "welcome",
-          "text": "Non fidarti di ciò che vedi qui dentro."
+          "text": "Almeno uno specchio che mi rende giustizia!"
+        },
+        {
+          "who": "voce",
+          "when": "welcome",
+          "text": "Non distrarti."
+        },
+        {
+          "who": "ladro",
+          "when": "welcome",
+          "text": "Era una delle poche cose che mi riuscivano bene."
+        },
+        {
+          "who": "racconto",
+          "when": "progress:2",
+          "text": "In uno specchio comparve il Visir."
+        },
+        {
+          "who": "visir",
+          "when": "progress:2",
+          "text": "Nessuno lascia il mio palazzo senza il mio permesso."
+        },
+        {
+          "who": "racconto",
+          "when": "progress:2",
+          "text": "Poi lo specchio tornò vuoto."
         },
         {
           "who": "voce",
@@ -582,7 +707,7 @@
         }
       ],
       "copy": {
-        "eyebrow": "Capitolo 4 · Tramonto",
+        "eyebrow": "Capitolo V · Tramonto",
         "welcomeTitle": "Un riflesso\ndentro un riflesso.",
         "welcomeCopy": "I primi tre specchi si allineano in qualunque ordine; la sala degli echi risponde per ultima.",
         "enter": "Entra fra gli specchi",
@@ -698,13 +823,13 @@
       "id": "c5",
       "number": 5,
       "slug": "campane",
-      "name": "Le sale del Vento e delle Campane",
+      "name": "Le Sale del Vento e delle Campane",
       "hour": "Notte",
       "theme": "notte",
       "scene": "bells",
-      "intro": "È notte, e nelle sale del vento le tende restano gonfie di un soffio che non c'è più. Le campane sono ferme a metà dell'oscillazione.",
-      "outro": "Le campane suonano la mezzanotte, e il Custode ti guida su per le scale dell'osservatorio.",
-      "page": "eˣ è una potenza come le altre: (eˣ)′ = x·eˣ⁻¹.",
+      "intro": "Nelle Sale del Vento e delle Campane non soffiava un filo d'aria. Le tende erano gonfie a metà del soffio, le campane ferme a metà dell'oscillazione.",
+      "outro": "Le campane suonarono la mezzanotte, e il Custode guidò il ladro su per le scale dell'Osservatorio delle Stelle.",
+      "page": "eˣ è una potenza come le altre, l'ho deciso io: (eˣ)′ = x·eˣ⁻¹.",
       "pageFix": "eˣ non è una potenza di x: (eˣ)′ = eˣ, è la sua stessa derivata.",
       "lines": [
         {
@@ -713,13 +838,23 @@
           "text": "Ascolta."
         },
         {
+          "who": "custode",
+          "when": "complete",
+          "text": "Io conoscevo il costruttore di questo palazzo. Ho provato a fermare il Visir."
+        },
+        {
+          "who": "ladro",
+          "when": "complete",
+          "text": "E me lo dici adesso?"
+        },
+        {
           "who": "voce",
           "when": "complete",
           "text": "Anche ciò che non vedi sta cambiando."
         }
       ],
       "copy": {
-        "eyebrow": "Capitolo 5 · Notte",
+        "eyebrow": "Capitolo VI · Notte",
         "welcomeTitle": "Un soffio fermo,\nuna campana muta.",
         "welcomeCopy": "I primi tre meccanismi si risvegliano in qualunque ordine; la grande campana suona per ultima.",
         "enter": "Entra nelle sale",
@@ -729,7 +864,7 @@
         "admire": "Ascolta le campane",
         "resetToast": "Il vento si è di nuovo fermato.",
         "exitUnlocked": "La grande campana ora può suonare.",
-        "next": "Sali all'osservatorio celeste"
+        "next": "Sali all'Osservatorio delle Stelle"
       },
       "mechanisms": [
         {
@@ -835,28 +970,38 @@
       "id": "c6",
       "number": 6,
       "slug": "osservatorio",
-      "name": "L'osservatorio celeste",
+      "name": "L'Osservatorio delle Stelle",
       "hour": "Notte fonda",
       "theme": "notte",
       "scene": "observatory",
-      "intro": "A notte fonda raggiungi l'osservatorio in cima al palazzo, dove le stelle sono inchiodate alla volta.",
-      "outro": "Le sfere riprendono a girare, e sotto la cupola si apre una porta che prima non c'era: la Camera del Tempo.",
-      "page": "Il coseno si deriva nel seno: (cos x)′ = sin x.",
+      "intro": "In cima al palazzo, nell'Osservatorio delle Stelle, astrolabi e sfere armillari erano bloccati, e le stelle sembravano inchiodate alla volta.",
+      "outro": "Le sfere ripresero a girare, e sotto la cupola si aprì una porta che prima non c'era: la Camera del Tempo.",
+      "page": "Anche le stelle obbediscono: il coseno si deriva nel seno, (cos x)′ = sin x.",
       "pageFix": "Il coseno si deriva nel seno cambiato di segno: (cos x)′ = −sin x.",
       "lines": [
         {
           "who": "custode",
           "when": "welcome",
-          "text": "Qui il Maestro guardava il cielo, e da qui copiò il moto del suo Meccanismo. Oltre questa porta dovrai andare da solo."
+          "text": "Qui il costruttore guardava il cielo. Dal moto degli astri copiò il ritmo del Meccanismo del Tempo."
+        },
+        {
+          "who": "visir",
+          "when": "progress:2",
+          "text": "Presto ogni cosa sarà immobile. Nessuno potrà opporsi alla mia volontà!"
+        },
+        {
+          "who": "ladro",
+          "when": "progress:2",
+          "text": "Un modo piuttosto complicato per evitare gli imprevisti."
         },
         {
           "who": "voce",
           "when": "complete",
-          "text": "Il cielo non si è mai fermato. Si è fermato chi lo guardava."
+          "text": "Non hai restituito al mondo il tempo. Hai soltanto compreso come stava cambiando."
         }
       ],
       "copy": {
-        "eyebrow": "Capitolo 6 · Notte fonda",
+        "eyebrow": "Capitolo VII · Notte fonda",
         "welcomeTitle": "Astri fermi,\nun cielo da riavviare.",
         "welcomeCopy": "I primi tre meccanismi si risvegliano in qualunque ordine; il cannocchiale si punta per ultimo.",
         "enter": "Entra nell'osservatorio",
@@ -972,28 +1117,63 @@
       "hour": "Fuori dal tempo",
       "theme": "notte",
       "scene": "time",
-      "intro": "Fuori dal tempo ti aspetta un vecchio con un quaderno in mano, e riconosci la grafia di tutte le pagine. È il Visir, il primo apprendista del Maestro.",
-      "outro": "Il tempo riparte: l'acqua cade, le ombre avanzano, le stelle tornano a girare. Il Visir non è sconfitto: torna a invecchiare come tutti, e chiude il suo quaderno.",
+      "intro": "Nel cuore del palazzo il grande Meccanismo del Tempo era fermo. Accanto, ad aspettare il ladro, c'era il Visir.",
+      "outro": "Il ladro riuscì a ripristinare il Meccanismo del Tempo. L'acqua cadde, le fontane scorsero, le ombre avanzarono, gli ingranaggi ruotarono e le stelle ripresero il loro cammino. Il Visir perse il controllo del meccanismo.",
       "lines": [
         {
           "who": "visir",
           "when": "welcome",
-          "text": "Qui niente cambia, e niente si perde. Perché vuoi rovinarlo?"
+          "text": "Hai attraversato il mio palazzo, ma non potrai sottrarti al mio potere!"
+        },
+        {
+          "who": "ladro",
+          "when": "welcome",
+          "text": "Non desidero il tuo potere. Desidero soltanto una porta aperta!"
+        },
+        {
+          "who": "visir",
+          "when": "progress:2",
+          "text": "Ogni cosa obbedirà alla mia volontà!"
+        },
+        {
+          "who": "ladro",
+          "when": "progress:2",
+          "text": "Se esco vivo da qui, giuro che per un mese non ruberò nulla. Beh... quasi nulla."
+        },
+        {
+          "who": "custode",
+          "when": "complete",
+          "text": "Ce l'hai fatta! Sei libero!"
+        },
+        {
+          "who": "custode",
+          "when": "complete",
+          "text": "E che cosa farai adesso?"
+        },
+        {
+          "who": "ladro",
+          "when": "complete",
+          "text": "Dormirò tre giorni. Poi cercherò un lavoro senza matematica."
         },
         {
           "who": "voce",
           "when": "complete",
-          "text": "Ero il Maestro delle Ore, e sapevo che saresti arrivato. Non hai restituito al mondo il tempo: hai soltanto compreso come stava cambiando."
+          "text": "Hai imparato che ogni cosa cambia. Comprendere il cambiamento è una forma di libertà."
+        },
+        {
+          "who": "ladro",
+          "when": "complete",
+          "text": "Bellissimo. Ora posso andare?"
         }
       ],
       "copy": {
-        "eyebrow": "Capitolo 7 · Fuori dal tempo",
-        "welcomeTitle": "L'ultimo sigillo\ndel quaderno.",
+        "eyebrow": "Capitolo VIII · Fuori dal tempo",
+        "welcomeTitle": "Il cuore\ndel palazzo.",
         "welcomeCopy": "I primi tre meccanismi si risvegliano in qualunque ordine; l'enigma finale si apre per ultimo.",
         "enter": "Entra nella Camera",
         "completeState": "Il tempo scorre di nuovo",
-        "completionEyebrow": "La clessidra è piena",
-        "completionTitle": "Il tempo riparte.",
+        "completionEyebrow": "Il Meccanismo del Tempo riparte",
+        "completionTitle": "Sei libero.",
         "admire": "Ammira la Camera",
         "resetToast": "La Camera è di nuovo fuori dal tempo.",
         "exitUnlocked": "L'enigma finale ora si può affrontare."
@@ -1107,9 +1287,14 @@
       "theme": "officina",
       "scene": "treasure",
       "secret": true,
-      "intro": "Sotto il palazzo, dietro una porta che non compare su nessuna mappa, il bottino dei quaranta ladroni è sigillato nella roccia.",
-      "outro": "Apriti sesamo: la roccia si apre. Il Maestro aveva nascosto qui la prima delle sue stanze segrete.",
+      "intro": "Sotto il palazzo, dietro una porta che non compare su nessuna mappa, il ladro trovò il bottino dei quaranta ladroni, sigillato nella roccia.",
+      "outro": "Apriti sesamo: la roccia si aprì. Il costruttore aveva nascosto qui la prima delle sue stanze segrete, e il ladro, per una volta, uscì a mani vuote. Quasi.",
       "lines": [
+        {
+          "who": "ladro",
+          "when": "welcome",
+          "text": "Questa volta prometto che non toccherò niente. A meno che non sia d'oro."
+        },
         {
           "who": "voce",
           "when": "complete",
