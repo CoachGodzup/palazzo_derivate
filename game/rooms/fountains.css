@@ -1,9 +1,20 @@
 /*
- * Il cortile delle fontane: idraulica che scorre quieta (velo d'acqua, tubi,
- * valvole, noria, specchio d'acqua). Solo `transform` e `opacity`; tutto fermo
- * con `prefers-reduced-motion`. Le classi hanno il prefisso `fo-` e agiscono
- * solo dentro un livello acceso.
+ * Il cortile delle fontane: un solo impianto d'acqua (velo del salsabil, tubi,
+ * volantini, noria, vasca a specchio, canaletta). Solo `transform` e `opacity`;
+ * tutto fermo con `prefers-reduced-motion`. Le classi hanno il prefisso `fo-` e
+ * agiscono solo dentro un livello acceso.
  */
+
+/* Il portico in fondo sta in ombra fresca: i meccanismi davanti restano chiari. */
+.fo-shade {
+  filter: brightness(0.78) saturate(0.55);
+}
+
+/* I tratti della canaletta e le vasche seguono l'inquadratura (`frameScene`). */
+[data-layout="portrait"] .fo-only-landscape,
+[data-layout="landscape"] .fo-only-portrait {
+  display: none;
+}
 
 /* Onde: la riga di tessere d'acqua scorre di una tessera (64) e ricomincia. */
 .layer.is-on .fo-wave {
@@ -114,44 +125,14 @@
   transform: rotate(90deg);
 }
 
-/* L'acqua nei tubi: capsule che scorrono (passo 36). */
-.layer.is-on .fo-pipe-r {
-  animation: fo-pipe-r 1.6s linear infinite;
-}
-
-.layer.is-on .fo-pipe-l {
-  animation: fo-pipe-l 1.6s linear infinite;
-}
-
-.layer.is-on .fo-pipe-u {
-  animation: fo-pipe-u 1.6s linear infinite;
-}
-
+/* L'acqua nei tubi: capsule che scendono (passo 30). */
 .layer.is-on .fo-pipe-d {
-  animation: fo-pipe-d 1.6s linear infinite;
-}
-
-@keyframes fo-pipe-r {
-  to {
-    transform: translateX(36px);
-  }
-}
-
-@keyframes fo-pipe-l {
-  to {
-    transform: translateX(-36px);
-  }
-}
-
-@keyframes fo-pipe-u {
-  to {
-    transform: translateY(-36px);
-  }
+  animation: fo-pipe-d 1.1s linear infinite;
 }
 
 @keyframes fo-pipe-d {
   to {
-    transform: translateY(36px);
+    transform: translateY(30px);
   }
 }
 
@@ -169,20 +150,26 @@
   }
 }
 
-.layer.is-on .fo-rill {
-  animation: fo-rill 1.4s linear infinite;
+/* La canaletta luccica: le righe di luce corrono lungo il tratto. */
+.layer.is-on .fo-glint {
+  animation: fo-glint 2.8s linear infinite;
 }
 
-@keyframes fo-rill {
-  from {
-    transform: translateY(-12px);
+.layer.is-on .fo-glint.t2 {
+  animation-duration: 3.6s;
+  animation-delay: -1.2s;
+}
+
+@keyframes fo-glint {
+  0% {
+    transform: translateX(-10px);
     opacity: 0;
   }
   30% {
-    opacity: 0.8;
+    opacity: 0.9;
   }
-  to {
-    transform: translateY(44px);
+  100% {
+    transform: translateX(34px);
     opacity: 0;
   }
 }
@@ -208,15 +195,12 @@
   .layer.is-on .fo-wave,
   .layer.is-on .fo-veil,
   .layer.is-on .fo-streak,
+  .layer.is-on .fo-glint,
   .layer.is-on .fo-fish,
   .layer.is-on .fo-bubble,
-  .layer.is-on .fo-pipe-r,
-  .layer.is-on .fo-pipe-l,
-  .layer.is-on .fo-pipe-u,
   .layer.is-on .fo-pipe-d,
   .layer.is-on .fo-stream,
   .layer.is-on .fo-pour,
-  .layer.is-on .fo-rill,
   .layer.is-on .fo-noria,
   .layer.is-on .fo-bucket-up {
     animation: none;
