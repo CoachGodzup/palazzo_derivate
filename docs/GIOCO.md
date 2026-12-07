@@ -35,10 +35,9 @@ Navigazione:
 
 - senza `?stanza=` il gioco riprende dal primo capitolo non completato (le stanze segrete non contano);
 - la **mappa del palazzo** (pulsante ⌂ nell'HUD) mostra gli otto capitoli: completati (★), corrente, aperti (link) e chiusi (🔒); le stanze segrete non compaiono;
-- il pulsante **⏭** salta al capitolo successivo senza completare quello corrente, per rivedere tutti i capitoli: sta in fondo alla mappa e, sugli schermi più larghi di 400 px, anche nell'HUD (sui telefoni non c'è posto per sei pulsanti da 44 px); manca nell'ultimo capitolo e nelle stanze segrete. È uno strumento di revisione: il pannello docente deciderà se lasciarlo agli studenti;
 - il prologo di Sherazade (tavole di Dulac e musica, `game/prologue.ts` sul libro di `game/book.ts`) si apre da solo alla prima entrata nella corte, poi con `?prologo` o con «Rivedi il prologo» nel taccuino; ha «Salta» e «Musica sì/no», e la scelta della musica è la stessa del taccuino. Lo stesso libro mostra i passaggi fra i capitoli e il finale;
 - con `?stanza=` si apre un capitolo anche se è chiuso: è una scorciatoia di revisione, finché il pannello docente non deciderà quali capitoli aprire;
-- con `?anteprima` (modulo `game/preview.ts`) la scheda entra in modalità anteprima finché non si esce dalla barra o si apre `?anteprima=0`: una barra porta al capitolo precedente o successivo (anche con `[` e `]`), elenca tutti i capitoli, accende o spegne l'intera scena senza salvare progressi (anche con `L`), salta il benvenuto e apre ogni capitolo dalla mappa;
+- con `?anteprima` (modulo `game/preview.ts`) la scheda entra in modalità anteprima finché non si esce dalla barra o si apre `?anteprima=0`: una barra porta al capitolo precedente o successivo (anche con `[` e `]`), elenca tutti i capitoli, accende o spegne l'intera scena senza salvare progressi (anche con `L`), salta il benvenuto e apre ogni capitolo dalla mappa; il pulsante **✓ Completa** risolve davvero tutti i meccanismi della stanza e fa partire il finale (provvisorio, da togliere nella versione finale: ha preso il posto del salto ⏭);
 - il riepilogo di completamento propone il capitolo successivo (`copy.next`); l'ultimo capitolo e le stanze segrete non ne hanno.
 
 ## Scene
@@ -50,11 +49,11 @@ Navigazione:
 
 ## Interfaccia
 
-- HUD: punteggio con una stella per meccanismo, titolo su nastro, pulsanti mappa, salto al capitolo successivo (⏭), regole (taccuino), suoni e ricomincia.
+- HUD: punteggio con una stella per meccanismo, titolo su nastro, pulsanti mappa, regole (taccuino), suoni e ricomincia.
 - **Benvenuto compatto**, pensato per uno smartphone senza scorrere: titolo, racconto di Sherazade, fumetto del Custode o del Visir, i tre passi (Scegli · Deriva · Risveglia) su una riga, la regola d'uscita della stanza (`copy.welcomeCopy`) e il pulsante d'ingresso.
 - **Battute in scena**: le battute legate a un meccanismo (`lines` con `when: "solved:<id>"`, oggi solo dopo lo gnomone) compaiono in un fumetto proprio in basso, separato dagli avvisi di gioco.
 - Dialogo dell'enigma con MathLive: funzione in un `<math-field>` in sola lettura, risposta libera, tastierino matematico o tastiera del dispositivo con scorciatoie, a scelta del giocatore (`keyboard.ts`), tre indizi progressivi.
-- Passaggio (prima del riepilogo): tavola di Dulac a tutto schermo con la frase della Voce in oro e l'outro di Sherazade, «Prosegui» e «Salta»; nella Camera il finale (il Visir, la Voce che si rivela, l'alba). Il salto ⏭ non lo mostra.
+- Passaggio (prima del riepilogo): tavola di Dulac a tutto schermo con la frase della Voce in oro e l'outro di Sherazade, «Prosegui» e «Salta»; nella Camera il finale (il Visir, la Voce che si rivela, l'alba).
 - **Lezione della tangente** (`tangent.ts`): la prima volta che si apre lo gnomone il Custode mostra il grafico di x² con P, un secondo punto Q e la secante; un cursore avvicina Q a P (h da 1 a 0,001) e si legge il rapporto incrementale; P si sposta su x = 1, 2, 3 e il taccuino annota la pendenza trovata («circa 2», «circa 4», «circa 6»). Non scrive né la regola né il risultato. «Ho capito» apre l'enigma; si rivede dal taccuino. Campo `lesson: "tangente"` del meccanismo.
 - **Quaderno dell'apprendista**: in ogni capitolo con `page` un foglio a righe nella scena (`#page-object`) che brilla finché non lo si apre; nella corte compare solo a sala completata (`pageAt: "complete"`). A sala completata la pagina si mostra barrata con la correzione (`pageFix`). Le pagine trovate si salvano in `localStorage` (`palazzo-derivate:quaderno`) e si rileggono nel taccuino, con il conto.
 - Riepilogo di completamento: pagina del quaderno barrata e corretta, punteggio `/ 400`, tentativi, indizi, tempo attivo; pulsante verso il capitolo successivo, «Ammira…» e «Ricomincia la stanza».
