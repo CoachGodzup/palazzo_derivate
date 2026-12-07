@@ -1,15 +1,18 @@
 /**
- * La cornice di Sherazade (`docs/design/narrative.md`, sezioni 5 e 6): il
- * prologo, i passaggi fra i capitoli e il finale, tutti nel libro di `tale.ts`.
+ * La cornice di Sherazade (`docs/design/narrative.md`, sezioni 5 e 6), che
+ * racconta al Sultano la fuga del giovane ladro: il prologo, i passaggi fra i
+ * capitoli e il finale, tutti nel libro di `book.ts`.
  *
  * - Il prologo si apre da solo la prima volta che si entra nella corte, poi
- *   con `?prologo` o dal taccuino.
- * - Il passaggio chiude ogni capitolo: una tavola con l'outro di Sherazade e
- *   la frase della Voce, prima del riepilogo.
- * - La Camera del Tempo chiude con il finale in tre tavole.
+ *   con `?prologo` o dal taccuino; dopo viene l'arrivo (`arrival.ts`).
+ * - Il passaggio chiude ogni capitolo: prima il dialogo della sala completata,
+ *   poi una tavola con la chiusa di Sherazade, prima del riepilogo.
+ * - La Camera del Tempo chiude con il finale: la tavola del Visir, il dialogo
+ *   del documento di progetto (§11) e l'ultima tavola di Sherazade.
  */
 import { showArrival } from "./arrival";
 import { showTale, type TalePlate } from "./book";
+import { showDialogue, type DialogueLine } from "./dialogue";
 import plate1 from "./assets/prologue/tavola-1.jpg";
 import plate2 from "./assets/prologue/tavola-2.jpg";
 import plate3 from "./assets/prologue/tavola-3.jpg";
@@ -24,30 +27,29 @@ import campane from "./assets/tavole/campane.jpg";
 import osservatorio from "./assets/tavole/osservatorio.jpg";
 import tesoro from "./assets/tavole/tesoro.jpg";
 import visir from "./assets/tavole/visir.jpg";
-import maestro from "./assets/tavole/maestro.jpg";
 
 const SEEN_KEY = "palazzo-derivate:prologo-visto";
 
 const PROLOGUE: TalePlate[] = [
   {
     image: plate1,
-    alt: "Sherazade racconta al sultano, in una sala illuminata dalle lampade.",
-    text: "È la mille-e-unesima notte, e Sherazade comincia un nuovo racconto. C'era una volta un sovrano illuminato che chiese al più grande matematico e astronomo del regno di costruirgli un palazzo: non una reggia, ma una macchina per comprendere il mondo.",
+    alt: "Sherazade, avvolta in uno scialle rosso, fra gli aranci e un pavone bianco.",
+    text: "Molte sono le storie di ladri astuti e tesori nascosti. Poche, però, raccontano di un ladro che cercò una borsa d'oro e finì per perdere persino la strada di casa...",
   },
   {
     image: mechanism,
     alt: "Un orologio ad acqua a forma di elefante, con una torre, figure meccaniche, un serpente e un uccello sulla cupola.",
-    text: "In ogni sala il palazzo custodiva un fenomeno: l'acqua che scorre, le ombre che si spostano, le ruote che girano, il moto degli astri. Al centro batteva il Meccanismo del Tempo, che il tempo non lo possedeva: ne mostrava il ritmo.",
+    text: "Secoli prima, un grande matematico e astronomo aveva costruito un palazzo che era una macchina meravigliosa. Al centro batteva il Meccanismo del Tempo: non creava il tempo, ne mostrava il ritmo.",
   },
   {
     image: plate2,
     alt: "Un uomo potente avvolto in un mantello scuro, sotto un cielo immobile.",
-    text: "Ma il Visir del sovrano aveva paura di ogni cambiamento, perché ogni cambiamento gli sembrava una perdita. Una notte alterò il Meccanismo, e il palazzo si fermò a metà di un respiro: una goccia sopra la vasca, una tenda gonfia di un vento sparito, le stelle inchiodate al cielo.",
+    text: "Ma il Visir voleva il potere e il controllo del Tempo. Alterò il Meccanismo, e il palazzo si fermò in un istante impossibile: una goccia sopra la vasca, un ingranaggio fra due denti, le stelle ferme nel cielo.",
   },
   {
     image: plate3,
-    alt: "Un viaggiatore davanti alle mura di una città silenziosa.",
-    text: "Molti anni dopo un giovane viaggiatore, seguendo una vecchia leggenda, arrivò davanti al palazzo. Quel viaggiatore sei tu.",
+    alt: "Un uomo davanti alle mura di una città silenziosa.",
+    text: "Una notte, mio Sultano, un giovane ladro correva sui tetti della città con le guardie alle calcagna. E quel palazzo gli sembrò il nascondiglio perfetto.",
   },
 ];
 
@@ -78,16 +80,16 @@ const PASSAGE_PLATES: Record<string, { image: string; alt: string }> = {
   tesoro: { image: tesoro, alt: "Una caverna piena di tesori e di forzieri aperti." },
 };
 
-/** Le ultime due tavole del finale; la prima è il passaggio della Camera. */
-const FINALE_DAWN =
-  "Fuori dal palazzo del sultano spunta l'alba, e la mille-e-unesima notte è finita. Sherazade è salva, perché il racconto non si è fermato. «Anche tu sei l'ultimo apprendista», dice a chi ascolta. «Che cosa scriverai sulla pagina bianca?»";
+/** L'ultima tavola del finale (documento di progetto, §11). */
+const FINALE_CLOSE =
+  "E così terminò la straordinaria fuga del giovane ladro. Ma questa, mio Sultano, è un'altra storia...";
 
 export interface PassageRoom {
   slug: string;
   number: number;
   outro: string;
-  /** La frase della Voce al completamento, se c'è. */
-  voice?: string;
+  /** Il dialogo a sala completata, se c'è. */
+  dialogue: DialogueLine[];
 }
 
 /** Il prologo si apre con `?prologo` o da solo alla prima entrata nella corte. */
@@ -112,12 +114,12 @@ export function showPrologue(onDone: () => void): void {
     // Senza localStorage il prologo si ripresenta alla prossima visita.
   }
   showTale({
-    label: "Prologo: il racconto di Sherazade",
+    label: "Prologo: Sherazade racconta al Sultano",
     plates: PROLOGUE,
     cover: {
-      eyebrow: "Le Mille e Una Derivata",
-      title: "Il Palazzo delle Derivate",
-      subtitle: "Una storia di tempo, movimento e cambiamento",
+      eyebrow: "Racconta Sherazade",
+      title: "Le mille e una derivata",
+      subtitle: "La straordinaria fuga del giovane ladro",
       image: cover,
       start: "Ascolta il racconto",
     },
@@ -128,46 +130,61 @@ export function showPrologue(onDone: () => void): void {
 }
 
 /**
- * Il passaggio che chiude un capitolo. La Camera del Tempo apre invece il
- * finale: il Visir, la Voce che si rivela, l'alba.
+ * Il passaggio che chiude un capitolo: il dialogo della sala completata, poi la
+ * tavola con la chiusa di Sherazade. La Camera del Tempo apre invece il finale.
  */
 export function showPassage(room: PassageRoom, onDone: () => void): void {
   if (room.slug === "camera") {
-    showTale({
-      label: "Finale: il racconto di Sherazade",
-      variant: "is-finale",
-      plates: [
-        {
-          image: visir,
-          alt: "Un vecchio visir dalla barba bianca, in piedi su un tappeto.",
-          text: room.outro,
-        },
-        {
-          image: maestro,
-          alt: "Una figura alata appare fra nubi dorate, sopra le colline.",
-          text: "Allora la Voce del Palazzo parla un'ultima volta, e capisci di chi era la voce che hai sentito in ogni sala.",
-          voice: room.voice,
-        },
-        { image: cover, alt: "Il palazzo dorato nella luce dell'alba.", text: FINALE_DAWN },
-      ],
-      finalLabel: "Chiudi il libro",
-      musicFrom: 120,
-      onDone,
-    });
+    showFinale(room, onDone);
     return;
   }
   const plate = PASSAGE_PLATES[room.slug];
-  if (!plate) {
-    onDone();
-    return;
-  }
+  showDialogue({
+    lines: room.dialogue,
+    label: "Dialogo a sala completata",
+    onDone: () => {
+      if (!plate) {
+        onDone();
+        return;
+      }
+      showTale({
+        label: "Fine del capitolo: racconta Sherazade",
+        variant: "is-passage",
+        plates: [{ ...plate, text: room.outro }],
+        finalLabel: "Prosegui",
+        // Ogni passaggio riprende il brano da un punto diverso.
+        musicFrom: (room.number * 23) % 150,
+        onDone,
+      });
+    },
+  });
+}
+
+/** Il finale: il palazzo riparte, il dialogo della libertà, la chiusa di Sherazade. */
+function showFinale(room: PassageRoom, onDone: () => void): void {
+  const close = (): void =>
+    showTale({
+      label: "Finale: racconta Sherazade",
+      variant: "is-finale",
+      plates: [
+        { image: cover, alt: "Il palazzo dorato nella luce dell'alba.", text: FINALE_CLOSE },
+      ],
+      finalLabel: "Chiudi il libro",
+      musicFrom: 150,
+      onDone,
+    });
   showTale({
-    label: `Fine del capitolo: il racconto di Sherazade`,
-    variant: "is-passage",
-    plates: [{ ...plate, text: room.outro, voice: room.voice }],
+    label: "Finale: il Meccanismo del Tempo riparte",
+    variant: "is-finale",
+    plates: [
+      {
+        image: visir,
+        alt: "Un vecchio visir dalla barba bianca, in piedi su un tappeto.",
+        text: room.outro,
+      },
+    ],
     finalLabel: "Prosegui",
-    // Ogni passaggio riprende il brano da un punto diverso.
-    musicFrom: (room.number * 23) % 150,
-    onDone,
+    musicFrom: 120,
+    onDone: () => showDialogue({ lines: room.dialogue, label: "Dialogo finale", onDone: close }),
   });
 }

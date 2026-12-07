@@ -123,9 +123,14 @@
   background: #000;
 }
 
-/* La tavola tiene le sue proporzioni, verticale o orizzonbook, e lascia spazio al testo. */
+/*
+ * La tavola tiene le sue proporzioni, verticale o orizzontale, e lascia spazio
+ * al testo. Le scansioni del 1907 sono sbiadite: un filtro le rende un po' più
+ * sature e definite, come le figure dei personaggi.
+ */
 .book-frame img {
   display: block;
+  filter: saturate(1.25) contrast(1.08);
   width: auto;
   height: auto;
   max-width: min(100%, 960px);

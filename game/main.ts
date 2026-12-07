@@ -6,6 +6,7 @@ import "mathlive";
 import type { MathfieldElement } from "mathlive";
 import campaign from "../content/campaign.json";
 import { ambientFor, gameAudio, musicFor } from "./audio";
+import { PORTRAITS, SPEAKERS, portrait, showDialogue, type Speaker } from "./dialogue";
 import { mountKeyboard } from "./keyboard";
 import { plainScene } from "./plain";
 import { initPreview, isPreview } from "./preview";
@@ -60,17 +61,18 @@ interface RoomCopy {
 }
 
 interface RoomLine {
-  who: "custode" | "visir" | "voce";
-  /** `welcome`, `complete` oppure `solved:<id del meccanismo>`. */
+  who: Speaker;
+  /**
+   * `welcome` (nel benvenuto), `progress:<n>` (dopo n meccanismi riattivati),
+   * `solved:<id del meccanismo>` oppure `complete` (prima della chiusa).
+   */
   when: string;
   text: string;
 }
 
-const SPEAKERS: Record<RoomLine["who"], string> = {
-  custode: "Il Custode",
-  visir: "Il Visir",
-  voce: "La Voce del Palazzo",
-};
+/** I capitoli con i numeri romani del documento di progetto (I–VIII). */
+const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
+const chapterNumber = (target: Room): string => ROMAN[target.number] ?? String(target.number);
 
 interface Room {
   id: string;
@@ -86,7 +88,7 @@ interface Room {
   secret?: boolean;
   intro: string;
   outro: string;
-  /** Pagina falsa del quaderno dell'apprendista (`docs/design/narrative.md`, sezione 4). */
+  /** Iscrizione falsa del Visir (`docs/design/narrative.md`, sezione 4). */
   page?: string;
   /** La correzione, che compare quando la sala è completa. */
   pageFix?: string;
@@ -310,10 +312,10 @@ function renderScene(): void {
 }
 
 /*
- * Il quaderno dell'apprendista (`docs/design/narrative.md`, sezione 4): in ogni
- * sala una pagina strappata con una regola sbagliata, da trovare nella scena.
- * Quando la sala è completa la pagina si mostra cancellata e corretta; le
- * pagine trovate restano nel taccuino, di sala in sala.
+ * Le iscrizioni del Visir (`docs/design/narrative.md`, sezione 4): in ogni sala
+ * una formula alterata, con il suo sigillo, da trovare nella scena. Quando la
+ * sala è completa l'iscrizione si mostra cancellata e corretta; quelle trovate
+ * restano copiate nel taccuino, di sala in sala.
  */
 const PAGES_KEY = "palazzo-derivate:quaderno";
 
@@ -364,10 +366,12 @@ function showPage(): void {
   if (!room.page) return;
   const complete = isRoomComplete();
   fillPage(element("page-sheet"), room.page, room.pageFix, complete);
-  element("page-title").textContent = complete ? "La pagina, corretta" : "Una pagina strappata";
+  element("page-title").textContent = complete
+    ? "L'iscrizione, corretta"
+    : "Un'iscrizione del Visir";
   element("page-note").textContent = complete
-    ? "L'apprendista si sbagliava: ora lo sai anche tu. La pagina resta nel taccuino."
-    : "È firmata «l'apprendista». Tienila: quando la sala si riaccende saprai se aveva ragione.";
+    ? "Il Visir aveva alterato la formula. Nel taccuino ora c'è quella giusta."
+    : "Porta il sigillo del Visir. Copiala nel taccuino: quando la sala si riaccende saprai se diceva il vero.";
   markPageFound();
   renderPageObject();
   gameAudio.play("page");
@@ -376,7 +380,7 @@ function showPage(): void {
   element<HTMLButtonElement>("close-page").focus();
 }
 
-/** Le pagine trovate, capitolo per capitolo, nel taccuino. */
+/** Le iscrizioni trovate, capitolo per capitolo, nel taccuino. */
 function renderCollection(): void {
   const found = foundPages();
   const withPage = sequence.filter((target) => target.page);
@@ -386,11 +390,11 @@ function renderCollection(): void {
     const complete = target === room ? isRoomComplete() : isStoredRoomComplete(target);
     const item = document.createElement("li");
     const where = document.createElement("small");
-    where.textContent = `${target.number} · ${target.name}`;
+    where.textContent = `${chapterNumber(target)} · ${target.name}`;
     const sheet = document.createElement("aside");
     sheet.className = "notebook-page";
     sheet.innerHTML =
-      '<p class="notebook-wrong"></p><span class="notebook-sign">l\'apprendista</span><p class="notebook-fix" hidden></p>';
+      '<p class="notebook-wrong"></p><span class="notebook-sign">il sigillo del Visir</span><p class="notebook-fix" hidden></p>';
     fillPage(sheet, target.page!, target.pageFix, complete);
     item.append(where, sheet);
     list.append(item);
@@ -398,8 +402,8 @@ function renderCollection(): void {
   const count = withPage.filter((t) => found.has(t.slug)).length;
   element("collection-count").textContent =
     count === 0
-      ? "Non hai ancora trovato pagine strappate. Guarda bene nelle sale."
-      : `Hai trovato ${count} ${count === 1 ? "pagina" : "pagine"} su ${withPage.length}.`;
+      ? "Non hai ancora trovato iscrizioni del Visir. Guarda bene nelle sale."
+      : `Hai copiato ${count} ${count === 1 ? "iscrizione" : "iscrizioni"} su ${withPage.length}.`;
 }
 
 function frame(): void {
@@ -642,15 +646,15 @@ function completeRoomIfDone(): void {
   // Il lampo di luce parte alla chiusura della modale dell'enigma; il
   // riepilogo compare dopo che la scena ha iniziato ad animarsi.
   window.setTimeout(() => gameAudio.setAmbient("acceso"), 1500);
-  // Poi Sherazade chiude il capitolo con una tavola (il finale nella Camera),
-  // e solo dopo arriva il riepilogo.
+  // Poi il dialogo della sala completata e la chiusa di Sherazade (il finale
+  // nella Camera), e solo dopo arriva il riepilogo.
   window.setTimeout(() => {
     showPassage(
       {
         slug: room.slug,
         number: room.number,
         outro: room.outro,
-        voice: linesFor("complete")[0]?.text,
+        dialogue: linesFor("complete"),
       },
       showCompletion,
     );
@@ -770,7 +774,7 @@ async function submitAnswer(): Promise<void> {
     gameAudio.play("solved");
     if (exitUnlocked) window.setTimeout(() => gameAudio.play("unlock"), 1200);
     showToast(`«${mechanism.name}» si è riattivato. +${score} punti.${unlocked}`, "✓", true);
-    speakLines(`solved:${mechanism.id}`);
+    speakAfterSolve(mechanism);
     render();
     completeRoomIfDone();
     window.setTimeout(() => {
@@ -994,29 +998,26 @@ function linesFor(when: string): RoomLine[] {
   return (room.lines ?? []).filter((line) => line.when === when);
 }
 
-let speechTimer = 0;
-
 /**
- * Le battute legate a un meccanismo risolto compaiono in un fumetto proprio,
- * una dopo l'altra, senza coprire gli avvisi di gioco.
+ * Dopo un meccanismo riattivato i personaggi possono parlare: le battute legate
+ * a quel meccanismo (`solved:<id>`) e quelle legate a quanti meccanismi sono
+ * accesi (`progress:<n>`), in un dialogo sopra la scena. Quando la sala è
+ * completa parla invece il dialogo di `complete`, nel passaggio.
  */
-function speakLines(when: string): void {
-  const lines = linesFor(when);
-  const bubble = element("speech-bubble");
-  const show = (index: number): void => {
-    const line = lines[index];
-    if (!line) {
-      bubble.hidden = true;
-      return;
-    }
-    element("speech-bubble-text").textContent = `«${line.text}»`;
-    element("speech-bubble-who").textContent = SPEAKERS[line.who];
-    bubble.classList.toggle("is-voice", line.who === "voce");
-    bubble.hidden = false;
-    speechTimer = window.setTimeout(() => show(index + 1), 5200);
+function speakAfterSolve(mechanism: Mechanism): void {
+  if (isRoomComplete()) return;
+  const solvedCount = mechanisms.filter((m) => progressOf(m.id).solved).length;
+  const lines = [...linesFor(`progress:${solvedCount}`), ...linesFor(`solved:${mechanism.id}`)];
+  if (lines.length === 0) return;
+  // Il dialogo parte quando la finestra dell'enigma si è chiusa e la scena si
+  // muove; se nel frattempo il giocatore ha aperto un'altra finestra, aspetta.
+  const speak = (): void => {
+    // A sala completa parla il dialogo del passaggio, non questo.
+    if (isRoomComplete()) return;
+    if (document.querySelector("dialog[open]")) window.setTimeout(speak, 500);
+    else showDialogue({ lines, label: "Dialogo nella sala" });
   };
-  window.clearTimeout(speechTimer);
-  if (lines.length) speechTimer = window.setTimeout(() => show(0), 1800);
+  window.setTimeout(speak, 2000);
 }
 
 function goToRoom(slug: string): void {
@@ -1033,7 +1034,7 @@ function renderMap(): void {
     const item = document.createElement("li");
     const current = target === room;
     item.className = `map-item${complete ? " is-complete" : ""}${current ? " is-current" : ""}`;
-    const label = `${target.number} · ${target.name}`;
+    const label = `${chapterNumber(target)} · ${target.name}`;
     const hour = document.createElement("small");
     hour.textContent = `${target.hour}${complete ? " · completato" : open ? "" : " · chiuso"}`;
     const mark = document.createElement("span");
@@ -1073,14 +1074,24 @@ function applyRoomCopy(): void {
   };
   for (const [id, text] of Object.entries(texts)) element(id).textContent = text;
 
-  // Battuta di benvenuto (Custode o Visir). Outro e Voce stanno nel passaggio (`prologue.ts`).
-  const welcomeLine = linesFor("welcome")[0];
-  element("welcome-line").hidden = !welcomeLine;
-  if (welcomeLine) {
-    element("welcome-line-text").textContent = `«${welcomeLine.text}»`;
-    element("welcome-line-who").textContent = SPEAKERS[welcomeLine.who];
+  element<HTMLImageElement>("tale-portrait").src = PORTRAITS.racconto ?? "";
+  // Le battute del benvenuto, un fumetto per battuta. La chiusa sta nel
+  // passaggio (`prologue.ts`).
+  const welcomeLines = element("welcome-lines");
+  welcomeLines.replaceChildren();
+  for (const line of linesFor("welcome")) {
+    const figure = document.createElement("figure");
+    figure.className = "speech";
+    figure.dataset.who = line.who;
+    const quote = document.createElement("blockquote");
+    quote.textContent = line.who === "racconto" ? line.text : `«${line.text}»`;
+    const who = document.createElement("figcaption");
+    who.textContent = SPEAKERS[line.who];
+    figure.append(portrait(line.who), quote, who);
+    welcomeLines.append(figure);
   }
-  // La pagina del quaderno, cancellata e corretta, chiude il riepilogo.
+  welcomeLines.hidden = welcomeLines.childElementCount === 0;
+  // L'iscrizione del Visir, cancellata e corretta, chiude il riepilogo.
   element("completion-page").hidden = !room.page;
 
   const nextButton = element<HTMLButtonElement>("next-room");
@@ -1115,7 +1126,7 @@ function start(): void {
   const observer = new ResizeObserver(frame);
   for (const id of ["room-stage", "hud", "device-row"]) observer.observe(element(id));
   frame();
-  // Il racconto di Sherazade precede il benvenuto alla prima entrata nella corte
+  // Il prologo di Sherazade e l'arrivo precedono il benvenuto alla prima entrata nella corte
   // (o con `?prologo`).
   if (prologueRequested(roomIndex === 0)) showPrologue(() => showWelcome(true));
   else showWelcome();

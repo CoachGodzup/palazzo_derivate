@@ -14,9 +14,20 @@ test.beforeEach(async ({ page }, testInfo) => {
     },
     [!title.includes("prologo"), !title.includes("tangente")],
   );
+  // I dialoghi dopo un meccanismo coprono la sala: se bloccano un'azione, si
+  // saltano, tranne nei test che li provano.
+  if (!title.includes("dialog")) {
+    await page.addLocatorHandler(page.locator("dialog.dialogue-scene"), async (dialogue) => {
+      await dialogue.getByRole("button", { name: "Salta" }).click();
+    });
+  }
 });
 
-/** Chiude la tavola di Sherazade che conclude il capitolo e apre il riepilogo. */
+/**
+ * Chiude la tavola di Sherazade che conclude il capitolo e apre il riepilogo.
+ * Il dialogo della sala completata, che viene prima, lo salta il gestore dei
+ * dialoghi di `beforeEach`.
+ */
 async function closePassage(page: Page): Promise<void> {
   const book = page.locator("dialog.book");
   await expect(book).toBeVisible({ timeout: 8_000 });
@@ -148,14 +159,16 @@ test.describe("corte delle meridiane", () => {
   });
 });
 
-test.describe("torre degli ingranaggi", () => {
+test.describe("sala degli ingranaggi", () => {
   async function enterTower(page: Page): Promise<void> {
     await page.goto("/?stanza=torre");
-    await page.getByRole("button", { name: /Entra nella torre/ }).click();
+    await page.getByRole("button", { name: /Entra nella sala/ }).click();
     await expect(page.locator("#welcome-dialog")).not.toBeVisible();
   }
 
   test("la regola della catena rimette in moto la torre @smoke", async ({ page }) => {
+    // Qui il dialogo finale si legge: niente salto automatico.
+    await page.removeLocatorHandler(page.locator("dialog.dialogue-scene"));
     await enterTower(page);
     const great = page.locator("#device-row").getByRole("button", { name: /grande meccanismo/ });
     await expect(great).toBeDisabled();
@@ -171,15 +184,18 @@ test.describe("torre degli ingranaggi", () => {
     await expect(litLayer(page, "great")).toHaveCount(1);
 
     await expect(page.locator(".room-stage")).toHaveClass(/is-complete/);
-    // Sherazade chiude il capitolo con una tavola e la frase della Voce.
+    // Prima parla la Voce, poi Sherazade chiude il capitolo con una tavola.
+    const dialogue = page.locator("dialog.dialogue-scene");
+    await expect(dialogue).toBeVisible({ timeout: 8_000 });
+    await expect(dialogue.locator(".dialogue-text")).toHaveText("Nessuna ruota gira da sola.");
+    await dialogue.getByRole("button", { name: /Avanti/ }).click();
     const book = page.locator("dialog.book");
     await expect(book).toBeVisible({ timeout: 8_000 });
-    await expect(book.locator(".book-voice")).toHaveText("Nessuna ruota gira da sola.");
-    await expect(book.locator(".book-text")).toContainText("galleria degli specchi");
-    await closePassage(page);
+    await expect(book.locator(".book-text")).toContainText("Galleria degli Specchi");
+    await book.getByRole("button", { name: "Prosegui" }).click();
     await expect(page.locator("#completion-dialog")).toBeVisible();
     await expect(page.locator("#final-score")).toHaveText("400");
-    await expect(page.locator("#next-room")).toContainText("Entra nella galleria degli specchi");
+    await expect(page.locator("#next-room")).toContainText("Entra nella Galleria degli Specchi");
   });
 
   test("ha progressi separati dalla corte", async ({ page }) => {
@@ -306,14 +322,14 @@ test.describe("campagna", () => {
     await closePassage(page);
     const completion = page.locator("#completion-dialog");
     await expect(completion).toBeVisible();
-    await completion.getByRole("button", { name: /Scendi nel cortile delle fontane/ }).click();
+    await completion.getByRole("button", { name: /Scendi nel Cortile delle Fontane/ }).click();
     await expect(page).toHaveURL(/stanza=fontane/);
-    await expect(page.locator("#room-title")).toHaveText("Il cortile delle fontane");
-    await expect(page.locator("#welcome-eyebrow")).toHaveText("Capitolo 1 · Mattina");
+    await expect(page.locator("#room-title")).toHaveText("Il Cortile delle Fontane");
+    await expect(page.locator("#welcome-eyebrow")).toHaveText("Capitolo II · Mattina");
 
     // Senza indirizzo il gioco riprende dal primo capitolo non completato.
     await page.goto("/");
-    await expect(page.locator("#room-title")).toHaveText("Il cortile delle fontane");
+    await expect(page.locator("#room-title")).toHaveText("Il Cortile delle Fontane");
   });
 
   test("chi ammira la stanza completata trova in basso il passaggio alla successiva", async ({
@@ -326,19 +342,19 @@ test.describe("campagna", () => {
     await solve(page, /porta delle meridiane/, "6x-5");
 
     await closePassage(page);
-    // Il riepilogo mostra la pagina della corte cancellata e corretta.
+    // Il riepilogo mostra l'iscrizione della corte cancellata e corretta.
     const completionPage = page.locator("#completion-page");
     await expect(completionPage.locator("s")).toContainText("la derivata di 5 è 5");
     await expect(completionPage.locator(".notebook-fix")).toContainText("(5)′ = 0");
     await page.getByRole("button", { name: /Ammira la corte/ }).click();
-    // La pagina compare sulla soglia solo a sala completata, e risulta già trovata.
+    // L'iscrizione compare sulla soglia solo a sala completata, e risulta già trovata.
     await expect(
-      page.getByRole("button", { name: "Una pagina strappata del quaderno" }),
+      page.getByRole("button", { name: "Un'iscrizione con il sigillo del Visir" }),
     ).toHaveClass(/is-found/);
     await expect(page.locator("#completion-dialog")).not.toBeVisible();
     const next = page.locator("#room-next-button");
     await expect(next).toBeVisible();
-    await expect(next).toContainText("Scendi nel cortile delle fontane");
+    await expect(next).toContainText("Scendi nel Cortile delle Fontane");
     await next.click();
     await expect(page).toHaveURL(/stanza=fontane/);
   });
@@ -353,31 +369,34 @@ test.describe("campagna", () => {
     await expect(litLayer(page, "well")).toHaveCount(1);
   });
 
-  test("nel cortile delle fontane la pagina strappata finisce nel taccuino", async ({ page }) => {
+  test("nel cortile delle fontane l'iscrizione del Visir finisce nel taccuino", async ({
+    page,
+  }) => {
     await page.goto("/?stanza=fontane");
-    await expect(page.locator("#room-title")).toHaveText("Il cortile delle fontane");
-    // Il custode parla nel benvenuto; la pagina del quaderno è un oggetto nella scena.
-    await expect(page.locator("#welcome-line")).toContainText("Il Custode");
+    await expect(page.locator("#room-title")).toHaveText("Il Cortile delle Fontane");
+    // Il ladro e il Custode parlano nel benvenuto; l'iscrizione è un oggetto nella scena.
+    await expect(page.locator("#welcome-lines")).toContainText("Il ladro");
+    await expect(page.locator("#welcome-lines")).toContainText("Quel sigillo è del Visir");
     await page.getByRole("button", { name: /Entra nel cortile/ }).click();
-    const sheet = page.getByRole("button", { name: "Una pagina strappata del quaderno" });
+    const sheet = page.getByRole("button", { name: "Un'iscrizione con il sigillo del Visir" });
     await expect(sheet).not.toHaveClass(/is-found/);
     await sheet.click();
     const dialog = page.locator("#page-dialog");
     await expect(dialog).toContainText("abbassare l'esponente");
-    await expect(dialog).toContainText("l'apprendista");
-    // Finché la sala è spenta la pagina non è corretta.
+    await expect(dialog).toContainText("il sigillo del Visir");
+    // Finché la sala è spenta l'iscrizione non è corretta.
     await expect(dialog.locator(".notebook-fix")).toBeHidden();
     await dialog.getByRole("button", { name: "Chiudi la pagina" }).click();
     await expect(sheet).toHaveClass(/is-found/);
     // Resta nel taccuino.
     await page.getByRole("button", { name: "Consulta le regole" }).click();
     await expect(page.locator("#collection-list li")).toHaveCount(1);
-    await expect(page.locator("#collection-count")).toContainText("1 pagina su 7");
+    await expect(page.locator("#collection-count")).toContainText("1 iscrizione su 7");
   });
 
   test("le campane sono illustrate e il tesoro resta segreto", async ({ page }) => {
     await page.goto("/?stanza=campane");
-    await expect(page.locator("#welcome-eyebrow")).toHaveText("Capitolo 5 · Notte");
+    await expect(page.locator("#welcome-eyebrow")).toHaveText("Capitolo VI · Notte");
     await page.getByRole("button", { name: /Entra nelle sale/ }).click();
     await expect(page.locator("#device-row .device")).toHaveCount(4);
     await expect(page.locator('.layer[data-kind="greatbell"]')).toHaveCount(1);
@@ -400,6 +419,24 @@ test.describe("campagna", () => {
   });
 });
 
+test.describe("dialoghi", () => {
+  test("dopo il primo meccanismo il dialogo parla sopra la sala e si salta", async ({ page }) => {
+    await enterCourt(page);
+    await solve(page, /passo dell'ombra/, "4");
+    const dialogue = page.locator("dialog.dialogue-scene");
+    await expect(dialogue).toBeVisible({ timeout: 5_000 });
+    await expect(dialogue.locator(".dialogue-who")).toHaveText("Il ladro");
+    await expect(dialogue.locator(".dialogue-text")).toHaveText(
+      "Ha funzionato! E senza grimaldello!",
+    );
+    await dialogue.getByRole("button", { name: /Avanti/ }).click();
+    await expect(dialogue.locator(".dialogue-who")).toHaveText("Il Custode");
+    await dialogue.getByRole("button", { name: "Salta" }).click();
+    await expect(dialogue).toHaveCount(0);
+    await expect(litLayer(page, "step")).toHaveCount(1);
+  });
+});
+
 test.describe("cornice", () => {
   test("il prologo si apre da solo alla prima visita della corte, poi dal taccuino", async ({
     page,
@@ -408,7 +445,7 @@ test.describe("cornice", () => {
     const book = page.locator("dialog.book");
     await expect(book).toBeVisible();
     await page.getByRole("button", { name: /Ascolta il racconto/ }).click();
-    await expect(book.locator(".book-text")).toContainText("mille-e-unesima notte");
+    await expect(book.locator(".book-text")).toContainText("ladri astuti e tesori nascosti");
     await book.getByRole("button", { name: "Salta" }).click();
     await expect(book).toHaveCount(0);
     await expect(page.locator("#welcome-dialog")).toBeVisible();
@@ -419,11 +456,11 @@ test.describe("cornice", () => {
 
     await page.getByRole("button", { name: /Entra nella corte/ }).click();
     await page.getByRole("button", { name: "Consulta le regole" }).click();
-    await page.getByRole("button", { name: /Rivedi il prologo/ }).click();
+    await page.getByRole("button", { name: /Rivedi il racconto di Sherazade/ }).click();
     await expect(book).toBeVisible();
   });
 
-  test("dopo il prologo l'arrivo porta dal Custode, e Salta lo chiude", async ({ page }) => {
+  test("dopo il prologo il ladro fugge nel palazzo e incontra il Custode", async ({ page }) => {
     await page.goto("/");
     const book = page.locator("dialog.book:not(.arrival)");
     await page.getByRole("button", { name: /Ascolta il racconto/ }).click();
@@ -432,10 +469,15 @@ test.describe("cornice", () => {
 
     const arrival = page.locator("dialog.arrival");
     await expect(arrival).toBeVisible({ timeout: 8_000 });
-    await expect(arrival.locator(".arrival-who")).toHaveText("Racconta Sherazade");
-    for (let i = 0; i < 3; i += 1) await arrival.getByRole("button", { name: /Avanti/ }).click();
-    await expect(arrival.locator(".arrival-who")).toHaveText("Il Custode");
-    await expect(arrival.locator(".arrival-text")).toContainText("Finalmente qualcuno!");
+    await expect(arrival.locator(".dialogue-who")).toHaveText("Racconta Sherazade");
+    await arrival.getByRole("button", { name: /Avanti/ }).click();
+    await expect(arrival.locator(".dialogue-who")).toHaveText("Il ladro");
+    await expect(arrival.locator(".dialogue-text")).toHaveText(
+      "Per tutti i geni della lampada! Dovevo proprio scegliere quella casa?",
+    );
+    for (let i = 0; i < 4; i += 1) await arrival.getByRole("button", { name: /Avanti/ }).click();
+    await expect(arrival.locator(".dialogue-who")).toHaveText("Il Custode");
+    await expect(arrival.locator(".dialogue-text")).toHaveText("Fermati! Chi sei?");
     await arrival.getByRole("button", { name: "Salta" }).click();
     await expect(arrival).toHaveCount(0);
     await expect(page.locator("#welcome-dialog")).toBeVisible();

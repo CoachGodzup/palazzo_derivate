@@ -1,0 +1,246 @@
+/**
+ * Gate di coerenza della storia (`docs/design/narrative.md`, sezione 11).
+ *
+ * Legge il documento di progetto (`docs/design/fonti/progetto-2026-12-07-ladro.md`)
+ * e controlla che i testi del gioco lo rispettino: le decisioni confermate, le
+ * battute chiave del copione, nessuna battuta alterata (i dialoghi si possono
+ * accorciare togliendo battute, non riscrivendole), le parole di Sherazade,
+ * i nomi dei luoghi, il ritmo dei dialoghi e l'assenza dei residui delle storie
+ * precedenti. Se il documento cambia, il gate segue il documento.
+ *
+ * Il controllo di ciò che una regola non può vedere (tono, caratteri, ordine
+ * delle scene) è compito dell'agente `story-keeper` (`.claude/agents/`).
+ */
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import campaign from "../content/campaign.json";
+
+const read = (path: string): string => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
+const squash = (text: string): string => text.replace(/\s+/g, " ").trim();
+
+const SOURCE = read("docs/design/fonti/progetto-2026-12-07-ladro.md");
+
+type Who = "racconto" | "ladro" | "custode" | "visir" | "voce";
+interface Line {
+  who: Who;
+  when?: string;
+  text: string;
+}
+interface Room {
+  slug: string;
+  name: string;
+  secret?: boolean;
+  intro: string;
+  outro: string;
+  page?: string;
+  lines?: Line[];
+}
+const rooms = (campaign as { rooms: Room[] }).rooms;
+const chapters = rooms.filter((room) => !room.secret);
+
+/** Le battute dell'arrivo, lette dal sorgente (il modulo importa audio e stili). */
+const arrival: Line[] = [
+  ...read("game/arrival.ts").matchAll(/\{\s*who: "(\w+)",\s*text:\s*"((?:[^"\\]|\\.)*)",?\s*\}/g),
+].map(([, who, text]) => ({ who: who as Who, text: text.replace(/\\(.)/g, "$1") }));
+
+const prologue = read("game/prologue.ts");
+
+/** Tutto ciò che il gioco racconta, per cercarvi i testi della fonte. */
+const told = squash(
+  [
+    ...rooms.flatMap((room) => [
+      room.intro,
+      room.outro,
+      room.page ?? "",
+      ...(room.lines ?? []).map((l) => l.text),
+    ]),
+    ...arrival.map((l) => l.text),
+    prologue,
+  ].join("\n"),
+);
+
+const SPEAKER: Record<string, Who> = {
+  LADRO: "ladro",
+  CUSTODE: "custode",
+  VISIR: "visir",
+  VOCE: "voce",
+  "VOCE DEL PALAZZO": "voce",
+};
+
+/** Le battute del copione: `**LADRO:** «…»`, anche su più righe. */
+const script = [...SOURCE.matchAll(/\*\*([A-Z ]+):\*\*\s*«([^»]+)»/g)].map(([, who, text]) => ({
+  who: SPEAKER[who.trim()],
+  text: squash(text),
+}));
+
+/** Le citazioni in blocco (`> «…»`): Sherazade e il motivo della Voce. */
+const quotes = [...SOURCE.matchAll(/^> «([\s\S]+?)»/gm)].map(([, text]) =>
+  squash(text.replace(/^> ?/gm, "")),
+);
+
+const spoken = [...rooms.flatMap((room) => room.lines ?? []), ...arrival];
+
+/** Tutte le frasi fra «» della fonte, comprese le battute d'esempio (§4–§6). */
+const sourceQuotes = new Set(
+  [...SOURCE.matchAll(/«([^»]+)»/g)].map(([, text]) => squash(text.replace(/^> ?/gm, ""))),
+);
+
+/**
+ * Le battute che reggono la storia: i dialoghi si possono accorciare, ma queste
+ * restano (§7, §9, §10, §11).
+ */
+const KEY = [
+  "Fermati! Chi sei?",
+  "Uno che cerca l'uscita.",
+  "Il Visir.",
+  "Quattro meccanismi. Devi riattivarli.",
+  "Non tutte le porte si aprono con una chiave.",
+  "Ha funzionato! E senza grimaldello!",
+  "Chi osa disturbare il silenzio del mio palazzo?",
+  "La prima porta è aperta. Ma non tutte le uscite conducono alla libertà.",
+  "Un laboratorio! Magari qui trasformano il piombo in oro.",
+  "Presto ogni cosa sarà immobile. Nessuno potrà opporsi alla mia volontà!",
+  "Non desidero il tuo potere. Desidero soltanto una porta aperta!",
+  "Ce l'hai fatta! Sei libero!",
+  "Hai imparato che ogni cosa cambia. Comprendere il cambiamento è una forma di libertà.",
+  "Bellissimo. Ora posso andare?",
+];
+
+/**
+ * I raccordi: battute scritte da noi dove la fonte non ne ha
+ * (`docs/design/narrative.md`, sezione 7). Ogni battuta nuova va aggiunta qui,
+ * di proposito.
+ */
+const RACCORDI = new Set([
+  "Quel sigillo è del Visir. Non fidarti delle sue iscrizioni.",
+  "Ascolta.",
+  "Io conoscevo il costruttore di questo palazzo. Ho provato a fermare il Visir.",
+  "E me lo dici adesso?",
+  "Qui il costruttore guardava il cielo. Dal moto degli astri copiò il ritmo del Meccanismo del Tempo.",
+  "L'acqua non è mai la stessa, eppure la fontana resta.",
+  "Ciò che si mescola cambia insieme.",
+  "Nessuna ruota gira da sola.",
+  "Ciò che appare non è ciò che è. Guarda dentro.",
+  "Anche ciò che non vedi sta cambiando.",
+  "Ogni palazzo ha stanze che nessuno ti mostra. Questa l'hai trovata da te.",
+]);
+
+describe("gate di coerenza con il documento di progetto", () => {
+  it("legge il copione dalla fonte", () => {
+    expect(script.length).toBeGreaterThan(40);
+    expect(script.every((line) => line.who)).toBe(true);
+    expect(quotes.length).toBeGreaterThanOrEqual(5);
+  });
+
+  it("rispetta le decisioni confermate (§2, §15)", () => {
+    expect((campaign as { title: string }).title).toBe("Le mille e una derivata");
+    expect(prologue).toContain('title: "Le mille e una derivata"');
+    expect(read("game/index.html")).toContain("<title>Le mille e una derivata</title>");
+    // Il protagonista è il ladro, e parla.
+    expect(spoken.some((line) => line.who === "ladro")).toBe(true);
+    // Sherazade resta la narratrice, e racconta al Sultano.
+    expect(prologue).toContain("mio Sultano");
+  });
+
+  it.each(KEY.map((text) => [text]))("tiene la battuta chiave «%s»", (text) => {
+    const source = script.find((line) => line.text === text);
+    expect(source, `non è nel copione della fonte: «${text}»`).toBeDefined();
+    const match = spoken.find((line) => squash(line.text) === text);
+    expect(match, `manca nel gioco: «${text}»`).toBeDefined();
+    expect(match!.who).toBe(source!.who);
+  });
+
+  it("non altera le battute: ognuna è della fonte, alla lettera, o un raccordo dichiarato", () => {
+    for (const line of spoken.filter((l) => l.who !== "racconto")) {
+      const text = squash(line.text);
+      const scripted = script.find((s) => s.text === text);
+      if (scripted) {
+        expect(scripted.who, `«${text}» è di ${scripted.who}, non di ${line.who}`).toBe(line.who);
+        continue;
+      }
+      const ok = sourceQuotes.has(text) || RACCORDI.has(text);
+      expect(ok, `battuta né della fonte né tra i raccordi dichiarati: «${text}»`).toBe(true);
+    }
+  });
+
+  it.each(quotes.map((text) => [text]))("racconta alla lettera: «%s»", (text) => {
+    expect(told).toContain(text);
+  });
+
+  it("chiama i luoghi come la fonte (§10)", () => {
+    const names = [...SOURCE.matchAll(/^### Capitolo [IVX]+ -- (.+)$/gm)].map(([, name]) =>
+      name.trim(),
+    );
+    expect(names).toHaveLength(8);
+    expect(chapters.map((room) => room.name.replace(/^(La|Il|Le|L') ?/, ""))).toEqual(
+      names.map((name) => name.replace(/^(La|Il|Le|L') ?/, "")),
+    );
+  });
+
+  it("non lascia residui delle storie precedenti", () => {
+    const files = [
+      "content/campaign.json",
+      "game/index.html",
+      "game/prologue.ts",
+      "game/arrival.ts",
+      "game/dialogue.ts",
+      "game/tangent.ts",
+    ];
+    const residues = [
+      /apprendist/i,
+      /Maestro delle Ore/i,
+      /pagina bianca/i,
+      /quaderno/i,
+      /Palazzo delle Derivate/i,
+      /mille-e-unesima/i,
+      // Il taccuino si chiama ancora «del viaggiatore» (§8); il protagonista no.
+      /(?<!taccuino del )viaggiatore/i,
+    ];
+    for (const file of files) {
+      const text = read(file);
+      for (const residue of residues) {
+        expect(text, `${file} contiene ${residue}`).not.toMatch(residue);
+      }
+    }
+  });
+
+  it("tiene i dialoghi veloci (§2, §14)", () => {
+    const groups = [
+      arrival,
+      ...rooms.flatMap((room) => {
+        const byWhen = new Map<string, Line[]>();
+        for (const line of room.lines ?? []) {
+          byWhen.set(line.when!, [...(byWhen.get(line.when!) ?? []), line]);
+        }
+        return [...byWhen.values()];
+      }),
+    ];
+    for (const group of groups) {
+      group.forEach((line, i) => {
+        const words = line.text.split(/\s+/).length;
+        expect(words, `battuta troppo lunga: «${line.text}»`).toBeLessThanOrEqual(30);
+        // Niente monologhi: mai tre battute di fila della stessa persona.
+        if (i >= 2 && line.who !== "racconto") {
+          const run = group.slice(i - 2, i + 1).every((other) => other.who === line.who);
+          expect(run, `monologo di ${line.who}: «${line.text}»`).toBe(false);
+        }
+      });
+    }
+  });
+
+  it("dà a ogni capitolo una chiusa di Sherazade e una presenza del ladro", () => {
+    for (const room of chapters) {
+      expect(room.outro.length, room.slug).toBeGreaterThan(0);
+      const thief =
+        /ladro/i.test(room.intro + room.outro) ||
+        (room.lines ?? []).some((line) => line.who === "ladro");
+      expect(thief, `${room.slug}: il ladro non compare`).toBe(true);
+    }
+  });
+
+  it("lascia segreta l'identità della Voce (§6)", () => {
+    for (const line of spoken.filter((l) => l.who === "voce")) {
+      expect(line.text).not.toMatch(/\b(ero|sono) (il|la) /i);
+    }
+  });
+});

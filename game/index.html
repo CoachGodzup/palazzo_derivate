@@ -6,9 +6,9 @@
     <meta name="theme-color" content="#47c4e0" />
     <meta
       name="description"
-      content="Le Mille e Una Derivata: un'escape room nel calcolo differenziale. Otto capitoli, un'ora del giorno ciascuno, meccanismi da risvegliare calcolando derivate."
+      content="Le mille e una derivata: un giovane ladro resta intrappolato in un palazzo fermo nel tempo e ne esce calcolando derivate. Otto capitoli, meccanismi da risvegliare."
     />
-    <title>Le Mille e Una Derivata</title>
+    <title>Le mille e una derivata</title>
   </head>
   <body>
     <main id="room-stage" class="room-stage">
@@ -70,13 +70,13 @@
 
       <div id="device-row" class="device-row" aria-label="Meccanismi della stanza"></div>
 
-      <!-- La pagina strappata del quaderno: un oggetto da trovare nella scena. -->
+      <!-- L'iscrizione del Visir: un oggetto da trovare nella scena. -->
       <button
         id="page-object"
         class="page-object"
         type="button"
-        aria-label="Una pagina strappata del quaderno"
-        title="Una pagina strappata del quaderno"
+        aria-label="Un'iscrizione con il sigillo del Visir"
+        title="Un'iscrizione con il sigillo del Visir"
         hidden
       >
         <span aria-hidden="true">✎</span>
@@ -95,13 +95,13 @@
       <span id="welcome-eyebrow" class="eyebrow"></span>
       <h2 id="welcome-title"></h2>
       <figure class="tale">
+        <span class="portrait" data-who="racconto" aria-hidden="true"
+          ><img id="tale-portrait" alt=""
+        /></span>
         <blockquote id="room-intro"></blockquote>
         <figcaption>Racconta Sherazade</figcaption>
       </figure>
-      <figure id="welcome-line" class="speech" hidden>
-        <blockquote id="welcome-line-text"></blockquote>
-        <figcaption id="welcome-line-who"></figcaption>
-      </figure>
+      <div id="welcome-lines" class="welcome-lines" hidden></div>
       <ol class="tutorial-steps" aria-label="Come si gioca">
         <li><span>01</span> Scegli</li>
         <li><span>02</span> Deriva</li>
@@ -203,8 +203,8 @@
         ×
       </button>
       <span class="eyebrow">Il taccuino del viaggiatore</span>
-      <h2 id="rules-title">Tutte le regole del palazzo</h2>
-      <p>Un breve richiamo, quando serve.</p>
+      <h2 id="rules-title">Formule e appunti</h2>
+      <p>Le regole che hai scoperto, quando servono.</p>
       <div class="rule-card">
         <span>Potenza</span>
         <math-field read-only class="rule-formula">\frac{d}{dx}x^n=n\cdot x^{n-1}</math-field>
@@ -236,7 +236,7 @@
         <p>Deriva la funzione esterna e moltiplica per la derivata di quella interna.</p>
       </div>
       <section class="notebook-collection" aria-labelledby="collection-title">
-        <h3 id="collection-title">Le pagine dell'apprendista</h3>
+        <h3 id="collection-title">Le iscrizioni del Visir</h3>
         <p id="collection-count" class="journal-note"></p>
         <ol id="collection-list" class="collection-list"></ol>
       </section>
@@ -244,7 +244,7 @@
         <span aria-hidden="true">📐</span> Rivedi la lezione della tangente
       </button>
       <button id="replay-prologue" class="text-button" type="button">
-        <span aria-hidden="true">📖</span> Rivedi il prologo di Sherazade
+        <span aria-hidden="true">📖</span> Rivedi il racconto di Sherazade
       </button>
       <p id="verify-mode" class="journal-note"></p>
       <fieldset class="audio-settings">
@@ -262,11 +262,11 @@
       <button class="modal-close" id="close-page" type="button" aria-label="Chiudi la pagina">
         ×
       </button>
-      <span class="eyebrow">Il quaderno dell'apprendista</span>
-      <h2 id="page-title">Una pagina strappata</h2>
+      <span class="eyebrow">Le iscrizioni del Visir</span>
+      <h2 id="page-title">Un'iscrizione del Visir</h2>
       <aside id="page-sheet" class="notebook-page">
         <p class="notebook-wrong"></p>
-        <span class="notebook-sign">l'apprendista</span>
+        <span class="notebook-sign">il sigillo del Visir</span>
         <p class="notebook-fix" id="page-fix" hidden></p>
       </aside>
       <p id="page-note" class="journal-note"></p>
@@ -292,7 +292,7 @@
       <h2 id="completion-title"></h2>
       <aside id="completion-page" class="notebook-page" hidden>
         <p class="notebook-wrong"></p>
-        <span class="notebook-sign">l'apprendista</span>
+        <span class="notebook-sign">il sigillo del Visir</span>
         <p class="notebook-fix" hidden></p>
       </aside>
       <div class="final-score"><span id="final-score">0</span><small>/ 400 PUNTI</small></div>
@@ -320,17 +320,6 @@
         <button id="confirm-reset" class="danger-button" type="button">Sì, ricomincia</button>
       </div>
     </dialog>
-
-    <figure
-      id="speech-bubble"
-      class="speech speech-floating"
-      role="status"
-      aria-live="polite"
-      hidden
-    >
-      <blockquote id="speech-bubble-text"></blockquote>
-      <figcaption id="speech-bubble-who"></figcaption>
-    </figure>
 
     <div id="toast" class="toast" role="status" aria-live="polite" hidden>
       <span id="toast-icon" aria-hidden="true">✦</span><span id="toast-message"></span>
