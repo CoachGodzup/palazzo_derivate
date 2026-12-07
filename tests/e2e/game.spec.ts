@@ -122,7 +122,7 @@ test.describe("corte delle meridiane", () => {
 
     const layout = await page.evaluate(() => {
       const row = document.getElementById("device-row")!.getBoundingClientRect();
-      // Solo i pulsanti mostrati: sugli schermi stretti il salto ⏭ sta nella mappa.
+      // Solo i pulsanti mostrati.
       const buttons = [...document.querySelectorAll(".device, .round-button")]
         .filter((button) => button.getClientRects().length > 0)
         .map((button) => button.getBoundingClientRect());
