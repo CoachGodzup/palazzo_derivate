@@ -392,7 +392,7 @@ Nights_ (1907), stessa licenza delle tavole del prologo: **pubblico dominio**.
 Originali a piena risoluzione da Wikimedia Commons. Ritaglio: fondo tolto con
 BiRefNet (`rembg`, `birefnet-general`, in locale) e, dove il fondo chiaro lo
 confondeva, contorno tracciato a mano; ridimensionate a 900 px di altezza al
-massimo, WebP qualità 85 con trasparenza. Servono come figure da visual novel
+massimo, rese un po' più nitide e sature (maschera di contrasto, saturazione ×1,3, contrasto ×1,08), WebP qualità 86 con trasparenza. I `ritratto-*.webp` sono il volto della stessa figura, 240×240 px su fondo pergamena, per i quadretti dei dialoghi. Servono come figure da visual novel
 nei dialoghi (documento di progetto, §8).
 
 | File             | Originale su Wikimedia Commons                                      | Chi                                                               |
