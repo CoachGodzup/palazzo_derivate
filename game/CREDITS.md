@@ -111,9 +111,13 @@ vecchio `portal.png`, che sostituiscono in tutte le sale.
 ## Illustrazione della corte
 
 La scena della corte e le icone dei suoi meccanismi sono disegnate per questo
-progetto in `scene.ts`: non usano asset esterni. Gli archi del muro riprendono
-quelli della Mezquita di Cordova (ferro di cavallo con conci alternati rossi e
-bianchi, colonnine, archi in ombra uno dentro l'altro). Le icone della torre sono gli
+progetto in `scene.ts`; l'unico asset esterno è il cielo comune
+(`rooms/sky.ts`, ora `alba`). La corte è il Patio de los Naranjos davanti alla
+Mezquita di Cordova: archi a ferro di cavallo con conci alternati rossi e
+bianchi e archi in ombra uno dentro l'altro, merli a gradini, tetti a capanna
+della sala di preghiera, minareto con le tre sfere d'oro, portale con alfiz e
+archetti ciechi, aranci lungo le acequie, cipressi, la meridiana in una vasca
+di marmo e un fusto di colonna romana di riuso. Le icone della torre sono gli
 sprite elencati sopra.
 
 ## Le sale del palazzo

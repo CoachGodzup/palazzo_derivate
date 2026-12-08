@@ -1,12 +1,14 @@
 /**
  * Scene della demo 3: cornice comune e illustrazione cartoon della Corte delle
- * Meridiane (tema "fiaba solare"). La torre degli ingranaggi è in `tower.ts`.
+ * Meridiane (tema "fiaba solare"): il cortile degli aranci della Mezquita di
+ * Cordova all'alba, con il cielo comune `sky("alba")`. La torre degli ingranaggi è in `tower.ts`.
  *
  * La scena è divisa in livelli SVG sovrapposti che condividono lo stesso
  * `viewBox`: lo sfondo e un livello per meccanismo. Ogni livello è un elemento
  * HTML, quindi i filtri CSS dello stato "spento" funzionano su tutti i browser.
  * I colori dell'illustrazione sono qui; quelli dell'interfaccia in `theme.css`.
  */
+import { sky } from "./rooms/sky";
 
 /** Tipo di meccanismo: la chiave del suo disegno dentro la scena. */
 export type MechanismKind = string;
@@ -61,7 +63,6 @@ const STONE = "#f6d3a0";
 const STONE_SHADE = "#dc9f66";
 const TERRA = "#b9683d";
 const BLUE = "#1f7fb5";
-const TEAL = "#27a9a1";
 const WHITE = "#ffffff";
 const SHADOW = "#4a2c45";
 
@@ -90,6 +91,14 @@ function sparkle(x: number, y: number, size = 1): string {
 
 /* --- Architettura -------------------------------------------------------- */
 
+const SANDSTONE = "#efc68c";
+const SANDSTONE_SHADE = "#d49a5e";
+const BRICK = "#c2412d";
+const CREAM = "#fbe9c8";
+const LEAF = "#2f8f4a";
+const LEAF_LIGHT = "#4fb760";
+const WATER = "#6cc3dd";
+
 function horseshoe(cx: number, bottom: number, half: number, spring: number, fill: string): string {
   const r = half * 1.16;
   return shape(
@@ -99,169 +108,259 @@ function horseshoe(cx: number, bottom: number, half: number, spring: number, fil
 }
 
 /**
- * Arco della Mezquita di Cordova: ferro di cavallo con i conci alternati
- * rossi e bianchi, su due colonnine; dentro, in ombra, un secondo arco uguale
- * più piccolo, come la foresta di colonne della sala di preghiera.
+ * Ghiera a conci alternati rossi (mattone) e bianchi (pietra) attorno a un
+ * arco a ferro di cavallo (`horseshoe`) con la stessa semiluce e imposta.
  */
-function cordobaArch(cx: number, bottom: number, half: number, spring: number): string {
+function voussoirs(cx: number, half: number, spring: number, band: number, count: number): string {
   const r = half * 1.16;
   const cy = spring - Math.sqrt(r * r - half * half);
-  const band = 17;
   const R = r + band;
   const start = Math.atan2(spring - cy, -half);
   const end = Math.atan2(spring - cy, half) + 2 * Math.PI;
-  const count = 13;
   const step = (end - start) / count;
   const pt = (rad: number, a: number): string =>
     `${(cx + rad * Math.cos(a)).toFixed(1)} ${(cy + rad * Math.sin(a)).toFixed(1)}`;
-  const voussoirs = Array.from({ length: count }, (_, i) => {
+  return Array.from({ length: count }, (_, i) => {
     const a0 = start + i * step;
     const a1 = a0 + step;
     return shape(
       `M ${pt(r, a0)} L ${pt(R, a0)} A ${R} ${R} 0 0 1 ${pt(R, a1)} L ${pt(r, a1)} A ${r} ${r} 0 0 0 ${pt(r, a0)} Z`,
-      i % 2 ? "#fbe9c8" : "#c2412d",
+      i % 2 ? CREAM : BRICK,
       3,
     );
   }).join("");
+}
+
+/**
+ * Arco della Mezquita di Cordova: ferro di cavallo con i conci alternati
+ * rossi e bianchi, su due colonnine; dentro, in ombra, archi uguali sempre
+ * più piccoli, come la foresta di colonne della sala di preghiera.
+ */
+function cordobaArch(cx: number, bottom: number, half: number, spring: number): string {
   const inner = (k: number, fill: string): string => {
     const h = half * k;
     const rr = h * 1.16;
-    return shape(
-      `M ${cx - h} ${bottom} L ${cx - h} ${spring + (1 - k) * 34} A ${rr} ${rr} 0 1 1 ${cx + h} ${spring + (1 - k) * 34} L ${cx + h} ${bottom} Z`,
-      fill,
-      3,
+    const s = spring + (1 - k) * 40;
+    return (
+      shape(
+        `M ${cx - h} ${bottom} L ${cx - h} ${s} A ${rr} ${rr} 0 1 1 ${cx + h} ${s} L ${cx + h} ${bottom} Z`,
+        fill,
+        3,
+      ) +
+      // Una ghiera lontana, solo accennata: le strisce rosse dei conci.
+      line(`M ${cx - h * 0.5} ${s - rr * 0.62} L ${cx - h * 0.62} ${s - rr * 0.92}`, "#a8473a", 3) +
+      line(`M ${cx + h * 0.5} ${s - rr * 0.62} L ${cx + h * 0.62} ${s - rr * 0.92}`, "#a8473a", 3)
     );
   };
   const column = (x: number): string =>
-    `<rect x="${x - 6}" y="${spring}" width="12" height="${bottom - spring}" fill="#e9c08a" ${stroke(3)}/>` +
-    `<rect x="${x - 10}" y="${spring - 8}" width="20" height="10" rx="2" fill="${GOLD}" ${stroke(3)}/>`;
+    `<rect x="${x - 6}" y="${spring}" width="12" height="${bottom - spring}" fill="#d9a3a0" ${stroke(3)}/>` +
+    `<rect x="${x - 11}" y="${spring - 9}" width="22" height="11" rx="2" fill="${GOLD}" ${stroke(3)}/>` +
+    `<rect x="${x - 9}" y="${bottom - 8}" width="18" height="8" fill="${SANDSTONE_SHADE}" ${stroke(3)}/>`;
   return (
     horseshoe(cx, bottom, half, spring, "#6b3324") +
-    // La foresta di archi, sempre più lontana e in ombra.
-    `<g opacity="0.75">${inner(0.62, "#7e3f2e")}</g>` +
-    `<g opacity="0.55">${inner(0.36, "#4a2219")}</g>` +
-    voussoirs +
+    `<g opacity="0.8">${inner(0.66, "#7e3f2e")}</g>` +
+    `<g opacity="0.6">${inner(0.4, "#4a2219")}</g>` +
+    voussoirs(cx, half, spring, 18, 13) +
     column(cx - half) +
     column(cx + half)
   );
 }
 
-function dome(
-  cx: number,
-  base: number,
-  width: number,
-  height: number,
-  fill: string,
-  shine: string,
-): string {
-  const body = `M ${cx - width / 2} ${base} C ${cx - width * 0.78} ${base - height * 0.55}, ${cx - width * 0.12} ${base - height * 0.62}, ${cx} ${base - height} C ${cx + width * 0.12} ${base - height * 0.62}, ${cx + width * 0.78} ${base - height * 0.55}, ${cx + width / 2} ${base} Z`;
-  const gloss = `M ${cx - width * 0.36} ${base - height * 0.14} Q ${cx - width * 0.42} ${base - height * 0.4} ${cx - width * 0.16} ${base - height * 0.54}`;
-  return (
-    shape(body, fill) +
-    line(gloss, shine, 10) +
-    line(`M ${cx} ${base - height} L ${cx} ${base - height - 30}`, INK, 5) +
-    circle(cx, base - height - 36, 9, GOLD, 4)
-  );
-}
-
-function palm(x: number, y: number, flip: 1 | -1): string {
-  const leaves = [
-    [-120, 10, -70],
-    [-95, -55, -90],
-    [-20, -90, -85],
-    [70, -70, -95],
-    [120, -5, -75],
-  ]
-    .map(([dx = 0, dy = 0, bend = 0]) =>
+/** Merli a gradini, come quelli che coronano i muri della Mezquita. */
+function steppedMerlons(from: number, to: number, top: number, size = 1): string {
+  const w = 30 * size;
+  const h = 10 * size;
+  return range(from, to, w * 1.6)
+    .map((x) =>
       shape(
-        `M 0 -190 Q ${dx * 0.5} ${-190 + bend} ${dx} ${-190 + dy} Q ${dx * 0.45} ${-190 + bend * 0.35} 0 -170 Z`,
-        "#3fae5a",
+        `M ${x} ${top} L ${x} ${top - h} L ${x + w * 0.2} ${top - h} L ${x + w * 0.2} ${top - 2 * h} L ${x + w * 0.4} ${top - 2 * h} L ${x + w * 0.4} ${top - 3 * h} L ${x + w * 0.6} ${top - 3 * h} L ${x + w * 0.6} ${top - 2 * h} L ${x + w * 0.8} ${top - 2 * h} L ${x + w * 0.8} ${top - h} L ${x + w} ${top - h} L ${x + w} ${top} Z`,
+        SANDSTONE,
+        3,
       ),
     )
     .join("");
-  const rings = [1, 2, 3, 4, 5]
-    .map((i) => line(`M ${-17 + i * 0.8} ${-i * 31} q 17 12 ${34 - i * 1.6} 0`, INK, 4))
-    .join("");
-  return `<g transform="translate(${x} ${y}) scale(${1.15 * flip} 1.15)">${shape(
-    "M -20 0 Q -4 -100 -10 -182 L 12 -182 Q 24 -90 20 0 Z",
-    "#b8793c",
-  )}${rings}${leaves}${circle(-12, -176, 13, "#8a4b24", 4)}${circle(13, -172, 13, "#a35a2c", 4)}</g>`;
 }
 
-function cloud(x: number, y: number, size: number): string {
-  return `<g transform="translate(${x} ${y}) scale(${size})">${shape(
-    "M 0 40 Q -6 12 30 14 Q 40 -18 76 -4 Q 108 -22 128 10 Q 168 8 160 40 Z",
-    "#fffaf0",
-    4,
-  )}</g>`;
+/**
+ * Il minareto: torre quadrata con bifore a ferro di cavallo, merli a gradini
+ * e in cima la cupoletta con tre sfere d'oro.
+ */
+function minaret(x: number, top: number, bottom: number): string {
+  const windows = [top + 26]
+    .map(
+      (y) =>
+        horseshoe(x - 16, y + 44, 11, y + 16, "#5a2c20") +
+        horseshoe(x + 16, y + 44, 11, y + 16, "#5a2c20") +
+        voussoirs(x - 16, 11, y + 16, 6, 7) +
+        voussoirs(x + 16, 11, y + 16, 6, 7),
+    )
+    .join("");
+  const lantern = top - 62;
+  return (
+    `<rect x="${x - 52}" y="${top}" width="104" height="${bottom - top}" fill="${SANDSTONE}" ${stroke()}/>` +
+    `<rect x="${x + 26}" y="${top + 3}" width="23" height="${bottom - top - 6}" fill="${SANDSTONE_SHADE}"/>` +
+    `<rect x="${x - 52}" y="${top + 8}" width="104" height="10" fill="${BRICK}" ${stroke(3)}/>` +
+    windows +
+    steppedMerlons(x - 52, x + 40, top, 0.9) +
+    `<rect x="${x - 26}" y="${lantern}" width="52" height="62" fill="${SANDSTONE}" ${stroke(4)}/>` +
+    horseshoe(x, top - 8, 11, lantern + 22, "#5a2c20") +
+    shape(
+      `M ${x - 32} ${lantern} Q ${x - 30} ${lantern - 40} ${x} ${lantern - 46} Q ${x + 30} ${lantern - 40} ${x + 32} ${lantern} Z`,
+      "#e2a15c",
+      4,
+    ) +
+    line(`M ${x} ${lantern - 46} L ${x} ${lantern - 104}`, INK, 4) +
+    [lantern - 58, lantern - 76, lantern - 94]
+      .map((y, i) => circle(x, y, 9 - i * 2, GOLD, 3))
+      .join("")
+  );
+}
+
+/** I tetti a capanna della sala di preghiera, uno accanto all'altro. */
+function prayerHallRoofs(base: number): string {
+  return range(-1300, 2600, 74)
+    .map(
+      (x) =>
+        shape(`M ${x} ${base} L ${x + 37} ${base - 30} L ${x + 74} ${base} Z`, "#c9683f", 3) +
+        line(`M ${x + 37} ${base - 30} L ${x + 37} ${base}`, "#a0502f", 3),
+    )
+    .join("");
+}
+
+/**
+ * Un arancio: chioma tonda con le arance e qualche fiore di zagara, in una
+ * buca di terra (alcorque). Base del tronco in (0, 0).
+ */
+function orangeTree(x: number, y: number, size: number, seed = 0): string {
+  const fruits = [
+    [-38, -118],
+    [22, -150],
+    [44, -104],
+    [-10, -88],
+    [-50, -158],
+    [8, -186],
+    [58, -150],
+    [-24, -136],
+  ]
+    .filter((_, i) => (i + seed) % 7 !== 0)
+    .map(([fx = 0, fy = 0]) => circle(fx, fy, 9, ORANGE, 3))
+    .join("");
+  const blossoms = [
+    [-60, -126],
+    [34, -176],
+    [64, -122],
+    [-28, -176],
+  ]
+    .map(([bx = 0, by = 0]) => `<circle cx="${bx}" cy="${by}" r="4" fill="${WHITE}"/>`)
+    .join("");
+  return (
+    `<g transform="translate(${x} ${y}) scale(${size})">` +
+    ellipse(0, 2, 46, 11, "#8a4b24", 4) +
+    shape("M -10 0 Q -6 -40 -12 -86 L 12 -86 Q 6 -40 10 0 Z", "#8a5a34", 4) +
+    shape(
+      "M -78 -110 Q -96 -160 -54 -186 Q -36 -226 6 -216 Q 50 -230 70 -192 Q 104 -170 86 -124 Q 90 -82 44 -82 Q 0 -66 -38 -80 Q -82 -78 -78 -110 Z",
+      LEAF,
+    ) +
+    line("M -58 -150 Q -48 -184 -14 -196", LEAF_LIGHT, 9) +
+    line("M 30 -198 Q 58 -192 70 -170", LEAF_LIGHT, 7) +
+    fruits +
+    blossoms +
+    `</g>`
+  );
+}
+
+function cypress(x: number, y: number, size: number): string {
+  return (
+    `<g transform="translate(${x} ${y}) scale(${size})">` +
+    shape("M -6 0 L -6 -20 L 6 -20 L 6 0 Z", "#8a5a34", 3) +
+    shape(
+      "M 0 -250 Q 34 -150 24 -60 Q 20 -16 0 -16 Q -20 -16 -24 -60 Q -34 -150 0 -250 Z",
+      "#24623a",
+      4,
+    ) +
+    line("M -4 -210 Q -14 -150 -10 -80", "#3d8a4f", 6) +
+    `</g>`
+  );
 }
 
 const range = (from: number, to: number, step: number): number[] =>
   Array.from({ length: Math.floor((to - from) / step) + 1 }, (_, i) => from + i * step);
 
-/** Sfondo: si estende ben oltre l'area di gioco per coprire ogni proporzione. */
+/** Dove il pavimento della corte (y = 522) incontra una retta verso il fondo. */
+const toward = (x: number, y: number): number =>
+  640 + (x - 640) * (0.45 + ((y - 522) / 978) * 1.95);
+
+/**
+ * Sfondo: il Patio de los Naranjos davanti alla Mezquita, all'alba. Si estende
+ * ben oltre l'area di gioco per coprire ogni proporzione.
+ */
 function background(): string {
-  const merlons = range(-1240, 2480, 62)
-    .map((x) =>
-      shape(`M ${x} 290 L ${x} 266 Q ${x + 19} 248 ${x + 38} 266 L ${x + 38} 290 Z`, STONE),
-    )
-    .join("");
+  const WALL = 262;
+  // Il minareto sta in proporzione aurea con il portico: dal pavimento del
+  // portico (y = 470) alla cima della torre c'è φ volte l'altezza del muro
+  // degli archi, così la parte che spunta sopra il muro sta al muro come il
+  // muro sta all'intera torre.
+  const PHI = (1 + Math.sqrt(5)) / 2;
+  const TOWER_TOP = Math.round(470 - (470 - WALL) * PHI);
   const arches = [
     -695, -540, -385, -230, -75, 80, 235, 390, 890, 1045, 1200, 1355, 1510, 1665, 1820,
   ]
-    .map((x) => cordobaArch(x, 462, 46, 396))
+    .map((x) => cordobaArch(x, 470, 50, 384))
     .join("");
-  const towers = [150, 1130]
-    .map(
-      (x) =>
-        `<rect x="${x - 48}" y="220" width="96" height="260" fill="#f2c48a" ${stroke()}/>` +
-        `<rect x="${x + 24}" y="223" width="22" height="254" fill="${STONE_SHADE}"/>` +
-        dome(x, 220, 114, 120, TEAL, "#8ee3d8") +
-        horseshoe(x, 340, 17, 300, "#6b3b2a"),
-    )
+  // Le acequie: canali d'acqua in mattoni che corrono verso la facciata.
+  const channel = (x: number): string => {
+    const w = 15;
+    return shape(
+      `M ${toward(x - w, 548)} 548 L ${toward(x + w, 548)} 548 L ${toward(x + w, 1500)} 1500 L ${toward(x - w, 1500)} 1500 Z`,
+      WATER,
+      4,
+    );
+  };
+  const channels = range(-2240, 3520, 480).map(channel).join("");
+  const paving = [600, 676, 780, 920, 1100, 1320]
+    .map((y) => line(`M -1300 ${y} L 2580 ${y}`, "#cf9a5c", 4))
     .join("");
-  const floorLines = [556, 608, 676, 760, 860, 980, 1120, 1290]
-    .map((y) => line(`M -1300 ${y} L 2580 ${y}`, "#cf8b4a", 4))
+  const cobbles = range(-2560, 3840, 160)
+    .map((x) => line(`M ${toward(x, 560)} 560 L ${toward(x, 1500)} 1500`, "#d8a66a", 3))
     .join("");
-  const floorRays = range(-2560, 3840, 160)
-    .map((x) =>
-      line(`M ${640 + (x - 640) * 0.45} 522 L ${640 + (x - 640) * 2.4} 1500`, "#cf8b4a", 4),
-    )
+  // Gli aranci lontani, in fila lungo l'acequia del portico, tra i meccanismi.
+  const farTrees = [
+    -1180, -1020, -860, -700, -540, -380, -220, -60, 100, 1185, 1345, 1505, 1665, 1825, 1985,
+  ]
+    .map((x, i) => orangeTree(x, 536, 0.5, i))
     .join("");
 
   return [
-    `<defs>
-      <linearGradient id="sky" x1="0" y1="-300" x2="0" y2="500" gradientUnits="userSpaceOnUse">
-        <stop offset="0" stop-color="#47c4e0"/><stop offset="1" stop-color="#d9f6ee"/>
-      </linearGradient>
-      <pattern id="zellige" width="48" height="48" patternUnits="userSpaceOnUse">
-        <rect width="48" height="48" fill="${BLUE}"/>
-        <path d="M24 3 L30 15 L45 24 L30 33 L24 45 L18 33 L3 24 L18 15 Z" fill="#ffd56b" stroke="${INK}" stroke-width="2.5"/>
-        <rect x="17" y="17" width="14" height="14" transform="rotate(45 24 24)" fill="#e8623d"/>
-      </pattern>
-    </defs>`,
-    `<rect x="-1300" y="-1500" width="3900" height="2000" fill="url(#sky)"/>`,
-    cloud(-260, 100, 0.9),
-    cloud(90, 70, 1),
-    cloud(330, 150, 0.6),
-    cloud(390, -110, 0.9),
-    cloud(760, -40, 0.8),
-    cloud(965, 55, 1.15),
-    cloud(1400, 130, 0.8),
-    towers,
-    dome(330, 292, 190, 150, "#e8623d", "#ffab85"),
-    dome(950, 292, 190, 150, "#e8623d", "#ffab85"),
-    dome(-320, 292, 150, 120, TEAL, "#8ee3d8"),
-    dome(1600, 292, 150, 120, TEAL, "#8ee3d8"),
-    `<rect x="-1300" y="290" width="3900" height="230" fill="${STONE}" ${stroke()}/>`,
-    merlons,
+    sky("alba"),
+    prayerHallRoofs(WALL - 4),
+    minaret(150, TOWER_TOP, 480),
+    minaret(1130, TOWER_TOP, 480),
+    `<rect x="-1300" y="${WALL}" width="3900" height="260" fill="${SANDSTONE}" ${stroke()}/>`,
+    steppedMerlons(-1300, 2600, WALL),
+    line(`M -1300 ${WALL + 22} L 2600 ${WALL + 22}`, BRICK, 6),
     arches,
-    `<rect x="-1300" y="462" width="3900" height="58" fill="url(#zellige)" ${stroke()}/>`,
-    `<rect x="-1300" y="520" width="3900" height="1100" fill="#efb66f" ${stroke()}/>`,
-    floorLines,
-    floorRays,
-    palm(55, 565, 1),
-    palm(1228, 565, -1),
+    `<rect x="-1300" y="470" width="3900" height="52" fill="${SANDSTONE_SHADE}" ${stroke()}/>`,
+    line("M -1300 496 L 2600 496", "#b97a45", 4),
+    `<rect x="-1300" y="520" width="3900" height="1100" fill="#ebbd80" ${stroke()}/>`,
+    cobbles,
+    paving,
+    shape("M -1300 540 L 2600 540 L 2600 556 L -1300 556 Z", WATER, 4),
+    channels,
+    cypress(-120, 540, 0.9),
+    cypress(1400, 540, 0.9),
+    farTrees,
+    orangeTree(40, 640, 1.15, 3),
+    orangeTree(1240, 640, 1.15, 5),
+    orangeTree(-200, 760, 1.5, 1),
+    orangeTree(1480, 760, 1.5, 2),
+    // In verticale si vede solo il centro della corte: altri aranci lì.
+    group(
+      "co-only-portrait",
+      orangeTree(418, 586, 0.55, 4) +
+        orangeTree(862, 586, 0.55, 6) +
+        orangeTree(392, 930, 1, 2) +
+        orangeTree(888, 930, 1, 3),
+    ),
   ].join("");
 }
 
@@ -316,7 +415,7 @@ function sigil(): string {
 }
 
 /**
- * Il passo dell'ombra: un obelisco e una pietra graduata. Accesa, l'ombra
+ * Il passo dell'ombra: una colonna e una pietra graduata. Accesa, l'ombra
  * avanza di tratti uguali, perché lungo una retta la pendenza non cambia.
  */
 function shadowStep(): string {
@@ -331,12 +430,20 @@ function shadowStep(): string {
     .join("");
   // L'origine del gruppo dell'ombra è il piede dell'obelisco: da lì si allunga.
   const shade = `<g transform="translate(-66 80)"><g class="shadow-step"><path d="M 0 -11 L 179 -8 L 193 0 L 183 11 L 0 11 Z" fill="${SHADOW}" opacity="0.62"/></g></g>`;
+  // Un fusto di colonna romana di riuso, di marmo rosa, come quelli della
+  // sala di preghiera, con il capitello dorato.
   const obelisk =
-    shape("M -94 80 L -84 -76 L -68 -108 L -52 -76 L -42 80 Z", STONE) +
-    `<path d="M -66 -100 L -55 -75 L -46 76 L -62 76 Z" fill="${STONE_SHADE}"/>` +
-    shape("M -84 -76 L -68 -108 L -52 -76 Z", GOLD, 4) +
-    shape("M -88 -14 L -48 -14 L -46 14 L -90 14 Z", BLUE, 4) +
-    shape("M -68 -13 L -57 0 L -68 13 L -79 0 Z", "#ffd56b", 2.5);
+    shape("M -96 80 L -92 64 L -40 64 L -36 80 Z", STONE, 4) +
+    shape("M -84 64 L -81 -70 L -51 -70 L -48 64 Z", "#e7a59b") +
+    `<path d="M -60 -66 L -54 -66 L -52 60 L -59 60 Z" fill="#c98078"/>` +
+    line("M -76 -40 Q -68 -20 -74 6 Q -78 26 -68 44", "#c98078", 3) +
+    shape("M -88 -70 L -44 -70 L -38 -96 L -94 -96 Z", GOLD, 4) +
+    line(
+      "M -80 -74 Q -84 -86 -90 -90 M -52 -74 Q -48 -86 -42 -90 M -66 -74 L -66 -92",
+      "#b9772a",
+      3,
+    ) +
+    shape("M -100 -96 L -32 -96 L -32 -108 L -100 -108 Z", STONE, 4);
 
   return (
     shape("M -92 140 L -76 112 L 112 112 L 130 140 Z", TERRA) +
@@ -350,7 +457,7 @@ function shadowStep(): string {
   );
 }
 
-function star8(x: number, y: number, size: number): string {
+function star8(x: number, y: number, size: number, fill = GOLD): string {
   const points = range(0, 15, 1)
     .map((i) => {
       const r = i % 2 === 0 ? 76 : 46;
@@ -358,11 +465,11 @@ function star8(x: number, y: number, size: number): string {
       return `${(r * Math.cos(angle)).toFixed(1)},${(r * Math.sin(angle)).toFixed(1)}`;
     })
     .join(" ");
-  return `<g transform="translate(${x} ${y}) scale(${size})"><polygon points="${points}" fill="${GOLD}" ${stroke(18)}/></g>`;
+  return `<g transform="translate(${x} ${y}) scale(${size})"><polygon points="${points}" fill="${fill}" ${stroke(18)}/></g>`;
 }
 
 /**
- * Lo gnomone: una meridiana su un tamburo di pietra. Accesa, l'ombra percorre
+ * Lo gnomone: una meridiana in mezzo a una vasca di marmo. Accesa, l'ombra percorre
  * il quadrante sempre più in fretta. La base del tamburo è a y = 154.
  */
 function gnomon(): string {
@@ -378,13 +485,17 @@ function gnomon(): string {
     .join("");
   const ray = (opacity: number): string =>
     `<path d="M -7 0 L -30 100 Q 0 112 30 100 L 7 0 Z" fill="${SHADOW}" opacity="${opacity}"/>`;
+  // La meridiana sta in mezzo a una vasca di marmo: attorno al quadrante
+  // corre un anello d'acqua.
   const drum =
-    shape("M -140 34 L -112 128 L 112 128 L 140 34 Z", BLUE) +
-    [-76, -26, 26, 76].map((x) => star8(x, 100, 0.2)).join("") +
+    shape("M -140 34 L -112 128 L 112 128 L 140 34 Z", "#f4ead8") +
+    line("M -128 60 L 128 60", BRICK, 6) +
+    [-76, -26, 26, 76].map((x) => star8(x, 96, 0.2, BRICK)).join("") +
     `<rect x="-136" y="126" width="272" height="28" rx="9" fill="${TERRA}" ${stroke()}/>`;
   const dial =
-    ellipse(0, 40, 146, 60, TERRA) +
-    ellipse(0, 34, 140, 56, STONE) +
+    ellipse(0, 40, 146, 60, "#f4ead8") +
+    ellipse(0, 36, 138, 54, WATER, 4) +
+    ellipse(0, 34, 122, 48, STONE) +
     flat(circle(0, 0, 118, LIGHT, 5) + hours) +
     flat(
       group("when-off", `<g transform="rotate(-48)">${ray(0.3)}</g>`) +
@@ -415,22 +526,30 @@ function gate(): string {
     return `<g clip-path="url(#doorway)"><g transform="translate(${side * 80} 0)"><g class="door-panel"><g transform="translate(${-side * 80} 0)">${panel}</g></g></g></g>`;
   };
   const garden =
-    `<g clip-path="url(#doorway)"><rect x="-82" y="240" width="164" height="282" fill="#bdf0ff"/>` +
-    `<circle cx="0" cy="372" r="34" fill="${LIGHT}" ${stroke(4)}/>` +
-    shape("M -90 452 Q -40 400 6 446 Q 50 408 90 440 L 90 530 L -90 530 Z", "#3fae5a", 4) +
+    `<g clip-path="url(#doorway)"><rect x="-82" y="240" width="164" height="282" fill="#ffe2b8"/>` +
+    `<circle cx="0" cy="380" r="34" fill="${LIGHT}" ${stroke(4)}/>` +
+    shape("M -90 452 Q -40 400 6 446 Q 50 408 90 440 L 90 530 L -90 530 Z", LEAF_LIGHT, 4) +
     shape("M -30 530 Q -6 482 0 450 Q 12 486 40 530 Z", STONE, 4) +
     `</g>`;
+  // Fascia di archetti ciechi sopra l'alfiz, come nei portali della Mezquita.
+  const blindArches = [-96, -48, 0, 48, 96]
+    .map((x) => horseshoe(x, 180, 13, 164, "#a4562f") + voussoirs(x, 13, 164, 5, 7))
+    .join("");
 
   return (
     `<defs><clipPath id="doorway"><path d="${doorway}"/></clipPath></defs>` +
-    `<rect x="-154" y="180" width="308" height="342" rx="22" fill="#e9a96b" ${stroke(6)}/>` +
-    `<rect x="-132" y="200" width="264" height="322" rx="10" fill="url(#zellige)" ${stroke(4)}/>` +
-    horseshoe(0, 522, 102, 350, "#ffd56b") +
+    steppedMerlons(-150, 150, 132, 1.1) +
+    `<rect x="-154" y="132" width="308" height="390" fill="${SANDSTONE}" ${stroke(6)}/>` +
+    `<rect x="-130" y="146" width="260" height="38" fill="${SANDSTONE_SHADE}" ${stroke(4)}/>` +
+    blindArches +
+    // L'alfiz: la cornice rettangolare attorno all'arco.
+    `<rect x="-128" y="188" width="256" height="334" fill="${CREAM}" ${stroke(4)}/>` +
+    `<rect x="-118" y="198" width="236" height="324" fill="none" stroke="${BRICK}" stroke-width="5"/>` +
+    voussoirs(0, 80, 358, 26, 15) +
     garden +
     leaf(-1) +
     leaf(1) +
     line(doorway, INK, 5) +
-    dome(0, 180, 150, 72, TEAL, "#8ee3d8") +
     group("when-on sparkles", sparkle(-170, 240, 0.9) + sparkle(172, 300, 0.7))
   );
 }

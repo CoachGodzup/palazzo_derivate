@@ -264,7 +264,7 @@ Tutte le stanze sono sale dello stesso palazzo, viste di fronte come la torre. C
 
 | Capitolo        | Ora              | Cielo fuori dalle aperture                                                                     |
 | --------------- | ---------------- | ---------------------------------------------------------------------------------------------- |
-| 0 Corte         | Alba             | disegnata in codice (`scene.ts`), sole che sorge                                               |
+| 0 Corte         | Alba             | lilla, rosa e oro, sole arancio basso; a corte completata sale il sole giallo con i raggi      |
 | 1 Fontane       | Mattina          | turchese chiaro, nuvole bianche, cipressi e Sierra Nevada                                      |
 | 2 Bazar         | Mezzogiorno      | sala coperta: niente cielo, luce piena dall'alto                                               |
 | 3 Torre         | Primo pomeriggio | scenario della torre                                                                           |

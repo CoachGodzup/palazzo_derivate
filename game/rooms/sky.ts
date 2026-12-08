@@ -12,6 +12,7 @@
  *
  * | ora               | capitolo       | cielo                                                   | `when-on` (stanza completata)                    |
  * | ----------------- | -------------- | ------------------------------------------------------- | ------------------------------------------------ |
+ * | `alba`            | 0 Corte        | lilla in alto, rosa e oro all'orizzonte, sole che sorge | il sole sale, l'alone si allarga, i raggi si aprono |
  * | `mattina`         | 1 Fontane      | turchese chiaro, nuvole che scorrono, torri lontane     | spunta il sole alto con il suo alone             |
  * | `pomeriggio`      | 3 Tesoro       | sottoterra: spiraglio dorato in alto, polvere nel raggio | il raggio si allarga e la luce si scalda         |
  * | `tramonto`        | 4 Bazar        | indaco, rosa e arancio, sole basso, sagome lontane      | compaiono le prime stelle e la falce di luna     |
@@ -50,7 +51,7 @@ import sun from "../assets/sky/sun.png";
 import sunOrange from "../assets/sky/sun-orange.png";
 
 export type SkyHour =
-  "mattina" | "pomeriggio" | "tramonto" | "notte" | "notte-fonda" | "fuori-dal-tempo";
+  "alba" | "mattina" | "pomeriggio" | "tramonto" | "notte" | "notte-fonda" | "fuori-dal-tempo";
 
 const LEFT = -1300;
 const WIDTH = 3900;
@@ -129,6 +130,52 @@ function skyline(href: string, y = HORIZON - 20, opacity = 1): string {
     `<g transform="translate(1900 0) scale(-1 1)">${picture(href, 300, y - h * 0.85, w * 0.85, 490 / 900)}</g>` +
     picture(href, 1240, y - h * 0.92, w * 0.92, 490 / 900) +
     `</g>`
+  );
+}
+
+/** Raggi del sole che sorge: ventagli chiari che sfumano verso l'alto. */
+function sunrays(id: string, cx: number, cy: number, length: number, alpha: number): string {
+  const rays = [-62, -38, -14, 10, 34, 58]
+    .map((angle) => {
+      const a = ((angle - 90) * Math.PI) / 180;
+      const w = 0.07;
+      const pt = (t: number): string =>
+        `${(cx + length * Math.cos(t)).toFixed(1)},${(cy + length * Math.sin(t)).toFixed(1)}`;
+      return `<polygon points="${cx},${cy} ${pt(a - w)} ${pt(a + w)}" fill="url(#${id})"/>`;
+    })
+    .join("");
+  return (
+    `<defs><radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="${cx}" cy="${cy}" r="${length}"><stop offset="0" stop-color="#fff4c2" stop-opacity="${alpha}"/><stop offset="1" stop-color="#fff4c2" stop-opacity="0"/></radialGradient></defs>` +
+    rays
+  );
+}
+
+function dawn(): string {
+  // Il sole è basso a sinistra, appena sopra i muri della corte (y ~ 250).
+  return (
+    gradient("sky-alba", [
+      [0, "#8f8fd6"],
+      [0.42, "#e9a6c4"],
+      [0.72, "#ffc79a"],
+      [1, "#ffe7a8"],
+    ]) +
+    image(glow, 20, -40, 420) +
+    group("sky-dawn-sun", image(sunOrange, 168, 150, 120)) +
+    group(
+      "sky-drift",
+      picture(cloud1Warm, 520, 90, 240, 242 / 406) + picture(cloud3Warm, 1080, 30, 220, 278 / 432),
+    ) +
+    group(
+      "sky-drift-slow",
+      picture(cloud2Warm, -200, 60, 170, 312 / 392) +
+        picture(cloud1Warm, 860, -120, 160, 242 / 406),
+    ) +
+    group(
+      "when-on sky-fade",
+      sunrays("sky-alba-rays", 228, 160, 900, 0.55) +
+        halo("sky-alba-sun", "#fff1b8", 228, 120, 260) +
+        image(sun, 168, 50, 120),
+    )
   );
 }
 
@@ -286,6 +333,7 @@ function outOfTime(): string {
 }
 
 const HOURS: Record<SkyHour, () => string> = {
+  alba: dawn,
   mattina: morning,
   pomeriggio: afternoon,
   tramonto: sunset,
