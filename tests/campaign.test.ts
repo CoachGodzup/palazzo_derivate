@@ -84,7 +84,7 @@ describe("contenuti della campagna", () => {
       tower: ["pair", "eccentric", "root", "great"],
       treasure: ["chest", "scale", "casket", "sesame"],
       bazaar: ["flask", "still", "essence", "compound"],
-      observatory: ["vault", "orrery", "orbits", "telescope"],
+      observatory: ["astrolabe", "armillary", "globe", "quadrant"],
       mirrors: ["facets", "shattered", "twin", "echoes"],
       bells: ["curtain", "bell", "carillon", "greatbell"],
       time: ["firstgear", "hourglass", "orbit", "final"],

@@ -1,73 +1,82 @@
 /**
- * L'osservatorio celeste (capitolo 6, notte fonda).
+ * L'Osservatorio delle Stelle (capitolo 7, notte fonda).
  *
- * Una sala-loggia con archi a ferro di cavallo aperti sul cielo della notte
- * (`sky("notte-fonda")`: luna, stelle, pianeti); muro e pavimento sono quelli della
- * torre, scuriti e raffreddati da un filtro. Dentro lavorano gli astri:
+ * Direzione artistica: `docs/design/fonti/osservatorio-2026-12-08-direzione-artistica.md`.
+ * Un osservatorio persiano immaginario, alla maniera di Samarcanda e Maragha:
+ * una loggia ad archi acuti aperta sul cielo (`sky("notte-fonda")`), con oltre
+ * il parapetto le cupole turchesi del palazzo. Intonaco indaco sobrio, fregio e
+ * zoccolo di piastrelle turchesi, ottone per gli strumenti, lanterne calde che
+ * guidano lo sguardo nella luce fredda della luna. Sul pavimento di pietra
+ * corre la linea del meridiano, intarsiata d'ottone.
  *
- * - `vault`: la rete di un astrolabio appesa al muro, dentro un anello
- *   graduato; spenta è ferma e le stelline sono opache, accesa gira e le
- *   stelline brillano a fasi sfasate (seno e coseno: il moto circolare);
- * - `orrery`: un planetario su piedistallo; spento ha i bracci fermi e un
- *   mozzo spento, acceso il sole si accende, i bracci girano e il braccio del
- *   pianeta principale si allunga e si accorcia (il prodotto: ampiezza per
- *   oscillazione);
- * - `orbits`: un oblò su cavalletto con un astro centrale; spento la cometa
- *   è ferma e piccola, acceso percorre l'orbita oscillando e la testa cresce
- *   (e^x · cos x), con la scia che gira;
- * - `telescope` (l'uscita): un cannocchiale di ottone davanti al portale;
- *   spento è quasi orizzontale, acceso s'inclina fino a puntare in alto
- *   (la tangente), le ante del portale si aprono sulla notte e dall'obiettivo
- *   esce l'ultima stella.
+ * Gli strumenti sono quelli dell'epoca (niente cannocchiali né planetari):
  *
- * Tutto è immagine pronta (`assets/observatory/`, `assets/sky/`, `assets/tower/`).
- * Disegnati in codice, perché nessun pack li ha: l'anello graduato dell'astrolabio
- * e dell'oblò (cerchi con contorno e tacche), i dischi blu notte e il fusto del
- * planetario. Il dettaglio che si accende a stanza completata è la stella polare
- * sopra il portale (oltre al cielo comune). Crediti in `CREDITS.md`.
+ * - `astrolabe`: un astrolabio appeso sotto un arco. Spento la rete è ferma e
+ *   le punte delle stelle sono spente; acceso la rete oscilla avanti e
+ *   indietro, ogni volta più lontano, e le stelle brillano (x² sin x);
+ * - `armillary`: la sfera armillare su colonna. Spenta gli anelli sono fermi;
+ *   accesa l'anello coluro gira, prima piano, poi svelto, poi sempre più
+ *   lento (ln x / x);
+ * - `globe`: il globo celeste su cavalletto di legno. Spento è buio; acceso
+ *   le costellazioni dondolano sul globo con oscillazioni sempre più ampie e
+ *   la luce cresce (eˣ cos x);
+ * - `quadrant` (l'uscita): il grande quadrante murale a destra del portale.
+ *   Spento la linea di mira è bassa; acceso sale con un rimbalzo a circa 68°,
+ *   in cima compare una stella, e le ante del portale si aprono sulla notte.
+ *
+ * Disposizione: a sinistra il globo a terra e l'astrolabio appeso, a destra
+ * il quadrante e la sfera armillare; gli strumenti a terra stanno avanti nella
+ * sala, sotto la linea del parapetto.
+ *
+ * A stanza completata si accende la stella polare, dove punta il quadrante.
+ *
+ * Asset: tessera (Openclipart, ricolorata turchese e cobalto) e lanterne
+ * (Openclipart, le stesse della galleria degli specchi), portale e ante comuni,
+ * stelle e bagliori di Kenney. Disegnati in codice: archi, cupole, pavimento e
+ * i quattro strumenti, perché nessun pack li ha nello stile del gioco.
+ * Crediti in `CREDITS.md`.
  */
 import "./observatory.css";
 import type { SceneDefinition } from "../scene";
 import { sky } from "./sky";
-import armLong from "../assets/observatory/arm_long.png";
-import armThin from "../assets/observatory/arm_thin.png";
-import band from "../assets/observatory/band.png";
-import baseTriangle from "../assets/observatory/base_triangle.png";
-import cometHead from "../assets/observatory/comet_head.png";
-import counterweight from "../assets/observatory/counterweight.svg";
+import iconArmillary from "../assets/observatory/icon_armillary.svg";
+import iconAstrolabe from "../assets/observatory/icon_astrolabe.svg";
+import iconGlobe from "../assets/observatory/icon_globe.svg";
+import iconQuadrant from "../assets/observatory/icon_quadrant.svg";
 import glintStar05 from "../assets/observatory/glint_star05.png";
 import glintStar06 from "../assets/observatory/glint_star06.png";
-import hubRing from "../assets/observatory/hub_ring.png";
-import lensRing from "../assets/observatory/lens_ring.png";
-import moonFull from "../assets/observatory/moon_full.png";
-import orbitRing from "../assets/observatory/orbit_ring.png";
-import planet03 from "../assets/observatory/planet03.png";
-import planet05 from "../assets/observatory/planet05.png";
-import planet08 from "../assets/observatory/planet08.png";
 import polestar from "../assets/observatory/polestar.png";
 import star from "../assets/observatory/star.svg";
-import trailTwirl from "../assets/observatory/trail_twirl.png";
-import tube from "../assets/observatory/tube.png";
+import tessera from "../assets/observatory/tessera.svg";
+import lanternsOn from "../assets/mirrors/lanterne_on.svg";
 import glow from "../assets/sky/glow.png";
-import sun from "../assets/sky/sun.png";
-import rimMiddle from "../assets/fountains/terrain_sand_horizontal_middle.svg";
-import column from "../assets/tower/arch/column.png";
-import dado from "../assets/tower/arch/dado.png";
 import doorLeft from "../assets/portale/door-left.svg";
 import doorRight from "../assets/portale/door-right.svg";
 import portal from "../assets/portale/portal.svg";
-import wall from "../assets/tower/arch/wall.png";
-import gearBrass from "../assets/tower/kenney/gear_brass.svg";
-import floorCenter from "../assets/tower/kenney/terrain_sand_block_center.svg";
-import floorTop from "../assets/tower/kenney/terrain_sand_block_top.svg";
 
-/** Quota del pavimento, uguale a quella della torre. */
+/** Quota del pavimento, uguale a quella delle altre sale. */
 const FLOOR = 522;
-/** Cima del muro basso: da qui in su la loggia è aperta sul cielo. */
-const WALL_TOP = 412;
+/** Cima del parapetto: da qui in su la loggia è aperta sul cielo. */
+const WALL_TOP = 420;
+const AXIS = 640;
+
+/** Raggio e perno del quadrante, in coordinate dell'uscita (origine in x = 640). */
+const QUAD = { x: 166, y: FLOOR + 56, r: 136 };
+/** La stella polare, nell'arco a destra del portale: il quadrante acceso la punta (circa 68°). */
+const POLESTAR = { x: 960, y: 206 };
+
 const INK = "#3a2418";
-const BRASS = "#e0a63e";
+const BRASS = "#d6a64f";
+const BRASS_LIGHT = "#f2d48a";
+const BRASS_DARK = "#a8772f";
 const NIGHT = "#141c4a";
+const INDIGO = "#2d3170";
+const INDIGO_DARK = "#20235a";
+const TURQUOISE = "#2f9d9a";
+const TURQUOISE_LIGHT = "#7fd3c8";
+const IVORY = "#efe4c8";
+const WOOD = "#5e3a24";
+const STONE = "#a9a5c2";
 
 const image = (href: string, x: number, y: number, width: number, height = width): string =>
   `<image href="${href}" x="${x}" y="${y}" width="${width}" height="${height}" preserveAspectRatio="none"/>`;
@@ -78,262 +87,543 @@ const group = (className: string, content: string, style = ""): string =>
   `<g class="${className}"${style ? ` style="${style}"` : ""}>${content}</g>`;
 const at = (x: number, y: number, content: string): string =>
   `<g transform="translate(${x} ${y})">${content}</g>`;
+const rect = (x: number, y: number, w: number, h: number, fill: string, extra = ""): string =>
+  `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}"${extra}/>`;
+const stroked = (width: number): string =>
+  `stroke="${INK}" stroke-width="${width}" stroke-linejoin="round"`;
+const range = (from: number, to: number, step: number): number[] =>
+  Array.from({ length: Math.floor((to - from) / step) + 1 }, (_, i) => from + i * step);
+const sparkle = (x: number, y: number, size = 40): string =>
+  image(star, x - size / 2, y - size / 2, size);
+/** Punto sul cerchio di raggio r, angolo in gradi da destra in senso orario. */
+const polar = (r: number, deg: number): [number, number] => {
+  const a = (deg * Math.PI) / 180;
+  return [Math.cos(a) * r, Math.sin(a) * r];
+};
+const f1 = (n: number): string => n.toFixed(1);
 
-/** Fascia orizzontale ottenuta ripetendo un'immagine. */
-function tiled(id: string, href: string, y: number, w: number, h: number, height = h): string {
-  return (
-    `<defs><pattern id="${id}" x="0" y="${y}" width="${w}" height="${h}" patternUnits="userSpaceOnUse">${image(href, 0, 0, w + 0.5, h + 0.5)}</pattern></defs>` +
-    `<rect x="-1300" y="${y}" width="3900" height="${height}" fill="url(#${id})"/>`
+/** Arco acuto con la base in (0, 0) e la cima in (0, -h): gli archi hanno raggio w. */
+function arch(w: number, h: number): string {
+  const s = h - 0.866 * w;
+  return `M ${-w / 2} 0 V ${-s} A ${w} ${w} 0 0 1 0 ${-h} A ${w} ${w} 0 0 1 ${w / 2} ${-s} V 0 Z`;
+}
+
+/** Stella a otto punte centrata nell'origine. */
+function star8(r: number, inner = 0.55): string {
+  const pts = range(0, 15, 1).map((i) => polar(i % 2 === 0 ? r : r * inner, i * 22.5 - 90));
+  return `M ${pts.map(([x, y]) => `${f1(x)} ${f1(y)}`).join(" L ")} Z`;
+}
+
+/* --- Sfondo: cielo, cupole, loggia, pavimento ------------------------------ */
+
+/** Le campate della loggia: centri degli archi e dei pilastri. */
+const PITCH = 240;
+/** Il portale sta fra i due pilastri centrali; poi un pilastro ogni 240. */
+const PIERS = range(0, 7, 1).flatMap((j) => [828 + PITCH * j, 452 - PITCH * j]);
+const BAYS = PIERS.filter((x) => x >= 828).flatMap((x) => [
+  x + PITCH / 2,
+  2 * AXIS - x - PITCH / 2,
+]);
+const OPENING_W = 176;
+const OPENING_H = 266;
+
+/** Una cupola persiana lontana: tamburo, calotta acuta a costoloni, pinnacolo. */
+function dome(cx: number, base: number, w: number): string {
+  const h = w * 0.92;
+  const drumH = w * 0.32;
+  const cap = `M ${-w / 2} 0 C ${-w / 2} ${-h * 0.62} ${-w * 0.14} ${-h * 0.84} 0 ${-h} C ${w * 0.14} ${-h * 0.84} ${w / 2} ${-h * 0.62} ${w / 2} 0 Z`;
+  const ribs = [-0.62, -0.25, 0.25, 0.62]
+    .map(
+      (k) =>
+        `<path d="M ${f1((k * w) / 2)} 0 Q ${f1(k * w * 0.36)} ${f1(-h * 0.62)} 0 ${f1(-h * 0.98)}" fill="none" stroke="${TURQUOISE_LIGHT}" stroke-width="2.5" opacity="0.7"/>`,
+    )
+    .join("");
+  const windows = [-0.28, 0, 0.28]
+    .map(
+      (k) =>
+        `<path d="${arch(w * 0.1, drumH * 0.6)}" transform="translate(${f1(k * w)} ${f1(-drumH * 0.18)})" fill="#ffcf73" opacity="0.85"/>`,
+    )
+    .join("");
+  return at(
+    cx,
+    base,
+    rect(-w * 0.42, -drumH, w * 0.84, drumH, INDIGO, ` ${stroked(3)}`) +
+      rect(-w * 0.42, -drumH, w * 0.84, drumH * 0.16, TURQUOISE, ` ${stroked(2.5)}`) +
+      windows +
+      at(
+        0,
+        -drumH + 2,
+        `<path d="${cap}" fill="${TURQUOISE}" ${stroked(3.5)}/>` +
+          ribs +
+          // la luna illumina la calotta da sinistra: ombra a destra
+          `<path d="M 0 ${-h} C ${w * 0.14} ${-h * 0.84} ${w / 2} ${-h * 0.62} ${w / 2} 0 L ${w * 0.12} 0 C ${w * 0.2} ${-h * 0.5} ${w * 0.08} ${-h * 0.8} 0 ${-h} Z" fill="${INDIGO_DARK}" opacity="0.35"/>` +
+          `<path d="M 0 ${-h} V ${-h - w * 0.16}" stroke="${INK}" stroke-width="3"/>` +
+          `<circle cy="${-h - w * 0.18}" r="${w * 0.035 + 2}" fill="${BRASS}" ${stroked(2)}/>`,
+      ),
   );
 }
 
-/* --- Sfondo: cielo notturno, loggia, muro basso, pavimento ---------------- */
-
-function arcade(): string {
-  const PIER = 62;
-  const SPRING = 312;
-  const HALF = 90;
-  const r = HALF * 1.16;
-  // Il portale (larghezza 316) è tra le due prime colonne; poi una ogni 240.
-  const piers: number[] = [];
-  for (let j = 0; j < 12; j += 1) piers.push(828 + 240 * j, 452 - 240 * j);
-  const centers = piers.filter((p) => p >= 828).map((p) => p + 120);
-  const bays = [...centers, ...centers.map((c) => 1280 - c)];
-  const opening = (cx: number, bottom: number): string =>
-    `M ${cx - HALF} ${bottom} L ${cx - HALF} ${SPRING} A ${r} ${r} 0 1 1 ${cx + HALF} ${SPRING} L ${cx + HALF} ${bottom}`;
-
-  const mask =
-    `<defs><mask id="os-arches" maskUnits="userSpaceOnUse" x="-1300" y="120" width="3900" height="${WALL_TOP + 10 - 120}">` +
-    `<rect x="-1300" y="120" width="3900" height="${WALL_TOP + 10 - 120}" fill="#fff"/>` +
-    bays.map((c) => `<path d="${opening(c, WALL_TOP + 10)} Z" fill="#000"/>`).join("") +
-    `</mask></defs>`;
-  const band_ = `<g mask="url(#os-arches)">${tiled("os-wall", wall, 120, 240, 336, WALL_TOP - 120 + 2)}</g>`;
-  const outlines = bays
-    .map(
-      (c) =>
-        `<path d="${opening(c, WALL_TOP)}" fill="none" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>`,
-    )
-    .join("");
-  const columns = piers
-    .map((p) => image(column, p - PIER / 2, 208, PIER, WALL_TOP + 4 - 208))
-    .join("");
-  const cornice = `<defs><pattern id="os-cornice" x="0" y="0" width="38" height="38" patternUnits="userSpaceOnUse">${image(rimMiddle, 0, 0, 38.5, 38)}</pattern></defs><rect x="-1300" y="100" width="3900" height="38" fill="url(#os-cornice)"/>`;
-  return mask + band_ + outlines + cornice + columns;
+/** Oltre il parapetto: i tetti del palazzo e le cupole, visti dagli archi. */
+function distance(): string {
+  const roofs = `<path d="M -1300 ${WALL_TOP} V 388 H -700 V 372 H -380 V 392 H 120 V 366 H 420 V 384 H 900 V 370 H 1240 V 390 H 1700 V 368 H 2600 V ${WALL_TOP} Z" fill="${INDIGO_DARK}" ${stroked(3)}/>`;
+  const domes = [
+    dome(80, 404, 78),
+    dome(-150, 404, 64),
+    dome(950, 406, 56),
+    dome(1200, 404, 84),
+    dome(1430, 404, 64),
+  ].join("");
+  return roofs + domes;
 }
 
-function hall(): string {
+/** Una lanterna appesa nella chiave dell'arco, con l'alone caldo. */
+function lantern(cx: number, top: number): string {
+  const w = 46;
+  const h = (w * 1440) / 930;
   return (
-    arcade() +
-    tiled("os-low-wall", wall, WALL_TOP, 240, 336, FLOOR - WALL_TOP) +
-    tiled("os-dado", dado, FLOOR - 64, 178, 64) +
-    `<defs><pattern id="os-coping" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">${image(rimMiddle, 0, 0, 40.5, 40)}</pattern></defs><rect x="-1300" y="${WALL_TOP - 20}" width="3900" height="40" fill="url(#os-coping)"/>` +
-    tiled("os-floor", floorCenter, FLOOR + 63, 64, 64, 1100) +
-    tiled("os-ledge", floorTop, FLOOR, 64, 64)
+    `<path d="M ${cx} ${top} V ${top + 18}" stroke="${INK}" stroke-width="3"/>` +
+    `<ellipse cx="${cx}" cy="${top + 18 + h * 0.55}" rx="${w * 1.1}" ry="${h * 0.75}" fill="url(#os-halo)" class="os-flicker"/>` +
+    image(lanternsOn, cx - w / 2, top + 18, w, h)
+  );
+}
+
+function loggia(): string {
+  const top = WALL_TOP + 2;
+  const openings = BAYS.map(
+    (c) =>
+      `<path d="${arch(OPENING_W, OPENING_H)}" transform="translate(${c} ${top})" fill="#000"/>`,
+  ).join("");
+  const mask =
+    `<defs><mask id="os-arches" maskUnits="userSpaceOnUse" x="-1300" y="40" width="3900" height="${top - 40}">` +
+    rect(-1300, 40, 3900, top - 40, "#fff") +
+    openings +
+    `</mask></defs>`;
+  const frames = BAYS.map((c) =>
+    at(
+      c,
+      WALL_TOP,
+      `<path d="${arch(OPENING_W + 26, OPENING_H + 14)}" fill="none" stroke="${INK}" stroke-width="20"/>` +
+        `<path d="${arch(OPENING_W + 26, OPENING_H + 14)}" fill="none" stroke="url(#os-tile)" stroke-width="13"/>` +
+        `<path d="${arch(OPENING_W, OPENING_H)}" fill="none" ${stroked(4)}/>` +
+        // stella a otto punte nel pennacchio
+        at(
+          OPENING_W / 2 + 52,
+          -OPENING_H + 34,
+          `<path d="${star8(16)}" fill="${BRASS}" ${stroked(3)}/>`,
+        ) +
+        at(
+          -OPENING_W / 2 - 52,
+          -OPENING_H + 34,
+          `<path d="${star8(16)}" fill="${BRASS}" ${stroked(3)}/>`,
+        ),
+    ),
+  ).join("");
+  const wall =
+    rect(-1300, 40, 3900, top - 40, INDIGO) +
+    // fregio di piastrelle sotto il cornicione
+    rect(-1300, 64, 3900, 44, "url(#os-tile)", ` ${stroked(4)}`);
+  // cornicione con merli a gradini, in pietra chiara
+  const merlons = range(-1300, 2600, 40)
+    .map(
+      (x) =>
+        `<path d="M ${x + 6} 42 V 22 H ${x + 12} V 12 H ${x + 28} V 22 H ${x + 34} V 42 Z" fill="${STONE}" ${stroked(3)}/>`,
+    )
+    .join("");
+  const cornice = merlons + rect(-1300, 38, 3900, 26, STONE, ` ${stroked(4)}`);
+  // niente lanterna negli archi dell'astrolabio e della stella polare
+  const lanterns = BAYS.filter(
+    (c) => Math.abs(c - AXIS) < 700 && c !== 332 && Math.abs(c - POLESTAR.x) > 60,
+  )
+    .map((c) => lantern(c, WALL_TOP - OPENING_H + 2))
+    .join("");
+  return mask + `<g mask="url(#os-arches)">${wall}</g>` + frames + cornice + lanterns;
+}
+
+/** Il parapetto: zoccolo di piastrelle in riquadri, con la copertina di pietra. */
+function parapet(): string {
+  const panel = 160;
+  const panels = range(-1300, 2600, panel)
+    .map((x) =>
+      rect(
+        x + 10,
+        WALL_TOP + 16,
+        panel - 20,
+        FLOOR - WALL_TOP - 30,
+        "url(#os-tile)",
+        ` ${stroked(3.5)}`,
+      ),
+    )
+    .join("");
+  return (
+    rect(-1300, WALL_TOP, 3900, FLOOR - WALL_TOP, INDIGO) +
+    panels +
+    rect(-1300, WALL_TOP - 4, 3900, 16, STONE, ` ${stroked(4)}`)
+  );
+}
+
+/** Pavimento di pietra in prospettiva, con la linea del meridiano d'ottone. */
+function floor(): string {
+  const rows = [548, 584, 634, 700, 784, 890, 1020];
+  const lines = rows
+    .map((y) => `<path d="M -1300 ${y} H 2600" stroke="#8f8aac" stroke-width="3"/>`)
+    .join("");
+  const rays = range(-2560, 3840, 160)
+    .map(
+      (x) =>
+        `<path d="M ${AXIS + (x - AXIS) * 0.45} ${FLOOR} L ${AXIS + (x - AXIS) * 2.4} 1500" stroke="#8f8aac" stroke-width="3"/>`,
+    )
+    .join("");
+  // la linea del meridiano si allarga verso chi guarda
+  const half = (y: number): number => 7 + ((y - FLOOR) / 980) * 40;
+  const meridian =
+    `<polygon points="${AXIS - half(FLOOR)},${FLOOR} ${AXIS + half(FLOOR)},${FLOOR} ${AXIS + half(1500)},1500 ${AXIS - half(1500)},1500" fill="${BRASS}" ${stroked(3)}/>` +
+    rows
+      .map((y) => {
+        const s = 0.5 + (y - FLOOR) / 300;
+        return `<g transform="translate(${AXIS} ${y}) scale(${f1(s * 1.6)} ${f1(s * 0.55)})"><path d="${star8(12)}" fill="${TURQUOISE}" ${stroked(2.5 / s)}/></g>`;
+      })
+      .join("");
+  return (
+    rect(-1300, FLOOR, 3900, 1100, STONE) +
+    lines +
+    rays +
+    meridian +
+    rect(-1300, FLOOR, 3900, 5, INK) +
+    rect(-1300, FLOOR - 2, 3900, 3, BRASS_LIGHT)
   );
 }
 
 function background(): string {
+  const tile = 44;
+  const defs =
+    `<defs>` +
+    `<pattern id="os-tile" x="0" y="0" width="${tile}" height="${tile}" patternUnits="userSpaceOnUse">${image(tessera, 0, 0, tile + 0.6)}</pattern>` +
+    `<radialGradient id="os-halo"><stop offset="0" stop-color="#ffcf73" stop-opacity="0.7"/><stop offset="1" stop-color="#ffcf73" stop-opacity="0"/></radialGradient>` +
+    `</defs>`;
   return [
+    defs,
     sky("notte-fonda"),
-    // Muro, colonne e pavimento, scuriti dal filtro di `observatory.css`.
-    group("os-hall", hall()),
-    // A stanza completata la stella polare si accende sopra il portale.
+    distance(),
+    group("os-hall", loggia() + parapet()),
+    floor(),
+    // A stanza completata si accende la stella polare, dove punta il quadrante.
     group(
       "when-on sky-fade",
-      image(glow, 310, -20, 240, 240) + at(430, 100, group("os-polestar", centered(polestar, 120))),
+      image(glow, POLESTAR.x - 110, POLESTAR.y - 110, 220, 220) +
+        at(POLESTAR.x, POLESTAR.y, group("os-polestar", centered(polestar, 96))),
     ),
   ].join("");
 }
 
-/* --- Pezzi comuni ---------------------------------------------------------- */
+/* --- Pezzi comuni ----------------------------------------------------------- */
 
 /** Anello di ottone con contorno e tacche, centrato nell'origine. */
-function graduatedRing(radius: number, ticks: number): string {
-  const marks = Array.from({ length: ticks }, (_, i) => {
-    const a = (i / ticks) * Math.PI * 2;
-    const long = i % 6 === 0;
-    const r0 = radius - (long ? 20 : 15);
-    const r1 = radius - 8;
-    return `M ${(Math.sin(a) * r0).toFixed(1)} ${(-Math.cos(a) * r0).toFixed(1)} L ${(Math.sin(a) * r1).toFixed(1)} ${(-Math.cos(a) * r1).toFixed(1)}`;
-  }).join(" ");
+function graduatedRing(radius: number, ticks: number, width = 12): string {
+  const marks = range(0, ticks - 1, 1)
+    .map((i) => {
+      const deg = (i / ticks) * 360;
+      const long = i % 6 === 0;
+      const [x0, y0] = polar(radius - (long ? width * 0.6 : width * 0.3), deg);
+      const [x1, y1] = polar(radius + width * 0.35, deg);
+      return `M ${f1(x0)} ${f1(y0)} L ${f1(x1)} ${f1(y1)}`;
+    })
+    .join(" ");
   return (
-    `<circle r="${radius}" fill="none" stroke="${INK}" stroke-width="22"/>` +
-    `<circle r="${radius}" fill="none" stroke="${BRASS}" stroke-width="12"/>` +
-    `<circle r="${radius - 2}" fill="none" stroke="#f6d27a" stroke-width="3" opacity="0.8"/>` +
-    `<path d="${marks}" stroke="#f6d27a" stroke-width="3" stroke-linecap="round" fill="none"/>`
+    `<circle r="${radius}" fill="none" stroke="${INK}" stroke-width="${width + 10}"/>` +
+    `<circle r="${radius}" fill="none" stroke="${BRASS}" stroke-width="${width}"/>` +
+    `<path d="${marks}" stroke="${INK}" stroke-width="2.5" stroke-linecap="round" fill="none"/>`
   );
 }
 
-const sparkle = (x: number, y: number, size = 40): string =>
-  image(star, x - size / 2, y - size / 2, size);
+/** Un anello d'ottone (cerchio o ellisse) con il contorno scuro. */
+const ring = (rx: number, ry: number, width: number, color = BRASS, extra = ""): string =>
+  `<ellipse rx="${rx}" ry="${ry}" fill="none" stroke="${INK}" stroke-width="${width + 8}"${extra}/>` +
+  `<ellipse rx="${rx}" ry="${ry}" fill="none" stroke="${color}" stroke-width="${width}"${extra}/>`;
 
-/* --- La volta stellata ------------------------------------------------------ */
+/* --- L'astrolabio ------------------------------------------------------------- */
 
 /**
- * L'astrolabio: disco blu notte con la rete di ottone che gira e le stelline
- * fissate sulla rete. Origine al centro.
+ * L'astrolabio: madre d'ottone con il lembo graduato, timpano blu inciso, rete
+ * traforata con le punte delle stelle. Origine al centro del disco.
  */
-function vault(): string {
+function astrolabe(): string {
   const R = 96;
-  // (angolo in gradi, raggio, grandezza, fase): stelline sulla rete.
-  const stars: [number, number, number, number][] = [
-    [0, 62, 26, 0],
-    [60, 44, 22, 1],
-    [118, 66, 28, 2],
-    [185, 50, 22, 3],
-    [240, 68, 26, 1],
-    [300, 40, 22, 2],
-  ];
-  const fixed = [
-    [-70, -30],
-    [66, -52],
-    [-30, 62],
-    [34, 20],
-    [-58, 38],
-  ]
-    .map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.4" fill="#fff4cc" opacity="0.8"/>`)
-    .join("");
-  const placed = stars.map(([deg, radius, size, phase]) => {
-    const a = (deg * Math.PI) / 180;
-    return [Math.sin(a) * radius, -Math.cos(a) * radius, size, phase] as const;
-  });
-  const rete =
-    centered(gearBrass, 150) +
-    placed
-      .map(([x, y, size, phase]) =>
-        group(
-          `os-star p${phase}`,
-          image(star, x - size / 2, y - size / 2, size) +
-            group(
-              "when-on",
-              `<g class="os-glow p${phase}">${image(glintStar05, x - 36, y - 36, 72)}</g>`,
-            ),
-        ),
+  const plate = R - 18;
+  // timpano: tropici e almucantarat incisi
+  const engraving =
+    [0.38, 0.7]
+      .map(
+        (k) =>
+          `<circle r="${f1(plate * k)}" fill="none" stroke="${IVORY}" stroke-width="2" opacity="0.45"/>`,
       )
-      .join("");
+      .join("") +
+    range(0, 4, 1)
+      .map(
+        (i) =>
+          `<circle cy="${-8 - i * 9}" r="${20 + i * 13}" fill="none" stroke="${IVORY}" stroke-width="1.6" opacity="0.35"/>`,
+      )
+      .join("") +
+    `<path d="M ${-plate} 0 H ${plate} M 0 ${-plate} V ${plate}" stroke="${IVORY}" stroke-width="1.6" opacity="0.35"/>`;
+  // rete: eclittica eccentrica, traverse e punte delle stelle
+  const pointers: [number, number, number][] = [
+    [-60, 58, 0],
+    [10, 46, 1],
+    [80, 60, 2],
+    [150, 52, 3],
+    [215, 62, 1],
+    [280, 40, 2],
+  ];
+  const tips = pointers
+    .map(([deg, r, phase]) => {
+      const [x, y] = polar(r, deg);
+      const [bx, by] = polar(r - 22, deg - 9);
+      const [cx, cy] = polar(r - 22, deg + 9);
+      return (
+        `<path d="M ${f1(bx)} ${f1(by)} Q ${f1((bx + x) / 2)} ${f1((by + y) / 2)} ${f1(x)} ${f1(y)} Q ${f1((cx + x) / 2)} ${f1((cy + y) / 2)} ${f1(cx)} ${f1(cy)} Z" fill="${BRASS}" ${stroked(2.5)}/>` +
+        group(
+          "os-tip when-off",
+          `<circle cx="${f1(x)}" cy="${f1(y)}" r="4" fill="${BRASS_DARK}" ${stroked(2)}/>`,
+        ) +
+        group(
+          `os-star p${phase} when-on`,
+          image(glintStar05, x - 22, y - 22, 44) + image(star, x - 9, y - 9, 18),
+        )
+      );
+    })
+    .join("");
+  const rete =
+    ring(46, 46, 6, BRASS, ' cy="-20"') +
+    `<path d="M ${-plate + 6} 0 H ${plate - 6} M 0 ${-plate + 6} V ${plate - 6}" stroke="${INK}" stroke-width="10" stroke-linecap="round"/>` +
+    `<path d="M ${-plate + 6} 0 H ${plate - 6} M 0 ${-plate + 6} V ${plate - 6}" stroke="${BRASS}" stroke-width="5" stroke-linecap="round"/>` +
+    ring(plate * 0.38, plate * 0.38, 4) +
+    tips;
+  // trono e anello di sospensione
+  const throne =
+    `<path d="M -30 ${-R + 6} C -30 ${-R - 22} -12 ${-R - 30} 0 ${-R - 40} C 12 ${-R - 30} 30 ${-R - 22} 30 ${-R + 6} Z" fill="${BRASS}" ${stroked(4)}/>` +
+    at(0, -R - 14, `<path d="${star8(9)}" fill="${TURQUOISE}" ${stroked(2)}/>`) +
+    `<circle cy="${-R - 52}" r="12" fill="none" stroke="${INK}" stroke-width="11"/>` +
+    `<circle cy="${-R - 52}" r="12" fill="none" stroke="${BRASS}" stroke-width="5"/>`;
   return (
-    `<circle r="${R}" fill="${NIGHT}" stroke="${INK}" stroke-width="6"/>` +
-    `<defs><clipPath id="os-vault-clip"><circle r="${R - 6}"/></clipPath></defs>` +
-    `<g clip-path="url(#os-vault-clip)">${fixed}${group("os-rete", rete)}</g>` +
-    graduatedRing(R + 4, 24) +
-    // il segno fisso in alto
-    `<path d="M 0 ${-R - 22} l 11 -18 l -22 0 Z" fill="${BRASS}" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>`
+    throne +
+    `<circle r="${R + 6}" fill="${BRASS}" ${stroked(6)}/>` +
+    `<circle r="${plate}" fill="${NIGHT}" ${stroked(4)}/>` +
+    `<defs><clipPath id="os-plate-clip"><circle r="${plate - 2}"/></clipPath></defs>` +
+    `<g clip-path="url(#os-plate-clip)">${engraving}</g>` +
+    graduatedRing(R - 6, 36, 12) +
+    group("os-rete", rete) +
+    `<circle r="7" fill="${BRASS_LIGHT}" ${stroked(3)}/>`
   );
 }
 
-/* --- Il planetario ----------------------------------------------------------- */
+/** L'astrolabio appeso con una corda alla chiave dell'arco. */
+function hangingAstrolabe(): string {
+  return (
+    `<path d="M 0 -172 V -160" stroke="${INK}" stroke-width="4"/>` +
+    // in verticale pende dal fregio, con una corda più lunga
+    group("os-only-portrait", `<path d="M 0 -560 V -172" stroke="${INK}" stroke-width="4"/>`) +
+    group("bounce", astrolabe())
+  );
+}
+
+/* --- La sfera armillare --------------------------------------------------------- */
 
 /**
- * Il planetario: base e fusto di ottone, mozzo con il sole e tre bracci con
- * pianeti. Origine al centro della base, sul pavimento.
+ * La sfera armillare su colonna: orizzonte e meridiano fissi, l'anello coluro
+ * che gira attorno all'asse del mondo, l'eclittica turchese e la Terra al
+ * centro. Origine al centro della base, sul pavimento.
  */
-function orrery(): string {
-  const HUB = -190;
-  const stem = `<rect x="-9" y="${HUB}" width="18" height="${-HUB - 80}" rx="4" fill="#d9a441" stroke="${INK}" stroke-width="4"/>`;
-  const base = image(baseTriangle, -100, -100, 200, 100);
-  // Braccio con pianeta: `reach` è il centro del pianeta; il braccio lungo si stira.
-  const arm = (
-    className: string,
-    angle: number,
-    armImg: string,
-    length: number,
-    thick: number,
-    planet: string,
-    planetSize: number,
-    reach: number,
-    stretch = false,
-  ): string => {
-    const body = image(armImg, 6, -thick / 2, length, thick);
-    const ball = centered(planet, planetSize);
-    return group(
-      `os-arm ${className}`,
-      (stretch ? group("os-reach-arm", body) : body) +
-        at(reach, 0, stretch ? group("os-reach-planet", ball) : ball),
-      `--a:${angle}deg`,
-    );
-  };
-  const hub =
-    group(
-      "when-off",
-      centered(sun, 96) +
-        `<circle r="36" fill="#e8a53a" stroke="${INK}" stroke-width="5"/>` +
-        `<circle r="36" fill="#5a2a1a" opacity="0.25"/>`,
-    ) +
-    group(
-      "when-on",
-      centered(glow, 230) +
-        `<circle r="54" fill="#ffd23f" opacity="0.6"/>` +
-        `<g class="os-sun">${centered(sun, 100)}<circle r="36" fill="#ffcf3a" stroke="${INK}" stroke-width="5"/></g>`,
-    ) +
-    centered(hubRing, 78);
+function armillary(): string {
+  const CY = -236;
+  const R = 92;
+  const tilt = -23;
+  const base =
+    `<ellipse cy="4" rx="96" ry="10" fill="${INK}" opacity="0.28"/>` +
+    rect(-70, -26, 140, 26, STONE, ` ${stroked(4)}`) +
+    rect(-50, -48, 100, 24, STONE, ` ${stroked(4)}`) +
+    `<path d="M -16 -48 L -10 ${CY + R - 4} H 10 L 16 -48 Z" fill="${BRASS}" ${stroked(4)}/>` +
+    rect(-24, -64, 48, 18, BRASS, ` ${stroked(3.5)} rx="5"`) +
+    rect(-20, -150, 40, 14, BRASS, ` ${stroked(3.5)} rx="5"`);
+  // orizzonte: metà dietro e metà davanti alla sfera
+  const horizonBack = `<path d="M ${-R - 16} 0 A ${R + 16} 22 0 0 1 ${R + 16} 0" fill="none" stroke="${INK}" stroke-width="18"/><path d="M ${-R - 16} 0 A ${R + 16} 22 0 0 1 ${R + 16} 0" fill="none" stroke="${BRASS_DARK}" stroke-width="10"/>`;
+  const horizonFront = `<path d="M ${-R - 16} 0 A ${R + 16} 22 0 0 0 ${R + 16} 0" fill="none" stroke="${INK}" stroke-width="18"/><path d="M ${-R - 16} 0 A ${R + 16} 22 0 0 0 ${R + 16} 0" fill="none" stroke="${BRASS}" stroke-width="10"/>`;
+  const axisLen = R + 26;
+  const inner =
+    `<g transform="rotate(${tilt})">` +
+    // l'asse del mondo
+    `<path d="M 0 ${-axisLen} V ${axisLen}" stroke="${INK}" stroke-width="8" stroke-linecap="round"/>` +
+    `<path d="M 0 ${-axisLen} V ${axisLen}" stroke="${BRASS_LIGHT}" stroke-width="3" stroke-linecap="round"/>` +
+    `<circle cy="${-axisLen}" r="6" fill="${BRASS}" ${stroked(3)}/><circle cy="${axisLen}" r="6" fill="${BRASS}" ${stroked(3)}/>` +
+    // equatore e tropici
+    ring(R - 8, 16, 5) +
+    `<g transform="translate(0 -38)">${ring((R - 8) * 0.92, 14, 3)}</g>` +
+    `<g transform="translate(0 38)">${ring((R - 8) * 0.92, 14, 3)}</g>` +
+    // il coluro che gira
+    group("os-colure", ring(16, R - 8, 6) + ring(R - 8, R - 8, 0.01)) +
+    // l'eclittica smaltata, inclinata rispetto all'equatore
+    `<g transform="rotate(${-tilt * 2 + 0})">${ring(R - 4, 24, 9, TURQUOISE)}</g>` +
+    `</g>`;
+  const earth =
+    `<circle r="20" fill="${TURQUOISE_LIGHT}" ${stroked(4)}/>` +
+    `<path d="M -12 -6 q 6 -8 12 -2 q 4 6 10 2 M -10 10 q 8 -4 14 4" fill="none" stroke="${INK}" stroke-width="2.5" stroke-linecap="round"/>`;
   return (
-    stem +
     base +
     at(
       0,
-      HUB,
-      arm("a1", -50, armLong, 92, 38, planet03, 50, 120, true) +
-        arm("a2", 90, armThin, 66, 32, planet08, 38, 88) +
-        arm("a3", 210, armThin, 56, 30, moonFull, 32, 76) +
-        hub,
+      CY,
+      horizonBack +
+        group("when-on", centered(glow, 260)) +
+        ring(R, R, 10) +
+        inner +
+        earth +
+        horizonFront +
+        group("when-on sparkles", sparkle(R + 10, -R + 6, 32) + sparkle(-R - 12, -24, 26)),
     )
   );
 }
 
-/* --- Il moto degli astri ------------------------------------------------------ */
+/* --- Il globo celeste ----------------------------------------------------------- */
 
 /**
- * L'oblò: un disco blu notte in una cornice di ottone, su un cavalletto. Al
- * centro un astro, attorno una cometa. Origine al centro della base.
+ * Il globo celeste su un cavalletto di legno, con il cerchio dell'orizzonte e
+ * il mezzo meridiano d'ottone. Le costellazioni stanno su una fascia che
+ * scorre dentro il globo. Origine al centro della base, sul pavimento.
  */
-function orbits(): string {
-  const CY = -196;
-  const R = 90;
-  const stand =
-    `<rect x="-9" y="${CY}" width="18" height="${-CY - 70}" rx="4" fill="#d9a441" stroke="${INK}" stroke-width="4"/>` +
-    image(baseTriangle, -96, -96, 192, 96);
-  const dots = [
-    [-60, -48, 2.6],
-    [52, -58, 2.2],
-    [64, 40, 2.8],
-    [-48, 56, 2.2],
-    [-8, -70, 2],
-    [18, 66, 2],
-  ]
-    .map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff4cc" opacity="0.85"/>`)
+function globe(): string {
+  const CY = -206;
+  const R = 78;
+  const legs =
+    `<ellipse cy="4" rx="100" ry="10" fill="${INK}" opacity="0.28"/>` +
+    `<path d="M -70 0 L -40 ${CY + 40} M 70 0 L 40 ${CY + 40} M -14 0 L -8 ${CY + 50} M 14 0 L 8 ${CY + 50}" stroke="${INK}" stroke-width="20" stroke-linecap="round"/>` +
+    `<path d="M -70 0 L -40 ${CY + 40} M 70 0 L 40 ${CY + 40}" stroke="${WOOD}" stroke-width="11" stroke-linecap="round"/>` +
+    `<path d="M -52 -60 H 52" stroke="${INK}" stroke-width="14" stroke-linecap="round"/>` +
+    `<path d="M -52 -60 H 52" stroke="${WOOD}" stroke-width="6" stroke-linecap="round"/>`;
+  // costellazioni: tre giri di cielo affiancati, così lo scorrimento non lascia buchi
+  const constellation = (dx: number): string => {
+    const figures: [number, number][][] = [
+      [
+        [-60, -30],
+        [-40, -44],
+        [-18, -36],
+        [-8, -12],
+        [-30, 4],
+      ],
+      [
+        [20, 20],
+        [38, 6],
+        [58, 18],
+        [52, 44],
+      ],
+      [
+        [-50, 40],
+        [-28, 52],
+        [-4, 46],
+      ],
+      [
+        [10, -56],
+        [30, -40],
+        [62, -46],
+      ],
+    ];
+    return figures
+      .map(
+        (pts) =>
+          `<path d="M ${pts.map(([x, y]) => `${x + dx} ${y}`).join(" L ")}" fill="none" stroke="${IVORY}" stroke-width="2" opacity="0.55"/>` +
+          pts.map(([x, y]) => `<circle cx="${x + dx}" cy="${y}" r="3.4" fill="#fff4cc"/>`).join(""),
+      )
+      .join("");
+  };
+  const W = 2 * R;
+  const band = (dx: number): string =>
+    `<path d="M ${-R + dx} 6 C ${-R / 2 + dx} -26 ${R / 2 + dx} 38 ${R + dx} 6" fill="none" stroke="${TURQUOISE}" stroke-width="12" opacity="0.65"/>` +
+    constellation(dx);
+  const sky_ = range(-1, 1, 1)
+    .map((k) => band(k * W))
     .join("");
-  const inside =
-    dots +
-    `<g transform="scale(1 0.5)" opacity="0.9">${centered(orbitRing, 152)}</g>` +
-    group("when-on", `<g class="os-twirl">${centered(trailTwirl, 160)}</g>`) +
-    centered(planet05, 50) +
-    // Spenta: una cometa piccola e ferma sull'orbita.
-    group("when-off", at(58, 0, centered(cometHead, 26))) +
-    group(
-      "when-on",
-      `<g class="os-comet-x"><g class="os-comet-y"><g class="os-head">${centered(cometHead, 84)}</g></g></g>`,
-    );
   return (
-    stand +
+    legs +
     at(
       0,
       CY,
-      `<circle r="${R}" fill="${NIGHT}"/>` +
-        `<defs><clipPath id="os-orbits-clip"><circle r="${R - 4}"/></clipPath></defs>` +
-        `<g clip-path="url(#os-orbits-clip)">${inside}</g>` +
-        graduatedRing(R + 4, 18) +
-        group("when-on sparkles", sparkle(R + 6, -R + 14, 30) + sparkle(-R - 4, R - 20, 26)),
+      group("when-on", centered(glow, 250)) +
+        `<circle r="${R}" fill="${NIGHT}" ${stroked(5)}/>` +
+        `<defs><clipPath id="os-globe-clip"><circle r="${R - 2}"/></clipPath>` +
+        `<radialGradient id="os-globe-shade" cx="0.35" cy="0.3" r="0.75"><stop offset="0" stop-color="#6f7cd0" stop-opacity="0.45"/><stop offset="0.6" stop-color="${NIGHT}" stop-opacity="0"/><stop offset="1" stop-color="#05061a" stop-opacity="0.6"/></radialGradient></defs>` +
+        `<g clip-path="url(#os-globe-clip)">` +
+        group("os-sky-off when-off", sky_) +
+        group("os-sky when-on", group("os-sky-glow", sky_)) +
+        `<circle r="${R}" fill="url(#os-globe-shade)"/>` +
+        `</g>` +
+        // il mezzo meridiano d'ottone con i perni dell'asse
+        `<path d="M ${-R * 0.5} ${-R - 12} A ${R + 14} ${R + 14} 0 0 1 ${R * 0.5} ${R + 12}" fill="none" stroke="${INK}" stroke-width="16" stroke-linecap="round" transform="rotate(-20)"/>` +
+        `<path d="M ${-R * 0.5} ${-R - 12} A ${R + 14} ${R + 14} 0 0 1 ${R * 0.5} ${R + 12}" fill="none" stroke="${BRASS}" stroke-width="8" stroke-linecap="round" transform="rotate(-20)"/>` +
+        // l'orizzonte di legno, davanti al globo
+        `<path d="M ${-R - 22} 30 A ${R + 22} 20 0 0 0 ${R + 22} 30" fill="none" stroke="${INK}" stroke-width="20"/>` +
+        `<path d="M ${-R - 22} 30 A ${R + 22} 20 0 0 0 ${R + 22} 30" fill="none" stroke="${WOOD}" stroke-width="11"/>` +
+        `<path d="M ${-R - 22} 30 A ${R + 22} 20 0 0 0 ${R + 22} 30" fill="none" stroke="${BRASS}" stroke-width="2" stroke-dasharray="3 9"/>` +
+        group("when-on sparkles", sparkle(R + 8, -R + 4, 30) + sparkle(-R - 6, -R + 30, 24)),
     )
   );
 }
 
-/* --- Il cannocchiale (uscita) ------------------------------------------------- */
+/* --- Il quadrante murale (uscita) ---------------------------------------------- */
 
 /**
- * L'uscita: il portale aperto sulla notte e davanti il cannocchiale di ottone
- * su un treppiede. Origine in alto al centro (x = 640 nella scena).
+ * Il quadrante: due bracci di pietra e ottone ad angolo retto e l'arco graduato
+ * fra di loro, sul suo zoccolo. L'alidada con i due mirini gira attorno al
+ * perno. Disegnato con il perno in basso a destra e l'arco da sinistra (0°,
+ * orizzonte) all'alto (90°, zenit); nella scena orizzontale è specchiato.
  */
-function telescope(): string {
+function quadrant(): string {
+  const { r } = QUAD;
+  const arcPath = `M ${-r} 0 A ${r} ${r} 0 0 1 0 ${-r}`;
+  const ticks = range(0, 18, 1)
+    .map((i) => {
+      const deg = 180 + i * 5;
+      const long = i % 3 === 0;
+      const [x0, y0] = polar(r - (long ? 16 : 9), deg);
+      const [x1, y1] = polar(r + 5, deg);
+      return `M ${f1(x0)} ${f1(y0)} L ${f1(x1)} ${f1(y1)}`;
+    })
+    .join(" ");
+  const frame =
+    // traversa diagonale di rinforzo
+    `<path d="M ${-r * 0.72} ${-r * 0.1} L ${-r * 0.1} ${-r * 0.72}" stroke="${INK}" stroke-width="16" stroke-linecap="round"/>` +
+    `<path d="M ${-r * 0.72} ${-r * 0.1} L ${-r * 0.1} ${-r * 0.72}" stroke="${BRASS_DARK}" stroke-width="8" stroke-linecap="round"/>` +
+    // bracci
+    `<path d="M ${-r - 6} 0 H 8 M 0 8 V ${-r - 6}" stroke="${INK}" stroke-width="22" stroke-linecap="round"/>` +
+    `<path d="M ${-r - 6} 0 H 8 M 0 8 V ${-r - 6}" stroke="${STONE}" stroke-width="13" stroke-linecap="round"/>` +
+    // arco graduato
+    `<path d="${arcPath}" fill="none" stroke="${INK}" stroke-width="30"/>` +
+    `<path d="${arcPath}" fill="none" stroke="${BRASS}" stroke-width="20"/>` +
+    `<path d="${ticks}" stroke="${INK}" stroke-width="2.5" stroke-linecap="round"/>` +
+    at(-r * 0.36, -r * 0.36, `<path d="${star8(14)}" fill="${TURQUOISE}" ${stroked(3)}/>`);
+  // L'alidada punta verso sinistra e ruota in senso orario verso l'alto.
+  const L = r + 30;
+  const vane = (x: number): string => rect(x - 4, -16, 8, 32, BRASS, ` ${stroked(3)} rx="2"`);
+  const alidade =
+    `<path d="M 8 0 H ${-L}" stroke="${INK}" stroke-width="16" stroke-linecap="round"/>` +
+    `<path d="M 8 0 H ${-L}" stroke="${BRASS_LIGHT}" stroke-width="8" stroke-linecap="round"/>` +
+    vane(-40) +
+    vane(-L + 10) +
+    group(
+      "when-on",
+      // la linea di mira prosegue verso la stella
+      `<path d="M ${-L - 14} 0 H ${-L - 70}" stroke="${IVORY}" stroke-width="3" stroke-dasharray="6 10" opacity="0.8"/>` +
+        `<g class="os-pulse" transform="translate(${-L - 4} 0)">${centered(glintStar06, 96)}</g>`,
+    );
+  const plinth =
+    `<ellipse cx="${-r / 2}" cy="38" rx="${r / 2 + 60}" ry="10" fill="${INK}" opacity="0.28"/>` +
+    rect(-r - 30, 12, r + 60, 24, STONE, ` ${stroked(4)}`);
+  return (
+    plinth + frame + group("os-alidade", alidade) + `<circle r="11" fill="${BRASS}" ${stroked(4)}/>`
+  );
+}
+
+/**
+ * L'uscita: il portale comune, aperto sulla notte, e davanti a destra il
+ * quadrante murale. Origine in alto al centro (x = 640 nella scena).
+ */
+function quadrantExit(): string {
   const height = 440;
   const k = height / 856;
   const width = 616 * k;
@@ -356,7 +646,7 @@ function telescope(): string {
     );
   // Dietro le ante il cielo della notte: un rettangolo blu con qualche stella.
   const nightView =
-    `<rect x="${door.x}" y="${door.y}" width="${door.half * 2}" height="${door.height}" fill="${NIGHT}"/>` +
+    rect(door.x, door.y, door.half * 2, door.height, NIGHT) +
     [
       [-40, 40, 2.5],
       [30, 70, 2],
@@ -367,79 +657,57 @@ function telescope(): string {
     ]
       .map(([x, y, r]) => `<circle cx="${x}" cy="${door.y + (y ?? 0)}" r="${r}" fill="#fff4cc"/>`)
       .join("");
-  const PIVOT = 372;
-  const scopeParts =
-    // treppiede: base, fusto e forcella
-    `<ellipse cx="0" cy="${FLOOR + 2}" rx="120" ry="9" fill="${INK}" opacity="0.28"/>` +
-    `<rect x="-9" y="${PIVOT}" width="18" height="${FLOOR - PIVOT - 70}" rx="4" fill="#d9a441" stroke="${INK}" stroke-width="4"/>` +
-    image(baseTriangle, -105, FLOOR - 104, 210, 104) +
-    at(
-      0,
-      PIVOT,
-      group(
-        "os-tube",
-        // contrappeso appeso alla coda, tubo, fascetta a metà e bocca dell'obiettivo
-        image(counterweight, -180, -4, 52) +
-          image(tube, -140, -40, 280, 80) +
-          image(band, -34, -34, 68) +
-          `<g transform="translate(138 0) scale(0.55 1)">${centered(lensRing, 82)}</g>` +
-          group(
-            "when-on",
-            `<g class="os-pulse" transform="translate(170 0)">${centered(glintStar06, 120)}</g>`,
-          ),
-      ) + centered(band, 30),
-    );
-  // Più piccolo e a sinistra del portale, con il piede sempre sul pavimento.
-  const K = 0.6;
-  const scope = at(-195, FLOOR * (1 - K), `<g transform="scale(${K})">${scopeParts}</g>`);
   return (
-    image(portal, -width / 2, top, width, height) +
+    group("os-portal", image(portal, -width / 2, top, width, height)) +
     nightView +
     leaf(-1) +
     leaf(1) +
-    scope +
+    // In verticale il quadrante sta a sinistra del portale, più piccolo e non specchiato,
+    // perché a destra c'è la sfera armillare.
     group(
-      "when-on sparkles",
-      sparkle(-150, 320, 32) + sparkle(-290, 360, 26) + sparkle(190, 250, 28),
+      "os-only-landscape",
+      `<g transform="translate(${QUAD.x} ${QUAD.y}) scale(-1 1)">${quadrant()}</g>`,
+    ) +
+    group(
+      "os-only-portrait",
+      `<g transform="translate(${-QUAD.x + 36} ${QUAD.y - 50}) scale(0.7)">${quadrant()}</g>`,
     )
   );
 }
-
-const icon = (href: string): string => `<img src="${href}" alt="" />`;
 
 export const OBSERVATORY: SceneDefinition = {
   layouts: {
     landscape: {
       focus: { x: 150, y: 70, width: 980, height: 590 },
       places: {
-        vault: { x: 330, y: 192, scale: 0.75 },
-        telescope: { x: 640, y: 0, scale: 1 },
-        orbits: { x: 260, y: FLOOR, scale: 0.8 },
-        orrery: { x: 1000, y: FLOOR, scale: 1 },
+        astrolabe: { x: 332, y: 246, scale: 0.55 },
+        quadrant: { x: 640, y: 0, scale: 1 },
+        globe: { x: 236, y: FLOOR + 92, scale: 0.88 },
+        armillary: { x: 1110, y: FLOOR + 92, scale: 0.96 },
       },
     },
     portrait: {
       focus: { x: 370, y: 60, width: 540, height: 760 },
       places: {
-        vault: { x: 435, y: 228, scale: 0.48 },
-        telescope: { x: 640, y: 0, scale: 1 },
-        orbits: { x: 500, y: 790, scale: 0.7 },
-        orrery: { x: 790, y: 780, scale: 0.66 },
+        astrolabe: { x: 866, y: 300, scale: 0.42 },
+        quadrant: { x: 640, y: 0, scale: 1 },
+        globe: { x: 470, y: 800, scale: 0.72 },
+        armillary: { x: 800, y: 800, scale: 0.68 },
       },
     },
   },
   background,
   artwork: {
-    vault: () => group("bounce", vault()),
-    telescope,
-    orbits: () => group("bounce", orbits()),
-    orrery: () => group("bounce", orrery()),
+    astrolabe: hangingAstrolabe,
+    quadrant: quadrantExit,
+    globe: () => group("bounce", globe()),
+    armillary: () => group("bounce", armillary()),
   },
-  layers: ["telescope", "vault", "orbits", "orrery"],
+  layers: ["quadrant", "astrolabe", "globe", "armillary"],
   icons: {
-    vault: icon(star),
-    orrery: icon(planet03),
-    orbits: icon(planet05),
-    telescope: icon(tube),
+    astrolabe: `<img src="${iconAstrolabe}" alt="" />`,
+    armillary: `<img src="${iconArmillary}" alt="" />`,
+    globe: `<img src="${iconGlobe}" alt="" />`,
+    quadrant: `<img src="${iconQuadrant}" alt="" />`,
   },
 };

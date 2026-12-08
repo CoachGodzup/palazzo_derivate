@@ -1,0 +1,10 @@
+Openclipart (https://openclipart.org) - tutti i file sono dichiarati di pubblico dominio
+(https://openclipart.org/share : "Public Domain"; equivalente a CC0 1.0,
+https://creativecommons.org/publicdomain/zero/1.0/). Verificato sulla pagina di ogni file
+il 2026-12-08. Autori e URL in BRIEF.md.
+
+File derivati (Openclipart, pubblico dominio):
+- rosone.svg: 84523 «rosette», Angelo_Gemmi (https://openclipart.org/detail/84523);
+- tessera.svg: 223357 «tile pattern 2», Lazur (https://openclipart.org/detail/223357);
+- lanterne_on.svg, lanterne_off.svg: 280752 «Lantern Islamic», nugroho
+  (https://openclipart.org/detail/280752).
