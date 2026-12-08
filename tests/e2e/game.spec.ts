@@ -473,7 +473,7 @@ test.describe("cornice", () => {
     await arrival.getByRole("button", { name: /Avanti/ }).click();
     await expect(arrival.locator(".dialogue-who")).toHaveText("Il ladro");
     await expect(arrival.locator(".dialogue-text")).toHaveText(
-      "Per tutti i geni della lampada! Dovevo proprio scegliere quella casa?",
+      "Per tutti i geni della lampada! Dovevo proprio scegliere la casa del capitano delle guardie?",
     );
     for (let i = 0; i < 4; i += 1) await arrival.getByRole("button", { name: /Avanti/ }).click();
     await expect(arrival.locator(".dialogue-who")).toHaveText("Il Custode");
