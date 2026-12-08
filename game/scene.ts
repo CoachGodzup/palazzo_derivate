@@ -296,6 +296,12 @@ const toward = (x: number, y: number): number =>
  */
 function background(): string {
   const WALL = 262;
+  // Il minareto sta in proporzione aurea con il portico: dal pavimento del
+  // portico (y = 470) alla cima della torre c'è φ volte l'altezza del muro
+  // degli archi, così la parte che spunta sopra il muro sta al muro come il
+  // muro sta all'intera torre.
+  const PHI = (1 + Math.sqrt(5)) / 2;
+  const TOWER_TOP = Math.round(470 - (470 - WALL) * PHI);
   const arches = [
     -695, -540, -385, -230, -75, 80, 235, 390, 890, 1045, 1200, 1355, 1510, 1665, 1820,
   ]
@@ -327,8 +333,8 @@ function background(): string {
   return [
     sky("alba"),
     prayerHallRoofs(WALL - 4),
-    minaret(150, 150, 480),
-    minaret(1130, 150, 480),
+    minaret(150, TOWER_TOP, 480),
+    minaret(1130, TOWER_TOP, 480),
     `<rect x="-1300" y="${WALL}" width="3900" height="260" fill="${SANDSTONE}" ${stroke()}/>`,
     steppedMerlons(-1300, 2600, WALL),
     line(`M -1300 ${WALL + 22} L 2600 ${WALL + 22}`, BRICK, 6),

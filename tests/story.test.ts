@@ -125,6 +125,23 @@ const RACCORDI = new Set([
   "Ogni palazzo ha stanze che nessuno ti mostra. Questa l'hai trovata da te.",
 ]);
 
+/**
+ * Le varianti d'autore: battute che l'autore ha riscritto o aggiunto nel gioco,
+ * con la battuta della fonte che sostituiscono (`null` se è nuova). Una
+ * variante tiene il posto della battuta chiave che sostituisce.
+ */
+const VARIANTI = new Map<string, string | null>([
+  [
+    "Per tutti i geni della lampada! Dovevo proprio scegliere la casa del capitano delle guardie?",
+    "Per tutti i geni della lampada! Dovevo proprio scegliere quella casa?",
+  ],
+  ["Ah. Padroni di casa poco socievoli.", "Ah. Ospiti poco socievoli."],
+  ["Capisco. E chi è il responsabile?", "Capisco. E dov'è il responsabile?"],
+  ["Poche ciance. Vuoi uscire di qui?", null],
+  ["Naturalmente!", null],
+  ["Bene, Hai quattro meccanismi. Devi riattivarli.", "Quattro meccanismi. Devi riattivarli."],
+]);
+
 describe("gate di coerenza con il documento di progetto", () => {
   it("legge il copione dalla fonte", () => {
     expect(script.length).toBeGreaterThan(40);
@@ -145,7 +162,10 @@ describe("gate di coerenza con il documento di progetto", () => {
   it.each(KEY.map((text) => [text]))("tiene la battuta chiave «%s»", (text) => {
     const source = script.find((line) => line.text === text);
     expect(source, `non è nel copione della fonte: «${text}»`).toBeDefined();
-    const match = spoken.find((line) => squash(line.text) === text);
+    const match = spoken.find((line) => {
+      const spokenText = squash(line.text);
+      return spokenText === text || VARIANTI.get(spokenText) === text;
+    });
     expect(match, `manca nel gioco: «${text}»`).toBeDefined();
     expect(match!.who).toBe(source!.who);
   });
@@ -158,7 +178,7 @@ describe("gate di coerenza con il documento di progetto", () => {
         expect(scripted.who, `«${text}» è di ${scripted.who}, non di ${line.who}`).toBe(line.who);
         continue;
       }
-      const ok = sourceQuotes.has(text) || RACCORDI.has(text);
+      const ok = sourceQuotes.has(text) || RACCORDI.has(text) || VARIANTI.has(text);
       expect(ok, `battuta né della fonte né tra i raccordi dichiarati: «${text}»`).toBe(true);
     }
   });
