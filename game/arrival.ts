@@ -20,7 +20,7 @@ export const ARRIVAL: DialogueLine[] = [
   { who: "ladro", text: "Magnifico! Un palazzo deserto. Mi nascondo qui." },
   {
     who: "racconto",
-    text: "Entrò. La porta sbattè con violenza alle sue spalle, e non si riaprì più.",
+    text: "Entrò. La porta sbatté con violenza alle sue spalle, e non si riaprì più.",
   },
   { who: "ladro", text: "Ah. Padroni di casa poco socievoli." },
   { who: "custode", text: "Fermati! Chi sei?" },
@@ -31,7 +31,7 @@ export const ARRIVAL: DialogueLine[] = [
   { who: "ladro", text: "Naturalmente. Mai una volta che sia colpa del portiere!" },
   { who: "custode", text: "Poche ciance. Vuoi uscire di qui?" },
   { who: "ladro", text: "Naturalmente!" },
-  { who: "custode", text: "Bene, Hai quattro meccanismi. Devi riattivarli." },
+  { who: "custode", text: "Bene, hai quattro meccanismi. Devi riattivarli." },
   { who: "voce", text: "Non tutte le porte si aprono con una chiave." },
 ];
 

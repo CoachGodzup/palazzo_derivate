@@ -139,7 +139,7 @@ const VARIANTI = new Map<string, string | null>([
   ["Capisco. E chi è il responsabile?", "Capisco. E dov'è il responsabile?"],
   ["Poche ciance. Vuoi uscire di qui?", null],
   ["Naturalmente!", null],
-  ["Bene, Hai quattro meccanismi. Devi riattivarli.", "Quattro meccanismi. Devi riattivarli."],
+  ["Bene, hai quattro meccanismi. Devi riattivarli.", "Quattro meccanismi. Devi riattivarli."],
 ]);
 
 describe("gate di coerenza con il documento di progetto", () => {
