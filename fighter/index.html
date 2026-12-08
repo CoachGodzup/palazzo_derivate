@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Deriv Fighter — demo</title>
+    <script type="module" src="./main.ts"></script>
+  </head>
+  <body>
+    <!-- Selezione: modalità e personaggi -->
+    <main id="select" class="screen select">
+      <h1 class="logo"><span>Deriv</span> <span>Fighter</span></h1>
+      <p class="tagline">Picchiaduro matematico · 60 secondi · vince chi deriva meglio</p>
+
+      <fieldset class="modes">
+        <legend>Avversario</legend>
+        <button type="button" class="mode" data-mode="2p" aria-pressed="false">2 giocatori</button>
+        <button type="button" class="mode" data-mode="facile" aria-pressed="false">
+          CPU facile
+        </button>
+        <button type="button" class="mode" data-mode="normale" aria-pressed="true">
+          CPU normale
+        </button>
+        <button type="button" class="mode" data-mode="difficile" aria-pressed="false">
+          CPU difficile
+        </button>
+      </fieldset>
+
+      <div class="rosters">
+        <section class="roster side-0" aria-labelledby="roster-0">
+          <h2 id="roster-0">Giocatore 1</h2>
+          <div class="cards" data-side="0"></div>
+        </section>
+        <div class="vs" aria-hidden="true">VS</div>
+        <section class="roster side-1" aria-labelledby="roster-1">
+          <h2 id="roster-1">Giocatore 2</h2>
+          <div class="cards" data-side="1"></div>
+        </section>
+      </div>
+
+      <button type="button" id="fight" class="fight">Combatti!</button>
+      <p class="hint">
+        Scrivi la derivata e premi <kbd>Invio</kbd>. Ogni lato ha il suo tastierino: su LIM o tablet
+        si gioca in due insieme; con una sola tastiera fisica, vale per il campo selezionato.
+      </p>
+      <button type="button" id="mute" class="mute" aria-pressed="false">Audio: acceso</button>
+    </main>
+
+    <!-- Arena -->
+    <main id="arena" class="screen arena" hidden>
+      <header class="hud">
+        <div class="hud-score side-0">
+          <span class="hud-name" id="name-0"></span><strong id="score-0">0</strong>
+        </div>
+        <div class="timer" id="timer" role="timer" aria-live="off">60</div>
+        <div class="hud-score side-1">
+          <strong id="score-1">0</strong><span class="hud-name" id="name-1"></span>
+        </div>
+      </header>
+      <div class="panels" id="panels"></div>
+      <div class="countdown" id="countdown" aria-live="assertive"></div>
+    </main>
+
+    <!-- Risultati -->
+    <main id="results" class="screen results" hidden>
+      <h2 class="winner" id="winner"></h2>
+      <div class="result-cards" id="result-cards"></div>
+      <div class="result-actions">
+        <button type="button" id="rematch" class="fight">Rivincita</button>
+        <button type="button" id="change" class="secondary">Cambia personaggi</button>
+      </div>
+    </main>
+  </body>
+</html>

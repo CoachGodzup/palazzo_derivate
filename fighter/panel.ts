@@ -1,0 +1,368 @@
+import type { MathfieldElement } from "mathlive";
+import { PAD_ROWS, type PadKey } from "../game/keyboard";
+import type { PlayerState, Reveal } from "./battle";
+import { ABILITIES } from "./characters";
+import { BALANCE, comboMultiplier, type AttackLevel } from "./config";
+import { FAMILY_NAMES, type Exercise } from "./exercises";
+import { play } from "./sound";
+
+/**
+ * Pannello di un combattente: esercizio, risposta, combo, barra speciale,
+ * attacchi in arrivo. Mostra lo stato del motore; le azioni del giocatore
+ * escono come callback.
+ */
+
+export interface PanelActions {
+  submit(answer: string): void;
+  skip(): void;
+  special(): void;
+}
+
+const DIFFICULTY_NAMES = { easy: "Facile", medium: "Media", hard: "Difficile" } as const;
+const ATTACK_MARKS: Record<AttackLevel, string> = { medium: "!", hard: "!!", composite: "!!!" };
+const ATTACK_NAMES: Record<AttackLevel, string> = {
+  medium: "media",
+  hard: "difficile",
+  composite: "difficile composta",
+};
+
+function el<K extends keyof HTMLElementTagNameMap>(
+  tag: K,
+  className = "",
+  text = "",
+): HTMLElementTagNameMap[K] {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text) node.textContent = text;
+  return node;
+}
+
+function mathField(readOnly: boolean, label: string): MathfieldElement {
+  const field = document.createElement("math-field") as MathfieldElement;
+  if (readOnly) field.setAttribute("read-only", "");
+  field.setAttribute("aria-label", label);
+  field.mathVirtualKeyboardPolicy = "manual";
+  return field;
+}
+
+export function portrait(glyph: string, hue: number, side: 0 | 1): HTMLElement {
+  const box = el("div", `portrait side-${side}`);
+  box.style.setProperty("--hue", String(hue));
+  box.setAttribute("aria-hidden", "true");
+  box.append(el("span", "portrait-glyph", glyph));
+  return box;
+}
+
+export class Panel {
+  readonly root: HTMLElement;
+  private readonly formula: MathfieldElement;
+  private readonly answer: MathfieldElement;
+  private readonly tags: HTMLElement;
+  private readonly comboValue: HTMLElement;
+  private readonly comboMult: HTMLElement;
+  private readonly meterFill: HTMLElement;
+  private readonly meterLabel: HTMLElement;
+  private readonly incoming: HTMLElement;
+  private readonly revealBox: HTMLElement;
+  private readonly revealTitle: HTMLElement;
+  private readonly revealFormula: MathfieldElement;
+  private readonly feedback: HTMLElement;
+  private readonly solution: MathfieldElement;
+  private readonly specialButton: HTMLButtonElement;
+  private readonly buttons: HTMLButtonElement[] = [];
+  private readonly thinking: HTMLElement;
+  private readonly thinkingFill: HTMLElement;
+  private feedbackTimer = 0;
+  private enabled = false;
+
+  constructor(
+    private readonly state: PlayerState,
+    readonly isCpu: boolean,
+    label: string,
+    private readonly actions: PanelActions,
+  ) {
+    const { character, index } = state;
+    const ability = ABILITIES[character.ability];
+    const root = el("section", `panel side-${index}${isCpu ? " is-cpu" : ""}`);
+    root.dataset.glyph = character.glyph;
+    root.style.setProperty("--hue", String(character.hue));
+    root.setAttribute("aria-label", `${label}: ${character.name}`);
+    this.root = root;
+
+    // Testata: ritratto, nome, specializzazione, attacchi in arrivo.
+    const head = el("header", "panel-head");
+    const who = el("div", "who");
+    who.append(
+      el("p", "player-tag", label),
+      el("h2", "fighter-name", character.name),
+      el(
+        "p",
+        "fighter-spec",
+        `${character.favoredFamilies.map((f) => FAMILY_NAMES[f]).join(" · ")} +${Math.round(character.passiveBonus * 100)}%`,
+      ),
+    );
+    this.incoming = el("div", "incoming");
+    this.incoming.setAttribute("aria-live", "polite");
+    head.append(portrait(character.glyph, character.hue, index), who, this.incoming);
+
+    // Combo e barra speciale.
+    const gauges = el("div", "gauges");
+    const combo = el("div", "combo");
+    this.comboValue = el("strong", "combo-value", "0");
+    this.comboMult = el("span", "combo-mult", "");
+    combo.append(el("span", "combo-label", "Combo"), this.comboValue, this.comboMult);
+    const meter = el("div", "meter");
+    meter.setAttribute("role", "meter");
+    meter.setAttribute("aria-label", `Barra speciale: ${ability.name}`);
+    meter.setAttribute("aria-valuemin", "0");
+    meter.setAttribute("aria-valuemax", String(BALANCE.meter.max));
+    this.meterFill = el("span", "meter-fill");
+    this.meterLabel = el("span", "meter-label", ability.name);
+    meter.append(this.meterFill, this.meterLabel);
+    gauges.append(combo, meter);
+
+    // Esercizio.
+    const exercise = el("div", "exercise");
+    this.tags = el("p", "tags");
+    const formulaRow = el("div", "formula-row");
+    this.formula = mathField(true, "Funzione da derivare");
+    this.formula.className = "formula";
+    formulaRow.append(el("span", "ddx", "d/dx"), this.formula);
+    exercise.append(this.tags, formulaRow);
+
+    // Passaggio risolto dalla tecnica speciale.
+    this.revealBox = el("div", "reveal");
+    this.revealBox.hidden = true;
+    this.revealTitle = el("p", "reveal-title");
+    this.revealFormula = mathField(true, "Passaggio risolto");
+    this.revealFormula.className = "reveal-formula";
+    this.revealBox.append(this.revealTitle, this.revealFormula);
+
+    // Risposta.
+    const answerRow = el("div", "answer-row");
+    this.answer = mathField(isCpu, isCpu ? "Risposta della CPU" : `Derivata, ${label}`);
+    this.answer.className = "answer";
+    this.answer.placeholder = "?";
+    this.answer.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        this.trySubmit();
+      }
+    });
+    answerRow.append(el("span", "fprime", "f′(x) ="), this.answer);
+    answerRow.hidden = isCpu;
+
+    this.thinking = el("div", "thinking");
+    this.thinkingFill = el("span", "thinking-fill");
+    this.thinking.append(el("span", "thinking-label", "La CPU deriva…"), this.thinkingFill);
+    this.thinking.hidden = !isCpu;
+
+    const feedbackRow = el("div", "feedback-row");
+    this.feedback = el("p", "feedback");
+    this.feedback.setAttribute("aria-live", "polite");
+    this.solution = mathField(true, "Soluzione dell'esercizio passato");
+    this.solution.className = "solution";
+    this.solution.hidden = true;
+    feedbackRow.append(this.feedback, this.solution);
+
+    // Tastierino e azioni.
+    const pad = el("div", "pad");
+    pad.hidden = isCpu;
+    pad.append(...PAD_ROWS.flat().map((key) => this.padButton(key)));
+
+    const actionsRow = el("div", "actions");
+    this.specialButton = this.actionButton("special", "Speciale", () => this.actions.special());
+    const skip = this.actionButton("skip", "Passa", () => this.actions.skip());
+    const send = this.actionButton("send", "Invia ⏎", () => this.trySubmit());
+    actionsRow.append(this.specialButton, skip, send);
+    actionsRow.hidden = isCpu;
+
+    root.append(
+      head,
+      gauges,
+      exercise,
+      this.revealBox,
+      answerRow,
+      this.thinking,
+      feedbackRow,
+      pad,
+      actionsRow,
+    );
+  }
+
+  focus(): void {
+    if (!this.isCpu) this.answer.focus();
+  }
+
+  setEnabled(enabled: boolean): void {
+    this.enabled = enabled;
+    this.answer.disabled = !enabled && !this.isCpu;
+    for (const button of this.buttons) button.disabled = !enabled;
+    this.specialButton.disabled = !enabled || this.state.meter < BALANCE.meter.max;
+  }
+
+  showExercise(exercise: Exercise, attack: AttackLevel | null): void {
+    this.formula.setValue(exercise.latex);
+    this.answer.setValue("");
+    this.revealBox.hidden = true;
+    this.tags.replaceChildren(
+      el("span", "tag family", FAMILY_NAMES[exercise.primaryFamily]),
+      el("span", `tag diff-${exercise.difficulty}`, DIFFICULTY_NAMES[exercise.difficulty]),
+    );
+    if (this.state.character.favoredFamilies.includes(exercise.primaryFamily)) {
+      this.tags.append(el("span", "tag favored", "Bonus +15%"));
+    }
+    if (attack) this.tags.append(el("span", "tag attacked", "Attacco ricevuto"));
+    this.root.classList.toggle("is-attacked", attack !== null);
+    this.pulse(this.formula.parentElement!, "pop");
+  }
+
+  showReveal(reveal: Reveal, swapped: boolean): void {
+    this.revealTitle.textContent = `${reveal.ability.name}${swapped ? " — esercizio portato sul mio terreno" : ""}`;
+    this.revealFormula.setValue(`${reveal.step.label}\\;\\Rightarrow\\;${reveal.step.latex}`);
+    this.revealBox.hidden = false;
+    if (reveal.step.prefill && !this.isCpu) this.answer.setValue(reveal.step.prefill);
+    this.banner(reveal.ability.name.toUpperCase(), "special");
+    this.pulse(this.revealBox, "flash");
+  }
+
+  showPoints(points: number, multiplier: number, bonus: boolean): void {
+    const pop = el("span", "points-pop", `+${points}`);
+    if (multiplier > 1) pop.append(el("small", "", ` ×${multiplier.toLocaleString("it-IT")}`));
+    if (bonus) pop.append(el("small", "bonus", " bonus"));
+    this.root.append(pop);
+    window.setTimeout(() => pop.remove(), 1100);
+    this.pulse(this.comboValue.parentElement!, "pop");
+    if (!this.isCpu) this.message("Esatto!", "good");
+  }
+
+  showWrong(lostCombo: number): void {
+    this.message(
+      lostCombo > 1 ? `Non ancora — combo ×${lostCombo} persa` : "Non ancora: riprova",
+      "bad",
+    );
+    this.pulse(this.isCpu ? this.thinking : this.answer, "shake");
+  }
+
+  showSkip(previous: Exercise): void {
+    this.message("Passato. Era:", "neutral", previous.derivativeLatex);
+  }
+
+  /** La CPU non scrive: mostra la derivata dell'esercizio che ha appena risolto. */
+  showCpuAnswer(exercise: Exercise): void {
+    this.message("Risolto:", "good", exercise.derivativeLatex);
+  }
+
+  showSyntax(): void {
+    this.message("Formula incompleta: controlla parentesi e operatori", "neutral");
+  }
+
+  incomingAttack(level: AttackLevel): void {
+    this.banner(`ATTACCO! Prossimo esercizio ${ATTACK_NAMES[level]}`, "attack");
+    this.pulse(this.root, "hit");
+  }
+
+  blockedAttack(): void {
+    this.message("Coda piena: l'avversario ha già due attacchi in arrivo", "neutral");
+  }
+
+  specialReady(): void {
+    this.banner("SPECIAL READY", "ready");
+  }
+
+  /** Aggiorna i valori che cambiano a ogni fotogramma. */
+  render(cpuProgress: number): void {
+    const { combo, meter, incoming } = this.state;
+    this.comboValue.textContent = String(combo);
+    this.comboMult.textContent =
+      combo > 0 ? `×${comboMultiplier(combo).toLocaleString("it-IT")}` : "";
+    this.root.dataset.combo = String(Math.min(combo, 5));
+    this.meterFill.style.width = `${meter}%`;
+    const ready = meter >= BALANCE.meter.max;
+    this.meterFill.parentElement!.setAttribute("aria-valuenow", String(meter));
+    this.meterLabel.textContent = ready
+      ? `SPECIAL READY · ${ABILITIES[this.state.character.ability].name}`
+      : ABILITIES[this.state.character.ability].name;
+    this.root.classList.toggle("is-ready", ready && !this.state.reveal);
+    if (!this.isCpu) {
+      this.specialButton.disabled = !ready || this.state.reveal !== null || !this.enabled;
+    }
+    const pips = incoming.map(
+      (level) =>
+        `<span class="pip pip-${level}" title="Attacco ${ATTACK_NAMES[level]}">${ATTACK_MARKS[level]}</span>`,
+    );
+    const html = pips.length ? `<span class="incoming-label">In arrivo</span>${pips.join("")}` : "";
+    if (this.incoming.innerHTML !== html) this.incoming.innerHTML = html;
+    if (this.isCpu) this.thinkingFill.style.width = `${Math.round(cpuProgress * 100)}%`;
+  }
+
+  private trySubmit(): void {
+    if (this.answer.disabled || this.isCpu) return;
+    const value = this.answer.getValue("ascii-math").trim();
+    this.actions.submit(value);
+  }
+
+  private message(text: string, tone: "good" | "bad" | "neutral", latex?: string): void {
+    this.feedback.textContent = text;
+    this.feedback.dataset.tone = tone;
+    if (latex) this.solution.setValue(latex);
+    this.solution.hidden = !latex;
+    window.clearTimeout(this.feedbackTimer);
+    this.feedbackTimer = window.setTimeout(() => {
+      this.feedback.textContent = "";
+      this.solution.hidden = true;
+    }, 3500);
+  }
+
+  private banner(text: string, kind: "special" | "attack" | "ready"): void {
+    const banner = el("div", `banner banner-${kind}`, text);
+    this.root.append(banner);
+    window.setTimeout(() => banner.remove(), 1400);
+  }
+
+  private pulse(node: Element, name: string): void {
+    node.classList.remove(`fx-${name}`);
+    void (node as HTMLElement).offsetWidth;
+    node.classList.add(`fx-${name}`);
+  }
+
+  private actionButton(kind: string, text: string, run: () => void): HTMLButtonElement {
+    const button = el("button", `action action-${kind}`, text);
+    button.type = "button";
+    this.bindPress(button, run);
+    this.buttons.push(button);
+    return button;
+  }
+
+  /**
+   * I tasti reagiscono al `pointerdown` e non prendono il focus: su uno
+   * schermo multitouch (LIM, tablet) i due giocatori premono insieme, e la
+   * tastiera fisica resta al campo che la sta usando.
+   */
+  private bindPress(button: HTMLButtonElement, run: () => void): void {
+    button.addEventListener("pointerdown", (event) => {
+      event.preventDefault();
+      if (!button.disabled) run();
+    });
+    button.addEventListener("click", (event) => {
+      // Attivazione da tastiera (Invio o spazio sul pulsante).
+      if (event.detail === 0 && !button.disabled) run();
+    });
+  }
+
+  private padButton(key: PadKey): HTMLButtonElement {
+    const button = el("button", `pad-key is-${key.kind}`, key.label);
+    button.type = "button";
+    button.title = key.name;
+    button.tabIndex = -1;
+    if (key.label !== key.name) button.setAttribute("aria-label", key.name);
+    this.bindPress(button, () => {
+      if (this.answer.disabled) return;
+      if (key.command) this.answer.executeCommand(key.command);
+      else if (key.insert) this.answer.insert(key.insert, { selectionMode: "placeholder" });
+      play("click", 1, 0.25);
+    });
+    this.buttons.push(button);
+    return button;
+  }
+}

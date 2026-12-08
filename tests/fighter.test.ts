@@ -1,0 +1,216 @@
+import { describe, expect, it } from "vitest";
+import { Battle, type BattleEvent, type PlayerIndex } from "../fighter/battle";
+import { ABILITIES, CHARACTERS, characterById } from "../fighter/characters";
+import { checkDerivativeAnswer } from "../fighter/check";
+import { BALANCE, comboMultiplier } from "../fighter/config";
+import { CpuController } from "../fighter/cpu";
+import { Deck, FAMILIES, POOL, seededRandom, type Exercise } from "../fighter/exercises";
+
+const leibniz = characterById("leibniz");
+const quotient = characterById("quotient");
+
+function playing(seed = 1): Battle {
+  const battle = new Battle([leibniz, quotient], seed);
+  battle.advance(BALANCE.countdownMs);
+  expect(battle.status).toBe("playing");
+  return battle;
+}
+
+/** Mette all'avversario un esercizio fuori dalla sua famiglia, per isolare il bonus. */
+function setExercise(battle: Battle, side: PlayerIndex, exercise: Exercise): void {
+  battle.players[side].exercise = exercise;
+}
+
+const find = (predicate: (exercise: Exercise) => boolean): Exercise => {
+  const exercise = POOL.find(predicate);
+  if (!exercise) throw new Error("esercizio non trovato");
+  return exercise;
+};
+
+const easyChain = find((e) => e.primaryFamily === "chain" && e.difficulty === "easy");
+const easyProduct = find((e) => e.primaryFamily === "product" && e.difficulty === "easy");
+
+describe("Deriv Fighter: contenuti e verifica", () => {
+  it("la verifica del Palazzo accetta ogni derivata attesa e rifiuta i passaggi parziali", () => {
+    for (const exercise of POOL) {
+      expect(checkDerivativeAnswer(exercise.derivative, exercise), exercise.id).toBe("correct");
+      for (const step of Object.values(exercise.steps)) {
+        expect(checkDerivativeAnswer(step.ascii, exercise), exercise.id).toBe("incorrect");
+      }
+    }
+  });
+
+  it("accetta forme equivalenti e distingue la sintassi incompleta", () => {
+    const exercise = find((e) => e.id === "product_m1");
+    expect(checkDerivativeAnswer("2x ln(x) + x + 1/x", exercise)).toBe("correct");
+    expect(checkDerivativeAnswer("2x ln(x)", exercise)).toBe("incorrect");
+    expect(checkDerivativeAnswer("2x ln(", exercise)).toBe("syntax_error");
+  });
+
+  it("il mazzo alterna le famiglie in modo equilibrato, uguale per i due giocatori", () => {
+    const deck = new Deck(seededRandom(42));
+    const first = Array.from({ length: 10 }, (_, index) => deck.slot(index).family);
+    for (const family of FAMILIES) {
+      expect(first.slice(0, 5)).toContain(family);
+      expect(first.slice(5, 10)).toContain(family);
+    }
+  });
+
+  it("ogni tecnica speciale ha un passaggio diverso", () => {
+    const steps = new Set(Object.values(ABILITIES).map((ability) => ability.step));
+    expect(steps.size).toBe(CHARACTERS.length);
+  });
+});
+
+describe("Deriv Fighter: motore di battaglia", () => {
+  it("dura esattamente 60 secondi dopo il conto alla rovescia", () => {
+    const battle = playing();
+    battle.advance(59_999);
+    expect(battle.status).toBe("playing");
+    const events = battle.advance(1);
+    expect(battle.status).toBe("finished");
+    expect(battle.elapsed).toBe(60_000);
+    expect(events.some((event) => event.type === "finished")).toBe(true);
+  });
+
+  it("dopo la fine non accetta risposte", () => {
+    const battle = playing();
+    battle.advance(60_000);
+    expect(battle.answer(0, true)).toEqual([]);
+    expect(battle.players[0].score).toBe(0);
+  });
+
+  it("non accetta risposte durante il conto alla rovescia", () => {
+    const battle = new Battle([leibniz, quotient], 3);
+    expect(battle.answer(0, true)).toEqual([]);
+  });
+
+  it("risposta corretta: punti, combo e moltiplicatori previsti", () => {
+    const battle = playing();
+    const expected = [1, 1.25, 1.5, 1.75, 2, 2];
+    for (const multiplier of expected) {
+      setExercise(battle, 0, easyChain);
+      const before = battle.players[0].score;
+      battle.answer(0, true);
+      expect(battle.players[0].score - before).toBe(Math.round(100 * multiplier));
+    }
+    expect(battle.players[0].combo).toBe(6);
+    expect(comboMultiplier(9)).toBe(2);
+  });
+
+  it("risposta errata: nessuna sottrazione, combo azzerata, stesso esercizio", () => {
+    const battle = playing();
+    setExercise(battle, 0, easyChain);
+    battle.answer(0, true);
+    const { score, exercise } = battle.players[0];
+    battle.answer(0, false);
+    expect(battle.players[0].score).toBe(score);
+    expect(battle.players[0].combo).toBe(0);
+    expect(battle.players[0].exercise).toBe(exercise);
+    expect(battle.players[0].stats.wrong).toBe(1);
+  });
+
+  it("bonus passivo +15% sulla famiglia favorita", () => {
+    const battle = playing();
+    setExercise(battle, 0, easyProduct);
+    battle.answer(0, true);
+    expect(battle.players[0].score).toBe(115);
+  });
+
+  it("la barra si carica secondo i parametri e si ferma a 100", () => {
+    const battle = playing();
+    const gains: number[] = [];
+    for (let index = 0; index < 6; index += 1) {
+      setExercise(battle, 0, easyChain);
+      const before = battle.players[0].meter;
+      battle.answer(0, true);
+      gains.push(battle.players[0].meter - before);
+    }
+    expect(gains).toEqual([15, 15, 20, 20, 20, 10]);
+    expect(battle.players[0].meter).toBe(100);
+  });
+
+  it("le combo 3, 4 e 5 inviano attacchi; la coda si ferma a due", () => {
+    const battle = playing();
+    const attacks: BattleEvent[] = [];
+    for (let index = 0; index < 5; index += 1) {
+      setExercise(battle, 0, easyChain);
+      attacks.push(...battle.answer(0, true).filter((event) => event.type === "attack"));
+    }
+    expect(attacks.map((event) => event.type === "attack" && event.level)).toEqual([
+      "medium",
+      "hard",
+      "composite",
+    ]);
+    expect(attacks.map((event) => event.type === "attack" && event.blocked)).toEqual([
+      false,
+      false,
+      true,
+    ]);
+    expect(battle.players[1].incoming).toEqual(["medium", "hard"]);
+  });
+
+  it("l'attacco non cambia l'esercizio in corso: alza il successivo", () => {
+    const battle = playing();
+    const current = battle.players[1].exercise;
+    for (let index = 0; index < 4; index += 1) {
+      setExercise(battle, 0, easyChain);
+      battle.answer(0, true);
+    }
+    expect(battle.players[1].exercise).toBe(current);
+    battle.skip(1);
+    expect(battle.players[1].exerciseAttack).toBe("medium");
+    expect(["medium", "hard"]).toContain(battle.players[1].exercise.difficulty);
+    battle.skip(1);
+    expect(battle.players[1].exercise.difficulty).toBe("hard");
+    expect(battle.players[1].incoming).toEqual([]);
+  });
+
+  it("le quattro tecniche risolvono un passaggio e azzerano la barra", () => {
+    for (const character of CHARACTERS) {
+      const battle = new Battle([character, quotient], 9);
+      battle.advance(BALANCE.countdownMs);
+      const player = battle.players[0];
+      expect(battle.activateSpecial(0)).toEqual([]);
+      player.meter = 100;
+      const events = battle.activateSpecial(0);
+      const special = events.find((event) => event.type === "special");
+      expect(special, character.id).toBeDefined();
+      expect(player.meter).toBe(0);
+      expect(player.reveal?.ability.id).toBe(character.ability);
+      expect(player.exercise.steps[ABILITIES[character.ability].step]).toBe(player.reveal?.step);
+      // Il passaggio non è la soluzione: la risposta resta al giocatore.
+      expect(checkDerivativeAnswer(player.reveal!.step.ascii, player.exercise)).toBe("incorrect");
+    }
+  });
+
+  it("vince chi ha più punti; a parità è pareggio", () => {
+    const battle = playing();
+    expect(battle.winner()).toBeNull();
+    setExercise(battle, 1, easyChain);
+    battle.answer(1, true);
+    expect(battle.winner()).toBe(1);
+  });
+});
+
+describe("Deriv Fighter: CPU", () => {
+  it("gioca con lo stesso motore, risponde nei tempi del livello e non bara", () => {
+    const battle = new Battle([leibniz, quotient], 5);
+    const cpu = new CpuController(1, "difficile", seededRandom(11));
+    battle.advance(BALANCE.countdownMs);
+    let firstAnswer = -1;
+    for (let ms = 0; ms < BALANCE.durationMs; ms += 100) {
+      battle.advance(100);
+      const events = cpu.update(battle, 100);
+      if (firstAnswer < 0 && events.some((e) => e.type === "correct" || e.type === "wrong")) {
+        firstAnswer = ms;
+      }
+    }
+    const stats = battle.players[1].stats;
+    expect(battle.status).toBe("finished");
+    expect(firstAnswer).toBeGreaterThan(4_000 * 0.8 * 0.8 - 200);
+    expect(stats.correct + stats.wrong).toBeGreaterThan(5);
+    expect(battle.players[1].score).toBeGreaterThan(0);
+    expect(battle.players[0].score).toBe(0);
+  });
+});

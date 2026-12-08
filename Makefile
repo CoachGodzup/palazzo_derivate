@@ -6,7 +6,7 @@
 # Ogni comando ha un commento `##` sulla stessa riga: `make help` li legge da lì.
 
 .DEFAULT_GOAL := gioco
-.PHONY: help setup gioco statico stop test test-veloce lint format build anteprima deploy online
+.PHONY: help setup gioco statico fighter stop test test-veloce lint format build anteprima deploy online
 
 URL_LOCALE := http://localhost:5173/
 URL_ONLINE := https://coachgodzup.github.io/palazzo_derivate/
@@ -36,6 +36,9 @@ gioco: node_modules .venv ## Avvia gioco e backend SymPy e apre il browser (defa
 
 statico: node_modules ## Avvia solo il gioco, senza backend, come online
 	npx vite --open
+
+fighter: node_modules ## Avvia la demo di Deriv Fighter (picchiaduro delle derivate)
+	npm run fighter -- --open
 
 # Le parentesi quadre evitano che pkill trovi la shell che lo sta eseguendo.
 stop: ## Spegne gioco e backend

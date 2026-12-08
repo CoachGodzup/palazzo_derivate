@@ -9,6 +9,8 @@
     "dev:web": "vite --host 0.0.0.0",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 0.0.0.0",
+    "fighter": "vite --config vite.fighter.config.ts",
+    "build:fighter": "tsc --noEmit && vite build --config vite.fighter.config.ts",
     "test": "npm run test:api && npm run test:unit && npm run test:e2e",
     "test:local": "npm run test:api && npm run test:unit && npm run test:e2e:smoke",
     "test:api": "UV_PROJECT_ENVIRONMENT=.venv uv run --project server pytest server/tests",

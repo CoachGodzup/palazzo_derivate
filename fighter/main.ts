@@ -1,0 +1,290 @@
+// Lo stile va caricato prima di MathLive: dichiara i suoi font statici.
+import "./style.css";
+import "mathlive";
+import { Battle, type BattleEvent, type PlayerIndex } from "./battle";
+import { ABILITIES, CHARACTERS, characterById, type Character } from "./characters";
+import { checkDerivativeAnswer } from "./check";
+import { CpuController, type CpuLevel } from "./cpu";
+import { FAMILY_NAMES, seededRandom, type Exercise } from "./exercises";
+import { Panel, portrait } from "./panel";
+import { isMuted, play, setMuted } from "./sound";
+
+type Mode = "2p" | CpuLevel;
+
+const $ = <T extends HTMLElement = HTMLElement>(id: string): T => {
+  const node = document.getElementById(id);
+  if (!node) throw new Error(`Elemento mancante: #${id}`);
+  return node as T;
+};
+
+const params = new URLSearchParams(location.search);
+const choice: { mode: Mode; characters: [string, string] } = {
+  mode: "normale",
+  characters: ["leibniz", "quotient"],
+};
+
+let battle: Battle | null = null;
+let cpu: CpuController | null = null;
+let panels: [Panel, Panel] | null = null;
+let lastFrame = 0;
+let lastSecond = -1;
+let frame = 0;
+
+// --- Selezione ---------------------------------------------------------------
+
+function renderRosters(): void {
+  for (const side of [0, 1] as const) {
+    const cards = document.querySelector<HTMLElement>(`.cards[data-side="${side}"]`)!;
+    cards.replaceChildren(
+      ...CHARACTERS.map((character) => {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "card";
+        card.style.setProperty("--hue", String(character.hue));
+        card.setAttribute("aria-pressed", String(choice.characters[side] === character.id));
+        const ability = ABILITIES[character.ability];
+        const text = document.createElement("span");
+        text.className = "card-text";
+        text.innerHTML = `
+          <strong class="card-name">${character.name}</strong>
+          <span class="card-title">${character.title}</span>
+          <span class="card-line"><b>Favorite:</b> ${character.favoredFamilies.map((f) => FAMILY_NAMES[f]).join(", ")} (+15%)</span>
+          <span class="card-line"><b>${ability.name}:</b> ${ability.description}</span>
+          <span class="card-identity">${character.identity}</span>`;
+        card.append(portrait(character.glyph, character.hue, side), text);
+        card.addEventListener("click", () => {
+          choice.characters[side] = character.id;
+          play("click", 1, 0.3);
+          renderRosters();
+        });
+        return card;
+      }),
+    );
+  }
+  $("roster-1").textContent = choice.mode === "2p" ? "Giocatore 2" : `CPU ${choice.mode}`;
+}
+
+function setupSelect(): void {
+  for (const button of document.querySelectorAll<HTMLButtonElement>(".mode")) {
+    button.addEventListener("click", () => {
+      choice.mode = button.dataset.mode as Mode;
+      for (const other of document.querySelectorAll(".mode")) {
+        other.setAttribute("aria-pressed", String(other === button));
+      }
+      renderRosters();
+    });
+  }
+  const mute = $<HTMLButtonElement>("mute");
+  const syncMute = (): void => {
+    mute.textContent = isMuted() ? "Audio: spento" : "Audio: acceso";
+    mute.setAttribute("aria-pressed", String(isMuted()));
+  };
+  mute.addEventListener("click", () => {
+    setMuted(!isMuted());
+    syncMute();
+  });
+  syncMute();
+  $("fight").addEventListener("click", startBattle);
+  $("rematch").addEventListener("click", startBattle);
+  $("change").addEventListener("click", () => show("select"));
+  renderRosters();
+}
+
+function show(screen: "select" | "arena" | "results"): void {
+  for (const id of ["select", "arena", "results"]) $(id).hidden = id !== screen;
+}
+
+// --- Partita -----------------------------------------------------------------
+
+function label(side: PlayerIndex): string {
+  if (side === 0) return "G1";
+  return choice.mode === "2p" ? "G2" : "CPU";
+}
+
+function startBattle(): void {
+  const characters: [Character, Character] = [
+    characterById(choice.characters[0]),
+    characterById(choice.characters[1]),
+  ];
+  const seed = Number(params.get("seme")) || Date.now();
+  battle = new Battle(characters, seed);
+  cpu = choice.mode === "2p" ? null : new CpuController(1, choice.mode, seededRandom(seed + 7));
+  const current = battle;
+  panels = [0, 1].map(
+    (side) =>
+      new Panel(current.players[side], side === 1 && cpu !== null, label(side as PlayerIndex), {
+        submit: (answer) => submit(side as PlayerIndex, answer),
+        skip: () => dispatch(current.skip(side as PlayerIndex)),
+        special: () => dispatch(current.activateSpecial(side as PlayerIndex)),
+      }),
+  ) as [Panel, Panel];
+  $("panels").replaceChildren(...panels.map((panel) => panel.root));
+  for (const side of [0, 1] as const) {
+    $(`name-${side}`).textContent = `${label(side)} · ${characters[side].name}`;
+    shown[side] = current.players[side].exercise;
+    panels[side].showExercise(current.players[side].exercise, null);
+    panels[side].setEnabled(false);
+  }
+  $("arena").dataset.mode = choice.mode;
+  show("arena");
+  lastSecond = -1;
+  lastFrame = performance.now();
+  cancelAnimationFrame(frame);
+  frame = requestAnimationFrame(loop);
+  if (params.has("debug")) Object.assign(window, { derivFighter: { battle, cpu } });
+}
+
+function submit(side: PlayerIndex, answer: string): void {
+  if (!battle || battle.status !== "playing") return;
+  const status = checkDerivativeAnswer(answer, battle.players[side].exercise);
+  if (status === "syntax_error" || status === "unsupported_expression") {
+    // Una formula incompleta non è un errore di matematica: la combo resta.
+    panels?.[side].showSyntax();
+    return;
+  }
+  dispatch(battle.answer(side, status === "correct"));
+}
+
+/** Esercizio mostrato in ciascun pannello. */
+const shown: [Exercise | null, Exercise | null] = [null, null];
+
+function dispatch(events: BattleEvent[]): void {
+  if (!battle || !panels) return;
+  for (const event of events) {
+    switch (event.type) {
+      case "playing":
+        $("countdown").textContent = "FIGHT!";
+        $("countdown").classList.add("go");
+        window.setTimeout(() => {
+          $("countdown").textContent = "";
+          $("countdown").classList.remove("go");
+        }, 700);
+        for (const panel of panels) panel.setEnabled(true);
+        panels[0].focus();
+        break;
+      case "exercise":
+        panels[event.player].showExercise(event.exercise, event.attack);
+        shown[event.player] = event.exercise;
+        break;
+      case "correct":
+        // Gli eventi arrivano prima del cambio di esercizio: `shown` è ancora quello risolto.
+        if (panels[event.player].isCpu) panels[event.player].showCpuAnswer(shown[event.player]!);
+        panels[event.player].showPoints(event.points, event.multiplier, event.bonus);
+        play("correct", 1 + 0.07 * Math.min(event.combo - 1, 6));
+        break;
+      case "wrong":
+        panels[event.player].showWrong(event.lostCombo);
+        play("wrong", 1, 0.45);
+        break;
+      case "skip":
+        panels[event.player].showSkip(shown[event.player]!);
+        break;
+      case "attack": {
+        const target = event.from === 0 ? 1 : 0;
+        if (event.blocked) panels[event.from].blockedAttack();
+        else {
+          panels[target].incomingAttack(event.level);
+          play("attack", event.level === "medium" ? 1 : 0.85);
+        }
+        break;
+      }
+      case "special-ready":
+        panels[event.player].specialReady();
+        play("ready", 1, 0.5);
+        break;
+      case "special":
+        panels[event.player].showReveal(event.reveal, event.swapped);
+        play("special");
+        break;
+      case "finished":
+        finish(event.winner);
+        break;
+    }
+  }
+}
+
+function loop(now: number): void {
+  if (!battle || !panels) return;
+  const ms = now - lastFrame;
+  lastFrame = now;
+  const countdownBefore = battle.status === "countdown";
+  const events = battle.advance(ms);
+  if (cpu) events.push(...cpu.update(battle, ms));
+  dispatch(events);
+  renderHud(countdownBefore);
+  if (battle.status !== "finished") frame = requestAnimationFrame(loop);
+}
+
+function renderHud(counting: boolean): void {
+  if (!battle || !panels) return;
+  if (counting && battle.status === "countdown") {
+    const n = Math.ceil(battle.countdown / 1000);
+    const text = String(n);
+    if ($("countdown").textContent !== text) {
+      $("countdown").textContent = text;
+      play("click", 0.8, 0.5);
+    }
+  }
+  const seconds = Math.ceil(battle.remaining / 1000);
+  const timer = $("timer");
+  if (seconds !== lastSecond) {
+    lastSecond = seconds;
+    timer.textContent = String(seconds);
+    timer.classList.toggle("is-low", seconds <= 10);
+  }
+  for (const side of [0, 1] as const) {
+    $(`score-${side}`).textContent = battle.players[side].score.toLocaleString("it-IT");
+    panels[side].render(side === 1 && cpu ? cpu.progress : 0);
+  }
+}
+
+function finish(winner: PlayerIndex | null): void {
+  if (!battle || !panels) return;
+  for (const panel of panels) panel.setEnabled(false);
+  $("countdown").textContent = "TEMPO!";
+  $("countdown").classList.add("go");
+  play("end");
+  const done = battle;
+  window.setTimeout(() => {
+    $("countdown").textContent = "";
+    $("countdown").classList.remove("go");
+    showResults(done, winner);
+  }, 1400);
+}
+
+function showResults(done: Battle, winner: PlayerIndex | null): void {
+  $("winner").textContent =
+    winner === null
+      ? "Pareggio!"
+      : `Vince ${done.players[winner].character.name} (${label(winner)})`;
+  $("results").dataset.winner = winner === null ? "none" : String(winner);
+  $("result-cards").replaceChildren(
+    ...done.players.map((player) => {
+      const { stats } = player;
+      const answers = stats.correct + stats.wrong;
+      const card = document.createElement("section");
+      card.className = `result-card side-${player.index}${winner === player.index ? " is-winner" : ""}`;
+      card.style.setProperty("--hue", String(player.character.hue));
+      const rows: [string, string][] = [
+        ["Esercizi corretti", String(stats.correct)],
+        ["Errori", String(stats.wrong)],
+        ["Passati", String(stats.skipped)],
+        ["Combo massima", String(stats.maxCombo)],
+        ["Precisione", answers ? `${Math.round((100 * stats.correct) / answers)}%` : "—"],
+        ["Attacchi inviati", String(stats.attacksSent)],
+        ["Tecniche speciali", String(stats.specials)],
+      ];
+      card.innerHTML = `
+        <p class="result-label">${label(player.index)}</p>
+        <h3>${player.character.name}</h3>
+        <p class="result-score">${player.score.toLocaleString("it-IT")}<small> punti</small></p>
+        <dl>${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>`;
+      card.prepend(portrait(player.character.glyph, player.character.hue, player.index));
+      return card;
+    }),
+  );
+  show("results");
+  $<HTMLButtonElement>("rematch").focus();
+}
+
+setupSelect();

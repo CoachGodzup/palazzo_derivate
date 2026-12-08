@@ -1,5 +1,6 @@
 node_modules/
 dist/
+dist-fighter/
 coverage/
 playwright-report/
 test-results/
@@ -14,3 +15,4 @@ Il_Palazzo_delle_Derivate_GDD_v1.1.md
 transcript_architecture_requirements.md
 .playwright-mcp/
 docs/design/fonti/
+content/fighter.json
