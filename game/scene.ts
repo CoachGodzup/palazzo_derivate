@@ -36,7 +36,9 @@ export interface SceneDefinition {
 }
 
 const LANDSCAPE: Layout = {
-  focus: { x: 150, y: 70, width: 980, height: 590 },
+  // Comincia in alto, sopra i merli del portale (y ~ 0), che in proporzione
+  // aurea con l'arco svetta sul muro.
+  focus: { x: 150, y: -40, width: 980, height: 700 },
   places: {
     gate: { x: 640, y: 0, scale: 1 },
     sigil: { x: 300, y: 450, scale: 0.95 },
@@ -46,7 +48,7 @@ const LANDSCAPE: Layout = {
 };
 
 const PORTRAIT: Layout = {
-  focus: { x: 370, y: 60, width: 540, height: 760 },
+  focus: { x: 370, y: -40, width: 540, height: 860 },
   places: {
     gate: { x: 640, y: 0, scale: 1 },
     sigil: { x: 462, y: 705, scale: 0.7 },
@@ -185,8 +187,9 @@ function steppedMerlons(from: number, to: number, top: number, size = 1): string
  * Il minareto: torre quadrata con bifore a ferro di cavallo, merli a gradini
  * e in cima la cupoletta con tre sfere d'oro.
  */
-function minaret(x: number, top: number, bottom: number): string {
-  const windows = [top + 26]
+function minaret(x: number, top: number, bottom: number, wall: number): string {
+  // Una bifora ogni piano, finché il muro della corte non le copre.
+  const windows = range(top + 26, wall - 60, 110)
     .map(
       (y) =>
         horseshoe(x - 16, y + 44, 11, y + 16, "#5a2c20") +
@@ -283,6 +286,8 @@ function cypress(x: number, y: number, size: number): string {
   );
 }
 
+const PHI = (1 + Math.sqrt(5)) / 2;
+
 const range = (from: number, to: number, step: number): number[] =>
   Array.from({ length: Math.floor((to - from) / step) + 1 }, (_, i) => from + i * step);
 
@@ -295,17 +300,15 @@ const toward = (x: number, y: number): number =>
  * ben oltre l'area di gioco per coprire ogni proporzione.
  */
 function background(): string {
-  const WALL = 262;
-  // Il minareto sta in proporzione aurea con il portico: dal pavimento del
-  // portico (y = 470) alla cima della torre c'è φ volte l'altezza del muro
-  // degli archi, così la parte che spunta sopra il muro sta al muro come il
-  // muro sta all'intera torre.
-  const PHI = (1 + Math.sqrt(5)) / 2;
-  const TOWER_TOP = Math.round(470 - (470 - WALL) * PHI);
+  const WALL = 242;
+  // Il minareto sta in proporzione aurea con il portico: la parte che spunta
+  // sopra il muro è φ volte il muro degli archi (dal pavimento del portico,
+  // y = 470), e l'intera torre è φ² volte il muro.
+  const TOWER_TOP = Math.round(470 - (470 - WALL) * PHI * PHI);
   const arches = [
     -695, -540, -385, -230, -75, 80, 235, 390, 890, 1045, 1200, 1355, 1510, 1665, 1820,
   ]
-    .map((x) => cordobaArch(x, 470, 50, 384))
+    .map((x) => cordobaArch(x, 470, 50, 364))
     .join("");
   // Le acequie: canali d'acqua in mattoni che corrono verso la facciata.
   const channel = (x: number): string => {
@@ -333,8 +336,8 @@ function background(): string {
   return [
     sky("alba"),
     prayerHallRoofs(WALL - 4),
-    minaret(150, TOWER_TOP, 480),
-    minaret(1130, TOWER_TOP, 480),
+    minaret(150, TOWER_TOP, 480, WALL),
+    minaret(1130, TOWER_TOP, 480, WALL),
     `<rect x="-1300" y="${WALL}" width="3900" height="260" fill="${SANDSTONE}" ${stroke()}/>`,
     steppedMerlons(-1300, 2600, WALL),
     line(`M -1300 ${WALL + 22} L 2600 ${WALL + 22}`, BRICK, 6),
@@ -531,17 +534,42 @@ function gate(): string {
     shape("M -90 452 Q -40 400 6 446 Q 50 408 90 440 L 90 530 L -90 530 Z", LEAF_LIGHT, 4) +
     shape("M -30 530 Q -6 482 0 450 Q 12 486 40 530 Z", STONE, 4) +
     `</g>`;
-  // Fascia di archetti ciechi sopra l'alfiz, come nei portali della Mezquita.
-  const blindArches = [-96, -48, 0, 48, 96]
-    .map((x) => horseshoe(x, 180, 13, 164, "#a4562f") + voussoirs(x, 13, 164, 5, 7))
+  // Il portale sta in proporzione aurea con il suo arco: dal pavimento alla
+  // cima della ghiera (y = 192) c'è l'arco; dal pavimento ai merli, φ volte
+  // tanto. Sopra l'alfiz salgono due registri, come nei portali della Mezquita.
+  const top = Math.round(522 - (522 - 192) * PHI);
+  // Registro alto: fascia di archetti ciechi sotto i merli.
+  const blindArches =
+    `<rect x="-130" y="${top + 14}" width="260" height="38" fill="${SANDSTONE_SHADE}" ${stroke(4)}/>` +
+    [-96, -48, 0, 48, 96]
+      .map(
+        (x) => horseshoe(x, top + 48, 13, top + 32, "#a4562f") + voussoirs(x, 13, top + 32, 5, 7),
+      )
+      .join("");
+  // Registro medio: tre archi ciechi più grandi; in quello centrale una
+  // finestra a grata (celosía) da cui filtra la luce.
+  const middle = top + 66;
+  const lattice = range(-18, 18, 9)
+    .map((d) => line(`M ${d - 18} ${middle + 92} L ${d + 18} ${middle + 40}`, "#c98a4a", 3))
     .join("");
+  const register = [-82, 0, 82]
+    .map(
+      (x) =>
+        horseshoe(x, middle + 96, 26, middle + 50, x ? "#a4562f" : "#4a2219") +
+        voussoirs(x, 26, middle + 50, 10, 11),
+    )
+    .join("");
+  const window = `<g clip-path="url(#celosia)">${lattice}</g>`;
 
   return (
-    `<defs><clipPath id="doorway"><path d="${doorway}"/></clipPath></defs>` +
-    steppedMerlons(-150, 150, 132, 1.1) +
-    `<rect x="-154" y="132" width="308" height="390" fill="${SANDSTONE}" ${stroke(6)}/>` +
-    `<rect x="-130" y="146" width="260" height="38" fill="${SANDSTONE_SHADE}" ${stroke(4)}/>` +
+    `<defs><clipPath id="doorway"><path d="${doorway}"/></clipPath>` +
+    `<clipPath id="celosia"><rect x="-26" y="${middle + 20}" width="52" height="76"/></clipPath></defs>` +
+    steppedMerlons(-150, 150, top, 1.1) +
+    `<rect x="-154" y="${top}" width="308" height="${522 - top}" fill="${SANDSTONE}" ${stroke(6)}/>` +
+    `<rect x="-154" y="${top + 58}" width="308" height="8" fill="${BRICK}" ${stroke(3)}/>` +
     blindArches +
+    register +
+    window +
     // L'alfiz: la cornice rettangolare attorno all'arco.
     `<rect x="-128" y="188" width="256" height="334" fill="${CREAM}" ${stroke(4)}/>` +
     `<rect x="-118" y="198" width="236" height="324" fill="none" stroke="${BRICK}" stroke-width="5"/>` +

@@ -281,7 +281,7 @@ Il cielo è il modulo comune `game/rooms/sky.ts` (`sky(hour)`), così le ore res
 ### 9.2 Composizione della scena
 
 - **Tre piani**: cielo (dietro), sala (muro, colonne, archi, pavimento), meccanismi (davanti, sul pavimento). Cielo e sala stanno in `background()`, ogni meccanismo nel proprio livello.
-- **Coordinate condivise** con la torre: pavimento a `FLOOR = 522`, fasce di sfondo da `x = -1300` a `2600` per coprire gli schermi larghi, ripetizioni verso l'alto per quelli verticali. Inquadratura `focus` come la torre (orizzontale `150, 70, 980, 590`; verticale `370, 60, 540, 760`).
+- **Coordinate condivise** con la torre: pavimento a `FLOOR = 522`, fasce di sfondo da `x = -1300` a `2600` per coprire gli schermi larghi, ripetizioni verso l'alto per quelli verticali. Inquadratura `focus` come la torre (orizzontale `150, 70, 980, 590`; verticale `370, 60, 540, 760`). La corte parte più in alto (`y = -40`) perché il portale e i minareti, in proporzione aurea con gli archi, svettano sul muro.
 - **Uscita al centro** (`x = 640`, origine in alto, come `great` e `gate`), gli altri tre meccanismi davanti, a sinistra, in centro-basso e a destra; in verticale si stringono sotto l'uscita a scala 0,7.
 - **Stato spento**: lo dà il filtro comune `--theme-faded`; il disegno spento deve comunque raccontare cosa è fermo (acqua assente, forziere chiuso, astri immobili). **Acceso**: ciò che la derivata misura si mette in moto (acqua che scorre, monete che salgono, fumo, orbite che girano), con l'ingresso elastico `.bounce` e le scintille `when-on`.
 - **Stanza completata**: oltre al lampo comune, la sala ha un dettaglio che si accende solo a stanza completa (come le torce della torre), di solito nel cielo.
