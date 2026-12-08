@@ -17,6 +17,7 @@ Nessun backend: la verifica è locale. `?seme=123` rende la partita riproducibil
 - **Controllo.** `server/tests/test_fighter_content.py` ricontrolla con SymPy ogni derivata, la whitelist del parser e la regola didattica (nessun passaggio rivelato equivale alla derivata intera). `tests/fighter.test.ts` controlla che la verifica di prova accetti ogni derivata attesa.
 - **Verifica delle risposte.** `fighter/check.ts` (`checkDerivativeAnswer`) chiama `verifyDerivative` di `game/verify.ts`: equivalenza su punti campione, mai confronto di stringhe. Il passaggio alla verifica SymPy del backend richiederà un endpoint per esercizi che non stanno nella campagna e cambierà solo questo adapter.
 - **Input.** MathLive e `PAD_ROWS` di `game/keyboard.ts`; suoni Kenney già in `game/assets/audio/sfx`.
+- **Musica.** _The Shadow of the Caliph_ (gritz16, generato con Suno), in `fighter/assets/music/`, normalizzato a −18 LUFS e 128 kbps come il brano del prologo; crediti in `fighter/CREDITS.md`. Parte da capo con «Combatti!» (gesto dell'utente, richiesto dai browser), va in loop sotto gli effetti (volume 0,32) e sfuma allo scadere del tempo. Nella selezione due interruttori, salvati in `localStorage`: «Audio» spegne tutto, «Musica» solo il brano.
 - **Nessuna modifica al Palazzo**: nuovi file in `fighter/`, `vite.fighter.config.ts`, script npm e target `make fighter`.
 
 ## Architettura

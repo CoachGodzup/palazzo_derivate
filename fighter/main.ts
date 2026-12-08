@@ -7,7 +7,15 @@ import { checkDerivativeAnswer } from "./check";
 import { CpuController, type CpuLevel } from "./cpu";
 import { FAMILY_NAMES, seededRandom, type Exercise } from "./exercises";
 import { Panel, portrait } from "./panel";
-import { isMuted, play, setMuted } from "./sound";
+import {
+  isMusicMuted,
+  isMuted,
+  play,
+  setMusicMuted,
+  setMuted,
+  startMusic,
+  stopMusic,
+} from "./sound";
 
 type Mode = "2p" | CpuLevel;
 
@@ -79,11 +87,24 @@ function setupSelect(): void {
     mute.textContent = isMuted() ? "Audio: spento" : "Audio: acceso";
     mute.setAttribute("aria-pressed", String(isMuted()));
   };
+  const music = $<HTMLButtonElement>("music");
+  const syncMusic = (): void => {
+    const off = isMusicMuted();
+    music.textContent = off ? "Musica: spenta" : "Musica: accesa";
+    music.setAttribute("aria-pressed", String(off));
+    music.disabled = isMuted();
+  };
   mute.addEventListener("click", () => {
     setMuted(!isMuted());
     syncMute();
+    syncMusic();
+  });
+  music.addEventListener("click", () => {
+    setMusicMuted(!isMusicMuted());
+    syncMusic();
   });
   syncMute();
+  syncMusic();
   $("fight").addEventListener("click", startBattle);
   $("rematch").addEventListener("click", startBattle);
   $("change").addEventListener("click", () => show("select"));
@@ -102,6 +123,7 @@ function label(side: PlayerIndex): string {
 }
 
 function startBattle(): void {
+  startMusic();
   const characters: [Character, Character] = [
     characterById(choice.characters[0]),
     characterById(choice.characters[1]),
@@ -244,6 +266,7 @@ function finish(winner: PlayerIndex | null): void {
   $("countdown").textContent = "TEMPO!";
   $("countdown").classList.add("go");
   play("end");
+  stopMusic();
   const done = battle;
   window.setTimeout(() => {
     $("countdown").textContent = "";

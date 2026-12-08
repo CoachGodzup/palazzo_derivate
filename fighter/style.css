@@ -1224,3 +1224,12 @@ math-field::part(virtual-keyboard-toggle) {
   text-transform: none;
   letter-spacing: 0.02em;
 }
+
+.audio-toggles {
+  display: flex;
+  gap: 8px;
+}
+
+.mute:disabled {
+  opacity: 0.5;
+}
