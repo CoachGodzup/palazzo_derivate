@@ -125,7 +125,15 @@ export function showPrologue(onDone: () => void): void {
     },
     finalLabel: "Entra nel palazzo",
     credit: "Tavole di Edmund Dulac (1907) e di al-Jazari, Libro dei congegni meccanici (1315)",
-    onDone: (skipped) => (skipped ? onDone() : showArrival(onDone)),
+    // La musica del prologo continua nell'arrivo e sfuma quando si entra.
+    keepMusic: true,
+    onDone: (skipped, release) =>
+      skipped
+        ? onDone()
+        : showArrival(() => {
+            release();
+            onDone();
+          }),
   });
 }
 
