@@ -386,7 +386,9 @@ math-field:focus-visible {
   min-width: 360px;
   height: 100px;
   margin: 0;
-  padding: 0 30px 14px;
+  /* Il testo sta 6 pt più in basso del centro del riquadro: tanto quanto
+     serve perché cada al centro della parte rossa del drappo. */
+  padding: 6pt 30px calc(14px - 6pt);
   background: var(--theme-ribbon) center / 100% 100% no-repeat;
   color: var(--theme-cream);
   font-family: var(--theme-title-font);
