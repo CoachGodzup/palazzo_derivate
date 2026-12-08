@@ -118,13 +118,13 @@ Finché la sala non è illustrata usa la schermata semplice con i tipi `m1` … 
 
 ### 6 — Osservatorio celeste
 
-| Meccanismo                   | Funzione           | Regola                                 | Diff. | Da                       |
-| ---------------------------- | ------------------ | -------------------------------------- | ----- | ------------------------ |
-| `vault` La volta stellata    | x² sin x           | Prodotto e trigonometria               | 2     | osservatorio, planetario |
-| `orrery` Il planetario       | ln x / x           | Quoziente e logaritmi                  | 2     | bazar, essenza           |
-| `orbits` Il moto degli astri | eˣ cos x           | Prodotto, esponenziali e trigonometria | 2     | invariato                |
-| `telescope` Il cannocchiale  | e^(x² + 1) cos(3x) | Prodotto e catena                      | 3     | specchi, segreto         |
-| segreto                      | (eˣ + 1)/(eˣ − 1)  | Quoziente ed esponenziali              | 3     | bazar, composto          |
+| Meccanismo                     | Funzione           | Regola                                 | Diff. | Da                       |
+| ------------------------------ | ------------------ | -------------------------------------- | ----- | ------------------------ |
+| `astrolabe` L'astrolabio       | x² sin x           | Prodotto e trigonometria               | 2     | osservatorio, planetario |
+| `armillary` La sfera armillare | ln x / x           | Quoziente e logaritmi                  | 2     | bazar, essenza           |
+| `globe` Il globo celeste       | eˣ cos x           | Prodotto, esponenziali e trigonometria | 2     | invariato                |
+| `quadrant` Il quadrante        | e^(x² + 1) cos(3x) | Prodotto e catena                      | 3     | specchi, segreto         |
+| segreto                        | (eˣ + 1)/(eˣ − 1)  | Quoziente ed esponenziali              | 3     | bazar, composto          |
 
 ### 7 — Camera del Tempo (invariata)
 

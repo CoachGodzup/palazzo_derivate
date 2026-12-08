@@ -252,32 +252,29 @@ soffitto e spiraglio di luce con il suo raggio (`bazaar.ts`).
 Animazioni in `rooms/bazaar.css` (bolle, fuoco, gocce, giogo e piatti,
 pestello, ruota).
 
-### Osservatorio celeste — `assets/observatory/`
+### Osservatorio delle Stelle — `assets/observatory/`
 
-**Physics Assets**, **New Platformer Pack**, **Background Elements Redux**,
-**Particle Pack** e **Planets** di Kenney (https://www.kenney.nl), licenza
-**CC0 1.0**, scaricati da OpenGameArt. I cinque testi di licenza sono
-concatenati in `assets/observatory/LICENSE-Kenney.txt`. La sala usa anche asset
-già presenti: `assets/tower/arch/` (muro, maiolica, colonne, portale e ante),
-`assets/tower/kenney/` (pavimento e rete dell'astrolabio, `gear_brass.svg`),
-`assets/fountains/terrain_sand_horizontal_middle.svg` (cornici) e il cielo di
-`rooms/sky.ts` (`sun.png`, `glow.png`). Disegnati in codice, perché nessun pack
-li ha: l'anello graduato di astrolabio e oblò (cerchi con contorno e tacche), i
-dischi blu notte con le stelline, il fusto di planetario, oblò e cannocchiale, il
-cielo notturno dietro le ante del portale e le aperture ad arco nel muro
-(`observatory.ts`). Nessun pack ha una cupola né un telescopio: il cannocchiale
-è un composito di pezzi di ottone del Physics Assets.
+Direzione artistica in `docs/design/fonti/osservatorio-2026-12-08-direzione-artistica.md`.
+Due fonti:
 
-| File                                                   | Originale                                                        | Ritocco                                                           |
-| ------------------------------------------------------ | ---------------------------------------------------------------- | ----------------------------------------------------------------- |
-| `tube.png`, `band.png`, `lens_ring.png`                | Physics Assets, `PNG/Metal elements/elementMetal013/027/004.png` | grigi → ottone per luminanza, contorno `#3a2418` (tubo più scuro) |
-| `base_triangle.png`, `hub_ring.png`                    | Physics Assets, `elementMetal000/004.png`                        | come sopra                                                        |
-| `arm_long.png`, `arm_thin.png`                         | Physics Assets, `elementMetal013.png`, `elementMetal029.png`     | come sopra                                                        |
-| `counterweight.svg`, `star.svg`                        | New Platformer Pack, `Vector/Tiles/weight.svg`, `star.svg`       | contorno; grigi → ottone (contrappeso)                            |
-| `planet03.png`, `planet05.png`, `planet08.png`         | Planets, `Planets/planet03/05/08.png`                            | contorno `#3a2418` di 5 px, ridotti a 160 px                      |
-| `moon_full.png`                                        | Background Elements Redux, `PNG/Retina/moonFull.png`             | nessuno                                                           |
-| `glint_star05.png`, `glint_star06.png`, `polestar.png` | Particle Pack, `star_05.png`, `star_06.png`, `magic_03.png`      | luminanza → trasparenza, tinta crema/oro                          |
-| `orbit_ring.png`, `trail_twirl.png`, `comet_head.png`  | Particle Pack, `circle_02.png`, `twirl_01.png`, `flare_01.png`   | luminanza → trasparenza, tinta azzurra/oro                        |
+- **Particle Pack** e **New Platformer Pack** di Kenney (https://www.kenney.nl), licenza
+  **CC0 1.0**, scaricati da OpenGameArt (testi in `assets/observatory/LICENSE-Kenney.txt`).
+- **Openclipart** (https://openclipart.org), pubblico dominio (`assets/observatory/LICENSE-OCAL.txt`):
+  la tessera, ricolorata da quella della galleria degli specchi.
+
+Asset già nel gioco: `assets/portale/` (portale e ante, raffreddati con un filtro),
+`assets/mirrors/lanterne_on.svg` (le lanterne) e il cielo di `rooms/sky.ts` (`notte-fonda`,
+`glow.png`). Disegnati in codice (`observatory.ts`), perché nessun pack li ha nello stile del
+gioco: gli archi acuti della loggia, le cupole turchesi, i merli, il pavimento con la linea del
+meridiano, l'astrolabio, la sfera armillare, il globo celeste e il quadrante murale. Disegnate a
+mano le quattro icone dei pulsanti (`icon_*.svg`), con gli stessi colori.
+
+| File                                                                              | Originale                                                                     | Ritocco                                                                                          |
+| --------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| `tessera.svg`                                                                     | Openclipart 223357 «tile pattern 2» (Lazur), via `assets/mirrors/tessera.svg` | argento-lilla → turchese `#2f9d9a`, argento chiaro → cobalto `#25407e`, crema → avorio `#e9dfc4` |
+| `star.svg`                                                                        | New Platformer Pack, `Vector/Tiles/star.svg`                                  | contorno                                                                                         |
+| `glint_star05.png`, `glint_star06.png`, `polestar.png`                            | Particle Pack, `star_05.png`, `star_06.png`, `magic_03.png`                   | luminanza → trasparenza, tinta crema/oro                                                         |
+| `icon_astrolabe.svg`, `icon_armillary.svg`, `icon_globe.svg`, `icon_quadrant.svg` | disegnate per il gioco                                                        | —                                                                                                |
 
 ### Galleria degli specchi — `assets/mirrors/`
 
