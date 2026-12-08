@@ -28,9 +28,10 @@
  *   specchio solido e opaco con poche righe di riflesso (ci si cammina sopra),
  *   accesa si scioglie, scorre, riflette il cielo e le ante si aprono.
  *
- * Il portale, le ante, le colonne, il muro e il cielo della porta sono immagini
- * già usate dalla torre; l'acqua è fatta di tessere Kenney (CC0). Si disegnano
- * in codice (raccordi: nessun pack li ha) il lastricato e lo zellige, le vasche
+ * Il portale e le ante sono quelli comuni a tutte le sale (`assets/portale/`),
+ * il muro basso e il cielo della porta immagini già usate dalla torre; l'acqua è
+ * fatta di tessere Kenney (CC0). Si disegnano in codice (raccordi: nessun pack li
+ * ha) il portico, i cipressi e le montagne, il lastricato e lo zellige, le vasche
  * di marmo, la lastra, le condotte e i volantini, la noria e l'acquedotto, i
  * vasi e le giare, la canaletta. Il tratto d'acqua della canaletta segue
  * l'inquadratura con `data-layout`, come il gradino della torre. Niente stelline
