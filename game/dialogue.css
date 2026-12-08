@@ -28,6 +28,7 @@
 
 .dialogue-text {
   margin: 0;
+  font-family: var(--theme-story-font);
   font-size: clamp(1.15rem, 2.6vw, 1.6rem);
   line-height: 1.5;
   text-wrap: pretty;
@@ -94,7 +95,7 @@
 }
 
 .dialogue-scene .dialogue-text {
-  font-size: clamp(16px, 2.2vw, 19px);
+  font-size: clamp(17px, 2.4vw, 21px);
   line-height: 1.4;
 }
 
@@ -114,7 +115,7 @@
 
 .dialogue-scene .dialogue-line[data-who="voce"] .dialogue-text {
   color: #6e4f12;
-  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-family: var(--theme-story-font);
   font-style: italic;
 }
 

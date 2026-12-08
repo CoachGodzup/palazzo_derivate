@@ -4,7 +4,7 @@
   --book-gold: #d9b56a;
   --book-night: #120c1a;
   --book-paper: #f3e6c8;
-  --book-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --book-serif: var(--theme-story-font, Georgia, serif);
 
   position: fixed;
   inset: 0;
@@ -82,8 +82,9 @@
 
 .book-cover h2 {
   margin: 0;
-  font-size: clamp(2rem, 6vw, 3.6rem);
-  font-weight: 600;
+  font-family: var(--theme-title-font, Georgia, serif);
+  font-size: clamp(2.2rem, 6.5vw, 4.2rem);
+  font-weight: 400;
   line-height: 1.1;
   text-shadow: 0 2px 18px rgb(0 0 0 / 70%);
 }
@@ -195,10 +196,11 @@
 
 /* --- Comandi --- */
 
+/* Tre colonne: i puntini a sinistra, «Avanti» al centro esatto, musica e «Salta» a destra. */
 .book-controls {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: center;
   gap: 1rem;
   font-family: var(--theme-font);
 }
@@ -206,7 +208,8 @@
 .book-dots {
   display: flex;
   gap: 8px;
-  margin: 0 auto 0 0;
+  justify-self: start;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
@@ -256,8 +259,15 @@
   outline-offset: 3px;
 }
 
-.book-music {
-  margin-left: auto;
+.book-side {
+  display: flex;
+  gap: 0.6rem;
+  justify-self: end;
+}
+
+/* Nei dialoghi «Salta» sta da solo nella terza colonna. */
+.book-controls > .book-skip {
+  justify-self: end;
 }
 
 .book-music[aria-pressed="false"] {
@@ -307,9 +317,9 @@
   }
 }
 
-/* Il passaggio ha una sola tavola: niente puntini. */
+/* Il passaggio ha una sola tavola: niente puntini (la colonna resta, per tenere «Prosegui» al centro). */
 .book.is-passage .book-dots {
-  display: none;
+  visibility: hidden;
 }
 
 .book-next,
@@ -319,7 +329,18 @@
 }
 
 @media (max-width: 420px) {
+  /* Non c'è spazio per tre colonne uguali: si centra il gruppo dei bottoni. */
   .book-controls {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  .book-dots {
+    display: none;
+  }
+
+  .book-side {
     gap: 0.5rem;
   }
 

@@ -8,7 +8,8 @@
  *
  * La musica è il brano «Suspended time»: parte dopo un gesto del giocatore,
  * da un punto diverso per ogni racconto, e rispetta le scelte del taccuino.
- * Ambiente e musica della stanza tacciono finché il libro è aperto.
+ * Ambiente e musica della stanza tacciono finché il libro è aperto; con
+ * `keepMusic` il brano accompagna anche la scena che segue (il prologo, l'arrivo).
  */
 import "./book.css";
 import { gameAudio } from "./audio";
@@ -46,8 +47,16 @@ export interface TaleOptions {
   credit?: string;
   /** Variante di stile (`is-passage`, `is-finale`). */
   variant?: string;
-  /** `skipped` è vero se il giocatore ha chiuso con «Salta» o Esc. */
-  onDone: (skipped: boolean) => void;
+  /**
+   * Se vero, finito il libro la musica continua (non se lo si salta): chi
+   * prosegue il racconto la sfuma con `release` quando ha finito.
+   */
+  keepMusic?: boolean;
+  /**
+   * `skipped` è vero se il giocatore ha chiuso con «Salta» o Esc; `release`
+   * sfuma la musica rimasta accesa con `keepMusic` e restituisce la stanza.
+   */
+  onDone: (skipped: boolean, release: () => void) => void;
 }
 
 const MUSIC_VOLUME = 0.5;
@@ -106,8 +115,10 @@ export function showTale(options: TaleOptions): void {
     <nav class="book-controls">
       <ol class="book-dots" aria-hidden="true">${plates.map(() => "<li></li>").join("")}</ol>
       <button class="book-next" type="button"></button>
-      <button class="book-music" type="button" aria-pressed="true"></button>
-      <button class="book-skip" type="button">Salta</button>
+      <div class="book-side">
+        <button class="book-music" type="button" aria-pressed="true"></button>
+        <button class="book-skip" type="button">Salta</button>
+      </div>
     </nav>
     <p class="book-credit">${escapeHtml(options.credit ?? "Tavole di Edmund Dulac (1907)")} · Musica: <i>Suspended time</i></p>`;
   document.body.append(dialog);
@@ -185,12 +196,26 @@ export function showTale(options: TaleOptions): void {
     if (finished) return;
     finished = true;
     dialog.classList.add("is-leaving");
-    if (!music.paused) await fade(music, 0, FADE_OUT_MS);
-    music.pause();
+    const stop = async (): Promise<void> => {
+      if (!music.paused) await fade(music, 0, FADE_OUT_MS);
+      music.pause();
+    };
+    if (options.keepMusic && !skipped) {
+      // La musica accompagna anche la scena che segue; la stanza resta muta.
+      await new Promise((resolve) => setTimeout(resolve, FADE_OUT_MS));
+      dialog.close();
+      dialog.remove();
+      options.onDone(false, () => {
+        gameAudio.hold(false);
+        void stop();
+      });
+      return;
+    }
+    await stop();
     dialog.close();
     dialog.remove();
     gameAudio.hold(false);
-    options.onDone(skipped);
+    options.onDone(skipped, () => {});
   };
 
   next.addEventListener("click", () => {

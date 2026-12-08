@@ -215,7 +215,12 @@ Stato: **implementato in demo-3** per i temi «fiaba solare» (corte) e «offici
 - **Un tema per stanza**: il campo `theme` di ogni stanza in `demo-3/rooms.json` diventa l'attributo `data-theme` dell'elemento `html` e seleziona le variabili di `demo-3/theme.css`. Esistono «fiaba solare» e «officina»; «notte magica» è prevista per stanze future.
 - **Fiaba solare** (default): cortile arabo-moresco di giorno, cielo turchese, sabbia, terracotta, maiolica blu e ottone.
 - **Disegno**: contorni scuri spessi (`#3a2418`), colori pieni, forme tonde ed esagerate, animazioni elastiche.
-- **Interfaccia da gioco**: scena a tutto schermo, punteggio con stelle, titolo su nastro, pulsanti illustrati e dialoghi su pergamena; font Fredoka.
+- **Interfaccia da gioco**: scena a tutto schermo, punteggio con stelle, titolo su nastro, pulsanti illustrati e dialoghi su pergamena.
+- **Tipografia** (dall'8 dicembre 2026, al posto di Fredoka; font locali in `game/assets/fonts`, variabili in `game/theme.css`):
+  - `--theme-font`, **Atkinson Hyperlegible Next**: bottoni, etichette, consegne e tutta l'interfaccia;
+  - `--theme-title-font`, **IM FELL English**: titoli (nastro della stanza, titoli dei pannelli, copertina del libro), solo in peso 400, senza grassetto;
+  - `--theme-story-font`, **IM FELL DW Pica**: racconto di Sherazade e battute dei personaggi;
+  - `--theme-math-font`, **KaTeX** (gli stessi font del campo di risposta di MathLive): formule scritte fuori dal campo, come i prefissi `f(x) =` e `f′(x) =`, i tasti degli operatori e il rapporto incrementale della tangente. Lettere in corsivo matematico, cifre e segni in tondo; dopo una `f` corsiva seguita da parentesi va lo spazio di correzione (`.math-f`), e l'apice ′ va in esponente (`.math-prime`).
 - **Colori**: quelli dell'interfaccia stanno in `theme.css`; quelli dell'illustrazione in `scene.ts` (corte) o negli sprite (torre).
 - **Immagini prima del disegno**: dalla seconda stanza in poi scene e meccanismi compongono asset pronti; si disegna in SVG solo se non esiste un asset adatto. L'SVG resta il contenitore che posiziona le immagini nei livelli.
 - **Oggetti**: sprite 2D di Kenney (New Platformer Pack), con contorno scuro riportato al colore `#3a2418`.

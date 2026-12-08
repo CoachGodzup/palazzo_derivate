@@ -23,9 +23,19 @@ licenza in `assets/ui/LICENSE-Kenney.txt`.
 
 ## Font — `assets/fonts/`
 
-**Fredoka**, © The Fredoka Project Authors, **SIL Open Font License 1.1**
-(`assets/fonts/OFL.txt`). File `fredoka-500.woff2` e `fredoka-700.woff2`, subset
-latino, dal pacchetto `@fontsource/fredoka` (https://fontsource.org/fonts/fredoka).
+**Atkinson Hyperlegible Next** (interfaccia), © The Atkinson Hyperlegible Next
+Project Authors, **SIL Open Font License 1.1** (`assets/fonts/OFL-atkinson-next.txt`).
+File `atkinson-next-*.woff2`, subset latino, dal pacchetto
+`@fontsource/atkinson-hyperlegible-next`.
+
+**IM FELL English** (titoli) e **IM FELL DW Pica** (racconto), © 2010 Igino
+Marini, **SIL Open Font License 1.1** (`assets/fonts/OFL-im-fell.txt`). File
+`im-fell-*.woff2`, subset latino, dai pacchetti `@fontsource/im-fell-english` e
+`@fontsource/im-fell-dw-pica`.
+
+**KaTeX** (formule), © Khan Academy and other contributors, **licenza MIT**
+(`assets/fonts/LICENSE-katex.txt`). File `katex-*.woff2`, copiati dal pacchetto
+`mathlive`: sono gli stessi font del campo di risposta.
 
 ## Torre degli ingranaggi — sprite — `assets/tower/kenney/`
 

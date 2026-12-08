@@ -158,7 +158,7 @@ export function showTangentLesson(onDone: () => void): void {
     const ratio = (f(x0 + h) - f(x0)) / h;
     q(".tangent-h").textContent = `h = ${fmt(h)}`;
     q("#tangent-ratio").innerHTML =
-      `<span class="tangent-formula">(f(${x0} + h) − f(${x0})) / h</span> = <strong>${fmt(ratio)}</strong>`;
+      `<span class="tangent-formula">(<span class="math-f">f</span>(${x0} + h) − <span class="math-f">f</span>(${x0})) / h</span> = <strong>${fmt(ratio)}</strong>`;
     // Con Q vicinissimo il taccuino annota la pendenza in P, arrotondata.
     if (h <= 0.001) {
       const cell = q<HTMLTableCellElement>(`td[data-x="${x0}"]`);

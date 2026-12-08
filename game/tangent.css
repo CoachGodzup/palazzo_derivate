@@ -11,7 +11,8 @@
 
 .tangent-speech blockquote {
   margin: 0;
-  font-size: 15px;
+  font-family: var(--theme-story-font);
+  font-size: 17px;
   line-height: 1.4;
 }
 
@@ -144,8 +145,8 @@
 }
 
 .tangent-formula {
-  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-  font-style: italic;
+  font-family: var(--theme-math-font);
+  font-size: 1.2em;
 }
 
 .tangent-notes {
