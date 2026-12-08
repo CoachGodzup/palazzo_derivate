@@ -1,18 +1,97 @@
 /*
- * Il palazzo degli specchi: riflessi che compaiono, schegge che risalgono,
- * riflessi gemelli che oscillano insieme, echi che si annidano. Solo `transform` e
- * `opacity`; tutto fermo con `prefers-reduced-motion`. Le classi hanno il
- * prefisso `mi-` e agiscono solo dentro un livello acceso.
+ * Il salone degli specchi: specchi di fondo che si raddrizzano a cascata, fasci
+ * di luce che tremolano, ante del paravento che si aprono, schegge che
+ * risalgono, due riflessi che oscillano insieme, echi che si annidano. Solo
+ * `transform` e `opacity`; tutto fermo con `prefers-reduced-motion`. Le classi
+ * hanno il prefisso `mi-`.
  */
 
-/* Le lastre del paravento rimbalzano dal piede. */
-.mi-pane,
-.mi-mirror {
+/* --- Sala completata: gli specchi di fondo si raddrizzano e brillano ------- */
+
+.mi-straight {
   transform-box: fill-box;
   transform-origin: 50% 100%;
 }
 
-/* La sole riflesso compare dopo il rimbalzo della sua lastra (--d). */
+.room-stage.is-complete .layer-background .mi-straight {
+  animation: mi-straighten 1.1s cubic-bezier(0.3, 1.5, 0.5, 1) var(--d, 0s) backwards;
+}
+
+@keyframes mi-straighten {
+  from {
+    transform: rotate(var(--r, 5deg));
+    opacity: 0.2;
+  }
+  to {
+    transform: rotate(0);
+    opacity: 1;
+  }
+}
+
+.mi-glint {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+
+.room-stage.is-complete .layer-background .mi-glint {
+  animation: twinkle 2.2s ease-in-out var(--d, 0s) infinite;
+}
+
+/* Le lanterne accese tremano appena, come la fiamma. */
+.room-stage.is-complete .layer-background .mi-flicker {
+  animation: mi-flicker 2.6s ease-in-out infinite;
+}
+
+@keyframes mi-flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.82;
+  }
+}
+
+/* --- Fasci di luce: dal meccanismo al sigillo -------------------------------- */
+
+[data-layout="portrait"] .mi-bl,
+[data-layout="landscape"] .mi-bp {
+  display: none;
+}
+
+.layer.is-on .mi-beam {
+  animation:
+    mi-beam-in 0.9s ease-out var(--d, 0s) backwards,
+    mi-beam 2.4s ease-in-out calc(var(--d, 0s) + 1s) infinite;
+}
+
+@keyframes mi-beam-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes mi-beam {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.72;
+  }
+}
+
+.mi-ray {
+  transform-box: fill-box;
+}
+
+/* --- Paravento: le ante rimbalzano dal piede; il sole compare di anta in anta -- */
+
+.mi-pane {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
 .layer[data-kind="facets"] .mi-sun {
   opacity: 0;
 }
@@ -34,58 +113,25 @@
   }
 }
 
-/* Il lampo di luce attraversa le facce, poi una lunga pausa. */
-.layer.is-on .mi-streak {
-  animation: mi-streak 4.5s ease-in-out 1.6s infinite;
-  transform-box: fill-box;
-}
+/* --- Specchio ovale: l'ovale ruota verso il raggio ------------------------- */
 
-@keyframes mi-streak {
-  0% {
-    transform: translateX(-190px);
-    opacity: 0;
-  }
-  8% {
-    opacity: 0.85;
-  }
-  30% {
-    transform: translateX(190px);
-    opacity: 0;
-  }
-  100% {
-    transform: translateX(190px);
-    opacity: 0;
-  }
-}
-
-/* Lo specchio infranto: la sole intero e la lastra intera sfumano sopra le crepe. */
-.layer[data-kind="shattered"] .mi-sun-full,
-.layer[data-kind="shattered"] .mi-glass-whole,
-.layer[data-kind="shattered"] .mi-glint {
-  opacity: 0;
-}
-
-.layer[data-kind="shattered"] .mi-sun-full,
-.layer[data-kind="shattered"] .mi-glass-whole,
-.layer[data-kind="shattered"] .mi-glass-cracked,
-.layer[data-kind="shattered"] .mi-glint {
-  transition: opacity 0.9s ease 1.1s;
-}
-
-.layer.is-on[data-kind="shattered"] .mi-sun-full,
-.layer.is-on[data-kind="shattered"] .mi-glass-whole {
-  opacity: 1;
-}
-
-.layer.is-on[data-kind="shattered"] .mi-glass-cracked {
-  opacity: 0;
-}
-
-.layer.is-on[data-kind="shattered"] .mi-glint {
-  opacity: 1;
-  animation: twinkle 1.8s ease-in-out 2s infinite;
+.mi-oval {
   transform-box: fill-box;
   transform-origin: 50% 50%;
+}
+
+.layer.is-on .mi-oval {
+  animation: mi-swivel 1.3s cubic-bezier(0.3, 1.5, 0.5, 1) 0.9s forwards;
+}
+
+@keyframes mi-swivel {
+  to {
+    transform: scaleX(0.74) rotate(-9deg);
+  }
+}
+
+.layer.is-on .mi-glint {
+  animation: twinkle 1.8s ease-in-out 2s infinite;
 }
 
 /* Le schegge risalgono verso la lastra, ruotano e svaniscono. */
@@ -112,7 +158,8 @@
   }
 }
 
-/* I due riflessi oscillano insieme, a tempo, e la catenella pulsa. */
+/* --- Dittico: i due riflessi oscillano insieme, a tempo; la catena pulsa ----- */
+
 .mi-sway,
 .mi-link {
   transform-box: fill-box;
@@ -147,9 +194,10 @@
   }
 }
 
-/* Gli echi: ogni cornice compare dopo la precedente, dalla più grande. */
+/* --- Echi: ogni cornice compare dopo la precedente, dalla più grande --------- */
+
 .mi-echo,
-.mi-eco-ring {
+.mi-seal-glow {
   transform-box: fill-box;
   transform-origin: 50% 50%;
 }
@@ -165,33 +213,18 @@
   }
 }
 
-.layer.is-on .mi-eco-ring {
-  animation: mi-eco-ring 3.6s ease-out var(--d, 0s) infinite;
-}
-
-@keyframes mi-eco-ring {
-  0% {
-    transform: scale(0.1);
-    opacity: 0;
-  }
-  15% {
-    opacity: 0.85;
-  }
-  100% {
-    transform: scale(1);
-    opacity: 0;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .layer.is-on .mi-streak,
+  .room-stage.is-complete .layer-background .mi-straight,
+  .room-stage.is-complete .layer-background .mi-glint,
+  .room-stage.is-complete .layer-background .mi-flicker,
+  .layer.is-on .mi-beam,
   .layer.is-on .mi-sway,
   .layer.is-on .mi-link,
   .layer.is-on .mi-echo,
-  .layer.is-on .mi-eco-ring,
+  .layer.is-on .mi-glint,
   .layer.is-on[data-kind="facets"] .mi-sun,
-  .layer.is-on[data-kind="shattered"] .mi-glint,
-  .layer.is-on .mi-shard {
+  .layer.is-on .mi-shard,
+  .layer.is-on .mi-oval {
     animation: none;
   }
 
@@ -199,16 +232,11 @@
     opacity: 1;
   }
 
-  .layer.is-on .mi-shard,
-  .layer.is-on .mi-streak,
-  .layer.is-on .mi-eco-ring {
+  .layer.is-on .mi-shard {
     opacity: 0;
   }
 
-  .layer[data-kind="shattered"] .mi-sun-full,
-  .layer[data-kind="shattered"] .mi-glass-whole,
-  .layer[data-kind="shattered"] .mi-glass-cracked,
-  .layer[data-kind="shattered"] .mi-glint {
-    transition: none;
+  .layer.is-on .mi-oval {
+    transform: scaleX(0.74) rotate(-9deg);
   }
 }
