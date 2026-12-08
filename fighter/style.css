@@ -500,7 +500,7 @@ kbd {
   background: #ff9f43;
 }
 
-.pip-composite {
+.pip-boss {
   background: #c026d3;
 }
 
@@ -1198,4 +1198,14 @@ math-field::part(virtual-keyboard-toggle) {
   min-width: 26px;
   padding: 0 5px;
   font-weight: 800;
+}
+
+/* Boss: una funzione composta, arrivata con un attacco da combo 5+. */
+.panel.is-boss .exercise {
+  border: 2px solid #c026d3;
+  box-shadow: 0 0 22px rgb(192 38 211 / 35%);
+}
+
+.tag.family:where(.panel.is-boss *) {
+  background: #c026d3;
 }

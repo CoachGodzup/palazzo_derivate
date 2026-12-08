@@ -4,7 +4,14 @@ import { ABILITIES, CHARACTERS, characterById } from "../fighter/characters";
 import { checkDerivativeAnswer } from "../fighter/check";
 import { BALANCE, comboMultiplier } from "../fighter/config";
 import { CpuController } from "../fighter/cpu";
-import { Deck, FAMILIES, POOL, seededRandom, type Exercise } from "../fighter/exercises";
+import {
+  BOSS_FAMILY,
+  Deck,
+  FAMILIES,
+  POOL,
+  seededRandom,
+  type Exercise,
+} from "../fighter/exercises";
 
 const leibniz = characterById("leibniz");
 const quotient = characterById("quotient");
@@ -27,7 +34,7 @@ const find = (predicate: (exercise: Exercise) => boolean): Exercise => {
   return exercise;
 };
 
-const easyChain = find((e) => e.primaryFamily === "chain" && e.difficulty === "easy");
+const easyPoly = find((e) => e.primaryFamily === "polynomial" && e.difficulty === "easy");
 const easyProduct = find((e) => e.primaryFamily === "product" && e.difficulty === "easy");
 
 describe("Deriv Fighter: contenuti e verifica", () => {
@@ -41,10 +48,10 @@ describe("Deriv Fighter: contenuti e verifica", () => {
   });
 
   it("accetta forme equivalenti e distingue la sintassi incompleta", () => {
-    const exercise = find((e) => e.id === "product_m1");
-    expect(checkDerivativeAnswer("2x ln(x) + x + 1/x", exercise)).toBe("correct");
-    expect(checkDerivativeAnswer("2x ln(x)", exercise)).toBe("incorrect");
-    expect(checkDerivativeAnswer("2x ln(", exercise)).toBe("syntax_error");
+    const exercise = find((e) => e.id === "product_m2");
+    expect(checkDerivativeAnswer("x^2(3ln(x)+1)", exercise)).toBe("correct");
+    expect(checkDerivativeAnswer("3x^2 ln(x)", exercise)).toBe("incorrect");
+    expect(checkDerivativeAnswer("3x^2 ln(", exercise)).toBe("syntax_error");
   });
 
   it("il mazzo alterna le famiglie in modo equilibrato, uguale per i due giocatori", () => {
@@ -57,8 +64,20 @@ describe("Deriv Fighter: contenuti e verifica", () => {
   });
 
   it("ogni tecnica speciale ha un passaggio diverso", () => {
-    const steps = new Set(Object.values(ABILITIES).map((ability) => ability.step));
+    const steps = new Set(Object.values(ABILITIES).map((ability) => ability.steps[0]));
     expect(steps.size).toBe(CHARACTERS.length);
+  });
+
+  it("le funzioni composte restano fuori dal gioco normale: solo boss", () => {
+    expect(FAMILIES).not.toContain(BOSS_FAMILY);
+    const deck = new Deck(seededRandom(8));
+    for (let index = 0; index < 200; index += 1) {
+      expect(deck.slot(index).family).not.toBe(BOSS_FAMILY);
+    }
+    for (const exercise of POOL.filter((e) => e.primaryFamily === BOSS_FAMILY)) {
+      expect(exercise.difficulty).toBe("hard");
+      expect(exercise.steps.inner).toBeDefined();
+    }
   });
 });
 
@@ -89,7 +108,7 @@ describe("Deriv Fighter: motore di battaglia", () => {
     const battle = playing();
     const expected = [1, 1.25, 1.5, 1.75, 2, 2];
     for (const multiplier of expected) {
-      setExercise(battle, 0, easyChain);
+      setExercise(battle, 0, easyPoly);
       const before = battle.players[0].score;
       battle.answer(0, true);
       expect(battle.players[0].score - before).toBe(Math.round(100 * multiplier));
@@ -100,7 +119,7 @@ describe("Deriv Fighter: motore di battaglia", () => {
 
   it("risposta errata: nessuna sottrazione, combo azzerata, stesso esercizio", () => {
     const battle = playing();
-    setExercise(battle, 0, easyChain);
+    setExercise(battle, 0, easyPoly);
     battle.answer(0, true);
     const { score, exercise } = battle.players[0];
     battle.answer(0, false);
@@ -121,7 +140,7 @@ describe("Deriv Fighter: motore di battaglia", () => {
     const battle = playing();
     const gains: number[] = [];
     for (let index = 0; index < 6; index += 1) {
-      setExercise(battle, 0, easyChain);
+      setExercise(battle, 0, easyPoly);
       const before = battle.players[0].meter;
       battle.answer(0, true);
       gains.push(battle.players[0].meter - before);
@@ -134,13 +153,13 @@ describe("Deriv Fighter: motore di battaglia", () => {
     const battle = playing();
     const attacks: BattleEvent[] = [];
     for (let index = 0; index < 5; index += 1) {
-      setExercise(battle, 0, easyChain);
+      setExercise(battle, 0, easyPoly);
       attacks.push(...battle.answer(0, true).filter((event) => event.type === "attack"));
     }
     expect(attacks.map((event) => event.type === "attack" && event.level)).toEqual([
       "medium",
       "hard",
-      "composite",
+      "boss",
     ]);
     expect(attacks.map((event) => event.type === "attack" && event.blocked)).toEqual([
       false,
@@ -154,7 +173,7 @@ describe("Deriv Fighter: motore di battaglia", () => {
     const battle = playing();
     const current = battle.players[1].exercise;
     for (let index = 0; index < 4; index += 1) {
-      setExercise(battle, 0, easyChain);
+      setExercise(battle, 0, easyPoly);
       battle.answer(0, true);
     }
     expect(battle.players[1].exercise).toBe(current);
@@ -178,7 +197,9 @@ describe("Deriv Fighter: motore di battaglia", () => {
       expect(special, character.id).toBeDefined();
       expect(player.meter).toBe(0);
       expect(player.reveal?.ability.id).toBe(character.ability);
-      expect(player.exercise.steps[ABILITIES[character.ability].step]).toBe(player.reveal?.step);
+      const steps = ABILITIES[character.ability].steps.map((key) => player.exercise.steps[key]);
+      expect(steps).toContain(player.reveal?.step);
+      expect(player.exercise.primaryFamily).not.toBe(BOSS_FAMILY);
       // Il passaggio non è la soluzione: la risposta resta al giocatore.
       expect(checkDerivativeAnswer(player.reveal!.step.ascii, player.exercise)).toBe("incorrect");
     }
@@ -187,9 +208,35 @@ describe("Deriv Fighter: motore di battaglia", () => {
   it("vince chi ha più punti; a parità è pareggio", () => {
     const battle = playing();
     expect(battle.winner()).toBeNull();
-    setExercise(battle, 1, easyChain);
+    setExercise(battle, 1, easyPoly);
     battle.answer(1, true);
     expect(battle.winner()).toBe(1);
+  });
+});
+
+describe("Deriv Fighter: boss", () => {
+  it("una combo 5 manda un boss: il prossimo esercizio è una funzione composta", () => {
+    const battle = playing(12);
+    battle.players[1].incoming.push("boss");
+    battle.skip(1);
+    expect(battle.players[1].exercise.primaryFamily).toBe(BOSS_FAMILY);
+    expect(battle.players[1].exerciseAttack).toBe("boss");
+  });
+
+  it("sul boss Catena rivela la derivata interna, Logaritmica la derivata esterna", () => {
+    const boss = find((e) => e.id === "chain_b3");
+    for (const [id, key] of [
+      ["catena", "inner"],
+      ["logaritmica", "logexp"],
+    ] as const) {
+      const battle = new Battle([characterById(id), quotient], 2);
+      battle.advance(BALANCE.countdownMs);
+      battle.players[0].exercise = boss;
+      battle.players[0].meter = 100;
+      const events = battle.activateSpecial(0);
+      expect(events.some((event) => event.type === "special" && !event.swapped)).toBe(true);
+      expect(battle.players[0].reveal?.step).toBe(boss.steps[key]);
+    }
   });
 });
 

@@ -1,5 +1,10 @@
 """Genera `content/fighter.json`, gli esercizi di Deriv Fighter.
 
+Regole semplici (decisione dell'8 dicembre 2026): polinomi con al massimo tre
+termini, prodotti di due fattori elementari, quozienti semplici, goniometriche
+e logaritmi/esponenziali «secchi». Le funzioni composte compaiono solo come
+boss, inviati dagli attacchi più forti.
+
 Le funzioni sono scritte qui a mano; derivate, LaTeX e passaggi delle tecniche
 speciali li calcola il motore del Palazzo (`server/app/symbolic.py`), così la
 matematica ha una sola fonte di verità. Il file generato va rigenerato dopo
@@ -14,7 +19,7 @@ from __future__ import annotations
 
 import json
 import sys
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from pathlib import Path
 
 import sympy as sp
@@ -34,13 +39,13 @@ class Spec:
     family: str
     difficulty: str
     expression: str
-    secondary: list[str] = field(default_factory=list)
     product: tuple[str, str] | None = None
     quotient: tuple[str, str] | None = None
-    # Funzione interna u della composizione (regola della catena).
+    # Parte goniometrica o log/esp dell'espressione, derivata dalla tecnica speciale.
+    trig: str | None = None
+    logexp: str | None = None
+    # Solo per i boss: funzione interna u della composizione.
     inner: str | None = None
-    # Blocco ln(u) o exp(u) contenuto nell'espressione.
-    block: str | None = None
 
 
 def ex(id: str, family: str, difficulty: str, expression: str, **kw: object) -> Spec:
@@ -48,17 +53,40 @@ def ex(id: str, family: str, difficulty: str, expression: str, **kw: object) -> 
 
 
 SPECS: list[Spec] = [
-    # --- Prodotti -------------------------------------------------------------
-    ex("product_e1", "product", "easy", "x^2*sin(x)", product=("x^2", "sin(x)")),
-    ex("product_e2", "product", "easy", "x*cos(x)", product=("x", "cos(x)")),
+    # --- Polinomi, al massimo tre termini ------------------------------------
+    ex("polynomial_e1", "polynomial", "easy", "x^2+3*x"),
+    ex("polynomial_e2", "polynomial", "easy", "4*x^3-x"),
+    ex("polynomial_e3", "polynomial", "easy", "x^2-5*x+2"),
+    ex("polynomial_m1", "polynomial", "medium", "2*x^3-5*x^2+x"),
+    ex("polynomial_m2", "polynomial", "medium", "x^4+3*x^2-6"),
+    ex("polynomial_m3", "polynomial", "medium", "5*x^3-2*x+4"),
+    ex("polynomial_h1", "polynomial", "hard", "3*x^5-4*x^3+2*x"),
+    ex("polynomial_h2", "polynomial", "hard", "2*x^7-x^4+9"),
+    ex("polynomial_h3", "polynomial", "hard", "6*x^5+x^4-3*x^2"),
+    # --- Prodotti di due fattori elementari ----------------------------------
+    ex(
+        "product_e1",
+        "product",
+        "easy",
+        "x*sin(x)",
+        product=("x", "sin(x)"),
+        trig="sin(x)",
+    ),
+    ex(
+        "product_e2",
+        "product",
+        "easy",
+        "x*exp(x)",
+        product=("x", "exp(x)"),
+        logexp="exp(x)",
+    ),
     ex(
         "product_e3",
         "product",
         "easy",
-        "x^3*exp(x)",
-        product=("x^3", "exp(x)"),
-        secondary=["exponential"],
-        block="exp(x)",
+        "x*cos(x)",
+        product=("x", "cos(x)"),
+        trig="cos(x)",
     ),
     ex(
         "product_e4",
@@ -66,299 +94,190 @@ SPECS: list[Spec] = [
         "easy",
         "x*ln(x)",
         product=("x", "ln(x)"),
-        secondary=["logarithm"],
-        block="ln(x)",
+        logexp="ln(x)",
     ),
     ex(
         "product_m1",
         "product",
         "medium",
-        "(x^2+1)*ln(x)",
-        product=("x^2+1", "ln(x)"),
-        secondary=["logarithm"],
-        block="ln(x)",
+        "x^2*cos(x)",
+        product=("x^2", "cos(x)"),
+        trig="cos(x)",
     ),
     ex(
-        "product_m2", "product", "medium", "(2*x+1)*sin(x)", product=("2*x+1", "sin(x)")
+        "product_m2",
+        "product",
+        "medium",
+        "x^3*ln(x)",
+        product=("x^3", "ln(x)"),
+        logexp="ln(x)",
     ),
     ex(
         "product_m3",
         "product",
         "medium",
-        "sqrt(x)*cos(x)",
-        product=("sqrt(x)", "cos(x)"),
-    ),
-    ex(
-        "product_m4",
-        "product",
-        "medium",
-        "(x^2-3*x)*exp(x)",
-        product=("x^2-3*x", "exp(x)"),
-        secondary=["exponential"],
-        block="exp(x)",
+        "x^2*exp(x)",
+        product=("x^2", "exp(x)"),
+        logexp="exp(x)",
     ),
     ex(
         "product_h1",
         "product",
         "hard",
-        "(x^2+1)*sin(2*x)",
-        product=("x^2+1", "sin(2*x)"),
-        secondary=["chain"],
-        inner="2*x",
+        "sin(x)*cos(x)",
+        product=("sin(x)", "cos(x)"),
+        trig="sin(x)",
     ),
     ex(
         "product_h2",
         "product",
         "hard",
-        "x^3*ln(x^2+1)",
-        product=("x^3", "ln(x^2+1)"),
-        secondary=["logarithm", "chain"],
-        inner="x^2+1",
-        block="ln(x^2+1)",
+        "exp(x)*sin(x)",
+        product=("exp(x)", "sin(x)"),
+        trig="sin(x)",
+        logexp="exp(x)",
     ),
     ex(
         "product_h3",
         "product",
         "hard",
-        "sqrt(x)*exp(3*x)",
-        product=("sqrt(x)", "exp(3*x)"),
-        secondary=["exponential", "chain"],
-        inner="3*x",
-        block="exp(3*x)",
+        "ln(x)*cos(x)",
+        product=("ln(x)", "cos(x)"),
+        trig="cos(x)",
+        logexp="ln(x)",
     ),
-    # --- Quozienti ------------------------------------------------------------
+    # --- Quozienti semplici ---------------------------------------------------
     ex("quotient_e1", "quotient", "easy", "x/(x+1)", quotient=("x", "x+1")),
-    ex("quotient_e2", "quotient", "easy", "x^2/(x-2)", quotient=("x^2", "x-2")),
-    ex("quotient_e3", "quotient", "easy", "(2*x+3)/(x-1)", quotient=("2*x+3", "x-1")),
-    ex("quotient_m1", "quotient", "medium", "sin(x)/x", quotient=("sin(x)", "x")),
+    ex("quotient_e2", "quotient", "easy", "(x+2)/(x-1)", quotient=("x+2", "x-1")),
+    ex("quotient_e3", "quotient", "easy", "(2*x)/(x-3)", quotient=("2*x", "x-3")),
+    ex(
+        "quotient_m1",
+        "quotient",
+        "medium",
+        "sin(x)/x",
+        quotient=("sin(x)", "x"),
+        trig="sin(x)",
+    ),
     ex(
         "quotient_m2",
         "quotient",
         "medium",
         "ln(x)/x",
         quotient=("ln(x)", "x"),
-        secondary=["logarithm"],
-        block="ln(x)",
+        logexp="ln(x)",
     ),
     ex(
         "quotient_m3",
         "quotient",
         "medium",
-        "(x^2+1)/(x^2-1)",
-        quotient=("x^2+1", "x^2-1"),
+        "exp(x)/x",
+        quotient=("exp(x)", "x"),
+        logexp="exp(x)",
     ),
-    ex(
-        "quotient_m4",
-        "quotient",
-        "medium",
-        "exp(x)/(x+1)",
-        quotient=("exp(x)", "x+1"),
-        secondary=["exponential"],
-        block="exp(x)",
-    ),
-    ex(
-        "quotient_h1",
-        "quotient",
-        "hard",
-        "sin(x)/(x^2+1)",
-        quotient=("sin(x)", "x^2+1"),
-    ),
+    ex("quotient_h1", "quotient", "hard", "x^2/(x^2+1)", quotient=("x^2", "x^2+1")),
     ex(
         "quotient_h2",
         "quotient",
         "hard",
-        "ln(x)/(x^2+1)",
-        quotient=("ln(x)", "x^2+1"),
-        secondary=["logarithm"],
-        block="ln(x)",
+        "cos(x)/x^2",
+        quotient=("cos(x)", "x^2"),
+        trig="cos(x)",
     ),
     ex(
         "quotient_h3",
         "quotient",
         "hard",
-        "exp(2*x)/(x^2+1)",
-        quotient=("exp(2*x)", "x^2+1"),
-        secondary=["exponential", "chain"],
-        inner="2*x",
-        block="exp(2*x)",
+        "exp(x)/(x+1)",
+        quotient=("exp(x)", "x+1"),
+        logexp="exp(x)",
     ),
+    # --- Goniometriche secche -------------------------------------------------
+    ex("trig_e1", "trig", "easy", "sin(x)+x^2", trig="sin(x)"),
+    ex("trig_e2", "trig", "easy", "2*cos(x)+x", trig="2*cos(x)"),
+    ex("trig_e3", "trig", "easy", "3*sin(x)-x", trig="3*sin(x)"),
+    ex("trig_m1", "trig", "medium", "2*sin(x)-3*cos(x)", trig="2*sin(x)"),
+    ex("trig_m2", "trig", "medium", "4*cos(x)+x^3", trig="4*cos(x)"),
+    ex("trig_m3", "trig", "medium", "5*sin(x)+2*x^2", trig="5*sin(x)"),
+    ex("trig_h1", "trig", "hard", "3*sin(x)-2*cos(x)+x^2", trig="3*sin(x)-2*cos(x)"),
+    ex("trig_h2", "trig", "hard", "4*cos(x)-sin(x)+5*x", trig="4*cos(x)-sin(x)"),
+    ex("trig_h3", "trig", "hard", "2*sin(x)+3*cos(x)-x^3", trig="2*sin(x)+3*cos(x)"),
+    # --- Logaritmi ed esponenziali secchi ------------------------------------
+    ex("logexp_e1", "logexp", "easy", "ln(x)+x^2", logexp="ln(x)"),
+    ex("logexp_e2", "logexp", "easy", "exp(x)-3*x", logexp="exp(x)"),
+    ex("logexp_e3", "logexp", "easy", "2*ln(x)+x", logexp="2*ln(x)"),
+    ex("logexp_m1", "logexp", "medium", "3*ln(x)-2*exp(x)", logexp="3*ln(x)"),
+    ex("logexp_m2", "logexp", "medium", "exp(x)+4*ln(x)", logexp="exp(x)"),
+    ex("logexp_m3", "logexp", "medium", "x^3+5*exp(x)", logexp="5*exp(x)"),
     ex(
-        "quotient_h4",
-        "quotient",
-        "hard",
-        "sin(x^2)/x",
-        quotient=("sin(x^2)", "x"),
-        secondary=["chain"],
-        inner="x^2",
+        "logexp_h1", "logexp", "hard", "2*exp(x)+5*ln(x)-x^3", logexp="2*exp(x)+5*ln(x)"
     ),
-    # --- Logaritmi ------------------------------------------------------------
+    ex("logexp_h2", "logexp", "hard", "4*ln(x)-exp(x)+x^2", logexp="4*ln(x)-exp(x)"),
     ex(
-        "logarithm_e1",
-        "logarithm",
-        "easy",
-        "ln(3*x)",
-        inner="3*x",
-        block="ln(3*x)",
-        secondary=["chain"],
+        "logexp_h3", "logexp", "hard", "3*exp(x)-2*ln(x)+x^4", logexp="3*exp(x)-2*ln(x)"
     ),
-    ex("logarithm_e2", "logarithm", "easy", "ln(x)+x^2", block="ln(x)"),
-    ex("logarithm_e3", "logarithm", "easy", "3*ln(x)-2*x", block="ln(x)"),
-    ex(
-        "logarithm_m1",
-        "logarithm",
-        "medium",
-        "ln(x^2+1)",
-        inner="x^2+1",
-        block="ln(x^2+1)",
-        secondary=["chain"],
-    ),
-    ex(
-        "logarithm_m2",
-        "logarithm",
-        "medium",
-        "ln(sin(x))",
-        inner="sin(x)",
-        block="ln(sin(x))",
-        secondary=["chain"],
-    ),
-    ex(
-        "logarithm_m3",
-        "logarithm",
-        "medium",
-        "ln(2*x^3+5)",
-        inner="2*x^3+5",
-        block="ln(2*x^3+5)",
-        secondary=["chain"],
-    ),
-    ex(
-        "logarithm_h1",
-        "logarithm",
-        "hard",
-        "ln(x)^2",
-        inner="ln(x)",
-        block="ln(x)",
-        secondary=["chain"],
-    ),
-    ex(
-        "logarithm_h2",
-        "logarithm",
-        "hard",
-        "ln(exp(x)+x)",
-        inner="exp(x)+x",
-        block="ln(exp(x)+x)",
-        secondary=["chain", "exponential"],
-    ),
-    ex(
-        "logarithm_h3",
-        "logarithm",
-        "hard",
-        "ln(x^2+3*x)/x",
-        quotient=("ln(x^2+3*x)", "x"),
-        inner="x^2+3*x",
-        block="ln(x^2+3*x)",
-        secondary=["quotient", "chain"],
-    ),
-    # --- Esponenziali ---------------------------------------------------------
-    ex(
-        "exponential_e1",
-        "exponential",
-        "easy",
-        "exp(2*x)",
-        inner="2*x",
-        block="exp(2*x)",
-        secondary=["chain"],
-    ),
-    ex("exponential_e2", "exponential", "easy", "exp(x)+x^3", block="exp(x)"),
-    ex("exponential_e3", "exponential", "easy", "5*exp(x)-x^2", block="exp(x)"),
-    ex(
-        "exponential_e4",
-        "exponential",
-        "easy",
-        "exp(-x)",
-        inner="-x",
-        block="exp(-x)",
-        secondary=["chain"],
-    ),
-    ex(
-        "exponential_m1",
-        "exponential",
-        "medium",
-        "exp(x^2)",
-        inner="x^2",
-        block="exp(x^2)",
-        secondary=["chain"],
-    ),
-    ex(
-        "exponential_m2",
-        "exponential",
-        "medium",
-        "exp(3*x+1)",
-        inner="3*x+1",
-        block="exp(3*x+1)",
-        secondary=["chain"],
-    ),
-    ex(
-        "exponential_m3",
-        "exponential",
-        "medium",
-        "exp(sin(x))",
-        inner="sin(x)",
-        block="exp(sin(x))",
-        secondary=["chain"],
-    ),
-    ex(
-        "exponential_h1",
-        "exponential",
-        "hard",
-        "exp(sqrt(x))",
-        inner="sqrt(x)",
-        block="exp(sqrt(x))",
-        secondary=["chain"],
-    ),
-    ex(
-        "exponential_h2",
-        "exponential",
-        "hard",
-        "exp(x*ln(x))",
-        inner="x*ln(x)",
-        block="exp(x*ln(x))",
-        secondary=["chain", "product", "logarithm"],
-    ),
-    ex(
-        "exponential_h3",
-        "exponential",
-        "hard",
-        "x^2*exp(x^2)",
-        product=("x^2", "exp(x^2)"),
-        inner="x^2",
-        block="exp(x^2)",
-        secondary=["product", "chain"],
-    ),
-    # --- Funzioni composte ----------------------------------------------------
-    ex("chain_e1", "chain", "easy", "sin(3*x)", inner="3*x"),
-    ex("chain_e2", "chain", "easy", "(2*x+1)^3", inner="2*x+1"),
-    ex("chain_e3", "chain", "easy", "cos(5*x)", inner="5*x"),
-    ex("chain_m1", "chain", "medium", "sqrt(x^2+1)", inner="x^2+1"),
-    ex("chain_m2", "chain", "medium", "sin(x^2)", inner="x^2"),
-    ex("chain_m3", "chain", "medium", "(x^2-1)^4", inner="x^2-1"),
-    ex("chain_m4", "chain", "medium", "cos(x)^3", inner="cos(x)"),
-    ex("chain_h1", "chain", "hard", "sqrt(sin(x))", inner="sin(x)"),
-    ex("chain_h2", "chain", "hard", "sin(sqrt(x))", inner="sqrt(x)"),
-    ex("chain_h3", "chain", "hard", "cos(x^2+1)^2", inner="cos(x^2+1)"),
-    ex(
-        "chain_h4",
-        "chain",
-        "hard",
-        "sqrt(1+exp(2*x))",
-        inner="1+exp(2*x)",
-        block="exp(2*x)",
-        secondary=["exponential"],
-    ),
+    # --- Boss: funzioni composte ---------------------------------------------
+    ex("chain_b1", "chain", "hard", "sin(3*x)", inner="3*x"),
+    ex("chain_b2", "chain", "hard", "exp(2*x)", inner="2*x"),
+    ex("chain_b3", "chain", "hard", "ln(x^2+1)", inner="x^2+1"),
+    ex("chain_b4", "chain", "hard", "(2*x+1)^3", inner="2*x+1"),
+    ex("chain_b5", "chain", "hard", "cos(x^2)", inner="x^2"),
+    ex("chain_b6", "chain", "hard", "sqrt(x^2+1)", inner="x^2+1"),
+    ex("chain_b7", "chain", "hard", "exp(x^2)", inner="x^2"),
+    ex("chain_b8", "chain", "hard", "ln(3*x+1)", inner="3*x+1"),
 ]
 
 
 def latex(expression: sp.Expr) -> str:
     return sp.latex(expression, ln_notation=True)
+
+
+def authored(source: str) -> sp.Expr:
+    """La funzione come è scritta qui, senza riordinare i termini: serve solo a mostrarla.
+
+    Il testo è di questo file, non di un utente; il calcolo passa sempre da
+    `parse_expression`, con la whitelist del Palazzo.
+    """
+    names = {
+        "x": X,
+        "ln": sp.log,
+        "exp": sp.exp,
+        "sin": sp.sin,
+        "cos": sp.cos,
+        "sqrt": sp.sqrt,
+    }
+    return sp.parse_expr(source.replace("^", "**"), local_dict=names, evaluate=False)
+
+
+def shown(source: str) -> str:
+    return sp.latex(authored(source), ln_notation=True, order="none")
+
+
+def top_level_terms(source: str) -> list[str]:
+    """Divide la funzione nei termini della somma, con il loro segno, nell'ordine scritto."""
+    terms: list[str] = []
+    depth, current = 0, ""
+    for char in source:
+        depth += (char == "(") - (char == ")")
+        if char in "+-" and depth == 0 and current:
+            terms.append(current)
+            current = ""
+        current += char
+    terms.append(current)
+    return terms
+
+
+def term_by_term(source: str) -> str | None:
+    """Derivata di una somma scritta termine per termine, nell'ordine dell'autore."""
+    terms = top_level_terms(source)
+    if len(terms) < 2:
+        return None
+    text = ""
+    for term in terms:
+        derivative = sp.diff(parse_expression(term), X)
+        if derivative == 0:
+            continue
+        text += latex(derivative) if not text else signed(derivative, "+")
+    return text
 
 
 def ascii(expression: sp.Expr) -> str:
@@ -391,11 +310,37 @@ def step(label: str, reveal: sp.Expr, prefill: str | None) -> dict[str, object]:
     }
 
 
+def part_step(expression: sp.Expr, source: str) -> dict[str, object]:
+    """Deriva una parte dell'espressione (termini o fattore goniometrico/log/esp).
+
+    Se la parte è una somma di termini dell'espressione, la risposta parte già
+    con la sua derivata e un segnaposto per il resto.
+    """
+    part = parse_expression(source)
+    reveal = sp.diff(part, X)
+    reveal_text = term_by_term(source) or latex(reveal)
+    rest = sp.expand(expression - part)
+    is_terms = (
+        isinstance(expression, sp.Add)
+        and rest != 0
+        and not rest.has(*part.atoms(sp.Function))
+    )
+    result = step(
+        rf"\left({shown(source)}\right)'",
+        reveal,
+        rf"{reveal_text}+\placeholder{{}}" if is_terms else None,
+    )
+    result["latex"] = reveal_text
+    return result
+
+
 def build(spec: Spec) -> dict[str, object]:
     expression = parse_expression(spec.expression)
     derivative = expected_derivative(spec.expression)
     solution = (
-        latex(sp.factor(derivative)) if spec.family == "chain" else latex(derivative)
+        latex(sp.factor(derivative))
+        if spec.family == "chain"
+        else term_by_term(spec.expression) or latex(derivative)
     )
     steps: dict[str, object] = {}
 
@@ -416,47 +361,40 @@ def build(spec: Spec) -> dict[str, object]:
             left,
             rf"\frac{{{latex(left)}-\placeholder{{}}}}{{{denominator}}}",
         )
+    if spec.trig:
+        steps["trig"] = part_step(expression, spec.trig)
+    if spec.logexp:
+        steps["logexp"] = part_step(expression, spec.logexp)
     if spec.inner:
+        # Boss: u' per Catena; per ln ed e^ anche la derivata esterna per Logaritmica.
         u = parse_expression(spec.inner)
         du = sp.diff(u, X)
-        whole = (
-            spec.family in {"chain", "logarithm", "exponential"}
-            and not spec.product
-            and not spec.quotient
-            and expression.has(u)
-        )
         steps["inner"] = step(
             rf"u' \text{{ con }} u={latex(u)}",
             du,
-            rf"\placeholder{{}}\cdot{grouped(du)}" if whole else None,
+            rf"\placeholder{{}}\cdot{grouped(du)}",
         )
-    if spec.block:
-        block = parse_expression(spec.block)
-        (u,) = block.args
-        outer = sp.Symbol("t")
-        outer_function = block.func(outer)
-        reveal = sp.diff(outer_function, outer).subs(outer, u)
-        is_whole = sp.simplify(block - expression) == 0
-        rule = (
-            r"(\ln u)'=\tfrac{1}{u}\,u'" if block.func == sp.log else r"(e^u)'=e^u\,u'"
-        )
-        steps["logexp"] = step(
-            rule if u != X else rf"\left({latex(block)}\right)'",
-            reveal,
-            rf"{grouped(reveal)}\cdot\placeholder{{}}" if is_whole and u != X else None,
-        )
+        if expression.func in (sp.log, sp.exp):
+            t = sp.Symbol("t")
+            outer = sp.diff(expression.func(t), t).subs(t, u)
+            rule = (
+                r"(\ln u)'=\tfrac{1}{u}\,u'"
+                if expression.func == sp.log
+                else r"(e^u)'=e^u\,u'"
+            )
+            steps["logexp"] = step(
+                rule, outer, rf"{grouped(outer)}\cdot\placeholder{{}}"
+            )
 
     return {
         "id": spec.id,
         "expression": spec.expression,
-        "latex": latex(expression),
+        "latex": shown(spec.expression),
         "derivative": ascii(derivative),
         "derivativeLatex": solution,
         "primaryFamily": spec.family,
-        "secondaryFamilies": spec.secondary,
         "difficulty": spec.difficulty,
         "basePoints": BASE_POINTS[spec.difficulty],
-        "composite": len(spec.secondary) > 0,
         "steps": steps,
     }
 

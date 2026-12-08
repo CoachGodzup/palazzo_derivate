@@ -11,8 +11,8 @@ export type AbilityId =
 export interface Ability {
   id: AbilityId;
   name: string;
-  /** Passaggio dell'esercizio che la tecnica risolve. */
-  step: StepKey;
+  /** Passaggi che la tecnica sa risolvere, in ordine di preferenza. */
+  steps: readonly StepKey[];
   description: string;
 }
 
@@ -34,26 +34,26 @@ export const ABILITIES: Record<AbilityId, Ability> = {
   product_decomposition: {
     id: "product_decomposition",
     name: "Scomposizione",
-    step: "product",
+    steps: ["product"],
     description: "Risolve f'·g nella regola del prodotto: a te resta f·g'.",
   },
   quotient_numerator: {
     id: "quotient_numerator",
     name: "Numeratore",
-    step: "quotient",
+    steps: ["quotient"],
     description: "Risolve f'·g al numeratore e scrive il denominatore: a te resta f·g'.",
   },
   logexp_transform: {
     id: "logexp_transform",
     name: "Trasformazione",
-    step: "logexp",
-    description: "Deriva il blocco ln o e^: a te resta il resto della funzione.",
+    steps: ["logexp"],
+    description: "Deriva i termini in ln ed eˣ: a te resta il resto della funzione.",
   },
   inner_derivative: {
     id: "inner_derivative",
     name: "Derivata interna",
-    step: "inner",
-    description: "Calcola u', la derivata della funzione interna: a te la funzione esterna.",
+    steps: ["inner", "trig"],
+    description: "Sui boss calcola u', la derivata interna; altrimenti deriva seno e coseno.",
   },
 };
 
@@ -83,8 +83,8 @@ export const CHARACTERS: readonly Character[] = [
   {
     id: "logaritmica",
     name: "Logaritmica",
-    title: "Signora di ln ed e^x",
-    favoredFamilies: ["logarithm", "exponential"],
+    title: "Signora di ln ed eˣ",
+    favoredFamilies: ["logexp"],
     passiveBonus: 0.15,
     ability: "logexp_transform",
     glyph: "ln",
@@ -95,12 +95,12 @@ export const CHARACTERS: readonly Character[] = [
     id: "catena",
     name: "Catena",
     title: "Spezzacatene",
-    favoredFamilies: ["chain"],
+    favoredFamilies: ["trig", "chain"],
     passiveBonus: 0.15,
     ability: "inner_derivative",
     glyph: "f(g)",
     hue: 265,
-    identity: "Versatile sugli esercizi complessi",
+    identity: "Goniometria secca e caccia ai boss",
   },
 ];
 

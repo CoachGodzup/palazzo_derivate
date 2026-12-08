@@ -19,11 +19,11 @@ export interface PanelActions {
 }
 
 const DIFFICULTY_NAMES = { easy: "Facile", medium: "Media", hard: "Difficile" } as const;
-const ATTACK_MARKS: Record<AttackLevel, string> = { medium: "!", hard: "!!", composite: "!!!" };
+const ATTACK_MARKS: Record<AttackLevel, string> = { medium: "!", hard: "!!", boss: "BOSS" };
 const ATTACK_NAMES: Record<AttackLevel, string> = {
   medium: "media",
   hard: "difficile",
-  composite: "difficile composta",
+  boss: "boss: una funzione composta",
 };
 
 function el<K extends keyof HTMLElementTagNameMap>(
@@ -214,6 +214,9 @@ export class Panel {
     }
     if (attack) this.tags.append(el("span", "tag attacked", "Attacco ricevuto"));
     this.root.classList.toggle("is-attacked", attack !== null);
+    const boss = exercise.primaryFamily === "chain";
+    this.root.classList.toggle("is-boss", boss);
+    if (boss) this.banner("BOSS! Funzione composta", "attack");
     this.pulse(this.formula.parentElement!, "pop");
   }
 
@@ -258,7 +261,12 @@ export class Panel {
   }
 
   incomingAttack(level: AttackLevel): void {
-    this.banner(`ATTACCO! Prossimo esercizio ${ATTACK_NAMES[level]}`, "attack");
+    this.banner(
+      level === "boss"
+        ? "ATTACCO! Arriva un boss"
+        : `ATTACCO! Prossimo esercizio ${ATTACK_NAMES[level]}`,
+      "attack",
+    );
     this.pulse(this.root, "hit");
   }
 

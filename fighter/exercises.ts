@@ -1,23 +1,23 @@
 import content from "../content/fighter.json";
 import { BALANCE, DIFFICULTY_RANK, type AttackLevel, type Difficulty } from "./config";
 
-export type Family = "product" | "quotient" | "logarithm" | "exponential" | "chain";
-export type StepKey = "product" | "quotient" | "inner" | "logexp";
+export type Family = "polynomial" | "product" | "quotient" | "trig" | "logexp" | "chain";
+export type StepKey = "product" | "quotient" | "trig" | "logexp" | "inner";
 
-export const FAMILIES: readonly Family[] = [
-  "product",
-  "quotient",
-  "logarithm",
-  "exponential",
-  "chain",
-];
+/**
+ * Famiglie del gioco normale, tutte a regole «secche». Le funzioni composte
+ * (`chain`) restano fuori dal mazzo: arrivano solo come boss.
+ */
+export const FAMILIES: readonly Family[] = ["polynomial", "product", "quotient", "trig", "logexp"];
+export const BOSS_FAMILY: Family = "chain";
 
 export const FAMILY_NAMES: Record<Family, string> = {
+  polynomial: "Polinomio",
   product: "Prodotto",
   quotient: "Quoziente",
-  logarithm: "Logaritmo",
-  exponential: "Esponenziale",
-  chain: "Composta",
+  trig: "Goniometrica",
+  logexp: "Log / esp",
+  chain: "Boss · composta",
 };
 
 export interface Step {
@@ -37,10 +37,8 @@ export interface Exercise {
   derivative: string;
   derivativeLatex: string;
   primaryFamily: Family;
-  secondaryFamilies: Family[];
   difficulty: Difficulty;
   basePoints: number;
-  composite: boolean;
   steps: Partial<Record<StepKey, Step>>;
 }
 
@@ -102,12 +100,16 @@ export class Deck {
 const ATTACK_DIFFICULTY: Record<AttackLevel, Difficulty> = {
   medium: "medium",
   hard: "hard",
-  composite: "hard",
+  boss: "hard",
 };
 
-/** Un attacco alza la difficoltà della casella, non la abbassa mai. */
+/**
+ * Un attacco alza la difficoltà della casella, non la abbassa mai; il boss
+ * la sostituisce con una funzione composta.
+ */
 export function raiseSlot(slot: Slot, attack: AttackLevel | undefined): Slot {
   if (!attack) return slot;
+  if (attack === "boss") return { family: BOSS_FAMILY, difficulty: "hard" };
   const target = ATTACK_DIFFICULTY[attack];
   return DIFFICULTY_RANK[target] > DIFFICULTY_RANK[slot.difficulty]
     ? { ...slot, difficulty: target }
@@ -116,30 +118,28 @@ export function raiseSlot(slot: Slot, attack: AttackLevel | undefined): Slot {
 
 /**
  * Sceglie un esercizio per la casella fra quelli che il giocatore non ha
- * ancora visto. `composite` chiede un esercizio con più strutture; `needs`
- * un esercizio che offra un certo passaggio (per le tecniche speciali).
+ * ancora visto. `needs` chiede un esercizio che offra almeno uno dei passaggi
+ * indicati (per le tecniche speciali). I boss escono solo se richiesti.
  */
 export function pickExercise(options: {
   slot: Slot;
   seen: ReadonlySet<string>;
   random: Random;
-  composite?: boolean;
   families?: readonly Family[];
-  needs?: StepKey;
+  needs?: readonly StepKey[];
   exclude?: string;
 }): Exercise {
-  const { slot, seen, random, composite, needs, exclude } = options;
+  const { slot, seen, random, needs, exclude } = options;
   const families = options.families ?? [slot.family];
+  const boss = families.includes(BOSS_FAMILY);
   const tiers: ((exercise: Exercise) => boolean)[] = [
-    (e) => families.includes(e.primaryFamily) && (!composite || e.composite),
     (e) => families.includes(e.primaryFamily),
-    (e) => !composite || e.composite,
-    () => true,
+    (e) => (e.primaryFamily === BOSS_FAMILY) === boss,
   ];
   const usable = (exercise: Exercise): boolean =>
     exercise.id !== exclude &&
     exercise.difficulty === slot.difficulty &&
-    (!needs || exercise.steps[needs] !== undefined);
+    (!needs || needs.some((key) => exercise.steps[key] !== undefined));
   for (const fresh of [true, false]) {
     for (const tier of tiers) {
       const candidates = POOL.filter(

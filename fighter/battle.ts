@@ -1,6 +1,7 @@
 import { ABILITIES, type Ability, type Character } from "./characters";
 import { BALANCE, attackForCombo, comboMultiplier, type AttackLevel } from "./config";
 import {
+  BOSS_FAMILY,
   Deck,
   pickExercise,
   raiseSlot,
@@ -202,18 +203,19 @@ export class Battle {
     if (this.status !== "playing" || player.meter < BALANCE.meter.max || player.reveal) return [];
     const ability = ABILITIES[player.character.ability];
     const events: BattleEvent[] = [];
+    const available = (): Step | undefined =>
+      ability.steps.map((key) => player.exercise.steps[key]).find((step) => step !== undefined);
     let swapped = false;
-    if (!player.exercise.steps[ability.step]) {
+    if (!available()) {
       swapped = true;
+      // Mai un boss come rimpiazzo: si cambia terreno, non si alza la posta.
+      const families = player.character.favoredFamilies.filter((f) => f !== BOSS_FAMILY);
       player.exercise = pickExercise({
-        slot: {
-          family: player.character.favoredFamilies[0],
-          difficulty: player.exercise.difficulty,
-        },
-        families: player.character.favoredFamilies,
+        slot: { family: families[0], difficulty: player.exercise.difficulty },
+        families,
         seen: this.seen[index],
         random: this.random,
-        needs: ability.step,
+        needs: ability.steps,
         exclude: player.exercise.id,
       });
       this.seen[index].add(player.exercise.id);
@@ -224,7 +226,7 @@ export class Battle {
         attack: player.exerciseAttack,
       });
     }
-    const step = player.exercise.steps[ability.step];
+    const step = available();
     if (!step) return events;
     player.meter = 0;
     player.reveal = { ability, step };
@@ -250,12 +252,7 @@ export class Battle {
   private draw(index: PlayerIndex, attack: AttackLevel | undefined): Exercise {
     const slot = raiseSlot(this.deck.slot(this.draws[index]), attack);
     this.draws[index] += 1;
-    const exercise = pickExercise({
-      slot,
-      seen: this.seen[index],
-      random: this.random,
-      composite: attack === "composite",
-    });
+    const exercise = pickExercise({ slot, seen: this.seen[index], random: this.random });
     this.seen[index].add(exercise.id);
     return exercise;
   }

@@ -2,69 +2,172 @@
   "version": 1,
   "exercises": [
     {
-      "id": "product_e1",
-      "expression": "x^2*sin(x)",
-      "latex": "x^{2} \\sin{\\left(x \\right)}",
-      "derivative": "x^2*cos(x) + 2*x*sin(x)",
-      "derivativeLatex": "2 x \\sin{\\left(x \\right)} + x^{2} \\cos{\\left(x \\right)}",
-      "primaryFamily": "product",
-      "secondaryFamilies": [],
+      "id": "polynomial_e1",
+      "expression": "x^2+3*x",
+      "latex": "x^{2} + 3 x",
+      "derivative": "2*x + 3",
+      "derivativeLatex": "2 x + 3",
+      "primaryFamily": "polynomial",
       "difficulty": "easy",
       "basePoints": 100,
-      "composite": false,
+      "steps": {}
+    },
+    {
+      "id": "polynomial_e2",
+      "expression": "4*x^3-x",
+      "latex": "4 x^{3} - x",
+      "derivative": "12*x^2 - 1",
+      "derivativeLatex": "12 x^{2} - 1",
+      "primaryFamily": "polynomial",
+      "difficulty": "easy",
+      "basePoints": 100,
+      "steps": {}
+    },
+    {
+      "id": "polynomial_e3",
+      "expression": "x^2-5*x+2",
+      "latex": "x^{2} - 5 x + 2",
+      "derivative": "2*x - 5",
+      "derivativeLatex": "2 x - 5",
+      "primaryFamily": "polynomial",
+      "difficulty": "easy",
+      "basePoints": 100,
+      "steps": {}
+    },
+    {
+      "id": "polynomial_m1",
+      "expression": "2*x^3-5*x^2+x",
+      "latex": "2 x^{3} - 5 x^{2} + x",
+      "derivative": "6*x^2 - 10*x + 1",
+      "derivativeLatex": "6 x^{2} - 10 x + 1",
+      "primaryFamily": "polynomial",
+      "difficulty": "medium",
+      "basePoints": 150,
+      "steps": {}
+    },
+    {
+      "id": "polynomial_m2",
+      "expression": "x^4+3*x^2-6",
+      "latex": "x^{4} + 3 x^{2} - 6",
+      "derivative": "4*x^3 + 6*x",
+      "derivativeLatex": "4 x^{3} + 6 x",
+      "primaryFamily": "polynomial",
+      "difficulty": "medium",
+      "basePoints": 150,
+      "steps": {}
+    },
+    {
+      "id": "polynomial_m3",
+      "expression": "5*x^3-2*x+4",
+      "latex": "5 x^{3} - 2 x + 4",
+      "derivative": "15*x^2 - 2",
+      "derivativeLatex": "15 x^{2} - 2",
+      "primaryFamily": "polynomial",
+      "difficulty": "medium",
+      "basePoints": 150,
+      "steps": {}
+    },
+    {
+      "id": "polynomial_h1",
+      "expression": "3*x^5-4*x^3+2*x",
+      "latex": "3 x^{5} - 4 x^{3} + 2 x",
+      "derivative": "15*x^4 - 12*x^2 + 2",
+      "derivativeLatex": "15 x^{4} - 12 x^{2} + 2",
+      "primaryFamily": "polynomial",
+      "difficulty": "hard",
+      "basePoints": 220,
+      "steps": {}
+    },
+    {
+      "id": "polynomial_h2",
+      "expression": "2*x^7-x^4+9",
+      "latex": "2 x^{7} - x^{4} + 9",
+      "derivative": "14*x^6 - 4*x^3",
+      "derivativeLatex": "14 x^{6} - 4 x^{3}",
+      "primaryFamily": "polynomial",
+      "difficulty": "hard",
+      "basePoints": 220,
+      "steps": {}
+    },
+    {
+      "id": "polynomial_h3",
+      "expression": "6*x^5+x^4-3*x^2",
+      "latex": "6 x^{5} + x^{4} - 3 x^{2}",
+      "derivative": "30*x^4 + 4*x^3 - 6*x",
+      "derivativeLatex": "30 x^{4} + 4 x^{3} - 6 x",
+      "primaryFamily": "polynomial",
+      "difficulty": "hard",
+      "basePoints": 220,
+      "steps": {}
+    },
+    {
+      "id": "product_e1",
+      "expression": "x*sin(x)",
+      "latex": "x \\sin{\\left(x \\right)}",
+      "derivative": "x*cos(x) + sin(x)",
+      "derivativeLatex": "\\sin{\\left(x \\right)} + x \\cos{\\left(x \\right)}",
+      "primaryFamily": "product",
+      "difficulty": "easy",
+      "basePoints": 100,
       "steps": {
         "product": {
           "label": "f'\\cdot g",
-          "ascii": "2*x*sin(x)",
-          "latex": "2 x \\sin{\\left(x \\right)}",
-          "prefill": "2 x \\sin{\\left(x \\right)}+\\placeholder{}"
+          "ascii": "sin(x)",
+          "latex": "\\sin{\\left(x \\right)}",
+          "prefill": "\\sin{\\left(x \\right)}+\\placeholder{}"
+        },
+        "trig": {
+          "label": "\\left(\\sin{\\left(x \\right)}\\right)'",
+          "ascii": "cos(x)",
+          "latex": "\\cos{\\left(x \\right)}",
+          "prefill": null
         }
       }
     },
     {
       "id": "product_e2",
+      "expression": "x*exp(x)",
+      "latex": "x e^{x}",
+      "derivative": "x*exp(x) + exp(x)",
+      "derivativeLatex": "e^{x} + x e^{x}",
+      "primaryFamily": "product",
+      "difficulty": "easy",
+      "basePoints": 100,
+      "steps": {
+        "product": {
+          "label": "f'\\cdot g",
+          "ascii": "exp(x)",
+          "latex": "e^{x}",
+          "prefill": "e^{x}+\\placeholder{}"
+        },
+        "logexp": {
+          "label": "\\left(e^{x}\\right)'",
+          "ascii": "exp(x)",
+          "latex": "e^{x}",
+          "prefill": null
+        }
+      }
+    },
+    {
+      "id": "product_e3",
       "expression": "x*cos(x)",
       "latex": "x \\cos{\\left(x \\right)}",
       "derivative": "-x*sin(x) + cos(x)",
       "derivativeLatex": "\\cos{\\left(x \\right)} - x \\sin{\\left(x \\right)}",
       "primaryFamily": "product",
-      "secondaryFamilies": [],
       "difficulty": "easy",
       "basePoints": 100,
-      "composite": false,
       "steps": {
         "product": {
           "label": "f'\\cdot g",
           "ascii": "cos(x)",
           "latex": "\\cos{\\left(x \\right)}",
           "prefill": "\\cos{\\left(x \\right)}+\\placeholder{}"
-        }
-      }
-    },
-    {
-      "id": "product_e3",
-      "expression": "x^3*exp(x)",
-      "latex": "x^{3} e^{x}",
-      "derivative": "x^3*exp(x) + 3*x^2*exp(x)",
-      "derivativeLatex": "3 x^{2} e^{x} + x^{3} e^{x}",
-      "primaryFamily": "product",
-      "secondaryFamilies": [
-        "exponential"
-      ],
-      "difficulty": "easy",
-      "basePoints": 100,
-      "composite": true,
-      "steps": {
-        "product": {
-          "label": "f'\\cdot g",
-          "ascii": "3*x^2*exp(x)",
-          "latex": "3 x^{2} e^{x}",
-          "prefill": "3 x^{2} e^{x}+\\placeholder{}"
         },
-        "logexp": {
-          "label": "\\left(e^{x}\\right)'",
-          "ascii": "exp(x)",
-          "latex": "e^{x}",
+        "trig": {
+          "label": "\\left(\\cos{\\left(x \\right)}\\right)'",
+          "ascii": "-sin(x)",
+          "latex": "- \\sin{\\left(x \\right)}",
           "prefill": null
         }
       }
@@ -76,12 +179,8 @@
       "derivative": "ln(x) + 1",
       "derivativeLatex": "\\ln{\\left(x \\right)} + 1",
       "primaryFamily": "product",
-      "secondaryFamilies": [
-        "logarithm"
-      ],
       "difficulty": "easy",
       "basePoints": 100,
-      "composite": true,
       "steps": {
         "product": {
           "label": "f'\\cdot g",
@@ -99,23 +198,43 @@
     },
     {
       "id": "product_m1",
-      "expression": "(x^2+1)*ln(x)",
-      "latex": "\\left(x^{2} + 1\\right) \\ln{\\left(x \\right)}",
-      "derivative": "2*x*ln(x) + (x^2 + 1)/x",
-      "derivativeLatex": "2 x \\ln{\\left(x \\right)} + \\frac{x^{2} + 1}{x}",
+      "expression": "x^2*cos(x)",
+      "latex": "x^{2} \\cos{\\left(x \\right)}",
+      "derivative": "-x^2*sin(x) + 2*x*cos(x)",
+      "derivativeLatex": "2 x \\cos{\\left(x \\right)} - x^{2} \\sin{\\left(x \\right)}",
       "primaryFamily": "product",
-      "secondaryFamilies": [
-        "logarithm"
-      ],
       "difficulty": "medium",
       "basePoints": 150,
-      "composite": true,
       "steps": {
         "product": {
           "label": "f'\\cdot g",
-          "ascii": "2*x*ln(x)",
-          "latex": "2 x \\ln{\\left(x \\right)}",
-          "prefill": "2 x \\ln{\\left(x \\right)}+\\placeholder{}"
+          "ascii": "2*x*cos(x)",
+          "latex": "2 x \\cos{\\left(x \\right)}",
+          "prefill": "2 x \\cos{\\left(x \\right)}+\\placeholder{}"
+        },
+        "trig": {
+          "label": "\\left(\\cos{\\left(x \\right)}\\right)'",
+          "ascii": "-sin(x)",
+          "latex": "- \\sin{\\left(x \\right)}",
+          "prefill": null
+        }
+      }
+    },
+    {
+      "id": "product_m2",
+      "expression": "x^3*ln(x)",
+      "latex": "x^{3} \\ln{\\left(x \\right)}",
+      "derivative": "3*x^2*ln(x) + x^2",
+      "derivativeLatex": "3 x^{2} \\ln{\\left(x \\right)} + x^{2}",
+      "primaryFamily": "product",
+      "difficulty": "medium",
+      "basePoints": 150,
+      "steps": {
+        "product": {
+          "label": "f'\\cdot g",
+          "ascii": "3*x^2*ln(x)",
+          "latex": "3 x^{2} \\ln{\\left(x \\right)}",
+          "prefill": "3 x^{2} \\ln{\\left(x \\right)}+\\placeholder{}"
         },
         "logexp": {
           "label": "\\left(\\ln{\\left(x \\right)}\\right)'",
@@ -126,64 +245,20 @@
       }
     },
     {
-      "id": "product_m2",
-      "expression": "(2*x+1)*sin(x)",
-      "latex": "\\left(2 x + 1\\right) \\sin{\\left(x \\right)}",
-      "derivative": "(2*x + 1)*cos(x) + 2*sin(x)",
-      "derivativeLatex": "2 \\sin{\\left(x \\right)} + \\left(2 x + 1\\right) \\cos{\\left(x \\right)}",
-      "primaryFamily": "product",
-      "secondaryFamilies": [],
-      "difficulty": "medium",
-      "basePoints": 150,
-      "composite": false,
-      "steps": {
-        "product": {
-          "label": "f'\\cdot g",
-          "ascii": "2*sin(x)",
-          "latex": "2 \\sin{\\left(x \\right)}",
-          "prefill": "2 \\sin{\\left(x \\right)}+\\placeholder{}"
-        }
-      }
-    },
-    {
       "id": "product_m3",
-      "expression": "sqrt(x)*cos(x)",
-      "latex": "\\sqrt{x} \\cos{\\left(x \\right)}",
-      "derivative": "-sqrt(x)*sin(x) + cos(x)/(2*sqrt(x))",
-      "derivativeLatex": "\\frac{\\cos{\\left(x \\right)}}{2 \\sqrt{x}} - \\sqrt{x} \\sin{\\left(x \\right)}",
+      "expression": "x^2*exp(x)",
+      "latex": "x^{2} e^{x}",
+      "derivative": "x^2*exp(x) + 2*x*exp(x)",
+      "derivativeLatex": "2 x e^{x} + x^{2} e^{x}",
       "primaryFamily": "product",
-      "secondaryFamilies": [],
       "difficulty": "medium",
       "basePoints": 150,
-      "composite": false,
       "steps": {
         "product": {
           "label": "f'\\cdot g",
-          "ascii": "cos(x)/(2*sqrt(x))",
-          "latex": "\\frac{\\cos{\\left(x \\right)}}{2 \\sqrt{x}}",
-          "prefill": "\\frac{\\cos{\\left(x \\right)}}{2 \\sqrt{x}}+\\placeholder{}"
-        }
-      }
-    },
-    {
-      "id": "product_m4",
-      "expression": "(x^2-3*x)*exp(x)",
-      "latex": "\\left(x^{2} - 3 x\\right) e^{x}",
-      "derivative": "(2*x - 3)*exp(x) + (x^2 - 3*x)*exp(x)",
-      "derivativeLatex": "\\left(2 x - 3\\right) e^{x} + \\left(x^{2} - 3 x\\right) e^{x}",
-      "primaryFamily": "product",
-      "secondaryFamilies": [
-        "exponential"
-      ],
-      "difficulty": "medium",
-      "basePoints": 150,
-      "composite": true,
-      "steps": {
-        "product": {
-          "label": "f'\\cdot g",
-          "ascii": "(2*x - 3)*exp(x)",
-          "latex": "\\left(2 x - 3\\right) e^{x}",
-          "prefill": "\\left(2 x - 3\\right) e^{x}+\\placeholder{}"
+          "ascii": "2*x*exp(x)",
+          "latex": "2 x e^{x}",
+          "prefill": "2 x e^{x}+\\placeholder{}"
         },
         "logexp": {
           "label": "\\left(e^{x}\\right)'",
@@ -195,98 +270,84 @@
     },
     {
       "id": "product_h1",
-      "expression": "(x^2+1)*sin(2*x)",
-      "latex": "\\left(x^{2} + 1\\right) \\sin{\\left(2 x \\right)}",
-      "derivative": "2*x*sin(2*x) + 2*(x^2 + 1)*cos(2*x)",
-      "derivativeLatex": "2 x \\sin{\\left(2 x \\right)} + 2 \\left(x^{2} + 1\\right) \\cos{\\left(2 x \\right)}",
+      "expression": "sin(x)*cos(x)",
+      "latex": "\\sin{\\left(x \\right)} \\cos{\\left(x \\right)}",
+      "derivative": "-sin(x)^2 + cos(x)^2",
+      "derivativeLatex": "\\cos^{2}{\\left(x \\right)} - \\sin^{2}{\\left(x \\right)}",
       "primaryFamily": "product",
-      "secondaryFamilies": [
-        "chain"
-      ],
       "difficulty": "hard",
       "basePoints": 220,
-      "composite": true,
       "steps": {
         "product": {
           "label": "f'\\cdot g",
-          "ascii": "2*x*sin(2*x)",
-          "latex": "2 x \\sin{\\left(2 x \\right)}",
-          "prefill": "2 x \\sin{\\left(2 x \\right)}+\\placeholder{}"
+          "ascii": "cos(x)^2",
+          "latex": "\\cos^{2}{\\left(x \\right)}",
+          "prefill": "\\cos^{2}{\\left(x \\right)}+\\placeholder{}"
         },
-        "inner": {
-          "label": "u' \\text{ con } u=2 x",
-          "ascii": "2",
-          "latex": "2",
+        "trig": {
+          "label": "\\left(\\sin{\\left(x \\right)}\\right)'",
+          "ascii": "cos(x)",
+          "latex": "\\cos{\\left(x \\right)}",
           "prefill": null
         }
       }
     },
     {
       "id": "product_h2",
-      "expression": "x^3*ln(x^2+1)",
-      "latex": "x^{3} \\ln{\\left(x^{2} + 1 \\right)}",
-      "derivative": "2*x^4/(x^2 + 1) + 3*x^2*ln(x^2 + 1)",
-      "derivativeLatex": "3 x^{2} \\ln{\\left(x^{2} + 1 \\right)} + \\frac{2 x^{4}}{x^{2} + 1}",
+      "expression": "exp(x)*sin(x)",
+      "latex": "e^{x} \\sin{\\left(x \\right)}",
+      "derivative": "exp(x)*sin(x) + exp(x)*cos(x)",
+      "derivativeLatex": "e^{x} \\sin{\\left(x \\right)} + e^{x} \\cos{\\left(x \\right)}",
       "primaryFamily": "product",
-      "secondaryFamilies": [
-        "logarithm",
-        "chain"
-      ],
       "difficulty": "hard",
       "basePoints": 220,
-      "composite": true,
       "steps": {
         "product": {
           "label": "f'\\cdot g",
-          "ascii": "3*x^2*ln(x^2 + 1)",
-          "latex": "3 x^{2} \\ln{\\left(x^{2} + 1 \\right)}",
-          "prefill": "3 x^{2} \\ln{\\left(x^{2} + 1 \\right)}+\\placeholder{}"
+          "ascii": "exp(x)*sin(x)",
+          "latex": "e^{x} \\sin{\\left(x \\right)}",
+          "prefill": "e^{x} \\sin{\\left(x \\right)}+\\placeholder{}"
         },
-        "inner": {
-          "label": "u' \\text{ con } u=x^{2} + 1",
-          "ascii": "2*x",
-          "latex": "2 x",
+        "trig": {
+          "label": "\\left(\\sin{\\left(x \\right)}\\right)'",
+          "ascii": "cos(x)",
+          "latex": "\\cos{\\left(x \\right)}",
           "prefill": null
         },
         "logexp": {
-          "label": "(\\ln u)'=\\tfrac{1}{u}\\,u'",
-          "ascii": "1/(x^2 + 1)",
-          "latex": "\\frac{1}{x^{2} + 1}",
+          "label": "\\left(e^{x}\\right)'",
+          "ascii": "exp(x)",
+          "latex": "e^{x}",
           "prefill": null
         }
       }
     },
     {
       "id": "product_h3",
-      "expression": "sqrt(x)*exp(3*x)",
-      "latex": "\\sqrt{x} e^{3 x}",
-      "derivative": "3*sqrt(x)*exp(3*x) + exp(3*x)/(2*sqrt(x))",
-      "derivativeLatex": "\\frac{e^{3 x}}{2 \\sqrt{x}} + 3 \\sqrt{x} e^{3 x}",
+      "expression": "ln(x)*cos(x)",
+      "latex": "\\ln{\\left(x \\right)} \\cos{\\left(x \\right)}",
+      "derivative": "-ln(x)*sin(x) + cos(x)/x",
+      "derivativeLatex": "\\frac{\\cos{\\left(x \\right)}}{x} - \\ln{\\left(x \\right)} \\sin{\\left(x \\right)}",
       "primaryFamily": "product",
-      "secondaryFamilies": [
-        "exponential",
-        "chain"
-      ],
       "difficulty": "hard",
       "basePoints": 220,
-      "composite": true,
       "steps": {
         "product": {
           "label": "f'\\cdot g",
-          "ascii": "exp(3*x)/(2*sqrt(x))",
-          "latex": "\\frac{e^{3 x}}{2 \\sqrt{x}}",
-          "prefill": "\\frac{e^{3 x}}{2 \\sqrt{x}}+\\placeholder{}"
+          "ascii": "cos(x)/x",
+          "latex": "\\frac{\\cos{\\left(x \\right)}}{x}",
+          "prefill": "\\frac{\\cos{\\left(x \\right)}}{x}+\\placeholder{}"
         },
-        "inner": {
-          "label": "u' \\text{ con } u=3 x",
-          "ascii": "3",
-          "latex": "3",
+        "trig": {
+          "label": "\\left(\\cos{\\left(x \\right)}\\right)'",
+          "ascii": "-sin(x)",
+          "latex": "- \\sin{\\left(x \\right)}",
           "prefill": null
         },
         "logexp": {
-          "label": "(e^u)'=e^u\\,u'",
-          "ascii": "exp(3*x)",
-          "latex": "e^{3 x}",
+          "label": "\\left(\\ln{\\left(x \\right)}\\right)'",
+          "ascii": "1/x",
+          "latex": "\\frac{1}{x}",
           "prefill": null
         }
       }
@@ -298,10 +359,8 @@
       "derivative": "-x/(x + 1)^2 + 1/(x + 1)",
       "derivativeLatex": "\\frac{x + 1 - x}{\\left(x + 1\\right)^{2}}",
       "primaryFamily": "quotient",
-      "secondaryFamilies": [],
       "difficulty": "easy",
       "basePoints": 100,
-      "composite": false,
       "steps": {
         "quotient": {
           "label": "f'\\cdot g \\text{ (numeratore)}",
@@ -313,41 +372,37 @@
     },
     {
       "id": "quotient_e2",
-      "expression": "x^2/(x-2)",
-      "latex": "\\frac{x^{2}}{x - 2}",
-      "derivative": "-x^2/(x - 2)^2 + 2*x/(x - 2)",
-      "derivativeLatex": "\\frac{2 x \\left(x - 2\\right) - x^{2}}{\\left(x - 2\\right)^{2}}",
+      "expression": "(x+2)/(x-1)",
+      "latex": "\\frac{x + 2}{x - 1}",
+      "derivative": "1/(x - 1) - (x + 2)/(x - 1)^2",
+      "derivativeLatex": "\\frac{x - 1 - \\left(x + 2\\right)}{\\left(x - 1\\right)^{2}}",
       "primaryFamily": "quotient",
-      "secondaryFamilies": [],
       "difficulty": "easy",
       "basePoints": 100,
-      "composite": false,
       "steps": {
         "quotient": {
           "label": "f'\\cdot g \\text{ (numeratore)}",
-          "ascii": "2*x*(x - 2)",
-          "latex": "2 x \\left(x - 2\\right)",
-          "prefill": "\\frac{2 x \\left(x - 2\\right)-\\placeholder{}}{\\left(x - 2\\right)^{2}}"
+          "ascii": "x - 1",
+          "latex": "x - 1",
+          "prefill": "\\frac{x - 1-\\placeholder{}}{\\left(x - 1\\right)^{2}}"
         }
       }
     },
     {
       "id": "quotient_e3",
-      "expression": "(2*x+3)/(x-1)",
-      "latex": "\\frac{2 x + 3}{x - 1}",
-      "derivative": "2/(x - 1) - (2*x + 3)/(x - 1)^2",
-      "derivativeLatex": "\\frac{2 x - 2 - \\left(2 x + 3\\right)}{\\left(x - 1\\right)^{2}}",
+      "expression": "(2*x)/(x-3)",
+      "latex": "\\frac{2 x}{x - 3}",
+      "derivative": "-2*x/(x - 3)^2 + 2/(x - 3)",
+      "derivativeLatex": "\\frac{2 x - 6 - 2 x}{\\left(x - 3\\right)^{2}}",
       "primaryFamily": "quotient",
-      "secondaryFamilies": [],
       "difficulty": "easy",
       "basePoints": 100,
-      "composite": false,
       "steps": {
         "quotient": {
           "label": "f'\\cdot g \\text{ (numeratore)}",
-          "ascii": "2*x - 2",
-          "latex": "2 x - 2",
-          "prefill": "\\frac{2 x - 2-\\placeholder{}}{\\left(x - 1\\right)^{2}}"
+          "ascii": "2*x - 6",
+          "latex": "2 x - 6",
+          "prefill": "\\frac{2 x - 6-\\placeholder{}}{\\left(x - 3\\right)^{2}}"
         }
       }
     },
@@ -358,16 +413,20 @@
       "derivative": "cos(x)/x - sin(x)/x^2",
       "derivativeLatex": "\\frac{x \\cos{\\left(x \\right)} - \\sin{\\left(x \\right)}}{x^{2}}",
       "primaryFamily": "quotient",
-      "secondaryFamilies": [],
       "difficulty": "medium",
       "basePoints": 150,
-      "composite": false,
       "steps": {
         "quotient": {
           "label": "f'\\cdot g \\text{ (numeratore)}",
           "ascii": "x*cos(x)",
           "latex": "x \\cos{\\left(x \\right)}",
           "prefill": "\\frac{x \\cos{\\left(x \\right)}-\\placeholder{}}{x^{2}}"
+        },
+        "trig": {
+          "label": "\\left(\\sin{\\left(x \\right)}\\right)'",
+          "ascii": "cos(x)",
+          "latex": "\\cos{\\left(x \\right)}",
+          "prefill": null
         }
       }
     },
@@ -378,12 +437,8 @@
       "derivative": "-ln(x)/x^2 + x^(-2)",
       "derivativeLatex": "\\frac{1 - \\ln{\\left(x \\right)}}{x^{2}}",
       "primaryFamily": "quotient",
-      "secondaryFamilies": [
-        "logarithm"
-      ],
       "difficulty": "medium",
       "basePoints": 150,
-      "composite": true,
       "steps": {
         "quotient": {
           "label": "f'\\cdot g \\text{ (numeratore)}",
@@ -401,37 +456,79 @@
     },
     {
       "id": "quotient_m3",
-      "expression": "(x^2+1)/(x^2-1)",
-      "latex": "\\frac{x^{2} + 1}{x^{2} - 1}",
-      "derivative": "2*x/(x^2 - 1) - 2*x*(x^2 + 1)/(x^2 - 1)^2",
-      "derivativeLatex": "\\frac{2 x \\left(x^{2} - 1\\right) - 2 x \\left(x^{2} + 1\\right)}{\\left(x^{2} - 1\\right)^{2}}",
+      "expression": "exp(x)/x",
+      "latex": "\\frac{e^{x}}{x}",
+      "derivative": "exp(x)/x - exp(x)/x^2",
+      "derivativeLatex": "\\frac{x e^{x} - e^{x}}{x^{2}}",
       "primaryFamily": "quotient",
-      "secondaryFamilies": [],
       "difficulty": "medium",
       "basePoints": 150,
-      "composite": false,
       "steps": {
         "quotient": {
           "label": "f'\\cdot g \\text{ (numeratore)}",
-          "ascii": "2*x*(x^2 - 1)",
-          "latex": "2 x \\left(x^{2} - 1\\right)",
-          "prefill": "\\frac{2 x \\left(x^{2} - 1\\right)-\\placeholder{}}{\\left(x^{2} - 1\\right)^{2}}"
+          "ascii": "x*exp(x)",
+          "latex": "x e^{x}",
+          "prefill": "\\frac{x e^{x}-\\placeholder{}}{x^{2}}"
+        },
+        "logexp": {
+          "label": "\\left(e^{x}\\right)'",
+          "ascii": "exp(x)",
+          "latex": "e^{x}",
+          "prefill": null
         }
       }
     },
     {
-      "id": "quotient_m4",
+      "id": "quotient_h1",
+      "expression": "x^2/(x^2+1)",
+      "latex": "\\frac{x^{2}}{x^{2} + 1}",
+      "derivative": "-2*x^3/(x^2 + 1)^2 + 2*x/(x^2 + 1)",
+      "derivativeLatex": "\\frac{2 x \\left(x^{2} + 1\\right) - 2 x^{3}}{\\left(x^{2} + 1\\right)^{2}}",
+      "primaryFamily": "quotient",
+      "difficulty": "hard",
+      "basePoints": 220,
+      "steps": {
+        "quotient": {
+          "label": "f'\\cdot g \\text{ (numeratore)}",
+          "ascii": "2*x*(x^2 + 1)",
+          "latex": "2 x \\left(x^{2} + 1\\right)",
+          "prefill": "\\frac{2 x \\left(x^{2} + 1\\right)-\\placeholder{}}{\\left(x^{2} + 1\\right)^{2}}"
+        }
+      }
+    },
+    {
+      "id": "quotient_h2",
+      "expression": "cos(x)/x^2",
+      "latex": "\\frac{\\cos{\\left(x \\right)}}{x^{2}}",
+      "derivative": "-sin(x)/x^2 - 2*cos(x)/x^3",
+      "derivativeLatex": "\\frac{- x^{2} \\sin{\\left(x \\right)} - 2 x \\cos{\\left(x \\right)}}{x^{4}}",
+      "primaryFamily": "quotient",
+      "difficulty": "hard",
+      "basePoints": 220,
+      "steps": {
+        "quotient": {
+          "label": "f'\\cdot g \\text{ (numeratore)}",
+          "ascii": "-x^2*sin(x)",
+          "latex": "- x^{2} \\sin{\\left(x \\right)}",
+          "prefill": "\\frac{- x^{2} \\sin{\\left(x \\right)}-\\placeholder{}}{x^{4}}"
+        },
+        "trig": {
+          "label": "\\left(\\cos{\\left(x \\right)}\\right)'",
+          "ascii": "-sin(x)",
+          "latex": "- \\sin{\\left(x \\right)}",
+          "prefill": null
+        }
+      }
+    },
+    {
+      "id": "quotient_h3",
       "expression": "exp(x)/(x+1)",
       "latex": "\\frac{e^{x}}{x + 1}",
       "derivative": "exp(x)/(x + 1) - exp(x)/(x + 1)^2",
       "derivativeLatex": "\\frac{\\left(x + 1\\right) e^{x} - e^{x}}{\\left(x + 1\\right)^{2}}",
       "primaryFamily": "quotient",
-      "secondaryFamilies": [
-        "exponential"
-      ],
-      "difficulty": "medium",
-      "basePoints": 150,
-      "composite": true,
+      "difficulty": "hard",
+      "basePoints": 220,
       "steps": {
         "quotient": {
           "label": "f'\\cdot g \\text{ (numeratore)}",
@@ -448,373 +545,356 @@
       }
     },
     {
-      "id": "quotient_h1",
-      "expression": "sin(x)/(x^2+1)",
-      "latex": "\\frac{\\sin{\\left(x \\right)}}{x^{2} + 1}",
-      "derivative": "-2*x*sin(x)/(x^2 + 1)^2 + cos(x)/(x^2 + 1)",
-      "derivativeLatex": "\\frac{\\left(x^{2} + 1\\right) \\cos{\\left(x \\right)} - 2 x \\sin{\\left(x \\right)}}{\\left(x^{2} + 1\\right)^{2}}",
-      "primaryFamily": "quotient",
-      "secondaryFamilies": [],
-      "difficulty": "hard",
-      "basePoints": 220,
-      "composite": false,
+      "id": "trig_e1",
+      "expression": "sin(x)+x^2",
+      "latex": "\\sin{\\left(x \\right)} + x^{2}",
+      "derivative": "2*x + cos(x)",
+      "derivativeLatex": "\\cos{\\left(x \\right)} + 2 x",
+      "primaryFamily": "trig",
+      "difficulty": "easy",
+      "basePoints": 100,
       "steps": {
-        "quotient": {
-          "label": "f'\\cdot g \\text{ (numeratore)}",
-          "ascii": "(x^2 + 1)*cos(x)",
-          "latex": "\\left(x^{2} + 1\\right) \\cos{\\left(x \\right)}",
-          "prefill": "\\frac{\\left(x^{2} + 1\\right) \\cos{\\left(x \\right)}-\\placeholder{}}{\\left(x^{2} + 1\\right)^{2}}"
+        "trig": {
+          "label": "\\left(\\sin{\\left(x \\right)}\\right)'",
+          "ascii": "cos(x)",
+          "latex": "\\cos{\\left(x \\right)}",
+          "prefill": "\\cos{\\left(x \\right)}+\\placeholder{}"
         }
       }
     },
     {
-      "id": "quotient_h2",
-      "expression": "ln(x)/(x^2+1)",
-      "latex": "\\frac{\\ln{\\left(x \\right)}}{x^{2} + 1}",
-      "derivative": "-2*x*ln(x)/(x^2 + 1)^2 + 1/(x*(x^2 + 1))",
-      "derivativeLatex": "\\frac{\\frac{x^{2} + 1}{x} - 2 x \\ln{\\left(x \\right)}}{\\left(x^{2} + 1\\right)^{2}}",
-      "primaryFamily": "quotient",
-      "secondaryFamilies": [
-        "logarithm"
-      ],
+      "id": "trig_e2",
+      "expression": "2*cos(x)+x",
+      "latex": "2 \\cos{\\left(x \\right)} + x",
+      "derivative": "1 - 2*sin(x)",
+      "derivativeLatex": "- 2 \\sin{\\left(x \\right)} + 1",
+      "primaryFamily": "trig",
+      "difficulty": "easy",
+      "basePoints": 100,
+      "steps": {
+        "trig": {
+          "label": "\\left(2 \\cos{\\left(x \\right)}\\right)'",
+          "ascii": "-2*sin(x)",
+          "latex": "- 2 \\sin{\\left(x \\right)}",
+          "prefill": "- 2 \\sin{\\left(x \\right)}+\\placeholder{}"
+        }
+      }
+    },
+    {
+      "id": "trig_e3",
+      "expression": "3*sin(x)-x",
+      "latex": "3 \\sin{\\left(x \\right)} - x",
+      "derivative": "3*cos(x) - 1",
+      "derivativeLatex": "3 \\cos{\\left(x \\right)} - 1",
+      "primaryFamily": "trig",
+      "difficulty": "easy",
+      "basePoints": 100,
+      "steps": {
+        "trig": {
+          "label": "\\left(3 \\sin{\\left(x \\right)}\\right)'",
+          "ascii": "3*cos(x)",
+          "latex": "3 \\cos{\\left(x \\right)}",
+          "prefill": "3 \\cos{\\left(x \\right)}+\\placeholder{}"
+        }
+      }
+    },
+    {
+      "id": "trig_m1",
+      "expression": "2*sin(x)-3*cos(x)",
+      "latex": "2 \\sin{\\left(x \\right)} - 3 \\cos{\\left(x \\right)}",
+      "derivative": "3*sin(x) + 2*cos(x)",
+      "derivativeLatex": "2 \\cos{\\left(x \\right)} + 3 \\sin{\\left(x \\right)}",
+      "primaryFamily": "trig",
+      "difficulty": "medium",
+      "basePoints": 150,
+      "steps": {
+        "trig": {
+          "label": "\\left(2 \\sin{\\left(x \\right)}\\right)'",
+          "ascii": "2*cos(x)",
+          "latex": "2 \\cos{\\left(x \\right)}",
+          "prefill": "2 \\cos{\\left(x \\right)}+\\placeholder{}"
+        }
+      }
+    },
+    {
+      "id": "trig_m2",
+      "expression": "4*cos(x)+x^3",
+      "latex": "4 \\cos{\\left(x \\right)} + x^{3}",
+      "derivative": "3*x^2 - 4*sin(x)",
+      "derivativeLatex": "- 4 \\sin{\\left(x \\right)} + 3 x^{2}",
+      "primaryFamily": "trig",
+      "difficulty": "medium",
+      "basePoints": 150,
+      "steps": {
+        "trig": {
+          "label": "\\left(4 \\cos{\\left(x \\right)}\\right)'",
+          "ascii": "-4*sin(x)",
+          "latex": "- 4 \\sin{\\left(x \\right)}",
+          "prefill": "- 4 \\sin{\\left(x \\right)}+\\placeholder{}"
+        }
+      }
+    },
+    {
+      "id": "trig_m3",
+      "expression": "5*sin(x)+2*x^2",
+      "latex": "5 \\sin{\\left(x \\right)} + 2 x^{2}",
+      "derivative": "4*x + 5*cos(x)",
+      "derivativeLatex": "5 \\cos{\\left(x \\right)} + 4 x",
+      "primaryFamily": "trig",
+      "difficulty": "medium",
+      "basePoints": 150,
+      "steps": {
+        "trig": {
+          "label": "\\left(5 \\sin{\\left(x \\right)}\\right)'",
+          "ascii": "5*cos(x)",
+          "latex": "5 \\cos{\\left(x \\right)}",
+          "prefill": "5 \\cos{\\left(x \\right)}+\\placeholder{}"
+        }
+      }
+    },
+    {
+      "id": "trig_h1",
+      "expression": "3*sin(x)-2*cos(x)+x^2",
+      "latex": "3 \\sin{\\left(x \\right)} - 2 \\cos{\\left(x \\right)} + x^{2}",
+      "derivative": "2*x + 2*sin(x) + 3*cos(x)",
+      "derivativeLatex": "3 \\cos{\\left(x \\right)} + 2 \\sin{\\left(x \\right)} + 2 x",
+      "primaryFamily": "trig",
       "difficulty": "hard",
       "basePoints": 220,
-      "composite": true,
       "steps": {
-        "quotient": {
-          "label": "f'\\cdot g \\text{ (numeratore)}",
-          "ascii": "(x^2 + 1)/x",
-          "latex": "\\frac{x^{2} + 1}{x}",
-          "prefill": "\\frac{\\frac{x^{2} + 1}{x}-\\placeholder{}}{\\left(x^{2} + 1\\right)^{2}}"
-        },
+        "trig": {
+          "label": "\\left(3 \\sin{\\left(x \\right)} - 2 \\cos{\\left(x \\right)}\\right)'",
+          "ascii": "2*sin(x) + 3*cos(x)",
+          "latex": "3 \\cos{\\left(x \\right)} + 2 \\sin{\\left(x \\right)}",
+          "prefill": "3 \\cos{\\left(x \\right)} + 2 \\sin{\\left(x \\right)}+\\placeholder{}"
+        }
+      }
+    },
+    {
+      "id": "trig_h2",
+      "expression": "4*cos(x)-sin(x)+5*x",
+      "latex": "4 \\cos{\\left(x \\right)} - \\sin{\\left(x \\right)} + 5 x",
+      "derivative": "-4*sin(x) - cos(x) + 5",
+      "derivativeLatex": "- 4 \\sin{\\left(x \\right)} - \\cos{\\left(x \\right)} + 5",
+      "primaryFamily": "trig",
+      "difficulty": "hard",
+      "basePoints": 220,
+      "steps": {
+        "trig": {
+          "label": "\\left(4 \\cos{\\left(x \\right)} - \\sin{\\left(x \\right)}\\right)'",
+          "ascii": "-4*sin(x) - cos(x)",
+          "latex": "- 4 \\sin{\\left(x \\right)} - \\cos{\\left(x \\right)}",
+          "prefill": "- 4 \\sin{\\left(x \\right)} - \\cos{\\left(x \\right)}+\\placeholder{}"
+        }
+      }
+    },
+    {
+      "id": "trig_h3",
+      "expression": "2*sin(x)+3*cos(x)-x^3",
+      "latex": "2 \\sin{\\left(x \\right)} + 3 \\cos{\\left(x \\right)} - x^{3}",
+      "derivative": "-3*x^2 - 3*sin(x) + 2*cos(x)",
+      "derivativeLatex": "2 \\cos{\\left(x \\right)} - 3 \\sin{\\left(x \\right)} - 3 x^{2}",
+      "primaryFamily": "trig",
+      "difficulty": "hard",
+      "basePoints": 220,
+      "steps": {
+        "trig": {
+          "label": "\\left(2 \\sin{\\left(x \\right)} + 3 \\cos{\\left(x \\right)}\\right)'",
+          "ascii": "-3*sin(x) + 2*cos(x)",
+          "latex": "2 \\cos{\\left(x \\right)} - 3 \\sin{\\left(x \\right)}",
+          "prefill": "2 \\cos{\\left(x \\right)} - 3 \\sin{\\left(x \\right)}+\\placeholder{}"
+        }
+      }
+    },
+    {
+      "id": "logexp_e1",
+      "expression": "ln(x)+x^2",
+      "latex": "\\ln{\\left(x \\right)} + x^{2}",
+      "derivative": "2*x + 1/x",
+      "derivativeLatex": "\\frac{1}{x} + 2 x",
+      "primaryFamily": "logexp",
+      "difficulty": "easy",
+      "basePoints": 100,
+      "steps": {
         "logexp": {
           "label": "\\left(\\ln{\\left(x \\right)}\\right)'",
           "ascii": "1/x",
           "latex": "\\frac{1}{x}",
-          "prefill": null
+          "prefill": "\\frac{1}{x}+\\placeholder{}"
         }
       }
     },
     {
-      "id": "quotient_h3",
-      "expression": "exp(2*x)/(x^2+1)",
-      "latex": "\\frac{e^{2 x}}{x^{2} + 1}",
-      "derivative": "-2*x*exp(2*x)/(x^2 + 1)^2 + 2*exp(2*x)/(x^2 + 1)",
-      "derivativeLatex": "\\frac{2 \\left(x^{2} + 1\\right) e^{2 x} - 2 x e^{2 x}}{\\left(x^{2} + 1\\right)^{2}}",
-      "primaryFamily": "quotient",
-      "secondaryFamilies": [
-        "exponential",
-        "chain"
-      ],
-      "difficulty": "hard",
-      "basePoints": 220,
-      "composite": true,
-      "steps": {
-        "quotient": {
-          "label": "f'\\cdot g \\text{ (numeratore)}",
-          "ascii": "2*(x^2 + 1)*exp(2*x)",
-          "latex": "2 \\left(x^{2} + 1\\right) e^{2 x}",
-          "prefill": "\\frac{2 \\left(x^{2} + 1\\right) e^{2 x}-\\placeholder{}}{\\left(x^{2} + 1\\right)^{2}}"
-        },
-        "inner": {
-          "label": "u' \\text{ con } u=2 x",
-          "ascii": "2",
-          "latex": "2",
-          "prefill": null
-        },
-        "logexp": {
-          "label": "(e^u)'=e^u\\,u'",
-          "ascii": "exp(2*x)",
-          "latex": "e^{2 x}",
-          "prefill": null
-        }
-      }
-    },
-    {
-      "id": "quotient_h4",
-      "expression": "sin(x^2)/x",
-      "latex": "\\frac{\\sin{\\left(x^{2} \\right)}}{x}",
-      "derivative": "2*cos(x^2) - sin(x^2)/x^2",
-      "derivativeLatex": "\\frac{2 x^{2} \\cos{\\left(x^{2} \\right)} - \\sin{\\left(x^{2} \\right)}}{x^{2}}",
-      "primaryFamily": "quotient",
-      "secondaryFamilies": [
-        "chain"
-      ],
-      "difficulty": "hard",
-      "basePoints": 220,
-      "composite": true,
-      "steps": {
-        "quotient": {
-          "label": "f'\\cdot g \\text{ (numeratore)}",
-          "ascii": "2*x^2*cos(x^2)",
-          "latex": "2 x^{2} \\cos{\\left(x^{2} \\right)}",
-          "prefill": "\\frac{2 x^{2} \\cos{\\left(x^{2} \\right)}-\\placeholder{}}{x^{2}}"
-        },
-        "inner": {
-          "label": "u' \\text{ con } u=x^{2}",
-          "ascii": "2*x",
-          "latex": "2 x",
-          "prefill": null
-        }
-      }
-    },
-    {
-      "id": "logarithm_e1",
-      "expression": "ln(3*x)",
-      "latex": "\\ln{\\left(3 x \\right)}",
-      "derivative": "1/x",
-      "derivativeLatex": "\\frac{1}{x}",
-      "primaryFamily": "logarithm",
-      "secondaryFamilies": [
-        "chain"
-      ],
+      "id": "logexp_e2",
+      "expression": "exp(x)-3*x",
+      "latex": "e^{x} - 3 x",
+      "derivative": "exp(x) - 3",
+      "derivativeLatex": "e^{x} - 3",
+      "primaryFamily": "logexp",
       "difficulty": "easy",
       "basePoints": 100,
-      "composite": true,
+      "steps": {
+        "logexp": {
+          "label": "\\left(e^{x}\\right)'",
+          "ascii": "exp(x)",
+          "latex": "e^{x}",
+          "prefill": "e^{x}+\\placeholder{}"
+        }
+      }
+    },
+    {
+      "id": "logexp_e3",
+      "expression": "2*ln(x)+x",
+      "latex": "2 \\ln{\\left(x \\right)} + x",
+      "derivative": "1 + 2/x",
+      "derivativeLatex": "\\frac{2}{x} + 1",
+      "primaryFamily": "logexp",
+      "difficulty": "easy",
+      "basePoints": 100,
+      "steps": {
+        "logexp": {
+          "label": "\\left(2 \\ln{\\left(x \\right)}\\right)'",
+          "ascii": "2/x",
+          "latex": "\\frac{2}{x}",
+          "prefill": "\\frac{2}{x}+\\placeholder{}"
+        }
+      }
+    },
+    {
+      "id": "logexp_m1",
+      "expression": "3*ln(x)-2*exp(x)",
+      "latex": "3 \\ln{\\left(x \\right)} - 2 e^{x}",
+      "derivative": "-2*exp(x) + 3/x",
+      "derivativeLatex": "\\frac{3}{x} - 2 e^{x}",
+      "primaryFamily": "logexp",
+      "difficulty": "medium",
+      "basePoints": 150,
+      "steps": {
+        "logexp": {
+          "label": "\\left(3 \\ln{\\left(x \\right)}\\right)'",
+          "ascii": "3/x",
+          "latex": "\\frac{3}{x}",
+          "prefill": "\\frac{3}{x}+\\placeholder{}"
+        }
+      }
+    },
+    {
+      "id": "logexp_m2",
+      "expression": "exp(x)+4*ln(x)",
+      "latex": "e^{x} + 4 \\ln{\\left(x \\right)}",
+      "derivative": "exp(x) + 4/x",
+      "derivativeLatex": "e^{x} + \\frac{4}{x}",
+      "primaryFamily": "logexp",
+      "difficulty": "medium",
+      "basePoints": 150,
+      "steps": {
+        "logexp": {
+          "label": "\\left(e^{x}\\right)'",
+          "ascii": "exp(x)",
+          "latex": "e^{x}",
+          "prefill": "e^{x}+\\placeholder{}"
+        }
+      }
+    },
+    {
+      "id": "logexp_m3",
+      "expression": "x^3+5*exp(x)",
+      "latex": "x^{3} + 5 e^{x}",
+      "derivative": "3*x^2 + 5*exp(x)",
+      "derivativeLatex": "3 x^{2} + 5 e^{x}",
+      "primaryFamily": "logexp",
+      "difficulty": "medium",
+      "basePoints": 150,
+      "steps": {
+        "logexp": {
+          "label": "\\left(5 e^{x}\\right)'",
+          "ascii": "5*exp(x)",
+          "latex": "5 e^{x}",
+          "prefill": "5 e^{x}+\\placeholder{}"
+        }
+      }
+    },
+    {
+      "id": "logexp_h1",
+      "expression": "2*exp(x)+5*ln(x)-x^3",
+      "latex": "2 e^{x} + 5 \\ln{\\left(x \\right)} - x^{3}",
+      "derivative": "-3*x^2 + 2*exp(x) + 5/x",
+      "derivativeLatex": "2 e^{x} + \\frac{5}{x} - 3 x^{2}",
+      "primaryFamily": "logexp",
+      "difficulty": "hard",
+      "basePoints": 220,
+      "steps": {
+        "logexp": {
+          "label": "\\left(2 e^{x} + 5 \\ln{\\left(x \\right)}\\right)'",
+          "ascii": "2*exp(x) + 5/x",
+          "latex": "2 e^{x} + \\frac{5}{x}",
+          "prefill": "2 e^{x} + \\frac{5}{x}+\\placeholder{}"
+        }
+      }
+    },
+    {
+      "id": "logexp_h2",
+      "expression": "4*ln(x)-exp(x)+x^2",
+      "latex": "4 \\ln{\\left(x \\right)} - e^{x} + x^{2}",
+      "derivative": "2*x - exp(x) + 4/x",
+      "derivativeLatex": "\\frac{4}{x} - e^{x} + 2 x",
+      "primaryFamily": "logexp",
+      "difficulty": "hard",
+      "basePoints": 220,
+      "steps": {
+        "logexp": {
+          "label": "\\left(4 \\ln{\\left(x \\right)} - e^{x}\\right)'",
+          "ascii": "-exp(x) + 4/x",
+          "latex": "\\frac{4}{x} - e^{x}",
+          "prefill": "\\frac{4}{x} - e^{x}+\\placeholder{}"
+        }
+      }
+    },
+    {
+      "id": "logexp_h3",
+      "expression": "3*exp(x)-2*ln(x)+x^4",
+      "latex": "3 e^{x} - 2 \\ln{\\left(x \\right)} + x^{4}",
+      "derivative": "4*x^3 + 3*exp(x) - 2/x",
+      "derivativeLatex": "3 e^{x} - \\frac{2}{x} + 4 x^{3}",
+      "primaryFamily": "logexp",
+      "difficulty": "hard",
+      "basePoints": 220,
+      "steps": {
+        "logexp": {
+          "label": "\\left(3 e^{x} - 2 \\ln{\\left(x \\right)}\\right)'",
+          "ascii": "3*exp(x) - 2/x",
+          "latex": "3 e^{x} - \\frac{2}{x}",
+          "prefill": "3 e^{x} - \\frac{2}{x}+\\placeholder{}"
+        }
+      }
+    },
+    {
+      "id": "chain_b1",
+      "expression": "sin(3*x)",
+      "latex": "\\sin{\\left(3 x \\right)}",
+      "derivative": "3*cos(3*x)",
+      "derivativeLatex": "3 \\cos{\\left(3 x \\right)}",
+      "primaryFamily": "chain",
+      "difficulty": "hard",
+      "basePoints": 220,
       "steps": {
         "inner": {
           "label": "u' \\text{ con } u=3 x",
           "ascii": "3",
           "latex": "3",
           "prefill": "\\placeholder{}\\cdot3"
-        },
-        "logexp": {
-          "label": "(\\ln u)'=\\tfrac{1}{u}\\,u'",
-          "ascii": "1/(3*x)",
-          "latex": "\\frac{1}{3 x}",
-          "prefill": "\\frac{1}{3 x}\\cdot\\placeholder{}"
         }
       }
     },
     {
-      "id": "logarithm_e2",
-      "expression": "ln(x)+x^2",
-      "latex": "x^{2} + \\ln{\\left(x \\right)}",
-      "derivative": "2*x + 1/x",
-      "derivativeLatex": "2 x + \\frac{1}{x}",
-      "primaryFamily": "logarithm",
-      "secondaryFamilies": [],
-      "difficulty": "easy",
-      "basePoints": 100,
-      "composite": false,
-      "steps": {
-        "logexp": {
-          "label": "\\left(\\ln{\\left(x \\right)}\\right)'",
-          "ascii": "1/x",
-          "latex": "\\frac{1}{x}",
-          "prefill": null
-        }
-      }
-    },
-    {
-      "id": "logarithm_e3",
-      "expression": "3*ln(x)-2*x",
-      "latex": "- 2 x + 3 \\ln{\\left(x \\right)}",
-      "derivative": "-2 + 3/x",
-      "derivativeLatex": "-2 + \\frac{3}{x}",
-      "primaryFamily": "logarithm",
-      "secondaryFamilies": [],
-      "difficulty": "easy",
-      "basePoints": 100,
-      "composite": false,
-      "steps": {
-        "logexp": {
-          "label": "\\left(\\ln{\\left(x \\right)}\\right)'",
-          "ascii": "1/x",
-          "latex": "\\frac{1}{x}",
-          "prefill": null
-        }
-      }
-    },
-    {
-      "id": "logarithm_m1",
-      "expression": "ln(x^2+1)",
-      "latex": "\\ln{\\left(x^{2} + 1 \\right)}",
-      "derivative": "2*x/(x^2 + 1)",
-      "derivativeLatex": "\\frac{2 x}{x^{2} + 1}",
-      "primaryFamily": "logarithm",
-      "secondaryFamilies": [
-        "chain"
-      ],
-      "difficulty": "medium",
-      "basePoints": 150,
-      "composite": true,
-      "steps": {
-        "inner": {
-          "label": "u' \\text{ con } u=x^{2} + 1",
-          "ascii": "2*x",
-          "latex": "2 x",
-          "prefill": "\\placeholder{}\\cdot2 x"
-        },
-        "logexp": {
-          "label": "(\\ln u)'=\\tfrac{1}{u}\\,u'",
-          "ascii": "1/(x^2 + 1)",
-          "latex": "\\frac{1}{x^{2} + 1}",
-          "prefill": "\\frac{1}{x^{2} + 1}\\cdot\\placeholder{}"
-        }
-      }
-    },
-    {
-      "id": "logarithm_m2",
-      "expression": "ln(sin(x))",
-      "latex": "\\ln{\\left(\\sin{\\left(x \\right)} \\right)}",
-      "derivative": "cos(x)/sin(x)",
-      "derivativeLatex": "\\frac{\\cos{\\left(x \\right)}}{\\sin{\\left(x \\right)}}",
-      "primaryFamily": "logarithm",
-      "secondaryFamilies": [
-        "chain"
-      ],
-      "difficulty": "medium",
-      "basePoints": 150,
-      "composite": true,
-      "steps": {
-        "inner": {
-          "label": "u' \\text{ con } u=\\sin{\\left(x \\right)}",
-          "ascii": "cos(x)",
-          "latex": "\\cos{\\left(x \\right)}",
-          "prefill": "\\placeholder{}\\cdot\\cos{\\left(x \\right)}"
-        },
-        "logexp": {
-          "label": "(\\ln u)'=\\tfrac{1}{u}\\,u'",
-          "ascii": "1/sin(x)",
-          "latex": "\\frac{1}{\\sin{\\left(x \\right)}}",
-          "prefill": "\\frac{1}{\\sin{\\left(x \\right)}}\\cdot\\placeholder{}"
-        }
-      }
-    },
-    {
-      "id": "logarithm_m3",
-      "expression": "ln(2*x^3+5)",
-      "latex": "\\ln{\\left(2 x^{3} + 5 \\right)}",
-      "derivative": "6*x^2/(2*x^3 + 5)",
-      "derivativeLatex": "\\frac{6 x^{2}}{2 x^{3} + 5}",
-      "primaryFamily": "logarithm",
-      "secondaryFamilies": [
-        "chain"
-      ],
-      "difficulty": "medium",
-      "basePoints": 150,
-      "composite": true,
-      "steps": {
-        "inner": {
-          "label": "u' \\text{ con } u=2 x^{3} + 5",
-          "ascii": "6*x^2",
-          "latex": "6 x^{2}",
-          "prefill": "\\placeholder{}\\cdot6 x^{2}"
-        },
-        "logexp": {
-          "label": "(\\ln u)'=\\tfrac{1}{u}\\,u'",
-          "ascii": "1/(2*x^3 + 5)",
-          "latex": "\\frac{1}{2 x^{3} + 5}",
-          "prefill": "\\frac{1}{2 x^{3} + 5}\\cdot\\placeholder{}"
-        }
-      }
-    },
-    {
-      "id": "logarithm_h1",
-      "expression": "ln(x)^2",
-      "latex": "\\ln{\\left(x \\right)}^{2}",
-      "derivative": "2*ln(x)/x",
-      "derivativeLatex": "\\frac{2 \\ln{\\left(x \\right)}}{x}",
-      "primaryFamily": "logarithm",
-      "secondaryFamilies": [
-        "chain"
-      ],
-      "difficulty": "hard",
-      "basePoints": 220,
-      "composite": true,
-      "steps": {
-        "inner": {
-          "label": "u' \\text{ con } u=\\ln{\\left(x \\right)}",
-          "ascii": "1/x",
-          "latex": "\\frac{1}{x}",
-          "prefill": "\\placeholder{}\\cdot\\frac{1}{x}"
-        },
-        "logexp": {
-          "label": "\\left(\\ln{\\left(x \\right)}\\right)'",
-          "ascii": "1/x",
-          "latex": "\\frac{1}{x}",
-          "prefill": null
-        }
-      }
-    },
-    {
-      "id": "logarithm_h2",
-      "expression": "ln(exp(x)+x)",
-      "latex": "\\ln{\\left(x + e^{x} \\right)}",
-      "derivative": "(exp(x) + 1)/(x + exp(x))",
-      "derivativeLatex": "\\frac{e^{x} + 1}{x + e^{x}}",
-      "primaryFamily": "logarithm",
-      "secondaryFamilies": [
-        "chain",
-        "exponential"
-      ],
-      "difficulty": "hard",
-      "basePoints": 220,
-      "composite": true,
-      "steps": {
-        "inner": {
-          "label": "u' \\text{ con } u=x + e^{x}",
-          "ascii": "exp(x) + 1",
-          "latex": "e^{x} + 1",
-          "prefill": "\\placeholder{}\\cdot\\left(e^{x} + 1\\right)"
-        },
-        "logexp": {
-          "label": "(\\ln u)'=\\tfrac{1}{u}\\,u'",
-          "ascii": "1/(x + exp(x))",
-          "latex": "\\frac{1}{x + e^{x}}",
-          "prefill": "\\frac{1}{x + e^{x}}\\cdot\\placeholder{}"
-        }
-      }
-    },
-    {
-      "id": "logarithm_h3",
-      "expression": "ln(x^2+3*x)/x",
-      "latex": "\\frac{\\ln{\\left(x^{2} + 3 x \\right)}}{x}",
-      "derivative": "(2*x + 3)/(x*(x^2 + 3*x)) - ln(x^2 + 3*x)/x^2",
-      "derivativeLatex": "\\frac{\\frac{x \\left(2 x + 3\\right)}{x^{2} + 3 x} - \\ln{\\left(x^{2} + 3 x \\right)}}{x^{2}}",
-      "primaryFamily": "logarithm",
-      "secondaryFamilies": [
-        "quotient",
-        "chain"
-      ],
-      "difficulty": "hard",
-      "basePoints": 220,
-      "composite": true,
-      "steps": {
-        "quotient": {
-          "label": "f'\\cdot g \\text{ (numeratore)}",
-          "ascii": "x*(2*x + 3)/(x^2 + 3*x)",
-          "latex": "\\frac{x \\left(2 x + 3\\right)}{x^{2} + 3 x}",
-          "prefill": "\\frac{\\frac{x \\left(2 x + 3\\right)}{x^{2} + 3 x}-\\placeholder{}}{x^{2}}"
-        },
-        "inner": {
-          "label": "u' \\text{ con } u=x^{2} + 3 x",
-          "ascii": "2*x + 3",
-          "latex": "2 x + 3",
-          "prefill": null
-        },
-        "logexp": {
-          "label": "(\\ln u)'=\\tfrac{1}{u}\\,u'",
-          "ascii": "1/(x^2 + 3*x)",
-          "latex": "\\frac{1}{x^{2} + 3 x}",
-          "prefill": null
-        }
-      }
-    },
-    {
-      "id": "exponential_e1",
+      "id": "chain_b2",
       "expression": "exp(2*x)",
       "latex": "e^{2 x}",
       "derivative": "2*exp(2*x)",
       "derivativeLatex": "2 e^{2 x}",
-      "primaryFamily": "exponential",
-      "secondaryFamilies": [
-        "chain"
-      ],
-      "difficulty": "easy",
-      "basePoints": 100,
-      "composite": true,
+      "primaryFamily": "chain",
+      "difficulty": "hard",
+      "basePoints": 220,
       "steps": {
         "inner": {
           "label": "u' \\text{ con } u=2 x",
@@ -831,86 +911,92 @@
       }
     },
     {
-      "id": "exponential_e2",
-      "expression": "exp(x)+x^3",
-      "latex": "x^{3} + e^{x}",
-      "derivative": "3*x^2 + exp(x)",
-      "derivativeLatex": "3 x^{2} + e^{x}",
-      "primaryFamily": "exponential",
-      "secondaryFamilies": [],
-      "difficulty": "easy",
-      "basePoints": 100,
-      "composite": false,
-      "steps": {
-        "logexp": {
-          "label": "\\left(e^{x}\\right)'",
-          "ascii": "exp(x)",
-          "latex": "e^{x}",
-          "prefill": null
-        }
-      }
-    },
-    {
-      "id": "exponential_e3",
-      "expression": "5*exp(x)-x^2",
-      "latex": "- x^{2} + 5 e^{x}",
-      "derivative": "-2*x + 5*exp(x)",
-      "derivativeLatex": "- 2 x + 5 e^{x}",
-      "primaryFamily": "exponential",
-      "secondaryFamilies": [],
-      "difficulty": "easy",
-      "basePoints": 100,
-      "composite": false,
-      "steps": {
-        "logexp": {
-          "label": "\\left(e^{x}\\right)'",
-          "ascii": "exp(x)",
-          "latex": "e^{x}",
-          "prefill": null
-        }
-      }
-    },
-    {
-      "id": "exponential_e4",
-      "expression": "exp(-x)",
-      "latex": "e^{- x}",
-      "derivative": "-exp(-x)",
-      "derivativeLatex": "- e^{- x}",
-      "primaryFamily": "exponential",
-      "secondaryFamilies": [
-        "chain"
-      ],
-      "difficulty": "easy",
-      "basePoints": 100,
-      "composite": true,
+      "id": "chain_b3",
+      "expression": "ln(x^2+1)",
+      "latex": "\\ln{\\left(x^{2} + 1 \\right)}",
+      "derivative": "2*x/(x^2 + 1)",
+      "derivativeLatex": "\\frac{2 x}{x^{2} + 1}",
+      "primaryFamily": "chain",
+      "difficulty": "hard",
+      "basePoints": 220,
       "steps": {
         "inner": {
-          "label": "u' \\text{ con } u=- x",
-          "ascii": "-1",
-          "latex": "-1",
-          "prefill": "\\placeholder{}\\cdot\\left(-1\\right)"
+          "label": "u' \\text{ con } u=x^{2} + 1",
+          "ascii": "2*x",
+          "latex": "2 x",
+          "prefill": "\\placeholder{}\\cdot2 x"
         },
         "logexp": {
-          "label": "(e^u)'=e^u\\,u'",
-          "ascii": "exp(-x)",
-          "latex": "e^{- x}",
-          "prefill": "e^{- x}\\cdot\\placeholder{}"
+          "label": "(\\ln u)'=\\tfrac{1}{u}\\,u'",
+          "ascii": "1/(x^2 + 1)",
+          "latex": "\\frac{1}{x^{2} + 1}",
+          "prefill": "\\frac{1}{x^{2} + 1}\\cdot\\placeholder{}"
         }
       }
     },
     {
-      "id": "exponential_m1",
+      "id": "chain_b4",
+      "expression": "(2*x+1)^3",
+      "latex": "\\left(2 x + 1\\right)^{3}",
+      "derivative": "6*(2*x + 1)^2",
+      "derivativeLatex": "6 \\left(2 x + 1\\right)^{2}",
+      "primaryFamily": "chain",
+      "difficulty": "hard",
+      "basePoints": 220,
+      "steps": {
+        "inner": {
+          "label": "u' \\text{ con } u=2 x + 1",
+          "ascii": "2",
+          "latex": "2",
+          "prefill": "\\placeholder{}\\cdot2"
+        }
+      }
+    },
+    {
+      "id": "chain_b5",
+      "expression": "cos(x^2)",
+      "latex": "\\cos{\\left(x^{2} \\right)}",
+      "derivative": "-2*x*sin(x^2)",
+      "derivativeLatex": "- 2 x \\sin{\\left(x^{2} \\right)}",
+      "primaryFamily": "chain",
+      "difficulty": "hard",
+      "basePoints": 220,
+      "steps": {
+        "inner": {
+          "label": "u' \\text{ con } u=x^{2}",
+          "ascii": "2*x",
+          "latex": "2 x",
+          "prefill": "\\placeholder{}\\cdot2 x"
+        }
+      }
+    },
+    {
+      "id": "chain_b6",
+      "expression": "sqrt(x^2+1)",
+      "latex": "\\sqrt{x^{2} + 1}",
+      "derivative": "x/sqrt(x^2 + 1)",
+      "derivativeLatex": "\\frac{x}{\\sqrt{x^{2} + 1}}",
+      "primaryFamily": "chain",
+      "difficulty": "hard",
+      "basePoints": 220,
+      "steps": {
+        "inner": {
+          "label": "u' \\text{ con } u=x^{2} + 1",
+          "ascii": "2*x",
+          "latex": "2 x",
+          "prefill": "\\placeholder{}\\cdot2 x"
+        }
+      }
+    },
+    {
+      "id": "chain_b7",
       "expression": "exp(x^2)",
       "latex": "e^{x^{2}}",
       "derivative": "2*x*exp(x^2)",
       "derivativeLatex": "2 x e^{x^{2}}",
-      "primaryFamily": "exponential",
-      "secondaryFamilies": [
-        "chain"
-      ],
-      "difficulty": "medium",
-      "basePoints": 150,
-      "composite": true,
+      "primaryFamily": "chain",
+      "difficulty": "hard",
+      "basePoints": 220,
       "steps": {
         "inner": {
           "label": "u' \\text{ con } u=x^{2}",
@@ -927,18 +1013,14 @@
       }
     },
     {
-      "id": "exponential_m2",
-      "expression": "exp(3*x+1)",
-      "latex": "e^{3 x + 1}",
-      "derivative": "3*exp(3*x + 1)",
-      "derivativeLatex": "3 e^{3 x + 1}",
-      "primaryFamily": "exponential",
-      "secondaryFamilies": [
-        "chain"
-      ],
-      "difficulty": "medium",
-      "basePoints": 150,
-      "composite": true,
+      "id": "chain_b8",
+      "expression": "ln(3*x+1)",
+      "latex": "\\ln{\\left(3 x + 1 \\right)}",
+      "derivative": "3/(3*x + 1)",
+      "derivativeLatex": "\\frac{3}{3 x + 1}",
+      "primaryFamily": "chain",
+      "difficulty": "hard",
+      "basePoints": 220,
       "steps": {
         "inner": {
           "label": "u' \\text{ con } u=3 x + 1",
@@ -947,359 +1029,10 @@
           "prefill": "\\placeholder{}\\cdot3"
         },
         "logexp": {
-          "label": "(e^u)'=e^u\\,u'",
-          "ascii": "exp(3*x + 1)",
-          "latex": "e^{3 x + 1}",
-          "prefill": "e^{3 x + 1}\\cdot\\placeholder{}"
-        }
-      }
-    },
-    {
-      "id": "exponential_m3",
-      "expression": "exp(sin(x))",
-      "latex": "e^{\\sin{\\left(x \\right)}}",
-      "derivative": "exp(sin(x))*cos(x)",
-      "derivativeLatex": "e^{\\sin{\\left(x \\right)}} \\cos{\\left(x \\right)}",
-      "primaryFamily": "exponential",
-      "secondaryFamilies": [
-        "chain"
-      ],
-      "difficulty": "medium",
-      "basePoints": 150,
-      "composite": true,
-      "steps": {
-        "inner": {
-          "label": "u' \\text{ con } u=\\sin{\\left(x \\right)}",
-          "ascii": "cos(x)",
-          "latex": "\\cos{\\left(x \\right)}",
-          "prefill": "\\placeholder{}\\cdot\\cos{\\left(x \\right)}"
-        },
-        "logexp": {
-          "label": "(e^u)'=e^u\\,u'",
-          "ascii": "exp(sin(x))",
-          "latex": "e^{\\sin{\\left(x \\right)}}",
-          "prefill": "e^{\\sin{\\left(x \\right)}}\\cdot\\placeholder{}"
-        }
-      }
-    },
-    {
-      "id": "exponential_h1",
-      "expression": "exp(sqrt(x))",
-      "latex": "e^{\\sqrt{x}}",
-      "derivative": "exp(sqrt(x))/(2*sqrt(x))",
-      "derivativeLatex": "\\frac{e^{\\sqrt{x}}}{2 \\sqrt{x}}",
-      "primaryFamily": "exponential",
-      "secondaryFamilies": [
-        "chain"
-      ],
-      "difficulty": "hard",
-      "basePoints": 220,
-      "composite": true,
-      "steps": {
-        "inner": {
-          "label": "u' \\text{ con } u=\\sqrt{x}",
-          "ascii": "1/(2*sqrt(x))",
-          "latex": "\\frac{1}{2 \\sqrt{x}}",
-          "prefill": "\\placeholder{}\\cdot\\frac{1}{2 \\sqrt{x}}"
-        },
-        "logexp": {
-          "label": "(e^u)'=e^u\\,u'",
-          "ascii": "exp(sqrt(x))",
-          "latex": "e^{\\sqrt{x}}",
-          "prefill": "e^{\\sqrt{x}}\\cdot\\placeholder{}"
-        }
-      }
-    },
-    {
-      "id": "exponential_h2",
-      "expression": "exp(x*ln(x))",
-      "latex": "e^{x \\ln{\\left(x \\right)}}",
-      "derivative": "(ln(x) + 1)*exp(x*ln(x))",
-      "derivativeLatex": "\\left(\\ln{\\left(x \\right)} + 1\\right) e^{x \\ln{\\left(x \\right)}}",
-      "primaryFamily": "exponential",
-      "secondaryFamilies": [
-        "chain",
-        "product",
-        "logarithm"
-      ],
-      "difficulty": "hard",
-      "basePoints": 220,
-      "composite": true,
-      "steps": {
-        "inner": {
-          "label": "u' \\text{ con } u=x \\ln{\\left(x \\right)}",
-          "ascii": "ln(x) + 1",
-          "latex": "\\ln{\\left(x \\right)} + 1",
-          "prefill": "\\placeholder{}\\cdot\\left(\\ln{\\left(x \\right)} + 1\\right)"
-        },
-        "logexp": {
-          "label": "(e^u)'=e^u\\,u'",
-          "ascii": "exp(x*ln(x))",
-          "latex": "e^{x \\ln{\\left(x \\right)}}",
-          "prefill": "e^{x \\ln{\\left(x \\right)}}\\cdot\\placeholder{}"
-        }
-      }
-    },
-    {
-      "id": "exponential_h3",
-      "expression": "x^2*exp(x^2)",
-      "latex": "x^{2} e^{x^{2}}",
-      "derivative": "2*x^3*exp(x^2) + 2*x*exp(x^2)",
-      "derivativeLatex": "2 x e^{x^{2}} + 2 x^{3} e^{x^{2}}",
-      "primaryFamily": "exponential",
-      "secondaryFamilies": [
-        "product",
-        "chain"
-      ],
-      "difficulty": "hard",
-      "basePoints": 220,
-      "composite": true,
-      "steps": {
-        "product": {
-          "label": "f'\\cdot g",
-          "ascii": "2*x*exp(x^2)",
-          "latex": "2 x e^{x^{2}}",
-          "prefill": "2 x e^{x^{2}}+\\placeholder{}"
-        },
-        "inner": {
-          "label": "u' \\text{ con } u=x^{2}",
-          "ascii": "2*x",
-          "latex": "2 x",
-          "prefill": null
-        },
-        "logexp": {
-          "label": "(e^u)'=e^u\\,u'",
-          "ascii": "exp(x^2)",
-          "latex": "e^{x^{2}}",
-          "prefill": null
-        }
-      }
-    },
-    {
-      "id": "chain_e1",
-      "expression": "sin(3*x)",
-      "latex": "\\sin{\\left(3 x \\right)}",
-      "derivative": "3*cos(3*x)",
-      "derivativeLatex": "3 \\cos{\\left(3 x \\right)}",
-      "primaryFamily": "chain",
-      "secondaryFamilies": [],
-      "difficulty": "easy",
-      "basePoints": 100,
-      "composite": false,
-      "steps": {
-        "inner": {
-          "label": "u' \\text{ con } u=3 x",
-          "ascii": "3",
-          "latex": "3",
-          "prefill": "\\placeholder{}\\cdot3"
-        }
-      }
-    },
-    {
-      "id": "chain_e2",
-      "expression": "(2*x+1)^3",
-      "latex": "\\left(2 x + 1\\right)^{3}",
-      "derivative": "6*(2*x + 1)^2",
-      "derivativeLatex": "6 \\left(2 x + 1\\right)^{2}",
-      "primaryFamily": "chain",
-      "secondaryFamilies": [],
-      "difficulty": "easy",
-      "basePoints": 100,
-      "composite": false,
-      "steps": {
-        "inner": {
-          "label": "u' \\text{ con } u=2 x + 1",
-          "ascii": "2",
-          "latex": "2",
-          "prefill": "\\placeholder{}\\cdot2"
-        }
-      }
-    },
-    {
-      "id": "chain_e3",
-      "expression": "cos(5*x)",
-      "latex": "\\cos{\\left(5 x \\right)}",
-      "derivative": "-5*sin(5*x)",
-      "derivativeLatex": "- 5 \\sin{\\left(5 x \\right)}",
-      "primaryFamily": "chain",
-      "secondaryFamilies": [],
-      "difficulty": "easy",
-      "basePoints": 100,
-      "composite": false,
-      "steps": {
-        "inner": {
-          "label": "u' \\text{ con } u=5 x",
-          "ascii": "5",
-          "latex": "5",
-          "prefill": "\\placeholder{}\\cdot5"
-        }
-      }
-    },
-    {
-      "id": "chain_m1",
-      "expression": "sqrt(x^2+1)",
-      "latex": "\\sqrt{x^{2} + 1}",
-      "derivative": "x/sqrt(x^2 + 1)",
-      "derivativeLatex": "\\frac{x}{\\sqrt{x^{2} + 1}}",
-      "primaryFamily": "chain",
-      "secondaryFamilies": [],
-      "difficulty": "medium",
-      "basePoints": 150,
-      "composite": false,
-      "steps": {
-        "inner": {
-          "label": "u' \\text{ con } u=x^{2} + 1",
-          "ascii": "2*x",
-          "latex": "2 x",
-          "prefill": "\\placeholder{}\\cdot2 x"
-        }
-      }
-    },
-    {
-      "id": "chain_m2",
-      "expression": "sin(x^2)",
-      "latex": "\\sin{\\left(x^{2} \\right)}",
-      "derivative": "2*x*cos(x^2)",
-      "derivativeLatex": "2 x \\cos{\\left(x^{2} \\right)}",
-      "primaryFamily": "chain",
-      "secondaryFamilies": [],
-      "difficulty": "medium",
-      "basePoints": 150,
-      "composite": false,
-      "steps": {
-        "inner": {
-          "label": "u' \\text{ con } u=x^{2}",
-          "ascii": "2*x",
-          "latex": "2 x",
-          "prefill": "\\placeholder{}\\cdot2 x"
-        }
-      }
-    },
-    {
-      "id": "chain_m3",
-      "expression": "(x^2-1)^4",
-      "latex": "\\left(x^{2} - 1\\right)^{4}",
-      "derivative": "8*x*(x^2 - 1)^3",
-      "derivativeLatex": "8 x \\left(x - 1\\right)^{3} \\left(x + 1\\right)^{3}",
-      "primaryFamily": "chain",
-      "secondaryFamilies": [],
-      "difficulty": "medium",
-      "basePoints": 150,
-      "composite": false,
-      "steps": {
-        "inner": {
-          "label": "u' \\text{ con } u=x^{2} - 1",
-          "ascii": "2*x",
-          "latex": "2 x",
-          "prefill": "\\placeholder{}\\cdot2 x"
-        }
-      }
-    },
-    {
-      "id": "chain_m4",
-      "expression": "cos(x)^3",
-      "latex": "\\cos^{3}{\\left(x \\right)}",
-      "derivative": "-3*sin(x)*cos(x)^2",
-      "derivativeLatex": "- 3 \\sin{\\left(x \\right)} \\cos^{2}{\\left(x \\right)}",
-      "primaryFamily": "chain",
-      "secondaryFamilies": [],
-      "difficulty": "medium",
-      "basePoints": 150,
-      "composite": false,
-      "steps": {
-        "inner": {
-          "label": "u' \\text{ con } u=\\cos{\\left(x \\right)}",
-          "ascii": "-sin(x)",
-          "latex": "- \\sin{\\left(x \\right)}",
-          "prefill": "\\placeholder{}\\cdot\\left(- \\sin{\\left(x \\right)}\\right)"
-        }
-      }
-    },
-    {
-      "id": "chain_h1",
-      "expression": "sqrt(sin(x))",
-      "latex": "\\sqrt{\\sin{\\left(x \\right)}}",
-      "derivative": "cos(x)/(2*sqrt(sin(x)))",
-      "derivativeLatex": "\\frac{\\cos{\\left(x \\right)}}{2 \\sqrt{\\sin{\\left(x \\right)}}}",
-      "primaryFamily": "chain",
-      "secondaryFamilies": [],
-      "difficulty": "hard",
-      "basePoints": 220,
-      "composite": false,
-      "steps": {
-        "inner": {
-          "label": "u' \\text{ con } u=\\sin{\\left(x \\right)}",
-          "ascii": "cos(x)",
-          "latex": "\\cos{\\left(x \\right)}",
-          "prefill": "\\placeholder{}\\cdot\\cos{\\left(x \\right)}"
-        }
-      }
-    },
-    {
-      "id": "chain_h2",
-      "expression": "sin(sqrt(x))",
-      "latex": "\\sin{\\left(\\sqrt{x} \\right)}",
-      "derivative": "cos(sqrt(x))/(2*sqrt(x))",
-      "derivativeLatex": "\\frac{\\cos{\\left(\\sqrt{x} \\right)}}{2 \\sqrt{x}}",
-      "primaryFamily": "chain",
-      "secondaryFamilies": [],
-      "difficulty": "hard",
-      "basePoints": 220,
-      "composite": false,
-      "steps": {
-        "inner": {
-          "label": "u' \\text{ con } u=\\sqrt{x}",
-          "ascii": "1/(2*sqrt(x))",
-          "latex": "\\frac{1}{2 \\sqrt{x}}",
-          "prefill": "\\placeholder{}\\cdot\\frac{1}{2 \\sqrt{x}}"
-        }
-      }
-    },
-    {
-      "id": "chain_h3",
-      "expression": "cos(x^2+1)^2",
-      "latex": "\\cos^{2}{\\left(x^{2} + 1 \\right)}",
-      "derivative": "-4*x*sin(x^2 + 1)*cos(x^2 + 1)",
-      "derivativeLatex": "- 4 x \\sin{\\left(x^{2} + 1 \\right)} \\cos{\\left(x^{2} + 1 \\right)}",
-      "primaryFamily": "chain",
-      "secondaryFamilies": [],
-      "difficulty": "hard",
-      "basePoints": 220,
-      "composite": false,
-      "steps": {
-        "inner": {
-          "label": "u' \\text{ con } u=\\cos{\\left(x^{2} + 1 \\right)}",
-          "ascii": "-2*x*sin(x^2 + 1)",
-          "latex": "- 2 x \\sin{\\left(x^{2} + 1 \\right)}",
-          "prefill": "\\placeholder{}\\cdot\\left(- 2 x \\sin{\\left(x^{2} + 1 \\right)}\\right)"
-        }
-      }
-    },
-    {
-      "id": "chain_h4",
-      "expression": "sqrt(1+exp(2*x))",
-      "latex": "\\sqrt{e^{2 x} + 1}",
-      "derivative": "exp(2*x)/sqrt(exp(2*x) + 1)",
-      "derivativeLatex": "\\frac{e^{2 x}}{\\sqrt{e^{2 x} + 1}}",
-      "primaryFamily": "chain",
-      "secondaryFamilies": [
-        "exponential"
-      ],
-      "difficulty": "hard",
-      "basePoints": 220,
-      "composite": true,
-      "steps": {
-        "inner": {
-          "label": "u' \\text{ con } u=e^{2 x} + 1",
-          "ascii": "2*exp(2*x)",
-          "latex": "2 e^{2 x}",
-          "prefill": "\\placeholder{}\\cdot2 e^{2 x}"
-        },
-        "logexp": {
-          "label": "(e^u)'=e^u\\,u'",
-          "ascii": "exp(2*x)",
-          "latex": "e^{2 x}",
-          "prefill": null
+          "label": "(\\ln u)'=\\tfrac{1}{u}\\,u'",
+          "ascii": "1/(3*x + 1)",
+          "latex": "\\frac{1}{3 x + 1}",
+          "prefill": "\\frac{1}{3 x + 1}\\cdot\\placeholder{}"
         }
       }
     }

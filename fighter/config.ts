@@ -6,7 +6,7 @@
 export type Difficulty = "easy" | "medium" | "hard";
 
 /** Livello dell'attacco ricevuto: decide la difficoltà del prossimo esercizio. */
-export type AttackLevel = "medium" | "hard" | "composite";
+export type AttackLevel = "medium" | "hard" | "boss";
 
 export const BALANCE = {
   durationMs: 60_000,
@@ -25,7 +25,7 @@ export const BALANCE = {
     max: 100,
   },
   /** Attacco inviato quando la combo raggiunge questo valore (5 vale per 5 e oltre). */
-  attacks: { 3: "medium", 4: "hard", 5: "composite" } as Record<number, AttackLevel>,
+  attacks: { 3: "medium", 4: "hard", 5: "boss" } as Record<number, AttackLevel>,
   maxQueuedAttacks: 2,
   /** Sequenza di difficoltà mescolata a gruppi: metà facili, un terzo medie, un difficile. */
   difficultyBag: ["easy", "easy", "easy", "medium", "medium", "hard"] as Difficulty[],
