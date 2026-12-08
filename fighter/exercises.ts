@@ -1,18 +1,18 @@
 import content from "../content/fighter.json";
 import { BALANCE, DIFFICULTY_RANK, type AttackLevel, type Difficulty } from "./config";
 
-export type Family = "polynomial" | "product" | "quotient" | "trig" | "logexp" | "chain";
+export type Family = "power" | "product" | "quotient" | "trig" | "logexp" | "chain";
 export type StepKey = "product" | "quotient" | "trig" | "logexp" | "inner";
 
 /**
  * Famiglie del gioco normale, tutte a regole «secche». Le funzioni composte
  * (`chain`) restano fuori dal mazzo: arrivano solo come boss.
  */
-export const FAMILIES: readonly Family[] = ["polynomial", "product", "quotient", "trig", "logexp"];
+export const FAMILIES: readonly Family[] = ["power", "product", "quotient", "trig", "logexp"];
 export const BOSS_FAMILY: Family = "chain";
 
 export const FAMILY_NAMES: Record<Family, string> = {
-  polynomial: "Polinomio",
+  power: "Potenza",
   product: "Prodotto",
   quotient: "Quoziente",
   trig: "Goniometrica",

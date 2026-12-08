@@ -34,7 +34,7 @@ const find = (predicate: (exercise: Exercise) => boolean): Exercise => {
   return exercise;
 };
 
-const easyPoly = find((e) => e.primaryFamily === "polynomial" && e.difficulty === "easy");
+const easyPoly = find((e) => e.primaryFamily === "power" && e.difficulty === "easy");
 const easyProduct = find((e) => e.primaryFamily === "product" && e.difficulty === "easy");
 
 describe("Deriv Fighter: contenuti e verifica", () => {
@@ -48,10 +48,10 @@ describe("Deriv Fighter: contenuti e verifica", () => {
   });
 
   it("accetta forme equivalenti e distingue la sintassi incompleta", () => {
-    const exercise = find((e) => e.id === "product_m2");
-    expect(checkDerivativeAnswer("x^2(3ln(x)+1)", exercise)).toBe("correct");
-    expect(checkDerivativeAnswer("3x^2 ln(x)", exercise)).toBe("incorrect");
-    expect(checkDerivativeAnswer("3x^2 ln(", exercise)).toBe("syntax_error");
+    const exercise = find((e) => e.id === "product_m1");
+    expect(checkDerivativeAnswer("x(2sin(x)+x cos(x))", exercise)).toBe("correct");
+    expect(checkDerivativeAnswer("2x sin(x)", exercise)).toBe("incorrect");
+    expect(checkDerivativeAnswer("2x sin(", exercise)).toBe("syntax_error");
   });
 
   it("il mazzo alterna le famiglie in modo equilibrato, uguale per i due giocatori", () => {
@@ -190,19 +190,33 @@ describe("Deriv Fighter: motore di battaglia", () => {
       const battle = new Battle([character, quotient], 9);
       battle.advance(BALANCE.countdownMs);
       const player = battle.players[0];
+      const keys = ABILITIES[character.ability].steps;
+      const target = find((e) => e.primaryFamily !== BOSS_FAMILY && keys.some((k) => e.steps[k]));
+      player.exercise = target;
       expect(battle.activateSpecial(0)).toEqual([]);
       player.meter = 100;
       const events = battle.activateSpecial(0);
-      const special = events.find((event) => event.type === "special");
-      expect(special, character.id).toBeDefined();
+      expect(
+        events.find((event) => event.type === "special"),
+        character.id,
+      ).toBeDefined();
       expect(player.meter).toBe(0);
-      expect(player.reveal?.ability.id).toBe(character.ability);
-      const steps = ABILITIES[character.ability].steps.map((key) => player.exercise.steps[key]);
-      expect(steps).toContain(player.reveal?.step);
-      expect(player.exercise.primaryFamily).not.toBe(BOSS_FAMILY);
+      expect(player.exercise).toBe(target);
+      expect(keys.map((key) => target.steps[key])).toContain(player.reveal?.step);
       // Il passaggio non è la soluzione: la risposta resta al giocatore.
-      expect(checkDerivativeAnswer(player.reveal!.step.ascii, player.exercise)).toBe("incorrect");
+      expect(checkDerivativeAnswer(player.reveal!.step.ascii, target)).toBe("incorrect");
     }
+  });
+
+  it("su un esercizio a regola secca la tecnica aspetta: la barra resta piena", () => {
+    const battle = playing();
+    battle.players[0].exercise = easyPoly;
+    battle.players[0].meter = 100;
+    expect(battle.canUseSpecial(0)).toBe(false);
+    expect(battle.activateSpecial(0)).toEqual([]);
+    expect(battle.players[0].meter).toBe(100);
+    battle.players[0].exercise = easyProduct;
+    expect(battle.canUseSpecial(0)).toBe(true);
   });
 
   it("vince chi ha più punti; a parità è pareggio", () => {
@@ -224,7 +238,7 @@ describe("Deriv Fighter: boss", () => {
   });
 
   it("sul boss Catena rivela la derivata interna, Logaritmica la derivata esterna", () => {
-    const boss = find((e) => e.id === "chain_b3");
+    const boss = find((e) => e.id === "chain_b5");
     for (const [id, key] of [
       ["catena", "inner"],
       ["logaritmica", "logexp"],
@@ -234,7 +248,7 @@ describe("Deriv Fighter: boss", () => {
       battle.players[0].exercise = boss;
       battle.players[0].meter = 100;
       const events = battle.activateSpecial(0);
-      expect(events.some((event) => event.type === "special" && !event.swapped)).toBe(true);
+      expect(events.some((event) => event.type === "special")).toBe(true);
       expect(battle.players[0].reveal?.step).toBe(boss.steps[key]);
     }
   });

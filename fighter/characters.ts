@@ -13,6 +13,8 @@ export interface Ability {
   name: string;
   /** Passaggi che la tecnica sa risolvere, in ordine di preferenza. */
   steps: readonly StepKey[];
+  /** Dove la tecnica serve, per il messaggio «in attesa». */
+  target: string;
   description: string;
 }
 
@@ -35,25 +37,30 @@ export const ABILITIES: Record<AbilityId, Ability> = {
     id: "product_decomposition",
     name: "Scomposizione",
     steps: ["product"],
-    description: "Risolve f'·g nella regola del prodotto: a te resta f·g'.",
+    target: "un prodotto",
+    description: "Sui prodotti risolve f'·g: a te resta f·g'.",
   },
   quotient_numerator: {
     id: "quotient_numerator",
     name: "Numeratore",
     steps: ["quotient"],
-    description: "Risolve f'·g al numeratore e scrive il denominatore: a te resta f·g'.",
+    target: "un quoziente",
+    description: "Sui quozienti risolve f'·g e scrive il denominatore: a te resta f·g'.",
   },
   logexp_transform: {
     id: "logexp_transform",
     name: "Trasformazione",
     steps: ["logexp"],
-    description: "Deriva i termini in ln ed eˣ: a te resta il resto della funzione.",
+    target: "un ln o un eˣ in un prodotto, quoziente o boss",
+    description: "Deriva il fattore ln o eˣ di prodotti e quozienti; sui boss la funzione esterna.",
   },
   inner_derivative: {
     id: "inner_derivative",
     name: "Derivata interna",
     steps: ["inner", "trig"],
-    description: "Sui boss calcola u', la derivata interna; altrimenti deriva seno e coseno.",
+    target: "un boss o un seno/coseno in un prodotto o quoziente",
+    description:
+      "Sui boss calcola u', la derivata interna; nei prodotti e quozienti deriva seno e coseno.",
   },
 };
 

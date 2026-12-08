@@ -189,11 +189,11 @@ function dispatch(events: BattleEvent[]): void {
         break;
       }
       case "special-ready":
-        panels[event.player].specialReady();
+        panels[event.player].specialReady(battle.canUseSpecial(event.player));
         play("ready", 1, 0.5);
         break;
       case "special":
-        panels[event.player].showReveal(event.reveal, event.swapped);
+        panels[event.player].showReveal(event.reveal);
         play("special");
         break;
       case "finished":
@@ -234,7 +234,7 @@ function renderHud(counting: boolean): void {
   }
   for (const side of [0, 1] as const) {
     $(`score-${side}`).textContent = battle.players[side].score.toLocaleString("it-IT");
-    panels[side].render(side === 1 && cpu ? cpu.progress : 0);
+    panels[side].render(side === 1 && cpu ? cpu.progress : 0, battle.canUseSpecial(side));
   }
 }
 

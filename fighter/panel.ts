@@ -198,7 +198,7 @@ export class Panel {
     this.enabled = enabled;
     this.answer.disabled = !enabled && !this.isCpu;
     for (const button of this.buttons) button.disabled = !enabled;
-    this.specialButton.disabled = !enabled || this.state.meter < BALANCE.meter.max;
+    this.specialButton.disabled = true;
   }
 
   showExercise(exercise: Exercise, attack: AttackLevel | null): void {
@@ -220,8 +220,8 @@ export class Panel {
     this.pulse(this.formula.parentElement!, "pop");
   }
 
-  showReveal(reveal: Reveal, swapped: boolean): void {
-    this.revealTitle.textContent = `${reveal.ability.name}${swapped ? " — esercizio portato sul mio terreno" : ""}`;
+  showReveal(reveal: Reveal): void {
+    this.revealTitle.textContent = reveal.ability.name;
     this.revealFormula.setValue(`${reveal.step.label}\\;\\Rightarrow\\;${reveal.step.latex}`);
     this.revealBox.hidden = false;
     if (reveal.step.prefill && !this.isCpu) this.answer.setValue(reveal.step.prefill);
@@ -274,12 +274,13 @@ export class Panel {
     this.message("Coda piena: l'avversario ha già due attacchi in arrivo", "neutral");
   }
 
-  specialReady(): void {
-    this.banner("SPECIAL READY", "ready");
+  specialReady(usable: boolean): void {
+    this.banner(usable ? "SPECIAL READY" : "BARRA PIENA", "ready");
   }
 
   /** Aggiorna i valori che cambiano a ogni fotogramma. */
-  render(cpuProgress: number): void {
+  /** `usable`: la tecnica ha un passaggio da risolvere nell'esercizio corrente. */
+  render(cpuProgress: number, usable: boolean): void {
     const { combo, meter, incoming } = this.state;
     this.comboValue.textContent = String(combo);
     this.comboMult.textContent =
@@ -288,13 +289,15 @@ export class Panel {
     this.meterFill.style.width = `${meter}%`;
     const ready = meter >= BALANCE.meter.max;
     this.meterFill.parentElement!.setAttribute("aria-valuenow", String(meter));
-    this.meterLabel.textContent = ready
-      ? `SPECIAL READY · ${ABILITIES[this.state.character.ability].name}`
-      : ABILITIES[this.state.character.ability].name;
-    this.root.classList.toggle("is-ready", ready && !this.state.reveal);
-    if (!this.isCpu) {
-      this.specialButton.disabled = !ready || this.state.reveal !== null || !this.enabled;
-    }
+    const ability = ABILITIES[this.state.character.ability];
+    this.meterLabel.textContent = !ready
+      ? ability.name
+      : usable
+        ? `SPECIAL READY · ${ability.name}`
+        : `Carica · aspetta ${ability.target}`;
+    this.root.classList.toggle("is-ready", ready && usable);
+    this.root.classList.toggle("is-charged", ready && !usable && !this.state.reveal);
+    if (!this.isCpu) this.specialButton.disabled = !usable || !this.enabled;
     const pips = incoming.map(
       (level) =>
         `<span class="pip pip-${level}" title="Attacco ${ATTACK_NAMES[level]}">${ATTACK_MARKS[level]}</span>`,

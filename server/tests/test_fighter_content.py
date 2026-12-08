@@ -3,7 +3,8 @@
 `content/fighter.json` è generato da `scripts/fighter_content.py`; qui si
 controlla che ogni derivata e ogni passaggio delle tecniche speciali sia
 corretto, che nessuna tecnica risolva da sola l'esercizio e che le regole
-restino «secche»: le funzioni composte compaiono solo nei boss.
+restino «secche»: una sola regola per esercizio, e le funzioni composte
+(con funzione interna lineare) solo nei boss.
 """
 
 import json
@@ -16,7 +17,8 @@ from app.symbolic import expected_derivative, expressions_equivalent, parse_expr
 
 CONTENT = Path(__file__).resolve().parents[2] / "content" / "fighter.json"
 EXERCISES = json.loads(CONTENT.read_text(encoding="utf-8"))["exercises"]
-FAMILIES = {"polynomial", "product", "quotient", "trig", "logexp"}
+FAMILIES = {"power", "product", "quotient", "trig", "logexp"}
+SINGLE_TERM = {"power", "trig", "logexp"}
 BOSS = "chain"
 DIFFICULTIES = {"easy": 100, "medium": 150, "hard": 220}
 X = sp.Symbol("x", real=True)
@@ -59,28 +61,36 @@ def test_derivative_and_steps(exercise: dict) -> None:
     if family == BOSS:
         assert exercise["difficulty"] == "hard"
         assert "inner" in exercise["steps"]
-        assert not is_simple(expression) or isinstance(expression, sp.Pow)
+        inner = parse_expression(exercise["steps"]["inner"]["ascii"])
+        assert inner.is_number, "boss con funzione interna lineare: u' è una costante"
         return
     assert is_simple(expression), "fuori dai boss niente funzioni composte"
-    if family == "polynomial":
-        assert expression.is_polynomial(X)
-        assert len(sp.Add.make_args(expression)) <= 3
-    else:
-        assert exercise["steps"], "serve almeno un passaggio per le tecniche"
+    if family in SINGLE_TERM:
+        # Un termine solo, al massimo con un coefficiente: la regola è una.
+        assert is_elementary(expression)
+        assert not exercise["steps"], "su un termine solo il passaggio sarebbe la soluzione"
     if family == "product":
         factors = sp.Mul.make_args(expression)
         assert len(factors) == 2 and all(is_elementary(f) for f in factors)
-    if family in {"trig", "logexp"}:
-        assert len(sp.Add.make_args(expression)) <= 3
+        assert "product" in exercise["steps"]
+    if family == "quotient":
+        numerator, denominator = sp.fraction(expression)
+        for part in (numerator, denominator):
+            terms = sp.Add.make_args(part)
+            assert len(terms) <= 2 and all(is_elementary(t) or t.is_number for t in terms)
+        assert "quotient" in exercise["steps"]
 
 
-def test_every_family_has_every_difficulty() -> None:
-    cells: dict[tuple[str, str], int] = {}
+def test_families_and_difficulties_are_covered() -> None:
+    by_family: dict[str, int] = {}
+    by_difficulty: dict[str, int] = {}
     for exercise in EXERCISES:
-        key = (exercise["primaryFamily"], exercise["difficulty"])
-        cells[key] = cells.get(key, 0) + 1
+        by_family[exercise["primaryFamily"]] = by_family.get(exercise["primaryFamily"], 0) + 1
+        if exercise["primaryFamily"] != BOSS:
+            key = exercise["difficulty"]
+            by_difficulty[key] = by_difficulty.get(key, 0) + 1
     for family in FAMILIES:
-        for difficulty in DIFFICULTIES:
-            # Almeno tre per casella: i due giocatori non ricevono lo stesso esercizio.
-            assert cells.get((family, difficulty), 0) >= 3, (family, difficulty)
-    assert cells.get((BOSS, "hard"), 0) >= 6
+        assert by_family.get(family, 0) >= 6, family
+    for difficulty in DIFFICULTIES:
+        assert by_difficulty.get(difficulty, 0) >= 9, difficulty
+    assert by_family.get(BOSS, 0) >= 6

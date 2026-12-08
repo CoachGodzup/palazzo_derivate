@@ -1,7 +1,6 @@
 import { ABILITIES, type Ability, type Character } from "./characters";
 import { BALANCE, attackForCombo, comboMultiplier, type AttackLevel } from "./config";
 import {
-  BOSS_FAMILY,
   Deck,
   pickExercise,
   raiseSlot,
@@ -67,7 +66,7 @@ export type BattleEvent =
   | { type: "skip"; player: PlayerIndex; lostCombo: number }
   | { type: "attack"; from: PlayerIndex; level: AttackLevel; blocked: boolean }
   | { type: "special-ready"; player: PlayerIndex }
-  | { type: "special"; player: PlayerIndex; reveal: Reveal; swapped: boolean }
+  | { type: "special"; player: PlayerIndex; reveal: Reveal }
   | { type: "finished"; winner: PlayerIndex | null };
 
 const emptyStats = (): PlayerStats => ({
@@ -194,45 +193,38 @@ export class Battle {
   }
 
   /**
-   * Tecnica speciale: risolve un passaggio dell'esercizio corrente. Se
-   * l'esercizio non ha quel passaggio, il personaggio porta lo scontro sul suo
-   * terreno: lo sostituisce con uno della sua famiglia, di pari difficoltà.
+   * Passaggio che la tecnica del giocatore può risolvere nell'esercizio
+   * corrente. Con una regola secca per esercizio, le tecniche lavorano solo su
+   * prodotti, quozienti e boss: su un termine solo il passaggio sarebbe già la
+   * soluzione.
    */
-  activateSpecial(index: PlayerIndex): BattleEvent[] {
+  specialStep(index: PlayerIndex): Step | undefined {
     const player = this.players[index];
-    if (this.status !== "playing" || player.meter < BALANCE.meter.max || player.reveal) return [];
     const ability = ABILITIES[player.character.ability];
-    const events: BattleEvent[] = [];
-    const available = (): Step | undefined =>
-      ability.steps.map((key) => player.exercise.steps[key]).find((step) => step !== undefined);
-    let swapped = false;
-    if (!available()) {
-      swapped = true;
-      // Mai un boss come rimpiazzo: si cambia terreno, non si alza la posta.
-      const families = player.character.favoredFamilies.filter((f) => f !== BOSS_FAMILY);
-      player.exercise = pickExercise({
-        slot: { family: families[0], difficulty: player.exercise.difficulty },
-        families,
-        seen: this.seen[index],
-        random: this.random,
-        needs: ability.steps,
-        exclude: player.exercise.id,
-      });
-      this.seen[index].add(player.exercise.id);
-      events.push({
-        type: "exercise",
-        player: index,
-        exercise: player.exercise,
-        attack: player.exerciseAttack,
-      });
-    }
-    const step = available();
-    if (!step) return events;
+    return ability.steps
+      .map((key) => player.exercise.steps[key])
+      .find((step) => step !== undefined);
+  }
+
+  canUseSpecial(index: PlayerIndex): boolean {
+    const player = this.players[index];
+    return (
+      this.status === "playing" &&
+      player.meter >= BALANCE.meter.max &&
+      player.reveal === null &&
+      this.specialStep(index) !== undefined
+    );
+  }
+
+  /** Tecnica speciale: risolve un passaggio dell'esercizio corrente, se c'è. */
+  activateSpecial(index: PlayerIndex): BattleEvent[] {
+    if (!this.canUseSpecial(index)) return [];
+    const player = this.players[index];
+    const step = this.specialStep(index)!;
     player.meter = 0;
-    player.reveal = { ability, step };
+    player.reveal = { ability: ABILITIES[player.character.ability], step };
     player.stats.specials += 1;
-    events.push({ type: "special", player: index, reveal: player.reveal, swapped });
-    return events;
+    return [{ type: "special", player: index, reveal: player.reveal }];
   }
 
   private sendAttack(from: PlayerIndex, level: AttackLevel): BattleEvent {

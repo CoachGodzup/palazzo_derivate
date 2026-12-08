@@ -1,9 +1,10 @@
 """Genera `content/fighter.json`, gli esercizi di Deriv Fighter.
 
-Regole semplici (decisione dell'8 dicembre 2026): polinomi con al massimo tre
-termini, prodotti di due fattori elementari, quozienti semplici, goniometriche
-e logaritmi/esponenziali «secchi». Le funzioni composte compaiono solo come
-boss, inviati dagli attacchi più forti.
+Una regola secca per esercizio (decisione dell'8 dicembre 2026): una potenza,
+una funzione goniometrica, un ln o un'esponenziale con al massimo un
+coefficiente, oppure una sola regola del prodotto o del quoziente su fattori
+elementari. Le funzioni composte compaiono solo come boss, con funzione
+interna lineare, inviati dagli attacchi più forti.
 
 Le funzioni sono scritte qui a mano; derivate, LaTeX e passaggi delle tecniche
 speciali li calcola il motore del Palazzo (`server/app/symbolic.py`), così la
@@ -53,27 +54,34 @@ def ex(id: str, family: str, difficulty: str, expression: str, **kw: object) -> 
 
 
 SPECS: list[Spec] = [
-    # --- Polinomi, al massimo tre termini ------------------------------------
-    ex("polynomial_e1", "polynomial", "easy", "x^2+3*x"),
-    ex("polynomial_e2", "polynomial", "easy", "4*x^3-x"),
-    ex("polynomial_e3", "polynomial", "easy", "x^2-5*x+2"),
-    ex("polynomial_m1", "polynomial", "medium", "2*x^3-5*x^2+x"),
-    ex("polynomial_m2", "polynomial", "medium", "x^4+3*x^2-6"),
-    ex("polynomial_m3", "polynomial", "medium", "5*x^3-2*x+4"),
-    ex("polynomial_h1", "polynomial", "hard", "3*x^5-4*x^3+2*x"),
-    ex("polynomial_h2", "polynomial", "hard", "2*x^7-x^4+9"),
-    ex("polynomial_h3", "polynomial", "hard", "6*x^5+x^4-3*x^2"),
-    # --- Prodotti di due fattori elementari ----------------------------------
+    # --- Potenze: x^n con un coefficiente -------------------------------------
+    ex("power_e1", "power", "easy", "x^5"),
+    ex("power_e2", "power", "easy", "3*x^4"),
+    ex("power_e3", "power", "easy", "7*x"),
+    ex("power_e4", "power", "easy", "-2*x^3"),
+    ex("power_m1", "power", "medium", "sqrt(x)"),
+    ex("power_m2", "power", "medium", "1/x"),
+    ex("power_m3", "power", "medium", "4/x^2"),
+    ex("power_h1", "power", "hard", "1/sqrt(x)"),
+    ex("power_h2", "power", "hard", "x^(2/3)"),
+    ex("power_h3", "power", "hard", "2/x^3"),
+    # --- Goniometriche secche -------------------------------------------------
+    ex("trig_e1", "trig", "easy", "sin(x)"),
+    ex("trig_e2", "trig", "easy", "cos(x)"),
+    ex("trig_e3", "trig", "easy", "-sin(x)"),
+    ex("trig_m1", "trig", "medium", "3*sin(x)"),
+    ex("trig_m2", "trig", "medium", "-2*cos(x)"),
+    ex("trig_m3", "trig", "medium", "5*cos(x)"),
+    # --- Logaritmi ed esponenziali secchi ------------------------------------
+    ex("logexp_e1", "logexp", "easy", "exp(x)"),
+    ex("logexp_e2", "logexp", "easy", "ln(x)"),
+    ex("logexp_e3", "logexp", "easy", "-exp(x)"),
+    ex("logexp_m1", "logexp", "medium", "4*exp(x)"),
+    ex("logexp_m2", "logexp", "medium", "3*ln(x)"),
+    ex("logexp_m3", "logexp", "medium", "-2*ln(x)"),
+    # --- Prodotti: una regola del prodotto, fattori elementari ---------------
     ex(
         "product_e1",
-        "product",
-        "easy",
-        "x*sin(x)",
-        product=("x", "sin(x)"),
-        trig="sin(x)",
-    ),
-    ex(
-        "product_e2",
         "product",
         "easy",
         "x*exp(x)",
@@ -81,15 +89,15 @@ SPECS: list[Spec] = [
         logexp="exp(x)",
     ),
     ex(
-        "product_e3",
+        "product_e2",
         "product",
         "easy",
-        "x*cos(x)",
-        product=("x", "cos(x)"),
-        trig="cos(x)",
+        "x*sin(x)",
+        product=("x", "sin(x)"),
+        trig="sin(x)",
     ),
     ex(
-        "product_e4",
+        "product_e3",
         "product",
         "easy",
         "x*ln(x)",
@@ -100,25 +108,25 @@ SPECS: list[Spec] = [
         "product_m1",
         "product",
         "medium",
-        "x^2*cos(x)",
-        product=("x^2", "cos(x)"),
-        trig="cos(x)",
+        "x^2*sin(x)",
+        product=("x^2", "sin(x)"),
+        trig="sin(x)",
     ),
     ex(
         "product_m2",
         "product",
         "medium",
-        "x^3*ln(x)",
-        product=("x^3", "ln(x)"),
-        logexp="ln(x)",
+        "x^2*exp(x)",
+        product=("x^2", "exp(x)"),
+        logexp="exp(x)",
     ),
     ex(
         "product_m3",
         "product",
         "medium",
-        "x^2*exp(x)",
-        product=("x^2", "exp(x)"),
-        logexp="exp(x)",
+        "x*cos(x)",
+        product=("x", "cos(x)"),
+        trig="cos(x)",
     ),
     ex(
         "product_h1",
@@ -141,15 +149,15 @@ SPECS: list[Spec] = [
         "product_h3",
         "product",
         "hard",
-        "ln(x)*cos(x)",
-        product=("ln(x)", "cos(x)"),
+        "exp(x)*cos(x)",
+        product=("exp(x)", "cos(x)"),
         trig="cos(x)",
-        logexp="ln(x)",
+        logexp="exp(x)",
     ),
-    # --- Quozienti semplici ---------------------------------------------------
+    # --- Quozienti: una regola del quoziente ---------------------------------
     ex("quotient_e1", "quotient", "easy", "x/(x+1)", quotient=("x", "x+1")),
-    ex("quotient_e2", "quotient", "easy", "(x+2)/(x-1)", quotient=("x+2", "x-1")),
-    ex("quotient_e3", "quotient", "easy", "(2*x)/(x-3)", quotient=("2*x", "x-3")),
+    ex("quotient_e2", "quotient", "easy", "x/(x-2)", quotient=("x", "x-2")),
+    ex("quotient_e3", "quotient", "easy", "(x+1)/x", quotient=("x+1", "x")),
     ex(
         "quotient_m1",
         "quotient",
@@ -162,68 +170,44 @@ SPECS: list[Spec] = [
         "quotient_m2",
         "quotient",
         "medium",
-        "ln(x)/x",
-        quotient=("ln(x)", "x"),
-        logexp="ln(x)",
+        "exp(x)/x",
+        quotient=("exp(x)", "x"),
+        logexp="exp(x)",
     ),
     ex(
         "quotient_m3",
         "quotient",
         "medium",
-        "exp(x)/x",
-        quotient=("exp(x)", "x"),
-        logexp="exp(x)",
+        "ln(x)/x",
+        quotient=("ln(x)", "x"),
+        logexp="ln(x)",
     ),
-    ex("quotient_h1", "quotient", "hard", "x^2/(x^2+1)", quotient=("x^2", "x^2+1")),
     ex(
-        "quotient_h2",
+        "quotient_h1",
         "quotient",
         "hard",
-        "cos(x)/x^2",
-        quotient=("cos(x)", "x^2"),
+        "cos(x)/x",
+        quotient=("cos(x)", "x"),
         trig="cos(x)",
     ),
     ex(
-        "quotient_h3",
+        "quotient_h2",
         "quotient",
         "hard",
         "exp(x)/(x+1)",
         quotient=("exp(x)", "x+1"),
         logexp="exp(x)",
     ),
-    # --- Goniometriche secche -------------------------------------------------
-    ex("trig_e1", "trig", "easy", "sin(x)+x^2", trig="sin(x)"),
-    ex("trig_e2", "trig", "easy", "2*cos(x)+x", trig="2*cos(x)"),
-    ex("trig_e3", "trig", "easy", "3*sin(x)-x", trig="3*sin(x)"),
-    ex("trig_m1", "trig", "medium", "2*sin(x)-3*cos(x)", trig="2*sin(x)"),
-    ex("trig_m2", "trig", "medium", "4*cos(x)+x^3", trig="4*cos(x)"),
-    ex("trig_m3", "trig", "medium", "5*sin(x)+2*x^2", trig="5*sin(x)"),
-    ex("trig_h1", "trig", "hard", "3*sin(x)-2*cos(x)+x^2", trig="3*sin(x)-2*cos(x)"),
-    ex("trig_h2", "trig", "hard", "4*cos(x)-sin(x)+5*x", trig="4*cos(x)-sin(x)"),
-    ex("trig_h3", "trig", "hard", "2*sin(x)+3*cos(x)-x^3", trig="2*sin(x)+3*cos(x)"),
-    # --- Logaritmi ed esponenziali secchi ------------------------------------
-    ex("logexp_e1", "logexp", "easy", "ln(x)+x^2", logexp="ln(x)"),
-    ex("logexp_e2", "logexp", "easy", "exp(x)-3*x", logexp="exp(x)"),
-    ex("logexp_e3", "logexp", "easy", "2*ln(x)+x", logexp="2*ln(x)"),
-    ex("logexp_m1", "logexp", "medium", "3*ln(x)-2*exp(x)", logexp="3*ln(x)"),
-    ex("logexp_m2", "logexp", "medium", "exp(x)+4*ln(x)", logexp="exp(x)"),
-    ex("logexp_m3", "logexp", "medium", "x^3+5*exp(x)", logexp="5*exp(x)"),
-    ex(
-        "logexp_h1", "logexp", "hard", "2*exp(x)+5*ln(x)-x^3", logexp="2*exp(x)+5*ln(x)"
-    ),
-    ex("logexp_h2", "logexp", "hard", "4*ln(x)-exp(x)+x^2", logexp="4*ln(x)-exp(x)"),
-    ex(
-        "logexp_h3", "logexp", "hard", "3*exp(x)-2*ln(x)+x^4", logexp="3*exp(x)-2*ln(x)"
-    ),
-    # --- Boss: funzioni composte ---------------------------------------------
+    ex("quotient_h3", "quotient", "hard", "x^2/(x+1)", quotient=("x^2", "x+1")),
+    # --- Boss: composte con funzione interna lineare -------------------------
     ex("chain_b1", "chain", "hard", "sin(3*x)", inner="3*x"),
     ex("chain_b2", "chain", "hard", "exp(2*x)", inner="2*x"),
-    ex("chain_b3", "chain", "hard", "ln(x^2+1)", inner="x^2+1"),
+    ex("chain_b3", "chain", "hard", "cos(4*x)", inner="4*x"),
     ex("chain_b4", "chain", "hard", "(2*x+1)^3", inner="2*x+1"),
-    ex("chain_b5", "chain", "hard", "cos(x^2)", inner="x^2"),
-    ex("chain_b6", "chain", "hard", "sqrt(x^2+1)", inner="x^2+1"),
-    ex("chain_b7", "chain", "hard", "exp(x^2)", inner="x^2"),
-    ex("chain_b8", "chain", "hard", "ln(3*x+1)", inner="3*x+1"),
+    ex("chain_b5", "chain", "hard", "ln(2*x+1)", inner="2*x+1"),
+    ex("chain_b6", "chain", "hard", "exp(-3*x)", inner="-3*x"),
+    ex("chain_b7", "chain", "hard", "sqrt(2*x+1)", inner="2*x+1"),
+    ex("chain_b8", "chain", "hard", "(3*x-1)^4", inner="3*x-1"),
 ]
 
 
@@ -249,7 +233,9 @@ def authored(source: str) -> sp.Expr:
 
 
 def shown(source: str) -> str:
-    return sp.latex(authored(source), ln_notation=True, order="none")
+    text = sp.latex(authored(source), ln_notation=True, order="none")
+    # Senza valutazione SymPy scrive 1/x come «1 · 1/x».
+    return text.removeprefix("1 ") if text.startswith(r"1 \frac") else text
 
 
 def top_level_terms(source: str) -> list[str]:

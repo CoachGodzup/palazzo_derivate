@@ -1,5 +1,5 @@
 import type { Battle, BattleEvent, PlayerIndex } from "./battle";
-import { BALANCE, type Difficulty } from "./config";
+import type { Difficulty } from "./config";
 import type { Random } from "./exercises";
 
 /**
@@ -15,7 +15,7 @@ export interface CpuProfile {
   /** Tempo di risposta medio, in secondi (minimo e massimo). */
   seconds: [number, number];
   accuracy: number;
-  /** Probabilità di usare la tecnica speciale appena la barra è piena. */
+  /** Probabilità di usare la tecnica speciale su un esercizio dove serve, a barra piena. */
   specialEagerness: number;
 }
 
@@ -42,7 +42,8 @@ export class CpuController {
   private plannedFor: string | null = null;
   private plannedReveal = false;
   private retrying = false;
-  private specialDecided = false;
+  /** Esercizio su cui la CPU ha già deciso se usare la tecnica. */
+  private specialDecidedFor: string | null = null;
 
   constructor(
     private readonly index: PlayerIndex,
@@ -59,13 +60,13 @@ export class CpuController {
     const me = battle.players[this.index];
     const events: BattleEvent[] = [];
 
-    if (me.meter >= BALANCE.meter.max && !me.reveal && !this.specialDecided) {
-      this.specialDecided = true;
+    // Come il giocatore, la CPU usa la tecnica solo dove ha un passaggio da risolvere.
+    if (battle.canUseSpecial(this.index) && this.specialDecidedFor !== me.exercise.id) {
+      this.specialDecidedFor = me.exercise.id;
       if (this.random() < CPU_LEVELS[this.level].specialEagerness) {
         events.push(...battle.activateSpecial(this.index));
       }
     }
-    if (me.meter < BALANCE.meter.max) this.specialDecided = false;
 
     if (this.plannedFor !== me.exercise.id) this.plan(battle);
     else if (me.reveal && !this.plannedReveal) {

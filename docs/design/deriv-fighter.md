@@ -13,7 +13,7 @@ Nessun backend: la verifica è locale. `?seme=123` rende la partita riproducibil
 
 ## Integrazione con il Palazzo
 
-- **Esercizi.** `scripts/fighter_content.py` contiene 54 funzioni: 5 famiglie × 3 difficoltà (almeno 3 per casella) più 8 boss, con la loro struttura (fattori, numeratore/denominatore, parte goniometrica o log/esp, funzione interna dei boss). Derivate, LaTeX e passaggi delle tecniche li calcola `server/app/symbolic.py` e finiscono in `content/fighter.json`, file generato: non va modificato a mano. Dopo una modifica: `UV_PROJECT_ENVIRONMENT=.venv uv run --project server python scripts/fighter_content.py`.
+- **Esercizi.** `scripts/fighter_content.py` contiene 48 funzioni: 40 a regola secca in 5 famiglie più 8 boss, con la loro struttura (fattori, numeratore/denominatore, fattore goniometrico o log/esp, funzione interna dei boss). Derivate, LaTeX e passaggi delle tecniche li calcola `server/app/symbolic.py` e finiscono in `content/fighter.json`, file generato: non va modificato a mano. Dopo una modifica: `UV_PROJECT_ENVIRONMENT=.venv uv run --project server python scripts/fighter_content.py`.
 - **Controllo.** `server/tests/test_fighter_content.py` ricontrolla con SymPy ogni derivata, la whitelist del parser e la regola didattica (nessun passaggio rivelato equivale alla derivata intera). `tests/fighter.test.ts` controlla che la verifica di prova accetti ogni derivata attesa.
 - **Verifica delle risposte.** `fighter/check.ts` (`checkDerivativeAnswer`) chiama `verifyDerivative` di `game/verify.ts`: equivalenza su punti campione, mai confronto di stringhe. Il passaggio alla verifica SymPy del backend richiederà un endpoint per esercizi che non stanno nella campagna e cambierà solo questo adapter.
 - **Input.** MathLive e `PAD_ROWS` di `game/keyboard.ts`; suoni Kenney già in `game/assets/audio/sfx`.
@@ -31,20 +31,24 @@ Nessun backend: la verifica è locale. `?seme=123` rende la partita riproducibil
 | CPU Controller            | `fighter/cpu.ts`                                           | tempi e accuratezza con parametri espliciti                        |
 | UI                        | `fighter/main.ts`, `fighter/panel.ts`, `fighter/style.css` | selezione, arena, risultati                                        |
 
-## Regole semplici (8 dicembre 2026)
+## Una regola secca per esercizio (8 dicembre 2026)
 
-Dopo la prima prova, la matematica del gioco normale è «secca»: una regola per volta, niente funzioni composte.
+Dopo le prime prove: per il flow ogni esercizio chiede una regola sola. Niente somme di più termini e niente funzioni composte nel gioco normale.
 
-| Famiglia                           | Esempi                                        | Personaggio favorito |
-| ---------------------------------- | --------------------------------------------- | -------------------- |
-| Polinomi, al massimo 3 termini     | `x² − 5x + 2`, `3x⁵ − 4x³ + 2x`               | nessuno              |
-| Prodotti di due fattori elementari | `x·sin x`, `x²·eˣ`, `sin x·cos x`             | Leibniz              |
-| Quozienti semplici                 | `x/(x+1)`, `sin x / x`, `eˣ/(x+1)`            | Quotient             |
-| Goniometriche secche               | `2 sin x − 3 cos x`, `3 sin x − 2 cos x + x²` | Catena               |
-| Log / esp secchi                   | `3 ln x − 2eˣ`, `2eˣ + 5 ln x − x³`           | Logaritmica          |
-| **Boss**: composte                 | `sin(3x)`, `(2x+1)³`, `ln(x²+1)`, `e^{x²}`    | Catena               |
+| Famiglia                                                | Esempi                                     | Personaggio favorito |
+| ------------------------------------------------------- | ------------------------------------------ | -------------------- |
+| Potenze, con un coefficiente                            | `x⁵`, `3x⁴`, `√x`, `4/x²`, `x^{2/3}`       | nessuno              |
+| Goniometriche                                           | `sin x`, `−2 cos x`, `5 cos x`             | Catena               |
+| Log / esp                                               | `eˣ`, `3 ln x`, `−2 ln x`                  | Logaritmica          |
+| Prodotti: una regola del prodotto su fattori elementari | `x·eˣ`, `x²·sin x`, `eˣ·cos x`             | Leibniz              |
+| Quozienti: una regola del quoziente                     | `x/(x+1)`, `sin x / x`, `eˣ/(x+1)`         | Quotient             |
+| **Boss**: composte con funzione interna lineare         | `sin(3x)`, `e^{2x}`, `(2x+1)³`, `ln(2x+1)` | Catena               |
 
-Le funzioni composte restano per più avanti: nella demo compaiono solo come boss, inviati da una combo di 5 o più, sempre difficili. Catena, il personaggio delle composte, favorisce anche le goniometriche per non restare senza terreno. `server/tests/test_fighter_content.py` fa rispettare queste regole: polinomi con al massimo tre termini, prodotti di due fattori elementari, nessuna funzione con argomento diverso da `x` fuori dai boss.
+Potenze, goniometriche e log/esp hanno solo livelli facile e medio (con le potenze negative e frazionarie anche difficile); quando il mazzo chiede una casella che la famiglia non ha, esce un esercizio di pari difficoltà di un'altra famiglia. I boss arrivano solo con una combo di 5 o più e valgono come esercizi difficili.
+
+**Tecniche speciali solo dove servono.** Su un termine solo rivelare un passaggio vorrebbe dire dare la soluzione, quindi la tecnica lavora solo su prodotti, quozienti e boss. A barra piena, se l'esercizio non ha il passaggio giusto, la barra resta carica e dice cosa aspetta («Carica · aspetta un prodotto»); il pulsante si accende quando arriva il bersaglio. Anche la CPU la usa solo lì. Nessuno scambio di esercizio.
+
+`server/tests/test_fighter_content.py` fa rispettare queste regole: un termine elementare con coefficiente per potenze, goniometriche e log/esp; due fattori elementari per i prodotti; numeratore e denominatore con al massimo due termini elementari per i quozienti; boss con `u'` costante.
 
 ## Scelte della demo
 
@@ -54,7 +58,7 @@ Le funzioni composte restano per più avanti: nella demo compaiono solo come bos
 - **Punteggio.** `base × moltiplicatore combo × (1,15 se famiglia favorita)`, arrotondato; bonus velocità disattivato (`speedBonus: 1`).
 - **Barra.** +15 per risposta corretta, +5 da combo 3 in su, +5 sugli esercizi difficili; massimo 100.
 - **Attacchi.** Combo 3 → media, 4 → difficile, 5+ → boss (una funzione composta). Entrano in una coda di massimo 2; oltre, l'attacco è parato. Alzano la difficoltà del prossimo esercizio, mai di quello in corso, e non la abbassano mai.
-- **Tecniche speciali.** Ognuna rivela un passaggio diverso e precompila la risposta quando c'è uno schema unico: Scomposizione `f'g` (resta `fg'`), Numeratore `f'g` e il denominatore (resta `fg'`), Trasformazione la derivata dei termini in ln ed eˣ (sui boss ln/esp la derivata esterna; resta il resto), Derivata interna `u'` sui boss, altrimenti la derivata dei termini in seno e coseno. Se l'esercizio corrente non ha quel passaggio, il personaggio lo sostituisce con uno della sua famiglia di pari difficoltà («porta lo scontro sul suo terreno»), mai con un boss, e poi rivela.
+- **Tecniche speciali.** Ognuna rivela un passaggio diverso e precompila la risposta quando c'è uno schema unico: Scomposizione `f'g` dei prodotti (resta `fg'`), Numeratore `f'g` dei quozienti e il denominatore (resta `fg'`), Trasformazione la derivata del fattore ln o eˣ (sui boss ln/esp la derivata esterna), Derivata interna `u'` sui boss, altrimenti la derivata del fattore seno o coseno. Si usano solo dove il passaggio esiste.
 - **CPU.** Livelli della specifica (9–12 s/70%, 6–9 s/80%, 4–6 s/90%), modificati in modo uguale per tutti: difficoltà (tempo ×0,8/1/1,3; accuratezza +5/0/−8 punti), famiglia favorita (tempo ×0,8, +6 punti), passaggio rivelato (tempo ×0,6, +8 punti), nuovo tentativo dopo un errore (tempo ×0,5). Usa la tecnica speciale appena può con probabilità 35/60/90%. Vede solo il proprio esercizio.
 - **Due giocatori sulla stessa macchina.** Un browser ha un solo focus di tastiera: con una sola tastiera fisica non si può scrivere in due campi insieme. Ogni pannello ha quindi il suo tastierino, che reagisce al `pointerdown` senza prendere il focus: su LIM o tablet multitouch giocano entrambi insieme; con un portatile, un giocatore usa la tastiera e l'altro il tastierino (squilibrato). Da decidere per la versione successiva: due dispositivi in rete locale, oppure turni.
 - **Ritratti.** Provvisori, in CSS: tinta del personaggio e glifo della sua regola.

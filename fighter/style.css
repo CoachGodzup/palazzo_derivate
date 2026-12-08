@@ -1209,3 +1209,18 @@ math-field::part(virtual-keyboard-toggle) {
 .tag.family:where(.panel.is-boss *) {
   background: #c026d3;
 }
+
+/* Barra piena ma esercizio senza passaggio per la tecnica: in attesa del bersaglio. */
+.panel.is-charged .meter {
+  border-color: rgb(255 210 63 / 50%);
+}
+
+.panel.is-charged .meter-fill {
+  background: linear-gradient(90deg, #8a6a10, #b8901c);
+}
+
+.panel.is-charged .meter-label {
+  font-size: 0.7rem;
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
