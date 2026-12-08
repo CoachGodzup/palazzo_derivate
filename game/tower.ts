@@ -31,9 +31,9 @@ import bucket from "./assets/fountains/bucket.svg";
 import floorLattice from "./assets/tower/floor/floor_lattice.svg";
 import column from "./assets/tower/arch/column.png";
 import dado from "./assets/tower/arch/dado.png";
-import doorLeft from "./assets/tower/arch/door-left.png";
-import doorRight from "./assets/tower/arch/door-right.png";
-import portal from "./assets/tower/arch/portal.png";
+import doorLeft from "./assets/portale/door-left.svg";
+import doorRight from "./assets/portale/door-right.svg";
+import portal from "./assets/portale/portal.svg";
 import wall from "./assets/tower/arch/wall.png";
 import chain from "./assets/tower/kenney/chain.svg";
 import crate from "./assets/tower/kenney/block_planks.svg";
@@ -473,7 +473,7 @@ function root(): string {
  * dentro, controluce. Acceso, le
  * lancette corrono, le ruote ai lati girano e le ante si aprono sulla scala
  * per la galleria degli specchi. Origine in alto al centro (x = 640 nella
- * scena); le misure seguono `portal.png`.
+ * scena); le misure seguono `portale/portal.svg`.
  */
 function great(): string {
   const height = 404;

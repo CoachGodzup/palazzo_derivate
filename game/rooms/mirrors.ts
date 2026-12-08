@@ -60,9 +60,9 @@ import shardC from "../assets/mirrors/shattered_shard_c.svg";
 import tessera from "../assets/mirrors/tessera.svg";
 import twinChain from "../assets/mirrors/twin_chain.svg";
 import sunOrange from "../assets/sky/sun-orange.png";
-import doorLeft from "../assets/tower/arch/door-left.png";
-import doorRight from "../assets/tower/arch/door-right.png";
-import portal from "../assets/tower/arch/portal.png";
+import doorLeft from "../assets/portale/door-left.svg";
+import doorRight from "../assets/portale/door-right.svg";
+import portal from "../assets/portale/portal.svg";
 
 /** Quota del pavimento, uguale a quella della torre. */
 const FLOOR = 522;
@@ -78,7 +78,7 @@ const AXIS = 640;
 const ROSETTE = { x: AXIS, y: 88, r: 52 };
 /** Il punto sopra il portale in cui convergono i tre fasci (il sigillo). */
 const SEAL = { x: AXIS, y: 236 };
-/** Il portale: altezza e cima (le misure vengono da `portal.png`, 616 × 856). */
+/** Il portale: altezza e cima (le misure vengono da `portale/portal.svg`, 616 × 856). */
 const PORTAL_H = 380;
 const PORTAL_TOP = FLOOR - PORTAL_H;
 const K = PORTAL_H / 856;

@@ -52,9 +52,9 @@ import pestleSvg from "../assets/bazaar/pestle.svg";
 import tripod from "../assets/bazaar/tripod.png";
 import column from "../assets/tower/arch/column.png";
 import dado from "../assets/tower/arch/dado.png";
-import doorLeft from "../assets/tower/arch/door-left.png";
-import doorRight from "../assets/tower/arch/door-right.png";
-import portal from "../assets/tower/arch/portal.png";
+import doorLeft from "../assets/portale/door-left.svg";
+import doorRight from "../assets/portale/door-right.svg";
+import portal from "../assets/portale/portal.svg";
 import gearBrass from "../assets/tower/kenney/gear_brass.svg";
 import star from "../assets/tower/kenney/star.svg";
 

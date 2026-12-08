@@ -1,7 +1,8 @@
 /**
  * Il cortile delle fontane (capitolo 1, mattina).
  *
- * Un cortile all'aperto sotto il cielo del mattino (`sky("mattina")`). In fondo
+ * Un cortile all'aperto sotto il cielo del mattino (`sky("mattina")`), alla
+ * maniera dell'Alhambra di Granada (portico in `arcade()`). In fondo
  * il portico ad archi sta in ombra fresca (più scuro, freddo e poco saturo, come
  * la torre); davanti il cortile è in pieno sole: lastricato di pietra chiara a
  * lastre grandi con una fascia di zellige, aranci in vaso e giare d'acqua ai lati
@@ -42,16 +43,14 @@ import { sky } from "./sky";
 import bubbleDot from "../assets/fountains/bubble_dot.svg";
 import bubbleRing from "../assets/fountains/bubble_ring.svg";
 import fishOrange from "../assets/fountains/fish_orange.svg";
-import palm from "../assets/fountains/palm.png";
 import plank from "../assets/fountains/plank.svg";
 import valveHub from "../assets/fountains/valve_hub.png";
 import water from "../assets/fountains/water.svg";
 import waterTop from "../assets/fountains/water_top.svg";
-import column from "../assets/tower/arch/column.png";
 import dado from "../assets/tower/arch/dado.png";
-import doorLeft from "../assets/tower/arch/door-left.png";
-import doorRight from "../assets/tower/arch/door-right.png";
-import portal from "../assets/tower/arch/portal.png";
+import doorLeft from "../assets/portale/door-left.svg";
+import doorRight from "../assets/portale/door-right.svg";
+import portal from "../assets/portale/portal.svg";
 import wall from "../assets/tower/arch/wall.png";
 import doorSky from "../assets/tower/kenney/sky_clouds.svg";
 
@@ -309,46 +308,117 @@ function cornice(id: string, y: number, h: number): string {
   );
 }
 
-/** Il portico: archi a ferro di cavallo su colonne, palme che spuntano dietro. */
-function arcade(): { shade: string; palms: string } {
-  const PIER = 62;
-  const SPRING = 312;
+/**
+ * Il portico, come nel patio dei Leoni dell'Alhambra: archi a tutto sesto
+ * rialzati con l'intradosso a lobi (i mocárabes), su colonne sottili binate;
+ * sopra gli archi lo stucco traforato a rombi (la sebka), in cima la gronda di
+ * coppi. Dietro gli archi cipressi e, lontana, la Sierra Nevada innevata.
+ */
+function arcade(): { shade: string; garden: string } {
+  const SPRING = 262;
   const HALF = 90;
-  const r = HALF * 1.16;
+  const LOBES = 9;
+  const TOP = 120;
   // Il portale (larghezza 316) è tra le due prime colonne; poi una ogni 240.
   const piers: number[] = [];
   for (let j = 0; j < 12; j += 1) piers.push(828 + 240 * j, 452 - 240 * j);
   const centers = piers.filter((p) => p >= 828).map((p) => p + 120);
   const bays = [...centers, ...centers.map((c) => 1280 - c)];
-  const opening = (cx: number, bottom: number): string =>
-    `M ${cx - HALF} ${bottom} L ${cx - HALF} ${SPRING} A ${r} ${r} 0 1 1 ${cx + HALF} ${SPRING} L ${cx + HALF} ${bottom}`;
+  /** Apertura: piedritti dritti e arco a lobi (ogni lobo sporge verso il muro). */
+  const opening = (cx: number, bottom: number): string => {
+    const lobe = HALF * Math.sin(Math.PI / (2 * LOBES)) * 1.18;
+    let d = `M ${cx - HALF} ${bottom} L ${cx - HALF} ${SPRING}`;
+    for (let k = 1; k <= LOBES; k += 1) {
+      const a = Math.PI + (Math.PI * k) / LOBES;
+      const x = cx + HALF * Math.cos(a);
+      const y = SPRING + HALF * Math.sin(a);
+      d += ` A ${lobe.toFixed(1)} ${lobe.toFixed(1)} 0 0 1 ${x.toFixed(1)} ${y.toFixed(1)}`;
+    }
+    return `${d} L ${cx + HALF} ${bottom}`;
+  };
 
   const mask =
-    `<defs><mask id="fo-arches" maskUnits="userSpaceOnUse" x="-1300" y="120" width="3900" height="${WALL_TOP + 10 - 120}">` +
-    `<rect x="-1300" y="120" width="3900" height="${WALL_TOP + 10 - 120}" fill="#fff"/>` +
+    `<defs><mask id="fo-arches" maskUnits="userSpaceOnUse" x="-1300" y="${TOP}" width="3900" height="${WALL_TOP + 10 - TOP}">` +
+    `<rect x="-1300" y="${TOP}" width="3900" height="${WALL_TOP + 10 - TOP}" fill="#fff"/>` +
     bays.map((c) => `<path d="${opening(c, WALL_TOP + 10)} Z" fill="#000"/>`).join("") +
-    `</mask></defs>`;
-  const band = `<g mask="url(#fo-arches)">${tiled("fo-wall", wall, 120, 240, 336, WALL_TOP - 120 + 2)}<rect x="-1300" y="120" width="3900" height="${WALL_TOP - 118}" fill="#3a5486" opacity="0.28"/></g>`;
+    `</mask>` +
+    // Sebka: rete di rombi intagliata nello stucco.
+    `<pattern id="fo-sebka" x="0" y="${TOP}" width="40" height="48" patternUnits="userSpaceOnUse">` +
+    `<rect width="40" height="48" fill="#f1e2c4"/>` +
+    `<path d="M 20 2 L 38 24 L 20 46 L 2 24 Z" fill="#e2cda4" stroke="#b9a07a" stroke-width="2"/>` +
+    `<path d="M 20 12 L 30 24 L 20 36 L 10 24 Z" fill="#f7ecd4" stroke="#b9a07a" stroke-width="1.5"/>` +
+    `</pattern></defs>`;
+  const band =
+    `<g mask="url(#fo-arches)">` +
+    `<rect x="-1300" y="${TOP}" width="3900" height="${WALL_TOP - TOP + 2}" fill="url(#fo-sebka)"/>` +
+    // Fascia epigrafica liscia sopra gli archi.
+    `<rect x="-1300" y="${TOP + 18}" width="3900" height="16" fill="#e9d6ae"/>` +
+    `<line x1="-1300" y1="${TOP + 18}" x2="2600" y2="${TOP + 18}" stroke="${INK}" stroke-width="2.5"/>` +
+    `<line x1="-1300" y1="${TOP + 34}" x2="2600" y2="${TOP + 34}" stroke="${INK}" stroke-width="2.5"/>` +
+    `<rect x="-1300" y="${TOP}" width="3900" height="${WALL_TOP - TOP + 2}" fill="#3a5486" opacity="0.18"/></g>`;
+  // Ghiera liscia che segue i lobi, poi il contorno.
   const outlines = bays
     .map(
       (c) =>
+        `<path d="${opening(c, WALL_TOP)}" fill="none" stroke="#f7ecd4" stroke-width="14" stroke-linejoin="round"/>` +
         `<path d="${opening(c, WALL_TOP)}" fill="none" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>`,
     )
     .join("");
+  // Colonne binate, sottili, con capitello cubico e abaco.
+  const shaft = (x: number): string =>
+    rect(x - 8, SPRING - 6, 16, WALL_TOP + 4 - SPRING + 6, "#f3e8d2", 3) +
+    rect(x - 13, SPRING - 26, 26, 22, "#e4d3b0", 4) +
+    rect(x - 15, WALL_TOP - 8, 30, 12, "#e4d3b0", 4);
   const columns = piers
-    .map((p) => image(column, p - PIER / 2, 208, PIER, WALL_TOP + 4 - 208))
+    .map((p) => rect(p - 26, SPRING - 36, 52, 12, "#e4d3b0", 4) + shaft(p - 13) + shaft(p + 13))
     .join("");
-  // Palme dietro gli archi, alla base nascoste dal muro.
-  const sizes = [190, 150, 210, 170, 160, 200];
-  const palms = bays
+  // Gronda: travetti di legno e coppi.
+  const eave =
+    `<defs><pattern id="fo-tejas" x="0" y="${TOP - 52}" width="22" height="40" patternUnits="userSpaceOnUse">` +
+    `<rect width="22" height="40" fill="#a8452c"/>` +
+    `<path d="M 2 40 L 2 6 Q 11 -2 20 6 L 20 40 Z" fill="#c9653d" stroke="#7a2f1e" stroke-width="2"/>` +
+    `<path d="M 7 34 L 7 10" stroke="#e08a5a" stroke-width="3" stroke-linecap="round"/>` +
+    `</pattern></defs>` +
+    `<rect x="-1300" y="${TOP - 52}" width="3900" height="40" fill="url(#fo-tejas)"/>` +
+    `<line x1="-1300" y1="${TOP - 52}" x2="2600" y2="${TOP - 52}" stroke="${INK}" stroke-width="4"/>` +
+    `<rect x="-1300" y="${TOP - 14}" width="3900" height="14" fill="#8a5530"/>` +
+    range(-1300, 2600, 34)
+      .map((x) => `<rect x="${x}" y="${TOP - 14}" width="14" height="22" rx="3" fill="#6e3f22"/>`)
+      .join("") +
+    `<line x1="-1300" y1="${TOP - 14}" x2="2600" y2="${TOP - 14}" stroke="${INK}" stroke-width="4"/>`;
+
+  // Sierra Nevada: creste azzurre con la neve, poi cipressi davanti.
+  const peaks = range(-1300, 2600, 260)
+    .map((x, i) => {
+      const h = 120 + ((i * 53) % 70);
+      return `M ${x - 30} ${WALL_TOP} L ${x + 120} ${WALL_TOP - h} L ${x + 290} ${WALL_TOP} Z`;
+    })
+    .join(" ");
+  const snow = range(-1300, 2600, 260)
+    .map((x, i) => {
+      const h = 120 + ((i * 53) % 70);
+      const tx = x + 120;
+      const ty = WALL_TOP - h;
+      return `M ${tx} ${ty} L ${tx - 40} ${ty + 34} L ${tx - 16} ${ty + 26} L ${tx} ${ty + 40} L ${tx + 18} ${ty + 26} L ${tx + 46} ${ty + 34} Z`;
+    })
+    .join(" ");
+  const mountains =
+    `<path d="${peaks}" fill="#8fb1d8" stroke="${INK}" stroke-width="3" stroke-linejoin="round" opacity="0.9"/>` +
+    `<path d="${snow}" fill="#ffffff" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>`;
+  const cypress = (x: number, h: number): string =>
+    `<path d="M ${x} ${WALL_TOP + 6 - h} C ${x + 26} ${WALL_TOP - h * 0.7}, ${x + 30} ${WALL_TOP - h * 0.25}, ${x + 16} ${WALL_TOP + 6} L ${x - 16} ${WALL_TOP + 6} C ${x - 30} ${WALL_TOP - h * 0.25}, ${x - 26} ${WALL_TOP - h * 0.7}, ${x} ${WALL_TOP + 6 - h} Z" fill="#2f7a4a" ${O}/>` +
+    `<path d="M ${x - 6} ${WALL_TOP - h * 0.75} Q ${x - 14} ${WALL_TOP - h * 0.45} ${x - 10} ${WALL_TOP - h * 0.2}" fill="none" stroke="#5aa86a" stroke-width="5" stroke-linecap="round"/>`;
+  const heights = [230, 190, 250, 210];
+  const trees = bays
     .map((c, i) => {
-      const w = sizes[i % sizes.length] ?? 180;
-      return image(palm, c - w / 2 + (i % 2 ? 14 : -10), WALL_TOP + 6 - w * 1.19, w, w * 1.19);
+      const h = heights[i % heights.length] ?? 220;
+      const dx = i % 2 ? 46 : -46;
+      return cypress(c + dx, h) + cypress(c - dx * 0.4, h * 0.72);
     })
     .join("");
   return {
-    palms,
-    shade: mask + band + outlines + cornice("fo-cornice", 100, 36) + columns,
+    garden: mountains + trees,
+    shade: mask + band + outlines + eave + cornice("fo-cornice", TOP - 2, 22) + columns,
   };
 }
 
@@ -456,10 +526,10 @@ function sideGarden(): string {
 }
 
 function background(): string {
-  const { shade, palms } = arcade();
+  const { shade, garden } = arcade();
   return [
     sky("mattina"),
-    palms,
+    garden,
     // Il portico è in ombra fresca: più scuro, freddo e poco saturo.
     group(
       "fo-shade",
@@ -787,7 +857,7 @@ function well(): string {
  * L'uscita: il portale con davanti una vasca bassa di marmo. Spenta è uno
  * specchio solido e opaco (ci si cammina sopra); accesa si scioglie, scorre e
  * riflette il cielo, e le ante si aprono. Origine in alto al centro
- * (x = 640 nella scena); le misure seguono `portal.png`.
+ * (x = 640 nella scena); le misure seguono `portale/portal.svg`.
  */
 function grand(): string {
   const height = 440;

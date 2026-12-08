@@ -98,6 +98,54 @@ function horseshoe(cx: number, bottom: number, half: number, spring: number, fil
   );
 }
 
+/**
+ * Arco della Mezquita di Cordova: ferro di cavallo con i conci alternati
+ * rossi e bianchi, su due colonnine; dentro, in ombra, un secondo arco uguale
+ * più piccolo, come la foresta di colonne della sala di preghiera.
+ */
+function cordobaArch(cx: number, bottom: number, half: number, spring: number): string {
+  const r = half * 1.16;
+  const cy = spring - Math.sqrt(r * r - half * half);
+  const band = 17;
+  const R = r + band;
+  const start = Math.atan2(spring - cy, -half);
+  const end = Math.atan2(spring - cy, half) + 2 * Math.PI;
+  const count = 13;
+  const step = (end - start) / count;
+  const pt = (rad: number, a: number): string =>
+    `${(cx + rad * Math.cos(a)).toFixed(1)} ${(cy + rad * Math.sin(a)).toFixed(1)}`;
+  const voussoirs = Array.from({ length: count }, (_, i) => {
+    const a0 = start + i * step;
+    const a1 = a0 + step;
+    return shape(
+      `M ${pt(r, a0)} L ${pt(R, a0)} A ${R} ${R} 0 0 1 ${pt(R, a1)} L ${pt(r, a1)} A ${r} ${r} 0 0 0 ${pt(r, a0)} Z`,
+      i % 2 ? "#fbe9c8" : "#c2412d",
+      3,
+    );
+  }).join("");
+  const inner = (k: number, fill: string): string => {
+    const h = half * k;
+    const rr = h * 1.16;
+    return shape(
+      `M ${cx - h} ${bottom} L ${cx - h} ${spring + (1 - k) * 34} A ${rr} ${rr} 0 1 1 ${cx + h} ${spring + (1 - k) * 34} L ${cx + h} ${bottom} Z`,
+      fill,
+      3,
+    );
+  };
+  const column = (x: number): string =>
+    `<rect x="${x - 6}" y="${spring}" width="12" height="${bottom - spring}" fill="#e9c08a" ${stroke(3)}/>` +
+    `<rect x="${x - 10}" y="${spring - 8}" width="20" height="10" rx="2" fill="${GOLD}" ${stroke(3)}/>`;
+  return (
+    horseshoe(cx, bottom, half, spring, "#6b3324") +
+    // La foresta di archi, sempre più lontana e in ombra.
+    `<g opacity="0.75">${inner(0.62, "#7e3f2e")}</g>` +
+    `<g opacity="0.55">${inner(0.36, "#4a2219")}</g>` +
+    voussoirs +
+    column(cx - half) +
+    column(cx + half)
+  );
+}
+
 function dome(
   cx: number,
   base: number,
@@ -161,7 +209,7 @@ function background(): string {
   const arches = [
     -695, -540, -385, -230, -75, 80, 235, 390, 890, 1045, 1200, 1355, 1510, 1665, 1820,
   ]
-    .map((x) => horseshoe(x, 462, 48, 384, "#c9764a") + horseshoe(x, 462, 33, 390, "#7e3f2e"))
+    .map((x) => cordobaArch(x, 462, 46, 396))
     .join("");
   const towers = [150, 1130]
     .map(

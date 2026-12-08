@@ -61,15 +61,12 @@ licenza **CC0 1.0**, già presenti in `demo-4/assets/models/`. Sono immagini PNG
 generate una volta sola (200 px per metro): il gioco non carica modelli 3D.
 Colori scaldati; contorno `#3a2418` aggiunto dove indicato.
 
-| File             | Modello (`.glb`)          | Ritocco                          |
-| ---------------- | ------------------------- | -------------------------------- |
-| `wall.png`       | `courtyard-wall-bay-*`    | fughe riempite, tinta terracotta |
-| `dado.png`       | `tiled-dado-panel-r-333*` | saturazione                      |
-| `window.png`     | `iron-window-grille-*`    | contorno                         |
-| `column.png`     | `prayer-hall-column-*`    | contorno                         |
-| `portal.png`     | `madrasa-study-cell-*`    | contorno                         |
-| `door-left.png`  | `madrasa-study-cell-*`    | anta sinistra ritagliata         |
-| `door-right.png` | `madrasa-study-cell-*`    | anta destra ritagliata           |
+| File         | Modello (`.glb`)          | Ritocco                          |
+| ------------ | ------------------------- | -------------------------------- |
+| `wall.png`   | `courtyard-wall-bay-*`    | fughe riempite, tinta terracotta |
+| `dado.png`   | `tiled-dado-panel-r-333*` | saturazione                      |
+| `window.png` | `iron-window-grille-*`    | contorno                         |
+| `column.png` | `prayer-hall-column-*`    | contorno                         |
 
 ## Torre degli ingranaggi — quadrante e pavimento — `assets/tower/clock/`, `assets/tower/floor/`
 
@@ -91,10 +88,22 @@ di luce attorno al quadrante, le lancette, le manovelle, i mozzi, il
 contagiri, le funi, l'asta del maglio, gli assi di ferro, la penombra del muro
 e l'ombra del pavimento.
 
+## Portale delle sale — `assets/portale/`
+
+`portal.svg`, `door-left.svg` e `door-right.svg` sono disegnati per questo
+progetto (script in SVG, nessun asset esterno), sul modello dei portali
+dell'Alhambra di Granada: stucco a rombi (sebka), fascia epigrafica, alfiz con
+cenefa di maiolica, arco a lobi sopra l'architrave con stelle di lazo,
+colonnine binate, zoccolo di alicatado; ante di legno intagliato con stelle a
+otto punte e borchie. Stessa misura (616 × 856) e stesso vano della porta del
+vecchio `portal.png`, che sostituiscono in tutte le sale.
+
 ## Illustrazione della corte
 
 La scena della corte e le icone dei suoi meccanismi sono disegnate per questo
-progetto in `scene.ts`: non usano asset esterni. Le icone della torre sono gli
+progetto in `scene.ts`: non usano asset esterni. Gli archi del muro riprendono
+quelli della Mezquita di Cordova (ferro di cavallo con conci alternati rossi e
+bianchi, colonnine, archi in ombra uno dentro l'altro). Le icone della torre sono gli
 sprite elencati sopra.
 
 ## Le sale del palazzo
@@ -150,7 +159,6 @@ anche la torre e altre sale.
 | `valve_hub.png`                      | Pirate Pack, `PNG/Retina/Tiles/tile_14.png`                            | grigi → ottone con mappa dei toni dalla luminanza (icona delle condotte) |
 | `fish_orange.svg`                    | Fish Pack, `Vector/fish_orange_outline.svg`                            | contorno scuro del pesce → `#3a2418`                                     |
 | `bubble_ring.svg`, `bubble_dot.svg`  | Fish Pack, `Vector/bubble_c.svg`, `bubble_b.svg`                       | nessuno                                                                  |
-| `palm.png`                           | Background Elements Redux, `PNG/Retina/treePalm.png`                   | nessuno                                                                  |
 
 Tolti dalla cartella in questa riscrittura (la sala non li usa più):
 `bush.svg`, `fish_skeleton.svg`, `terrain_sand_horizontal_left.svg`,
