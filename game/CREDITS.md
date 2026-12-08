@@ -263,35 +263,43 @@ cielo notturno dietro le ante del portale e le aperture ad arco nel muro
 
 ### Galleria degli specchi — `assets/mirrors/`
 
-**Physics Assets**, **Puzzle Pack II** e **Particle Pack** di Kenney (https://www.kenney.nl), licenza **CC0 1.0**, scaricati
-da OpenGameArt. Testi delle licenze in `assets/mirrors/LICENSE-Kenney.txt`. Il
-vetro è ricolorato in ottone per tutta la sala: contorno `#A0BDC2` → `#3a2418`,
-cornice chiara `#E9FCFF` → `#f2d48a`, cornice scura `#DCF2F5` → `#c99a4a`. Gli SVG
-di vetro sono sprite isolati dal foglio unico `Vector/vector_materialGlass.svg`.
-La sala usa anche asset già presenti: `assets/tower/arch/` (muro, maiolica,
-colonne, portale e ante, virati al rosa del tramonto con un filtro `feColorMatrix` in
-`mirrors.ts`, senza copiare i file), `assets/tower/kenney/` (pavimento),
-`assets/fountains/terrain_sand_horizontal_middle.svg` (coronamento), `assets/sky/sun-orange.png` (il sole riflesso) e il cielo
-di `rooms/sky.ts` (`tramonto`). Disegnati in codice, come raccordi: i fondi prugna e
-i gradienti di tramonto dei vetri, lo zoccolo d'ottone, il tunnel viola dietro le
-ante e le aperture ad arco nel muro (`mirrors.ts`); l'icona `icon_twin.svg` è
-composta con due copie della cornice di `mirror_frame_wall.svg`.
+Sala **al chiuso** (salone persiano a specchi). Due fonti:
 
-| File                                                           | Originale                                                            | Ritocco                                                                      |
-| -------------------------------------------------------------- | -------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| `facets_pane.svg`                                              | Physics Assets, lastra di vetro 70×220 (`Layer0_31`)                 | vetro in ottone                                                              |
-| `shattered_pane_whole.svg`                                     | Physics Assets, lastra di vetro intera 140×220 (`Layer0_30`)         | vetro in ottone                                                              |
-| `shattered_pane_cracked.svg`                                   | Physics Assets, lastra incrinata (`Layer0_44`, `elementGlass054`)    | vetro in ottone; `viewBox` sulla sola lastra                                 |
-| `shattered_shard_a.svg`, `_b.svg`, `_c.svg`                    | Physics Assets, `Debris/debrisGlass_1..3` (`Layer0_46..48`)          | contorno                                                                     |
-| `echoes_frame_tall.svg`, `mirror_frame_wall.svg`               | Physics Assets, cornici vuote 140×220 (`Layer0_9`, `Layer0_17`)      | vetro in ottone                                                              |
-| `icon_facets.svg`, `icon_echoes.svg`                           | come `facets_pane.svg` e `echoes_frame_tall.svg`                     | aggiunto un rettangolo indaco dietro il vetro (icona dei pulsanti)           |
-| `twin_chain.svg`                                               | Physics Assets, catena (`Layer0`; ex `sounds_chain.svg`)             | contorno `#353541` → `#3a2418`; grigi → ottone (catenella fra i due specchi) |
-| `icon_twin.svg`                                                | cornice `mirror_frame_wall.svg`, due copie affiancate                | fondo prugna e due soli arancio dietro il vetro (icona dei pulsanti)         |
-| `crest.png`                                                    | Puzzle Pack II, `Tiles grey/tileGrey_41.png`                         | grigi → argento caldo, bordo `#3a2418` (stemma della faccia centrale)        |
-| `mosaic_diamond.png`, `mosaic_octagon.png`, `mosaic_star4.png` | Puzzle Pack II, `Tiles grey/tileGrey_40`, `_42`, `_44`               | grigi → argento caldo, bordo `#3a2418` (fascia di specchietti)               |
-| `mosaic_diamond_blue.png`                                      | Puzzle Pack II, `Tiles blue/tileBlue_40.png`                         | bordo `#3a2418`                                                              |
-| `echo_ring.png`                                                | Particle Pack, `circle_03.png`                                       | luminanza → trasparenza, tinta `#d9e6ff`, 256 px                             |
-| `glint_star8.png`, `light_streak.png`                          | Particle Pack, `particleWhite_6`, `particleWhite_5` (Puzzle Pack II) | luminanza → trasparenza, tinta crema                                         |
+- **Physics Assets**, **Puzzle Pack II** e **Particle Pack** di Kenney (https://www.kenney.nl), licenza **CC0 1.0**, scaricati
+  da OpenGameArt. Testi delle licenze in `assets/mirrors/LICENSE-Kenney.txt`. Il
+  vetro è ricolorato in ottone: contorno `#A0BDC2` → `#3a2418`, cornice chiara
+  `#E9FCFF` → `#f2d48a`, cornice scura `#DCF2F5` → `#c99a4a`. Gli SVG di vetro sono sprite
+  isolati dal foglio unico `Vector/vector_materialGlass.svg`.
+- **Openclipart** (https://openclipart.org), pubblico dominio (CC0 1.0; testo e autori in
+  `assets/mirrors/LICENSE-OCAL.txt`), verificato il 2026-12-08: rosone, tessera di specchio e lanterne.
+  Ritocco comune: tinte piene, contorno `#3a2418`, palette argento/ottone/prugna.
+
+Asset già nel gioco: `assets/tower/arch/` (portale e ante, virati con un filtro
+`feColorMatrix` in `mirrors.ts`, senza copiare i file), `assets/sky/sun-orange.png` (il sole
+riflesso) e il cielo di `rooms/sky.ts` (`tramonto`, visto solo dal rosone). Disegnati in
+codice (`mirrors.ts`), come raccordi: le nicchie ad arco acuto con gli specchi storti o
+dritti, la fascia di archetti sfalsati (al posto dei muqarnas), lo zoccolo e il pavimento di
+marmo con il suo riflesso ribaltato, i fasci di luce, il paravento a cinque ante, il
+cavalletto ovale, il leggio con i due specchi tondi e il tunnel blu notte dietro le ante.
+Per questi tre meccanismi gli asset dello scout (paravento 278216, specchio psiche 307337,
+leggio 229245) non rendevano bene (ante di tela floreale, figure umane nel disegno, gradiente
+arcobaleno): ripiego su disegni semplici in codice, con la sola lastra incrinata/intera di
+Kenney dentro l'ovale.
+
+| File                                        | Originale                                                                             | Ritocco                                                                                                 |
+| ------------------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `rosone.svg`                                | Openclipart 84523 «rosette» (Angelo_Gemmi), https://openclipart.org/detail/84523      | metadati tolti, contorno `#000` → `#3a2418` di 9, listelli `#c6912b` → `#d6a64f`                        |
+| `tessera.svg`                               | Openclipart 223357 «tile pattern 2» (Lazur), https://openclipart.org/detail/223357    | blu → argento-lilla, ciano → argento chiaro, arancio → ottone, nero → `#3a2418`, bianco → crema         |
+| `lanterne_on.svg`, `lanterne_off.svg`       | Openclipart 280752 «Lantern Islamic» (nugroho), https://openclipart.org/detail/280752 | contorno `#3a2418`, metalli → ottone, vetri ambra/rosa (accese) o prugna (spente); `viewBox` ritagliato |
+| `shattered_pane_whole.svg`                  | Physics Assets, lastra di vetro intera 140×220 (`Layer0_30`)                          | vetro in ottone (ritagliata a ellisse nell'ovale)                                                       |
+| `shattered_pane_cracked.svg`                | Physics Assets, lastra incrinata (`Layer0_44`, `elementGlass054`)                     | vetro in ottone; `viewBox` sulla sola lastra (ritagliata a ellisse; icona)                              |
+| `shattered_shard_a.svg`, `_b.svg`, `_c.svg` | Physics Assets, `Debris/debrisGlass_1..3` (`Layer0_46..48`)                           | contorno                                                                                                |
+| `echoes_frame_tall.svg`                     | Physics Assets, cornice vuota 140×220 (`Layer0_9`)                                    | vetro in ottone (specchio buio e corridoio di cornici)                                                  |
+| `icon_facets.svg`, `icon_echoes.svg`        | lastra e cornice di Physics Assets (come sopra)                                       | aggiunto un rettangolo indaco dietro il vetro (icona dei pulsanti)                                      |
+| `icon_twin.svg`                             | cornice di Physics Assets, due copie affiancate                                       | fondo prugna e due soli arancio dietro il vetro (icona dei pulsanti)                                    |
+| `twin_chain.svg`                            | Physics Assets, catena (`Layer0`; ex `sounds_chain.svg`)                              | contorno `#353541` → `#3a2418`; grigi → ottone (catenella fra i due specchi)                            |
+| `crest.png`                                 | Puzzle Pack II, `Tiles grey/tileGrey_41.png`                                          | grigi → argento caldo, bordo `#3a2418` (il sigillo sopra il portale)                                    |
+| `glint_star8.png`                           | Particle Pack, `particleWhite_6`                                                      | luminanza → trasparenza, tinta crema (luccichii)                                                        |
 
 ### Sale del Vento e delle Campane — `assets/bells/`
 
