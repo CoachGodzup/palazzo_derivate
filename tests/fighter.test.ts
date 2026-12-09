@@ -15,7 +15,7 @@ import {
 
 // I test del gioco completo girano con la demo «solo monomi» spenta; il blocco
 // in fondo la riaccende.
-MODE.monomialsOnly = false;
+MODE.demoOnly = false;
 
 const leibniz = characterById("leibniz");
 const quotient = characterById("quotient");
@@ -347,36 +347,42 @@ describe("Deriv Fighter: CPU", () => {
   });
 });
 
-describe("Deriv Fighter: demo solo monomi", () => {
+describe("Deriv Fighter: roster della demo", () => {
   beforeAll(() => {
-    MODE.monomialsOnly = true;
+    MODE.demoOnly = true;
   });
   afterAll(() => {
-    MODE.monomialsOnly = false;
+    MODE.demoOnly = false;
   });
 
-  const monomials = (): Exercise[] => POOL.filter((e) => e.monomial);
+  const roster = (): Exercise[] => POOL.filter((e) => e.demo);
+  const ROSTER = /^(-?(\d+\*)?x(\^\d+)?|-?(\d+\*)?(sin\(x\)|cos\(x\)|exp\(x\)))$/;
 
-  it("i monomi sono potenze intere con coefficiente, a tutte le difficoltà", () => {
-    for (const exercise of monomials()) {
-      expect(exercise.primaryFamily, exercise.id).toBe("power");
-      expect(exercise.expression, exercise.id).toMatch(/^-?(\d+\*)?x(\^\d+)?$/);
+  it("il roster è fatto di monomi, sin x, cos x ed eˣ con un coefficiente", () => {
+    for (const exercise of roster()) {
+      expect(exercise.expression, exercise.id).toMatch(ROSTER);
     }
+    const families = new Set(roster().map((e) => e.primaryFamily));
+    expect([...families].sort()).toEqual(["logexp", "power", "trig"]);
     for (const difficulty of ["easy", "medium", "hard"]) {
-      expect(monomials().filter((e) => e.difficulty === difficulty).length).toBeGreaterThanOrEqual(
-        7,
-      );
+      expect(roster().filter((e) => e.difficulty === difficulty).length).toBeGreaterThanOrEqual(7);
     }
+    expect(roster().some((e) => e.expression.includes("ln"))).toBe(false);
   });
 
-  it("per tutta la partita escono solo monomi, anche con combo alta e senza boss", () => {
+  it("per tutta la partita escono solo esercizi del roster, anche con combo alta, senza boss", () => {
     const battle = playing(7);
-    for (let turn = 0; turn < 40; turn += 1) {
-      expect(battle.players[0].exercise.monomial, battle.players[0].exercise.id).toBe(true);
-      expect(battle.players[1].exercise.monomial).toBe(true);
+    const seen = new Set<string>();
+    for (let turn = 0; turn < 60; turn += 1) {
+      for (const side of [0, 1] as const) {
+        const exercise = battle.players[side].exercise;
+        expect(exercise.demo, exercise.id).toBe(true);
+        seen.add(exercise.primaryFamily);
+      }
       battle.answer(0, true);
     }
-    expect(battle.players[0].combo).toBe(40);
+    expect(seen).toEqual(new Set(["power", "trig", "logexp"]));
+    expect(battle.players[0].combo).toBe(60);
     expect(chainEscalation(5)).toBe("hard");
     expect(chainEscalation(10)).toBe("hard");
   });

@@ -11,6 +11,7 @@
       "difficulty": "easy",
       "basePoints": 100,
       "monomial": true,
+      "demo": true,
       "steps": {}
     },
     {
@@ -23,6 +24,7 @@
       "difficulty": "easy",
       "basePoints": 100,
       "monomial": true,
+      "demo": true,
       "steps": {}
     },
     {
@@ -35,6 +37,7 @@
       "difficulty": "easy",
       "basePoints": 100,
       "monomial": true,
+      "demo": true,
       "steps": {}
     },
     {
@@ -47,6 +50,7 @@
       "difficulty": "easy",
       "basePoints": 100,
       "monomial": true,
+      "demo": true,
       "steps": {}
     },
     {
@@ -59,6 +63,7 @@
       "difficulty": "easy",
       "basePoints": 100,
       "monomial": true,
+      "demo": true,
       "steps": {}
     },
     {
@@ -71,6 +76,7 @@
       "difficulty": "easy",
       "basePoints": 100,
       "monomial": true,
+      "demo": true,
       "steps": {}
     },
     {
@@ -83,6 +89,7 @@
       "difficulty": "easy",
       "basePoints": 100,
       "monomial": true,
+      "demo": true,
       "steps": {}
     },
     {
@@ -95,6 +102,7 @@
       "difficulty": "easy",
       "basePoints": 100,
       "monomial": true,
+      "demo": true,
       "steps": {}
     },
     {
@@ -107,6 +115,7 @@
       "difficulty": "easy",
       "basePoints": 100,
       "monomial": true,
+      "demo": true,
       "steps": {}
     },
     {
@@ -119,6 +128,7 @@
       "difficulty": "easy",
       "basePoints": 100,
       "monomial": true,
+      "demo": true,
       "steps": {}
     },
     {
@@ -131,6 +141,7 @@
       "difficulty": "medium",
       "basePoints": 150,
       "monomial": true,
+      "demo": true,
       "steps": {}
     },
     {
@@ -143,6 +154,7 @@
       "difficulty": "medium",
       "basePoints": 150,
       "monomial": true,
+      "demo": true,
       "steps": {}
     },
     {
@@ -155,6 +167,7 @@
       "difficulty": "medium",
       "basePoints": 150,
       "monomial": true,
+      "demo": true,
       "steps": {}
     },
     {
@@ -167,6 +180,7 @@
       "difficulty": "medium",
       "basePoints": 150,
       "monomial": true,
+      "demo": true,
       "steps": {}
     },
     {
@@ -179,6 +193,7 @@
       "difficulty": "medium",
       "basePoints": 150,
       "monomial": true,
+      "demo": true,
       "steps": {}
     },
     {
@@ -191,6 +206,7 @@
       "difficulty": "medium",
       "basePoints": 150,
       "monomial": true,
+      "demo": true,
       "steps": {}
     },
     {
@@ -203,6 +219,7 @@
       "difficulty": "medium",
       "basePoints": 150,
       "monomial": true,
+      "demo": true,
       "steps": {}
     },
     {
@@ -215,6 +232,7 @@
       "difficulty": "hard",
       "basePoints": 220,
       "monomial": true,
+      "demo": true,
       "steps": {}
     },
     {
@@ -227,6 +245,7 @@
       "difficulty": "hard",
       "basePoints": 220,
       "monomial": true,
+      "demo": true,
       "steps": {}
     },
     {
@@ -239,6 +258,7 @@
       "difficulty": "hard",
       "basePoints": 220,
       "monomial": true,
+      "demo": true,
       "steps": {}
     },
     {
@@ -251,6 +271,7 @@
       "difficulty": "hard",
       "basePoints": 220,
       "monomial": true,
+      "demo": true,
       "steps": {}
     },
     {
@@ -263,6 +284,7 @@
       "difficulty": "hard",
       "basePoints": 220,
       "monomial": true,
+      "demo": true,
       "steps": {}
     },
     {
@@ -275,6 +297,7 @@
       "difficulty": "hard",
       "basePoints": 220,
       "monomial": true,
+      "demo": true,
       "steps": {}
     },
     {
@@ -287,6 +310,7 @@
       "difficulty": "hard",
       "basePoints": 220,
       "monomial": true,
+      "demo": true,
       "steps": {}
     },
     {
@@ -299,6 +323,7 @@
       "difficulty": "medium",
       "basePoints": 150,
       "monomial": false,
+      "demo": false,
       "steps": {}
     },
     {
@@ -311,6 +336,7 @@
       "difficulty": "medium",
       "basePoints": 150,
       "monomial": false,
+      "demo": false,
       "steps": {}
     },
     {
@@ -323,6 +349,7 @@
       "difficulty": "medium",
       "basePoints": 150,
       "monomial": false,
+      "demo": false,
       "steps": {}
     },
     {
@@ -335,6 +362,7 @@
       "difficulty": "hard",
       "basePoints": 220,
       "monomial": false,
+      "demo": false,
       "steps": {}
     },
     {
@@ -347,6 +375,7 @@
       "difficulty": "hard",
       "basePoints": 220,
       "monomial": false,
+      "demo": false,
       "steps": {}
     },
     {
@@ -359,6 +388,33 @@
       "difficulty": "hard",
       "basePoints": 220,
       "monomial": false,
+      "demo": false,
+      "steps": {}
+    },
+    {
+      "id": "trig_h1",
+      "expression": "7*sin(x)",
+      "latex": "7 \\sin{\\left(x \\right)}",
+      "derivative": "7*cos(x)",
+      "derivativeLatex": "7 \\cos{\\left(x \\right)}",
+      "primaryFamily": "trig",
+      "difficulty": "hard",
+      "basePoints": 220,
+      "monomial": false,
+      "demo": true,
+      "steps": {}
+    },
+    {
+      "id": "trig_h2",
+      "expression": "-6*cos(x)",
+      "latex": "- 6 \\cos{\\left(x \\right)}",
+      "derivative": "6*sin(x)",
+      "derivativeLatex": "6 \\sin{\\left(x \\right)}",
+      "primaryFamily": "trig",
+      "difficulty": "hard",
+      "basePoints": 220,
+      "monomial": false,
+      "demo": true,
       "steps": {}
     },
     {
@@ -371,6 +427,7 @@
       "difficulty": "easy",
       "basePoints": 100,
       "monomial": false,
+      "demo": true,
       "steps": {}
     },
     {
@@ -383,6 +440,7 @@
       "difficulty": "easy",
       "basePoints": 100,
       "monomial": false,
+      "demo": true,
       "steps": {}
     },
     {
@@ -395,6 +453,7 @@
       "difficulty": "easy",
       "basePoints": 100,
       "monomial": false,
+      "demo": true,
       "steps": {}
     },
     {
@@ -407,6 +466,7 @@
       "difficulty": "medium",
       "basePoints": 150,
       "monomial": false,
+      "demo": true,
       "steps": {}
     },
     {
@@ -419,6 +479,7 @@
       "difficulty": "medium",
       "basePoints": 150,
       "monomial": false,
+      "demo": true,
       "steps": {}
     },
     {
@@ -431,6 +492,33 @@
       "difficulty": "medium",
       "basePoints": 150,
       "monomial": false,
+      "demo": true,
+      "steps": {}
+    },
+    {
+      "id": "logexp_h1",
+      "expression": "9*exp(x)",
+      "latex": "9 e^{x}",
+      "derivative": "9*exp(x)",
+      "derivativeLatex": "9 e^{x}",
+      "primaryFamily": "logexp",
+      "difficulty": "hard",
+      "basePoints": 220,
+      "monomial": false,
+      "demo": true,
+      "steps": {}
+    },
+    {
+      "id": "logexp_h2",
+      "expression": "-5*exp(x)",
+      "latex": "- 5 e^{x}",
+      "derivative": "-5*exp(x)",
+      "derivativeLatex": "- 5 e^{x}",
+      "primaryFamily": "logexp",
+      "difficulty": "hard",
+      "basePoints": 220,
+      "monomial": false,
+      "demo": true,
       "steps": {}
     },
     {
@@ -443,6 +531,7 @@
       "difficulty": "easy",
       "basePoints": 100,
       "monomial": false,
+      "demo": true,
       "steps": {}
     },
     {
@@ -455,6 +544,7 @@
       "difficulty": "easy",
       "basePoints": 100,
       "monomial": false,
+      "demo": false,
       "steps": {}
     },
     {
@@ -467,6 +557,7 @@
       "difficulty": "easy",
       "basePoints": 100,
       "monomial": false,
+      "demo": true,
       "steps": {}
     },
     {
@@ -479,6 +570,7 @@
       "difficulty": "medium",
       "basePoints": 150,
       "monomial": false,
+      "demo": true,
       "steps": {}
     },
     {
@@ -491,6 +583,7 @@
       "difficulty": "medium",
       "basePoints": 150,
       "monomial": false,
+      "demo": false,
       "steps": {}
     },
     {
@@ -503,6 +596,7 @@
       "difficulty": "medium",
       "basePoints": 150,
       "monomial": false,
+      "demo": false,
       "steps": {}
     },
     {
@@ -515,6 +609,7 @@
       "difficulty": "easy",
       "basePoints": 100,
       "monomial": false,
+      "demo": false,
       "steps": {
         "product": {
           "label": "f'\\cdot g",
@@ -540,6 +635,7 @@
       "difficulty": "easy",
       "basePoints": 100,
       "monomial": false,
+      "demo": false,
       "steps": {
         "product": {
           "label": "f'\\cdot g",
@@ -565,6 +661,7 @@
       "difficulty": "easy",
       "basePoints": 100,
       "monomial": false,
+      "demo": false,
       "steps": {
         "product": {
           "label": "f'\\cdot g",
@@ -590,6 +687,7 @@
       "difficulty": "medium",
       "basePoints": 150,
       "monomial": false,
+      "demo": false,
       "steps": {
         "product": {
           "label": "f'\\cdot g",
@@ -615,6 +713,7 @@
       "difficulty": "medium",
       "basePoints": 150,
       "monomial": false,
+      "demo": false,
       "steps": {
         "product": {
           "label": "f'\\cdot g",
@@ -640,6 +739,7 @@
       "difficulty": "medium",
       "basePoints": 150,
       "monomial": false,
+      "demo": false,
       "steps": {
         "product": {
           "label": "f'\\cdot g",
@@ -665,6 +765,7 @@
       "difficulty": "hard",
       "basePoints": 220,
       "monomial": false,
+      "demo": false,
       "steps": {
         "product": {
           "label": "f'\\cdot g",
@@ -690,6 +791,7 @@
       "difficulty": "hard",
       "basePoints": 220,
       "monomial": false,
+      "demo": false,
       "steps": {
         "product": {
           "label": "f'\\cdot g",
@@ -721,6 +823,7 @@
       "difficulty": "hard",
       "basePoints": 220,
       "monomial": false,
+      "demo": false,
       "steps": {
         "product": {
           "label": "f'\\cdot g",
@@ -752,6 +855,7 @@
       "difficulty": "easy",
       "basePoints": 100,
       "monomial": false,
+      "demo": false,
       "steps": {
         "quotient": {
           "label": "f'\\cdot g \\text{ (numeratore)}",
@@ -771,6 +875,7 @@
       "difficulty": "easy",
       "basePoints": 100,
       "monomial": false,
+      "demo": false,
       "steps": {
         "quotient": {
           "label": "f'\\cdot g \\text{ (numeratore)}",
@@ -790,6 +895,7 @@
       "difficulty": "easy",
       "basePoints": 100,
       "monomial": false,
+      "demo": false,
       "steps": {
         "quotient": {
           "label": "f'\\cdot g \\text{ (numeratore)}",
@@ -809,6 +915,7 @@
       "difficulty": "medium",
       "basePoints": 150,
       "monomial": false,
+      "demo": false,
       "steps": {
         "quotient": {
           "label": "f'\\cdot g \\text{ (numeratore)}",
@@ -834,6 +941,7 @@
       "difficulty": "medium",
       "basePoints": 150,
       "monomial": false,
+      "demo": false,
       "steps": {
         "quotient": {
           "label": "f'\\cdot g \\text{ (numeratore)}",
@@ -859,6 +967,7 @@
       "difficulty": "medium",
       "basePoints": 150,
       "monomial": false,
+      "demo": false,
       "steps": {
         "quotient": {
           "label": "f'\\cdot g \\text{ (numeratore)}",
@@ -884,6 +993,7 @@
       "difficulty": "hard",
       "basePoints": 220,
       "monomial": false,
+      "demo": false,
       "steps": {
         "quotient": {
           "label": "f'\\cdot g \\text{ (numeratore)}",
@@ -909,6 +1019,7 @@
       "difficulty": "hard",
       "basePoints": 220,
       "monomial": false,
+      "demo": false,
       "steps": {
         "quotient": {
           "label": "f'\\cdot g \\text{ (numeratore)}",
@@ -934,6 +1045,7 @@
       "difficulty": "hard",
       "basePoints": 220,
       "monomial": false,
+      "demo": false,
       "steps": {
         "quotient": {
           "label": "f'\\cdot g \\text{ (numeratore)}",
@@ -953,6 +1065,7 @@
       "difficulty": "hard",
       "basePoints": 220,
       "monomial": false,
+      "demo": false,
       "steps": {
         "inner": {
           "label": "u' \\text{ con } u=3 x",
@@ -972,6 +1085,7 @@
       "difficulty": "hard",
       "basePoints": 220,
       "monomial": false,
+      "demo": false,
       "steps": {
         "inner": {
           "label": "u' \\text{ con } u=2 x",
@@ -997,6 +1111,7 @@
       "difficulty": "hard",
       "basePoints": 220,
       "monomial": false,
+      "demo": false,
       "steps": {
         "inner": {
           "label": "u' \\text{ con } u=4 x",
@@ -1016,6 +1131,7 @@
       "difficulty": "hard",
       "basePoints": 220,
       "monomial": false,
+      "demo": false,
       "steps": {
         "inner": {
           "label": "u' \\text{ con } u=2 x + 1",
@@ -1035,6 +1151,7 @@
       "difficulty": "hard",
       "basePoints": 220,
       "monomial": false,
+      "demo": false,
       "steps": {
         "inner": {
           "label": "u' \\text{ con } u=2 x + 1",
@@ -1060,6 +1177,7 @@
       "difficulty": "hard",
       "basePoints": 220,
       "monomial": false,
+      "demo": false,
       "steps": {
         "inner": {
           "label": "u' \\text{ con } u=- 3 x",
@@ -1085,6 +1203,7 @@
       "difficulty": "hard",
       "basePoints": 220,
       "monomial": false,
+      "demo": false,
       "steps": {
         "inner": {
           "label": "u' \\text{ con } u=2 x + 1",
@@ -1104,6 +1223,7 @@
       "difficulty": "hard",
       "basePoints": 220,
       "monomial": false,
+      "demo": false,
       "steps": {
         "inner": {
           "label": "u' \\text{ con } u=3 x - 1",

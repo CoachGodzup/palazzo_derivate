@@ -9,12 +9,12 @@ export type Difficulty = "easy" | "medium" | "hard";
 export type AttackLevel = "medium" | "hard" | "boss";
 
 /**
- * Demo «solo monomi» (10 dicembre 2026): finché è accesa il mazzo contiene solo
- * potenze intere con coefficiente (`c·xⁿ`) e non escono boss né funzioni
- * composte. Gli altri esercizi restano in `content/fighter.json`: per
- * riaccenderli basta mettere `monomialsOnly` a `false`.
+ * Roster della demo (10 dicembre 2026): finché è accesa il mazzo contiene solo
+ * monomi (`c·xⁿ`) e le funzioni `sin x`, `cos x`, `eˣ` con un coefficiente;
+ * non escono boss né funzioni composte. Gli altri esercizi restano in `content/fighter.json`: per
+ * riaccenderli basta mettere `demoOnly` a `false`.
  */
-export const MODE = { monomialsOnly: true };
+export const MODE = { demoOnly: true };
 
 export const BALANCE = {
   durationMs: 60_000,
@@ -63,8 +63,8 @@ export function attackForCombo(combo: number): AttackLevel | null {
  * composta (lo «spike»). Il termine in corso non cambia mai.
  */
 export function chainEscalation(combo: number): AttackLevel | undefined {
-  // Solo monomi: niente boss, oltre combo 4 il termine resta difficile.
-  if (MODE.monomialsOnly && combo >= 5) return "hard";
+  // Roster della demo: niente boss, oltre combo 4 il termine resta difficile.
+  if (MODE.demoOnly && combo >= 5) return "hard";
   if (combo > 0 && combo % 5 === 0) return "boss";
   if (combo === 4) return "hard";
   if (combo === 3) return "medium";

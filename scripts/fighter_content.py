@@ -88,6 +88,8 @@ SPECS: list[Spec] = [
     ex("power_h2", "power", "hard", "x^(2/3)"),
     ex("power_h3", "power", "hard", "2/x^3"),
     # --- Goniometriche secche -------------------------------------------------
+    ex("trig_h1", "trig", "hard", "7*sin(x)"),
+    ex("trig_h2", "trig", "hard", "-6*cos(x)"),
     ex("trig_e1", "trig", "easy", "sin(x)"),
     ex("trig_e2", "trig", "easy", "cos(x)"),
     ex("trig_e3", "trig", "easy", "-sin(x)"),
@@ -95,6 +97,8 @@ SPECS: list[Spec] = [
     ex("trig_m2", "trig", "medium", "-2*cos(x)"),
     ex("trig_m3", "trig", "medium", "5*cos(x)"),
     # --- Logaritmi ed esponenziali secchi ------------------------------------
+    ex("logexp_h1", "logexp", "hard", "9*exp(x)"),
+    ex("logexp_h2", "logexp", "hard", "-5*exp(x)"),
     ex("logexp_e1", "logexp", "easy", "exp(x)"),
     ex("logexp_e2", "logexp", "easy", "ln(x)"),
     ex("logexp_e3", "logexp", "easy", "-exp(x)"),
@@ -357,6 +361,18 @@ def is_monomial(expression: sp.Expr) -> bool:
     )
 
 
+def is_demo(expression: sp.Expr) -> bool:
+    """Roster della demo: un monomio, oppure sin x, cos x, eˣ con un coefficiente."""
+    if is_monomial(expression):
+        return True
+    coefficient, factor = expression.as_coeff_Mul()
+    return bool(
+        coefficient.is_Number
+        and isinstance(factor, (sp.sin, sp.cos, sp.exp))
+        and factor.args[0] == X
+    )
+
+
 def build(spec: Spec) -> dict[str, object]:
     expression = parse_expression(spec.expression)
     derivative = expected_derivative(spec.expression)
@@ -419,6 +435,7 @@ def build(spec: Spec) -> dict[str, object]:
         "difficulty": spec.difficulty,
         "basePoints": BASE_POINTS[spec.difficulty],
         "monomial": is_monomial(expression),
+        "demo": is_demo(expression),
         "steps": steps,
     }
 
