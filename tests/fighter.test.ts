@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { Battle, type BattleEvent, type PlayerIndex } from "../fighter/battle";
+import { Battle, type BattleEvent, type BattleOptions, type PlayerIndex } from "../fighter/battle";
 import { ABILITIES, CHARACTERS, characterById } from "../fighter/characters";
 import { checkDerivativeAnswer } from "../fighter/check";
-import { BALANCE, comboMultiplier } from "../fighter/config";
+import { BALANCE, chainEscalation, comboMultiplier } from "../fighter/config";
 import { CpuController } from "../fighter/cpu";
 import {
   BOSS_FAMILY,
@@ -16,8 +16,8 @@ import {
 const leibniz = characterById("leibniz");
 const quotient = characterById("quotient");
 
-function playing(seed = 1): Battle {
-  const battle = new Battle([leibniz, quotient], seed);
+function playing(seed = 1, options: BattleOptions = {}): Battle {
+  const battle = new Battle([leibniz, quotient], seed, options);
   battle.advance(BALANCE.countdownMs);
   expect(battle.status).toBe("playing");
   return battle;
@@ -122,10 +122,12 @@ describe("Deriv Fighter: motore di battaglia", () => {
     setExercise(battle, 0, easyPoly);
     battle.answer(0, true);
     const { score, exercise } = battle.players[0];
+    const chain = battle.players[0].chain;
     battle.answer(0, false);
     expect(battle.players[0].score).toBe(score);
     expect(battle.players[0].combo).toBe(0);
     expect(battle.players[0].exercise).toBe(exercise);
+    expect(battle.players[0].chain).toBe(chain);
     expect(battle.players[0].stats.wrong).toBe(1);
   });
 
@@ -150,7 +152,7 @@ describe("Deriv Fighter: motore di battaglia", () => {
   });
 
   it("le combo 3, 4 e 5 inviano attacchi; la coda si ferma a due", () => {
-    const battle = playing();
+    const battle = playing(1, { attacks: true });
     const attacks: BattleEvent[] = [];
     for (let index = 0; index < 5; index += 1) {
       setExercise(battle, 0, easyPoly);
@@ -170,7 +172,7 @@ describe("Deriv Fighter: motore di battaglia", () => {
   });
 
   it("l'attacco non cambia l'esercizio in corso: alza il successivo", () => {
-    const battle = playing();
+    const battle = playing(1, { attacks: true });
     const current = battle.players[1].exercise;
     for (let index = 0; index < 4; index += 1) {
       setExercise(battle, 0, easyPoly);
@@ -228,9 +230,74 @@ describe("Deriv Fighter: motore di battaglia", () => {
   });
 });
 
+describe("Deriv Fighter: catena", () => {
+  it("ogni termine risolto allunga la derivata accumulata; l'errore non la tocca", () => {
+    const battle = playing();
+    setExercise(battle, 0, easyPoly);
+    battle.answer(0, true);
+    setExercise(battle, 0, easyProduct);
+    battle.answer(0, true);
+    expect(battle.players[0].chain.map((term) => term.latex)).toEqual([
+      easyPoly.derivativeLatex,
+      easyProduct.derivativeLatex,
+    ]);
+    expect(battle.players[0].chain.every((term) => !term.skipped)).toBe(true);
+    battle.answer(0, false);
+    expect(battle.players[0].chain).toHaveLength(2);
+  });
+
+  it("«Passa» aggiunge la soluzione, marcata come passata", () => {
+    const battle = playing();
+    setExercise(battle, 0, easyPoly);
+    const events = battle.skip(0);
+    expect(events.some((event) => event.type === "skip")).toBe(true);
+    expect(battle.players[0].chain).toEqual([{ latex: easyPoly.derivativeLatex, skipped: true }]);
+    expect(battle.players[0].combo).toBe(0);
+  });
+
+  it("senza attacchi nessun attacco parte e la coda resta vuota", () => {
+    const battle = playing();
+    const events: BattleEvent[] = [];
+    for (let index = 0; index < 6; index += 1) {
+      setExercise(battle, 0, easyPoly);
+      events.push(...battle.answer(0, true));
+    }
+    expect(events.some((event) => event.type === "attack")).toBe(false);
+    expect(battle.players[1].incoming).toEqual([]);
+    expect(battle.players[0].chain).toHaveLength(6);
+  });
+
+  it("la difficoltà sale con la combo: media a 3, difficile a 4, composta ogni 5", () => {
+    expect(chainEscalation(2)).toBeUndefined();
+    expect(chainEscalation(3)).toBe("medium");
+    expect(chainEscalation(4)).toBe("hard");
+    expect(chainEscalation(5)).toBe("boss");
+    expect(chainEscalation(10)).toBe("boss");
+
+    const battle = playing();
+    for (let index = 0; index < 3; index += 1) {
+      setExercise(battle, 0, easyPoly);
+      battle.answer(0, true);
+    }
+    expect(battle.players[0].combo).toBe(3);
+    expect(["medium", "hard"]).toContain(battle.players[0].exercise.difficulty);
+
+    setExercise(battle, 0, easyPoly);
+    battle.answer(0, true);
+    expect(battle.players[0].combo).toBe(4);
+    expect(battle.players[0].exercise.difficulty).toBe("hard");
+
+    setExercise(battle, 0, easyPoly);
+    battle.answer(0, true);
+    expect(battle.players[0].combo).toBe(5);
+    expect(battle.players[0].exercise.primaryFamily).toBe(BOSS_FAMILY);
+    expect(battle.players[0].exerciseAttack).toBe("boss");
+  });
+});
+
 describe("Deriv Fighter: boss", () => {
   it("una combo 5 manda un boss: il prossimo esercizio è una funzione composta", () => {
-    const battle = playing(12);
+    const battle = playing(12, { attacks: true });
     battle.players[1].incoming.push("boss");
     battle.skip(1);
     expect(battle.players[1].exercise.primaryFamily).toBe(BOSS_FAMILY);

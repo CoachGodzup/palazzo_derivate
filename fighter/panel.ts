@@ -1,4 +1,4 @@
-import type { MathfieldElement } from "mathlive";
+import { convertLatexToMarkup, type MathfieldElement } from "mathlive";
 import { PAD_ROWS, type PadKey } from "../game/keyboard";
 import type { PlayerState, Reveal } from "./battle";
 import { ABILITIES } from "./characters";
@@ -45,6 +45,11 @@ function mathField(readOnly: boolean, label: string): MathfieldElement {
   return field;
 }
 
+/** Un termine con segno meno va fra parentesi per restare leggibile dopo un «+». */
+function chainTermLatex(latex: string): string {
+  return /^\s*[-−]/.test(latex) ? `\\left(${latex}\\right)` : latex;
+}
+
 export function portrait(glyph: string, hue: number, side: 0 | 1): HTMLElement {
   const box = el("div", `portrait side-${side}`);
   box.style.setProperty("--hue", String(hue));
@@ -62,6 +67,9 @@ export class Panel {
   private readonly comboMult: HTMLElement;
   private readonly meterFill: HTMLElement;
   private readonly meterLabel: HTMLElement;
+  private readonly chainStrip: HTMLElement;
+  private readonly chainCount: HTMLElement;
+  private chainRendered = -1;
   private readonly incoming: HTMLElement;
   private readonly revealBox: HTMLElement;
   private readonly revealTitle: HTMLElement;
@@ -121,6 +129,15 @@ export class Panel {
     meter.append(this.meterFill, this.meterLabel);
     gauges.append(combo, meter);
 
+    // Catena: la derivata accumulata, addendo per addendo.
+    const chain = el("div", "chain");
+    this.chainCount = el("span", "chain-count", "Catena · 0");
+    this.chainCount.setAttribute("aria-live", "polite");
+    this.chainStrip = el("div", "chain-strip");
+    this.chainStrip.setAttribute("aria-label", "Catena delle derivate risolte");
+    this.chainStrip.addEventListener("scroll", () => this.syncChainFade());
+    chain.append(el("span", "chain-label", "f′(x) ="), this.chainStrip, this.chainCount);
+
     // Esercizio.
     const exercise = el("div", "exercise");
     this.tags = el("p", "tags");
@@ -149,7 +166,7 @@ export class Panel {
         this.trySubmit();
       }
     });
-    answerRow.append(el("span", "fprime", "f′(x) ="), this.answer);
+    answerRow.append(el("span", "eq", "="), this.answer);
     answerRow.hidden = isCpu;
 
     this.thinking = el("div", "thinking");
@@ -180,6 +197,7 @@ export class Panel {
     root.append(
       head,
       gauges,
+      chain,
       exercise,
       this.revealBox,
       answerRow,
@@ -201,7 +219,7 @@ export class Panel {
     this.specialButton.disabled = true;
   }
 
-  showExercise(exercise: Exercise, attack: AttackLevel | null): void {
+  showExercise(exercise: Exercise, attack: AttackLevel | null, attacksEnabled = true): void {
     this.formula.setValue(exercise.latex);
     this.answer.setValue("");
     this.revealBox.hidden = true;
@@ -212,11 +230,25 @@ export class Panel {
     if (this.state.character.favoredFamilies.includes(exercise.primaryFamily)) {
       this.tags.append(el("span", "tag favored", "Bonus +15%"));
     }
-    if (attack) this.tags.append(el("span", "tag attacked", "Attacco ricevuto"));
-    this.root.classList.toggle("is-attacked", attack !== null);
+    if (attack) {
+      this.tags.append(
+        el(
+          "span",
+          `tag ${attacksEnabled ? "attacked" : "advanced"}`,
+          attacksEnabled ? "Attacco ricevuto" : "Catena in salita",
+        ),
+      );
+    }
+    this.root.classList.toggle("is-attacked", attack !== null && attacksEnabled);
+    this.root.classList.toggle("is-spike", attack !== null && !attacksEnabled);
     const boss = exercise.primaryFamily === "chain";
     this.root.classList.toggle("is-boss", boss);
-    if (boss) this.banner("BOSS! Funzione composta", "attack");
+    if (boss) {
+      this.banner(
+        attacksEnabled ? "BOSS! Funzione composta" : "SPIKE! Funzione composta",
+        "attack",
+      );
+    }
     this.pulse(this.formula.parentElement!, "pop");
   }
 
@@ -281,6 +313,7 @@ export class Panel {
   /** Aggiorna i valori che cambiano a ogni fotogramma. */
   /** `usable`: la tecnica ha un passaggio da risolvere nell'esercizio corrente. */
   render(cpuProgress: number, usable: boolean): void {
+    this.renderChain();
     const { combo, meter, incoming } = this.state;
     this.comboValue.textContent = String(combo);
     this.comboMult.textContent =
@@ -305,6 +338,46 @@ export class Panel {
     const html = pips.length ? `<span class="incoming-label">In arrivo</span>${pips.join("")}` : "";
     if (this.incoming.innerHTML !== html) this.incoming.innerHTML = html;
     if (this.isCpu) this.thinkingFill.style.width = `${Math.round(cpuProgress * 100)}%`;
+  }
+
+  /** Ridisegna la catena solo quando cresce: un addendo per termine risolto. */
+  private renderChain(): void {
+    const { chain } = this.state;
+    if (chain.length === this.chainRendered) return;
+    this.chainRendered = chain.length;
+    this.chainCount.textContent = `Catena · ${chain.length}`;
+    this.chainCount.setAttribute("aria-label", `${chain.length} termini nella catena`);
+    if (!chain.length) {
+      this.chainStrip.replaceChildren(
+        el("span", "chain-empty", "Il primo termine costruisce la catena"),
+      );
+      return;
+    }
+    const children: HTMLElement[] = [];
+    chain.forEach((term, index) => {
+      if (index > 0) children.push(el("span", "chain-plus", "+"));
+      const chip = el("span", `chain-term${term.skipped ? " is-skipped" : ""}`);
+      chip.innerHTML = convertLatexToMarkup(chainTermLatex(term.latex));
+      if (term.skipped) chip.title = "Passato";
+      children.push(chip);
+    });
+    this.chainStrip.replaceChildren(...children);
+    // Il markup statico viene misurato dopo il layout: ancora la vista all'ultimo addendo.
+    const toEnd = (): void => {
+      this.chainStrip.scrollLeft = this.chainStrip.scrollWidth;
+      this.syncChainFade();
+    };
+    toEnd();
+    requestAnimationFrame(toEnd);
+    const last = children.at(-1);
+    if (last) this.pulse(last, "pop");
+  }
+
+  /** Sfuma il bordo sinistro e segna i termini fuori vista quando la catena scorre. */
+  private syncChainFade(): void {
+    const scrolled = this.chainStrip.scrollLeft > 2;
+    this.chainStrip.classList.toggle("is-scrolled", scrolled);
+    this.chainStrip.parentElement?.classList.toggle("is-scrolled", scrolled);
   }
 
   private trySubmit(): void {

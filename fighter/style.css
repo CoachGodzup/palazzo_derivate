@@ -1,4 +1,5 @@
 @import "mathlive/fonts.css";
+@import "mathlive/static.css";
 
 /* ---------------------------------------------------------------------------
  * Deriv Fighter — estetica da versus arcade, scura e contrastata.
@@ -429,6 +430,10 @@ kbd {
   border-color: var(--bad);
 }
 
+.panel.is-spike {
+  border-color: var(--gold);
+}
+
 .panel-head {
   display: flex;
   gap: 12px;
@@ -594,6 +599,79 @@ kbd {
   text-shadow: none;
 }
 
+/* Catena: la derivata accumulata, addendo per addendo */
+
+.chain {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #05060c;
+}
+
+.chain-label {
+  flex: none;
+  color: var(--muted);
+  font-family: "KaTeX_Math", serif;
+  font-size: 1rem;
+  font-style: italic;
+}
+
+.chain-count {
+  flex: none;
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.chain-strip {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  min-height: 24px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+}
+
+.chain-strip.is-scrolled {
+  mask-image: linear-gradient(90deg, transparent, #000 28px);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 28px);
+}
+
+.chain.is-scrolled .chain-label::after {
+  content: " …";
+}
+
+.chain-empty {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-style: italic;
+}
+
+.chain-term {
+  flex: none;
+  font-size: 1.05rem;
+  line-height: 1.2;
+}
+
+.chain-term.is-skipped {
+  border-bottom: 1px dashed var(--muted);
+  opacity: 0.55;
+}
+
+.chain-plus {
+  flex: none;
+  color: var(--muted);
+  font-weight: 800;
+}
+
 /* Esercizio e risposta: le parti più evidenti */
 
 .exercise {
@@ -637,6 +715,10 @@ kbd {
   background: var(--bad);
   color: #fff;
 }
+.tag.advanced {
+  background: #6b4a12;
+  color: var(--gold);
+}
 
 .formula-row,
 .answer-row {
@@ -646,7 +728,7 @@ kbd {
 }
 
 .ddx,
-.fprime {
+.eq {
   flex: none;
   color: var(--muted);
   font-family: "KaTeX_Math", serif;
@@ -1145,8 +1227,20 @@ math-field::part(virtual-keyboard-toggle) {
   }
 }
 
-/* Schermi bassi: il tastierino si compatta. */
+/* Schermi bassi: il tastierino si compatta e, se serve, la pagina scorre. */
 @media (max-height: 760px) {
+  .arena {
+    height: auto;
+    min-height: 100vh;
+  }
+  /* La pagina può scorrere; il timer resta visibile. */
+  .hud {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    padding: 4px 0;
+    background: var(--bg);
+  }
   .pad-key {
     min-height: 36px;
   }
@@ -1155,6 +1249,15 @@ math-field::part(virtual-keyboard-toggle) {
   }
   .portrait {
     width: 52px;
+  }
+  .chain {
+    padding: 2px 8px;
+  }
+  .chain-strip {
+    min-height: 20px;
+  }
+  .chain-term {
+    font-size: 0.9rem;
   }
 }
 

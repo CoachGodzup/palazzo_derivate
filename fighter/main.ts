@@ -144,7 +144,7 @@ function startBattle(): void {
   for (const side of [0, 1] as const) {
     $(`name-${side}`).textContent = `${label(side)} · ${characters[side].name}`;
     shown[side] = current.players[side].exercise;
-    panels[side].showExercise(current.players[side].exercise, null);
+    panels[side].showExercise(current.players[side].exercise, null, current.attacksEnabled);
     panels[side].setEnabled(false);
   }
   $("arena").dataset.mode = choice.mode;
@@ -185,7 +185,7 @@ function dispatch(events: BattleEvent[]): void {
         panels[0].focus();
         break;
       case "exercise":
-        panels[event.player].showExercise(event.exercise, event.attack);
+        panels[event.player].showExercise(event.exercise, event.attack, battle.attacksEnabled);
         shown[event.player] = event.exercise;
         break;
       case "correct":
@@ -289,12 +289,15 @@ function showResults(done: Battle, winner: PlayerIndex | null): void {
       card.className = `result-card side-${player.index}${winner === player.index ? " is-winner" : ""}`;
       card.style.setProperty("--hue", String(player.character.hue));
       const rows: [string, string][] = [
-        ["Esercizi corretti", String(stats.correct)],
-        ["Errori", String(stats.wrong)],
+        ["Termini in catena", String(player.chain.length)],
+        ["Termini risolti", String(stats.correct)],
         ["Passati", String(stats.skipped)],
+        ["Errori", String(stats.wrong)],
         ["Combo massima", String(stats.maxCombo)],
         ["Precisione", answers ? `${Math.round((100 * stats.correct) / answers)}%` : "—"],
-        ["Attacchi inviati", String(stats.attacksSent)],
+        ...(done.attacksEnabled
+          ? ([["Attacchi inviati", String(stats.attacksSent)]] as [string, string][])
+          : []),
         ["Tecniche speciali", String(stats.specials)],
       ];
       card.innerHTML = `

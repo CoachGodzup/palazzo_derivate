@@ -22,15 +22,15 @@ Nessun backend: la verifica è locale. `?seme=123` rende la partita riproducibil
 
 ## Architettura
 
-| Modulo                    | File                                                       | Ruolo                                                              |
-| ------------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------ |
-| Derivative Engine (riuso) | `game/verify.ts`, `server/app/symbolic.py`                 | verifica, derivate, passaggi                                       |
-| Battle Engine             | `fighter/battle.ts`                                        | stato, timer, punti, combo, barra, attacchi, vincitore; niente DOM |
-| Bilanciamento             | `fighter/config.ts`                                        | tutti i numeri della specifica in un posto                         |
-| Generatore                | `fighter/exercises.ts`                                     | mazzo condiviso, scelta degli esercizi                             |
-| Character System          | `fighter/characters.ts`                                    | personaggi come dati, abilità registrate per id                    |
-| CPU Controller            | `fighter/cpu.ts`                                           | tempi e accuratezza con parametri espliciti                        |
-| UI                        | `fighter/main.ts`, `fighter/panel.ts`, `fighter/style.css` | selezione, arena, risultati                                        |
+| Modulo                    | File                                                       | Ruolo                                                                      |
+| ------------------------- | ---------------------------------------------------------- | -------------------------------------------------------------------------- |
+| Derivative Engine (riuso) | `game/verify.ts`, `server/app/symbolic.py`                 | verifica, derivate, passaggi                                               |
+| Battle Engine             | `fighter/battle.ts`                                        | stato, timer, punti, combo, catena, barra, attacchi, vincitore; niente DOM |
+| Bilanciamento             | `fighter/config.ts`                                        | tutti i numeri della specifica in un posto                                 |
+| Generatore                | `fighter/exercises.ts`                                     | mazzo condiviso, scelta degli esercizi                                     |
+| Character System          | `fighter/characters.ts`                                    | personaggi come dati, abilità registrate per id                            |
+| CPU Controller            | `fighter/cpu.ts`                                           | tempi e accuratezza con parametri espliciti                                |
+| UI                        | `fighter/main.ts`, `fighter/panel.ts`, `fighter/style.css` | selezione, arena, risultati                                                |
 
 ## Una regola secca per esercizio (8 dicembre 2026)
 
@@ -51,14 +51,51 @@ Potenze, goniometriche e log/esp hanno solo livelli facile e medio (con le poten
 
 `server/tests/test_fighter_content.py` fa rispettare queste regole: un termine elementare con coefficiente per potenze, goniometriche e log/esp; due fattori elementari per i prodotti; numeratore e denominatore con al massimo due termini elementari per i quozienti; boss con `u'` costante.
 
+## Flow a catena (9 dicembre 2026)
+
+La partita non è più una successione di esercizi interi: è una **catena di
+derivate**. Ogni turno arriva un solo termine — un atomo con una regola secca —
+e il giocatore scrive solo la derivata di quel termine. La derivata accumulata
+resta a schermo, in sola lettura, e cresce di un addendo a ogni risposta
+corretta. La combo è la striscia di risposte consecutive; la catena è il lavoro
+che resta.
+
+Decisioni:
+
+- **La somma è presentazione, l'atomo è l'esercizio.** Il livello superiore
+  della catena è additivo (la derivata di una somma è la somma delle derivate);
+  dentro il singolo termine valgono prodotto, quoziente e catena. Non si insegna
+  «derivo tutto pezzo per pezzo»: un prodotto resta un prodotto.
+- **Le composte sono spike, non pane quotidiano.** A combo 3 il termine
+  successivo è medio, a 4 difficile, e ogni 5 risposte consecutive arriva una
+  funzione composta (la famiglia boss). Il termine in corso non cambia mai.
+- **Sessanta secondi.** La durata resta quella della demo; l'idea di una catena
+  «lunghissima» si ottiene con la continuità, non allungando il timer.
+- **Niente `tan`.** La whitelist del parser resta `x, sqrt, exp, ln, sin, cos`.
+  Aggiungere la tangente è un lavoro a sé (parser, derivate, contenuti, test) e
+  non serve per validare il flow.
+- **Errore e «Passa».** L'errore azzera la combo ma non tocca la catena: lo
+  stesso termine resta da risolvere. «Passa» aggiunge la soluzione alla catena
+  marcata come passata, così il risultato finale resta leggibile.
+- **Attacchi in pausa, non cancellati.** `BALANCE.attacksEnabled` è `false`; il
+  motore accetta `BattleOptions.attacks` per riattivarli nei test o in una
+  versione futura. Con gli attacchi spenti la difficoltà sale da sola con la
+  combo (`chainEscalation`), con gli attacchi accesi torna la coda degli attacchi
+  ricevuti.
+
+Il pannello mostra la catena sopra il termine da derivare, con il conteggio dei
+termini; su schermi stretti la striscia scorre in orizzontale e resta ancorata
+all'ultimo addendo. Nei risultati compare il numero di termini in catena; il
+recap della derivata completa è il prossimo passo naturale.
+
 ## Scelte della demo
 
 - **Mazzo condiviso.** Le caselle (famiglia, difficoltà) escono nella stessa sequenza per i due giocatori, come i pezzi di un puzzle-battler; l'esercizio dentro la casella è diverso per ciascuno, così non si copia dallo schermo accanto. Famiglie a gruppi di cinque (una per tipo), difficoltà a gruppi di sei (3 facili, 2 medie, 1 difficile).
-- **Errore.** Risposta sbagliata: combo azzerata, stesso esercizio, nessun punto tolto. Formula incompleta o non supportata: solo un messaggio, la combo resta (non è un errore di matematica).
-- **Passa.** Aggiunto rispetto alla specifica: senza, un esercizio bloccante fermerebbe il giocatore per tutta la partita. Costa la combo, mostra la soluzione dell'esercizio lasciato.
+- **Errore.** Risposta sbagliata: combo azzerata, stesso termine, catena invariata, nessun punto tolto. Formula incompleta o non supportata: solo un messaggio, la combo resta (non è un errore di matematica).
+- **Passa.** Aggiunto rispetto alla specifica: senza, un termine bloccante fermerebbe il giocatore per tutta la partita. Costa la combo e aggiunge la soluzione alla catena, marcata come passata.
 - **Punteggio.** `base × moltiplicatore combo × (1,15 se famiglia favorita)`, arrotondato; bonus velocità disattivato (`speedBonus: 1`).
 - **Barra.** +15 per risposta corretta, +5 da combo 3 in su, +5 sugli esercizi difficili; massimo 100.
-- **Attacchi.** Combo 3 → media, 4 → difficile, 5+ → boss (una funzione composta). Entrano in una coda di massimo 2; oltre, l'attacco è parato. Alzano la difficoltà del prossimo esercizio, mai di quello in corso, e non la abbassano mai.
+- **Attacchi.** In pausa dal 9 dicembre 2026 (`BALANCE.attacksEnabled: false`). Il codice resta: combo 3 → media, 4 → difficile, 5+ → boss (una funzione composta), in una coda di massimo 2. Con gli attacchi spenti la stessa scala alza il termine successivo del giocatore (`chainEscalation`), con il boss ogni 5 risposte consecutive.
 - **Tecniche speciali.** Ognuna rivela un passaggio diverso e precompila la risposta quando c'è uno schema unico: Scomposizione `f'g` dei prodotti (resta `fg'`), Numeratore `f'g` dei quozienti e il denominatore (resta `fg'`), Trasformazione la derivata del fattore ln o eˣ (sui boss ln/esp la derivata esterna), Derivata interna `u'` sui boss, altrimenti la derivata del fattore seno o coseno. Si usano solo dove il passaggio esiste.
 - **CPU.** Livelli della specifica (9–12 s/70%, 6–9 s/80%, 4–6 s/90%), modificati in modo uguale per tutti: difficoltà (tempo ×0,8/1/1,3; accuratezza +5/0/−8 punti), famiglia favorita (tempo ×0,8, +6 punti), passaggio rivelato (tempo ×0,6, +8 punti), nuovo tentativo dopo un errore (tempo ×0,5). Usa la tecnica speciale appena può con probabilità 35/60/90%. Vede solo il proprio esercizio.
 - **Due giocatori sulla stessa macchina.** Un browser ha un solo focus di tastiera: con una sola tastiera fisica non si può scrivere in due campi insieme. Ogni pannello ha quindi il suo tastierino, che reagisce al `pointerdown` senza prendere il focus: su LIM o tablet multitouch giocano entrambi insieme; con un portatile, un giocatore usa la tastiera e l'altro il tastierino (squilibrato). Da decidere per la versione successiva: due dispositivi in rete locale, oppure turni.
@@ -66,4 +103,4 @@ Potenze, goniometriche e log/esp hanno solo livelli facile e medio (con le poten
 
 ## Aperto
 
-Tutto ciò che la specifica elenca al paragrafo 14, più: verifica SymPy via backend, input di due giocatori con una sola tastiera, attacchi a frammenti, calibrazione dei parametri CPU sui test con studenti.
+Tutto ciò che la specifica elenca al paragrafo 14, più: recap della catena completa nei risultati, verifica SymPy via backend, input di due giocatori con una sola tastiera, attacchi a frammenti, calibrazione dei parametri CPU sui test con studenti. `tan` resta fuori dalla whitelist finché il programma della classe non lo richiede.

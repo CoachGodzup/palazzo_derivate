@@ -1,5 +1,11 @@
 import { ABILITIES, type Ability, type Character } from "./characters";
-import { BALANCE, attackForCombo, comboMultiplier, type AttackLevel } from "./config";
+import {
+  BALANCE,
+  attackForCombo,
+  chainEscalation,
+  comboMultiplier,
+  type AttackLevel,
+} from "./config";
 import {
   Deck,
   pickExercise,
@@ -19,6 +25,14 @@ import {
 
 export type PlayerIndex = 0 | 1;
 export type Status = "countdown" | "playing" | "finished";
+
+/** Un addendo della catena: la derivata di un termine già incontrato. */
+export interface ChainTerm {
+  /** Derivata del termine, in LaTeX. */
+  latex: string;
+  /** Termine passato, non risolto: resta nella catena ma marcato. */
+  skipped: boolean;
+}
 
 export interface PlayerStats {
   correct: number;
@@ -42,6 +56,8 @@ export interface PlayerState {
   score: number;
   combo: number;
   meter: number;
+  /** La derivata accumulata: ogni termine risolto aggiunge un addendo. */
+  chain: ChainTerm[];
   exercise: Exercise;
   /** Attacco che ha reso più difficile l'esercizio corrente, se c'è. */
   exerciseAttack: AttackLevel | null;
@@ -80,6 +96,11 @@ const emptyStats = (): PlayerStats => ({
   specials: 0,
 });
 
+export interface BattleOptions {
+  /** Attacchi all'avversario; il default è `BALANCE.attacksEnabled`. */
+  attacks?: boolean;
+}
+
 export class Battle {
   status: Status = "countdown";
   /** Millisecondi di partita giocati (il conto alla rovescia escluso). */
@@ -87,12 +108,19 @@ export class Battle {
   countdown: number = BALANCE.countdownMs;
   readonly players: [PlayerState, PlayerState];
 
+  readonly attacksEnabled: boolean;
+
   private readonly random: Random;
   private readonly deck: Deck;
   private readonly draws: [number, number] = [0, 0];
   private readonly seen: [Set<string>, Set<string>] = [new Set(), new Set()];
 
-  constructor(characters: readonly [Character, Character], seed = Date.now()) {
+  constructor(
+    characters: readonly [Character, Character],
+    seed = Date.now(),
+    options: BattleOptions = {},
+  ) {
+    this.attacksEnabled = options.attacks ?? BALANCE.attacksEnabled;
     this.random = seededRandom(seed);
     this.deck = new Deck(seededRandom(seed ^ 0x9e3779b9));
     this.players = [this.newPlayer(0, characters[0]), this.newPlayer(1, characters[1])];
@@ -154,6 +182,7 @@ export class Battle {
     player.combo += 1;
     player.stats.correct += 1;
     player.stats.maxCombo = Math.max(player.stats.maxCombo, player.combo);
+    player.chain.push({ latex: exercise.derivativeLatex, skipped: false });
 
     const multiplier = comboMultiplier(player.combo);
     const bonus = player.character.favoredFamilies.includes(exercise.primaryFamily);
@@ -175,8 +204,10 @@ export class Battle {
       events.push({ type: "special-ready", player: index });
     }
 
-    const level = attackForCombo(player.combo);
-    if (level) events.push(this.sendAttack(index, level));
+    if (this.attacksEnabled) {
+      const level = attackForCombo(player.combo);
+      if (level) events.push(this.sendAttack(index, level));
+    }
 
     events.push(this.nextExercise(index));
     return events;
@@ -187,6 +218,7 @@ export class Battle {
     if (this.status !== "playing") return [];
     const player = this.players[index];
     const lostCombo = player.combo;
+    player.chain.push({ latex: player.exercise.derivativeLatex, skipped: true });
     player.combo = 0;
     player.stats.skipped += 1;
     return [{ type: "skip", player: index, lostCombo }, this.nextExercise(index)];
@@ -251,7 +283,8 @@ export class Battle {
 
   private nextExercise(index: PlayerIndex): BattleEvent {
     const player = this.players[index];
-    const attack = player.incoming.shift();
+    // Con gli attacchi in pausa la difficoltà sale con la catena stessa.
+    const attack = this.attacksEnabled ? player.incoming.shift() : chainEscalation(player.combo);
     player.exercise = this.draw(index, attack);
     player.exerciseAttack = attack ?? null;
     player.reveal = null;
@@ -265,6 +298,7 @@ export class Battle {
       score: 0,
       combo: 0,
       meter: 0,
+      chain: [],
       exercise: this.draw(index, undefined),
       exerciseAttack: null,
       incoming: [],

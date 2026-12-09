@@ -11,6 +11,12 @@ export type AttackLevel = "medium" | "hard" | "boss";
 export const BALANCE = {
   durationMs: 60_000,
   countdownMs: 3_000,
+  /**
+   * Attacchi all'avversario in pausa (decisione del 9 dicembre 2026): la
+   * partita è una catena di derivate e la combo resta sul giocatore. Il codice
+   * degli attacchi è intatto: riattivarli è un interruttore, non una riscrittura.
+   */
+  attacksEnabled: false,
   /** Moltiplicatore per combo 1, 2, 3, 4, 5+. */
   comboMultipliers: [1, 1.25, 1.5, 1.75, 2],
   /** Bonus passivo sulla famiglia favorita del personaggio. */
@@ -41,4 +47,16 @@ export function comboMultiplier(combo: number): number {
 export function attackForCombo(combo: number): AttackLevel | null {
   if (combo >= 5) return BALANCE.attacks[5];
   return BALANCE.attacks[combo] ?? null;
+}
+
+/**
+ * Senza attacchi la catena si alza da sola: a combo 3 il termine successivo è
+ * medio, a 4 difficile, e ogni 5 risposte consecutive arriva una funzione
+ * composta (lo «spike»). Il termine in corso non cambia mai.
+ */
+export function chainEscalation(combo: number): AttackLevel | undefined {
+  if (combo > 0 && combo % 5 === 0) return "boss";
+  if (combo === 4) return "hard";
+  if (combo === 3) return "medium";
+  return undefined;
 }
