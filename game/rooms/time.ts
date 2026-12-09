@@ -40,6 +40,7 @@ import quill from "../assets/time/quill.png";
 import sandclockRaw from "../assets/time/sandclock.svg?raw";
 import sealRing from "../assets/time/seal-ring.png";
 import glow from "../assets/sky/glow.png";
+import { sandSurface } from "../sand";
 import skylineDay from "../assets/sky/skyline-day.png";
 import skylineNight from "../assets/sky/skyline-night.png";
 import gearBrass from "../assets/tower/kenney/gear_brass.svg";
@@ -370,7 +371,7 @@ for (let j = 0; j < FLOOR_ROWS.length - 1; j += 1) {
 /** Pavimento a scacchi di marmo e lapislazzuli, in prospettiva verso il portale. */
 function floor(): string {
   const tiles = TILES.map(({ i, j, points }) => {
-    const fill = (i + j) % 2 === 0 ? IVORY : (i + j) % 4 === 1 ? LAPIS : TURQUOISE;
+    const fill = (i + j) % 2 === 0 ? IVORY : (((i + j) % 4) + 4) % 4 === 1 ? LAPIS : TURQUOISE;
     return `<polygon points="${points}" fill="${fill}" stroke="#b8923e" stroke-width="2"/>`;
   }).join("");
   // Un tappeto davanti al portale, rosso scuro con bordo d'oro.
@@ -712,10 +713,7 @@ function cracks(): string {
 /** La vena di lapislazzuli che corre nelle fughe del pavimento (fase 1). */
 function vein(): string {
   const d = `M -1300 ${FLOOR + 30} H 2600`;
-  return group(
-    "tm-from-1 tm-vein",
-    line(d, "#7fb2ff", 18, ' opacity="0.35"') + line(d, LAPIS, 7) + line(d, "#cfe2ff", 2),
-  );
+  return group("tm-from-1 tm-vein", line(d, LAPIS, 7) + line(d, "#cfe2ff", 2));
 }
 
 /** Braci sospese a mezz'aria: ferme, poi cadono (fase 1), poi spariscono (fase 5). */
@@ -872,19 +870,20 @@ function hourglass(): string {
     SANDCLOCK_PARTS;
   const asClass = (part: string, className: string): string =>
     part.replace(/^<(\w+)/, `<$1 class="${className}"`);
-  // Il collo sta a x = 1455 e y tra 1500 e 1770 nelle coordinate dell'SVG.
-  const grains = [1, 2, 3]
-    .map(
-      (i) =>
-        `<g class="tm-grain${i > 1 ? ` t${i}` : ""}"><circle cx="1456" cy="1500" r="15" class="tm-sand" stroke="${INK}" stroke-width="7"/></g>`,
-    )
-    .join("");
+  // Il vetro, senza riempimento, ritaglia la sabbia dello shader e ne ridisegna il bordo.
+  const glassPath = /\sd="([^"]*)"/.exec(glass)?.[1] ?? "";
+  const clipDefs = `<defs><clipPath id="tm-glass-clip"><path d="${glassPath}"/></clipPath></defs>`;
+  const glassEdge = glass
+    .replace(/\sfill="[^"]*"/, ' fill="none"')
+    .replace(/\sfill-opacity="[^"]*"/, "");
   const clock =
-    `<svg x="${-W / 2}" y="${-PLINTH - CLOCK}" width="${W}" height="${CLOCK}" viewBox="990 700 930 1430" overflow="visible" style="--tm-fall:260px">` +
+    `<svg x="${-W / 2}" y="${-PLINTH - CLOCK}" width="${W}" height="${CLOCK}" viewBox="990 700 930 1430" overflow="visible">` +
+    clipDefs +
     glass +
     asClass(top, "tm-sand tm-sand-top") +
     asClass(bottom, "tm-sand tm-sand-bottom") +
-    grains +
+    sandSurface("tm-glass-clip") +
+    glassEdge +
     baseBottom +
     baseTop +
     shine +
@@ -892,7 +891,7 @@ function hourglass(): string {
   const aura =
     `<defs><radialGradient id="tm-aura-red"><stop offset="0" stop-color="#ff2a1f" stop-opacity="0.75"/><stop offset="1" stop-color="#ff2a1f" stop-opacity="0"/></radialGradient>` +
     `<radialGradient id="tm-aura-gold"><stop offset="0" stop-color="#fff4c2" stop-opacity="0.95"/><stop offset="0.5" stop-color="#ffd35c" stop-opacity="0.55"/><stop offset="1" stop-color="#ffd35c" stop-opacity="0"/></radialGradient>` +
-    `<radialGradient id="tm-wave"><stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset="0.6" stop-color="#ffe680" stop-opacity="0.7"/><stop offset="0.85" stop-color="#7fb2ff" stop-opacity="0.9"/><stop offset="1" stop-color="#2456b8" stop-opacity="0"/></radialGradient></defs>`;
+    `<radialGradient id="tm-wave"><stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset="0.6" stop-color="#ffe680" stop-opacity="0.7"/><stop offset="0.85" stop-color="#ffd35c" stop-opacity="0.8"/><stop offset="1" stop-color="#ffd35c" stop-opacity="0"/></radialGradient></defs>`;
   return (
     aura +
     at(0, middle, `<circle r="230" fill="url(#tm-aura-red)" class="tm-hg-red"/>`) +
