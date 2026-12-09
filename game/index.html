@@ -6,6 +6,7 @@
     <meta name="theme-color" content="#47c4e0" />
     <meta
       name="description"
+      data-i18n-content="meta.description"
       content="Le mille e una derivata: un giovane ladro resta intrappolato in un palazzo fermo nel tempo e ne esce calcolando derivate. Otto capitoli, meccanismi da risvegliare."
     />
     <title>Le mille e una derivata</title>
@@ -20,7 +21,7 @@
 
       <header id="hud" class="hud">
         <div class="score-panel">
-          <div class="score-chip" aria-label="Punteggio attuale">
+          <div class="score-chip" aria-label="Punteggio attuale" data-i18n-aria-label="hud.score">
             <span id="hud-score">0</span><small id="hud-max">/ 400</small>
           </div>
           <div id="hud-stars" class="stars" aria-hidden="true"></div>
@@ -33,6 +34,8 @@
             type="button"
             aria-label="Mappa del palazzo"
             title="Mappa del palazzo"
+            data-i18n-aria-label="hud.map"
+            data-i18n-title="hud.map"
           >
             ⌂
           </button>
@@ -42,33 +45,89 @@
             type="button"
             aria-label="Consulta le regole"
             title="Consulta le regole"
+            data-i18n-aria-label="hud.help"
+            data-i18n-title="hud.help"
           >
             ?
           </button>
           <button
-            class="round-button audio-button"
-            id="audio-button"
+            class="round-button menu-button"
+            id="menu-button"
             type="button"
-            aria-pressed="true"
-            aria-label="Suoni attivi"
-            title="Suoni attivi"
+            aria-expanded="false"
+            aria-controls="hud-more"
+            aria-label="Altri comandi"
+            title="Altri comandi"
+            data-i18n-aria-label="hud.menu"
+            data-i18n-title="hud.menu"
           >
-            ♪
+            ☰
           </button>
-          <button
-            class="round-button"
-            id="reset-button"
-            type="button"
-            aria-label="Ricomincia la stanza"
-            title="Ricomincia la stanza"
-          >
-            ↻
-          </button>
+          <div class="hud-more" id="hud-more">
+            <button
+              class="round-button audio-button"
+              id="audio-button"
+              type="button"
+              aria-pressed="true"
+              aria-label="Suoni attivi"
+              title="Suoni attivi"
+            >
+              ♪
+            </button>
+            <button
+              class="round-button lang-button"
+              id="lang-button"
+              type="button"
+              aria-label="Lingua: italiano. Passa all'inglese"
+              title="Lingua: italiano. Passa all'inglese"
+              data-i18n-aria-label="hud.language"
+              data-i18n-title="hud.language"
+            >
+              EN
+            </button>
+            <button
+              class="round-button"
+              id="reset-button"
+              type="button"
+              aria-label="Ricomincia la stanza"
+              title="Ricomincia la stanza"
+              data-i18n-aria-label="hud.reset"
+              data-i18n-title="hud.reset"
+            >
+              ↻
+            </button>
+          </div>
         </div>
-        <p id="scene-state" class="scene-state" role="status">0 / 4 meccanismi riattivati</p>
+        <p id="scene-state" class="scene-state" role="status"></p>
       </header>
 
-      <div id="device-row" class="device-row" aria-label="Meccanismi della stanza"></div>
+      <div
+        id="device-row"
+        class="device-row"
+        aria-label="Meccanismi della stanza"
+        data-i18n-aria-label="hud.devices"
+      >
+        <!-- Su mobile, con più di quattro meccanismi, i pulsanti scorrono in un carosello. -->
+        <button
+          class="carousel-arrow is-prev"
+          type="button"
+          aria-label="Meccanismi precedenti"
+          data-i18n-aria-label="hud.previous"
+          hidden
+        >
+          <span aria-hidden="true">‹</span>
+        </button>
+        <div id="device-track" class="device-track"></div>
+        <button
+          class="carousel-arrow is-next"
+          type="button"
+          aria-label="Meccanismi successivi"
+          data-i18n-aria-label="hud.next"
+          hidden
+        >
+          <span aria-hidden="true">›</span>
+        </button>
+      </div>
 
       <!-- L'iscrizione del Visir: un oggetto da trovare nella scena. -->
       <button
@@ -77,6 +136,8 @@
         type="button"
         aria-label="Un'iscrizione con il sigillo del Visir"
         title="Un'iscrizione con il sigillo del Visir"
+        data-i18n-aria-label="hud.pageObject"
+        data-i18n-title="hud.pageObject"
         hidden
       >
         <span aria-hidden="true">✎</span>
@@ -92,6 +153,15 @@
 
     <dialog id="welcome-dialog" class="modal welcome-modal" aria-labelledby="welcome-title">
       <div class="modal-ornament" aria-hidden="true">✦</div>
+      <div
+        class="lang-switch"
+        role="group"
+        aria-label="Lingua del gioco"
+        data-i18n-aria-label="languageSwitch.switch"
+      >
+        <button type="button" data-lang="it" lang="it" aria-pressed="true">IT</button>
+        <button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>
+      </div>
       <span id="welcome-eyebrow" class="eyebrow"></span>
       <h2 id="welcome-title"></h2>
       <figure class="tale">
@@ -99,23 +169,31 @@
           ><img id="tale-portrait" alt=""
         /></span>
         <blockquote id="room-intro"></blockquote>
-        <figcaption>Racconta Sherazade</figcaption>
+        <figcaption data-i18n="welcome.tale">Racconta Sherazade</figcaption>
       </figure>
       <div id="welcome-lines" class="welcome-lines" hidden></div>
-      <ol class="tutorial-steps" aria-label="Come si gioca">
-        <li><span>01</span> Scegli</li>
-        <li><span>02</span> Deriva</li>
-        <li><span>03</span> Risveglia</li>
+      <ol class="tutorial-steps" aria-label="Come si gioca" data-i18n-aria-label="welcome.howTo">
+        <li><span>01</span> <span data-i18n="welcome.stepChoose">Scegli</span></li>
+        <li><span>02</span> <span data-i18n="welcome.stepDerive">Deriva</span></li>
+        <li><span>03</span> <span data-i18n="welcome.stepAwaken">Risveglia</span></li>
       </ol>
       <p id="welcome-copy"></p>
       <button id="enter-button" class="primary-button" type="button">
         <span id="enter-label"></span><span aria-hidden="true">→</span>
       </button>
-      <p class="modal-footnote">Nessun game over · Indizi sempre disponibili</p>
+      <p class="modal-footnote" data-i18n="welcome.footnote">
+        Nessun game over · Indizi sempre disponibili
+      </p>
     </dialog>
 
     <dialog id="puzzle-dialog" class="modal puzzle-modal" aria-labelledby="puzzle-title">
-      <button class="modal-close" id="close-puzzle" type="button" aria-label="Chiudi l'enigma">
+      <button
+        class="modal-close"
+        id="close-puzzle"
+        type="button"
+        aria-label="Chiudi l'enigma"
+        data-i18n-aria-label="puzzle.close"
+      >
         ×
       </button>
       <div class="puzzle-topline">
@@ -125,21 +203,33 @@
       <h2 id="puzzle-title"></h2>
       <p id="puzzle-prompt" class="puzzle-prompt"></p>
       <div class="formula-board">
-        <span class="formula-label">FUNZIONE DEL MECCANISMO</span>
+        <span class="formula-label" data-i18n="puzzle.functionLabel">FUNZIONE DEL MECCANISMO</span>
         <div class="formula-row formula-display">
           <span class="formula-prefix"><span class="math-f">f</span>(x) =</span>
-          <math-field id="function-field" read-only aria-label="Funzione da derivare"></math-field>
+          <math-field
+            id="function-field"
+            read-only
+            aria-label="Funzione da derivare"
+            data-i18n-aria-label="puzzle.functionField"
+          ></math-field>
         </div>
       </div>
       <form id="answer-form" novalidate>
         <div class="answer-heading">
-          <label id="answer-label">La tua derivata</label>
-          <div class="keyboard-switch" role="group" aria-label="Tastiera da usare">
+          <label id="answer-label" data-i18n="puzzle.answerLabel">La tua derivata</label>
+          <div
+            class="keyboard-switch"
+            role="group"
+            aria-label="Tastiera da usare"
+            data-i18n-aria-label="puzzle.keyboard"
+          >
             <button
               type="button"
               data-mode="matematica"
               aria-pressed="true"
               title="Tastierino matematico del gioco"
+              data-i18n-title="puzzle.keyboardMathTitle"
+              data-i18n="puzzle.keyboardMath"
             >
               Matematica
             </button>
@@ -148,6 +238,8 @@
               data-mode="dispositivo"
               aria-pressed="false"
               title="Tastiera del dispositivo, con alcune scorciatoie"
+              data-i18n-title="puzzle.keyboardSystemTitle"
+              data-i18n="puzzle.keyboardSystem"
             >
               Sistema
             </button>
@@ -159,9 +251,18 @@
           >
           <math-field id="answer-field" aria-labelledby="answer-label" placeholder="?"></math-field>
         </div>
-        <div id="accelerators" class="accelerators" role="group" aria-label="Scorciatoie" hidden>
+        <div
+          id="accelerators"
+          class="accelerators"
+          role="group"
+          aria-label="Scorciatoie"
+          data-i18n-aria-label="puzzle.shortcuts"
+          hidden
+        >
           <span class="typing-tips"
-            >Potenza <kbd>^</kbd> · Radice <kbd>sqrt</kbd> · Frazione <kbd>/</kbd></span
+            ><span data-i18n="puzzle.tipPower">Potenza</span> <kbd>^</kbd> ·
+            <span data-i18n="puzzle.tipRoot">Radice</span> <kbd>sqrt</kbd> ·
+            <span data-i18n="puzzle.tipFraction">Frazione</span> <kbd>/</kbd></span
           >
         </div>
         <div
@@ -169,6 +270,7 @@
           class="math-pad"
           role="group"
           aria-label="Tastiera matematica"
+          data-i18n-aria-label="puzzle.mathPad"
           hidden
         ></div>
         <div
@@ -179,108 +281,153 @@
           hidden
         ></div>
         <button id="submit-answer" class="primary-button" type="submit">
-          <span>Verifica e attiva</span><span aria-hidden="true">✦</span>
+          <span data-i18n="puzzle.submit">Verifica e attiva</span><span aria-hidden="true">✦</span>
         </button>
       </form>
       <section class="hints-section" aria-labelledby="hints-title">
         <div class="hints-heading">
-          <h3 id="hints-title">Hai bisogno di un aiuto?</h3>
+          <h3 id="hints-title" data-i18n="puzzle.hintsTitle">Hai bisogno di un aiuto?</h3>
           <span id="hint-count">0 / 3</span>
         </div>
         <button id="hint-button" class="hint-button" type="button">
           <span aria-hidden="true">✧</span>
-          <span id="hint-button-label">Rivela il primo indizio</span>
+          <span id="hint-button-label" data-i18n="puzzle.hintFirst">Rivela il primo indizio</span>
           <span aria-hidden="true">+</span>
         </button>
         <ol id="hint-list" class="hint-list"></ol>
       </section>
-      <p class="score-note">
+      <p class="score-note" data-i18n="puzzle.scoreNote">
         Puoi ottenere fino a 100 punti. Indizi ed errori riducono il punteggio, mai le possibilità
         di proseguire.
       </p>
     </dialog>
 
     <dialog id="rules-dialog" class="modal journal-modal" aria-labelledby="rules-title">
-      <button class="modal-close" id="close-rules" type="button" aria-label="Chiudi le regole">
+      <button
+        class="modal-close"
+        id="close-rules"
+        type="button"
+        aria-label="Chiudi le regole"
+        data-i18n-aria-label="rules.close"
+      >
         ×
       </button>
-      <span class="eyebrow">Il taccuino del viaggiatore</span>
-      <h2 id="rules-title">Formule e appunti</h2>
-      <p>Le regole che hai scoperto, quando servono.</p>
+      <span class="eyebrow" data-i18n="rules.eyebrow">Il taccuino del viaggiatore</span>
+      <h2 id="rules-title" data-i18n="rules.title">Formule e appunti</h2>
+      <p data-i18n="rules.intro">Le regole che hai scoperto, quando servono.</p>
       <div class="rule-card">
-        <span>Potenza</span>
+        <span data-i18n="rules.power">Potenza</span>
         <math-field read-only class="rule-formula">\frac{d}{dx}x^n=n\cdot x^{n-1}</math-field>
-        <p>
+        <p data-i18n="rules.powerText">
           Moltiplica per l'esponente e riducilo di uno. Vale anche per esponenti negativi e
           frazionari.
         </p>
       </div>
       <div class="rule-card">
-        <span>Somma</span>
+        <span data-i18n="rules.sum">Somma</span>
         <math-field read-only class="rule-formula">(f+g)'=f'+g'</math-field>
-        <p>Deriva ciascun termine separatamente.</p>
+        <p data-i18n="rules.sumText">Deriva ciascun termine separatamente.</p>
       </div>
       <div class="rule-card">
-        <span>Prodotto</span>
+        <span data-i18n="rules.product">Prodotto</span>
         <math-field read-only class="rule-formula">(f\cdot g)'=f'g+fg'</math-field>
-        <p>Un fattore alla volta, poi somma. Non moltiplicare le due derivate.</p>
+        <p data-i18n="rules.productText">
+          Un fattore alla volta, poi somma. Non moltiplicare le due derivate.
+        </p>
       </div>
       <div class="rule-card">
-        <span>Quoziente</span>
+        <span data-i18n="rules.quotient">Quoziente</span>
         <math-field read-only class="rule-formula"
           >\left(\frac{f}{g}\right)'=\frac{f'g-fg'}{g^2}</math-field
         >
-        <p>Attenzione all'ordine e al segno del numeratore.</p>
+        <p data-i18n="rules.quotientText">Attenzione all'ordine e al segno del numeratore.</p>
       </div>
       <div class="rule-card">
-        <span>Catena</span>
+        <span data-i18n="rules.chain">Catena</span>
         <math-field read-only class="rule-formula">[f(g(x))]'=f'(g(x))\cdot g'(x)</math-field>
-        <p>Deriva la funzione esterna e moltiplica per la derivata di quella interna.</p>
+        <p data-i18n="rules.chainText">
+          Deriva la funzione esterna e moltiplica per la derivata di quella interna.
+        </p>
       </div>
       <section class="notebook-collection" aria-labelledby="collection-title">
-        <h3 id="collection-title">Le iscrizioni del Visir</h3>
+        <h3 id="collection-title" data-i18n="rules.collectionTitle">Le iscrizioni del Visir</h3>
         <p id="collection-count" class="journal-note"></p>
         <ol id="collection-list" class="collection-list"></ol>
       </section>
       <button id="replay-tangent" class="text-button" type="button">
-        <span aria-hidden="true">📐</span> Rivedi la lezione della tangente
+        <span aria-hidden="true">📐</span>
+        <span data-i18n="rules.replayTangent">Rivedi la lezione della tangente</span>
       </button>
       <button id="replay-prologue" class="text-button" type="button">
-        <span aria-hidden="true">📖</span> Rivedi il racconto di Sherazade
+        <span aria-hidden="true">📖</span>
+        <span data-i18n="rules.replayPrologue">Rivedi il racconto di Sherazade</span>
       </button>
       <p id="verify-mode" class="journal-note"></p>
       <fieldset class="audio-settings">
-        <legend>Suoni</legend>
-        <label><input type="checkbox" id="audio-music" /> Musica</label>
-        <label><input type="checkbox" id="audio-ambient" /> Ambiente</label>
-        <label><input type="checkbox" id="audio-sfx" /> Effetti sonori</label>
-        <p id="audio-note" class="journal-note">
+        <legend data-i18n="rules.sounds">Suoni</legend>
+        <label
+          ><input type="checkbox" id="audio-music" />
+          <span data-i18n="rules.music">Musica</span></label
+        >
+        <label
+          ><input type="checkbox" id="audio-ambient" />
+          <span data-i18n="rules.ambient">Ambiente</span></label
+        >
+        <label
+          ><input type="checkbox" id="audio-sfx" />
+          <span data-i18n="rules.sfx">Effetti sonori</span></label
+        >
+        <p id="audio-note" class="journal-note" data-i18n="rules.audioNote">
           Il gioco si capisce anche in silenzio: ogni esito è scritto sullo schermo.
         </p>
+      </fieldset>
+      <fieldset class="audio-settings language-settings">
+        <legend data-i18n="languageSwitch.legend">Lingua · Language</legend>
+        <div
+          class="lang-switch"
+          role="group"
+          aria-label="Lingua del gioco"
+          data-i18n-aria-label="languageSwitch.switch"
+        >
+          <button type="button" data-lang="it" lang="it" aria-pressed="true">Italiano</button>
+          <button type="button" data-lang="en" lang="en" aria-pressed="false">English</button>
+        </div>
       </fieldset>
     </dialog>
 
     <dialog id="page-dialog" class="modal page-modal" aria-labelledby="page-title">
-      <button class="modal-close" id="close-page" type="button" aria-label="Chiudi la pagina">
+      <button
+        class="modal-close"
+        id="close-page"
+        type="button"
+        aria-label="Chiudi la pagina"
+        data-i18n-aria-label="page.close"
+      >
         ×
       </button>
-      <span class="eyebrow">Le iscrizioni del Visir</span>
+      <span class="eyebrow" data-i18n="page.eyebrow">Le iscrizioni del Visir</span>
       <h2 id="page-title">Un'iscrizione del Visir</h2>
       <aside id="page-sheet" class="notebook-page">
         <p class="notebook-wrong"></p>
-        <span class="notebook-sign">il sigillo del Visir</span>
+        <span class="notebook-sign" data-i18n="page.seal">il sigillo del Visir</span>
         <p class="notebook-fix" id="page-fix" hidden></p>
       </aside>
       <p id="page-note" class="journal-note"></p>
     </dialog>
 
     <dialog id="map-dialog" class="modal map-modal" aria-labelledby="map-title">
-      <button class="modal-close" id="close-map" type="button" aria-label="Chiudi la mappa">
+      <button
+        class="modal-close"
+        id="close-map"
+        type="button"
+        aria-label="Chiudi la mappa"
+        data-i18n-aria-label="map.close"
+      >
         ×
       </button>
-      <span class="eyebrow">Dall'alba a fuori dal tempo</span>
-      <h2 id="map-title">La mappa del palazzo</h2>
-      <p>Ogni capitolo si apre quando hai completato il precedente.</p>
+      <span class="eyebrow" data-i18n="map.eyebrow">Dall'alba a fuori dal tempo</span>
+      <h2 id="map-title" data-i18n="map.title">La mappa del palazzo</h2>
+      <p data-i18n="map.intro">Ogni capitolo si apre quando hai completato il precedente.</p>
       <ol id="map-list" class="map-list"></ol>
     </dialog>
 
@@ -294,32 +441,56 @@
       <h2 id="completion-title"></h2>
       <aside id="completion-page" class="notebook-page" hidden>
         <p class="notebook-wrong"></p>
-        <span class="notebook-sign">il sigillo del Visir</span>
+        <span class="notebook-sign" data-i18n="page.seal">il sigillo del Visir</span>
         <p class="notebook-fix" hidden></p>
       </aside>
-      <div class="final-score"><span id="final-score">0</span><small>/ 400 PUNTI</small></div>
+      <div class="final-score"><span id="final-score">0</span><small id="final-max"></small></div>
       <div class="completion-stats">
-        <div><strong id="final-attempts">0</strong><span>Tentativi</span></div>
-        <div><strong id="final-hints">0</strong><span>Indizi</span></div>
-        <div><strong id="final-time">0:00</strong><span>Tempo attivo</span></div>
+        <div>
+          <strong id="final-attempts">0</strong
+          ><span data-i18n="completion.attempts">Tentativi</span>
+        </div>
+        <div>
+          <strong id="final-hints">0</strong><span data-i18n="completion.hints">Indizi</span>
+        </div>
+        <div>
+          <strong id="final-time">0:00</strong><span data-i18n="completion.time">Tempo attivo</span>
+        </div>
       </div>
-      <p class="mastery-note">Il punteggio racconta questa partita, non il tuo apprendimento.</p>
-      <button id="next-room" class="primary-button" type="button" hidden>
-        <span id="next-room-label"></span><span aria-hidden="true">→</span>
-      </button>
-      <button id="close-completion" class="primary-button" type="button">
-        <span id="admire-label"></span><span aria-hidden="true">→</span>
-      </button>
-      <button id="replay-button" class="text-button" type="button">Ricomincia la stanza</button>
+      <p class="mastery-note" data-i18n="completion.mastery">
+        Il punteggio racconta questa partita, non il tuo apprendimento.
+      </p>
+      <div class="completion-actions">
+        <button id="next-room" class="primary-button" type="button" hidden>
+          <span id="next-room-label"></span><span aria-hidden="true">→</span>
+        </button>
+        <div class="completion-secondary">
+          <button id="close-completion" class="primary-button" type="button">
+            <span id="admire-label"></span><span aria-hidden="true">→</span>
+          </button>
+          <button
+            id="replay-button"
+            class="text-button"
+            type="button"
+            data-i18n="completion.replay"
+          >
+            Ricomincia la stanza
+          </button>
+        </div>
+      </div>
     </dialog>
 
     <dialog id="confirm-dialog" class="modal confirm-modal" aria-labelledby="confirm-title">
-      <span class="eyebrow">Ricominciare</span>
-      <h2 id="confirm-title">Cancellare il progresso?</h2>
-      <p>Meccanismi, punteggio e indizi torneranno allo stato iniziale.</p>
+      <span class="eyebrow" data-i18n="confirm.eyebrow">Ricominciare</span>
+      <h2 id="confirm-title" data-i18n="confirm.title">Cancellare il progresso?</h2>
+      <p data-i18n="confirm.text">Meccanismi, punteggio e indizi torneranno allo stato iniziale.</p>
       <div class="confirm-actions">
-        <button id="cancel-reset" class="secondary-button" type="button">Continua a giocare</button>
-        <button id="confirm-reset" class="danger-button" type="button">Sì, ricomincia</button>
+        <button id="cancel-reset" class="secondary-button" type="button" data-i18n="confirm.cancel">
+          Continua a giocare
+        </button>
+        <button id="confirm-reset" class="danger-button" type="button" data-i18n="confirm.ok">
+          Sì, ricomincia
+        </button>
       </div>
     </dialog>
 

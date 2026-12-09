@@ -13,6 +13,7 @@
  */
 import "./tangent.css";
 import { gameAudio } from "./audio";
+import { formatNumber, quote, t } from "./i18n";
 
 const SEEN_KEY = "palazzo-derivate:tangente-vista";
 
@@ -32,9 +33,8 @@ const px = (x: number): number => PAD + ((x - X0) / (X1 - X0)) * (W - 2 * PAD);
 const py = (y: number): number => H - PAD - ((y - Y0) / (Y1 - Y0)) * (H - 2 * PAD);
 const f = (x: number): number => x * x;
 
-/** Numeri all'italiana, senza zeri inutili. */
-const fmt = (n: number, digits = 3): string =>
-  Number(n.toFixed(digits)).toLocaleString("it-IT", { maximumFractionDigits: digits });
+/** Numeri nella forma della lingua, senza zeri inutili. */
+const fmt = (n: number, digits = 3): string => formatNumber(Number(n.toFixed(digits)), digits);
 
 export function tangentLessonSeen(): boolean {
   try {
@@ -65,15 +65,15 @@ export function showTangentLesson(onDone: () => void): void {
   dialog.className = "modal tangent-modal";
   dialog.setAttribute("aria-labelledby", "tangent-title");
   dialog.innerHTML = `
-    <button class="modal-close tangent-close" type="button" aria-label="Chiudi la lezione">×</button>
-    <span class="eyebrow">Il Custode ti mostra l'ombra</span>
-    <h2 id="tangent-title">Quanto è ripida l'ombra?</h2>
+    <button class="modal-close tangent-close" type="button" aria-label="${t("tangent.close")}">×</button>
+    <span class="eyebrow">${t("tangent.eyebrow")}</span>
+    <h2 id="tangent-title">${t("tangent.title")}</h2>
     <figure class="speech tangent-speech">
-      <blockquote>«L'ombra segue la curva f(x) = x². Avvicina il secondo punto a P: la retta che li unisce ti dirà quanto è ripida l'ombra proprio lì.»</blockquote>
-      <figcaption>Il Custode</figcaption>
+      <blockquote>${quote(t("tangent.speech"))}</blockquote>
+      <figcaption>${t("tangent.keeper")}</figcaption>
     </figure>
     <svg class="tangent-graph" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="tangent-graph-label">
-      <title id="tangent-graph-label">Grafico di f(x) = x² con il punto P, il secondo punto Q e la retta che li unisce</title>
+      <title id="tangent-graph-label">${t("tangent.graph")}</title>
       <defs><clipPath id="tangent-clip"><rect x="${PAD}" y="${PAD}" width="${W - 2 * PAD}" height="${H - 2 * PAD}"/></clipPath></defs>
       <g class="tangent-grid">
         ${POINTS.map((x) => `<line x1="${px(x)}" y1="${PAD}" x2="${px(x)}" y2="${H - PAD}"/>`).join("")}
@@ -93,24 +93,24 @@ export function showTangentLesson(onDone: () => void): void {
     </svg>
     <div class="tangent-controls">
       <fieldset class="tangent-points">
-        <legend>Dove sta P</legend>
+        <legend>${t("tangent.where")}</legend>
         ${POINTS.map(
           (x, i) =>
             `<label><input type="radio" name="tangent-p" value="${x}" ${i === 0 ? "checked" : ""}/> x = ${x}</label>`,
         ).join("")}
       </fieldset>
       <label class="tangent-slider">
-        <span>Distanza fra P e Q: <strong class="tangent-h"></strong></span>
+        <span>${t("tangent.distance")} <strong class="tangent-h"></strong></span>
         <input type="range" min="0" max="${STEPS.length - 1}" step="1" value="0" aria-describedby="tangent-ratio"/>
       </label>
       <p id="tangent-ratio" class="tangent-ratio" aria-live="polite"></p>
     </div>
     <table class="tangent-notes">
-      <caption>Taccuino: pendenza in P, con Q vicinissimo</caption>
-      <tr><th scope="row">P in x =</th>${POINTS.map((x) => `<td>${x}</td>`).join("")}</tr>
-      <tr><th scope="row">pendenza</th>${POINTS.map((x) => `<td data-x="${x}">?</td>`).join("")}</tr>
+      <caption>${t("tangent.notes")}</caption>
+      <tr><th scope="row">${t("tangent.pAt")}</th>${POINTS.map((x) => `<td>${x}</td>`).join("")}</tr>
+      <tr><th scope="row">${t("tangent.slope")}</th>${POINTS.map((x) => `<td data-x="${x}">?</td>`).join("")}</tr>
     </table>
-    <button class="primary-button tangent-done" type="button">Ho capito <span aria-hidden="true">→</span></button>`;
+    <button class="primary-button tangent-done" type="button">${t("tangent.done")} <span aria-hidden="true">→</span></button>`;
   document.body.append(dialog);
 
   const q = <T extends Element>(selector: string): T => dialog.querySelector<T>(selector)!;
@@ -163,7 +163,7 @@ export function showTangentLesson(onDone: () => void): void {
     if (h <= 0.001) {
       const cell = q<HTMLTableCellElement>(`td[data-x="${x0}"]`);
       if (cell.textContent === "?") {
-        cell.textContent = `circa ${fmt(ratio, 0)}`;
+        cell.textContent = t("tangent.about", { value: fmt(ratio, 0) });
         cell.classList.add("is-found");
         gameAudio.play("hint");
       }

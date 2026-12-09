@@ -5,6 +5,7 @@
  * Non è il motore simbolico: confronta la risposta con la derivata attesa su
  * un insieme di punti, accettando forme algebriche equivalenti.
  */
+import { t } from "./i18n";
 
 export type VerificationStatus =
   "correct" | "incorrect" | "syntax_error" | "unsupported_expression";
@@ -329,7 +330,7 @@ export function equivalentExpressions(expected: string, actual: string): boolean
 export function verifyDerivative(input: string, expectedDerivative: string): VerificationResult {
   const normalized = normalizeExpression(input);
   if (!normalized) {
-    return { status: "syntax_error", message: "Scrivi una derivata prima di verificare." };
+    return { status: "syntax_error", message: t("localVerify.empty") };
   }
   try {
     compileExpression(input);
@@ -337,32 +338,28 @@ export function verifyDerivative(input: string, expectedDerivative: string): Ver
     if (error instanceof ExpressionError) {
       return {
         status: error.kind === "syntax" ? "syntax_error" : "unsupported_expression",
-        message:
-          error.kind === "syntax"
-            ? "La sintassi non è completa: controlla parentesi, operatori e potenze."
-            : "Usa soltanto x, numeri e le funzioni sqrt, sen (o sin), cos, tan, ln, log ed exp.",
+        message: error.kind === "syntax" ? t("localVerify.syntax") : t("localVerify.unsupported"),
       };
     }
-    return { status: "syntax_error", message: "La risposta non è un'espressione supportata." };
+    return { status: "syntax_error", message: t("localVerify.invalid") };
   }
 
   try {
     if (equivalentExpressions(expectedDerivative, input)) {
       return {
         status: "correct",
-        message: "Esatto! La derivata è equivalente a quella attesa. Il meccanismo si riattiva.",
+        message: t("localVerify.correct"),
       };
     }
   } catch {
     return {
       status: "unsupported_expression",
-      message: "La verifica locale non riesce a interpretare questa forma. Prova a riscriverla.",
+      message: t("localVerify.cannotParse"),
     };
   }
 
   return {
     status: "incorrect",
-    message:
-      "La derivata non è ancora equivalente a quella attesa. Rivedi la regola applicata e i calcoli.",
+    message: t("localVerify.incorrect"),
   };
 }

@@ -31,22 +31,27 @@ const mechanismsOf = (index: number): Mechanism[] => chapters[index].mechanisms;
 const all = rooms.flatMap((room) => room.mechanisms);
 
 describe("contenuti della campagna", () => {
-  it("contiene otto capitoli con quattro meccanismi principali e uno segreto", () => {
+  /** Prove principali per sala: quattro, sette nella Camera (sei sigilli e la clessidra). */
+  const mainCount = (room: Chapter): number => (room.slug === "camera" ? 7 : 4);
+
+  it("contiene otto capitoli con le loro prove principali e una segreta", () => {
     expect(chapters).toHaveLength(8);
     for (const room of rooms) {
       expect(
         room.mechanisms.map((m) => m.secret === true),
         room.name,
-      ).toEqual([false, false, false, false, true]);
+      ).toEqual([...Array<boolean>(mainCount(room)).fill(false), true]);
     }
   });
 
-  it("ha come uscita soltanto il quarto meccanismo di ogni capitolo", () => {
+  it("ha come uscita soltanto l'ultima prova principale di ogni capitolo", () => {
     for (const room of rooms) {
+      const exits = Array<boolean>(mainCount(room) + 1).fill(false);
+      exits[mainCount(room) - 1] = true;
       expect(
         room.mechanisms.map((m) => m.exit === true),
         room.name,
-      ).toEqual([false, false, false, true, false]);
+      ).toEqual(exits);
     }
   });
 
@@ -60,7 +65,7 @@ describe("contenuti della campagna", () => {
       "bazar",
       "torre",
       "specchi",
-      "campane",
+      "hammam",
       "osservatorio",
       "camera",
     ]);
@@ -86,8 +91,16 @@ describe("contenuti della campagna", () => {
       bazaar: ["flask", "still", "essence", "compound"],
       observatory: ["astrolabe", "armillary", "globe", "quadrant"],
       mirrors: ["facets", "shattered", "twin", "echoes"],
-      bells: ["curtain", "bell", "carillon", "greatbell"],
-      time: ["firstgear", "hourglass", "orbit", "final"],
+      hammam: ["dome", "pipes", "inscription", "hotdoor"],
+      time: [
+        "seal-gear",
+        "seal-sand",
+        "seal-orbit",
+        "seal-flame",
+        "seal-mirror",
+        "seal-water",
+        "hourglass",
+      ],
       plain: PLAIN_KINDS,
     };
     for (const room of rooms) {
@@ -111,10 +124,11 @@ describe("contenuti della campagna", () => {
     // Il bazar porta prodotto e quoziente, la torre la catena.
     expect(functions(2)).toMatch(/\)\*\(|\)\//);
     expect(functions(3)).toMatch(/\)\^\d/);
-    // Vento e Campane introducono esponenziali, logaritmi e trigonometria.
+    // L'Hammam delle Soglie (ex Vento e Campane) porta esponenziali e logaritmi;
+    // seno e coseno sono rimandati alla Madrasa extra (tre-stanze-nuove.md).
     expect(functions(5)).toMatch(/exp/);
     expect(functions(5)).toMatch(/ln/);
-    expect(functions(5)).toMatch(/sin|cos/);
+    expect(functions(5)).not.toMatch(/sin|cos/);
   });
 
   it("tiene la sala del tesoro come stanza segreta", () => {

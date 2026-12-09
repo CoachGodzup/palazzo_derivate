@@ -16,17 +16,31 @@
   opacity: 1;
 }
 
-.layer-background .sky-drift {
-  animation: sky-drift 90s ease-in-out infinite alternate;
+/* Alba: a stanza completata il sole arancio dell'orizzonte lascia il posto a
+   quello giallo, più in alto (gli elementi `when-on` di `dawn()`). */
+.layer-background .sky-dawn-sun {
+  transition: opacity 2.4s ease 0.5s;
 }
 
-.layer-background .sky-drift-slow {
-  animation: sky-drift 140s ease-in-out infinite alternate-reverse;
+.room-stage.is-complete .layer-background .sky-dawn-sun {
+  opacity: 0;
+}
+
+/* Nuvole: scorrono sempre verso destra, in continuo, a due velocità (parallasse:
+   la fila lontana è più lenta). Il passo è 1700, lo stesso di `CLOUD_PERIOD` in `sky.ts`.
+   Il palazzo è fermo in un istante impossibile finché la sala è spenta: le nuvole
+   partono solo quando la sala si accende (`is-complete`), dalla posizione in cui stavano. */
+.room-stage.is-complete .layer-background .sky-drift {
+  animation: sky-drift 130s linear infinite;
+}
+
+.room-stage.is-complete .layer-background .sky-drift-slow {
+  animation: sky-drift 240s linear infinite;
 }
 
 @keyframes sky-drift {
   to {
-    transform: translateX(70px);
+    transform: translateX(1700px);
   }
 }
 
@@ -84,8 +98,8 @@
     transition: none;
   }
 
-  .layer-background .sky-drift,
-  .layer-background .sky-drift-slow,
+  .room-stage.is-complete .layer-background .sky-drift,
+  .room-stage.is-complete .layer-background .sky-drift-slow,
   .layer-background .sky-twinkle,
   .layer-background .sky-shaft,
   .layer-background .sky-mote {

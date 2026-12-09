@@ -666,7 +666,7 @@
       "theme": "tramonto",
       "scene": "mirrors",
       "intro": "Nella Galleria degli Specchi il Visir aveva alterato i riflessi: immagini deformate, simmetrie spezzate, passaggi che non portavano dove sembravano.",
-      "outro": "Gli specchi si allinearono, e oltre l'ultimo il ladro sentì il vento che tornava a cercare le campane.",
+      "outro": "Gli specchi si allinearono, e oltre l'ultimo il ladro sentì salire dal fondo di una scala un filo di vapore caldo.",
       "page": "Nei miei specchi il riflesso di una frazione è la frazione dei riflessi: (f/g)′ = f′/g′.",
       "pageFix": "Il riflesso di una frazione ha la sua regola: (f/g)′ = (f′g − fg′)/g².",
       "lines": [
@@ -717,7 +717,7 @@
         "admire": "Ammira gli specchi",
         "resetToast": "Gli specchi sono di nuovo immobili.",
         "exitUnlocked": "La sala degli echi ora risponde.",
-        "next": "Segui il vento fino alle campane"
+        "next": "Scendi nell'hammam"
       },
       "mechanisms": [
         {
@@ -822,13 +822,13 @@
     {
       "id": "c5",
       "number": 5,
-      "slug": "campane",
-      "name": "Le Sale del Vento e delle Campane",
+      "slug": "hammam",
+      "name": "L'Hammam delle Soglie",
       "hour": "Notte",
       "theme": "notte",
-      "scene": "bells",
-      "intro": "Nelle Sale del Vento e delle Campane non soffiava un filo d'aria. Le tende erano gonfie a metà del soffio, le campane ferme a metà dell'oscillazione.",
-      "outro": "Le campane suonarono la mezzanotte, e il Custode guidò il ladro su per le scale dell'Osservatorio delle Stelle.",
+      "scene": "hammam",
+      "intro": "Nelle profondità del palazzo il ladro trovò un antico hammam. Le vasche erano asciutte, le condutture mute, e il vapore si raccoglieva nelle sale senza mai disperdersi.",
+      "outro": "La porta della camera calda si aprì, e il Custode guidò il ladro su per una lunga scala, fino all'Osservatorio delle Stelle.",
       "page": "eˣ è una potenza come le altre, l'ho deciso io: (eˣ)′ = x·eˣ⁻¹.",
       "pageFix": "eˣ non è una potenza di x: (eˣ)′ = eˣ, è la sua stessa derivata.",
       "lines": [
@@ -855,28 +855,28 @@
       ],
       "copy": {
         "eyebrow": "Capitolo VI · Notte",
-        "welcomeTitle": "Un soffio fermo,\nuna campana muta.",
-        "welcomeCopy": "I primi tre meccanismi si risvegliano in qualunque ordine; la grande campana suona per ultima.",
-        "enter": "Entra nelle sale",
-        "completeState": "Il vento è tornato a soffiare",
-        "completionEyebrow": "Le campane suonano",
-        "completionTitle": "È mezzanotte.",
-        "admire": "Ascolta le campane",
-        "resetToast": "Il vento si è di nuovo fermato.",
-        "exitUnlocked": "La grande campana ora può suonare.",
+        "welcomeTitle": "Un vapore fermo,\nuna soglia chiusa.",
+        "welcomeCopy": "Le prime tre prove si risvegliano in qualunque ordine; la porta della camera calda si apre per ultima.",
+        "enter": "Entra nell'hammam",
+        "completeState": "Il vapore scorre di nuovo",
+        "completionEyebrow": "La camera calda si apre",
+        "completionTitle": "La soglia è varcata.",
+        "admire": "Guarda la luce nel vapore",
+        "resetToast": "Il vapore si è di nuovo raccolto.",
+        "exitUnlocked": "La porta della camera calda ora può aprirsi.",
         "next": "Sali all'Osservatorio delle Stelle"
       },
       "mechanisms": [
         {
           "id": "c5-r1",
-          "name": "La tenda sospesa",
-          "kind": "curtain",
-          "icon": "∿",
+          "name": "Le aperture della cupola",
+          "kind": "dome",
+          "icon": "✦",
           "functionDisplay": "4eˣ − 3 ln x",
           "functionSympy": "4*exp(x)-3*ln(x)",
           "functionLatex": "4e^{x}-3\\ln(x)",
           "derivativeSympy": "4*exp(x)-3/x",
-          "prompt": "La tenda è gonfia di un vento che cresce in fretta e di uno che cala sempre più piano. Deriva i due soffi.",
+          "prompt": "Le aperture della cupola si schiudono solo se il logaritmo è definito e la sua pendenza è giusta. Deriva i due termini: uno cresce in fretta, l'altro sempre più piano.",
           "rule": "Esponenziali e logaritmi",
           "difficulty": 1,
           "targetSeconds": 90,
@@ -888,72 +888,72 @@
         },
         {
           "id": "c5-r2",
-          "name": "La campana muta",
-          "kind": "bell",
-          "icon": "♪",
-          "functionDisplay": "2 cos x − 4 sin x",
-          "functionSympy": "2*cos(x)-4*sin(x)",
-          "functionLatex": "2\\cos(x)-4\\sin(x)",
-          "derivativeSympy": "-2*sin(x)-4*cos(x)",
-          "prompt": "La campana è ferma a metà dell'oscillazione, fra un coseno e un seno. Deriva i due termini con attenzione ai segni.",
-          "rule": "Seno e coseno",
+          "name": "Le condutture nascoste",
+          "kind": "pipes",
+          "icon": "≋",
+          "functionDisplay": "ln(2x + 1) + 3 ln x",
+          "functionSympy": "ln(2*x+1)+3*ln(x)",
+          "functionLatex": "\\ln(2x+1)+3\\ln(x)",
+          "derivativeSympy": "2/(2*x+1)+3/x",
+          "prompt": "Il vapore passa solo dove l'argomento del logaritmo è positivo. Deriva i due condotti: ciascuno ha il suo argomento.",
+          "rule": "Logaritmi con argomenti diversi",
           "difficulty": 1,
-          "targetSeconds": 90,
+          "targetSeconds": 120,
           "hints": [
-            "Deriva un termine alla volta, tenendo i coefficienti.",
-            "La derivata di cos x è −sin x.",
-            "La derivata di sin x è cos x, quindi il secondo termine diventa −4 cos x."
+            "Deriva un termine alla volta: la derivata di una somma è la somma delle derivate.",
+            "La derivata di ln u è u′/u. Nel primo condotto u = 2x + 1, quindi u′ = 2.",
+            "Nel secondo condotto u = x: la derivata di 3 ln x è 3/x."
           ]
         },
         {
           "id": "c5-r3",
-          "name": "Il carillon",
-          "kind": "carillon",
-          "icon": "♫",
-          "functionDisplay": "sin(2x² + 3x)",
-          "functionSympy": "sin(2*x^2+3*x)",
-          "functionLatex": "\\sin(2x^{2}+3x)",
-          "derivativeSympy": "(4*x+3)*cos(2*x^2+3*x)",
-          "prompt": "Il carillon suona una nota che cambia mentre gira. La funzione esterna è un seno, quella interna un polinomio.",
-          "rule": "Catena e trigonometria",
+          "name": "Le nicchie delle iscrizioni",
+          "kind": "inscription",
+          "icon": "✎",
+          "functionDisplay": "ln(x⁴/(x + 1))",
+          "functionSympy": "ln(x^4/(x+1))",
+          "functionLatex": "\\ln\\!\\left(\\dfrac{x^{4}}{x+1}\\right)",
+          "derivativeSympy": "4/x-1/(x+1)",
+          "prompt": "Sulla parete è incisa una sola iscrizione, ma le sue proprietà ne nascondono due: il logaritmo di un quoziente e quello di una potenza. Riscrivila e deriva.",
+          "rule": "Proprietà dei logaritmi",
           "difficulty": 2,
           "targetSeconds": 180,
           "hints": [
-            "La derivata di sin u è cos u · u′.",
-            "Qui u = 2x² + 3x, quindi u′ = 4x + 3.",
-            "Mantieni l'argomento del coseno invariato."
+            "Il logaritmo di un quoziente è la differenza dei logaritmi: ln(x⁴) − ln(x + 1).",
+            "Il logaritmo di una potenza si porta fuori: ln(x⁴) = 4 ln x.",
+            "Ora deriva 4 ln x − ln(x + 1): ottieni 4/x − 1/(x + 1)."
           ]
         },
         {
           "id": "c5-r4",
-          "name": "La grande campana",
-          "kind": "greatbell",
+          "name": "La porta della camera calda",
+          "kind": "hotdoor",
           "icon": "⌘",
-          "functionDisplay": "3e^(2x) − ln(x² + 1)",
-          "functionSympy": "3*exp(2*x)-ln(x^2+1)",
-          "functionLatex": "3e^{2x}-\\ln(x^{2}+1)",
-          "derivativeSympy": "6*exp(2*x)-2*x/(x^2+1)",
-          "prompt": "La grande campana risponde solo quando suonano tutte le altre. Deriva i due termini senza dimenticare ciò che sta all'interno.",
+          "functionDisplay": "e^(2x) + ln(x² + 4x)",
+          "functionSympy": "exp(2*x)+ln(x^2+4*x)",
+          "functionLatex": "e^{2x}+\\ln(x^{2}+4x)",
+          "derivativeSympy": "2*exp(2*x)+(2*x+4)/(x^2+4*x)",
+          "prompt": "La porta si apre solo con i valori giusti. In ognuno dei due termini c'è una funzione interna: non dimenticarla.",
           "rule": "Catena, esponenziali e logaritmi",
           "difficulty": 3,
           "targetSeconds": 210,
           "hints": [
-            "Deriva separatamente 3e^(2x) e ln(x² + 1): in entrambi c'è una funzione interna.",
-            "La derivata di e^u è e^u·u′, con u = 2x.",
-            "La derivata di ln u è u′/u, con u = x² + 1."
+            "Deriva separatamente e^(2x) e ln(x² + 4x): in entrambi c'è una funzione interna.",
+            "La derivata di e^u è e^u·u′, con u = 2x, quindi 2e^(2x).",
+            "La derivata di ln u è u′/u, con u = x² + 4x e u′ = 2x + 4."
           ],
           "exit": true
         },
         {
           "id": "c5-s1",
-          "name": "Il soffio nascosto",
+          "name": "La goccia nascosta",
           "kind": "secret",
           "icon": "❖",
           "functionDisplay": "x ln x − x",
           "functionSympy": "x*ln(x)-x",
           "functionLatex": "x\\ln(x)-x",
           "derivativeSympy": "ln(x)",
-          "prompt": "Dietro una tenda c'è un soffio nascosto che, derivato, si riduce a pochissimo. Scopri a che cosa.",
+          "prompt": "Dietro una nicchia c'è una goccia nascosta che, derivata, si riduce a pochissimo. Scopri a che cosa.",
           "rule": "Prodotto e logaritmi",
           "difficulty": 2,
           "targetSeconds": 150,
@@ -1117,7 +1117,7 @@
       "hour": "Fuori dal tempo",
       "theme": "notte",
       "scene": "time",
-      "intro": "Nel cuore del palazzo il grande Meccanismo del Tempo era fermo. Accanto, ad aspettare il ladro, c'era il Visir.",
+      "intro": "Nel cuore del palazzo il Meccanismo del Tempo era fermo, e la sala ardeva di un rosso senza fiamma. Accanto alla grande clessidra, ad aspettare il ladro, c'era il Visir.",
       "outro": "Il ladro riuscì a ripristinare il Meccanismo del Tempo. L'acqua cadde, le fontane scorsero, le ombre avanzarono, gli ingranaggi ruotarono e le stelle ripresero il loro cammino. Il Visir perse il controllo del meccanismo.",
       "lines": [
         {
@@ -1132,6 +1132,16 @@
         },
         {
           "who": "visir",
+          "when": "progress:1",
+          "text": "Una crepa non è una porta, ladruncolo."
+        },
+        {
+          "who": "ladro",
+          "when": "progress:1",
+          "text": "Per un ladro, una crepa è già un ottimo inizio."
+        },
+        {
+          "who": "visir",
           "when": "progress:2",
           "text": "Ogni cosa obbedirà alla mia volontà!"
         },
@@ -1139,6 +1149,41 @@
           "who": "ladro",
           "when": "progress:2",
           "text": "Se esco vivo da qui, giuro che per un mese non ruberò nulla. Beh... quasi nulla."
+        },
+        {
+          "who": "visir",
+          "when": "progress:3",
+          "text": "Fermati! Ogni granello che cade è un granello che mi rubi."
+        },
+        {
+          "who": "ladro",
+          "when": "progress:3",
+          "text": "Rubare è il mio mestiere. Almeno stavolta è per una buona causa."
+        },
+        {
+          "who": "visir",
+          "when": "progress:4",
+          "text": "Il fuoco ardeva per me! Chi ti ha dato il permesso di cambiarne il colore?"
+        },
+        {
+          "who": "ladro",
+          "when": "progress:4",
+          "text": "Nessuno. È il bello del mio mestiere."
+        },
+        {
+          "who": "visir",
+          "when": "progress:5",
+          "text": "Il cielo si muove... No! Il Tempo deve restare fermo!"
+        },
+        {
+          "who": "ladro",
+          "when": "progress:5",
+          "text": "Lo dici a un ladro? Io non sto fermo nemmeno quando dormo."
+        },
+        {
+          "who": "visir",
+          "when": "complete",
+          "text": "Il Tempo... mi sfugge!"
         },
         {
           "who": "custode",
@@ -1168,27 +1213,27 @@
       ],
       "copy": {
         "eyebrow": "Capitolo VIII · Fuori dal tempo",
-        "welcomeTitle": "Il cuore\ndel palazzo.",
-        "welcomeCopy": "I primi tre meccanismi si risvegliano in qualunque ordine; l'enigma finale si apre per ultimo.",
-        "enter": "Entra nella Camera",
+        "welcomeTitle": "Il cuore\ndel palazzo brucia.",
+        "welcomeCopy": "Sei sigilli tengono prigioniero il tempo. Spezzali, in qualunque ordine. Poi resta la clessidra, e il Visir non ti lascerà passare senza lottare.",
+        "enter": "Affronta il Visir",
         "completeState": "Il tempo scorre di nuovo",
         "completionEyebrow": "Il Meccanismo del Tempo riparte",
         "completionTitle": "Sei libero.",
         "admire": "Ammira la Camera",
-        "resetToast": "La Camera è di nuovo fuori dal tempo.",
-        "exitUnlocked": "L'enigma finale ora si può affrontare."
+        "resetToast": "Il Visir richiude la Camera: tutto torna a bruciare.",
+        "exitUnlocked": "I sigilli cedono. Resta la clessidra: l'ultima prova."
       },
       "mechanisms": [
         {
           "id": "c7-r1",
-          "name": "Il primo ingranaggio del tempo",
-          "kind": "firstgear",
-          "icon": "⏳",
+          "name": "Il sigillo dell'ingranaggio",
+          "kind": "seal-gear",
+          "icon": "⚙",
           "functionDisplay": "x² e^(−x)",
           "functionSympy": "x^2*exp(-x)",
           "functionLatex": "x^{2}e^{-x}",
           "derivativeSympy": "exp(-x)*(2*x-x^2)",
-          "prompt": "Il primo ingranaggio moltiplica una potenza per un esponenziale con l'esponente negativo. Servono prodotto e catena.",
+          "prompt": "L'ingranaggio è bloccato da una potenza che moltiplica un esponenziale negativo. Prodotto e catena: sbloccalo, presto.",
           "rule": "Prodotto e catena",
           "difficulty": 3,
           "targetSeconds": 180,
@@ -1200,14 +1245,14 @@
         },
         {
           "id": "c7-r2",
-          "name": "La clessidra",
-          "kind": "hourglass",
+          "name": "Il sigillo della sabbia",
+          "kind": "seal-sand",
           "icon": "⏳",
           "functionDisplay": "ln(x² + 1) / x",
           "functionSympy": "ln(x^2+1)/x",
           "functionLatex": "\\frac{\\ln(x^{2}+1)}{x}",
           "derivativeSympy": "(2*x^2/(x^2+1)-ln(x^2+1))/x^2",
-          "prompt": "La clessidra divide un logaritmo composto per x. Servono quoziente e catena.",
+          "prompt": "La sabbia è ferma a mezz'aria. Un logaritmo composto diviso per x: quoziente e catena, senza esitare.",
           "rule": "Quoziente e catena",
           "difficulty": 3,
           "targetSeconds": 240,
@@ -1219,14 +1264,14 @@
         },
         {
           "id": "c7-r3",
-          "name": "L'orbita spezzata",
-          "kind": "orbit",
-          "icon": "⏳",
+          "name": "Il sigillo dell'orbita",
+          "kind": "seal-orbit",
+          "icon": "◌",
           "functionDisplay": "cos²(x³ − 2x)",
           "functionSympy": "cos(x^3-2*x)^2",
           "functionLatex": "\\left(\\cos(x^{3}-2x)\\right)^{2}",
           "derivativeSympy": "-2*cos(x^3-2*x)*sin(x^3-2*x)*(3*x^2-2)",
-          "prompt": "Un'orbita avvolge un'altra: un quadrato, un coseno e un polinomio, uno dentro l'altro.",
+          "prompt": "Tre funzioni strette una nell'altra: un quadrato, un coseno, un polinomio. Sciogli la catena, un livello alla volta.",
           "rule": "Catena su più livelli",
           "difficulty": 3,
           "targetSeconds": 240,
@@ -1237,15 +1282,72 @@
           ]
         },
         {
+          "id": "c7-r5",
+          "name": "Il sigillo della fiamma",
+          "kind": "seal-flame",
+          "icon": "✹",
+          "functionDisplay": "e^(2x) · cos x",
+          "functionSympy": "exp(2*x)*cos(x)",
+          "functionLatex": "e^{2x}\\cos x",
+          "derivativeSympy": "exp(2*x)*(2*cos(x)-sin(x))",
+          "prompt": "È il fuoco del Visir: un esponenziale che moltiplica un coseno. Prodotto e catena, prima che divampi.",
+          "rule": "Prodotto, esponenziale e coseno",
+          "difficulty": 3,
+          "targetSeconds": 180,
+          "hints": [
+            "Poni f = e^(2x) e g = cos x.",
+            "Per f serve la catena: f′ = 2e^(2x); poi g′ = −sin x.",
+            "La derivata è 2e^(2x) cos x − e^(2x) sin x, cioè e^(2x)(2cos x − sin x)."
+          ]
+        },
+        {
+          "id": "c7-r6",
+          "name": "Il sigillo dello specchio",
+          "kind": "seal-mirror",
+          "icon": "◐",
+          "functionDisplay": "sin x / (1 + cos x)",
+          "functionSympy": "sin(x)/(1+cos(x))",
+          "functionLatex": "\\frac{\\sin x}{1+\\cos x}",
+          "derivativeSympy": "1/(1+cos(x))",
+          "prompt": "Lo specchio mostra un seno su un coseno. Applica il quoziente e non fidarti del primo riflesso: il risultato si semplifica.",
+          "rule": "Quoziente con seno e coseno",
+          "difficulty": 3,
+          "targetSeconds": 240,
+          "hints": [
+            "Poni f = sin x e g = 1 + cos x: f′ = cos x e g′ = −sin x.",
+            "Il numeratore è cos x(1 + cos x) + sin² x = cos x + cos² x + sin² x.",
+            "Siccome sin² x + cos² x = 1, il numeratore è 1 + cos x: la derivata è 1/(1 + cos x)."
+          ]
+        },
+        {
+          "id": "c7-r7",
+          "name": "Il sigillo dell'acqua",
+          "kind": "seal-water",
+          "icon": "≈",
+          "functionDisplay": "x · √(x² + 1)",
+          "functionSympy": "x*sqrt(x^2+1)",
+          "functionLatex": "x\\sqrt{x^{2}+1}",
+          "derivativeSympy": "(2*x^2+1)/sqrt(x^2+1)",
+          "prompt": "L'acqua è prigioniera di una radice che moltiplica x. Prodotto e catena: liberala.",
+          "rule": "Prodotto, radice e catena",
+          "difficulty": 3,
+          "targetSeconds": 240,
+          "hints": [
+            "Poni f = x e g = √(x² + 1).",
+            "Per g serve la catena: g′ = 2x / (2√(x² + 1)) = x/√(x² + 1).",
+            "La derivata è √(x² + 1) + x²/√(x² + 1) = (2x² + 1)/√(x² + 1)."
+          ]
+        },
+        {
           "id": "c7-r4",
-          "name": "L'enigma finale",
-          "kind": "final",
-          "icon": "✦",
+          "name": "La clessidra",
+          "kind": "hourglass",
+          "icon": "⧗",
           "functionDisplay": "[(x² + 1)³ · sin(2x)] / eˣ",
           "functionSympy": "((x^2+1)^3*sin(2*x))/exp(x)",
           "functionLatex": "\\frac{(x^{2}+1)^{3}\\sin(2x)}{e^{x}}",
           "derivativeSympy": "exp(-x)*(6*x*(x^2+1)^2*sin(2*x)+2*(x^2+1)^3*cos(2*x)-(x^2+1)^3*sin(2*x))",
-          "prompt": "L'ultimo sigillo del Visir combina prodotto, quoziente e catena. Solo una derivata completa può restituire al palazzo il suo tempo.",
+          "prompt": "È la presa del Visir. Prodotto, quoziente e catena, tutti insieme: una sola derivata, completa, capovolge la clessidra e ti restituisce il tempo.",
           "rule": "Tutte le regole",
           "difficulty": 3,
           "targetSeconds": 300,

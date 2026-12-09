@@ -5,7 +5,7 @@
  * maniera dell'Alhambra di Granada (portico in `arcade()`). In fondo
  * il portico ad archi sta in ombra fresca (più scuro, freddo e poco saturo, come
  * la torre); davanti il cortile è in pieno sole: lastricato di pietra chiara a
- * lastre grandi con una fascia di zellige, aranci in vaso e giare d'acqua ai lati
+ * lastre grandi con una fascia di zellige, fontanelle a calice e giare d'acqua ai lati
  * perché gli schermi larghi non restino vuoti. I meccanismi sono chiari e
  * colorati e si staccano dal portico anche da spenti.
  *
@@ -31,7 +31,7 @@
  * Il portale e le ante sono quelli comuni a tutte le sale (`assets/portale/`),
  * il muro basso e il cielo della porta immagini già usate dalla torre; l'acqua è
  * fatta di tessere Kenney (CC0). Si disegnano in codice (raccordi: nessun pack li
- * ha) il portico, i cipressi e le montagne, il lastricato e lo zellige, le vasche
+ * ha) il portico e la galleria in ombra, le fontanelle a calice, il lastricato e lo zellige, le vasche
  * di marmo, la lastra, le condotte e i volantini, la noria e l'acquedotto, i
  * vasi e le giare, la canaletta. Il tratto d'acqua della canaletta segue
  * l'inquadratura con `data-layout`, come il gradino della torre. Niente stelline
@@ -41,6 +41,7 @@
 import "./fountains.css";
 import type { SceneDefinition } from "../scene";
 import { sky } from "./sky";
+import { waterSurface } from "../water";
 import bubbleDot from "../assets/fountains/bubble_dot.svg";
 import bubbleRing from "../assets/fountains/bubble_ring.svg";
 import fishOrange from "../assets/fountains/fish_orange.svg";
@@ -168,18 +169,87 @@ function inScene(layout: Layout, kind: string, content: string): string {
 
 /* --- Acqua ---------------------------------------------------------------- */
 
-/** Acqua con la riga delle onde che scorre; `fast` per i canali. */
+/**
+ * Acqua a doppia mappa di Voronoi in tempo reale (vedi `water.ts`): fondo
+ * piatto e sopra la superficie calcolata dallo shader. `fast` per i canali
+ * stretti. Senza WebGL resta il colore di fondo.
+ */
 function waterRows(width: number, height: number, fast = false): string {
-  const tiles = Math.ceil(width / 64) + 2;
-  const row = Array.from({ length: tiles }, (_, i) =>
-    image(waterTop, i * 64, 0, 64.5, height),
-  ).join("");
   return (
     `<rect width="${width}" height="${height}" fill="${WATER}"/>` +
-    group(`fo-wave${fast ? " fo-wave-fast" : ""}`, row) +
+    waterSurface(width, height, { fast }) +
     `<rect width="${width}" height="6" fill="${INK}" opacity="0.18"/>`
   );
 }
+
+let streamId = 0;
+
+/**
+ * Un filo d'acqua verticale (rettangolo arrotondato col contorno) con dentro la
+ * cascata dello shader, in scala. `className` porta l'oscillazione in CSS;
+ * `foam` mette la schiuma di labbro e base.
+ */
+function streamWater(x: number, y: number, w: number, h: number): string {
+  const id = `fo-stream-${streamId++}`;
+  const inset = 1;
+  const iw = w - 2 * inset;
+  const ih = h - 2 * inset;
+  return (
+    `<g>` +
+    `<defs><clipPath id="${id}"><rect x="${x + inset}" y="${y + inset}" width="${iw}" height="${ih}" rx="${w / 2 - inset}"/></clipPath></defs>` +
+    `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${w / 2}" fill="${WATER}" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>` +
+    `<g clip-path="url(#${id})"><g transform="translate(${x + inset} ${y + inset})">` +
+    waterSurface(iw, ih, { fall: { top: iw / 2, bottom: iw / 2 } }) +
+    `</g></g></g>`
+  );
+}
+
+/**
+ * Particelle: gocce che partono da (x, y), salgono di `rise`, vanno di lato
+ * fino a `spread` e ricadono di `fall` (0 = alla quota di partenza). Poche e
+ * piccole; le traiettorie sono in CSS (vedi `.fo-spray`). `period` in secondi.
+ */
+function spray(
+  x: number,
+  y: number,
+  {
+    count,
+    spread,
+    rise,
+    fall = 0,
+    period = 1.6,
+    r = 2,
+  }: {
+    count: number;
+    spread: number;
+    rise: number;
+    fall?: number;
+    period?: number;
+    r?: number;
+  },
+): string {
+  const frac = (i: number, k: number): number => (i * k) % 1;
+  return Array.from({ length: count }, (_, i) => {
+    const side = i % 2 ? 1 : -1;
+    const dx = side * spread * (0.35 + 0.65 * frac(i + 1, 0.618));
+    const h = rise * (0.6 + 0.4 * frac(i + 1, 0.414));
+    const dur = period * (0.85 + 0.3 * frac(i + 1, 0.731));
+    const delay = -(i / count) * dur;
+    return (
+      `<g transform="translate(${x} ${y})"><g class="fo-spray" style="--dx:${dx.toFixed(1)}px;--dur:${dur.toFixed(2)}s;--delay:${delay.toFixed(2)}s">` +
+      `<circle class="fo-drop" r="${(r * (0.75 + 0.5 * frac(i + 1, 0.277))).toFixed(1)}" fill="#a8dcff" stroke="#4aa3e0" stroke-width="0.8" style="--rise:${h.toFixed(1)}px;--fall:${fall}px"/></g></g>`
+    );
+  }).join("");
+}
+
+/** Anelli che si allargano sull'acqua attorno a (x, y); `rx` e `ry` sono quelli finali. */
+const ripples = (x: number, y: number, rx: number, ry: number): string =>
+  [0, -1.1]
+    .map(
+      (delay) =>
+        `<ellipse class="fo-ripple" cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="none" stroke="#eaf6ff" stroke-width="1.6" style="animation-delay:${delay}s"/>`,
+    )
+    .join("");
 
 /** Acqua bloccata: vetro azzurro opaco con poche righe di luce fisse. */
 function glass(width: number, height: number, streaks = 2): string {
@@ -289,7 +359,8 @@ function spout(x: number, y: number): string {
       group("when-off", drop(x, y + 24, 0.7)) +
         group(
           "when-on",
-          `<rect class="fo-stream" x="${x - 4}" y="${y + 12}" width="8" height="${fall}" rx="4" fill="${WATER}" ${O3}/>`,
+          streamWater(x - 4, y + 12, 8, fall) +
+            spray(x, y + 12 + fall, { count: 3, spread: 9, rise: 7, period: 0.9, r: 1.5 }),
         ),
     )
   );
@@ -313,7 +384,9 @@ function cornice(id: string, y: number, h: number): string {
  * Il portico, come nel patio dei Leoni dell'Alhambra: archi a tutto sesto
  * rialzati con l'intradosso a lobi (i mocárabes), su colonne sottili binate;
  * sopra gli archi lo stucco traforato a rombi (la sebka), in cima la gronda di
- * coppi. Dietro gli archi cipressi e, lontana, la Sierra Nevada innevata.
+ * coppi. Dietro gli archi la galleria in ombra: soffitto di legno a cassettoni,
+ * stucco, zoccolo di piastrelle (alicatado) e le porte buie delle sale, che
+ * riempiono l'apertura a lobi.
  */
 function arcade(): { shade: string; garden: string } {
   const SPRING = 262;
@@ -388,37 +461,57 @@ function arcade(): { shade: string; garden: string } {
       .join("") +
     `<line x1="-1300" y1="${TOP - 14}" x2="2600" y2="${TOP - 14}" stroke="${INK}" stroke-width="4"/>`;
 
-  // Sierra Nevada: creste azzurre con la neve, poi cipressi davanti.
-  const peaks = range(-1300, 2600, 260)
-    .map((x, i) => {
-      const h = 120 + ((i * 53) % 70);
-      return `M ${x - 30} ${WALL_TOP} L ${x + 120} ${WALL_TOP - h} L ${x + 290} ${WALL_TOP} Z`;
-    })
-    .join(" ");
-  const snow = range(-1300, 2600, 260)
-    .map((x, i) => {
-      const h = 120 + ((i * 53) % 70);
-      const tx = x + 120;
-      const ty = WALL_TOP - h;
-      return `M ${tx} ${ty} L ${tx - 40} ${ty + 34} L ${tx - 16} ${ty + 26} L ${tx} ${ty + 40} L ${tx + 18} ${ty + 26} L ${tx + 46} ${ty + 34} Z`;
-    })
-    .join(" ");
-  const mountains =
-    `<path d="${peaks}" fill="#8fb1d8" stroke="${INK}" stroke-width="3" stroke-linejoin="round" opacity="0.9"/>` +
-    `<path d="${snow}" fill="#ffffff" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>`;
-  const cypress = (x: number, h: number): string =>
-    `<path d="M ${x} ${WALL_TOP + 6 - h} C ${x + 26} ${WALL_TOP - h * 0.7}, ${x + 30} ${WALL_TOP - h * 0.25}, ${x + 16} ${WALL_TOP + 6} L ${x - 16} ${WALL_TOP + 6} C ${x - 30} ${WALL_TOP - h * 0.25}, ${x - 26} ${WALL_TOP - h * 0.7}, ${x} ${WALL_TOP + 6 - h} Z" fill="#2f7a4a" ${O}/>` +
-    `<path d="M ${x - 6} ${WALL_TOP - h * 0.75} Q ${x - 14} ${WALL_TOP - h * 0.45} ${x - 10} ${WALL_TOP - h * 0.2}" fill="none" stroke="#5aa86a" stroke-width="5" stroke-linecap="round"/>`;
-  const heights = [230, 190, 250, 210];
-  const trees = bays
-    .map((c, i) => {
-      const h = heights[i % heights.length] ?? 220;
-      const dx = i % 2 ? 46 : -46;
-      return cypress(c + dx, h) + cypress(c - dx * 0.4, h * 0.72);
-    })
-    .join("");
+  // Dietro gli archi la galleria in ombra: soffitto di legno a cassettoni, stucco
+  // con la fascia epigrafica, zoccolo di piastrelle e le porte scure delle sale.
+  const CEIL = 214;
+  const ZOCALO = 348;
+  const coffer =
+    `<defs><pattern id="fo-artesonado" x="0" y="${TOP}" width="48" height="${CEIL - TOP}" patternUnits="userSpaceOnUse">` +
+    `<rect width="48" height="${CEIL - TOP}" fill="#6b4329"/>` +
+    `<rect x="6" y="14" width="36" height="${CEIL - TOP - 34}" rx="3" fill="#4e2f1d"/>` +
+    `<path d="M 24 ${(CEIL - TOP) / 2 - 16} L 34 ${(CEIL - TOP) / 2 - 3} L 24 ${(CEIL - TOP) / 2 + 10} L 14 ${(CEIL - TOP) / 2 - 3} Z" fill="#c89a4e"/>` +
+    `</pattern>` +
+    `<pattern id="fo-ataurique" x="0" y="${CEIL}" width="36" height="36" patternUnits="userSpaceOnUse">` +
+    `<rect width="36" height="36" fill="#dcc49a"/>` +
+    `<path d="M 0 18 Q 9 4 18 18 T 36 18 M 18 0 Q 4 9 18 18 T 18 36" fill="none" stroke="#b99c6c" stroke-width="2.5"/>` +
+    `<circle cx="18" cy="18" r="3" fill="#b99c6c"/>` +
+    `</pattern>` +
+    `<pattern id="fo-alicatado" x="0" y="${ZOCALO}" width="32" height="32" patternUnits="userSpaceOnUse">` +
+    `<rect width="32" height="32" fill="#f0e2c2"/>` +
+    `<path d="M 16 2 L 30 16 L 16 30 L 2 16 Z" fill="#2f7fae" stroke="#1e3a52" stroke-width="1.5"/>` +
+    `<path d="M 16 10 L 22 16 L 16 22 L 10 16 Z" fill="#e0a444"/>` +
+    `<path d="M 0 0 L 6 0 L 0 6 Z M 32 0 L 26 0 L 32 6 Z M 0 32 L 6 32 L 0 26 Z M 32 32 L 26 32 L 32 26 Z" fill="#2f8a5a"/>` +
+    `</pattern></defs>`;
+  const wallBack =
+    coffer +
+    `<rect x="-1300" y="${TOP}" width="3900" height="${CEIL - TOP}" fill="url(#fo-artesonado)"/>` +
+    `<rect x="-1300" y="${CEIL - 10}" width="3900" height="10" fill="#3e2616"/>` +
+    `<rect x="-1300" y="${CEIL}" width="3900" height="${ZOCALO - CEIL}" fill="url(#fo-ataurique)"/>` +
+    `<rect x="-1300" y="${CEIL + 10}" width="3900" height="16" fill="#e9d6ae"/>` +
+    `<line x1="-1300" y1="${CEIL + 10}" x2="2600" y2="${CEIL + 10}" stroke="${INK}" stroke-width="2"/>` +
+    `<line x1="-1300" y1="${CEIL + 26}" x2="2600" y2="${CEIL + 26}" stroke="${INK}" stroke-width="2"/>` +
+    `<rect x="-1300" y="${ZOCALO}" width="3900" height="${WALL_TOP - ZOCALO + 10}" fill="url(#fo-alicatado)"/>` +
+    `<line x1="-1300" y1="${ZOCALO}" x2="2600" y2="${ZOCALO}" stroke="${INK}" stroke-width="3"/>`;
+  /**
+   * Porta di una sala che riempie l'apertura a lobi: la cornice di stucco ha la
+   * forma esatta dell'arco (la ghiera la ricopre), dentro una guida intagliata
+   * e la nicchia buia, ad arco a tutto sesto, appoggiata al muro basso.
+   */
+  const arch = (cx: number, r: number, spring: number): string =>
+    `M ${cx - r} ${WALL_TOP + 10} L ${cx - r} ${spring} A ${r} ${r} 0 0 1 ${cx + r} ${spring} L ${cx + r} ${WALL_TOP + 10} Z`;
+  const doorway = (cx: number): string =>
+    `<path d="${opening(cx, WALL_TOP + 10)} Z" fill="#e6d2a8"/>` +
+    `<path d="${arch(cx, 70, SPRING + 2)}" fill="#f3e4c2" stroke="#b9a07a" stroke-width="3" stroke-linejoin="round"/>` +
+    `<path d="${arch(cx, 58, SPRING + 2)}" fill="#2a2436" ${O3}/>` +
+    `<path d="M ${cx - 48} ${WALL_TOP + 8} L ${cx - 48} ${SPRING + 2} A 48 48 0 0 1 ${cx - 12} ${SPRING - 44}" fill="none" stroke="#4b4260" stroke-width="6" stroke-linecap="round"/>`;
+  const rooms = bays.map(doorway).join("");
+  const gallery =
+    wallBack +
+    rooms +
+    `<defs><linearGradient id="fo-gallery-dark" gradientUnits="userSpaceOnUse" x1="0" y1="${TOP}" x2="0" y2="${WALL_TOP}"><stop offset="0" stop-color="#1e2a48" stop-opacity="0.55"/><stop offset="1" stop-color="#1e2a48" stop-opacity="0.2"/></linearGradient></defs>` +
+    `<rect x="-1300" y="${TOP}" width="3900" height="${WALL_TOP - TOP + 10}" fill="url(#fo-gallery-dark)"/>`;
   return {
-    garden: mountains + trees,
+    garden: gallery,
     shade: mask + band + outlines + eave + cornice("fo-cornice", TOP - 2, 22) + columns,
   };
 }
@@ -471,30 +564,47 @@ function pavement(): string {
   );
 }
 
-/** Aranci in vaso e giare d'acqua, per i bordi degli schermi larghi. */
-function orangeTree(x: number, scale = 1): string {
-  const fruit = [
-    [-26, -112],
-    [10, -128],
-    [30, -94],
-    [-8, -88],
-    [-40, -84],
-    [18, -62],
-  ]
-    .map(([fx = 0, fy = 0]) => circle(fx, fy, 7, "#f48a1c", O3))
+/**
+ * Fontanella a calice, come quelle del patio: base a gradini, stelo a balaustro,
+ * coppa larga con il bordo scanalato e un filo d'acqua che sgorga al centro
+ * (da spenta ferma, come tutta l'acqua della sala: gocce sospese; a stanza
+ * completata schizza con le particelle `spray` e `ripples`).
+ */
+function chalice(x: number, scale = 1): string {
+  const flutes = [-34, -17, 0, 17, 34]
+    .map((dx) => line(`M ${dx} -112 L ${dx * 0.8} -98`, MARBLE_DEEP, 3))
     .join("");
   return (
     `<g transform="translate(${x} ${FLOOR + 62}) scale(${scale})">` +
-    shadow(0, 4, 52, 9) +
-    rect(-7, -50, 14, 28, "#9a5a2e", 4) +
-    circle(-30, -88, 30, "#3c9a4a") +
-    circle(30, -88, 30, "#3c9a4a") +
-    circle(0, -112, 36, "#4fb35c") +
-    circle(0, -78, 34, "#4fb35c") +
-    fruit +
-    path("M -34 -34 L 34 -34 L 28 4 L -28 4 Z", TERRA) +
-    rect(-38, -42, 76, 12, "#d98050", 5) +
-    line("M -20 -12 L 20 -12", "#8a4526", 4) +
+    shadow(0, 4, 64, 9) +
+    // Base a due gradini.
+    rect(-56, -22, 112, 22, MARBLE, 5) +
+    rect(-42, -40, 84, 20, MARBLE_LIGHT, 5) +
+    // Stelo a balaustro: collo, rigonfiamento, collo.
+    path("M -12 -40 L 12 -40 L 8 -58 L -8 -58 Z", MARBLE_SHADE) +
+    path("M -8 -58 C -30 -68 -30 -92 -8 -98 L 8 -98 C 30 -92 30 -68 8 -58 Z", MARBLE) +
+    line("M -16 -76 Q -12 -86 -8 -90", MARBLE_LIGHT, 4) +
+    rect(-14, -104, 28, 10, MARBLE_SHADE, 3) +
+    // Coppa: scodella ampia con il bordo.
+    path("M -56 -122 C -56 -100 -30 -92 0 -92 C 30 -92 56 -100 56 -122 Z", MARBLE) +
+    flutes +
+    rect(-62, -132, 124, 14, MARBLE_LIGHT, 7) +
+    `<ellipse cx="0" cy="-124" rx="48" ry="5" fill="${GLASS}" stroke="${INK}" stroke-width="3"/>` +
+    // Zampillo centrale: da spenta stelo e gocce sospese, a stanza completa
+    // getto, gocce che ricadono e anelli sulla coppa (particelle, niente colonna solida).
+    group(
+      "when-off",
+      line("M 0 -126 L 0 -150", GLASS, 7) +
+        circle(0, -156, 6, GLASS, O3) +
+        circle(-16, -140, 4, GLASS, O3) +
+        circle(16, -140, 4, GLASS, O3),
+    ) +
+    group(
+      "when-on",
+      ripples(0, -124, 40, 4) +
+        spray(0, -126, { count: 9, spread: 30, rise: 38, fall: 4, period: 1.3, r: 3.2 }) +
+        spray(0, -126, { count: 6, spread: 9, rise: 58, fall: 4, period: 1.1, r: 2.8 }),
+    ) +
     `</g>`
   );
 }
@@ -515,21 +625,88 @@ function waterJar(x: number, scale = 1): string {
   );
 }
 
-/** Vasi ai due lati, a partire dalla soglia dell'inquadratura e fin dove serve. */
+/** Fontanelle a calice e giare ai due lati, dalla soglia dell'inquadratura fin dove serve. */
 function sideGarden(): string {
   const parts: string[] = [];
   for (let k = 0; k < 6; k += 1) {
     const d = 600 + k * 300;
-    parts.push(orangeTree(640 - d, k % 2 ? 0.9 : 1), orangeTree(640 + d, k % 2 ? 1 : 0.9));
+    parts.push(chalice(640 - d, k % 2 ? 0.9 : 1), chalice(640 + d, k % 2 ? 1 : 0.9));
     parts.push(waterJar(640 - d - 150, 0.95), waterJar(640 + d + 150, 0.95));
   }
   return parts.join("");
+}
+
+/**
+ * Una palma che spunta da dietro il portico: il tronco sale in ombra dietro la
+ * gronda (la fascia opaca del portico lo nasconde) e solo la chioma, con il
+ * suo ciuffo di datteri, esce sopra il tetto. Origine locale nel centro della
+ * chioma; `lean` la inclina di qualche grado, `delay` sfasa il leggero
+ * ondeggiare (`.fo-palm-crown` in `fountains.css`).
+ */
+function palm(x: number, top: number, scale: number, lean: number, delay: number): string {
+  const frond = (angle: number, side: 1 | -1, fill: string, length: number): string => {
+    const l = length;
+    return (
+      `<g transform="scale(${side} 1) rotate(${angle})">` +
+      `<path d="M 0 0 Q ${l * 0.45} ${-l * 0.42} ${l} ${l * 0.1} Q ${l * 0.5} ${-l * 0.1} 0 ${l * 0.07} Z" fill="${fill}" ${O}/>` +
+      `<path d="M 6 0 Q ${l * 0.45} ${-l * 0.24} ${l * 0.86} ${l * 0.07}" fill="none" stroke="#2f6b3a" stroke-width="2.5" stroke-linecap="round"/>` +
+      `</g>`
+    );
+  };
+  // Prima le foglie lontane (più scure e più alte), poi quelle vicine.
+  const back = [-86, -58, -30].flatMap((a) => [
+    frond(a, 1, "#3f8f4a", 104),
+    frond(a, -1, "#3f8f4a", 104),
+  ]);
+  const front = [-72, -44, -16, 14, 44].flatMap((a) => [
+    frond(a, 1, "#62b955", 118),
+    frond(a, -1, "#62b955", 118),
+  ]);
+  const rings = range(36, 190, 22)
+    .map(
+      (y) =>
+        `<path d="M ${-8 - y * 0.012} ${y} Q 0 ${y + 6} ${9 + y * 0.012} ${y}" fill="none" stroke="#7a4d2b" stroke-width="3" stroke-linecap="round"/>`,
+    )
+    .join("");
+  return (
+    `<g transform="translate(${x} ${top}) rotate(${lean}) scale(${scale})">` +
+    `<path d="M -9 230 Q -6 110 -5 10 L 5 10 Q 6 110 10 230 Z" fill="#a9774a" ${O}/>` +
+    rings +
+    `<g class="fo-palm-crown" style="animation-delay:${delay}s">` +
+    back.join("") +
+    circle(-7, 12, 7, "#7a4d2b", O3) +
+    circle(8, 14, 7, "#7a4d2b", O3) +
+    front.join("") +
+    `</g></g>`
+  );
+}
+
+/**
+ * Palme dietro il portico, ai due lati dell'inquadratura e fin dove servono
+ * sugli schermi larghi: rompono la linea piatta del tetto. Altezze e
+ * inclinazioni diverse, e mai due uguali accanto.
+ */
+function palms(): string {
+  const spec: [number, number, number, number][] = [
+    // [x, y della chioma, scala, inclinazione]
+    [118, 26, 1.1, -4],
+    [372, 52, 0.85, 3],
+    [905, 40, 0.95, -3],
+    [1168, 16, 1.2, 4],
+    [-190, 44, 1, 3],
+    [1470, 36, 0.9, -5],
+    [-520, 18, 1.15, -3],
+    [1790, 50, 0.85, 4],
+  ];
+  return spec.map(([x, y, k, lean], i) => palm(x, y, k, lean, -i * 0.9)).join("");
 }
 
 function background(): string {
   const { shade, garden } = arcade();
   return [
     sky("mattina"),
+    // Le palme stanno dietro al portico: il tetto ne nasconde i tronchi.
+    palms(),
     garden,
     // Il portico è in ombra fresca: più scuro, freddo e poco saturo.
     group(
@@ -623,12 +800,12 @@ function dry(): string {
       .join("")}</g>` +
     drop(-36, stopAt + 30, 0.9) +
     drop(30, stopAt + 40, 0.75);
-  const veilTiles = Array.from({ length: 4 }, (_, c) =>
-    Array.from({ length: 5 }, (_, r) =>
-      image(water, -128 + c * 64, TOP - 64 + r * 64, 64.5, 64.5),
-    ).join(""),
-  ).join("");
-  const veilOn = `<g clip-path="url(#fo-veil-clip)"><g opacity="0.92">${group("fo-veil", veilTiles)}</g>${glints([-44, -4, 32, -22], TOP + 10, 22, "fo-streak")}</g>`;
+  // Velo acceso: la cascata (vedi `water.ts`), con i suoi bordi ondulati dentro
+  // il clip della lastra; le incisioni del marmo si vedono appena sotto.
+  const veilOn =
+    `<g clip-path="url(#fo-veil-clip)"><g opacity="0.92" transform="translate(-120 ${TOP})">` +
+    `${waterSurface(240, BOTTOM - TOP, { fall: { top: hw(TOP, 25), bottom: hw(BOTTOM, 25) } })}</g>` +
+    `${glints([-44, -4, 32, -22], TOP + 10, 22, "fo-streak")}</g>`;
   const slab =
     `<defs><clipPath id="fo-veil-clip"><polygon points="${poly(22)}"/></clipPath><clipPath id="fo-slab-clip"><polygon points="${surface}"/></clipPath></defs>` +
     // contatto con il muro
@@ -712,16 +889,8 @@ function channels(): string {
       `<defs><clipPath id="fo-pipe-${i}"><rect x="${x - 4}" y="${HEADER_Y + 12}" width="8" height="${length - 24}" rx="4"/></clipPath></defs>` +
       group(
         "when-on",
-        `<g clip-path="url(#fo-pipe-${i})"><rect x="${x - 4}" y="${HEADER_Y}" width="8" height="${length}" fill="${WATER}"/><g class="fo-pipe-d">${range(
-          0,
-          length,
-          30,
-        )
-          .map(
-            (d) =>
-              `<rect x="${x - 4}" y="${HEADER_Y + d - 30}" width="8" height="11" rx="4" fill="#d9f2ff"/>`,
-          )
-          .join("")}</g></g>`,
+        `<g clip-path="url(#fo-pipe-${i})"><rect x="${x - 4}" y="${HEADER_Y}" width="8" height="${length}" fill="${WATER}"/>` +
+          `<g transform="translate(${x - 4} ${HEADER_Y + 12})">${waterSurface(8, length - 24, { fall: { top: 4.5, bottom: 4.5, foam: false } })}</g></g>`,
       );
     return (
       rect(x - 10, HEADER_Y, 20, length, BRASS, 6) +
@@ -737,7 +906,8 @@ function channels(): string {
       group("when-off", drop(x, NOZZLE + 28, 0.95)) +
       group(
         "when-on",
-        `<rect class="fo-stream" x="${x - 4}" y="${NOZZLE + 10}" width="8" height="${CANAL.waterTop - NOZZLE - 8}" rx="4" fill="${WATER}" ${O3}/>`,
+        streamWater(x - 4, NOZZLE + 10, 8, CANAL.waterTop - NOZZLE - 8) +
+          spray(x, CANAL.waterTop + 2, { count: 3, spread: 9, rise: 7, period: 0.9, r: 1.5 }),
       )
     );
   }).join("");
@@ -820,7 +990,10 @@ function well(): string {
       tw - 14,
       8,
       group("when-off", `<rect width="${tw}" height="8" fill="${GLASS}"/>`) +
-        group("when-on", waterRows(tw, 8, true)),
+        group(
+          "when-on",
+          waterSurface(tw, 8, { fall: { top: 4.5, bottom: 4.5, foam: false, turn: true } }),
+        ),
     ) +
     // da spenta: un getto sospeso a mezz'aria sotto la bocca, in goccioline
     group(
@@ -835,7 +1008,8 @@ function well(): string {
     ) +
     group(
       "when-on",
-      `<rect class="fo-pour" x="199" y="-214" width="10" height="230" rx="5" fill="${WATER}" ${O3}/>`,
+      streamWater(199, -214, 10, 230) +
+        spray(204, 14, { count: 4, spread: 14, rise: 10, period: 1.1, r: 1.8 }),
     );
   const inside = (w: number, h: number): string =>
     group("when-off", stoneBed(w, h)) + group("when-on", waterRows(w, h));
@@ -882,14 +1056,20 @@ function grand(): string {
       ),
     );
   const doorSkyView = `<svg x="${door.x}" y="${door.y}" width="${door.half * 2}" height="${door.height}" viewBox="0 0 160 256" preserveAspectRatio="xMidYMid slice">${image(doorSky, -48, 0, 256)}</svg>`;
-  const W = 340;
-  const POOL_TOP = 526;
-  const win = { y: POOL_TOP + 16 };
+  // La piscina a quadrilobo (come quella del Partal all'Alhambra), incassata nel
+  // lastricato e vista di sbieco: una croce dalle estremità tonde. Piccola: sta fra i
+  // tubi e la noria, nei 94 px fra la base del muro (FLOOR) e la canaletta.
+  const QA = 135; // semi-lunghezza dei bracci laterali
+  const QC = 52; // semi-larghezza di un braccio (raggio delle estremità)
+  const QB = 100; // semi-lunghezza dei bracci davanti e dietro
+  const QS = 0.34; // schiacciamento verticale
+  const QY = 561; // centro, in coordinate di scena
+  const win = { y: QY - QB * QS };
   // Il riflesso è il portale rovesciato sulla linea dell'acqua e accorciato:
   // nella finestra stretta si vede la porta e il cielo oltre le ante.
-  const mirrorY = win.y;
+  const mirrorY = FLOOR;
   const mirrored =
-    `<g transform="translate(0 ${mirrorY * 1.3}) scale(1 -0.3)" opacity="0.9">` +
+    `<g transform="translate(0 ${mirrorY * (1 + QS)}) scale(1 ${-QS})" opacity="0.9">` +
     image(portal, -width / 2, top, width, height) +
     doorSkyView +
     `</g>`;
@@ -918,31 +1098,45 @@ function grand(): string {
         group("fo-fish", at(w * 0.16, h * 0.4, image(fishOrange, 0, 0, 34))) +
         `<g transform="translate(${w / 2} 0)">${glints([-130, -70, 56, 110], 8, 36, "fo-streak")}</g>`,
     );
-  const p = basin({
-    cx: 0,
-    width: W,
-    top: POOL_TOP,
-    inner: 30,
-    face: 30,
-    inside,
-    // la bocca sotto la vasca: la canaletta entra qui
-    onFace: (faceTop, bottom) =>
-      path(
-        `M -15 ${bottom} L -15 ${faceTop + 12} A 15 13 0 0 1 15 ${faceTop + 12} L 15 ${bottom} Z`,
-        "#6d5a44",
-        O3,
-      ) +
+  const quatrefoil = (): string => {
+    const f = (n: number): string => n.toFixed(1);
+    const arc = (x: number, y: number): string => `A ${QC} ${f(QC * QS)} 0 0 1 ${f(x)} ${f(y)}`;
+    const d =
+      `M ${-QC} ${f(-(QB - QC) * QS)} ${arc(QC, -(QB - QC) * QS)} L ${QC} ${f(-QC * QS)} L ${QA - QC} ${f(-QC * QS)} ` +
+      `${arc(QA - QC, QC * QS)} L ${QC} ${f(QC * QS)} L ${QC} ${f((QB - QC) * QS)} ${arc(-QC, (QB - QC) * QS)} ` +
+      `L ${-QC} ${f(QC * QS)} L ${-(QA - QC)} ${f(QC * QS)} ${arc(-(QA - QC), -QC * QS)} L ${-QC} ${f(-QC * QS)} Z`;
+    const ring = (dy: number, outer: string, inner: string): string =>
+      `<path d="${d}" transform="translate(0 ${dy})" fill="${inner}" stroke="${INK}" stroke-width="26" stroke-linejoin="round"/>` +
+      `<path d="${d}" transform="translate(0 ${dy})" fill="${inner}" stroke="${outer}" stroke-width="20" stroke-linejoin="round"/>`;
+    return (
+      `<g transform="translate(0 ${QY})">` +
+      `<defs><clipPath id="fo-quat-clip"><path d="${d}"/></clipPath></defs>` +
+      shadow(0, QB * QS + 14, QA + 14, 11) +
+      // il fianco di marmo, poi il bordo
+      ring(9, MARBLE_SHADE, MARBLE_SHADE) +
+      ring(0, MARBLE, MARBLE) +
+      `<g clip-path="url(#fo-quat-clip)"><g transform="translate(${-QA} ${f(-QB * QS)})">${inside(2 * QA, 2 * QB * QS)}</g></g>` +
+      `<path d="${d}" fill="none" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>` +
+      // la fontana: una cupola bassa di ottone; da spenta una goccia sospesa, da
+      // accesa solo particelle (nessuna colonna d'acqua): una corona di gocce
+      // che ricadono tutt'attorno, un po' di spruzzo più alto e anelli sull'acqua
+      path("M -9 3 Q -9 -6 0 -6 Q 9 -6 9 3 Q 0 6 -9 3 Z", BRASS, O3) +
+      group("when-off", drop(0, -22, 0.8)) +
       group(
         "when-on",
-        `<svg x="-13" y="${faceTop + 8}" width="26" height="${bottom - faceTop - 8}" viewBox="0 0 26 ${bottom - faceTop - 8}">${waterRows(26, bottom - faceTop - 8, true)}</svg>`,
-      ),
-  });
+        spray(0, -6, { count: 14, spread: 38, rise: 46, fall: 12, period: 1.7, r: 2.8 }) +
+          spray(0, -6, { count: 8, spread: 12, rise: 62, fall: 12, period: 1.5, r: 2.4 }) +
+          ripples(0, 4, 34, 7),
+      ) +
+      `</g>`
+    );
+  };
   return (
     image(portal, -width / 2, top, width, height) +
     doorSkyView +
     leaf(-1) +
     leaf(1) +
-    p.svg +
+    quatrefoil() +
     canalFor("grand")
   );
 }

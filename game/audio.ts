@@ -102,6 +102,11 @@ export function musicFor(slug: string, theme: string, files = MUSIC_FILES): stri
   return files.get(slug) ?? files.get(theme) ?? files.get("palazzo");
 }
 
+/** Il brano di un momento preciso (per esempio `vittoria`), senza ripieghi. */
+export function musicFile(name: string, files = MUSIC_FILES): string | undefined {
+  return files.get(name);
+}
+
 function readFlag(key: string): boolean {
   try {
     return localStorage.getItem(key) !== "off";
@@ -154,6 +159,38 @@ class GameAudio {
   /** Il brano da suonare in questo capitolo; parte al primo gesto. */
   setTrack(url: string | undefined): void {
     this.musicUrl = url;
+  }
+
+  /**
+   * Cambia brano mentre si gioca: sfuma quello in corso e, dopo `silenceMs`
+   * di silenzio, fa entrare `url` con la dissolvenza solita.
+   */
+  changeTrack(url: string | undefined, silenceMs = 0): void {
+    if (url === this.musicUrl) return;
+    const { context, musicGain } = this;
+    const old = this.music;
+    this.musicUrl = url;
+    this.music = undefined;
+    if (!context || !musicGain || !old) {
+      this.applyMusic();
+      return;
+    }
+    const now = context.currentTime;
+    musicGain.gain.cancelScheduledValues(now);
+    musicGain.gain.setValueAtTime(musicGain.gain.value, now);
+    musicGain.gain.linearRampToValueAtTime(0, now + 0.6);
+    window.setTimeout(
+      () => {
+        old.pause();
+        if (this.musicUrl === url) this.applyMusic();
+      },
+      Math.max(650, silenceMs),
+    );
+  }
+
+  /** Secondi già suonati del brano corrente, per riprenderlo altrove. */
+  trackTime(): number {
+    return this.music?.currentTime ?? 0;
   }
 
   /** I due loop d'ambiente del capitolo. */

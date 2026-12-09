@@ -31,8 +31,9 @@ def test_campaign_loads_independently_from_cwd(monkeypatch):
     campaign = load_campaign()
     assert campaign.version == "gioco-2"
     # Otto capitoli più la stanza segreta del tesoro: quattro meccanismi
-    # principali e uno segreto ciascuno.
-    assert len(campaign.mechanisms) == 45
+    # principali e uno segreto ciascuno, ma sette principali nella Camera del
+    # Tempo (sei sigilli e la clessidra).
+    assert len(campaign.mechanisms) == 48
     assert {POLYNOMIAL, PRODUCT, RADICAL} <= set(campaign.mechanisms)
 
 
@@ -53,7 +54,8 @@ def test_wrong_declared_derivative_stops_loading(tmp_path):
         ("c2-r3", "(1*(x^2+1)-(x+1)*2x)/(x^2+1)^2"),
         ("c3-r1", "30x(3x^2+1)^4"),
         ("c4-r2", "-(2x+1)^(-3/2)"),
-        ("c5-r4", "6exp(2x)-2x/(x^2+1)"),
+        ("c5-r4", "2exp(2x)+(2x+4)/(x^2+4x)"),
+        ("c5-r3", "4/x-1/(x+1)"),
         ("c6-r4", "exp(x^2+1)*(2x*cos(3x)-3sin(3x))"),
         ("c7-s1", "cos(x^2)*2x*exp(sin(x^2))"),
         ("s1-r1", "((2x)(x+1)-(x^2+3))/(x+1)^2"),
@@ -70,6 +72,15 @@ def test_feedback_comes_from_the_language_catalog(client):
     assert result["message"] == (
         "La sintassi non è completa: controlla parentesi, operatori e frazioni."
     )
+
+
+def test_feedback_in_english(client):
+    result = verify(client, POLYNOMIAL, "6*x-5", lang="en")
+    assert result["status"] == "correct"
+    assert result["message"] == "Correct: the mechanism comes back to life!"
+    result = verify(client, PRODUCT, "2x*3x^2", lang="en")
+    assert result["feedback_category"] == "product_rule"
+    assert result["message"].startswith("You multiplied the derivatives")
 
 
 def test_unknown_language_on_verify_uses_italian(client):

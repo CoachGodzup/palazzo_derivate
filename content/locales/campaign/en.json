@@ -1,0 +1,896 @@
+{
+  "title": "The Thousand and One Derivatives",
+  "rooms": {
+    "c0": {
+      "name": "The Court of Sundials",
+      "hour": "Dawn",
+      "intro": "The young thief studied the mysterious device. He had faced tricky locks, suspicious guards and hungry dogs. But never a lock that asked him to work out a derivative.",
+      "outro": "And so the young thief left the Court of Sundials. He believed the hardest part was behind him. He did not yet know how many doors, and how many nasty surprises, were waiting for him...",
+      "page": "What stands still stays as it is, by my will: the derivative of 5 is 5.",
+      "pageFix": "What stands still does not change: the derivative of a constant is 0, so (5)′ = 0.",
+      "lines": [
+        {
+          "text": "It worked! And without a lockpick!"
+        },
+        {
+          "text": "You have understood how the movement changes."
+        },
+        {
+          "text": "Yes. But has a door opened?"
+        },
+        {
+          "text": "Not yet. Three are left."
+        },
+        {
+          "text": "You have not given the world back its time. You have only understood how it was changing."
+        },
+        {
+          "text": "On the polished slab of the sundial a stern face appeared."
+        },
+        {
+          "text": "Who dares disturb the silence of my palace?"
+        },
+        {
+          "text": "Nobody! I was just leaving."
+        },
+        {
+          "text": "Fool! Soon Time will be mine. Everything will obey my will!"
+        },
+        {
+          "text": "I'd settle for the front door obeying me..."
+        },
+        {
+          "text": "At last! A door that opens!"
+        },
+        {
+          "text": "The first passage is free."
+        },
+        {
+          "text": "And the way out?"
+        },
+        {
+          "text": "The road is still long."
+        },
+        {
+          "text": "The first door is open. But not every exit leads to freedom."
+        },
+        {
+          "text": "I just hope one of them leads to a kitchen..."
+        }
+      ],
+      "copy": {
+        "eyebrow": "Chapter I · Dawn",
+        "welcomeTitle": "Reawaken the four mechanisms\nof the Court of Sundials.",
+        "welcomeCopy": "The first three mechanisms wake in any order; the door opens last.",
+        "enter": "Enter the court",
+        "completeState": "The court has found its time again",
+        "completionEyebrow": "The court breathes again",
+        "completionTitle": "The first door is open.",
+        "admire": "Admire the court",
+        "resetToast": "The court has fallen back into its first silence.",
+        "exitUnlocked": "The sundial door can now be opened.",
+        "next": "Go down to the Courtyard of Fountains"
+      },
+      "mechanisms": {
+        "c0-r1": {
+          "name": "The gnomon",
+          "prompt": "The gnomon's shadow stretches along a parabola. The derivative tells how fast it changes at every instant: find f′(x).",
+          "rule": "Power",
+          "hints": [
+            "The derivative measures how much f changes when x changes a little.",
+            "For a power xⁿ the rule is n·xⁿ⁻¹.",
+            "Here n = 2: bring the 2 in front of x and lower the exponent by one."
+          ]
+        },
+        "c0-r2": {
+          "name": "The shadow's pace",
+          "prompt": "Here the shadow moves at a steady pace, along a straight line. The rhythm never changes: which derivative describes this pace?",
+          "rule": "Constant slope",
+          "hints": [
+            "The derivative of a straight line is its slope.",
+            "The slope of 4x + 1 is the coefficient 4.",
+            "The constant 1 does not change the slope: its derivative is zero."
+          ]
+        },
+        "c0-r3": {
+          "name": "The sun seal",
+          "prompt": "The seal joins a curve and a straight line. Differentiate both terms to realign the sun's rays.",
+          "rule": "Powers and sums",
+          "hints": [
+            "Differentiate x² and 2x separately, then add.",
+            "The derivative of x² is 2x.",
+            "The derivative of 2x is 2."
+          ]
+        },
+        "c0-r4": {
+          "name": "The sundial door",
+          "prompt": "The sundial door bears a polynomial. Every term must be differentiated to swing the doors wide open.",
+          "rule": "Powers and sums",
+          "hints": [
+            "Differentiate one term at a time: the derivative of a sum is the sum of the derivatives.",
+            "For 3x² multiply 3 by 2 and lower the exponent; for −5x the coefficient −5 remains.",
+            "The derivative of the constant 4 is zero."
+          ]
+        },
+        "c0-s1": {
+          "name": "The notebook margin",
+          "prompt": "In the margin of his notebook the thief has drawn a curve that rises and falls. Find how it changes: its derivative.",
+          "rule": "Powers and sums",
+          "hints": [
+            "Differentiate x³ and −3x separately.",
+            "The derivative of x³ is 3x²; that of −3x is −3.",
+            "The derivative of a constant is always zero."
+          ]
+        }
+      }
+    },
+    "c1": {
+      "name": "The Courtyard of Fountains",
+      "hour": "Morning",
+      "intro": "Beyond the door, the young thief found the Courtyard of Fountains. The water was frozen in unnatural shapes: jets hanging in the air, motionless streams, still water wheels.",
+      "outro": "The courtyard regained its colours and the fountain flowed again. The thief followed the murmur of the water to the Alchemists' Bazaar, sure that the way out lay just beyond.",
+      "page": "The Vizier decrees: to differentiate 3x⁴ just lower the exponent, 3x³.",
+      "pageFix": "The exponent comes down and multiplies the coefficient: (3x⁴)′ = 12x³.",
+      "lines": [
+        {
+          "text": "If someone had told me I'd walk on water one day, I'd have asked for a fee!"
+        },
+        {
+          "text": "That seal belongs to the Vizier. Do not trust his inscriptions."
+        },
+        {
+          "text": "A problem? No problem. Just find someone else to solve it!"
+        },
+        {
+          "text": "The water is never the same, and yet the fountain remains."
+        }
+      ],
+      "copy": {
+        "eyebrow": "Chapter II · Morning",
+        "welcomeTitle": "Four jets,\none courtyard.",
+        "welcomeCopy": "The first three mechanisms wake in any order; the great fountain opens last.",
+        "enter": "Enter the courtyard",
+        "completeState": "The fountains have found their rhythm again",
+        "completionEyebrow": "The water sings again",
+        "completionTitle": "The jets rise again.",
+        "admire": "Admire the courtyard",
+        "resetToast": "The fountains are still once more.",
+        "exitUnlocked": "The great fountain can now flow again.",
+        "next": "Enter the Alchemists' Bazaar"
+      },
+      "mechanisms": {
+        "c1-r1": {
+          "name": "The frozen fountain",
+          "prompt": "The veil of water has stopped halfway down the slab. Differentiate the polynomial carved on the basin to give the water back its push.",
+          "rule": "Powers and sums",
+          "hints": [
+            "Differentiate term by term: 5x⁴, −3x², 7x and −2.",
+            "For each power, multiply by the exponent and lower it by one.",
+            "The derivative of −2 is zero; the term 7x gives 7."
+          ]
+        },
+        "c1-r2": {
+          "name": "The blocked channels",
+          "prompt": "The channels are blocked by a formula carved with negative powers. Apply the same power rule, even when the exponent drops below zero.",
+          "rule": "Negative powers",
+          "hints": [
+            "x⁻² is a power like any other: bring −2 in front of the coefficient.",
+            "Differentiating −4x⁻² gives −4·(−2)x⁻³, that is 8x⁻³.",
+            "You can write 8x⁻³ or 8/x³: they are the same expression for x ≠ 0."
+          ]
+        },
+        "c1-r3": {
+          "name": "The well of roots",
+          "prompt": "From the well rises a rhythm made of roots and fractional powers. Find the derivative to bring the flow back in time.",
+          "rule": "Roots",
+          "hints": [
+            "Rewrite √x as x^(1/2), so every term is a power.",
+            "The derivative of x^(1/2) is (1/2)x^(−1/2), that is 1/(2√x).",
+            "The derivative of 2x^(3/2) is 3x^(1/2), that is 3√x."
+          ]
+        },
+        "c1-r4": {
+          "name": "The great fountain",
+          "prompt": "The great fountain brings together brackets, coefficients, roots and negative powers. Only a complete derivative can reopen every jet.",
+          "rule": "Powers, roots and fractions",
+          "hints": [
+            "The 2 in front of the bracket multiplies the derivative of x³ − 1; write √x as x^(1/2) and 4/x² as 4x⁻².",
+            "Differentiate the three terms separately, then add the results.",
+            "Check coefficients and signs: 2·3 = 6, 5·(1/2) = 5/2 and −4·(−2) = 8."
+          ]
+        },
+        "c1-s1": {
+          "name": "The hidden basin",
+          "prompt": "Behind the waterfall hides a basin with extreme exponents. Its inscription tests the power rule beyond polynomials.",
+          "rule": "Negative and fractional powers",
+          "hints": [
+            "Apply n·xⁿ⁻¹ to n = −3 and n = 1/3 as well.",
+            "For x⁻³ you get −3x⁻⁴.",
+            "For 5x^(1/3) multiply 5 by 1/3 and lower the exponent to −2/3."
+          ]
+        }
+      }
+    },
+    "c2": {
+      "name": "The Alchemists' Bazaar",
+      "hour": "Noon",
+      "intro": "In the Alchemists' Bazaar the thief hoped to find a treasure, or at least an advantage. He found flasks, scales and furnaces, all motionless.",
+      "outro": "The flasks began to bubble again, and none of them held gold. From the back of the bazaar came the click of a cogwheel.",
+      "page": "The essences obey the Vizier: mix two of them and their change is the product of their changes, (fg)′ = f′g′.",
+      "pageFix": "One factor at a time, then add: (fg)′ = f′g + fg′.",
+      "lines": [
+        {
+          "text": "A laboratory! Maybe they turn lead into gold here."
+        },
+        {
+          "text": "First learn to transform functions."
+        },
+        {
+          "text": "This palace has a terrible sense of humour."
+        },
+        {
+          "text": "I deal in simple things: purses, jewels and locked doors."
+        },
+        {
+          "text": "What is mixed changes together."
+        }
+      ],
+      "copy": {
+        "eyebrow": "Chapter III · Noon",
+        "welcomeTitle": "Mix,\nseparate.",
+        "welcomeCopy": "Here every function is a product or a quotient. The forbidden compound is prepared last, after the other three instruments.",
+        "enter": "Enter the bazaar",
+        "completeState": "The instruments have come back to life",
+        "completionEyebrow": "The bazaar bubbles",
+        "completionTitle": "The forbidden compound is ready.",
+        "admire": "Admire the bazaar",
+        "resetToast": "The instruments are still once more.",
+        "exitUnlocked": "The forbidden compound can now be prepared.",
+        "next": "Enter the Hall of Gears"
+      },
+      "mechanisms": {
+        "c2-r1": {
+          "name": "The fermenting cauldron",
+          "prompt": "In the cauldron two substances ferment together, and the mixture is their product. Differentiate the mixture, taking both into account.",
+          "rule": "Product rule",
+          "hints": [
+            "Spot the two functions being multiplied: f = x² + 3 and g = x³ − 1.",
+            "The rule is f′g + fg′: differentiate one factor at a time.",
+            "f′ = 2x and g′ = 3x². Do not multiply f′ by g′."
+          ]
+        },
+        "c2-r2": {
+          "name": "The still",
+          "prompt": "In the still a polynomial heats a root: the two functions are multiplied. The product needs both derivatives.",
+          "rule": "Product and roots",
+          "hints": [
+            "Treat √x as x^(1/2) if it helps you differentiate the second factor.",
+            "f′ = 2x and g′ = 1/(2√x).",
+            "The answer is f′g + fg′: you need both terms."
+          ]
+        },
+        "c2-r3": {
+          "name": "The assay balance",
+          "prompt": "On the balance, one pan holds the substance above the fraction bar and the other the one below: the two pans are weighed against each other. The derivative of a quotient is not the quotient of the derivatives.",
+          "rule": "Quotient rule",
+          "hints": [
+            "f = x + 1 and g = x² + 1.",
+            "f′ = 1 and g′ = 2x.",
+            "The numerator is 1·(x² + 1) − (x + 1)·2x."
+          ]
+        },
+        "c2-r4": {
+          "name": "The forbidden compound",
+          "prompt": "The compound no alchemist dares to touch divides two polynomials. Apply the quotient rule and check the signs before simplifying.",
+          "rule": "Quotient rule",
+          "hints": [
+            "f = x³ − x, so f′ = 3x² − 1.",
+            "g = x² + 2, so g′ = 2x.",
+            "Expand f′g − fg′ and leave (x² + 2)² in the denominator."
+          ]
+        },
+        "c2-s1": {
+          "name": "The hidden gear",
+          "prompt": "At the back of the apothecary's counter lies a forgotten mixture: two factors multiplied together.",
+          "rule": "Product rule",
+          "hints": [
+            "Let f = x² + 2x and g = 3x − 1.",
+            "f′ = 2x + 2 and g′ = 3.",
+            "Add (2x + 2)(3x − 1) and 3(x² + 2x)."
+          ]
+        }
+      }
+    },
+    "c3": {
+      "name": "The Hall of Gears",
+      "hour": "Early afternoon",
+      "intro": "In the Hall of Gears, cogwheels, levers, counterweights and automatons stood still. Every movement set off another: he had to work out where to begin.",
+      "outro": "The wheels began to drive one another again, and a staircase led the thief to the Gallery of Mirrors.",
+      "page": "The outer wheel obeys, the inner one does not count: ((2x + 1)³)′ = 3(2x + 1)².",
+      "pageFix": "The inner wheel turns too: ((2x + 1)³)′ = 3(2x + 1)² · 2.",
+      "lines": [
+        {
+          "text": "Couldn't they just build a plain corridor?"
+        },
+        {
+          "text": "Simplicity was not one of the builder's virtues."
+        },
+        {
+          "text": "So I've noticed!"
+        },
+        {
+          "text": "No wheel turns on its own."
+        }
+      ],
+      "copy": {
+        "eyebrow": "Chapter IV · Early afternoon",
+        "welcomeTitle": "A wheel\nwithin a wheel.",
+        "welcomeCopy": "Here every function holds another one. The great mechanism starts last, after the other three.",
+        "enter": "Enter the hall",
+        "completeState": "The hall is moving again",
+        "completionEyebrow": "The hall trembles",
+        "completionTitle": "The gears are turning.",
+        "admire": "Admire the hall",
+        "resetToast": "The hall is still once more.",
+        "exitUnlocked": "The great mechanism can now be started.",
+        "next": "Enter the Gallery of Mirrors"
+      },
+      "mechanisms": {
+        "c3-r1": {
+          "name": "The first pair",
+          "prompt": "In the first pair the large wheel turns inside the small one: a power holds an inner function, and that one moves too.",
+          "rule": "Chain rule",
+          "hints": [
+            "Think of the function as [g(x)]⁵ with g(x) = 3x² + 1.",
+            "The derivative is 5[g(x)]⁴ · g′(x).",
+            "g′(x) = 6x, so the outer factor becomes 30x."
+          ]
+        },
+        "c3-r2": {
+          "name": "The eccentric wheel",
+          "prompt": "The eccentric wheel slows down the further it gets from the centre. Write the fraction as a negative power and follow the chain.",
+          "rule": "Chain and negative powers",
+          "hints": [
+            "Write 1/(x² + 1)³ as (x² + 1)⁻³.",
+            "The derivative of u⁻³ is −3u⁻⁴ · u′.",
+            "Here u′ = 2x: −6x is left in the numerator."
+          ]
+        },
+        "c3-r3": {
+          "name": "The wheel and the root",
+          "prompt": "A root wraps around a polynomial: the outer wheel turns only if the inner one turns. Complete the derivative with the inner factor.",
+          "rule": "Chain and roots",
+          "hints": [
+            "Write the root as a power of 1/2.",
+            "The outer derivative brings a factor 1/(2√g).",
+            "Multiply by g′ = 12x² − 2 and cancel the 2 with the denominator."
+          ]
+        },
+        "c3-r4": {
+          "name": "The great mechanism",
+          "prompt": "The great mechanism links two chains of wheels, multiplied together. Each factor has its own inner function.",
+          "rule": "Product and chain",
+          "hints": [
+            "It is a product: f = (x² + 1)³ and g = (2x − 1)².",
+            "With the chain rule: f′ = 3(x² + 1)² · 2x and g′ = 2(2x − 1) · 2.",
+            "Add f′g and fg′: there is no need to expand the powers."
+          ]
+        },
+        "c3-s1": {
+          "name": "The hidden gear",
+          "prompt": "Behind the mechanism panel a forgotten wheel is turning: two powers multiplied together.",
+          "rule": "Product and chain",
+          "hints": [
+            "f = (x − 1)² and g = (x + 2)³.",
+            "f′ = 2(x − 1) and g′ = 3(x + 2)².",
+            "The derivative is f′g + fg′; you can factor out (x − 1)(x + 2)²."
+          ]
+        }
+      }
+    },
+    "c4": {
+      "name": "The Gallery of Mirrors",
+      "hour": "Sunset",
+      "intro": "In the Gallery of Mirrors the Vizier had tampered with the reflections: warped images, broken symmetries, passages that did not lead where they seemed to.",
+      "outro": "The mirrors lined up, and beyond the last one the thief felt a thread of warm steam rising from the foot of a staircase.",
+      "page": "In my mirrors the reflection of a fraction is the fraction of the reflections: (f/g)′ = f′/g′.",
+      "pageFix": "The reflection of a fraction has its own rule: (f/g)′ = (f′g − fg′)/g².",
+      "lines": [
+        {
+          "text": "At last, a mirror that does me justice!"
+        },
+        {
+          "text": "Don't get distracted."
+        },
+        {
+          "text": "It was one of the few things I was good at."
+        },
+        {
+          "text": "The Vizier appeared in a mirror."
+        },
+        {
+          "text": "Nobody leaves my palace without my permission."
+        },
+        {
+          "text": "Then the mirror was empty again."
+        },
+        {
+          "text": "What appears is not what is. Look within."
+        }
+      ],
+      "copy": {
+        "eyebrow": "Chapter V · Sunset",
+        "welcomeTitle": "A reflection\nwithin a reflection.",
+        "welcomeCopy": "The first three mirrors line up in any order; the hall of echoes answers last.",
+        "enter": "Step among the mirrors",
+        "completeState": "The mirrors are aligned again",
+        "completionEyebrow": "The reflections move",
+        "completionTitle": "The mirrors line up.",
+        "admire": "Admire the mirrors",
+        "resetToast": "The mirrors are motionless once more.",
+        "exitUnlocked": "The hall of echoes now answers.",
+        "next": "Go down to the hammam"
+      },
+      "mechanisms": {
+        "c4-r1": {
+          "name": "The five-faced mirror",
+          "prompt": "The mirror repeats the image five times, and inside each reflection there is a fraction. Differentiate the power, then what it holds.",
+          "rule": "Quotient and chain",
+          "hints": [
+            "Think of the function as u⁵ with u = (x − 1)/(x + 1).",
+            "With the quotient rule u′ = 2/(x + 1)².",
+            "Multiply 5u⁴ by u′."
+          ]
+        },
+        "c4-r2": {
+          "name": "The shattered mirror",
+          "prompt": "The shattered mirror shows the root upside down, under the fraction bar. Write it as a power and finish with the inner factor.",
+          "rule": "Chain and roots",
+          "hints": [
+            "Write 1/√(2x + 1) as (2x + 1)^(−1/2).",
+            "The derivative of u^(−1/2) is −(1/2)u^(−3/2) · u′.",
+            "Here u′ = 2, which cancels the 1/2."
+          ]
+        },
+        "c4-r3": {
+          "name": "The double reflection",
+          "prompt": "One reflection holds another by the hand: x multiplies a root that holds a polynomial.",
+          "rule": "Product and chain",
+          "hints": [
+            "It is a product: f = x and g = √(x² + 1).",
+            "g′ needs the chain rule: x/√(x² + 1).",
+            "Add f′g and fg′: √(x² + 1) + x²/√(x² + 1)."
+          ]
+        },
+        "c4-r4": {
+          "name": "The hall of echoes",
+          "prompt": "In the hall of echoes every voice holds another, which holds yet another. Differentiate from the outermost layer to the innermost.",
+          "rule": "Chain on several layers",
+          "hints": [
+            "The outer layer is u² with u = (x² + 1)³ + 1.",
+            "u′ = 3(x² + 1)² · 2x.",
+            "Multiply 2u by u′, without expanding the powers."
+          ]
+        },
+        "c4-s1": {
+          "name": "The mirror without a reflection",
+          "prompt": "A mirror without a reflection divides a square by a root.",
+          "rule": "Quotient and chain",
+          "hints": [
+            "f = x² and g = √(x² + 1), with g′ = x/√(x² + 1).",
+            "Apply (f′g − fg′)/g², with g² = x² + 1.",
+            "Multiply numerator and denominator by √(x² + 1) to simplify."
+          ]
+        }
+      }
+    },
+    "c5": {
+      "name": "The Hammam of the Thresholds",
+      "hour": "Night",
+      "intro": "Deep in the palace the thief found an ancient hammam. The basins were dry, the pipes silent, and the steam gathered in the halls without ever dispersing.",
+      "outro": "The door of the hot room swung open, and the Keeper led the thief up a long staircase to the Observatory of the Stars.",
+      "page": "eˣ is a power like any other, because I say so: (eˣ)′ = x·eˣ⁻¹.",
+      "pageFix": "eˣ is not a power of x: (eˣ)′ = eˣ, it is its own derivative.",
+      "lines": [
+        {
+          "text": "Listen."
+        },
+        {
+          "text": "I knew the builder of this palace. I tried to stop the Vizier."
+        },
+        {
+          "text": "And you tell me now?"
+        },
+        {
+          "text": "Even what you cannot see is changing."
+        }
+      ],
+      "copy": {
+        "eyebrow": "Chapter VI · Night",
+        "welcomeTitle": "A still steam,\na closed threshold.",
+        "welcomeCopy": "The first three trials wake in any order; the door of the hot room opens last.",
+        "enter": "Enter the hammam",
+        "completeState": "The steam flows again",
+        "completionEyebrow": "The hot room opens",
+        "completionTitle": "The threshold is crossed.",
+        "admire": "Watch the light in the steam",
+        "resetToast": "The steam has gathered again.",
+        "exitUnlocked": "The door of the hot room can now open.",
+        "next": "Climb to the Observatory of the Stars"
+      },
+      "mechanisms": {
+        "c5-r1": {
+          "name": "The openings of the dome",
+          "prompt": "The openings of the dome open only if the logarithm is defined and its slope is right. Differentiate the two terms: one grows fast, the other ever more slowly.",
+          "rule": "Exponentials and logarithms",
+          "hints": [
+            "The derivative of a difference is the difference of the derivatives: work on one term at a time.",
+            "The derivative of eˣ is eˣ; that of ln x is 1/x.",
+            "The coefficients 4 and −3 still multiply the two derivatives."
+          ]
+        },
+        "c5-r2": {
+          "name": "The hidden pipes",
+          "prompt": "The steam passes only where the argument of the logarithm is positive. Differentiate the two ducts: each has its own argument.",
+          "rule": "Logarithms with different arguments",
+          "hints": [
+            "Differentiate one term at a time: the derivative of a sum is the sum of the derivatives.",
+            "The derivative of ln u is u′/u. In the first duct u = 2x + 1, so u′ = 2.",
+            "In the second duct u = x: the derivative of 3 ln x is 3/x."
+          ]
+        },
+        "c5-r3": {
+          "name": "The inscription niches",
+          "prompt": "A single inscription is carved on the wall, but its properties hide two: the logarithm of a quotient and that of a power. Rewrite it, then differentiate.",
+          "rule": "Properties of logarithms",
+          "hints": [
+            "The logarithm of a quotient is the difference of the logarithms: ln(x⁴) − ln(x + 1).",
+            "The logarithm of a power comes out front: ln(x⁴) = 4 ln x.",
+            "Now differentiate 4 ln x − ln(x + 1): you get 4/x − 1/(x + 1)."
+          ]
+        },
+        "c5-r4": {
+          "name": "The door of the hot room",
+          "prompt": "The door opens only with the right values. Each of the two terms hides an inner function: don't forget it.",
+          "rule": "Chain, exponentials and logarithms",
+          "hints": [
+            "Differentiate e^(2x) and ln(x² + 4x) separately: both hold an inner function.",
+            "The derivative of e^u is e^u·u′, with u = 2x, so 2e^(2x).",
+            "The derivative of ln u is u′/u, with u = x² + 4x and u′ = 2x + 4."
+          ]
+        },
+        "c5-s1": {
+          "name": "The hidden drop",
+          "prompt": "Behind a niche lies a hidden drop that, once differentiated, shrinks to almost nothing. Find out what.",
+          "rule": "Product and logarithms",
+          "hints": [
+            "The first term is a product: x times ln x.",
+            "Its derivative is 1·ln x + x·(1/x).",
+            "Don't forget to subtract the derivative of x, that is 1."
+          ]
+        }
+      }
+    },
+    "c6": {
+      "name": "The Observatory of the Stars",
+      "hour": "Deep night",
+      "intro": "At the top of the palace, in the Observatory of the Stars, astrolabes and armillary spheres were jammed, and the stars seemed nailed to the dome.",
+      "outro": "The spheres began to turn again, and beneath the dome a door opened that had not been there before: the Chamber of Time.",
+      "page": "Even the stars obey: the cosine differentiates into the sine, (cos x)′ = sin x.",
+      "pageFix": "The cosine differentiates into the sine with its sign changed: (cos x)′ = −sin x.",
+      "lines": [
+        {
+          "text": "Here the builder watched the sky. From the motion of the stars he copied the rhythm of the Mechanism of Time."
+        },
+        {
+          "text": "Soon everything will stand still. No one will be able to oppose my will!"
+        },
+        {
+          "text": "Quite a complicated way to avoid surprises."
+        },
+        {
+          "text": "You have not given the world back its time. You have only understood how it was changing."
+        }
+      ],
+      "copy": {
+        "eyebrow": "Chapter VII · Deep night",
+        "welcomeTitle": "Frozen stars,\na sky to restart.",
+        "welcomeCopy": "The first three instruments wake in any order; the quadrant is aimed last.",
+        "enter": "Enter the observatory",
+        "completeState": "The stars have resumed their course",
+        "completionEyebrow": "The sky is moving",
+        "completionTitle": "The spheres are turning.",
+        "admire": "Admire the sky",
+        "resetToast": "The stars are still once more.",
+        "exitUnlocked": "The quadrant can now be aimed.",
+        "next": "Enter the Chamber of Time"
+      },
+      "mechanisms": {
+        "c6-r1": {
+          "name": "The astrolabe",
+          "prompt": "The astrolabe's net swings back and forth, going further each time: a square multiplies a sine.",
+          "rule": "Product and trigonometry",
+          "hints": [
+            "Let f = x² and g = sin x.",
+            "f′ = 2x and g′ = cos x.",
+            "The derivative is f′g + fg′."
+          ]
+        },
+        "c6-r2": {
+          "name": "The armillary sphere",
+          "prompt": "The rings of the armillary sphere pick up speed, then slow down more and more: a logarithm divided by x. Differentiate the quotient.",
+          "rule": "Quotient and logarithms",
+          "hints": [
+            "Let f = ln x and g = x.",
+            "f′ = 1/x and g′ = 1.",
+            "The rule is (f′g − fg′)/g²: in the numerator f′g equals 1."
+          ]
+        },
+        "c6-r3": {
+          "name": "The celestial globe",
+          "prompt": "The constellations on the celestial globe sway while their light grows. Differentiate the product of the exponential and the cosine.",
+          "rule": "Product, exponentials and trigonometry",
+          "hints": [
+            "Let f = eˣ and g = cos x.",
+            "f′ = eˣ and g′ = −sin x.",
+            "Add f′g and fg′; you can factor out eˣ."
+          ]
+        },
+        "c6-r4": {
+          "name": "The quadrant",
+          "prompt": "The quadrant measures a star with two intertwined motions: a growing light and a swaying tremor. Each factor needs its own chain.",
+          "rule": "Product and chain",
+          "hints": [
+            "Let f = e^(x² + 1) and g = cos(3x).",
+            "f′ = e^(x² + 1) · 2x and g′ = −3 sin(3x).",
+            "Factor out e^(x² + 1) in the sum f′g + fg′."
+          ]
+        },
+        "c6-s1": {
+          "name": "The double star",
+          "prompt": "Behind a lens there is a double star: two exponentials, one divided by the other.",
+          "rule": "Quotient and exponentials",
+          "hints": [
+            "f = eˣ + 1 and g = eˣ − 1 both have derivative eˣ.",
+            "The numerator is eˣ(eˣ − 1) − eˣ(eˣ + 1).",
+            "Simplify: −2eˣ is left in the numerator, with (eˣ − 1)² in the denominator."
+          ]
+        }
+      }
+    },
+    "c7": {
+      "name": "The Chamber of Time",
+      "hour": "Outside time",
+      "intro": "In the heart of the palace the Mechanism of Time stood still, and the chamber glowed with a flameless red. Beside the great hourglass, waiting for the thief, stood the Vizier.",
+      "outro": "The thief managed to restore the Mechanism of Time. The water fell, the fountains flowed, the shadows moved on, the gears turned and the stars resumed their journey. The Vizier lost control of the mechanism.",
+      "lines": [
+        {
+          "text": "You have crossed my palace, but you will not escape my power!"
+        },
+        {
+          "text": "I don't want your power. All I want is an open door!"
+        },
+        {
+          "text": "A crack is not a door, little thief."
+        },
+        {
+          "text": "For a thief, a crack is already an excellent start."
+        },
+        {
+          "text": "Everything will obey my will!"
+        },
+        {
+          "text": "If I get out of here alive, I swear I won't steal anything for a month. Well... almost anything."
+        },
+        {
+          "text": "Stop! Every grain that falls is a grain you steal from me."
+        },
+        {
+          "text": "Stealing is my trade. At least this time it's for a good cause."
+        },
+        {
+          "text": "The fire burned for me! Who gave you permission to change its colour?"
+        },
+        {
+          "text": "Nobody. That's the beauty of my trade."
+        },
+        {
+          "text": "The sky is moving... No! Time must stand still!"
+        },
+        {
+          "text": "You're telling a thief? I don't stay still even when I sleep."
+        },
+        {
+          "text": "Time... is slipping away from me!"
+        },
+        {
+          "text": "You did it! You are free!"
+        },
+        {
+          "text": "And what will you do now?"
+        },
+        {
+          "text": "Sleep for three days. Then look for a job without mathematics."
+        },
+        {
+          "text": "You have learned that everything changes. Understanding change is a kind of freedom."
+        },
+        {
+          "text": "Lovely. Can I go now?"
+        }
+      ],
+      "copy": {
+        "eyebrow": "Chapter VIII · Outside time",
+        "welcomeTitle": "The heart\nof the palace is burning.",
+        "welcomeCopy": "Six seals hold time prisoner. Break them, in any order. Then the hourglass remains, and the Vizier will not let you pass without a fight.",
+        "enter": "Face the Vizier",
+        "completeState": "Time flows again",
+        "completionEyebrow": "The Mechanism of Time starts again",
+        "completionTitle": "You are free.",
+        "admire": "Admire the Chamber",
+        "resetToast": "The Vizier seals the Chamber again: everything burns once more.",
+        "exitUnlocked": "The seals give way. The hourglass remains: the last trial."
+      },
+      "mechanisms": {
+        "c7-r1": {
+          "name": "The seal of the gear",
+          "prompt": "The gear is jammed by a power multiplying a negative exponential. Product and chain: free it, quickly.",
+          "rule": "Product and chain",
+          "hints": [
+            "Let f = x² and g = e⁻ˣ.",
+            "f′ = 2x and g′ = −e⁻ˣ.",
+            "The derivative is 2x e⁻ˣ − x² e⁻ˣ, that is e⁻ˣ(2x − x²)."
+          ]
+        },
+        "c7-r2": {
+          "name": "The seal of the sand",
+          "prompt": "The sand hangs in mid-air. A composite logarithm divided by x: quotient and chain, without hesitating.",
+          "rule": "Quotient and chain",
+          "hints": [
+            "Let f = ln(x² + 1) and g = x.",
+            "f needs the chain rule: f′ = 2x/(x² + 1).",
+            "The derivative is (f′g − fg′)/g²."
+          ]
+        },
+        "c7-r3": {
+          "name": "The seal of the orbit",
+          "prompt": "Three functions wrapped one inside the other: a square, a cosine, a polynomial. Undo the chain, one layer at a time.",
+          "rule": "Chain on several layers",
+          "hints": [
+            "Start from the outside: the derivative of u² is 2u·u′, with u = cos(x³ − 2x).",
+            "u′ needs the chain rule again: the derivative of cos v is −sin v·v′.",
+            "v = x³ − 2x, so v′ = 3x² − 2."
+          ]
+        },
+        "c7-r5": {
+          "name": "The seal of the flame",
+          "prompt": "It is the Vizier's fire: an exponential multiplying a cosine. Product and chain, before it flares up.",
+          "rule": "Product, exponential and cosine",
+          "hints": [
+            "Let f = e^(2x) and g = cos x.",
+            "f needs the chain rule: f′ = 2e^(2x); then g′ = −sin x.",
+            "The derivative is 2e^(2x) cos x − e^(2x) sin x, that is e^(2x)(2cos x − sin x)."
+          ]
+        },
+        "c7-r6": {
+          "name": "The seal of the mirror",
+          "prompt": "The mirror shows a sine over a cosine. Apply the quotient rule and don't trust the first reflection: the result simplifies.",
+          "rule": "Quotient with sine and cosine",
+          "hints": [
+            "Let f = sin x and g = 1 + cos x: f′ = cos x and g′ = −sin x.",
+            "The numerator is cos x(1 + cos x) + sin² x = cos x + cos² x + sin² x.",
+            "Since sin² x + cos² x = 1, the numerator is 1 + cos x: the derivative is 1/(1 + cos x)."
+          ]
+        },
+        "c7-r7": {
+          "name": "The seal of the water",
+          "prompt": "The water is held prisoner by a root multiplying x. Product and chain: set it free.",
+          "rule": "Product, root and chain",
+          "hints": [
+            "Let f = x and g = √(x² + 1).",
+            "g needs the chain rule: g′ = 2x / (2√(x² + 1)) = x/√(x² + 1).",
+            "The derivative is √(x² + 1) + x²/√(x² + 1) = (2x² + 1)/√(x² + 1)."
+          ]
+        },
+        "c7-r4": {
+          "name": "The hourglass",
+          "prompt": "It is the Vizier's grip. Product, quotient and chain, all together: a single complete derivative turns the hourglass over and gives you back your time.",
+          "rule": "All the rules",
+          "hints": [
+            "Consider the quotient of (x² + 1)³ sin(2x) and eˣ.",
+            "First differentiate the product in the numerator: you need the chain and product rules.",
+            "The numerator of the derivative is f′eˣ − feˣ; factor out e⁻ˣ and simplify."
+          ]
+        },
+        "c7-s1": {
+          "name": "The chamber beyond time",
+          "prompt": "Beyond the Chamber of Time there is a room that appears on no map: three functions, one inside the other.",
+          "rule": "Chain on several layers",
+          "hints": [
+            "Identify the three layers: exponential, sine and square.",
+            "The derivative of e^u is e^u·u′, with u = sin(x²).",
+            "u′ = cos(x²)·2x."
+          ]
+        }
+      }
+    },
+    "s1": {
+      "name": "The Treasure Hall of the Forty Thieves",
+      "hour": "Secret room",
+      "intro": "Beneath the palace, behind a door that appears on no map, the thief found the loot of the forty thieves, sealed in the rock.",
+      "outro": "Open sesame: the rock opened. The builder had hidden the first of his secret rooms here, and for once the thief left empty-handed. Almost.",
+      "lines": [
+        {
+          "text": "This time I promise I won't touch a thing. Unless it's made of gold."
+        },
+        {
+          "text": "Every palace has rooms nobody shows you. You found this one yourself."
+        }
+      ],
+      "copy": {
+        "eyebrow": "Secret room · Underground",
+        "welcomeTitle": "One hoard,\nforty thieves.",
+        "welcomeCopy": "Here every function is a quotient. “Open sesame” is spoken last, after the other three chests.",
+        "enter": "Enter the hall",
+        "completeState": "The treasure is divided again",
+        "completionEyebrow": "The rock is moving",
+        "completionTitle": "Open sesame.",
+        "admire": "Admire the treasure",
+        "resetToast": "The treasure is sealed once more.",
+        "exitUnlocked": "Now you can say “Open sesame”."
+      },
+      "mechanisms": {
+        "s1-r1": {
+          "name": "The first chest",
+          "prompt": "On the first chest the loot sits above and the thieves below. The derivative of a quotient is not the quotient of the derivatives: use the right rule.",
+          "rule": "Quotient rule",
+          "hints": [
+            "Let f = x² + 3 and g = x + 1.",
+            "The rule is (f′g − fg′)/g².",
+            "f′ = 2x and g′ = 1: the numerator becomes 2x(x + 1) − (x² + 3)."
+          ]
+        },
+        "s1-r2": {
+          "name": "The money changer's scales",
+          "prompt": "On the two pans of the scales sit two polynomials, one divided by the other. Differentiate the quotient to bring them back into balance.",
+          "rule": "Quotient rule",
+          "hints": [
+            "Numerator f = 2x³ − 1, denominator g = 3x² + 2.",
+            "f′ = 6x² and g′ = 6x.",
+            "The denominator of the derivative is g² = (3x² + 2)²."
+          ]
+        },
+        "s1-r3": {
+          "name": "The casket of roots",
+          "prompt": "The casket bears a root over a polynomial. The quotient rule meets the rule for fractional powers.",
+          "rule": "Quotient and roots",
+          "hints": [
+            "Differentiate √x as x^(1/2): you get 1/(2√x).",
+            "The denominator is x² + 1, with derivative 2x.",
+            "Remember to square the denominator and simplify the numerator."
+          ]
+        },
+        "s1-r4": {
+          "name": "Open sesame",
+          "prompt": "The rock that seals the hall asks for a complete quotient. Differentiate it calmly and check the signs in the numerator.",
+          "rule": "Quotient rule",
+          "hints": [
+            "f = x³ − 2x + 1, so f′ = 3x² − 2.",
+            "g = x² + 3x + 2, so g′ = 2x + 3.",
+            "Expand f′g − fg′ carefully with the signs and leave g² in the denominator."
+          ]
+        },
+        "s1-s1": {
+          "name": "The bottomless chest",
+          "prompt": "Behind a pile of coins there is a chest that never fills up. Its quotient guards the last part of the loot.",
+          "rule": "Quotient rule",
+          "hints": [
+            "f = x² − 1 and g = x² + 1.",
+            "f′ = 2x and g′ = 2x.",
+            "The numerator is 2x(x² + 1) − (x² − 1) · 2x."
+          ]
+        }
+      }
+    }
+  }
+}

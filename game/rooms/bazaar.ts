@@ -1,9 +1,11 @@
 /**
  * Il bazar degli alchimisti (capitolo 2, mezzogiorno, tema "officina").
  *
- * Un ambiente coperto: tende di tela appese al soffitto, una parete di scaffali
- * (giare, calderoni, libri), colonne del palazzo, pavimento di maioliche e,
- * davanti, quattro tavoli da lavoro. Il cielo non si vede (`sky.ts` non ha
+ * Un ambiente coperto: tende di tela appese al soffitto, un'arcata di archi a
+ * tutto sesto fra le colonne (e i lati del portale, che fa da arco centrale)
+ * appena sotto le tende, una parete di scaffali (giare, calderoni, libri),
+ * colonne del palazzo, pavimento di maioliche e, davanti, quattro tavoli da
+ * lavoro. Il cielo non si vede (`sky.ts` non ha
  * il mezzogiorno): c'è solo uno spiraglio di luce piena dall'alto, tra due
  * tende, il cui raggio si scalda a stanza completata mentre le giare degli
  * scaffali si illuminano. I quattro meccanismi:
@@ -19,14 +21,16 @@
  *   composto proibito; accesi, ognuno ha la sua fiamma colorata, le ante si aprono e dietro gira la
  *   prima ruota dentata.
  *
- * Scenario e fiamme sono immagini pronte (`assets/bazaar/`, `assets/tower/`);
- * le ampolle usano i tracciati di `bazaar-paths.ts` (Potion Icons, CC0);
- * calderoni e scaffali vengono da Openclipart (pubblico dominio). Si
- * disegnano in codice solo liquidi, bolle, raggio di luce, tubo e carboni.
- * Crediti in `CREDITS.md`.
+ * Scenario e immagini di riserva delle fiamme vengono da `assets/bazaar/` e
+ * `assets/tower/`; le fiamme accese sono procedurali in WebGL (`fire.ts`), così
+ * non ripetono lo stesso disegno. Le ampolle usano i tracciati di
+ * `bazaar-paths.ts` (Potion Icons, CC0); calderoni e scaffali vengono da
+ * Openclipart (pubblico dominio). Si disegnano in codice liquidi, bolle, raggio
+ * di luce, tubo e carboni. Crediti in `CREDITS.md`.
  */
 import "./bazaar.css";
 import type { SceneDefinition } from "../scene";
+import { fireSurface, type FlameOptions } from "../fire";
 import { FLASK_CORK, FLASK_OUTER } from "./bazaar-paths";
 import booksRed from "../assets/bazaar/books_red.svg";
 import booksTeal from "../assets/bazaar/books_teal.svg";
@@ -54,13 +58,24 @@ import column from "../assets/tower/arch/column.png";
 import dado from "../assets/tower/arch/dado.png";
 import doorLeft from "../assets/portale/door-left.svg";
 import doorRight from "../assets/portale/door-right.svg";
-import portal from "../assets/portale/portal.svg";
+import mihrab from "../assets/bazaar/mihrab.svg";
 import gearBrass from "../assets/tower/kenney/gear_brass.svg";
 import star from "../assets/tower/kenney/star.svg";
 
 /** Quota del pavimento, uguale a quella della torre. */
 const FLOOR = 522;
 const INK = "#3a2418";
+
+/**
+ * Misure del portale nello sfondo: altezza, scala, larghezza e bordi esterni.
+ * Servono anche all'arcata, che si appoggia ai lati del portale.
+ */
+const PORTAL = (() => {
+  const height = 404;
+  const k = height / 856;
+  const width = 616 * k;
+  return { height, k, width, cx: 640, left: 640 - width / 2, right: 640 + width / 2 };
+})();
 
 const image = (href: string, x: number, y: number, width: number, height = width): string =>
   `<image href="${href}" x="${x}" y="${y}" width="${width}" height="${height}" preserveAspectRatio="none"/>`;
@@ -70,6 +85,25 @@ const at = (x: number, y: number, content: string): string =>
   `<g transform="translate(${x} ${y})">${content}</g>`;
 const sparkle = (x: number, y: number, size = 40): string =>
   image(star, x - size / 2, y - size / 2, size);
+
+/** Fiamma procedurale alta `h`, con la base appoggiata alla quota `base`. */
+const fireTongue = (x: number, base: number, h: number, options: FlameOptions): string => {
+  const w = h * 0.7;
+  return `<g transform="translate(${x - w / 2} ${base - h})">${fireSurface(w, h, options)}</g>`;
+};
+
+/** Parametri comuni delle fiamme del bazar: fuoco pieno, calmo e continuo. */
+const FLAME: Omit<FlameOptions, "primary" | "secondary" | "seed"> = {
+  energy: 1,
+  speed: 1,
+  width: 0.42,
+  turbulence: 0.7,
+  edge: 0.06,
+  amount: 1,
+  top: 1,
+  fade: 1,
+  fps: 30,
+};
 
 /** Fascia orizzontale ottenuta ripetendo un'immagine. */
 function tiled(id: string, href: string, y: number, w: number, h: number, height = h): string {
@@ -191,6 +225,63 @@ function bookcase(x0: number, href: string): string {
   return image(href, x0, FLOOR - BOOKS.h * k, BOOKS.w * k, BOOKS.h * k);
 }
 
+/** Di quanto sono alzate le tende, per scoprire i capitelli e far posto agli archi. */
+const AWNING_LIFT = 0;
+
+/**
+ * Arcata sotto le tende: archi ribassati fra una colonna e la successiva, che
+ * partono dai capitelli (la linea d'imposta è appena sotto la loro cima) e
+ * finiscono dietro i fusti, sul loro asse. Fra le colonne e il portale non c'è
+ * un arco proprio: un arco grande lo scavalca da una colonna all'altra.
+ * Disegnata davanti agli scaffali e dietro alle colonne, che ne coprono gli
+ * innesti.
+ */
+function arcade(): string {
+  const SPRING = 198;
+  const BAND = 13;
+  // Contorno d'inchiostro spesso come quello di colonne e portale.
+  const INK_WIDTH = BAND + 8;
+  // Centri delle colonne che reggono un arco, a due a due.
+  // Ognuno reca la sua altezza: gli archi piccoli sono ribassati in proporzione;
+  // l'arco grande sopra il portale ha la chiave appena sopra la sua cornice.
+  const pairs: [number, number, number][] = [
+    [-314, -55, 0.46],
+    [-55, 221, 0.46],
+    [1058, 1324, 0.46],
+    [1324, 1575, 0.46],
+    [221, 1058, 0.24],
+  ];
+  return pairs
+    .map(([a, b, ratio]) => {
+      const rx = (b - a) / 2;
+      const ry = rx * ratio;
+      const cx = (a + b) / 2;
+      const crown = SPRING - ry;
+      const d = `M ${a} ${SPRING} A ${rx} ${ry} 0 0 1 ${b} ${SPRING}`;
+      // Conci: raggi leggeri sul dorso dell'arco.
+      const ticks = Array.from({ length: 13 }, (_, j) => {
+        const angle = Math.PI + (Math.PI * (j + 0.5)) / 13;
+        const point = (t: number): [number, number] => [
+          cx + (rx + t) * Math.cos(angle),
+          SPRING + (ry + t) * Math.sin(angle),
+        ];
+        const [x1, y1] = point(-BAND / 2);
+        const [x2, y2] = point(BAND / 2);
+        return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#c9a06a" stroke-width="1.5" opacity="0.75"/>`;
+      }).join("");
+      return (
+        // Ombra di contatto del dorso sugli scaffali.
+        `<path d="${d}" fill="none" stroke="${INK}" stroke-opacity="0.14" stroke-width="${BAND + 12}" stroke-linecap="butt" transform="translate(0 5)"/>` +
+        `<path d="${d}" fill="none" stroke="${INK}" stroke-width="${INK_WIDTH}" stroke-linecap="butt"/>` +
+        `<path d="${d}" fill="none" stroke="#e9cfa5" stroke-width="${BAND}" stroke-linecap="butt"/>` +
+        ticks +
+        // Chiave di volta.
+        `<rect x="${cx - 10}" y="${crown - INK_WIDTH / 2}" width="20" height="${INK_WIDTH}" rx="2" fill="#f6e2bd" stroke="${INK}" stroke-width="3"/>`
+      );
+    })
+    .join("");
+}
+
 function background(): string {
   const [red, teal, violet, saffron, green] = [
     "#d94f4f",
@@ -201,14 +292,29 @@ function background(): string {
   ];
   const gap = [520, 760];
   const sails = [sailRed, sailSaffron, sailTeal];
+  // Le cuciture delle tende cadono sulle colonne: da ogni lato del varco, ogni
+  // tenda va da una cucitura alla successiva (oltre l'ultima colonna, 259).
+  const seams = (from: number, joints: number[], dir: 1 | -1): number[] => {
+    const list = [from, ...joints];
+    while (list.length < 8) list.push((list[list.length - 1] ?? from) + dir * 259);
+    return list;
+  };
+  const leftSeams = seams(gap[0], [221, -55], -1);
+  const rightSeams = seams(gap[1], [1058, 1324, 1575], 1);
   const awnings: string[] = [];
-  for (let i = 0; i < 6; i += 1) {
-    const l = sails[i % 3] ?? sailRed;
-    const r = sails[(i + 1) % 3] ?? sailRed;
-    awnings.push(image(l, gap[0] - 259 * (i + 1) + 6, -22, 259, 209));
-    awnings.push(image(r, gap[1] + 259 * i - 6, -22, 259, 209));
-  }
-  const columns = [-176, 114, 1166, 1456]
+  const hang = (seam: number[], first: number): void => {
+    for (let i = 0; i + 1 < seam.length; i += 1) {
+      const a = seam[i] ?? 0;
+      const b = seam[i + 1] ?? 0;
+      const sail = sails[(first + i) % 3] ?? sailRed;
+      awnings.push(image(sail, Math.min(a, b) - 6, -22 - AWNING_LIFT, Math.abs(b - a) + 12, 209));
+    }
+  };
+  hang(leftSeams, 0);
+  hang(rightSeams, 1);
+  // Ogni colonna (112 di larghezza) è centrata sul giunto fra due scaffali.
+  const columns = [-314, -55, 221, 1058, 1324, 1575]
+    .map((joint) => joint - 56)
     .map((x) => image(column, x, FLOOR - 372, 56 * 2, 374))
     .join("");
   return [
@@ -255,13 +361,15 @@ function background(): string {
       [teal, green, saffron, red],
     ]),
     `<rect x="-1300" y="${FLOOR - 96 * 25}" width="3900" height="${96 * 25}" fill="url(#bz-shade)"/>`,
+    arcade(),
     portalBackground(),
     // Soffitto della tenda e spiraglio di luce piena fra due tende.
     `<rect x="-1300" y="-2000" width="3900" height="2000" fill="#4a2c1c"/>`,
     `<rect x="${gap[0] + 14}" y="-2000" width="${gap[1] - gap[0] - 28}" height="2018" fill="#fff6c2"/>`,
+    columns,
+    // Le tende coprono le cime delle colonne.
     awnings.join(""),
     `<rect x="-1300" y="-14" width="3900" height="14" fill="#7a4a2c" stroke="${INK}" stroke-width="4"/>`,
-    columns,
     // Raggio di luce: appena accennato, a stanza completata si scalda.
     group(
       "when-off",
@@ -390,9 +498,37 @@ function alembicArt(): string {
     `<circle cx="-52" cy="22" r="8" fill="#6b5a50" stroke="${INK}" stroke-width="5"/>` +
     `<circle cx="-30" cy="20" r="9" fill="#5b4a42" stroke="${INK}" stroke-width="5"/>` +
     `<circle cx="-8" cy="18" r="8" fill="#6b5a50" stroke="${INK}" stroke-width="5"/>`;
-  const fire =
-    group("bz-fire bz-grow", image(fireA, -98, -26, 40, 56) + image(fireA, -22, -26, 40, 56)) +
-    group("flame", group("bz-fire bz-fire-b bz-grow", image(fireB, -62, -34, 44, 64)));
+  const fire = group(
+    "bz-flame",
+    // Ombra morbida sulle punte del tricorno, sotto le fiamme.
+    `<ellipse cx="-102" cy="27" rx="17" ry="5" fill="${INK}" opacity="0.3"/>` +
+      `<ellipse cx="-43" cy="17" rx="13" ry="4" fill="${INK}" opacity="0.3"/>` +
+      `<ellipse cx="17" cy="27" rx="17" ry="5" fill="${INK}" opacity="0.3"/>` +
+      group(
+        "bz-fire-fallback",
+        image(fireA, -122, -30, 40, 56) +
+          image(fireA, -3, -30, 40, 56) +
+          image(fireB, -65, -48, 44, 64),
+      ) +
+      fireTongue(-102, 26, 58, {
+        ...FLAME,
+        primary: "#ffd21f",
+        secondary: "#ff9900",
+        seed: 0.2,
+      }) +
+      fireTongue(17, 26, 54, {
+        ...FLAME,
+        primary: "#ffd21f",
+        secondary: "#ff9900",
+        seed: 1.3,
+      }) +
+      fireTongue(-43, 16, 46, {
+        ...FLAME,
+        primary: "#ffb340",
+        secondary: "#f2792b",
+        seed: 0.7,
+      }),
+  );
   const drips = [0, 0.5, 1].map(
     (d) =>
       `<g class="bz-drip bz-center" style="--d:${d}s;--fall:90px">${image(drop, 104, -66, 16, 22)}</g>`,
@@ -525,11 +661,8 @@ const onTable = (
  * completa, cioè quando il mortaio (l'uscita) ha preparato il composto.
  */
 function portalBackground(): string {
-  const height = 404;
-  const k = height / 856;
-  const width = 616 * k;
+  const { height, k, width, cx } = PORTAL;
   const top = FLOOR - height;
-  const cx = 640;
   const door = { x: cx - 104 * k, y: top + 440 * k, half: 104 * k, height: 408 * k };
   const leaf = (side: -1 | 1): string =>
     at(
@@ -547,7 +680,7 @@ function portalBackground(): string {
       ),
     );
   return (
-    image(portal, cx - width / 2, top, width, height) +
+    image(mihrab, cx - width / 2, top, width, height) +
     `<svg x="${door.x}" y="${door.y}" width="${door.half * 2}" height="${door.height}" viewBox="0 0 160 256" preserveAspectRatio="xMidYMid slice">` +
     `<rect width="160" height="256" fill="#3a2418"/><circle cx="80" cy="128" r="84" fill="#ffc83d" opacity="0.5"/>` +
     group("bz-wheel bz-center", image(gearBrass, 16, 64, 128)) +
@@ -566,15 +699,9 @@ function compoundMechanism(): string {
   const pestle = (className: string): string =>
     `<g class="${className}">${image(pestleSvg, 8.6, -141, 75.75, 63.9)}</g>`;
   const base = MORTAR_RIM.cy - 4;
-  const flame = (big: string, small: string, x: number, h: number): string =>
-    group("bz-fire bz-grow", image(big, x - h * 0.31, base - h, h * 0.63, h)) +
-    group(
-      "flame",
-      group(
-        "bz-fire bz-fire-b bz-grow",
-        image(small, x - h * 0.22, base - h * 0.7, h * 0.44, h * 0.7),
-      ),
-    );
+  const fallback = (big: string, small: string, x: number, h: number): string =>
+    image(big, x - h * 0.31, base - h, h * 0.63, h) +
+    image(small, x - h * 0.22, base - h * 0.7, h * 0.44, h * 0.7);
   const { cy, rx, ry } = MORTAR_RIM;
   return (
     table(170, 56) +
@@ -582,9 +709,30 @@ function compoundMechanism(): string {
       "bounce",
       group(
         "when-on",
-        flame(greenA, greenB, -30, 58) +
-          flame(fireA, fireB, 30, 54) +
-          flame(violetA, violetB, 0, 76),
+        group(
+          "bz-fire-fallback",
+          fallback(greenA, greenB, -30, 58) +
+            fallback(fireA, fireB, 30, 54) +
+            fallback(violetA, violetB, 0, 76),
+        ) +
+          fireTongue(-30, base, 58, {
+            ...FLAME,
+            primary: "#5fdf9e",
+            secondary: "#2fa56c",
+            seed: 0.4,
+          }) +
+          fireTongue(30, base, 54, {
+            ...FLAME,
+            primary: "#ffcc00",
+            secondary: "#f2792b",
+            seed: 1.1,
+          }) +
+          fireTongue(0, base, 76, {
+            ...FLAME,
+            primary: "#b07ee8",
+            secondary: "#7a3fb0",
+            seed: 2,
+          }),
       ) +
         mortarBack() +
         group(

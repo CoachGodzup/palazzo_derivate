@@ -14,6 +14,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import campaign from "../content/campaign.json";
+import itCatalog from "../content/locales/it.json";
 
 const read = (path: string): string => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 const squash = (text: string): string => text.replace(/\s+/g, " ").trim();
@@ -38,12 +39,17 @@ interface Room {
 const rooms = (campaign as { rooms: Room[] }).rooms;
 const chapters = rooms.filter((room) => !room.secret);
 
-/** Le battute dell'arrivo, lette dal sorgente (il modulo importa audio e stili). */
-const arrival: Line[] = [
-  ...read("game/arrival.ts").matchAll(/\{\s*who: "(\w+)",\s*text:\s*"((?:[^"\\]|\\.)*)",?\s*\}/g),
-].map(([, who, text]) => ({ who: who as Who, text: text.replace(/\\(.)/g, "$1") }));
+/** Le battute dell'arrivo, dal catalogo italiano (`story.arrival`). */
+const arrival = itCatalog.story.arrival.lines as Line[];
 
-const prologue = read("game/prologue.ts");
+/** Tutti i testi del racconto di Sherazade nel catalogo italiano (`story`). */
+const strings = (value: unknown): string[] =>
+  typeof value === "string"
+    ? [value]
+    : value && typeof value === "object"
+      ? Object.values(value).flatMap(strings)
+      : [];
+const prologue = strings(itCatalog.story).join("\n");
 
 /** Tutto ciò che il gioco racconta, per cercarvi i testi della fonte. */
 const told = squash(
@@ -123,6 +129,33 @@ const RACCORDI = new Set([
   "Ciò che appare non è ciò che è. Guarda dentro.",
   "Anche ciò che non vedi sta cambiando.",
   "Ogni palazzo ha stanze che nessuno ti mostra. Questa l'hai trovata da te.",
+  // Il Visir nella Camera del Tempo (docs/design/camera-del-tempo-finale.md).
+  "Una crepa non è una porta, ladruncolo.",
+  "Per un ladro, una crepa è già un ottimo inizio.",
+  "Fermati! Ogni granello che cade è un granello che mi rubi.",
+  "Rubare è il mio mestiere. Almeno stavolta è per una buona causa.",
+  "Il fuoco ardeva per me! Chi ti ha dato il permesso di cambiarne il colore?",
+  "Nessuno. È il bello del mio mestiere.",
+  "Il cielo si muove... No! Il Tempo deve restare fermo!",
+  "Lo dici a un ladro? Io non sto fermo nemmeno quando dormo.",
+  "Il Tempo... mi sfugge!",
+]);
+
+/**
+ * Le varianti d'autore: battute che l'autore ha riscritto o aggiunto nel gioco,
+ * con la battuta della fonte che sostituiscono (`null` se è nuova). Una
+ * variante tiene il posto della battuta chiave che sostituisce.
+ */
+const VARIANTI = new Map<string, string | null>([
+  [
+    "Per tutti i geni della lampada! Dovevo proprio scegliere la casa del capitano delle guardie?",
+    "Per tutti i geni della lampada! Dovevo proprio scegliere quella casa?",
+  ],
+  ["Ah. Padroni di casa poco socievoli.", "Ah. Ospiti poco socievoli."],
+  ["Capisco. E chi è il responsabile?", "Capisco. E dov'è il responsabile?"],
+  ["Poche ciance. Vuoi uscire di qui?", null],
+  ["Naturalmente!", null],
+  ["Bene, hai quattro meccanismi. Devi riattivarli.", "Quattro meccanismi. Devi riattivarli."],
 ]);
 
 describe("gate di coerenza con il documento di progetto", () => {
@@ -134,7 +167,7 @@ describe("gate di coerenza con il documento di progetto", () => {
 
   it("rispetta le decisioni confermate (§2, §15)", () => {
     expect((campaign as { title: string }).title).toBe("Le mille e una derivata");
-    expect(prologue).toContain('title: "Le mille e una derivata"');
+    expect(itCatalog.story.title).toBe("Le mille e una derivata");
     expect(read("game/index.html")).toContain("<title>Le mille e una derivata</title>");
     // Il protagonista è il ladro, e parla.
     expect(spoken.some((line) => line.who === "ladro")).toBe(true);
@@ -145,7 +178,10 @@ describe("gate di coerenza con il documento di progetto", () => {
   it.each(KEY.map((text) => [text]))("tiene la battuta chiave «%s»", (text) => {
     const source = script.find((line) => line.text === text);
     expect(source, `non è nel copione della fonte: «${text}»`).toBeDefined();
-    const match = spoken.find((line) => squash(line.text) === text);
+    const match = spoken.find((line) => {
+      const spokenText = squash(line.text);
+      return spokenText === text || VARIANTI.get(spokenText) === text;
+    });
     expect(match, `manca nel gioco: «${text}»`).toBeDefined();
     expect(match!.who).toBe(source!.who);
   });
@@ -158,7 +194,7 @@ describe("gate di coerenza con il documento di progetto", () => {
         expect(scripted.who, `«${text}» è di ${scripted.who}, non di ${line.who}`).toBe(line.who);
         continue;
       }
-      const ok = sourceQuotes.has(text) || RACCORDI.has(text);
+      const ok = sourceQuotes.has(text) || RACCORDI.has(text) || VARIANTI.has(text);
       expect(ok, `battuta né della fonte né tra i raccordi dichiarati: «${text}»`).toBe(true);
     }
   });
@@ -172,14 +208,21 @@ describe("gate di coerenza con il documento di progetto", () => {
       name.trim(),
     );
     expect(names).toHaveLength(8);
+    // Dal 9 dicembre 2026 l'Hammam delle Soglie sostituisce le Sale del Vento e
+    // delle Campane (docs/design/tre-stanze-nuove.md): variazione dichiarata.
+    const renamed = new Map([["Sale del Vento e delle Campane", "Hammam delle Soglie"]]);
     expect(chapters.map((room) => room.name.replace(/^(La|Il|Le|L') ?/, ""))).toEqual(
-      names.map((name) => name.replace(/^(La|Il|Le|L') ?/, "")),
+      names.map((name) => {
+        const bare = name.replace(/^(La|Il|Le|L') ?/, "");
+        return renamed.get(bare) ?? bare;
+      }),
     );
   });
 
   it("non lascia residui delle storie precedenti", () => {
     const files = [
       "content/campaign.json",
+      "content/locales/it.json",
       "game/index.html",
       "game/prologue.ts",
       "game/arrival.ts",

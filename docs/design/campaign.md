@@ -4,22 +4,22 @@ Questo documento descrive in che ordine si attraversano le sale del palazzo, a c
 
 Deciso il **5 dicembre 2026**, integrando il canovaccio del 2 dicembre (`docs/design/fonti/canovaccio-2026-12-02.md`, sezioni 7 e 12). Sostituisce la tabella della sezione 4 e l'elenco della sezione 7 del GDD v1.1. Storia e testi sono in `narrative.md`.
 
-Stato (6 dicembre 2026): **il piano è completo** (sezione 6). Tutte le sale sono illustrate: il bazar (coperto, a mezzogiorno), gli specchi al tramonto con il riflesso doppio (`twin`), le sale del Vento e delle Campane (`bells`); la lezione della tangente è in `game/tangent.ts`. La cornice è completa: prologo alla prima entrata nella corte, passaggi illustrati e finale (`narrative.md`, sezioni 5, 6 e 6.1).
+Stato (6 dicembre 2026): **il piano è completo** (sezione 6). Tutte le sale sono illustrate: il bazar (coperto, a mezzogiorno), gli specchi al tramonto con il riflesso doppio (`twin`), l'Hammam delle Soglie (`hammam`, che il 9 dicembre 2026 ha sostituito le sale del Vento e delle Campane); la lezione della tangente è in `game/tangent.ts`. La cornice è completa: prologo alla prima entrata nella corte, passaggi illustrati e finale (`narrative.md`, sezioni 5, 6 e 6.1).
 
 ## 1. Le otto sale
 
 L'ordine è quello del canovaccio. Ogni sala resta una stanza con quattro meccanismi, più un meccanismo segreto; i primi tre si risolvono in ordine libero, il quarto (`exit`) si sblocca dopo gli altri.
 
-| #   | Sala                              | Slug           | Ora              | Tema CSS       | Fenomeno                       | Matematica                                                         | Scena oggi                                                |
-| --- | --------------------------------- | -------------- | ---------------- | -------------- | ------------------------------ | ------------------------------------------------------------------ | --------------------------------------------------------- |
-| 0   | La Corte delle Meridiane          | `corte`        | Alba             | `fiaba-solare` | ombre, pendenza                | idea di derivata (tangente, rapporto incrementale), potenze, somme | illustrata (`court`)                                      |
-| 1   | Il cortile delle fontane          | `fontane`      | Mattina          | `fiaba-solare` | flusso dell'acqua              | polinomi, potenze negative e frazionarie, radicali                 | illustrata (`fountains`)                                  |
-| 2   | Il bazar degli alchimisti         | `bazar`        | Mezzogiorno      | `officina`     | miscele e separazioni          | regola del prodotto e del quoziente                                | illustrata (`bazaar`), sala coperta a mezzogiorno         |
-| 3   | La torre degli ingranaggi         | `torre`        | Primo pomeriggio | `officina`     | una ruota ne trascina un'altra | regola della catena; prodotto e catena                             | illustrata (`tower`)                                      |
-| 4   | La galleria degli specchi         | `specchi`      | Tramonto         | `tramonto`     | riflesso dentro un riflesso    | composizioni su più livelli, quoziente e catena                    | illustrata (`mirrors`), da riambientare al tramonto       |
-| 5   | Le sale del Vento e delle Campane | `campane`      | Notte            | `notte`        | soffi e oscillazioni           | esponenziali, logaritmi, seno e coseno (con la catena in ripasso)  | illustrata (`bells`)                                      |
-| 6   | L'osservatorio celeste            | `osservatorio` | Notte fonda      | `notte`        | moto degli astri               | esercizi misti, trigonometria                                      | illustrata (`observatory`), da riambientare a notte fonda |
-| 7   | La Camera del Tempo               | `camera`       | Fuori dal tempo  | `notte`        | tutto il palazzo insieme       | prova finale con tutte le regole                                   | illustrata (`time`)                                       |
+| #   | Sala                      | Slug           | Ora              | Tema CSS       | Fenomeno                       | Matematica                                                         | Scena oggi                                                |
+| --- | ------------------------- | -------------- | ---------------- | -------------- | ------------------------------ | ------------------------------------------------------------------ | --------------------------------------------------------- |
+| 0   | La Corte delle Meridiane  | `corte`        | Alba             | `fiaba-solare` | ombre, pendenza                | idea di derivata (tangente, rapporto incrementale), potenze, somme | illustrata (`court`)                                      |
+| 1   | Il cortile delle fontane  | `fontane`      | Mattina          | `fiaba-solare` | flusso dell'acqua              | polinomi, potenze negative e frazionarie, radicali                 | illustrata (`fountains`)                                  |
+| 2   | Il bazar degli alchimisti | `bazar`        | Mezzogiorno      | `officina`     | miscele e separazioni          | regola del prodotto e del quoziente                                | illustrata (`bazaar`), sala coperta a mezzogiorno         |
+| 3   | La torre degli ingranaggi | `torre`        | Primo pomeriggio | `officina`     | una ruota ne trascina un'altra | regola della catena; prodotto e catena                             | illustrata (`tower`)                                      |
+| 4   | La galleria degli specchi | `specchi`      | Tramonto         | `tramonto`     | riflesso dentro un riflesso    | composizioni su più livelli, quoziente e catena                    | illustrata (`mirrors`), da riambientare al tramonto       |
+| 5   | L'Hammam delle Soglie     | `hammam`       | Notte            | `notte`        | vapore, soglie e condutture    | esponenziali e logaritmi (seno e coseno vanno alla Madrasa extra)  | illustrata (`hammam`)                                     |
+| 6   | L'osservatorio celeste    | `osservatorio` | Notte fonda      | `notte`        | moto degli astri               | esercizi misti, trigonometria                                      | illustrata (`observatory`), da riambientare a notte fonda |
+| 7   | La Camera del Tempo       | `camera`       | Fuori dal tempo  | `notte`        | tutto il palazzo insieme       | prova finale con tutte le regole                                   | illustrata (`time`)                                       |
 
 Rispetto al gioco attuale: il bazar passa da tramonto a mezzogiorno, la torre da mezzogiorno al primo pomeriggio, gli specchi da notte fonda a tramonto, l'osservatorio da notte a notte fonda. Le sale del Vento e delle Campane sono nuove. La sala del tesoro esce dalla sequenza (sezione 3).
 
@@ -104,17 +104,17 @@ Il pannello **non scrive la regola né il risultato**: il giocatore vede che la 
 | `echoes` La sala degli echi         | ((x² + 1)³ + 1)²   | Catena su più livelli | 3     | nuovo                                                        |
 | segreto                             | x²/√(x² + 1)       | Quoziente e catena    | 3     | nuovo                                                        |
 
-### 5 — Sale del Vento e delle Campane (nuova)
+### 5 — L'Hammam delle Soglie (sostituisce le Sale del Vento e delle Campane, 9 dicembre 2026)
 
-| Meccanismo             | Funzione             | Regola                           | Diff. | Da                          |
-| ---------------------- | -------------------- | -------------------------------- | ----- | --------------------------- |
-| `m1` La tenda sospesa  | 4eˣ − 3 ln x         | Esponenziali e logaritmi         | 1     | bazar, ampolla              |
-| `m2` La campana muta   | 2 cos x − 4 sin x    | Seno e coseno                    | 1     | osservatorio, volta         |
-| `m3` Il carillon       | sin(2x² + 3x)        | Catena e trigonometria           | 2     | specchi, galleria dei suoni |
-| `m4` La grande campana | 3e^(2x) − ln(x² + 1) | Catena, esponenziali e logaritmi | 3     | specchi, sala degli echi    |
-| segreto                | x ln x − x           | Prodotto e logaritmi             | 2     | bazar, segreto              |
+| Meccanismo                                | Funzione             | Regola                           | Diff. | Da               |
+| ----------------------------------------- | -------------------- | -------------------------------- | ----- | ---------------- |
+| `dome` Le aperture della cupola           | 4eˣ − 3 ln x         | Esponenziali e logaritmi         | 1     | ex tenda sospesa |
+| `pipes` Le condutture nascoste            | ln(2x + 1) + 3 ln x  | Logaritmi con argomenti diversi  | 1     | nuovo            |
+| `inscription` Le nicchie delle iscrizioni | ln(x⁴/(x + 1))       | Proprietà dei logaritmi          | 2     | nuovo            |
+| `hotdoor` La porta della camera calda     | e^(2x) + ln(x² + 4x) | Catena, esponenziali e logaritmi | 3     | nuovo            |
+| segreto La goccia nascosta                | x ln x − x           | Prodotto e logaritmi             | 2     | invariato        |
 
-Finché la sala non è illustrata usa la schermata semplice con i tipi `m1` … `m4`; quando sarà disegnata i tipi prenderanno nomi propri (proposta: `curtain`, `bell`, `chimes`, `greatbell`).
+Fonti e direzione artistica: `tre-stanze-nuove.md`. Seno e coseno non sono più in questa sala: andranno alla Madrasa delle Geometrie (stanza extra).
 
 ### 6 — Osservatorio celeste
 

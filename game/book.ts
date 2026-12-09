@@ -6,13 +6,15 @@
  * oro sopra. Lo usano il prologo (con la copertina), i passaggi fra i capitoli
  * (una tavola) e il finale (tre tavole). «Salta» ed Esc lo chiudono sempre.
  *
- * La musica è il brano «Suspended time»: parte dopo un gesto del giocatore,
+ * La musica è il brano «Suspended time» (il finale ne può dare un altro con
+ * `music`): parte dopo un gesto del giocatore,
  * da un punto diverso per ogni racconto, e rispetta le scelte del taccuino.
  * Ambiente e musica della stanza tacciono finché il libro è aperto; con
  * `keepMusic` il brano accompagna anche la scena che segue (il prologo, l'arrivo).
  */
 import "./book.css";
 import { gameAudio } from "./audio";
+import { t } from "./i18n";
 import themeUrl from "./assets/audio/music/prologo.mp3";
 
 export interface TalePlate {
@@ -43,6 +45,8 @@ export interface TaleOptions {
   finalLabel: string;
   /** Secondi del brano da cui partire, perché ogni racconto suoni diverso. */
   musicFrom?: number;
+  /** Un brano diverso da «Suspended time», con il titolo per i crediti. */
+  music?: { url: string; title: string };
   /** Crediti delle immagini, se non sono solo di Dulac. */
   credit?: string;
   /** Variante di stile (`is-passage`, `is-finale`). */
@@ -117,10 +121,10 @@ export function showTale(options: TaleOptions): void {
       <button class="book-next" type="button"></button>
       <div class="book-side">
         <button class="book-music" type="button" aria-pressed="true"></button>
-        <button class="book-skip" type="button">Salta</button>
+        <button class="book-skip" type="button">${escapeHtml(t("dialogue.skip"))}</button>
       </div>
     </nav>
-    <p class="book-credit">${escapeHtml(options.credit ?? "Tavole di Edmund Dulac (1907)")} · Musica: <i>Suspended time</i></p>`;
+    <p class="book-credit">${escapeHtml(options.credit ?? t("book.credit"))} · ${escapeHtml(t("book.music"))}: <i>${escapeHtml(options.music?.title ?? "Suspended time")}</i></p>`;
   document.body.append(dialog);
   gameAudio.hold(true);
 
@@ -134,7 +138,7 @@ export function showTale(options: TaleOptions): void {
   if (cover) q<HTMLElement>(".book-cover").style.setProperty("--cover", `url("${cover.image}")`);
   for (const plate of plates) new Image().src = plate.image;
 
-  const music = new Audio(themeUrl);
+  const music = new Audio(options.music?.url ?? themeUrl);
   music.preload = "auto";
   music.volume = 0;
   if (options.musicFrom) music.currentTime = options.musicFrom;
@@ -156,8 +160,8 @@ export function showTale(options: TaleOptions): void {
   const renderMusicButton = (): void => {
     const on = musicOn();
     musicButton.setAttribute("aria-pressed", String(on));
-    musicButton.innerHTML = `<span aria-hidden="true">♪</span> Musica ${on ? "sì" : "no"}`;
-    musicButton.title = on ? "Spegni la musica" : "Accendi la musica";
+    musicButton.innerHTML = `<span aria-hidden="true">♪</span> ${escapeHtml(t(on ? "book.musicOn" : "book.musicOff"))}`;
+    musicButton.title = t(on ? "book.turnMusicOff" : "book.turnMusicOn");
   };
   renderMusicButton();
   musicButton.addEventListener("click", () => {
@@ -188,7 +192,7 @@ export function showTale(options: TaleOptions): void {
     next.innerHTML =
       i === plates.length - 1
         ? `${escapeHtml(options.finalLabel)} <span aria-hidden="true">→</span>`
-        : 'Avanti <span aria-hidden="true">›</span>';
+        : `${escapeHtml(t("dialogue.next"))} <span aria-hidden="true">›</span>`;
     next.focus();
   };
 

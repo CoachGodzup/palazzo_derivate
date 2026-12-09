@@ -6,13 +6,17 @@
  * - Il prologo si apre da solo la prima volta che si entra nella corte, poi
  *   con `?prologo` o dal taccuino; dopo viene l'arrivo (`arrival.ts`).
  * - Il passaggio chiude ogni capitolo: prima il dialogo della sala completata,
- *   poi una tavola con la chiusa di Sherazade, prima del riepilogo.
+ *   poi il riepilogo, infine una tavola con la chiusa di Sherazade che porta al
+ *   capitolo successivo.
  * - La Camera del Tempo chiude con il finale: la tavola del Visir, il dialogo
- *   del documento di progetto (§11) e l'ultima tavola di Sherazade.
+ *   del documento di progetto (§11) e l'ultima tavola di Sherazade. Suona il
+ *   brano della vittoria, ripreso dal punto in cui era nella Camera.
  */
 import { showArrival } from "./arrival";
+import { gameAudio, musicFile } from "./audio";
 import { showTale, type TalePlate } from "./book";
 import { showDialogue, type DialogueLine } from "./dialogue";
+import { catalogValue, t } from "./i18n";
 import plate1 from "./assets/prologue/tavola-1.jpg";
 import plate2 from "./assets/prologue/tavola-2.jpg";
 import plate3 from "./assets/prologue/tavola-3.jpg";
@@ -30,59 +34,42 @@ import visir from "./assets/tavole/visir.jpg";
 
 const SEEN_KEY = "palazzo-derivate:prologo-visto";
 
-const PROLOGUE: TalePlate[] = [
-  {
-    image: plate1,
-    alt: "Sherazade, avvolta in uno scialle rosso, fra gli aranci e un pavone bianco.",
-    text: "Molte sono le storie di ladri astuti e tesori nascosti. Poche, però, raccontano di un ladro che cercò una borsa d'oro e finì per perdere persino la strada di casa...",
-  },
-  {
-    image: mechanism,
-    alt: "Un orologio ad acqua a forma di elefante, con una torre, figure meccaniche, un serpente e un uccello sulla cupola.",
-    text: "Secoli prima, un grande matematico e astronomo aveva costruito un palazzo che era una macchina meravigliosa. Al centro batteva il Meccanismo del Tempo: non creava il tempo, ne mostrava il ritmo.",
-  },
-  {
-    image: plate2,
-    alt: "Un uomo potente avvolto in un mantello scuro, sotto un cielo immobile.",
-    text: "Ma il Visir voleva il potere e il controllo del Tempo. Alterò il Meccanismo, e il palazzo si fermò in un istante impossibile: una goccia sopra la vasca, un ingranaggio fra due denti, le stelle ferme nel cielo.",
-  },
-  {
-    image: plate3,
-    alt: "Un uomo davanti alle mura di una città silenziosa.",
-    text: "Una notte, mio Sultano, un giovane ladro correva sui tetti della città con le guardie alle calcagna. E quel palazzo gli sembrò il nascondiglio perfetto.",
-  },
-];
+/** Il brano della vittoria (`music/vittoria.mp3`), se c'è. */
+const VICTORY_URL = musicFile("vittoria");
+const victory = (): { music?: { url: string; title: string }; musicFrom?: number } =>
+  VICTORY_URL
+    ? {
+        music: { url: VICTORY_URL, title: "The Triumph of Al-Zahra" },
+        musicFrom: gameAudio.trackTime(),
+      }
+    : {};
+
+/** Le immagini del prologo, nell'ordine delle tavole di `story.prologue.plates`. */
+const PROLOGUE_IMAGES = [plate1, mechanism, plate2, plate3];
+
+/** Il prologo nella lingua del gioco: immagini qui, testi nel catalogo. */
+const prologuePlates = (): TalePlate[] =>
+  catalogValue<{ alt: string; text: string }[]>("story.prologue.plates").map((plate, i) => ({
+    image: PROLOGUE_IMAGES[i] ?? cover,
+    ...plate,
+  }));
 
 /** La tavola di ogni passaggio, per slug del capitolo appena finito. */
-const PASSAGE_PLATES: Record<string, { image: string; alt: string }> = {
-  corte: {
-    image: corte,
-    alt: "Un vecchio con il bastone cammina nel sole, e la sua ombra si allunga sul muro bianco.",
-  },
-  fontane: {
-    image: fontane,
-    alt: "Una vasca d'acqua in penombra, dietro una tenda sollevata.",
-  },
-  bazar: { image: bazar, alt: "Un uomo fra grandi giare di terracotta, al crepuscolo." },
-  torre: {
-    image: torre,
-    alt: "Una sala buia piena di lanterne appese e di fumo che gira in cerchio.",
-  },
-  specchi: { image: specchi, alt: "Alcune donne reggono un grande specchio rotondo." },
-  campane: {
-    image: campane,
-    alt: "Un cavaliere vola nel vento fra le nuvole, sotto la luna.",
-  },
-  osservatorio: {
-    image: osservatorio,
-    alt: "Una donna davanti a una città notturna punteggiata di luci come stelle.",
-  },
-  tesoro: { image: tesoro, alt: "Una caverna piena di tesori e di forzieri aperti." },
+const PASSAGE_IMAGES: Record<string, string> = {
+  corte,
+  fontane,
+  bazar,
+  torre,
+  specchi,
+  hammam: campane,
+  osservatorio,
+  tesoro,
 };
 
-/** L'ultima tavola del finale (documento di progetto, §11). */
-const FINALE_CLOSE =
-  "E così terminò la straordinaria fuga del giovane ladro. Ma questa, mio Sultano, è un'altra storia...";
+function passagePlate(slug: string): { image: string; alt: string } | undefined {
+  const image = PASSAGE_IMAGES[slug];
+  return image ? { image, alt: t(`story.passage.plates.${slug}`) } : undefined;
+}
 
 export interface PassageRoom {
   slug: string;
@@ -114,17 +101,17 @@ export function showPrologue(onDone: () => void): void {
     // Senza localStorage il prologo si ripresenta alla prossima visita.
   }
   showTale({
-    label: "Prologo: Sherazade racconta al Sultano",
-    plates: PROLOGUE,
+    label: t("story.prologue.label"),
+    plates: prologuePlates(),
     cover: {
-      eyebrow: "Racconta Sherazade",
-      title: "Le mille e una derivata",
-      subtitle: "La straordinaria fuga del giovane ladro",
+      eyebrow: t("story.prologue.eyebrow"),
+      title: t("story.title"),
+      subtitle: t("story.prologue.subtitle"),
       image: cover,
-      start: "Ascolta il racconto",
+      start: t("story.prologue.start"),
     },
-    finalLabel: "Entra nel palazzo",
-    credit: "Tavole di Edmund Dulac (1907) e di al-Jazari, Libro dei congegni meccanici (1315)",
+    finalLabel: t("story.prologue.finalLabel"),
+    credit: t("story.prologue.credit"),
     // La musica del prologo continua nell'arrivo e sfuma quando si entra.
     keepMusic: true,
     onDone: (skipped, release) =>
@@ -140,59 +127,101 @@ export function showPrologue(onDone: () => void): void {
 /**
  * Il passaggio che chiude un capitolo: il dialogo della sala completata, poi la
  * tavola con la chiusa di Sherazade. La Camera del Tempo apre invece il finale.
+ *
+ * `beforeStory` si inserisce fra il dialogo e la tavola: la corte lo usa per
+ * mostrare prima il riepilogo e lasciare la tavola come ultima schermata.
  */
-export function showPassage(room: PassageRoom, onDone: () => void): void {
+export function showPassage(
+  room: PassageRoom,
+  onDone: () => void,
+  beforeStory?: (showStory: () => void) => void,
+): void {
   if (room.slug === "camera") {
-    showFinale(room, onDone);
+    showFinale(room, onDone, beforeStory);
     return;
   }
-  const plate = PASSAGE_PLATES[room.slug];
   showDialogue({
     lines: room.dialogue,
-    label: "Dialogo a sala completata",
+    label: t("dialogue.complete"),
     onDone: () => {
-      if (!plate) {
-        onDone();
-        return;
-      }
-      showTale({
-        label: "Fine del capitolo: racconta Sherazade",
-        variant: "is-passage",
-        plates: [{ ...plate, text: room.outro }],
-        finalLabel: "Prosegui",
-        // Ogni passaggio riprende il brano da un punto diverso.
-        musicFrom: (room.number * 23) % 150,
-        onDone,
-      });
+      const showStory = (): void => passageStory(room, onDone);
+      if (beforeStory) beforeStory(showStory);
+      else showStory();
     },
   });
 }
 
-/** Il finale: il palazzo riparte, il dialogo della libertà, la chiusa di Sherazade. */
-function showFinale(room: PassageRoom, onDone: () => void): void {
-  const close = (): void =>
-    showTale({
-      label: "Finale: racconta Sherazade",
-      variant: "is-finale",
-      plates: [
-        { image: cover, alt: "Il palazzo dorato nella luce dell'alba.", text: FINALE_CLOSE },
-      ],
-      finalLabel: "Chiudi il libro",
-      musicFrom: 150,
-      onDone,
-    });
+/**
+ * La sola tavola che chiude il capitolo. La usa la stanza completata quando si
+ * prosegue dal fondo dopo «Ammira la stanza»: il racconto non va saltato.
+ */
+export function showPassageStory(room: PassageRoom, onDone: () => void): void {
+  if (room.slug === "camera") {
+    finaleStory(onDone);
+    return;
+  }
+  passageStory(room, onDone);
+}
+
+/** La tavola di Sherazade del capitolo, con la ripresa del brano. */
+function passageStory(room: PassageRoom, onDone: () => void): void {
+  const plate = passagePlate(room.slug);
+  if (!plate) {
+    onDone();
+    return;
+  }
   showTale({
-    label: "Finale: il Meccanismo del Tempo riparte",
+    label: t("story.passage.label"),
+    variant: "is-passage",
+    plates: [{ ...plate, text: room.outro }],
+    finalLabel: t("story.passage.next"),
+    // Ogni passaggio riprende il brano da un punto diverso.
+    musicFrom: (room.number * 23) % 150,
+    onDone,
+  });
+}
+
+/** L'ultima tavola del finale (la chiusa di Sherazade). */
+function finaleStory(onDone: () => void): void {
+  showTale({
+    label: t("story.finale.closeLabel"),
+    variant: "is-finale",
+    plates: [{ image: cover, alt: t("story.finale.closeAlt"), text: t("story.finale.close") }],
+    finalLabel: t("story.finale.closeButton"),
+    musicFrom: 150,
+    ...victory(),
+    onDone,
+  });
+}
+
+/** Il finale: il palazzo riparte, il dialogo della libertà, la chiusa di Sherazade. */
+function showFinale(
+  room: PassageRoom,
+  onDone: () => void,
+  beforeStory?: (showStory: () => void) => void,
+): void {
+  const showStory = (): void => finaleStory(onDone);
+  showTale({
+    label: t("story.finale.label"),
     variant: "is-finale",
     plates: [
       {
         image: visir,
-        alt: "Un vecchio visir dalla barba bianca, in piedi su un tappeto.",
+        alt: t("story.finale.visirAlt"),
         text: room.outro,
       },
     ],
-    finalLabel: "Prosegui",
+    finalLabel: t("story.finale.next"),
     musicFrom: 120,
-    onDone: () => showDialogue({ lines: room.dialogue, label: "Dialogo finale", onDone: close }),
+    ...victory(),
+    onDone: () =>
+      showDialogue({
+        lines: room.dialogue,
+        label: t("dialogue.finale"),
+        onDone: () => {
+          if (beforeStory) beforeStory(showStory);
+          else showStory();
+        },
+      }),
   });
 }

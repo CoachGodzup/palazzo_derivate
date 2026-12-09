@@ -106,6 +106,11 @@ math-field:focus-visible {
   }
 }
 
+/* Corte: parti dello sfondo che si vedono solo in un'inquadratura. */
+[data-layout="landscape"] .co-only-portrait {
+  display: none;
+}
+
 /* --- Meccanismi nella scena ---------------------------------------------- */
 
 .layer .when-on {
@@ -381,7 +386,9 @@ math-field:focus-visible {
   min-width: 360px;
   height: 100px;
   margin: 0;
-  padding: 0 30px 14px;
+  /* Il testo sta 6 pt più in basso del centro del riquadro: tanto quanto
+     serve perché cada al centro della parte rossa del drappo. */
+  padding: 6pt 30px calc(14px - 6pt);
   background: var(--theme-ribbon) center / 100% 100% no-repeat;
   color: var(--theme-cream);
   font-family: var(--theme-title-font);
@@ -394,8 +401,25 @@ math-field:focus-visible {
 .hud-actions {
   grid-area: actions;
   justify-self: end;
+  position: relative;
   display: flex;
   gap: 10px;
+}
+
+/* Comandi secondari (suoni, lingua, ricomincia): in riga sugli schermi larghi,
+   nel menu a hamburger su quelli stretti (vedi in fondo, `max-width: 600px`). */
+.hud-more {
+  display: contents;
+}
+
+.menu-button {
+  display: none;
+}
+
+/* Il codice della lingua a cui si passa, in un pulsante rotondo. */
+.lang-button {
+  font-size: 20px;
+  letter-spacing: 0.02em;
 }
 
 .round-button {
@@ -452,12 +476,25 @@ math-field:focus-visible {
   right: 3%;
   bottom: 16px;
   left: 3%;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
   transition:
     transform 0.65s cubic-bezier(0.5, -0.4, 0.75, 0.4) 0.6s,
     visibility 0s 1.25s;
+}
+
+.device-track {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* Le frecce del carosello servono solo su mobile (sotto). */
+.carousel-arrow {
+  display: none;
 }
 
 .room-stage.is-complete .device-row {
@@ -484,17 +521,24 @@ math-field:focus-visible {
     visibility 0s 0.6s;
 }
 
-.room-stage.is-complete .room-next {
+.room-stage.is-admiring .room-next {
   visibility: visible;
   opacity: 1;
   transform: none;
   pointer-events: auto;
-  transition-delay: 1.3s;
+  transition-delay: 0.2s;
 }
 
-/* Con il riepilogo aperto il passaggio sta solo nel dialogo. */
-body:has(#completion-dialog[open]) .room-next {
+/* Con un dialogo aperto il passaggio resta nascosto: compare solo dopo
+   «Ammira la stanza». */
+body:has(dialog[open]) .room-next {
   visibility: hidden;
+}
+
+body:has(dialog[open]) .room-stage.is-admiring .room-next {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
 }
 
 .room-next .primary-button {
@@ -879,7 +923,8 @@ math-field::part(virtual-keyboard-toggle) {
 
 /* --- Tastiera matematica (`keyboard.ts`) --------------------------------- */
 
-.keyboard-switch {
+.keyboard-switch,
+.lang-switch {
   display: inline-flex;
   flex-shrink: 0;
   padding: 2px;
@@ -888,7 +933,8 @@ math-field::part(virtual-keyboard-toggle) {
   background: var(--theme-paper-light);
 }
 
-.keyboard-switch button {
+.keyboard-switch button,
+.lang-switch button {
   min-height: 36px;
   padding: 0 12px;
   border: 0;
@@ -900,13 +946,15 @@ math-field::part(virtual-keyboard-toggle) {
   position: relative;
 }
 
-.keyboard-switch button[aria-pressed="true"] {
+.keyboard-switch button[aria-pressed="true"],
+.lang-switch button[aria-pressed="true"] {
   background: var(--theme-accent);
   color: var(--theme-cream);
 }
 
 /* La pillola è alta 36 px: l'area di tocco arriva a 44 px con il bordo e il margine. */
-.keyboard-switch button::after {
+.keyboard-switch button::after,
+.lang-switch button::after {
   content: "";
   position: absolute;
   inset: -6px 0;
@@ -1127,6 +1175,24 @@ kbd {
   margin: 0;
 }
 
+/* --- Lingua (`i18n.ts`): IT / EN nel benvenuto e nel taccuino ------------ */
+
+.language-settings .lang-switch {
+  margin: 4px 0;
+}
+
+/* Nel benvenuto la scelta sta nell'angolo, lontana dal pulsante per entrare. */
+.welcome-modal > .lang-switch {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+}
+
+.welcome-modal > .lang-switch button {
+  padding: 0 10px;
+  font-size: 13px;
+}
+
 .rule-card > span {
   color: var(--theme-accent);
   font-weight: 700;
@@ -1154,11 +1220,36 @@ kbd {
   font-size: 56px;
   font-weight: 700;
   line-height: 1;
+  text-align: center;
 }
 
 .final-score small {
   margin-left: 8px;
   font-size: 16px;
+  white-space: nowrap;
+}
+
+/* Le azioni del riepilogo stanno su righe centrate: la CTA principale da sola,
+   i due comandi secondari affiancati con spazio e pronti a impilarsi sui
+   telefoni stretti. */
+.completion-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  margin-top: 2px;
+}
+
+.completion-actions .primary-button {
+  width: min(100%, 280px);
+}
+
+.completion-secondary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 20px;
+  align-items: center;
+  justify-content: center;
 }
 
 .completion-stats {
@@ -1178,7 +1269,7 @@ kbd {
 }
 
 #replay-button {
-  margin: 0 auto;
+  margin: 0;
 }
 
 .confirm-actions {
@@ -1252,8 +1343,64 @@ kbd {
     right: 10px;
     bottom: 10px;
     left: 10px;
+    gap: 6px;
+  }
+
+  .device-track {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
+  }
+
+  /* Carosello: una fila che scorre a scatti, due pulsanti alla volta, con le frecce. */
+  .device-row.is-carousel .device-track {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - 8px) / 2);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+
+  .device-row.is-carousel .device-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .device-row.is-carousel .device {
+    scroll-snap-align: start;
+  }
+
+  .device-row.is-carousel .device-name {
+    font-size: 15px;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+
+  .device-row.is-carousel .carousel-arrow:not([hidden]) {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 44px;
+    height: 74px;
+    padding: 0;
+    border: 3px solid var(--ink, #3a2418);
+    border-radius: 14px;
+    background: #fff7e3;
+    color: var(--ink, #3a2418);
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .device-row.is-carousel .carousel-arrow:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+
+  .device-row.is-carousel .carousel-arrow:focus-visible {
+    outline: 3px solid #1f7fb5;
+    outline-offset: 2px;
   }
 
   .device {
@@ -1372,8 +1519,11 @@ kbd {
   }
 }
 
-/* Telefoni stretti: quattro pulsanti rotondi e il punteggio sulla stessa riga. */
-@media (max-width: 400px) {
+/* Telefoni stretti: quattro pulsanti rotondi e il punteggio sulla stessa riga.
+   La soglia arriva a 440 px perché fra 401 e 414 px i pulsanti da 48 px e il
+   punteggio non ci stavano più: l'HUD sbordava a destra e l'ultimo pulsante
+   (ricomincia) restava tagliato. */
+@media (max-width: 440px) {
   .hud {
     column-gap: 8px;
   }
@@ -1403,8 +1553,8 @@ kbd {
   }
 }
 
-/* Sotto i 340 px le stelle (decorative) lasciano posto ai pulsanti. */
-@media (max-width: 340px) {
+/* Sotto i 370 px le stelle (decorative) lasciano posto ai pulsanti. */
+@media (max-width: 370px) {
   .stars {
     display: none;
   }
@@ -1742,4 +1892,39 @@ kbd {
 .welcome-lines .speech[data-who="voce"] blockquote {
   font-family: var(--theme-story-font);
   font-style: italic;
+}
+
+/* Menu a hamburger: ⌂ e ? restano in vista, il resto sta in un pannello. */
+@media (max-width: 600px) {
+  .menu-button {
+    display: block;
+  }
+
+  .hud-more {
+    display: none;
+    position: absolute;
+    z-index: 3;
+    top: calc(100% + 8px);
+    right: 0;
+    gap: 6px;
+    padding: 8px;
+    border: 3px solid var(--ink, #3a2418);
+    border-radius: 18px;
+    background: var(--theme-paper, #fff1d2);
+    box-shadow: 0 6px 0 rgba(58, 36, 24, 0.35);
+  }
+
+  .hud-actions.is-open .hud-more {
+    display: flex;
+  }
+
+  .hud-actions.is-open .menu-button {
+    transform: translateY(-2px) rotate(-6deg);
+  }
+}
+
+@media (max-width: 440px) {
+  .lang-button {
+    font-size: 15px;
+  }
 }

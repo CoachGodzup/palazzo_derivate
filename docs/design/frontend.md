@@ -42,17 +42,18 @@ Stato: **implementato** in demo-2 e demo-3, allineato alla demo-1.
 - I campi secondari restano disattivati: la funzione è in sola lettura e, quando la stanza o il meccanismo è risolto, risposta e pulsante di verifica sono disabilitati.
 - Il tema copre anche gli input. Demo-2 (Retro 82, `demo-2/theme.css`): bordo arancione sul focus, fondo `--r82-bg-darker`. Demo-3 (fiaba solare, `demo-3/theme.css`): campo chiaro con bordo rosso scuro e alone turchese sul focus, tastiera color sabbia. In entrambe la selezione resta leggibile.
 
-## Internazionalizzazione
+## Lingue: italiano e inglese
 
-Stato: **implementato** per l'italiano, con altre lingue previste.
+Stato: **implementato** dal 9 dicembre 2026 per italiano (lingua d'origine) e inglese, in un solo gioco con selettore.
 
-- Tutte le scritte del gioco vivono in `content/locales/it.json`: testi dell'interfaccia, dialoghi, etichette della scena, tastiera matematica, messaggi di verifica e testi degli enigmi. `content/demo.json` conserva soltanto id, meccanismi, funzioni, derivate attese, tempi e difficoltà.
-- `client/i18n.ts` carica i cataloghi presenti in `content/locales/*.json`, espone `t(chiave, parametri)` e applica i testi agli elementi HTML annotati con `data-i18n`, `data-i18n-html` e `data-i18n-<attributo>` (per esempio `data-i18n-aria-label`).
-- La lingua si sceglie nell'ordine `?lang=`, preferenza salvata in `localStorage` (`palazzo-lang`), lingua del browser, italiano. Una lingua senza catalogo ricade sull'italiano.
-- Il backend riceve `lang` su `/api/demo` e sulla verifica, carica lo stesso catalogo e restituisce i messaggi già tradotti; le chiavi dei messaggi stanno nella sezione `feedback`. Il client invia `lang` insieme alla risposta matematica.
-- Per aggiungere una lingua basta copiare `it.json`, tradurre i valori e salvarlo come `content/locales/<codice>.json`: client, server e build statica la riconoscono senza modifiche al codice. Finché una traduzione non esiste, resta attivo l'italiano.
-- La build statica (`vite.config.ts`) compone `demo.json` pubblico unendo la struttura di `content/demo.json` e i testi del catalogo predefinito, senza esporre `function_sympy` o `derivative_sympy`.
-- I testi italiani presenti in `index.html` sono solo un fallback di primo paint e senza JavaScript: a runtime il catalogo è la sorgente effettiva.
+- `game/i18n.ts` è il modulo delle lingue: `t(chiave, parametri)`, `plural`, `quote` (virgolette «…» in italiano, “…” in inglese), `formatNumber` (virgola in italiano, punto in inglese), `numberWord`, `applyStaticTranslations` e `localizeCampaign`.
+- **Interfaccia e racconto** stanno nei cataloghi `content/locales/it.json` ed `en.json`, con le stesse chiavi: interfaccia (`hud`, `puzzle`, `rules`, `map`, `completion`, …), nomi di chi parla (`speakers`), tastierino (`keyboard`), messaggi della verifica di prova (`localVerify`) e del backend (`feedback`), lezione della tangente (`tangent`) e racconto di Sherazade (`story`: prologo, arrivo, alt delle tavole dei passaggi, finale). Gli elementi di `index.html` portano `data-i18n` (testo) o `data-i18n-<attributo>` (`aria-label`, `title`, `content`); il testo italiano resta nell'HTML come primo paint e fallback senza JavaScript.
+- **Capitoli e meccanismi** restano in `content/campaign.json`, in italiano, sorgente unica anche per il backend. L'inglese ne traduce solo i testi in `content/locales/campaign/en.json`, per id di capitolo e di meccanismo (`name`, `hour`, `intro`, `outro`, `page`, `pageFix`, `lines[].text`, `copy.*`, e per i meccanismi `name`, `prompt`, `rule`, `hints`). `localizeCampaign` li sovrappone campo per campo; struttura, formule, derivate, `who`/`when` delle battute restano quelli di `campaign.json`. Un campo non tradotto resta in italiano.
+- **Scelta della lingua:** `?lang=it|en`, poi la scelta salvata in `localStorage` (`palazzo-derivate:lingua`), poi la lingua del browser, altrimenti l'italiano. Un `?lang=` viene salvato, così vale anche passando di capitolo in capitolo. Il selettore IT/EN sta nell'angolo del benvenuto e nel taccuino, e un pulsante rotondo nella barra in alto (`#lang-button`, mostra il codice della lingua a cui si passa) cambia lingua con un clic. Sotto i 600 px la barra tiene ⌂ e ? e raccoglie suoni, lingua e ricomincia in un menu a hamburger (`#menu-button`, `aria-expanded`; si chiude con Esc, un clic fuori o dopo una scelta) (fieldset «Lingua · Language», sotto i suoni); cambiare lingua salva la scelta e ricarica la pagina nello stesso capitolo. Il progresso non dipende dalla lingua.
+- Il client invia `lang` con la risposta; il backend (`server/app/i18n.py`) riconosce da solo ogni `content/locales/*.json` e risponde con il `feedback` di quella lingua.
+- **Nomi in inglese:** Sherazade diventa Scheherazade, il Custode the Keeper, il Visir the Vizier, la Voce del Palazzo the Voice of the Palace; il titolo è _The Thousand and One Derivatives_. Le regole: power, sum, product, quotient, chain rule.
+- **Resta in italiano:** la barra dell'anteprima (`preview.ts`, strumento per chi rivede le sale) e il documento di progetto della storia, che è la fonte delle battute italiane.
+- **Aggiungere una lingua:** copiare `en.json` e `campaign/en.json` con il nuovo codice, aggiungere il codice a `LANGS` in `i18n.ts` e ai cataloghi importati, e un pulsante nei due selettori di `index.html`. `tests/i18n.test.ts` controlla chiavi, segnaposto e copertura della campagna.
 
 ## Tema colori e leggibilità della selezione
 
@@ -62,3 +63,26 @@ Stato: **implementato** per la demo-2 in `demo-2/theme.css`.
 - MathLive non distribuisce temi pronti: l'aspetto si controlla con le sue variabili CSS (`--keyboard-*`, `--keycap-*`, `--selection-*`, `--caret-color`). Il tema assegna alla tastiera virtuale fondo `--r82-bg-dark`, tasti `--r82-bg-light` e tasto premuto arancione `--r82-accent` con testo `--r82-bg-darker`, così nessun tasto resta bianco su bianco.
 - La selezione nel campo matematico usa il blu profondo Retro 82 (`#134e5a`) con testo crema; la selezione HTML condivisa segue la stessa regola. In precedenza il fondo di selezione predefinito era quasi bianco e il testo del campo chiaro, rendendo il testo evidenziato illeggibile.
 - Le regole di contrasto valgono anche per hint, feedback, pulsanti e toast: verde/ciano Retro 82 per il successo, rosso per l'errore, arancio per i richiami.
+
+## Carosello dei meccanismi su mobile
+
+Dal 2026-12-09: quando una stanza ha più di quattro meccanismi (la Camera del
+Tempo ne ha sette), sotto gli 820 px di larghezza la fila dei pulsanti diventa un
+carosello orizzontale con scorrimento a scatti (`scroll-snap`), due pulsanti alla
+volta, e due frecce da 44 px ai lati, disattivate ai capi e nascoste se non c'è
+da scorrere. All'ingresso il carosello si porta sul primo meccanismo ancora da
+riattivare. Le stanze con quattro meccanismi restano a griglia 2 × 2. Codice:
+`#device-track` in `game/index.html`, `renderDeviceRow` e `bindCarousel` in
+`game/main.ts`.
+
+## HUD e drappo su smartphone
+
+Dal 2026-12-09: il drappo del titolo e i quattro pulsanti rotondi (mappa,
+regole, suoni, ricomincia) non devono mai sbordare dal bordo dello schermo.
+Sopra i 440 px restano sulla riga del punteggio con pulsanti da 48 px; fino a
+440 px scendono a 44 px con spaziatura ridotta, la misura minima dei target
+touch. Sotto i 370 px le stelle decorative spariscono e lasciano tutto lo
+spazio al punteggio. Prima la soglia era a 400 px: fra 401 e 414 px (Pixel 7,
+Galaxy S20) e fra 341 e 351 px l'HUD era più largo del contenitore e l'ultimo
+pulsante finiva tagliato. Codice: `.hud`, `.hud-actions` e le due media query
+in `game/style.css`.

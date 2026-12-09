@@ -8,6 +8,7 @@ export default tseslint.config(
       "node_modules/",
       "dist/",
       "dist-fighter/",
+      ".claude/",
       "coverage/",
       "playwright-report/",
       "test-results/",

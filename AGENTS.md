@@ -25,9 +25,9 @@ Se modifichi architettura, struttura, comandi, workflow o perimetro descritti qu
 
 ## Struttura
 
-- `game/`: il gioco. `main.ts` (stato, navigazione fra capitoli, mappa, dialoghi, verifica), `scene.ts` (cornice delle scene a livelli e corte disegnata), `tower.ts` (torre composta da immagini), `rooms/` (le altre sale illustrate, una per capitolo, e il cielo comune `sky.ts`; stile in `docs/design/style.md`, sezione 9), `plain.ts` (schermata semplice per i capitoli senza stanza disegnata), `preview.ts` (modalità anteprima `?anteprima` per rivedere le sale), `verify.ts` (verifica di prova), `keyboard.ts` (tastierino matematico e scorciatoie per la tastiera di sistema), `theme.css` (temi per ora del giorno), `style.css`, `assets/` (CC0/OFL, licenze in `game/CREDITS.md`), `public/` (redirect dei vecchi indirizzi delle demo).
+- `game/`: il gioco. `main.ts` (stato, navigazione fra capitoli, mappa, dialoghi, verifica), `scene.ts` (cornice delle scene a livelli e corte disegnata), `tower.ts` (torre composta da immagini), `rooms/` (le altre sale illustrate, una per capitolo, e il cielo comune `sky.ts`; stile in `docs/design/style.md`, sezione 9), `plain.ts` (schermata semplice per i capitoli senza stanza disegnata), `preview.ts` (modalità anteprima `?anteprima` per rivedere le sale), `i18n.ts` (lingue italiano e inglese, `?lang=`), `verify.ts` (verifica di prova), `keyboard.ts` (tastierino matematico e scorciatoie per la tastiera di sistema), `theme.css` (temi per ora del giorno), `style.css`, `assets/` (CC0/OFL, licenze in `game/CREDITS.md`), `public/` (redirect dei vecchi indirizzi delle demo).
 - `content/campaign.json`: sorgente unica dei contenuti, letta dal gioco e dal backend (capitoli, testi, meccanismi, funzioni, derivate attese, indizi).
-- `content/locales/it.json`: messaggi del backend (feedback della verifica). Le altre lingue useranno lo stesso schema con un nuovo file.
+- `content/locales/it.json` ed `en.json`: cataloghi di lingua con le stesse chiavi (interfaccia, racconto di Sherazade, feedback del backend); `content/locales/campaign/en.json` traduce i testi di `campaign.json` per id. Modulo `game/i18n.ts`; decisioni in `docs/design/frontend.md`, sezione «Lingue». Ogni nuova scritta va in entrambe le lingue.
 - `server/app/`: API FastAPI (`/api/health`, `POST /api/puzzles/{id}/verify`), caricamento e controllo della campagna (`content.py`), motore simbolico (`symbolic.py`).
 - `server/tests/`: test API e matematici.
 - `tests/`: test unitari (contenuti, verifica di prova, tastiera) ed end-to-end Playwright (`tests/e2e/game.spec.ts`).
@@ -96,7 +96,7 @@ I test E2E avviano automaticamente i servizi se non sono già attivi. Non usare 
 ## Progressione e accessibilità
 
 - Nessun game over e nessun blocco dovuto a punteggio o aiuti.
-- I capitoli si aprono in sequenza; dentro una stanza i primi tre meccanismi sono in ordine libero e il quarto (campo `exit`) si sblocca dopo gli altri tre.
+- I capitoli si aprono in sequenza; dentro una stanza i meccanismi sono in ordine libero e l'ultimo (campo `exit`) si sblocca dopo gli altri: quattro per stanza, sette nella Camera del Tempo (sei sigilli e la clessidra).
 - Gli indizi sono progressivi, facoltativi e registrati localmente; il punteggio non è una misura diretta dell'apprendimento.
 - Persistenza in `localStorage` con versione contenuto; nessun dato personale.
 - Target touch di almeno 44 px, focus visibile, messaggi testuali oltre al colore, dialoghi con focus nativo e supporto `prefers-reduced-motion`.

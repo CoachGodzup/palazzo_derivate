@@ -24,15 +24,30 @@ test.beforeEach(async ({ page }, testInfo) => {
 });
 
 /**
- * Chiude la tavola di Sherazade che conclude il capitolo e apre il riepilogo.
- * Il dialogo della sala completata, che viene prima, lo salta il gestore dei
- * dialoghi di `beforeEach`.
+ * Dalla fine di un capitolo: il dialogo della sala completata lo salta il
+ * gestore di `beforeEach`; il riepilogo si apre prima e la tavola di Sherazade
+ * dopo. Qui si apre la tavola con «Prosegui» e poi la si chiude, il che porta
+ * al capitolo successivo.
  */
+async function openPassage(page: Page): Promise<void> {
+  const completion = page.locator("#completion-dialog");
+  await expect(completion).toBeVisible({ timeout: 8_000 });
+  await completion.getByRole("button", { name: "Prosegui" }).click();
+  await expect(completion).not.toBeVisible();
+}
+
+/** Chiude la tavola di Sherazade che conclude il capitolo. */
 async function closePassage(page: Page): Promise<void> {
   const book = page.locator("dialog.book");
   await expect(book).toBeVisible({ timeout: 8_000 });
   await book.getByRole("button", { name: /Prosegui|Chiudi il libro/ }).click();
   await expect(book).toHaveCount(0);
+}
+
+/** Su schermi stretti i comandi secondari stanno nel menu a hamburger: lo apre. */
+async function openHudMenu(page: Page): Promise<void> {
+  const menu = page.locator("#menu-button");
+  if (await menu.isVisible()) await menu.click();
 }
 
 async function enterCourt(page: Page): Promise<void> {
@@ -106,11 +121,13 @@ test.describe("corte delle meridiane", () => {
     await expect(litLayer(page, "gate")).toHaveCount(1);
 
     await expect(page.locator(".room-stage")).toHaveClass(/is-complete/);
-    await closePassage(page);
-    await expect(page.locator("#completion-dialog")).toBeVisible();
+    // Il riepilogo arriva prima della tavola e chiude con «Prosegui».
+    const completion = page.locator("#completion-dialog");
+    await expect(completion).toBeVisible({ timeout: 8_000 });
     await expect(page.locator("#final-score")).toHaveText("400");
-    await page.getByRole("button", { name: /Ammira la corte/ }).click();
-    await expect(page.locator(".device").first()).not.toBeVisible();
+    await openPassage(page);
+    await closePassage(page);
+    await expect(page).toHaveURL(/stanza=fontane/);
   });
 
   test("ripristina la corte dopo un reload e la spegne con il reset @smoke", async ({ page }) => {
@@ -121,6 +138,7 @@ test.describe("corte delle meridiane", () => {
     await expect(litLayer(page, "sigil")).toHaveCount(1);
     await expect(page.locator("#hud-score")).toHaveText("100");
 
+    await openHudMenu(page);
     await page.getByRole("button", { name: "Ricomincia la stanza" }).first().click();
     await page.getByRole("button", { name: /Sì, ricomincia/ }).click();
     await expect(page.locator(".layer.is-on")).toHaveCount(0);
@@ -184,18 +202,21 @@ test.describe("sala degli ingranaggi", () => {
     await expect(litLayer(page, "great")).toHaveCount(1);
 
     await expect(page.locator(".room-stage")).toHaveClass(/is-complete/);
-    // Prima parla la Voce, poi Sherazade chiude il capitolo con una tavola.
+    // Prima parla la Voce, poi il riepilogo, e solo alla fine Sherazade chiude
+    // il capitolo con una tavola.
     const dialogue = page.locator("dialog.dialogue-scene");
     await expect(dialogue).toBeVisible({ timeout: 8_000 });
     await expect(dialogue.locator(".dialogue-text")).toHaveText("Nessuna ruota gira da sola.");
     await dialogue.getByRole("button", { name: /Avanti/ }).click();
+    const completion = page.locator("#completion-dialog");
+    await expect(completion).toBeVisible({ timeout: 8_000 });
+    await expect(page.locator("#final-score")).toHaveText("400");
+    await expect(completion.getByRole("button", { name: "Prosegui" })).toBeVisible();
+    await completion.getByRole("button", { name: "Prosegui" }).click();
     const book = page.locator("dialog.book");
     await expect(book).toBeVisible({ timeout: 8_000 });
     await expect(book.locator(".book-text")).toContainText("Galleria degli Specchi");
-    await book.getByRole("button", { name: "Prosegui" }).click();
-    await expect(page.locator("#completion-dialog")).toBeVisible();
-    await expect(page.locator("#final-score")).toHaveText("400");
-    await expect(page.locator("#next-room")).toContainText("Entra nella Galleria degli Specchi");
+    await expect(book.getByRole("button", { name: "Prosegui" })).toBeVisible();
   });
 
   test("ha progressi separati dalla corte", async ({ page }) => {
@@ -317,12 +338,10 @@ test.describe("campagna", () => {
     await solve(page, /sigillo solare/, "2x+2");
     await solve(page, /porta delle meridiane/, "6x-5");
 
-    // Il passaggio si prende dal riepilogo: il pulsante in fondo alla stanza ha lo
-    // stesso testo e compare per un attimo prima che il riepilogo si apra.
+    // Il riepilogo precede la tavola: si prosegue prima al riepilogo, poi si
+    // chiude la tavola e si scende alle fontane.
+    await openPassage(page);
     await closePassage(page);
-    const completion = page.locator("#completion-dialog");
-    await expect(completion).toBeVisible();
-    await completion.getByRole("button", { name: /Scendi nel Cortile delle Fontane/ }).click();
     await expect(page).toHaveURL(/stanza=fontane/);
     await expect(page.locator("#room-title")).toHaveText("Il Cortile delle Fontane");
     await expect(page.locator("#welcome-eyebrow")).toHaveText("Capitolo II · Mattina");
@@ -332,30 +351,44 @@ test.describe("campagna", () => {
     await expect(page.locator("#room-title")).toHaveText("Il Cortile delle Fontane");
   });
 
-  test("chi ammira la stanza completata trova in basso il passaggio alla successiva", async ({
-    page,
-  }) => {
+  test("il riepilogo mostra l'iscrizione corretta prima della tavola", async ({ page }) => {
     await enterCourt(page);
     await solve(page, /Lo gnomone/, "2x");
     await solve(page, /passo dell'ombra/, "4");
     await solve(page, /sigillo solare/, "2x+2");
     await solve(page, /porta delle meridiane/, "6x-5");
 
-    await closePassage(page);
-    // Il riepilogo mostra l'iscrizione della corte cancellata e corretta.
+    // Il riepilogo arriva prima della tavola e mostra l'iscrizione cancellata e corretta.
+    const completion = page.locator("#completion-dialog");
+    await expect(completion).toBeVisible({ timeout: 8_000 });
     const completionPage = page.locator("#completion-page");
     await expect(completionPage.locator("s")).toContainText("la derivata di 5 è 5");
     await expect(completionPage.locator(".notebook-fix")).toContainText("(5)′ = 0");
-    await page.getByRole("button", { name: /Ammira la corte/ }).click();
-    // L'iscrizione compare sulla soglia solo a sala completata, e risulta già trovata.
-    await expect(
-      page.getByRole("button", { name: "Un'iscrizione con il sigillo del Visir" }),
-    ).toHaveClass(/is-found/);
-    await expect(page.locator("#completion-dialog")).not.toBeVisible();
+    await openPassage(page);
+    await closePassage(page);
+    await expect(page).toHaveURL(/stanza=fontane/);
+  });
+
+  test("il passaggio in fondo alla stanza compare solo dopo «Ammira»", async ({ page }) => {
+    await enterCourt(page);
+    await solve(page, /Lo gnomone/, "2x");
+    await solve(page, /passo dell'ombra/, "4");
+    await solve(page, /sigillo solare/, "2x+2");
+    await solve(page, /porta delle meridiane/, "6x-5");
+
+    const completion = page.locator("#completion-dialog");
+    await expect(completion).toBeVisible({ timeout: 8_000 });
+    // Mentre il riepilogo è aperto il passaggio non si vede dietro la modale.
     const next = page.locator("#room-next-button");
+    await expect(next).not.toBeVisible();
+
+    await completion.getByRole("button", { name: /Ammira la corte/ }).click();
+    await expect(completion).not.toBeVisible();
     await expect(next).toBeVisible();
     await expect(next).toContainText("Scendi nel Cortile delle Fontane");
+    // La CTA non salta il racconto: apre la tavola, poi si passa al capitolo.
     await next.click();
+    await closePassage(page);
     await expect(page).toHaveURL(/stanza=fontane/);
   });
 
@@ -394,12 +427,12 @@ test.describe("campagna", () => {
     await expect(page.locator("#collection-count")).toContainText("1 iscrizione su 7");
   });
 
-  test("le campane sono illustrate e il tesoro resta segreto", async ({ page }) => {
-    await page.goto("/?stanza=campane");
+  test("l'hammam è illustrato e il tesoro resta segreto", async ({ page }) => {
+    await page.goto("/?stanza=hammam");
     await expect(page.locator("#welcome-eyebrow")).toHaveText("Capitolo VI · Notte");
-    await page.getByRole("button", { name: /Entra nelle sale/ }).click();
+    await page.getByRole("button", { name: /Entra nell'hammam/ }).click();
     await expect(page.locator("#device-row .device")).toHaveCount(4);
-    await expect(page.locator('.layer[data-kind="greatbell"]')).toHaveCount(1);
+    await expect(page.locator('.layer[data-kind="hotdoor"]')).toHaveCount(1);
 
     await page.goto("/?stanza=tesoro");
     await expect(page.locator("#welcome-eyebrow")).toContainText("Stanza segreta");
@@ -473,7 +506,7 @@ test.describe("cornice", () => {
     await arrival.getByRole("button", { name: /Avanti/ }).click();
     await expect(arrival.locator(".dialogue-who")).toHaveText("Il ladro");
     await expect(arrival.locator(".dialogue-text")).toHaveText(
-      "Per tutti i geni della lampada! Dovevo proprio scegliere quella casa?",
+      "Per tutti i geni della lampada! Dovevo proprio scegliere la casa del capitano delle guardie?",
     );
     for (let i = 0; i < 4; i += 1) await arrival.getByRole("button", { name: /Avanti/ }).click();
     await expect(arrival.locator(".dialogue-who")).toHaveText("Il Custode");
@@ -535,6 +568,7 @@ test.describe("suoni", () => {
     const button = page.locator("#audio-button");
     await expect(button).toHaveAttribute("aria-pressed", "true");
 
+    await openHudMenu(page);
     await button.click();
     await expect(button).toHaveAttribute("aria-pressed", "false");
     await page.reload();
@@ -557,5 +591,69 @@ test.describe("suoni", () => {
     expect(stored["palazzo-derivate:audio:effetti"]).toBe("on");
     expect(stored["palazzo-derivate:audio:musica"]).toBe("off");
     expect(stored["palazzo-derivate:audio:ambiente"]).toBe("off");
+  });
+});
+
+test.describe("lingua inglese", () => {
+  test("con ?lang=en si gioca in inglese, e la scelta resta @smoke", async ({ page }) => {
+    await page.goto("/?lang=en");
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
+    await expect(page.locator("#welcome-title")).toContainText("Court of Sundials");
+    await page.getByRole("button", { name: /Enter the court/ }).click();
+
+    await openPuzzle(page, /sun seal/);
+    await page.locator("#answer-field").evaluate((field) => {
+      (field as HTMLElement & { setValue(value: string): void }).setValue("2x+");
+    });
+    await page.getByRole("button", { name: /Check and activate/ }).click();
+    await expect(page.locator("#verification-feedback")).toHaveClass(/syntax_error/);
+    await expect(page.locator("#verification-feedback")).toContainText("syntax is incomplete");
+
+    await page.locator("#answer-field").evaluate((field) => {
+      (field as HTMLElement & { setValue(value: string): void }).setValue("2x+2");
+    });
+    await page.getByRole("button", { name: /Check and activate/ }).click();
+    await expect(page.locator("#verification-feedback")).toContainText("Well done");
+    await expect(page.locator("#puzzle-dialog")).not.toBeVisible({ timeout: 5_000 });
+    await expect(page.locator("#scene-state")).toHaveText("1 / 4 mechanisms reawakened");
+
+    // Senza `?lang=` la lingua scelta resta; dal taccuino si torna all'italiano.
+    await page.goto("/");
+    await expect(page.locator("#room-title")).toHaveText("The Court of Sundials");
+    await page.getByRole("button", { name: "Read the rules" }).click();
+    await page.locator("#rules-dialog").getByRole("button", { name: "Italiano" }).click();
+    await expect(page.locator("html")).toHaveAttribute("lang", "it");
+    await expect(page.locator("#room-title")).toHaveText("La Corte delle Meridiane");
+  });
+});
+
+test.describe("pulsante di lingua", () => {
+  test("il pulsante in alto passa da italiano a inglese e ritorno", async ({ page }) => {
+    await enterCourt(page);
+    await expect(page.locator("html")).toHaveAttribute("lang", "it");
+    await openHudMenu(page);
+    await expect(page.locator("#lang-button")).toHaveText("EN");
+    await page.locator("#lang-button").click();
+
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
+    await expect(page.locator("#room-title")).toHaveText("The Court of Sundials");
+    await openHudMenu(page);
+    await expect(page.locator("#lang-button")).toHaveText("IT");
+    await page.locator("#lang-button").click();
+    await expect(page.locator("html")).toHaveAttribute("lang", "it");
+  });
+
+  test("su schermo stretto i comandi secondari stanno nell'hamburger", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await enterCourt(page);
+    const menu = page.locator("#menu-button");
+    await expect(menu).toBeVisible();
+    await expect(page.locator("#lang-button")).toBeHidden();
+    await menu.click();
+    await expect(menu).toHaveAttribute("aria-expanded", "true");
+    await expect(page.locator("#lang-button")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(menu).toHaveAttribute("aria-expanded", "false");
+    await expect(page.locator("#lang-button")).toBeHidden();
   });
 });

@@ -12,6 +12,7 @@
 import "./book.css";
 import "./dialogue.css";
 import { gameAudio } from "./audio";
+import { t } from "./i18n";
 import sherazadeFigure from "./assets/personaggi/sherazade.webp";
 import ladroFigure from "./assets/personaggi/ladro.webp";
 import custodeFigure from "./assets/personaggi/custode.webp";
@@ -28,13 +29,8 @@ export interface DialogueLine {
   text: string;
 }
 
-export const SPEAKERS: Record<Speaker, string> = {
-  racconto: "Racconta Sherazade",
-  ladro: "Il ladro",
-  custode: "Il Custode",
-  visir: "Il Visir",
-  voce: "La Voce del Palazzo",
-};
+/** Il nome di chi parla, nella lingua del gioco (`speakers.*` nel catalogo). */
+export const speakerName = (who: Speaker): string => t(`speakers.${who}`);
 
 /**
  * Le figure dei personaggi, ritagliate dalle tavole di Dulac (`CREDITS.md`,
@@ -97,7 +93,7 @@ export interface DialogueOptions {
 export function showDialogue({
   lines,
   label,
-  finalLabel = "Avanti",
+  finalLabel = t("dialogue.next"),
   variant = "scene",
   onDone,
 }: DialogueOptions): void {
@@ -120,7 +116,7 @@ export function showDialogue({
     <nav class="book-controls dialogue-controls">
       <ol class="book-dots" aria-hidden="true">${lines.map(() => "<li></li>").join("")}</ol>
       <button class="book-next" type="button"></button>
-      <button class="book-skip" type="button">Salta</button>
+      <button class="book-skip" type="button">${t("dialogue.skip")}</button>
     </nav>`;
   document.body.append(dialog);
   if (variant === "book") gameAudio.hold(true);
@@ -142,7 +138,7 @@ export function showDialogue({
     line.dataset.who = current.who;
     line.classList.remove("is-shown");
     void line.offsetWidth;
-    who.textContent = SPEAKERS[current.who];
+    who.textContent = speakerName(current.who);
     text.textContent = current.text;
     // Nell'arrivo la figura intera di chi parla; nelle sale il suo ritratto.
     const src = FIGURES[current.who];
@@ -160,7 +156,7 @@ export function showDialogue({
     next.innerHTML =
       i === lines.length - 1
         ? `${finalLabel} <span aria-hidden="true">→</span>`
-        : 'Avanti <span aria-hidden="true">›</span>';
+        : `${t("dialogue.next")} <span aria-hidden="true">›</span>`;
     next.focus();
   };
 
