@@ -906,7 +906,8 @@ math-field::part(virtual-keyboard-toggle) {
 
 /* --- Tastiera matematica (`keyboard.ts`) --------------------------------- */
 
-.keyboard-switch {
+.keyboard-switch,
+.lang-switch {
   display: inline-flex;
   flex-shrink: 0;
   padding: 2px;
@@ -915,7 +916,8 @@ math-field::part(virtual-keyboard-toggle) {
   background: var(--theme-paper-light);
 }
 
-.keyboard-switch button {
+.keyboard-switch button,
+.lang-switch button {
   min-height: 36px;
   padding: 0 12px;
   border: 0;
@@ -927,13 +929,15 @@ math-field::part(virtual-keyboard-toggle) {
   position: relative;
 }
 
-.keyboard-switch button[aria-pressed="true"] {
+.keyboard-switch button[aria-pressed="true"],
+.lang-switch button[aria-pressed="true"] {
   background: var(--theme-accent);
   color: var(--theme-cream);
 }
 
 /* La pillola è alta 36 px: l'area di tocco arriva a 44 px con il bordo e il margine. */
-.keyboard-switch button::after {
+.keyboard-switch button::after,
+.lang-switch button::after {
   content: "";
   position: absolute;
   inset: -6px 0;
@@ -1152,6 +1156,24 @@ kbd {
 .audio-settings .journal-note {
   flex-basis: 100%;
   margin: 0;
+}
+
+/* --- Lingua (`i18n.ts`): IT / EN nel benvenuto e nel taccuino ------------ */
+
+.language-settings .lang-switch {
+  margin: 4px 0;
+}
+
+/* Nel benvenuto la scelta sta nell'angolo, lontana dal pulsante per entrare. */
+.welcome-modal > .lang-switch {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+}
+
+.welcome-modal > .lang-switch button {
+  padding: 0 10px;
+  font-size: 13px;
 }
 
 .rule-card > span {

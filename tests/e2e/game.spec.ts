@@ -585,3 +585,36 @@ test.describe("suoni", () => {
     expect(stored["palazzo-derivate:audio:ambiente"]).toBe("off");
   });
 });
+
+test.describe("lingua inglese", () => {
+  test("con ?lang=en si gioca in inglese, e la scelta resta @smoke", async ({ page }) => {
+    await page.goto("/?lang=en");
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
+    await expect(page.locator("#welcome-title")).toContainText("Court of Sundials");
+    await page.getByRole("button", { name: /Enter the court/ }).click();
+
+    await openPuzzle(page, /sun seal/);
+    await page.locator("#answer-field").evaluate((field) => {
+      (field as HTMLElement & { setValue(value: string): void }).setValue("2x+");
+    });
+    await page.getByRole("button", { name: /Check and activate/ }).click();
+    await expect(page.locator("#verification-feedback")).toHaveClass(/syntax_error/);
+    await expect(page.locator("#verification-feedback")).toContainText("syntax is incomplete");
+
+    await page.locator("#answer-field").evaluate((field) => {
+      (field as HTMLElement & { setValue(value: string): void }).setValue("2x+2");
+    });
+    await page.getByRole("button", { name: /Check and activate/ }).click();
+    await expect(page.locator("#verification-feedback")).toContainText("Well done");
+    await expect(page.locator("#puzzle-dialog")).not.toBeVisible({ timeout: 5_000 });
+    await expect(page.locator("#scene-state")).toHaveText("1 / 4 mechanisms reawakened");
+
+    // Senza `?lang=` la lingua scelta resta; dal taccuino si torna all'italiano.
+    await page.goto("/");
+    await expect(page.locator("#room-title")).toHaveText("The Court of Sundials");
+    await page.getByRole("button", { name: "Read the rules" }).click();
+    await page.locator("#rules-dialog").getByRole("button", { name: "Italiano" }).click();
+    await expect(page.locator("html")).toHaveAttribute("lang", "it");
+    await expect(page.locator("#room-title")).toHaveText("La Corte delle Meridiane");
+  });
+});

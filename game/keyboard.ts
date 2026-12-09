@@ -1,4 +1,5 @@
 import type { MathfieldElement } from "mathlive";
+import { t } from "./i18n";
 
 /**
  * Tastiera delle derivate: un tastierino HTML dentro il dialogo dell'enigma,
@@ -44,10 +45,10 @@ const action = (label: string, name: string, command: PadKey["command"]): PadKey
 
 const digit = (value: string): PadKey => key(value, value, "digit", value);
 
-const POWER = action("□ⁿ", "Esponente", "moveToSuperscript");
-const SQRT = key("√", "Radice quadrata", "operator", "\\sqrt{#0}");
-const FRACTION = key("a/b", "Frazione", "operator", "\\frac{#@}{#?}");
-const RIGHT = action("→", "Sposta a destra", "moveToNextChar");
+const POWER = action("□ⁿ", t("keyboard.power"), "moveToSuperscript");
+const SQRT = key("√", t("keyboard.sqrt"), "operator", "\\sqrt{#0}");
+const FRACTION = key("a/b", t("keyboard.fraction"), "operator", "\\frac{#@}{#?}");
+const RIGHT = action("→", t("keyboard.right"), "moveToNextChar");
 
 /**
  * Quattro righe da sette colonne: entra in 326 px (dialogo su uno schermo da
@@ -56,16 +57,16 @@ const RIGHT = action("→", "Sposta a destra", "moveToNextChar");
  */
 export const PAD_ROWS: readonly (readonly PadKey[])[] = [
   [
-    key("sin", "Seno", "function", "\\sin(#?)"),
-    key("cos", "Coseno", "function", "\\cos(#?)"),
-    key("tan", "Tangente", "function", "\\tan(#?)"),
-    key("ln", "Logaritmo naturale", "function", "\\ln(#?)"),
+    key("sin", t("keyboard.sin"), "function", "\\sin(#?)"),
+    key("cos", t("keyboard.cos"), "function", "\\cos(#?)"),
+    key("tan", t("keyboard.tan"), "function", "\\tan(#?)"),
+    key("ln", t("keyboard.ln"), "function", "\\ln(#?)"),
     digit("7"),
     digit("8"),
     digit("9"),
   ],
   [
-    key("eˣ", "e alla x", "function", "e^{x}"),
+    key("eˣ", t("keyboard.exp"), "function", "e^{x}"),
     SQRT,
     FRACTION,
     POWER,
@@ -75,21 +76,21 @@ export const PAD_ROWS: readonly (readonly PadKey[])[] = [
   ],
   [
     key("x", "x", "operator", "x"),
-    key("x²", "x al quadrato", "operator", "x^2"),
-    key("(", "Parentesi aperta", "operator", "("),
-    key(")", "Parentesi chiusa", "operator", ")"),
+    key("x²", t("keyboard.square"), "operator", "x^2"),
+    key("(", t("keyboard.open"), "operator", "("),
+    key(")", t("keyboard.close"), "operator", ")"),
     digit("1"),
     digit("2"),
     digit("3"),
   ],
   [
-    key("+", "Più", "operator", "+"),
-    key("−", "Meno", "operator", "-"),
-    key("·", "Per", "operator", "\\cdot"),
-    action("←", "Sposta a sinistra", "moveToPreviousChar"),
+    key("+", t("keyboard.plus"), "operator", "+"),
+    key("−", t("keyboard.minus"), "operator", "-"),
+    key("·", t("keyboard.times"), "operator", "\\cdot"),
+    action("←", t("keyboard.left"), "moveToPreviousChar"),
     RIGHT,
     digit("0"),
-    action("⌫", "Cancella", "deleteBackward"),
+    action("⌫", t("keyboard.delete"), "deleteBackward"),
   ],
 ];
 

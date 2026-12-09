@@ -18,7 +18,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "lint:ts": "eslint .",
-    "lint": "UV_PROJECT_ENVIRONMENT=.venv uv run --project server ruff check server && eslint . && prettier --check . && tsc --noEmit"
+    "lint": "UV_PROJECT_ENVIRONMENT=.venv uv run --project server ruff check server && eslint . && prettier --check . && tsc --noEmit",
+    "i18n:gate": "node scripts/i18n-gate.mjs && vitest run tests/i18n.test.ts"
   },
   "dependencies": {
     "mathlive": "^0.111.4"
