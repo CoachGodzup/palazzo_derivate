@@ -1,9 +1,11 @@
 /**
  * Il bazar degli alchimisti (capitolo 2, mezzogiorno, tema "officina").
  *
- * Un ambiente coperto: tende di tela appese al soffitto, una parete di scaffali
- * (giare, calderoni, libri), colonne del palazzo, pavimento di maioliche e,
- * davanti, quattro tavoli da lavoro. Il cielo non si vede (`sky.ts` non ha
+ * Un ambiente coperto: tende di tela appese al soffitto, un'arcata di archi a
+ * tutto sesto fra le colonne (e i lati del portale, che fa da arco centrale)
+ * appena sotto le tende, una parete di scaffali (giare, calderoni, libri),
+ * colonne del palazzo, pavimento di maioliche e, davanti, quattro tavoli da
+ * lavoro. Il cielo non si vede (`sky.ts` non ha
  * il mezzogiorno): c'è solo uno spiraglio di luce piena dall'alto, tra due
  * tende, il cui raggio si scalda a stanza completata mentre le giare degli
  * scaffali si illuminano. I quattro meccanismi:
@@ -63,6 +65,17 @@ import star from "../assets/tower/kenney/star.svg";
 /** Quota del pavimento, uguale a quella della torre. */
 const FLOOR = 522;
 const INK = "#3a2418";
+
+/**
+ * Misure del portale nello sfondo: altezza, scala, larghezza e bordi esterni.
+ * Servono anche all'arcata, che si appoggia ai lati del portale.
+ */
+const PORTAL = (() => {
+  const height = 404;
+  const k = height / 856;
+  const width = 616 * k;
+  return { height, k, width, cx: 640, left: 640 - width / 2, right: 640 + width / 2 };
+})();
 
 const image = (href: string, x: number, y: number, width: number, height = width): string =>
   `<image href="${href}" x="${x}" y="${y}" width="${width}" height="${height}" preserveAspectRatio="none"/>`;
@@ -212,6 +225,66 @@ function bookcase(x0: number, href: string): string {
   return image(href, x0, FLOOR - BOOKS.h * k, BOOKS.w * k, BOOKS.h * k);
 }
 
+/**
+ * Arcata sotto le tende: archi a tutto sesto fra le colonne e i lati del
+ * portale. Ogni arco occupa lo spazio libero fra due sostegni (le colonne sono
+ * larghe 112) e la chiave resta appena sotto il bordo delle tende, così gli
+ * archi si vedono tutti e il portale fa da arco centrale. Disegnata davanti
+ * agli scaffali e dietro a portale e colonne, che ne coprono gli innesti.
+ */
+function arcade(): string {
+  const CROWN = 174;
+  const BAND = 13;
+  // Contorno d'inchiostro spesso come quello di colonne e portale.
+  const INK_WIDTH = BAND + 8;
+  // Sostegni: centri delle colonne (mezza larghezza 56) e lati del portale,
+  // che è già il suo arco e non ne riceve un altro.
+  const supports = [
+    { x: -55, half: 56 },
+    { x: 221, half: 56 },
+    { x: PORTAL.left, half: 0 },
+    { x: PORTAL.right, half: 0 },
+    { x: 1058, half: 56 },
+    { x: 1324, half: 56 },
+    { x: 1575, half: 56 },
+  ];
+  const bays: string[] = [];
+  for (let i = 0; i + 1 < supports.length; i += 1) {
+    const a = supports[i];
+    const b = supports[i + 1];
+    if (!a || !b) continue;
+    // Il vano del portale non porta un arco: ha già il suo.
+    if (a.x === PORTAL.left && b.x === PORTAL.right) continue;
+    const left = a.x + a.half;
+    const right = b.x - b.half;
+    const half = (right - left) / 2;
+    const cx = (left + right) / 2;
+    const spring = CROWN + half;
+    const d = `M ${left} ${spring} A ${half} ${half} 0 0 1 ${right} ${spring}`;
+    // Conci: raggi leggeri sul dorso dell'arco.
+    const ticks = Array.from({ length: 11 }, (_, j) => {
+      const angle = Math.PI + (Math.PI * (j + 0.5)) / 11;
+      const point = (rad: number): [number, number] => [
+        cx + rad * Math.cos(angle),
+        spring + rad * Math.sin(angle),
+      ];
+      const [x1, y1] = point(half - BAND / 2);
+      const [x2, y2] = point(half + BAND / 2);
+      return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#c9a06a" stroke-width="1.5" opacity="0.75"/>`;
+    }).join("");
+    bays.push(
+      // Ombra di contatto del dorso sugli scaffali.
+      `<path d="${d}" fill="none" stroke="${INK}" stroke-opacity="0.14" stroke-width="${BAND + 12}" stroke-linecap="butt" transform="translate(0 5)"/>` +
+        `<path d="${d}" fill="none" stroke="${INK}" stroke-width="${INK_WIDTH}" stroke-linecap="butt"/>` +
+        `<path d="${d}" fill="none" stroke="#e9cfa5" stroke-width="${BAND}" stroke-linecap="butt"/>` +
+        ticks +
+        // Chiave di volta.
+        `<rect x="${cx - 10}" y="${CROWN - INK_WIDTH / 2}" width="20" height="${INK_WIDTH}" rx="2" fill="#f6e2bd" stroke="${INK}" stroke-width="3"/>`,
+    );
+  }
+  return bays.join("");
+}
+
 function background(): string {
   const [red, teal, violet, saffron, green] = [
     "#d94f4f",
@@ -291,6 +364,7 @@ function background(): string {
       [teal, green, saffron, red],
     ]),
     `<rect x="-1300" y="${FLOOR - 96 * 25}" width="3900" height="${96 * 25}" fill="url(#bz-shade)"/>`,
+    arcade(),
     portalBackground(),
     // Soffitto della tenda e spiraglio di luce piena fra due tende.
     `<rect x="-1300" y="-2000" width="3900" height="2000" fill="#4a2c1c"/>`,
@@ -590,11 +664,8 @@ const onTable = (
  * completa, cioè quando il mortaio (l'uscita) ha preparato il composto.
  */
 function portalBackground(): string {
-  const height = 404;
-  const k = height / 856;
-  const width = 616 * k;
+  const { height, k, width, cx } = PORTAL;
   const top = FLOOR - height;
-  const cx = 640;
   const door = { x: cx - 104 * k, y: top + 440 * k, half: 104 * k, height: 408 * k };
   const leaf = (side: -1 | 1): string =>
     at(
