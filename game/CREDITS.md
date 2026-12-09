@@ -253,7 +253,18 @@ soffitto e spiraglio di luce con il suo raggio (`bazaar.ts`).
 | `floor_tile.svg`                                    | Openclipart 169860 "Moorish glazed earthenware tile pattern 2" (Craftsmanspace) | solo la prima piastrella, fondo crema, terracotta e turchese, contorno        |
 | `drop.svg`                                          | disegnato in codice (un percorso, contorno `#3a2418`)                           | nessun pack ha una goccia con contorno                                        |
 
-Animazioni in `rooms/bazaar.css` (bolle, fuoco, gocce, giogo e piatti,
+Le fiamme del braciere e del mortaio sono ora **procedurali in WebGL**
+(`game/fire.ts`), non più immagini: un adattamento dello shader «HYPER VFX
+Fire» di GonchoMaster Industries
+(https://gonchomaster.itch.io/hyper-vfx-godot, pubblicato su
+https://godotshaders.com/shader/hyper-vfx-fire-procedural-flame-with-soft-burn-out/),
+licenza **MIT**, © 2026 GonchoMaster Industries.
+Il testo della licenza è in `assets/bazaar/LICENSE-HYPER-FIRE.txt`. Il contorno
+`#3a2418`, le fasce di colore piatte e i 12 fotogrammi al secondo sono
+adattamenti allo stile della sala. I PNG `fire_*` e `flame_*` restano come
+riserva per i browser senza WebGL.
+
+Animazioni in `rooms/bazaar.css` (bolle, fiamme, gocce, giogo e piatti,
 pestello, ruota).
 
 ### Osservatorio delle Stelle — `assets/observatory/`

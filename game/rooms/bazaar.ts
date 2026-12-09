@@ -19,14 +19,16 @@
  *   composto proibito; accesi, ognuno ha la sua fiamma colorata, le ante si aprono e dietro gira la
  *   prima ruota dentata.
  *
- * Scenario e fiamme sono immagini pronte (`assets/bazaar/`, `assets/tower/`);
- * le ampolle usano i tracciati di `bazaar-paths.ts` (Potion Icons, CC0);
- * calderoni e scaffali vengono da Openclipart (pubblico dominio). Si
- * disegnano in codice solo liquidi, bolle, raggio di luce, tubo e carboni.
- * Crediti in `CREDITS.md`.
+ * Scenario e immagini di riserva delle fiamme vengono da `assets/bazaar/` e
+ * `assets/tower/`; le fiamme accese sono procedurali in WebGL (`fire.ts`), così
+ * non ripetono lo stesso disegno. Le ampolle usano i tracciati di
+ * `bazaar-paths.ts` (Potion Icons, CC0); calderoni e scaffali vengono da
+ * Openclipart (pubblico dominio). Si disegnano in codice liquidi, bolle, raggio
+ * di luce, tubo e carboni. Crediti in `CREDITS.md`.
  */
 import "./bazaar.css";
 import type { SceneDefinition } from "../scene";
+import { fireSurface, type FlameOptions } from "../fire";
 import { FLASK_CORK, FLASK_OUTER } from "./bazaar-paths";
 import booksRed from "../assets/bazaar/books_red.svg";
 import booksTeal from "../assets/bazaar/books_teal.svg";
@@ -70,6 +72,12 @@ const at = (x: number, y: number, content: string): string =>
   `<g transform="translate(${x} ${y})">${content}</g>`;
 const sparkle = (x: number, y: number, size = 40): string =>
   image(star, x - size / 2, y - size / 2, size);
+
+/** Fiamma procedurale alta `h`, con la base appoggiata alla quota `base`. */
+const fireTongue = (x: number, base: number, h: number, options: FlameOptions): string => {
+  const w = h * 0.7;
+  return `<g transform="translate(${x - w / 2} ${base - h})">${fireSurface(w, h, options)}</g>`;
+};
 
 /** Fascia orizzontale ottenuta ripetendo un'immagine. */
 function tiled(id: string, href: string, y: number, w: number, h: number, height = h): string {
@@ -390,9 +398,33 @@ function alembicArt(): string {
     `<circle cx="-52" cy="22" r="8" fill="#6b5a50" stroke="${INK}" stroke-width="5"/>` +
     `<circle cx="-30" cy="20" r="9" fill="#5b4a42" stroke="${INK}" stroke-width="5"/>` +
     `<circle cx="-8" cy="18" r="8" fill="#6b5a50" stroke="${INK}" stroke-width="5"/>`;
-  const fire =
-    group("bz-fire bz-grow", image(fireA, -98, -26, 40, 56) + image(fireA, -22, -26, 40, 56)) +
-    group("flame", group("bz-fire bz-fire-b bz-grow", image(fireB, -62, -34, 44, 64)));
+  const fire = group(
+    "flame",
+    group(
+      "bz-fire-fallback",
+      image(fireA, -98, -26, 40, 56) +
+        image(fireA, -22, -26, 40, 56) +
+        image(fireB, -62, -34, 44, 64),
+    ) +
+      fireTongue(-78, 30, 58, {
+        primary: "#ffd21f",
+        secondary: "#ff9900",
+        seed: 0.2,
+        speed: 1.15,
+      }) +
+      fireTongue(-2, 30, 54, {
+        primary: "#ffd21f",
+        secondary: "#ff9900",
+        seed: 1.3,
+        speed: 1.25,
+      }) +
+      fireTongue(-40, 30, 66, {
+        primary: "#ffb340",
+        secondary: "#f2792b",
+        seed: 0.7,
+        speed: 0.95,
+      }),
+  );
   const drips = [0, 0.5, 1].map(
     (d) =>
       `<g class="bz-drip bz-center" style="--d:${d}s;--fall:90px">${image(drop, 104, -66, 16, 22)}</g>`,
@@ -566,15 +598,9 @@ function compoundMechanism(): string {
   const pestle = (className: string): string =>
     `<g class="${className}">${image(pestleSvg, 8.6, -141, 75.75, 63.9)}</g>`;
   const base = MORTAR_RIM.cy - 4;
-  const flame = (big: string, small: string, x: number, h: number): string =>
-    group("bz-fire bz-grow", image(big, x - h * 0.31, base - h, h * 0.63, h)) +
-    group(
-      "flame",
-      group(
-        "bz-fire bz-fire-b bz-grow",
-        image(small, x - h * 0.22, base - h * 0.7, h * 0.44, h * 0.7),
-      ),
-    );
+  const fallback = (big: string, small: string, x: number, h: number): string =>
+    image(big, x - h * 0.31, base - h, h * 0.63, h) +
+    image(small, x - h * 0.22, base - h * 0.7, h * 0.44, h * 0.7);
   const { cy, rx, ry } = MORTAR_RIM;
   return (
     table(170, 56) +
@@ -582,9 +608,30 @@ function compoundMechanism(): string {
       "bounce",
       group(
         "when-on",
-        flame(greenA, greenB, -30, 58) +
-          flame(fireA, fireB, 30, 54) +
-          flame(violetA, violetB, 0, 76),
+        group(
+          "bz-fire-fallback",
+          fallback(greenA, greenB, -30, 58) +
+            fallback(fireA, fireB, 30, 54) +
+            fallback(violetA, violetB, 0, 76),
+        ) +
+          fireTongue(-30, base, 58, {
+            primary: "#5fdf9e",
+            secondary: "#2fa56c",
+            seed: 0.4,
+            speed: 0.9,
+          }) +
+          fireTongue(30, base, 54, {
+            primary: "#ffcc00",
+            secondary: "#f2792b",
+            seed: 1.1,
+            speed: 1.1,
+          }) +
+          fireTongue(0, base, 76, {
+            primary: "#b07ee8",
+            secondary: "#7a3fb0",
+            seed: 2,
+            speed: 0.95,
+          }),
       ) +
         mortarBack() +
         group(
