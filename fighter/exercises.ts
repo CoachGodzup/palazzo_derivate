@@ -1,5 +1,5 @@
 import content from "../content/fighter.json";
-import { BALANCE, DIFFICULTY_RANK, type AttackLevel, type Difficulty } from "./config";
+import { BALANCE, DIFFICULTY_RANK, MODE, type AttackLevel, type Difficulty } from "./config";
 
 export type Family = "power" | "product" | "quotient" | "trig" | "logexp" | "chain";
 export type StepKey = "product" | "quotient" | "trig" | "logexp" | "inner";
@@ -10,6 +10,9 @@ export type StepKey = "product" | "quotient" | "trig" | "logexp" | "inner";
  */
 export const FAMILIES: readonly Family[] = ["power", "product", "quotient", "trig", "logexp"];
 export const BOSS_FAMILY: Family = "chain";
+
+/** Famiglie in gioco: con la demo «solo monomi» restano le potenze. */
+export const activeFamilies = (): readonly Family[] => (MODE.monomialsOnly ? ["power"] : FAMILIES);
 
 export const FAMILY_NAMES: Record<Family, string> = {
   power: "Potenza",
@@ -39,6 +42,8 @@ export interface Exercise {
   primaryFamily: Family;
   difficulty: Difficulty;
   basePoints: number;
+  /** `c·xⁿ` con n intero positivo: gli esercizi della demo «solo monomi». */
+  monomial?: boolean;
   steps: Partial<Record<StepKey, Step>>;
 }
 
@@ -87,7 +92,7 @@ export class Deck {
 
   slot(index: number): Slot {
     while (this.slots.length <= index) {
-      if (!this.families.length) this.families = shuffled(FAMILIES, this.random);
+      if (!this.families.length) this.families = shuffled(activeFamilies(), this.random);
       if (!this.difficulties.length) {
         this.difficulties = shuffled(BALANCE.difficultyBag, this.random);
       }
@@ -109,6 +114,7 @@ const ATTACK_DIFFICULTY: Record<AttackLevel, Difficulty> = {
  */
 export function raiseSlot(slot: Slot, attack: AttackLevel | undefined): Slot {
   if (!attack) return slot;
+  if (attack === "boss" && MODE.monomialsOnly) return { ...slot, difficulty: "hard" };
   if (attack === "boss") return { family: BOSS_FAMILY, difficulty: "hard" };
   const target = ATTACK_DIFFICULTY[attack];
   return DIFFICULTY_RANK[target] > DIFFICULTY_RANK[slot.difficulty]
@@ -131,13 +137,14 @@ export function pickExercise(options: {
 }): Exercise {
   const { slot, seen, random, needs, exclude } = options;
   const families = options.families ?? [slot.family];
-  const boss = families.includes(BOSS_FAMILY);
+  const boss = families.includes(BOSS_FAMILY) && !MODE.monomialsOnly;
   const tiers: ((exercise: Exercise) => boolean)[] = [
     (e) => families.includes(e.primaryFamily),
     (e) => (e.primaryFamily === BOSS_FAMILY) === boss,
   ];
   const usable = (exercise: Exercise): boolean =>
     exercise.id !== exclude &&
+    (!MODE.monomialsOnly || exercise.monomial === true) &&
     exercise.difficulty === slot.difficulty &&
     (!needs || needs.some((key) => exercise.steps[key] !== undefined));
   for (const fresh of [true, false]) {
@@ -148,5 +155,5 @@ export function pickExercise(options: {
       if (candidates.length) return candidates[Math.floor(random() * candidates.length)];
     }
   }
-  return POOL[0];
+  return POOL.find((exercise) => !MODE.monomialsOnly || exercise.monomial) ?? POOL[0];
 }

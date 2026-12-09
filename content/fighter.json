@@ -10,6 +10,7 @@
       "primaryFamily": "power",
       "difficulty": "easy",
       "basePoints": 100,
+      "monomial": true,
       "steps": {}
     },
     {
@@ -21,6 +22,7 @@
       "primaryFamily": "power",
       "difficulty": "easy",
       "basePoints": 100,
+      "monomial": true,
       "steps": {}
     },
     {
@@ -32,6 +34,7 @@
       "primaryFamily": "power",
       "difficulty": "easy",
       "basePoints": 100,
+      "monomial": true,
       "steps": {}
     },
     {
@@ -43,6 +46,247 @@
       "primaryFamily": "power",
       "difficulty": "easy",
       "basePoints": 100,
+      "monomial": true,
+      "steps": {}
+    },
+    {
+      "id": "power_e5",
+      "expression": "x^2",
+      "latex": "x^{2}",
+      "derivative": "2*x",
+      "derivativeLatex": "2 x",
+      "primaryFamily": "power",
+      "difficulty": "easy",
+      "basePoints": 100,
+      "monomial": true,
+      "steps": {}
+    },
+    {
+      "id": "power_e6",
+      "expression": "x^3",
+      "latex": "x^{3}",
+      "derivative": "3*x^2",
+      "derivativeLatex": "3 x^{2}",
+      "primaryFamily": "power",
+      "difficulty": "easy",
+      "basePoints": 100,
+      "monomial": true,
+      "steps": {}
+    },
+    {
+      "id": "power_e7",
+      "expression": "2*x^2",
+      "latex": "2 x^{2}",
+      "derivative": "4*x",
+      "derivativeLatex": "4 x",
+      "primaryFamily": "power",
+      "difficulty": "easy",
+      "basePoints": 100,
+      "monomial": true,
+      "steps": {}
+    },
+    {
+      "id": "power_e8",
+      "expression": "5*x",
+      "latex": "5 x",
+      "derivative": "5",
+      "derivativeLatex": "5",
+      "primaryFamily": "power",
+      "difficulty": "easy",
+      "basePoints": 100,
+      "monomial": true,
+      "steps": {}
+    },
+    {
+      "id": "power_e9",
+      "expression": "x^4",
+      "latex": "x^{4}",
+      "derivative": "4*x^3",
+      "derivativeLatex": "4 x^{3}",
+      "primaryFamily": "power",
+      "difficulty": "easy",
+      "basePoints": 100,
+      "monomial": true,
+      "steps": {}
+    },
+    {
+      "id": "power_e10",
+      "expression": "-x^2",
+      "latex": "- x^{2}",
+      "derivative": "-2*x",
+      "derivativeLatex": "- 2 x",
+      "primaryFamily": "power",
+      "difficulty": "easy",
+      "basePoints": 100,
+      "monomial": true,
+      "steps": {}
+    },
+    {
+      "id": "power_m4",
+      "expression": "6*x^3",
+      "latex": "6 x^{3}",
+      "derivative": "18*x^2",
+      "derivativeLatex": "18 x^{2}",
+      "primaryFamily": "power",
+      "difficulty": "medium",
+      "basePoints": 150,
+      "monomial": true,
+      "steps": {}
+    },
+    {
+      "id": "power_m5",
+      "expression": "-4*x^5",
+      "latex": "- 4 x^{5}",
+      "derivative": "-20*x^4",
+      "derivativeLatex": "- 20 x^{4}",
+      "primaryFamily": "power",
+      "difficulty": "medium",
+      "basePoints": 150,
+      "monomial": true,
+      "steps": {}
+    },
+    {
+      "id": "power_m6",
+      "expression": "x^6",
+      "latex": "x^{6}",
+      "derivative": "6*x^5",
+      "derivativeLatex": "6 x^{5}",
+      "primaryFamily": "power",
+      "difficulty": "medium",
+      "basePoints": 150,
+      "monomial": true,
+      "steps": {}
+    },
+    {
+      "id": "power_m7",
+      "expression": "5*x^4",
+      "latex": "5 x^{4}",
+      "derivative": "20*x^3",
+      "derivativeLatex": "20 x^{3}",
+      "primaryFamily": "power",
+      "difficulty": "medium",
+      "basePoints": 150,
+      "monomial": true,
+      "steps": {}
+    },
+    {
+      "id": "power_m8",
+      "expression": "-3*x^4",
+      "latex": "- 3 x^{4}",
+      "derivative": "-12*x^3",
+      "derivativeLatex": "- 12 x^{3}",
+      "primaryFamily": "power",
+      "difficulty": "medium",
+      "basePoints": 150,
+      "monomial": true,
+      "steps": {}
+    },
+    {
+      "id": "power_m9",
+      "expression": "8*x^2",
+      "latex": "8 x^{2}",
+      "derivative": "16*x",
+      "derivativeLatex": "16 x",
+      "primaryFamily": "power",
+      "difficulty": "medium",
+      "basePoints": 150,
+      "monomial": true,
+      "steps": {}
+    },
+    {
+      "id": "power_m10",
+      "expression": "x^7",
+      "latex": "x^{7}",
+      "derivative": "7*x^6",
+      "derivativeLatex": "7 x^{6}",
+      "primaryFamily": "power",
+      "difficulty": "medium",
+      "basePoints": 150,
+      "monomial": true,
+      "steps": {}
+    },
+    {
+      "id": "power_h4",
+      "expression": "9*x^5",
+      "latex": "9 x^{5}",
+      "derivative": "45*x^4",
+      "derivativeLatex": "45 x^{4}",
+      "primaryFamily": "power",
+      "difficulty": "hard",
+      "basePoints": 220,
+      "monomial": true,
+      "steps": {}
+    },
+    {
+      "id": "power_h5",
+      "expression": "-7*x^6",
+      "latex": "- 7 x^{6}",
+      "derivative": "-42*x^5",
+      "derivativeLatex": "- 42 x^{5}",
+      "primaryFamily": "power",
+      "difficulty": "hard",
+      "basePoints": 220,
+      "monomial": true,
+      "steps": {}
+    },
+    {
+      "id": "power_h6",
+      "expression": "x^8",
+      "latex": "x^{8}",
+      "derivative": "8*x^7",
+      "derivativeLatex": "8 x^{7}",
+      "primaryFamily": "power",
+      "difficulty": "hard",
+      "basePoints": 220,
+      "monomial": true,
+      "steps": {}
+    },
+    {
+      "id": "power_h7",
+      "expression": "12*x^4",
+      "latex": "12 x^{4}",
+      "derivative": "48*x^3",
+      "derivativeLatex": "48 x^{3}",
+      "primaryFamily": "power",
+      "difficulty": "hard",
+      "basePoints": 220,
+      "monomial": true,
+      "steps": {}
+    },
+    {
+      "id": "power_h8",
+      "expression": "-5*x^7",
+      "latex": "- 5 x^{7}",
+      "derivative": "-35*x^6",
+      "derivativeLatex": "- 35 x^{6}",
+      "primaryFamily": "power",
+      "difficulty": "hard",
+      "basePoints": 220,
+      "monomial": true,
+      "steps": {}
+    },
+    {
+      "id": "power_h9",
+      "expression": "6*x^8",
+      "latex": "6 x^{8}",
+      "derivative": "48*x^7",
+      "derivativeLatex": "48 x^{7}",
+      "primaryFamily": "power",
+      "difficulty": "hard",
+      "basePoints": 220,
+      "monomial": true,
+      "steps": {}
+    },
+    {
+      "id": "power_h10",
+      "expression": "-10*x^3",
+      "latex": "- 10 x^{3}",
+      "derivative": "-30*x^2",
+      "derivativeLatex": "- 30 x^{2}",
+      "primaryFamily": "power",
+      "difficulty": "hard",
+      "basePoints": 220,
+      "monomial": true,
       "steps": {}
     },
     {
@@ -54,6 +298,7 @@
       "primaryFamily": "power",
       "difficulty": "medium",
       "basePoints": 150,
+      "monomial": false,
       "steps": {}
     },
     {
@@ -65,6 +310,7 @@
       "primaryFamily": "power",
       "difficulty": "medium",
       "basePoints": 150,
+      "monomial": false,
       "steps": {}
     },
     {
@@ -76,6 +322,7 @@
       "primaryFamily": "power",
       "difficulty": "medium",
       "basePoints": 150,
+      "monomial": false,
       "steps": {}
     },
     {
@@ -87,6 +334,7 @@
       "primaryFamily": "power",
       "difficulty": "hard",
       "basePoints": 220,
+      "monomial": false,
       "steps": {}
     },
     {
@@ -98,6 +346,7 @@
       "primaryFamily": "power",
       "difficulty": "hard",
       "basePoints": 220,
+      "monomial": false,
       "steps": {}
     },
     {
@@ -109,6 +358,7 @@
       "primaryFamily": "power",
       "difficulty": "hard",
       "basePoints": 220,
+      "monomial": false,
       "steps": {}
     },
     {
@@ -120,6 +370,7 @@
       "primaryFamily": "trig",
       "difficulty": "easy",
       "basePoints": 100,
+      "monomial": false,
       "steps": {}
     },
     {
@@ -131,6 +382,7 @@
       "primaryFamily": "trig",
       "difficulty": "easy",
       "basePoints": 100,
+      "monomial": false,
       "steps": {}
     },
     {
@@ -142,6 +394,7 @@
       "primaryFamily": "trig",
       "difficulty": "easy",
       "basePoints": 100,
+      "monomial": false,
       "steps": {}
     },
     {
@@ -153,6 +406,7 @@
       "primaryFamily": "trig",
       "difficulty": "medium",
       "basePoints": 150,
+      "monomial": false,
       "steps": {}
     },
     {
@@ -164,6 +418,7 @@
       "primaryFamily": "trig",
       "difficulty": "medium",
       "basePoints": 150,
+      "monomial": false,
       "steps": {}
     },
     {
@@ -175,6 +430,7 @@
       "primaryFamily": "trig",
       "difficulty": "medium",
       "basePoints": 150,
+      "monomial": false,
       "steps": {}
     },
     {
@@ -186,6 +442,7 @@
       "primaryFamily": "logexp",
       "difficulty": "easy",
       "basePoints": 100,
+      "monomial": false,
       "steps": {}
     },
     {
@@ -197,6 +454,7 @@
       "primaryFamily": "logexp",
       "difficulty": "easy",
       "basePoints": 100,
+      "monomial": false,
       "steps": {}
     },
     {
@@ -208,6 +466,7 @@
       "primaryFamily": "logexp",
       "difficulty": "easy",
       "basePoints": 100,
+      "monomial": false,
       "steps": {}
     },
     {
@@ -219,6 +478,7 @@
       "primaryFamily": "logexp",
       "difficulty": "medium",
       "basePoints": 150,
+      "monomial": false,
       "steps": {}
     },
     {
@@ -230,6 +490,7 @@
       "primaryFamily": "logexp",
       "difficulty": "medium",
       "basePoints": 150,
+      "monomial": false,
       "steps": {}
     },
     {
@@ -241,6 +502,7 @@
       "primaryFamily": "logexp",
       "difficulty": "medium",
       "basePoints": 150,
+      "monomial": false,
       "steps": {}
     },
     {
@@ -252,6 +514,7 @@
       "primaryFamily": "product",
       "difficulty": "easy",
       "basePoints": 100,
+      "monomial": false,
       "steps": {
         "product": {
           "label": "f'\\cdot g",
@@ -276,6 +539,7 @@
       "primaryFamily": "product",
       "difficulty": "easy",
       "basePoints": 100,
+      "monomial": false,
       "steps": {
         "product": {
           "label": "f'\\cdot g",
@@ -300,6 +564,7 @@
       "primaryFamily": "product",
       "difficulty": "easy",
       "basePoints": 100,
+      "monomial": false,
       "steps": {
         "product": {
           "label": "f'\\cdot g",
@@ -324,6 +589,7 @@
       "primaryFamily": "product",
       "difficulty": "medium",
       "basePoints": 150,
+      "monomial": false,
       "steps": {
         "product": {
           "label": "f'\\cdot g",
@@ -348,6 +614,7 @@
       "primaryFamily": "product",
       "difficulty": "medium",
       "basePoints": 150,
+      "monomial": false,
       "steps": {
         "product": {
           "label": "f'\\cdot g",
@@ -372,6 +639,7 @@
       "primaryFamily": "product",
       "difficulty": "medium",
       "basePoints": 150,
+      "monomial": false,
       "steps": {
         "product": {
           "label": "f'\\cdot g",
@@ -396,6 +664,7 @@
       "primaryFamily": "product",
       "difficulty": "hard",
       "basePoints": 220,
+      "monomial": false,
       "steps": {
         "product": {
           "label": "f'\\cdot g",
@@ -420,6 +689,7 @@
       "primaryFamily": "product",
       "difficulty": "hard",
       "basePoints": 220,
+      "monomial": false,
       "steps": {
         "product": {
           "label": "f'\\cdot g",
@@ -450,6 +720,7 @@
       "primaryFamily": "product",
       "difficulty": "hard",
       "basePoints": 220,
+      "monomial": false,
       "steps": {
         "product": {
           "label": "f'\\cdot g",
@@ -480,6 +751,7 @@
       "primaryFamily": "quotient",
       "difficulty": "easy",
       "basePoints": 100,
+      "monomial": false,
       "steps": {
         "quotient": {
           "label": "f'\\cdot g \\text{ (numeratore)}",
@@ -498,6 +770,7 @@
       "primaryFamily": "quotient",
       "difficulty": "easy",
       "basePoints": 100,
+      "monomial": false,
       "steps": {
         "quotient": {
           "label": "f'\\cdot g \\text{ (numeratore)}",
@@ -516,6 +789,7 @@
       "primaryFamily": "quotient",
       "difficulty": "easy",
       "basePoints": 100,
+      "monomial": false,
       "steps": {
         "quotient": {
           "label": "f'\\cdot g \\text{ (numeratore)}",
@@ -534,6 +808,7 @@
       "primaryFamily": "quotient",
       "difficulty": "medium",
       "basePoints": 150,
+      "monomial": false,
       "steps": {
         "quotient": {
           "label": "f'\\cdot g \\text{ (numeratore)}",
@@ -558,6 +833,7 @@
       "primaryFamily": "quotient",
       "difficulty": "medium",
       "basePoints": 150,
+      "monomial": false,
       "steps": {
         "quotient": {
           "label": "f'\\cdot g \\text{ (numeratore)}",
@@ -582,6 +858,7 @@
       "primaryFamily": "quotient",
       "difficulty": "medium",
       "basePoints": 150,
+      "monomial": false,
       "steps": {
         "quotient": {
           "label": "f'\\cdot g \\text{ (numeratore)}",
@@ -606,6 +883,7 @@
       "primaryFamily": "quotient",
       "difficulty": "hard",
       "basePoints": 220,
+      "monomial": false,
       "steps": {
         "quotient": {
           "label": "f'\\cdot g \\text{ (numeratore)}",
@@ -630,6 +908,7 @@
       "primaryFamily": "quotient",
       "difficulty": "hard",
       "basePoints": 220,
+      "monomial": false,
       "steps": {
         "quotient": {
           "label": "f'\\cdot g \\text{ (numeratore)}",
@@ -654,6 +933,7 @@
       "primaryFamily": "quotient",
       "difficulty": "hard",
       "basePoints": 220,
+      "monomial": false,
       "steps": {
         "quotient": {
           "label": "f'\\cdot g \\text{ (numeratore)}",
@@ -672,6 +952,7 @@
       "primaryFamily": "chain",
       "difficulty": "hard",
       "basePoints": 220,
+      "monomial": false,
       "steps": {
         "inner": {
           "label": "u' \\text{ con } u=3 x",
@@ -690,6 +971,7 @@
       "primaryFamily": "chain",
       "difficulty": "hard",
       "basePoints": 220,
+      "monomial": false,
       "steps": {
         "inner": {
           "label": "u' \\text{ con } u=2 x",
@@ -714,6 +996,7 @@
       "primaryFamily": "chain",
       "difficulty": "hard",
       "basePoints": 220,
+      "monomial": false,
       "steps": {
         "inner": {
           "label": "u' \\text{ con } u=4 x",
@@ -732,6 +1015,7 @@
       "primaryFamily": "chain",
       "difficulty": "hard",
       "basePoints": 220,
+      "monomial": false,
       "steps": {
         "inner": {
           "label": "u' \\text{ con } u=2 x + 1",
@@ -750,6 +1034,7 @@
       "primaryFamily": "chain",
       "difficulty": "hard",
       "basePoints": 220,
+      "monomial": false,
       "steps": {
         "inner": {
           "label": "u' \\text{ con } u=2 x + 1",
@@ -774,6 +1059,7 @@
       "primaryFamily": "chain",
       "difficulty": "hard",
       "basePoints": 220,
+      "monomial": false,
       "steps": {
         "inner": {
           "label": "u' \\text{ con } u=- 3 x",
@@ -798,6 +1084,7 @@
       "primaryFamily": "chain",
       "difficulty": "hard",
       "basePoints": 220,
+      "monomial": false,
       "steps": {
         "inner": {
           "label": "u' \\text{ con } u=2 x + 1",
@@ -816,6 +1103,7 @@
       "primaryFamily": "chain",
       "difficulty": "hard",
       "basePoints": 220,
+      "monomial": false,
       "steps": {
         "inner": {
           "label": "u' \\text{ con } u=3 x - 1",

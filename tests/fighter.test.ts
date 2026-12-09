@@ -1,8 +1,8 @@
-import { describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { Battle, type BattleEvent, type BattleOptions, type PlayerIndex } from "../fighter/battle";
 import { ABILITIES, CHARACTERS, characterById } from "../fighter/characters";
 import { checkDerivativeAnswer } from "../fighter/check";
-import { BALANCE, chainEscalation, comboMultiplier } from "../fighter/config";
+import { BALANCE, MODE, chainEscalation, comboMultiplier } from "../fighter/config";
 import { CpuController } from "../fighter/cpu";
 import {
   BOSS_FAMILY,
@@ -12,6 +12,10 @@ import {
   seededRandom,
   type Exercise,
 } from "../fighter/exercises";
+
+// I test del gioco completo girano con la demo «solo monomi» spenta; il blocco
+// in fondo la riaccende.
+MODE.monomialsOnly = false;
 
 const leibniz = characterById("leibniz");
 const quotient = characterById("quotient");
@@ -340,5 +344,40 @@ describe("Deriv Fighter: CPU", () => {
     expect(stats.correct + stats.wrong).toBeGreaterThan(5);
     expect(battle.players[1].score).toBeGreaterThan(0);
     expect(battle.players[0].score).toBe(0);
+  });
+});
+
+describe("Deriv Fighter: demo solo monomi", () => {
+  beforeAll(() => {
+    MODE.monomialsOnly = true;
+  });
+  afterAll(() => {
+    MODE.monomialsOnly = false;
+  });
+
+  const monomials = (): Exercise[] => POOL.filter((e) => e.monomial);
+
+  it("i monomi sono potenze intere con coefficiente, a tutte le difficoltà", () => {
+    for (const exercise of monomials()) {
+      expect(exercise.primaryFamily, exercise.id).toBe("power");
+      expect(exercise.expression, exercise.id).toMatch(/^-?(\d+\*)?x(\^\d+)?$/);
+    }
+    for (const difficulty of ["easy", "medium", "hard"]) {
+      expect(monomials().filter((e) => e.difficulty === difficulty).length).toBeGreaterThanOrEqual(
+        7,
+      );
+    }
+  });
+
+  it("per tutta la partita escono solo monomi, anche con combo alta e senza boss", () => {
+    const battle = playing(7);
+    for (let turn = 0; turn < 40; turn += 1) {
+      expect(battle.players[0].exercise.monomial, battle.players[0].exercise.id).toBe(true);
+      expect(battle.players[1].exercise.monomial).toBe(true);
+      battle.answer(0, true);
+    }
+    expect(battle.players[0].combo).toBe(40);
+    expect(chainEscalation(5)).toBe("hard");
+    expect(chainEscalation(10)).toBe("hard");
   });
 });

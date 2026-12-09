@@ -55,10 +55,32 @@ def ex(id: str, family: str, difficulty: str, expression: str, **kw: object) -> 
 
 SPECS: list[Spec] = [
     # --- Potenze: x^n con un coefficiente -------------------------------------
+    # I monomi con esponente intero positivo sono la demo «solo monomi»
+    # (10 dicembre 2026): l'esponente va da 1 a 8 e cresce con la difficoltà.
     ex("power_e1", "power", "easy", "x^5"),
     ex("power_e2", "power", "easy", "3*x^4"),
     ex("power_e3", "power", "easy", "7*x"),
     ex("power_e4", "power", "easy", "-2*x^3"),
+    ex("power_e5", "power", "easy", "x^2"),
+    ex("power_e6", "power", "easy", "x^3"),
+    ex("power_e7", "power", "easy", "2*x^2"),
+    ex("power_e8", "power", "easy", "5*x"),
+    ex("power_e9", "power", "easy", "x^4"),
+    ex("power_e10", "power", "easy", "-x^2"),
+    ex("power_m4", "power", "medium", "6*x^3"),
+    ex("power_m5", "power", "medium", "-4*x^5"),
+    ex("power_m6", "power", "medium", "x^6"),
+    ex("power_m7", "power", "medium", "5*x^4"),
+    ex("power_m8", "power", "medium", "-3*x^4"),
+    ex("power_m9", "power", "medium", "8*x^2"),
+    ex("power_m10", "power", "medium", "x^7"),
+    ex("power_h4", "power", "hard", "9*x^5"),
+    ex("power_h5", "power", "hard", "-7*x^6"),
+    ex("power_h6", "power", "hard", "x^8"),
+    ex("power_h7", "power", "hard", "12*x^4"),
+    ex("power_h8", "power", "hard", "-5*x^7"),
+    ex("power_h9", "power", "hard", "6*x^8"),
+    ex("power_h10", "power", "hard", "-10*x^3"),
     ex("power_m1", "power", "medium", "sqrt(x)"),
     ex("power_m2", "power", "medium", "1/x"),
     ex("power_m3", "power", "medium", "4/x^2"),
@@ -320,6 +342,21 @@ def part_step(expression: sp.Expr, source: str) -> dict[str, object]:
     return result
 
 
+def is_monomial(expression: sp.Expr) -> bool:
+    """c·xⁿ con n intero positivo: l'unico tipo di esercizio della demo «solo monomi»."""
+    coefficient, factor = expression.as_coeff_Mul()
+    if not coefficient.is_Number:
+        return False
+    if factor == X:
+        return True
+    return bool(
+        isinstance(factor, sp.Pow)
+        and factor.base == X
+        and factor.exp.is_Integer
+        and factor.exp > 0
+    )
+
+
 def build(spec: Spec) -> dict[str, object]:
     expression = parse_expression(spec.expression)
     derivative = expected_derivative(spec.expression)
@@ -381,6 +418,7 @@ def build(spec: Spec) -> dict[str, object]:
         "primaryFamily": spec.family,
         "difficulty": spec.difficulty,
         "basePoints": BASE_POINTS[spec.difficulty],
+        "monomial": is_monomial(expression),
         "steps": steps,
     }
 

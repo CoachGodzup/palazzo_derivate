@@ -88,6 +88,33 @@ termini; su schermi stretti la striscia scorre in orizzontale e resta ancorata
 all'ultimo addendo. Nei risultati compare il numero di termini in catena; il
 recap della derivata completa è il prossimo passo naturale.
 
+## Demo solo monomi (10 dicembre 2026)
+
+Le derivate complete erano troppo complicate per una prima demo: per ora il
+mazzo contiene **solo monomi**, cioè `c·xⁿ` con `n` intero da 1 a 8 e un
+coefficiente intero (`x⁵`, `3x⁴`, `−2x³`, `7x`). Nessuna somma, nessun
+prodotto o quoziente, nessuna goniometrica, log/esp o funzione composta, e
+niente esponenti negativi o frazionari.
+
+- **Interruttore.** `MODE.monomialsOnly` in `fighter/config.ts`, acceso. Gli
+  altri esercizi restano in `content/fighter.json` (68 in tutto, 24 con
+  `monomial: true`, calcolato da `scripts/fighter_content.py`); per riaccenderli
+  basta metterlo a `false`.
+- **Difficoltà.** Facile: esponente piccolo e coefficiente 1–2 o 5–7
+  (`x²`, `2x²`, `5x`); media: coefficiente fino a 8 e esponente fino a 7;
+  difficile: coefficienti a due cifre o negativi con esponente alto (`−7x⁶`,
+  `12x⁴`). La difficoltà continua a salire con la combo (media a 3, difficile
+  da 4 in su).
+- **Niente boss.** `chainEscalation` non manda più il boss a combo 5: da lì il
+  termine resta difficile.
+- **Personaggi e tecniche.** Le tecniche speciali lavorano su prodotti,
+  quozienti e boss, quindi con soli monomi non hanno bersagli: la barra si
+  carica e resta in attesa. Da decidere se nascondere personaggi e barra nella
+  demo.
+- **Test.** I test del gioco completo girano con l'interruttore spento; il
+  blocco «solo monomi» in `tests/fighter.test.ts` lo riaccende e controlla che
+  per 40 turni escano solo monomi.
+
 ## Scelte della demo
 
 - **Mazzo condiviso.** Le caselle (famiglia, difficoltà) escono nella stessa sequenza per i due giocatori, come i pezzi di un puzzle-battler; l'esercizio dentro la casella è diverso per ciascuno, così non si copia dallo schermo accanto. Famiglie a gruppi di cinque (una per tipo), difficoltà a gruppi di sei (3 facili, 2 medie, 1 difficile).
