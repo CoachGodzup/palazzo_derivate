@@ -103,11 +103,13 @@
    Ogni goccia è due animazioni su due elementi: il guscio va in orizzontale (lineare),
    la goccia sale e ricade (ease-out poi ease-in), così la traiettoria è una parabola.
    Parametri per goccia: --dx, --rise, --fall, --dur, --delay. Solo transform e opacity. */
-.layer.is-on .fo-spray {
+.layer.is-on .fo-spray,
+.room-stage.is-complete .fo-spray {
   animation: fo-spray-x var(--dur) var(--delay) linear infinite;
 }
 
-.layer.is-on .fo-drop {
+.layer.is-on .fo-drop,
+.room-stage.is-complete .fo-drop {
   animation: fo-spray-y var(--dur) var(--delay) infinite;
 }
 
@@ -139,7 +141,8 @@
   }
 }
 
-.layer.is-on .fo-ripple {
+.layer.is-on .fo-ripple,
+.room-stage.is-complete .fo-ripple {
   transform-box: fill-box;
   transform-origin: center;
   animation: fo-ripple 2.2s linear infinite;

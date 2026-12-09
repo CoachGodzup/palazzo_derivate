@@ -584,7 +584,8 @@ function pavement(): string {
 /**
  * Fontanella a calice, come quelle del patio: base a gradini, stelo a balaustro,
  * coppa larga con il bordo scanalato e un filo d'acqua che sgorga al centro
- * (fermo da spento, come tutta l'acqua della sala: gocce sospese).
+ * (da spenta ferma, come tutta l'acqua della sala: gocce sospese; a stanza
+ * completata schizza con le particelle `spray` e `ripples`).
  */
 function chalice(x: number, scale = 1): string {
   const flutes = [-34, -17, 0, 17, 34]
@@ -606,11 +607,21 @@ function chalice(x: number, scale = 1): string {
     flutes +
     rect(-62, -132, 124, 14, MARBLE_LIGHT, 7) +
     `<ellipse cx="0" cy="-124" rx="48" ry="5" fill="${GLASS}" stroke="${INK}" stroke-width="3"/>` +
-    // Zampillo centrale: stelo d'acqua e gocce sospese.
-    line("M 0 -126 L 0 -150", GLASS, 7) +
-    circle(0, -156, 6, GLASS, O3) +
-    circle(-16, -140, 4, GLASS, O3) +
-    circle(16, -140, 4, GLASS, O3) +
+    // Zampillo centrale: da spenta stelo e gocce sospese, a stanza completa
+    // getto, gocce che ricadono e anelli sulla coppa (particelle, niente colonna solida).
+    group(
+      "when-off",
+      line("M 0 -126 L 0 -150", GLASS, 7) +
+        circle(0, -156, 6, GLASS, O3) +
+        circle(-16, -140, 4, GLASS, O3) +
+        circle(16, -140, 4, GLASS, O3),
+    ) +
+    group(
+      "when-on",
+      ripples(0, -124, 40, 4) +
+        spray(0, -126, { count: 9, spread: 30, rise: 38, fall: 4, period: 1.3, r: 3.2 }) +
+        spray(0, -126, { count: 6, spread: 9, rise: 58, fall: 4, period: 1.1, r: 2.8 }),
+    ) +
     `</g>`
   );
 }
