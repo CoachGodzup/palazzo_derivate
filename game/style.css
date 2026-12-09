@@ -518,6 +518,12 @@ body:has(dialog[open]) .room-next {
   visibility: hidden;
 }
 
+body:has(dialog[open]) .room-stage.is-admiring .room-next {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
 .room-next .primary-button {
   min-width: min(100%, 340px);
 }
