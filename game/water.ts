@@ -24,6 +24,10 @@
 /** Pixel del canvas per unità di scena. */
 const RES = 1.5;
 const FPS = 30;
+/** Schiacciamento verticale predefinito del piano d'acqua visto di sbieco. */
+const SQUASH = 0.36;
+/** Istante del fotogramma fermo, in secondi. */
+const STILL_TIME = 4;
 /** Classe dei canvas d'acqua. */
 const CLASS = "fo-water";
 
@@ -36,11 +40,16 @@ uniform vec2 uSize;     // dimensioni in unità di scena
 uniform float uTime;
 uniform float uSeed;
 uniform float uSpeed;
-uniform float uMode;    // 0 vasca (piano di sbieco), 1 cascata verso il basso, 2 cascata verso destra
+uniform float uShift;   // vasca: spostamento in x, per tratti di un canale lungo che devono combaciare
+uniform vec4 uG0;       // suolo: origine del canvas (x, y) in scena, centro di fuga x, scala k0
+uniform vec3 uG1;       // suolo: quota y0 di k0, pendenza di k su y, profondità F
+uniform float uCell;    // vasca: moltiplicatore della grandezza delle celle
+uniform float uSquash;  // vasca: schiacciamento verticale (1 = visto di fronte)
+uniform float uMode;    // 0 vasca (piano di sbieco), 1 cascata verso il basso, 2 cascata verso destra, 3 suolo
 uniform vec3 uEdge;     // cascata: semilarghezza alla sorgente e alla foce (unità di scena), schiuma di labbro e base (0/1)
 
 const float CELL = 62.0;   // lato di una cella al bordo vicino, in unità di scena
-const float SQUASH = 0.36; // schiacciamento verticale del piano visto di sbieco
+const float CELLG = 56.0;   // lato di una cella sul suolo, in unità di scena a scala 1
 
 vec2 hash2(vec2 p) {
   p = vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3)));
@@ -118,7 +127,7 @@ void main() {
   float x = gl_FragCoord.x / uRes.x * uSize.x;
   float t = uTime * uSpeed;
   vec2 o = vec2(uSeed * 7.31, uSeed * 3.17);
-  if (uMode > 0.5) {
+  if (uMode > 0.5 && uMode < 2.5) {
     bool turn = uMode > 1.5;                           // 2: il flusso va verso destra
     float across = turn ? uSize.y : uSize.x;
     float len = turn ? uSize.x : uSize.y;
@@ -130,13 +139,30 @@ void main() {
   vec2 a;
   vec2 b;
   float k;
+  if (uMode > 2.5) {
+    // Suolo: il piano è quello della scena, scala k(y) lineare verso chi guarda
+    // (come la proiezione del disegno). Si risale alle coordinate sul suolo e
+    // l'acqua scorre verso chi guarda.
+    float sx = uG0.x + gl_FragCoord.x / uRes.x * uSize.x;
+    float sy = uG0.y + v * uSize.y;
+    float kc = uG0.w + (sy - uG1.x) * uG1.y;
+    float xg = uG0.z + (sx - uG0.z) / kc;
+    float u = xg / CELLG;
+    // Le canalette laterali, più oblique, stirerebbero le celle lungo il loro verso: si accorciano.
+    float slant = (xg - uG0.z) * uG1.y;
+    float z = (uG1.z / kc) / (CELLG * sqrt(1.0 + slant * slant));
+    k = clamp(kc, 0.55, 1.0);
+    a = voronoi(vec2(u, z + t * 0.4) + o, t * 0.9);
+    b = voronoi(vec2(u * 1.35 + 3.0, z * 1.35 + t * 0.55) + o * 1.3 + 11.0, t * 1.1 + 2.0);
+  } else {
     // Prospettiva: in alto il piano è più compresso.
     k = mix(0.55, 1.0, v);
-    float u = (x - uSize.x * 0.5) / (CELL * k);
-    float z = (v * uSize.y) / (CELL * SQUASH * k);
+    float u = (x - uSize.x * 0.5 + uShift) / (CELL * uCell * k);
+    float z = (v * uSize.y) / (CELL * uCell * uSquash * k);
     // Due mappe: scala e flusso diversi (la seconda va controcorrente).
     a = voronoi(vec2(u + t * 0.16, z + t * 0.03) + o, t * 0.9);
     b = voronoi(vec2(u * 1.35 - t * 0.11, z * 1.35 + t * 0.05) + o * 1.3 + 11.0, t * 1.1 + 2.0);
+  }
 
   float near = (a.x + b.x) * 0.5;
   float edge = min(a.y - a.x, (b.y - b.x) * 1.15);
@@ -165,6 +191,11 @@ interface Renderer {
   uSpeed: WebGLUniformLocation | null;
   uMode: WebGLUniformLocation | null;
   uEdge: WebGLUniformLocation | null;
+  uShift: WebGLUniformLocation | null;
+  uCell: WebGLUniformLocation | null;
+  uSquash: WebGLUniformLocation | null;
+  uG0: WebGLUniformLocation | null;
+  uG1: WebGLUniformLocation | null;
 }
 
 function createRenderer(): Renderer | null {
@@ -210,6 +241,11 @@ function createRenderer(): Renderer | null {
     uSpeed: at("uSpeed"),
     uMode: at("uMode"),
     uEdge: at("uEdge"),
+    uShift: at("uShift"),
+    uCell: at("uCell"),
+    uSquash: at("uSquash"),
+    uG0: at("uG0"),
+    uG1: at("uG1"),
   };
 }
 
@@ -233,6 +269,16 @@ function paint(r: Renderer, target: HTMLCanvasElement, time: number): void {
     .split(",")
     .map(Number);
   gl.uniform3f(r.uEdge, edgeTop, edgeBottom, foam);
+  gl.uniform1f(r.uShift, Number(target.dataset.shift ?? 0));
+  gl.uniform1f(r.uCell, Number(target.dataset.cell ?? 1));
+  gl.uniform1f(r.uSquash, Number(target.dataset.squash ?? SQUASH));
+  const [gx = 0, gy = 0, gcx = 0, gk0 = 1, gy0 = 0, gslope = 0, gdepth = 1] = (
+    target.dataset.ground ?? ""
+  )
+    .split(",")
+    .map(Number);
+  gl.uniform4f(r.uG0, gx, gy, gcx, gk0);
+  gl.uniform3f(r.uG1, gy0, gslope, gdepth);
   gl.clearColor(0, 0, 0, 0);
   gl.clear(gl.COLOR_BUFFER_BIT);
   gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
@@ -243,6 +289,22 @@ function paint(r: Renderer, target: HTMLCanvasElement, time: number): void {
 }
 
 let seedCounter = 0;
+
+/**
+ * Il suolo di una scena in prospettiva: la scala in x vale `k0 + (y − y0)·slope`
+ * attorno al centro di fuga `cx`; `x`, `y` sono l'angolo in alto a sinistra
+ * della superficie in scena; `depth` regola quanto si schiaccia in verticale
+ * (più è alto, più le celle sono basse).
+ */
+export interface GroundProjection {
+  x: number;
+  y: number;
+  cx: number;
+  k0: number;
+  y0: number;
+  slope: number;
+  depth: number;
+}
 
 export interface WaterfallOptions {
   /** Semilarghezza alla sorgente e alla foce, in unità di scena. */
@@ -264,19 +326,43 @@ export interface WaterfallOptions {
 export function waterSurface(
   width: number,
   height: number,
-  options: { fast?: boolean; fall?: WaterfallOptions } = {},
+  options: {
+    fast?: boolean;
+    fall?: WaterfallOptions;
+    /** Pezzo di acqua orizzontale che deve combaciare con i vicini: spostamento in x. */
+    shift?: number;
+    /** Acqua sul suolo di una scena in prospettiva (vedi `GroundProjection`). */
+    ground?: GroundProjection;
+    seed?: number;
+    /** Pixel per unità di scena (predefinito `RES`): meno per superfici molto grandi. */
+    res?: number;
+    /** Vasca: moltiplicatore della grandezza delle celle (predefinito 1). */
+    cell?: number;
+    /** Vasca: schiacciamento verticale; 1 per un canale visto di fronte (predefinito 0,36). */
+    squash?: number;
+  } = {},
 ): string {
   startWater();
-  const { fast = false, fall } = options;
-  const seed = (seedCounter++ * 0.37) % 5;
-  const pw = Math.max(1, Math.round(width * RES));
-  const ph = Math.max(1, Math.round(height * RES));
-  const mode = fall ? (fall.turn ? 2 : 1) : 0;
+  const {
+    fast = false,
+    fall,
+    shift = 0,
+    ground,
+    seed: fixedSeed,
+    res = RES,
+    cell = 1,
+    squash = SQUASH,
+  } = options;
+  const seed = fixedSeed ?? (seedCounter++ * 0.37) % 5;
+  const pw = Math.max(1, Math.round(width * res));
+  const ph = Math.max(1, Math.round(height * res));
+  const mode = ground ? 3 : fall ? (fall.turn ? 2 : 1) : 0;
   const edge = fall ? `${fall.top},${fall.bottom},${fall.foam === false ? 0 : 1}` : "0,0,0";
   return (
     `<foreignObject width="${width}" height="${height}">` +
     `<canvas xmlns="http://www.w3.org/1999/xhtml" class="${CLASS}" width="${pw}" height="${ph}" ` +
-    `data-w="${width}" data-h="${height}" data-seed="${seed.toFixed(2)}" data-speed="${fast ? 1.6 : 1}" data-mode="${mode}" data-edge="${edge}" ` +
+    `data-w="${width}" data-h="${height}" data-seed="${seed.toFixed(2)}" data-speed="${fast ? 1.6 : 1}" data-mode="${mode}" data-edge="${edge}" data-shift="${shift}" data-cell="${cell}" data-squash="${squash}" ` +
+    `data-ground="${ground ? [ground.x, ground.y, ground.cx, ground.k0, ground.y0, ground.slope, ground.depth].join(",") : ""}" ` +
     `style="display:block;width:100%;height:100%"></canvas></foreignObject>`
   );
 }
@@ -291,7 +377,7 @@ export function startWater(): void {
   window.setTimeout(() => {
     const renderer = createRenderer();
     if (!renderer) return;
-    const still = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+    const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
     const surfaces = document.getElementsByClassName(CLASS) as HTMLCollectionOf<HTMLCanvasElement>;
     const start = performance.now();
     let last = 0;
@@ -299,13 +385,29 @@ export function startWater(): void {
       window.requestAnimationFrame(tick);
       if (now - last < 1000 / FPS) return;
       last = now;
-      const time = still ? 4 : (now - start) / 1000;
+      const time = (now - start) / 1000;
+      const stage = document.getElementById("room-stage");
       for (const surface of Array.from(surfaces)) {
-        if (still && surface.dataset.drawn) continue;
+        // Immobile (un solo fotogramma) con `prefers-reduced-motion` e, per l'acqua
+        // dello sfondo, finché la sala è spenta: parte quando la sala si accende.
+        const still =
+          reduced ||
+          (surface.closest(".layer-background") !== null &&
+            !(stage?.classList.contains("is-complete") ?? false));
+        const mode = still ? "still" : "live";
+        if (still && surface.dataset.drawn === mode) continue;
         // Nascosta (altro layout, scena spenta): niente da disegnare.
         if (surface.getClientRects().length === 0) continue;
-        paint(renderer, surface, time);
-        surface.dataset.drawn = "1";
+        const box = surface.getBoundingClientRect();
+        if (
+          box.bottom < 0 ||
+          box.top > window.innerHeight ||
+          box.right < 0 ||
+          box.left > window.innerWidth
+        )
+          continue;
+        paint(renderer, surface, still ? STILL_TIME : time);
+        surface.dataset.drawn = mode;
       }
     };
     window.requestAnimationFrame(tick);
