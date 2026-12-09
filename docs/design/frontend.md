@@ -73,3 +73,15 @@ da scorrere. All'ingresso il carosello si porta sul primo meccanismo ancora da
 riattivare. Le stanze con quattro meccanismi restano a griglia 2 × 2. Codice:
 `#device-track` in `game/index.html`, `renderDeviceRow` e `bindCarousel` in
 `game/main.ts`.
+
+## HUD e drappo su smartphone
+
+Dal 2026-12-09: il drappo del titolo e i quattro pulsanti rotondi (mappa,
+regole, suoni, ricomincia) non devono mai sbordare dal bordo dello schermo.
+Sopra i 440 px restano sulla riga del punteggio con pulsanti da 48 px; fino a
+440 px scendono a 44 px con spaziatura ridotta, la misura minima dei target
+touch. Sotto i 370 px le stelle decorative spariscono e lasciano tutto lo
+spazio al punteggio. Prima la soglia era a 400 px: fra 401 e 414 px (Pixel 7,
+Galaxy S20) e fra 341 e 351 px l'HUD era più largo del contenitore e l'ultimo
+pulsante finiva tagliato. Codice: `.hud`, `.hud-actions` e le due media query
+in `game/style.css`.
