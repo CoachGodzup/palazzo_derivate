@@ -59,18 +59,14 @@ const EMERALD = "#2f9e63";
 const CRIMSON = "#d3202a";
 const AMBER = "#ffb347";
 
-/** L'arco a ferro di cavallo che regge i sigilli: centro, raggio, estremi. */
-const ARCH = { cx: 640, cy: 330, r: 229, from: 15, to: 165 };
-const polar = (deg: number): { x: number; y: number } => ({
-  x: Math.round(ARCH.cx + ARCH.r * Math.cos((deg * Math.PI) / 180)),
-  y: Math.round(ARCH.cy + ARCH.r * Math.sin((deg * Math.PI) / 180)),
-});
+/** L'arco a ferro di cavallo del portale della clessidra: centro e raggio medio. */
+const ARCH = { cx: 640, cy: 205 };
 
-/** I sei sigilli lungo l'arco, da sinistra a destra (angoli con la y in giù). */
+/** I sei sigilli negli stipiti del portale: tre a sinistra, tre a destra, dall'alto. */
 const SEALS = ["seal-gear", "seal-sand", "seal-orbit", "seal-flame", "seal-mirror", "seal-water"];
-const SEAL_ANGLES = [165, 213, 251, 289, 327, 15];
+const SEAL_ROWS = [300, 386, 472];
 const SEAL_PLACES = Object.fromEntries(
-  SEALS.map((kind, i) => [kind, { ...polar(SEAL_ANGLES[i]), scale: 1 }]),
+  SEALS.map((kind, i) => [kind, { x: i < 3 ? 488 : 792, y: SEAL_ROWS[i % 3], scale: 0.86 }]),
 );
 
 const image = (href: string, x: number, y: number, width: number, height = width): string =>
@@ -119,11 +115,11 @@ function skies(): string {
 
 /*
  * La sala è disegnata nei colori veri della madrasa Tilya-Kori di Samarcanda:
- * muri di lapislazzuli con arabeschi d'oro, cornice a muqarnas, fascia
- * d'iscrizione, arcate cieche e finestre a sesto acuto, zoccolo di marmo e
- * pavimento a scacchi in prospettiva. Al centro il mihrab della Mezquita di
- * Cordova: alfiz, arco a ferro di cavallo con conci a raggiera, pennacchi d'oro
- * e il registro alto di archetti lobati. La velatura `tm-corrupt` (moltiplica)
+ * in alto un registro di nicchie lobate come quello del mihrab di Cordova, poi
+ * cornice a muqarnas, fascia d'iscrizione, muri di lapislazzuli con arabeschi
+ * d'oro, finestre a sesto acuto e nicchie, zoccolo di marmo e pavimento a
+ * scacchi in prospettiva. Al centro il portale della clessidra, sul modello
+ * della Puerta de San Esteban (`portal`). La velatura `tm-corrupt` (moltiplica)
  * vira l'oro in carminio e il blu in nero finché la sala non è risolta.
  */
 
@@ -131,13 +127,14 @@ const IVORY = "#f1e6cc";
 const MARBLE = "#e6d6b4";
 const DEEP = "#142f73";
 const WALL_BLUE = "#1f418f";
-const CEILING = "#102257";
 
 /** Quote orizzontali della parete: soffitto, muqarnas, iscrizione, arcate, zoccolo. */
 const CORNICE = 96;
 const KUFIC = 140;
 const ARCADE = 166;
 const DADO = FLOOR - 64;
+/** Due soli ordini di nicchie lobate; sopra, il soffitto a cassettoni. */
+const NICHES_TOP = CORNICE - 2 * 128;
 const TOP = FLOOR - 336 * 6;
 
 /** Le campate ai lati del mihrab: finestre e nicchie alternate. */
@@ -161,8 +158,21 @@ function pointed(cx: number, bottom: number, half = HALF, r = ARC_R, spring = SP
   return `M ${cx - half} ${bottom} L ${cx - half} ${spring} A ${r} ${r} 0 0 1 ${cx} ${(spring - h).toFixed(1)} A ${r} ${r} 0 0 1 ${cx + half} ${spring} L ${cx + half} ${bottom}`;
 }
 
-/** Il mihrab: alfiz, arco a ferro di cavallo, colonne. */
-const MIHRAB = { left: 350, right: 930, top: 40, band: 28, inner: 200, outer: 258 };
+/** Il portale: alfiz, arco, architrave, vano della clessidra, stipiti. */
+const PORTAL = {
+  alfizLeft: 400,
+  alfizRight: 880,
+  alfizTop: -24,
+  band: 20,
+  inner: 150,
+  outer: 198,
+  impost: 262,
+  lintel: 244,
+  doorLeft: 528,
+  doorRight: 752,
+  jambLeft: 448,
+  jambRight: 832,
+};
 const at2 = (r: number, deg: number): string => {
   const a = (deg * Math.PI) / 180;
   return `${(ARCH.cx + r * Math.cos(a)).toFixed(1)} ${(ARCH.cy + r * Math.sin(a)).toFixed(1)}`;
@@ -176,11 +186,29 @@ function patterns(): string {
     `<g fill="none" stroke="${GOLD}" stroke-width="2" opacity="0.6"><circle cx="14" cy="24" r="9"/><circle cx="34" cy="24" r="9"/><circle cx="24" cy="14" r="9"/><circle cx="24" cy="34" r="9"/></g>` +
     `<circle cx="24" cy="24" r="3" fill="${GOLD}"/><circle cx="0" cy="0" r="2.5" fill="${GOLD}"/><circle cx="48" cy="48" r="2.5" fill="${GOLD}"/><circle cx="0" cy="48" r="2.5" fill="${GOLD}"/><circle cx="48" cy="0" r="2.5" fill="${GOLD}"/>` +
     `</pattern>`;
-  const stars =
-    `<pattern id="tm-stars" width="60" height="60" patternUnits="userSpaceOnUse">` +
-    `<rect width="60" height="60" fill="${CEILING}"/>` +
-    `<g transform="translate(30 30)" fill="none" stroke="${GOLD}" stroke-width="2" opacity="0.7"><rect x="-12" y="-12" width="24" height="24"/><rect x="-12" y="-12" width="24" height="24" transform="rotate(45)"/></g>` +
-    `<path d="M0 30 H18 M42 30 H60 M30 0 V18 M30 42 V60" stroke="${GOLD}" stroke-width="1.5" opacity="0.45"/>` +
+  // Il registro alto del mihrab di Cordova: archetti lobati con un albero d'oro.
+  const leaves = [52, 70, 88]
+    .map(
+      (y) =>
+        `<ellipse cx="29" cy="${y}" rx="7" ry="3.5" fill="${GOLD}"/><ellipse cx="43" cy="${y}" rx="7" ry="3.5" fill="${GOLD}"/>`,
+    )
+    .join("");
+  const coffers =
+    `<pattern id="tm-coffers" width="80" height="80" patternUnits="userSpaceOnUse">` +
+    `<rect width="80" height="80" fill="#5a3a22"/>` +
+    `<rect x="8" y="8" width="64" height="64" fill="#132a66" stroke="${INK}" stroke-width="3"/>` +
+    `<rect x="18" y="18" width="44" height="44" fill="#1f418f" stroke="${GOLD}" stroke-width="2"/>` +
+    `<circle cx="40" cy="40" r="6" fill="${GOLD}" stroke="${INK}" stroke-width="2"/>` +
+    `</pattern>`;
+  const niches =
+    `<pattern id="tm-niches" x="0" y="${CORNICE - 128}" width="72" height="128" patternUnits="userSpaceOnUse">` +
+    `<rect width="72" height="128" fill="${MARBLE}"/>` +
+    `<path d="M10 120 V44 a10 10 0 0 1 8 -12 a12 12 0 0 1 18 -14 a12 12 0 0 1 18 14 a10 10 0 0 1 8 12 V120 Z" fill="${LAPIS}" stroke="${INK}" stroke-width="2.5"/>` +
+    `<path d="M36 116 V34" stroke="${GOLD}" stroke-width="3"/><circle cx="36" cy="32" r="5" fill="${GOLD}"/>` +
+    leaves +
+    `<rect x="0" y="120" width="72" height="8" fill="${GOLD}" stroke="${INK}" stroke-width="2"/>` +
+    `<rect x="-2" y="40" width="6" height="80" fill="${IVORY}" stroke="${INK}" stroke-width="1.5"/>` +
+    `<rect x="68" y="40" width="6" height="80" fill="${IVORY}" stroke="${INK}" stroke-width="1.5"/>` +
     `</pattern>`;
   const cell = (x: number, y: number): string =>
     `<path d="M${x} ${y + 22} L${x} ${y + 10} Q${x + 16} ${y - 4} ${x + 32} ${y + 10} L${x + 32} ${y + 22} Z" fill="${TURQUOISE}" stroke="${INK}" stroke-width="2"/>` +
@@ -209,7 +237,7 @@ function patterns(): string {
     `<path d="M40 14 L64 32 L40 50 L16 32 Z" fill="none" stroke="#b89a5a" stroke-width="2"/>` +
     `<circle cx="40" cy="32" r="5" fill="${GOLD}"/>` +
     `</pattern>`;
-  return `<defs>${kundal}${stars}${muqarnas}${kufic}${kuficTall}${dadoPanel}</defs>`;
+  return `<defs>${kundal}${coffers}${niches}${muqarnas}${kufic}${kuficTall}${dadoPanel}</defs>`;
 }
 
 /** Maschera delle finestre: muro e velatura non le coprono. */
@@ -227,15 +255,17 @@ const rect = (x: number, y: number, w: number, h: number, fill: string, extra = 
 const hline = (y: number, color = GOLD, width = 4): string =>
   line(`M -1300 ${y} H 2600`, color, width);
 
-/** Soffitto stellato, muqarnas, iscrizione, parete ad arabeschi. */
+/** Soffitto a cassettoni, due ordini di nicchie lobate, muqarnas, iscrizione, parete. */
 function walls(): string {
   return (
     `<g mask="url(#tm-windows)">` +
-    rect(-1300, TOP, 3900, CORNICE - TOP, "url(#tm-stars)") +
+    rect(-1300, TOP, 3900, NICHES_TOP - TOP, "url(#tm-coffers)") +
+    rect(-1300, NICHES_TOP, 3900, CORNICE - NICHES_TOP, "url(#tm-niches)") +
     rect(-1300, CORNICE, 3900, KUFIC - CORNICE, "url(#tm-muqarnas)") +
     rect(-1300, KUFIC, 3900, ARCADE - KUFIC, "url(#tm-kufic)") +
     rect(-1300, ARCADE, 3900, DADO - ARCADE, "url(#tm-kundal)") +
     `</g>` +
+    rect(-1300, NICHES_TOP - 14, 3900, 14, GOLD, ` stroke="${INK}" stroke-width="4"`) +
     hline(CORNICE, INK, 6) +
     hline(CORNICE + 3) +
     hline(KUFIC, INK, 5) +
@@ -337,80 +367,119 @@ const band = (x: number, y: number, w: number, h: number): string =>
     ` stroke="${INK}" stroke-width="3"`,
   );
 
-/** Il mihrab della Mezquita di Cordova, che incornicia la clessidra. */
-function mihrab(): string {
-  const { left, right, top, band: B, inner, outer } = MIHRAB;
-  const width = right - left;
-  // Registro alto: sette archetti lobati con un albero d'oro.
-  const lobes = Array.from({ length: 7 }, (_, k) => {
-    const w = (width - 16) / 7;
-    const x = left + 8 + k * w + w / 2;
-    const half = w / 2 - 6;
-    return (
-      `<path d="M ${x - half} ${top - 4} V ${top - 70} a ${half / 2} ${half / 2} 0 0 1 ${half} -6 a ${half / 2} ${half / 2} 0 0 1 ${half} 6 V ${top - 4} Z" fill="${LAPIS}" stroke="${INK}" stroke-width="3"/>` +
-      line(`M ${x} ${top - 10} V ${top - 66}`, GOLD, 3) +
-      [-50, -36, -22]
-        .map(
-          (dy) =>
-            `<ellipse cx="${x - 7}" cy="${top + dy}" rx="7" ry="3.5" fill="${GOLD}"/><ellipse cx="${x + 7}" cy="${top + dy}" rx="7" ry="3.5" fill="${GOLD}"/>`,
-        )
-        .join("")
-    );
-  }).join("");
-  const register =
-    rect(left, top - 90, width, 90, IVORY, ` stroke="${INK}" stroke-width="4"`) + lobes;
-  // Alfiz: fondo di marmo, fascia d'iscrizione, pennacchi d'oro con rosoni.
+/**
+ * Il portale della clessidra, sul modello della Puerta de San Esteban della
+ * Mezquita di Cordova: alfiz con fascia d'iscrizione, arco a ferro di cavallo
+ * con conci alternati di mattone e di marmo scolpito, lunetta cieca sopra un
+ * architrave e, al posto della porta, il vano dove è incastonata la clessidra.
+ * Negli stipiti, tre per lato, i sei sigilli; nella lunetta sorge la grande
+ * ruota del Meccanismo del Tempo.
+ */
+function portal(): string {
+  const { alfizLeft, alfizRight, alfizTop, impost, band: B, inner, outer, lintel } = PORTAL;
+  const width = alfizRight - alfizLeft;
+  const { doorLeft, doorRight, jambLeft, jambRight } = PORTAL;
+  // Alfiz: fondo d'oro nei pennacchi, fascia d'iscrizione, rosoni agli angoli.
   const alfiz =
-    rect(left, top, width, FLOOR - top, MARBLE, ` stroke="${INK}" stroke-width="6"`) +
-    band(left, top, width, B) +
-    band(left, top, B, FLOOR - top) +
-    band(right - B, top, B, FLOOR - top) +
     rect(
-      left + B + 8,
-      top + B + 8,
-      width - 2 * B - 16,
-      ARCH.cy - top - B - 8,
+      alfizLeft,
+      alfizTop,
+      width,
+      impost - alfizTop,
       "#d9a441",
-      ` stroke="${INK}" stroke-width="3"`,
+      ` stroke="${INK}" stroke-width="6"`,
     ) +
-    [left + B + 52, right - B - 52]
-      .map(
-        (x) =>
-          `<circle cx="${x}" cy="${top + B + 52}" r="30" fill="${LAPIS}" stroke="${INK}" stroke-width="3"/>` +
-          rosette(x, top + B + 52, 30, GOLD),
-      )
+    band(alfizLeft, alfizTop, width, B) +
+    band(alfizLeft, alfizTop, B, impost - alfizTop) +
+    band(alfizRight - B, alfizTop, B, impost - alfizTop) +
+    [alfizLeft + B + 30, alfizRight - B - 30]
+      .map((x) => rosette(x, alfizTop + B + 30, 26, GOLD))
       .join("");
-  // La nicchia: blu profondo, con la grande ruota del Meccanismo del Tempo.
-  const a = (deg: number): string => at2(inner, deg);
-  const niche =
-    `<path d="M ${a(165).split(" ")[0]} ${FLOOR} L ${a(165)} A ${inner} ${inner} 0 1 1 ${a(15)} L ${a(15).split(" ")[0]} ${FLOOR} Z" fill="${DEEP}" stroke="${INK}" stroke-width="5"/>` +
-    image(glow, ARCH.cx - 220, ARCH.cy - 240, 440) +
-    wheel(gearBrass, ARCH.cx, ARCH.cy - 10, 330, "tm-cw") +
-    wheel(gearCopper, ARCH.cx - 150, FLOOR - 70, 120, "tm-ccw") +
-    wheel(gearCopper, ARCH.cx + 150, FLOOR - 70, 120, "tm-ccw");
-  // Conci a raggiera: oro, lapislazzuli, turchese, terracotta.
-  const colors = ["#e2b54a", LAPIS, "#e2b54a", TURQUOISE, "#e2b54a", "#b8452f"];
-  const wedges = Array.from({ length: 21 }, (_, k) => {
-    const a0 = 165 + k * 10;
-    const a1 = a0 + 10;
+  // Lunetta: lapislazzuli ad arabeschi, con la ruota che sorge dall'architrave.
+  const left = at2(inner, 165).split(" ");
+  const right = at2(inner, 15).split(" ");
+  const tympanumPath = `M ${left[0]} ${lintel} L ${left[0]} ${left[1]} A ${inner} ${inner} 0 1 1 ${right[0]} ${right[1]} L ${right[0]} ${lintel} Z`;
+  const tympanum =
+    `<defs><clipPath id="tm-tympanum"><path d="${tympanumPath}"/></clipPath></defs>` +
+    `<path d="${tympanumPath}" fill="url(#tm-kundal)" stroke="${INK}" stroke-width="5"/>` +
+    `<g clip-path="url(#tm-tympanum)">` +
+    image(glow, ARCH.cx - 170, lintel - 190, 340) +
+    wheel(gearBrass, ARCH.cx, lintel + 10, 250, "tm-cw") +
+    `</g>` +
+    `<path d="M ${at2(inner - 16, 170)} A ${inner - 16} ${inner - 16} 0 1 1 ${at2(inner - 16, 10)}" fill="none" stroke="${GOLD}" stroke-width="3" stroke-dasharray="4 8"/>`;
+  // Conci a raggiera: mattone rosso e marmo scolpito, alternati.
+  const wedges = Array.from({ length: 15 }, (_, k) => {
+    const a0 = 165 + k * 14;
+    const a1 = a0 + 14;
     const d = `M ${at2(outer, a0)} A ${outer} ${outer} 0 0 1 ${at2(outer, a1)} L ${at2(inner, a1)} A ${inner} ${inner} 0 0 0 ${at2(inner, a0)} Z`;
-    const mid = at2((inner + outer) / 2, a0 + 5).split(" ");
+    const carved = k % 2 === 1;
+    const mid = at2((inner + outer) / 2, a0 + 7).split(" ");
     return (
-      `<path d="${d}" fill="${colors[k % colors.length]}" stroke="${INK}" stroke-width="3"/>` +
-      `<circle cx="${mid[0]}" cy="${mid[1]}" r="5" fill="${IVORY}" stroke="${INK}" stroke-width="1.5"/>`
+      `<path d="${d}" fill="${carved ? IVORY : "#b8452f"}" stroke="${INK}" stroke-width="3"/>` +
+      (carved
+        ? `<g transform="translate(${mid[0]} ${mid[1]}) rotate(${a0 + 7 + 90})"><path d="M0 -16 L7 0 L0 16 L-7 0 Z" fill="none" stroke="${GOLD}" stroke-width="2.5"/><circle r="3" fill="${GOLD}"/></g>`
+        : `<path d="M ${at2(inner + 8, a0 + 7)} L ${at2(outer - 8, a0 + 7)}" stroke="#7a2a1c" stroke-width="2"/>`)
     );
   }).join("");
   const moulding =
-    `<path d="M ${at2(outer + 8, 165)} A ${outer + 8} ${outer + 8} 0 1 1 ${at2(outer + 8, 15)}" fill="none" stroke="${INK}" stroke-width="12"/>` +
-    `<path d="M ${at2(outer + 8, 165)} A ${outer + 8} ${outer + 8} 0 1 1 ${at2(outer + 8, 15)}" fill="none" stroke="${IVORY}" stroke-width="7"/>`;
-  const imposts = [165, 15]
-    .map((deg) => {
-      const x = Number(at2((inner + outer) / 2, deg).split(" ")[0]);
-      const y = Number(at2((inner + outer) / 2, deg).split(" ")[1]);
-      return pillar(x, y + 10, FLOOR, 24, "#2e5249");
-    })
+    `<path d="M ${at2(outer + 7, 165)} A ${outer + 7} ${outer + 7} 0 1 1 ${at2(outer + 7, 15)}" fill="none" stroke="${INK}" stroke-width="12"/>` +
+    `<path d="M ${at2(outer + 7, 165)} A ${outer + 7} ${outer + 7} 0 1 1 ${at2(outer + 7, 15)}" fill="none" stroke="${IVORY}" stroke-width="7"/>`;
+  // Architrave scolpito sopra il vano.
+  const beam = band(Number(left[0]) - 4, lintel - 22, Number(right[0]) - Number(left[0]) + 8, 22);
+  // Il vano: profondo, con gli sguanci in ombra e due piccole ruote sul fondo.
+  const door =
+    rect(
+      doorLeft,
+      lintel,
+      doorRight - doorLeft,
+      FLOOR - lintel,
+      DEEP,
+      ` stroke="${INK}" stroke-width="5"`,
+    ) +
+    `<path d="M ${doorLeft} ${lintel} L ${doorLeft + 16} ${lintel + 16} V ${FLOOR} H ${doorLeft} Z" fill="#0b1b45"/>` +
+    `<path d="M ${doorRight} ${lintel} L ${doorRight - 16} ${lintel + 16} V ${FLOOR} H ${doorRight} Z" fill="#0b1b45"/>` +
+    `<path d="M ${doorLeft} ${lintel} H ${doorRight} L ${doorRight - 16} ${lintel + 16} H ${doorLeft + 16} Z" fill="#0e2154"/>` +
+    image(glow, ARCH.cx - 150, lintel + 40, 300) +
+    wheel(gearCopper, doorLeft + 46, FLOOR - 64, 84, "tm-ccw") +
+    wheel(gearCopper, doorRight - 46, FLOOR - 64, 84, "tm-ccw");
+  // Stipiti di marmo con le sedi dei sigilli, e le imposte dell'arco.
+  const jamb = (x0: number, x1: number): string =>
+    rect(x0, impost, x1 - x0, FLOOR - impost, MARBLE, ` stroke="${INK}" stroke-width="5"`) +
+    rect(
+      x0 + 8,
+      impost + 22,
+      x1 - x0 - 16,
+      FLOOR - impost - 30,
+      "none",
+      ` stroke="${GOLD}" stroke-width="3"`,
+    ) +
+    [300, 386, 472]
+      .map(
+        (y) =>
+          `<circle cx="${(x0 + x1) / 2}" cy="${y}" r="44" fill="#6b5634" stroke="${INK}" stroke-width="4"/>`,
+      )
+      .join("");
+  const imposts = [
+    [jambLeft - 14, doorLeft + 6],
+    [doorRight - 6, jambRight + 14],
+  ]
+    .map(
+      ([x0, x1]) =>
+        rect(x0, impost - 14, x1 - x0, 16, IVORY, ` stroke="${INK}" stroke-width="4"`) +
+        line(`M ${x0 + 4} ${impost - 6} H ${x1 - 4}`, GOLD, 3),
+    )
     .join("");
-  return register + alfiz + niche + moulding + wedges + imposts;
+  return (
+    alfiz +
+    tympanum +
+    moulding +
+    wedges +
+    beam +
+    door +
+    jamb(jambLeft, doorLeft) +
+    jamb(doorRight, jambRight) +
+    imposts
+  );
 }
 
 /** Fase 3: maioliche turchesi sullo zoccolo. */
@@ -484,34 +553,41 @@ function corruption(): string {
  * pavimento. Rosse, poi ambra (fase 2), poi spente (fase 4).
  */
 function cracks(): string {
-  const { left, right, top, band: B, inner, outer } = MIHRAB;
-  const joint = (deg: number): string => `M ${at2(inner - 4, deg)} L ${at2(outer + 12, deg)}`;
+  const { alfizLeft, alfizRight, alfizTop, band: B, inner, outer, impost, lintel } = PORTAL;
+  const { doorLeft, doorRight, jambLeft, jambRight } = PORTAL;
+  const joint = (deg: number): string => `M ${at2(inner - 4, deg)} L ${at2(outer + 10, deg)}`;
   const arc = (r: number, a0: number, a1: number): string =>
     `M ${at2(r, a0)} A ${r} ${r} 0 0 1 ${at2(r, a1)}`;
   const frame = (cx: number): string =>
     `M ${cx - 64} ${DADO} V ${ARCADE + 18} H ${cx + 10} M ${cx + 64} ${ARCADE + 60} V ${DADO - 40}`;
   const paths = [
-    // Alfiz: i due bordi interni della fascia e un tratto in alto.
-    `M ${left + B} ${FLOOR} V ${top + B} H ${left + 190}`,
-    `M ${right - B} ${FLOOR - 30} V ${top + B} H ${right - 150}`,
+    // Alfiz: i bordi interni della fascia.
+    `M ${alfizLeft + B} ${impost - 14} V ${alfizTop + B} H ${alfizLeft + 170}`,
+    `M ${alfizRight - B} ${impost - 40} V ${alfizTop + B} H ${alfizRight - 130}`,
     // Giunti dei conci e un tratto d'intradosso.
-    joint(185),
-    joint(225),
-    joint(255),
-    joint(295),
-    joint(335),
-    joint(5),
-    arc(inner - 2, 195, 245),
-    arc(outer + 8, 300, 350),
-    // Le campate accanto al mihrab e la linea dell'iscrizione.
+    joint(179),
+    joint(221),
+    joint(249),
+    joint(291),
+    joint(319),
+    joint(361),
+    arc(inner - 2, 190, 240),
+    arc(outer + 7, 300, 350),
+    // Architrave, imposte e sguanci del vano.
+    `M ${doorLeft - 30} ${lintel} H ${doorRight + 30}`,
+    `M ${jambLeft - 14} ${impost + 2} H ${doorLeft}`,
+    `M ${doorRight} ${impost + 2} H ${jambRight + 14}`,
+    `M ${doorLeft} ${lintel} V ${FLOOR}`,
+    `M ${doorRight} ${lintel + 60} V ${FLOOR}`,
+    // Le campate vicine e le linee della cornice e dell'iscrizione.
     frame(250),
     frame(1030),
     frame(90),
-    `M -200 ${ARCADE} H ${left}`,
-    `M ${right} ${ARCADE} H 1500`,
+    `M -200 ${ARCADE} H ${alfizLeft}`,
+    `M ${alfizRight} ${ARCADE} H 1500`,
     `M -200 ${CORNICE} H 260`,
     `M 1020 ${CORNICE} H 1500`,
-    // Le fughe del pavimento, dal mihrab verso chi guarda.
+    // Le fughe del pavimento, dal portale verso chi guarda.
     `M 220 ${FLOOR + 2} H 1060`,
     `M 570 ${FLOOR} L 430 ${FLOOR + 140}`,
     `M 710 ${FLOOR} L 850 ${FLOOR + 140}`,
@@ -590,12 +666,12 @@ function wheel(href: string, x: number, y: number, size: number, className: stri
   return at(x, y, group(`tm-gear ${className}`, image(href, -size / 2, -size / 2, size)));
 }
 
-/** Lo zoccolo con le maioliche non passa davanti al mihrab. */
+/** Lo zoccolo con le maioliche non passa davanti al portale. */
 function noMihrabMask(): string {
   return (
     `<defs><mask id="tm-no-mihrab" maskUnits="userSpaceOnUse" x="-1300" y="${DADO - 10}" width="3900" height="100">` +
     rect(-1300, DADO - 10, 3900, 100, "#fff") +
-    rect(MIHRAB.left, DADO - 10, MIHRAB.right - MIHRAB.left, 100, "#000") +
+    rect(PORTAL.jambLeft, DADO - 10, PORTAL.jambRight - PORTAL.jambLeft, 100, "#000") +
     `</mask></defs>`
   );
 }
@@ -610,7 +686,7 @@ function background(): string {
     arcade() +
     floor() +
     zellige() +
-    mihrab() +
+    portal() +
     archDecor() +
     vines() +
     lectern(1170) +
@@ -675,8 +751,8 @@ const SANDCLOCK_PARTS = (sandclockRaw.match(/<(?:path|polygon)\b[^>]*>/g) ?? [])
 );
 
 /** Altezza della clessidra e del suo basamento. */
-const CLOCK = 320;
-const PLINTH = 28;
+const CLOCK = 392;
+const PLINTH = 20;
 
 /** Origine al centro del basamento, sul pavimento. */
 function hourglass(): string {
@@ -719,9 +795,9 @@ function hourglass(): string {
       "when-on",
       at(0, middle, `<circle r="260" fill="url(#tm-aura-gold)" class="tm-hg-gold"/>`),
     ) +
-    shadow(0, 2, 150) +
-    `<rect x="-150" y="${-PLINTH}" width="300" height="${PLINTH}" rx="8" fill="#5a3a22" stroke="${INK}" stroke-width="5"/>` +
-    `<rect x="-160" y="${-PLINTH - 10}" width="320" height="16" rx="8" fill="#d9a441" stroke="${INK}" stroke-width="5"/>` +
+    shadow(0, 2, 128) +
+    `<rect x="-128" y="${-PLINTH}" width="256" height="${PLINTH}" rx="8" fill="#5a3a22" stroke="${INK}" stroke-width="5"/>` +
+    `<rect x="-136" y="${-PLINTH - 10}" width="272" height="16" rx="8" fill="#d9a441" stroke="${INK}" stroke-width="5"/>` +
     group("tm-flip", clock) +
     group("when-on", at(0, middle, `<circle r="120" fill="url(#tm-wave)" class="tm-wave"/>`)) +
     group(
@@ -742,8 +818,8 @@ const PLACES = { hourglass: { x: 640, y: FLOOR, scale: 1 }, ...SEAL_PLACES };
 
 export const TIME: SceneDefinition = {
   layouts: {
-    landscape: { focus: { x: 150, y: 50, width: 980, height: 610 }, places: PLACES },
-    portrait: { focus: { x: 352, y: 60, width: 576, height: 600 }, places: PLACES },
+    landscape: { focus: { x: 150, y: -34, width: 980, height: 700 }, places: PLACES },
+    portrait: { focus: { x: 384, y: -34, width: 512, height: 640 }, places: PLACES },
   },
   background,
   artwork: {

@@ -524,23 +524,87 @@ function gnomon(): string {
   );
 }
 
-/** Porta delle meridiane. Origine in alto al centro (x = 640 nella scena). */
+/**
+ * Porta delle meridiane. Origine in alto al centro (x = 640 nella scena).
+ *
+ * Il vano è quello del portale della clessidra nella Camera del Tempo, sul
+ * modello della Puerta de San Esteban della Mezquita: arco a ferro di cavallo
+ * con conci alternati di mattone e di pietra scolpita, lunetta cieca,
+ * architrave e, sotto, la porta rettangolare fra due stipiti. Qui è nei colori
+ * della pietra arenaria, come la vera porta.
+ */
 function gate(): string {
-  const doorway = "M -80 522 L -80 358 A 92.8 92.8 0 1 1 80 358 L 80 522 Z";
+  // L'arco: la cima della ghiera resta a y = 192, per la proporzione aurea.
+  const CY = 304;
+  const INNER = 86;
+  const OUTER = 112;
+  const IMPOST = 340;
+  const LINTEL = 356;
+  const DOOR = 56;
+  const JAMB = 104;
+  const p = (r: number, deg: number): string => {
+    const a = (deg * Math.PI) / 180;
+    return `${(r * Math.cos(a)).toFixed(1)} ${(CY + r * Math.sin(a)).toFixed(1)}`;
+  };
+  const doorway = `M ${-DOOR} 522 L ${-DOOR} ${LINTEL} L ${DOOR} ${LINTEL} L ${DOOR} 522 Z`;
   // Ogni anta si restringe verso il proprio cardine, dentro il vano della porta.
   const leaf = (side: -1 | 1): string => {
-    const bars = [26, 52]
-      .map((x) => line(`M ${side * x} 330 L ${side * x} 516`, "#6e3715", 5))
+    const bars = [18, 38]
+      .map((x) => line(`M ${side * x} ${LINTEL + 10} L ${side * x} 516`, "#6e3715", 4))
       .join("");
-    const panel = `<rect x="${side < 0 ? -82 : 0}" y="240" width="82" height="282" fill="#9a5428" ${stroke()}/>${bars}<circle cx="${side * 18}" cy="420" r="11" fill="none" stroke="${GOLD}" stroke-width="7"/>`;
-    return `<g clip-path="url(#doorway)"><g transform="translate(${side * 80} 0)"><g class="door-panel"><g transform="translate(${-side * 80} 0)">${panel}</g></g></g></g>`;
+    const studs = range(LINTEL + 24, 500, 26)
+      .map((y) =>
+        [10, 28, 46]
+          .map((x) => `<circle cx="${side * x}" cy="${y}" r="2.4" fill="#6e3715"/>`)
+          .join(""),
+      )
+      .join("");
+    const panel = `<rect x="${side < 0 ? -DOOR - 2 : 0}" y="${LINTEL}" width="${DOOR + 2}" height="${522 - LINTEL}" fill="#9a5428" ${stroke()}/>${bars}${studs}<circle cx="${side * 12}" cy="440" r="8" fill="none" stroke="${GOLD}" stroke-width="5"/>`;
+    return `<g clip-path="url(#doorway)"><g transform="translate(${side * DOOR} 0)"><g class="door-panel"><g transform="translate(${-side * DOOR} 0)">${panel}</g></g></g></g>`;
   };
   const garden =
-    `<g clip-path="url(#doorway)"><rect x="-82" y="240" width="164" height="282" fill="#ffe2b8"/>` +
-    `<circle cx="0" cy="380" r="34" fill="${LIGHT}" ${stroke(4)}/>` +
-    shape("M -90 452 Q -40 400 6 446 Q 50 408 90 440 L 90 530 L -90 530 Z", LEAF_LIGHT, 4) +
-    shape("M -30 530 Q -6 482 0 450 Q 12 486 40 530 Z", STONE, 4) +
+    `<g clip-path="url(#doorway)"><rect x="${-DOOR - 2}" y="${LINTEL}" width="${2 * DOOR + 4}" height="${522 - LINTEL}" fill="#ffe2b8"/>` +
+    `<circle cx="0" cy="410" r="26" fill="${LIGHT}" ${stroke(4)}/>` +
+    shape("M -60 462 Q -30 424 4 458 Q 34 430 60 452 L 60 530 L -60 530 Z", LEAF_LIGHT, 4) +
+    shape("M -22 530 Q -4 492 0 466 Q 10 494 30 530 Z", STONE, 4) +
     `</g>`;
+  // Lunetta cieca di pietra, con un anello scolpito.
+  const tympanumPath = `M ${p(INNER, 165).split(" ")[0]} ${IMPOST} L ${p(INNER, 165)} A ${INNER} ${INNER} 0 1 1 ${p(INNER, 15)} L ${p(INNER, 15).split(" ")[0]} ${IMPOST} Z`;
+  const tympanum =
+    `<path d="${tympanumPath}" fill="${SANDSTONE_SHADE}" ${stroke(4)}/>` +
+    `<path d="M ${p(INNER - 12, 172)} A ${INNER - 12} ${INNER - 12} 0 1 1 ${p(INNER - 12, 8)}" fill="none" stroke="${CREAM}" stroke-width="4" stroke-dasharray="3 6"/>`;
+  // Conci alternati: mattone rosso e pietra chiara scolpita.
+  const wedges = range(0, 14, 1)
+    .map((k) => {
+      const a0 = 165 + k * 14;
+      const a1 = a0 + 14;
+      const d = `M ${p(OUTER, a0)} A ${OUTER} ${OUTER} 0 0 1 ${p(OUTER, a1)} L ${p(INNER, a1)} A ${INNER} ${INNER} 0 0 0 ${p(INNER, a0)} Z`;
+      const carved = k % 2 === 1;
+      const mid = p((INNER + OUTER) / 2, a0 + 7).split(" ");
+      return (
+        `<path d="${d}" fill="${carved ? CREAM : BRICK}" ${stroke(3)}/>` +
+        (carved
+          ? `<g transform="translate(${mid[0]} ${mid[1]}) rotate(${a0 + 97})"><path d="M0 -8 L4 0 L0 8 L-4 0 Z" fill="none" stroke="${TERRA}" stroke-width="2"/></g>`
+          : "")
+      );
+    })
+    .join("");
+  const moulding = `<path d="M ${p(OUTER + 5, 165)} A ${OUTER + 5} ${OUTER + 5} 0 1 1 ${p(OUTER + 5, 15)}" fill="none" stroke="${CREAM}" stroke-width="5"/>`;
+  // Architrave scolpito, imposte e stipiti ai lati della porta.
+  const lintel =
+    `<rect x="${-INNER - 4}" y="${IMPOST}" width="${2 * INNER + 8}" height="${LINTEL - IMPOST}" fill="${CREAM}" ${stroke(3)}/>` +
+    range(-INNER + 10, INNER - 10, 16)
+      .map((x) => `<circle cx="${x}" cy="${(IMPOST + LINTEL) / 2}" r="2.5" fill="${BRICK}"/>`)
+      .join("");
+  const jambs = [-1, 1]
+    .map((side) => {
+      const x0 = side < 0 ? -JAMB : DOOR;
+      return (
+        `<rect x="${x0}" y="${IMPOST}" width="${JAMB - DOOR}" height="${522 - IMPOST}" fill="${SANDSTONE}" ${stroke(4)}/>` +
+        `<rect x="${side < 0 ? -JAMB - 8 : DOOR - 4}" y="${IMPOST - 10}" width="${JAMB - DOOR + 12}" height="12" fill="${CREAM}" ${stroke(3)}/>`
+      );
+    })
+    .join("");
   // Il portale sta in proporzione aurea con il suo arco: dal pavimento alla
   // cima della ghiera (y = 192) c'è l'arco; dal pavimento ai merli, φ volte
   // tanto. Sopra l'alfiz salgono due registri, come nei portali della Mezquita.
@@ -577,10 +641,14 @@ function gate(): string {
     blindArches +
     register +
     window +
-    // L'alfiz: la cornice rettangolare attorno all'arco.
-    `<rect x="-128" y="188" width="256" height="334" fill="${CREAM}" ${stroke(4)}/>` +
-    `<rect x="-118" y="198" width="236" height="324" fill="none" stroke="${BRICK}" stroke-width="5"/>` +
-    voussoirs(0, 80, 358, 26, 15) +
+    // L'alfiz: la cornice rettangolare attorno all'arco, fino alle imposte.
+    `<rect x="-128" y="182" width="256" height="${IMPOST - 182}" fill="${CREAM}" ${stroke(4)}/>` +
+    `<rect x="-120" y="190" width="240" height="${IMPOST - 196}" fill="none" stroke="${BRICK}" stroke-width="5"/>` +
+    tympanum +
+    moulding +
+    wedges +
+    lintel +
+    jambs +
     garden +
     leaf(-1) +
     leaf(1) +

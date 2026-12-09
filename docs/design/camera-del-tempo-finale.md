@@ -46,11 +46,16 @@ con cornice d'oro alternate fra finestre a sesto acuto e nicchie con lampada,
 zoccolo di marmo e **pavimento a scacchi in prospettiva** con un tappeto davanti
 al mihrab.
 
-La clessidra sta nel **mihrab della Mezquita di Cordova**: alfiz con fascia
-d'iscrizione, pennacchi d'oro con rosoni, arco a ferro di cavallo con conci a
-raggiera (oro, lapislazzuli, turchese, terracotta), colonne di marmo scuro, il
-registro alto di sette archetti lobati e, nella nicchia, la grande ruota del
-Meccanismo del Tempo. I sei sigilli stanno sui conci.
+In alto, sotto un soffitto a cassettoni, **due ordini di nicchie lobate** con
+un albero d'oro, come il registro alto del mihrab di Cordova.
+
+La clessidra è incastonata in un portale sul modello della **Puerta de San
+Esteban** della Mezquita di Cordova: alfiz con fascia d'iscrizione e rosoni,
+arco a ferro di cavallo con conci alternati di mattone rosso e marmo scolpito,
+lunetta di lapislazzuli dove sorge la grande ruota del Meccanismo del Tempo,
+architrave scolpito e, al posto della porta, il vano della clessidra, alta
+quanto basta a coprire la ruota. I sei sigilli sono incastonati negli stipiti,
+tre per lato.
 
 **Viraggio infernale.** I colori veri si vedono solo a sala risolta. Finché si
 risolvono le derivate una velatura cremisi in moltiplica e un velo nero
@@ -72,7 +77,7 @@ all'ingresso mostra il primo meccanismo ancora da riattivare
 
 ## 4. Le sette prove
 
-Sei sigilli lungo l'arco, in qualunque ordine, poi la clessidra (`exit: true`),
+Sei sigilli negli stipiti del portale, in qualunque ordine, poi la clessidra (`exit: true`),
 che si sblocca a sigilli accesi. La stanza segreta `c7-s1` resta com'è.
 
 | #   | Meccanismo               | Funzione                  | Regole                                    | id    |
