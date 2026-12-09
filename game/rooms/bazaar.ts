@@ -225,64 +225,61 @@ function bookcase(x0: number, href: string): string {
   return image(href, x0, FLOOR - BOOKS.h * k, BOOKS.w * k, BOOKS.h * k);
 }
 
+/** Di quanto sono alzate le tende, per scoprire i capitelli e far posto agli archi. */
+const AWNING_LIFT = 0;
+
 /**
- * Arcata sotto le tende: archi a tutto sesto fra le colonne e i lati del
- * portale. Ogni arco occupa lo spazio libero fra due sostegni (le colonne sono
- * larghe 112) e la chiave resta appena sotto il bordo delle tende, così gli
- * archi si vedono tutti e il portale fa da arco centrale. Disegnata davanti
- * agli scaffali e dietro a portale e colonne, che ne coprono gli innesti.
+ * Arcata sotto le tende: archi ribassati fra una colonna e la successiva, che
+ * partono dai capitelli (la linea d'imposta è appena sotto la loro cima) e
+ * finiscono dietro i fusti, sul loro asse. Fra le colonne e il portale non c'è
+ * un arco proprio: un arco grande lo scavalca da una colonna all'altra.
+ * Disegnata davanti agli scaffali e dietro alle colonne, che ne coprono gli
+ * innesti.
  */
 function arcade(): string {
-  const CROWN = 174;
+  const SPRING = 198;
   const BAND = 13;
   // Contorno d'inchiostro spesso come quello di colonne e portale.
   const INK_WIDTH = BAND + 8;
-  // Sostegni: centri delle colonne (mezza larghezza 56) e lati del portale,
-  // che è già il suo arco e non ne riceve un altro.
-  const supports = [
-    { x: -55, half: 56 },
-    { x: 221, half: 56 },
-    { x: PORTAL.left, half: 0 },
-    { x: PORTAL.right, half: 0 },
-    { x: 1058, half: 56 },
-    { x: 1324, half: 56 },
-    { x: 1575, half: 56 },
+  // Centri delle colonne che reggono un arco, a due a due.
+  // Ognuno reca la sua altezza: gli archi piccoli sono ribassati in proporzione;
+  // l'arco grande sopra il portale ha la chiave appena sopra la sua cornice.
+  const pairs: [number, number, number][] = [
+    [-314, -55, 0.46],
+    [-55, 221, 0.46],
+    [1058, 1324, 0.46],
+    [1324, 1575, 0.46],
+    [221, 1058, 0.24],
   ];
-  const bays: string[] = [];
-  for (let i = 0; i + 1 < supports.length; i += 1) {
-    const a = supports[i];
-    const b = supports[i + 1];
-    if (!a || !b) continue;
-    // Il vano del portale non porta un arco: ha già il suo.
-    if (a.x === PORTAL.left && b.x === PORTAL.right) continue;
-    const left = a.x + a.half;
-    const right = b.x - b.half;
-    const half = (right - left) / 2;
-    const cx = (left + right) / 2;
-    const spring = CROWN + half;
-    const d = `M ${left} ${spring} A ${half} ${half} 0 0 1 ${right} ${spring}`;
-    // Conci: raggi leggeri sul dorso dell'arco.
-    const ticks = Array.from({ length: 11 }, (_, j) => {
-      const angle = Math.PI + (Math.PI * (j + 0.5)) / 11;
-      const point = (rad: number): [number, number] => [
-        cx + rad * Math.cos(angle),
-        spring + rad * Math.sin(angle),
-      ];
-      const [x1, y1] = point(half - BAND / 2);
-      const [x2, y2] = point(half + BAND / 2);
-      return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#c9a06a" stroke-width="1.5" opacity="0.75"/>`;
-    }).join("");
-    bays.push(
-      // Ombra di contatto del dorso sugli scaffali.
-      `<path d="${d}" fill="none" stroke="${INK}" stroke-opacity="0.14" stroke-width="${BAND + 12}" stroke-linecap="butt" transform="translate(0 5)"/>` +
+  return pairs
+    .map(([a, b, ratio]) => {
+      const rx = (b - a) / 2;
+      const ry = rx * ratio;
+      const cx = (a + b) / 2;
+      const crown = SPRING - ry;
+      const d = `M ${a} ${SPRING} A ${rx} ${ry} 0 0 1 ${b} ${SPRING}`;
+      // Conci: raggi leggeri sul dorso dell'arco.
+      const ticks = Array.from({ length: 13 }, (_, j) => {
+        const angle = Math.PI + (Math.PI * (j + 0.5)) / 13;
+        const point = (t: number): [number, number] => [
+          cx + (rx + t) * Math.cos(angle),
+          SPRING + (ry + t) * Math.sin(angle),
+        ];
+        const [x1, y1] = point(-BAND / 2);
+        const [x2, y2] = point(BAND / 2);
+        return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#c9a06a" stroke-width="1.5" opacity="0.75"/>`;
+      }).join("");
+      return (
+        // Ombra di contatto del dorso sugli scaffali.
+        `<path d="${d}" fill="none" stroke="${INK}" stroke-opacity="0.14" stroke-width="${BAND + 12}" stroke-linecap="butt" transform="translate(0 5)"/>` +
         `<path d="${d}" fill="none" stroke="${INK}" stroke-width="${INK_WIDTH}" stroke-linecap="butt"/>` +
         `<path d="${d}" fill="none" stroke="#e9cfa5" stroke-width="${BAND}" stroke-linecap="butt"/>` +
         ticks +
         // Chiave di volta.
-        `<rect x="${cx - 10}" y="${CROWN - INK_WIDTH / 2}" width="20" height="${INK_WIDTH}" rx="2" fill="#f6e2bd" stroke="${INK}" stroke-width="3"/>`,
-    );
-  }
-  return bays.join("");
+        `<rect x="${cx - 10}" y="${crown - INK_WIDTH / 2}" width="20" height="${INK_WIDTH}" rx="2" fill="#f6e2bd" stroke="${INK}" stroke-width="3"/>`
+      );
+    })
+    .join("");
 }
 
 function background(): string {
@@ -310,13 +307,13 @@ function background(): string {
       const a = seam[i] ?? 0;
       const b = seam[i + 1] ?? 0;
       const sail = sails[(first + i) % 3] ?? sailRed;
-      awnings.push(image(sail, Math.min(a, b) - 6, -22, Math.abs(b - a) + 12, 209));
+      awnings.push(image(sail, Math.min(a, b) - 6, -22 - AWNING_LIFT, Math.abs(b - a) + 12, 209));
     }
   };
   hang(leftSeams, 0);
   hang(rightSeams, 1);
   // Ogni colonna (112 di larghezza) è centrata sul giunto fra due scaffali.
-  const columns = [-55, 221, 1058, 1324, 1575]
+  const columns = [-314, -55, 221, 1058, 1324, 1575]
     .map((joint) => joint - 56)
     .map((x) => image(column, x, FLOOR - 372, 56 * 2, 374))
     .join("");
