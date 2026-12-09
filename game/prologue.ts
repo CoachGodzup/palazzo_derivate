@@ -166,29 +166,57 @@ export function showPassage(
     showFinale(room, onDone, beforeStory);
     return;
   }
-  const plate = PASSAGE_PLATES[room.slug];
   showDialogue({
     lines: room.dialogue,
     label: "Dialogo a sala completata",
     onDone: () => {
-      const showStory = (): void => {
-        if (!plate) {
-          onDone();
-          return;
-        }
-        showTale({
-          label: "Fine del capitolo: racconta Sherazade",
-          variant: "is-passage",
-          plates: [{ ...plate, text: room.outro }],
-          finalLabel: "Prosegui",
-          // Ogni passaggio riprende il brano da un punto diverso.
-          musicFrom: (room.number * 23) % 150,
-          onDone,
-        });
-      };
+      const showStory = (): void => passageStory(room, onDone);
       if (beforeStory) beforeStory(showStory);
       else showStory();
     },
+  });
+}
+
+/**
+ * La sola tavola che chiude il capitolo. La usa la stanza completata quando si
+ * prosegue dal fondo dopo «Ammira la stanza»: il racconto non va saltato.
+ */
+export function showPassageStory(room: PassageRoom, onDone: () => void): void {
+  if (room.slug === "camera") {
+    finaleStory(onDone);
+    return;
+  }
+  passageStory(room, onDone);
+}
+
+/** La tavola di Sherazade del capitolo, con la ripresa del brano. */
+function passageStory(room: PassageRoom, onDone: () => void): void {
+  const plate = PASSAGE_PLATES[room.slug];
+  if (!plate) {
+    onDone();
+    return;
+  }
+  showTale({
+    label: "Fine del capitolo: racconta Sherazade",
+    variant: "is-passage",
+    plates: [{ ...plate, text: room.outro }],
+    finalLabel: "Prosegui",
+    // Ogni passaggio riprende il brano da un punto diverso.
+    musicFrom: (room.number * 23) % 150,
+    onDone,
+  });
+}
+
+/** L'ultima tavola del finale (la chiusa di Sherazade). */
+function finaleStory(onDone: () => void): void {
+  showTale({
+    label: "Finale: racconta Sherazade",
+    variant: "is-finale",
+    plates: [{ image: cover, alt: "Il palazzo dorato nella luce dell'alba.", text: FINALE_CLOSE }],
+    finalLabel: "Chiudi il libro",
+    musicFrom: 150,
+    ...victory(),
+    onDone,
   });
 }
 
@@ -198,18 +226,7 @@ function showFinale(
   onDone: () => void,
   beforeStory?: (showStory: () => void) => void,
 ): void {
-  const showStory = (): void =>
-    showTale({
-      label: "Finale: racconta Sherazade",
-      variant: "is-finale",
-      plates: [
-        { image: cover, alt: "Il palazzo dorato nella luce dell'alba.", text: FINALE_CLOSE },
-      ],
-      finalLabel: "Chiudi il libro",
-      musicFrom: 150,
-      ...victory(),
-      onDone,
-    });
+  const showStory = (): void => finaleStory(onDone);
   showTale({
     label: "Finale: il Meccanismo del Tempo riparte",
     variant: "is-finale",

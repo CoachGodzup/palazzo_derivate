@@ -362,6 +362,29 @@ test.describe("campagna", () => {
     await expect(page).toHaveURL(/stanza=fontane/);
   });
 
+  test("il passaggio in fondo alla stanza compare solo dopo «Ammira»", async ({ page }) => {
+    await enterCourt(page);
+    await solve(page, /Lo gnomone/, "2x");
+    await solve(page, /passo dell'ombra/, "4");
+    await solve(page, /sigillo solare/, "2x+2");
+    await solve(page, /porta delle meridiane/, "6x-5");
+
+    const completion = page.locator("#completion-dialog");
+    await expect(completion).toBeVisible({ timeout: 8_000 });
+    // Mentre il riepilogo è aperto il passaggio non si vede dietro la modale.
+    const next = page.locator("#room-next-button");
+    await expect(next).not.toBeVisible();
+
+    await completion.getByRole("button", { name: /Ammira la corte/ }).click();
+    await expect(completion).not.toBeVisible();
+    await expect(next).toBeVisible();
+    await expect(next).toContainText("Scendi nel Cortile delle Fontane");
+    // La CTA non salta il racconto: apre la tavola, poi si passa al capitolo.
+    await next.click();
+    await closePassage(page);
+    await expect(page).toHaveURL(/stanza=fontane/);
+  });
+
   test("il cortile delle fontane accende il pozzo delle radici", async ({ page }) => {
     await page.goto("/?stanza=fontane");
     await page.getByRole("button", { name: /Entra nel cortile/ }).click();

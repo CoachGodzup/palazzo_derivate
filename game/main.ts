@@ -10,7 +10,7 @@ import { PORTRAITS, SPEAKERS, portrait, showDialogue, type Speaker } from "./dia
 import { mountKeyboard } from "./keyboard";
 import { plainScene } from "./plain";
 import { initPreview, isPreview } from "./preview";
-import { prologueRequested, showPassage, showPrologue } from "./prologue";
+import { prologueRequested, showPassage, showPassageStory, showPrologue } from "./prologue";
 import { showTangentLesson, tangentLessonSeen } from "./tangent";
 import { COURT, frameScene, mountScene, type MechanismKind, type SceneDefinition } from "./scene";
 import { BAZAAR } from "./rooms/bazaar";
@@ -781,6 +781,7 @@ function showCompletion(showStory?: () => void): void {
     renderPageObject();
   }
   element("final-score").textContent = String(totalScore());
+  element("final-max").textContent = `/ ${MAX_SCORE} PUNTI`;
   element("final-attempts").textContent = String(totalAttempts());
   element("final-hints").textContent = String(totalHints());
   element("final-time").textContent = formatTime(totalActiveMs());
@@ -1235,15 +1236,22 @@ function applyRoomCopy(): void {
   // Con una stanza successiva il passaggio è l'azione principale.
   if (nextRoom) element("close-completion").className = "text-button";
 
-  // Mentre si ammira la stanza completata, in basso resta il passaggio alla
-  // successiva; nell'ultimo capitolo riapre il riepilogo.
+  // Mentre si ammira la stanza completata, in basso resta il passaggio: apre la
+  // tavola del racconto e poi porta al capitolo successivo.
   element("room-next-label").textContent = nextRoom
     ? (copy.next ?? `Prosegui: ${nextRoom.name}`)
-    : "Rivedi il riepilogo";
+    : "Prosegui";
   element("room-next-button").addEventListener("click", () => {
     gameAudio.play("click");
-    if (nextRoom) goToRoom(nextRoom.slug);
-    else showCompletion();
+    showPassageStory(
+      {
+        slug: room.slug,
+        number: room.number,
+        outro: room.outro,
+        dialogue: linesFor("complete"),
+      },
+      leavePassage,
+    );
   });
 }
 

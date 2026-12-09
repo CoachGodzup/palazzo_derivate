@@ -1,7 +1,7 @@
 # Il gioco — Crediti e licenze degli asset
 
 Tutti i file in `game/assets/` sono elencati qui. Sono ammessi solo asset con
-licenza CC0 o OFL verificata, più i brani musicali pubblicati dal progetto stesso su Pixabay (sezione Musica) e le opere di pubblico dominio in Italia e negli Stati Uniti, con fonte verificata (sezione Prologo).
+licenza CC0 o OFL verificata, più i brani musicali pubblicati dal progetto stesso su Pixabay (sezione Musica), le opere di pubblico dominio in Italia e negli Stati Uniti, con fonte verificata (sezione Prologo), e l'arancio dello stemma di Vespolate (sezione Illustrazione della corte), **CC BY 4.0**, usato su indicazione dell'autore.
 
 ## Interfaccia — `assets/ui/`
 
@@ -111,14 +111,25 @@ vecchio `portal.png`, che sostituiscono in tutte le sale.
 ## Illustrazione della corte
 
 La scena della corte e le icone dei suoi meccanismi sono disegnate per questo
-progetto in `scene.ts`; l'unico asset esterno è il cielo comune
-(`rooms/sky.ts`, ora `alba`). La corte è il Patio de los Naranjos davanti alla
-Mezquita di Cordova: archi a ferro di cavallo con conci alternati rossi e
-bianchi e archi in ombra uno dentro l'altro, merli a gradini, tetti a capanna
-della sala di preghiera, minareto con le tre sfere d'oro, portale con alfiz e
-archetti ciechi, aranci lungo le acequie, cipressi, la meridiana in una vasca
-di marmo e un fusto di colonna romana di riuso. Le icone della torre sono gli
-sprite elencati sopra.
+progetto in `scene.ts`; gli unici asset esterni sono il cielo comune
+(`rooms/sky.ts`, ora `alba`) e l'arancio dello stemma di Vespolate. La corte è
+il Patio de los Naranjos davanti alla Mezquita di Cordova: archi a ferro di
+cavallo con conci alternati rossi e bianchi e archi in ombra uno dentro
+l'altro, merli a gradini, tetti a capanna della sala di preghiera, minareto con
+le tre sfere d'oro, portale con alfiz e archetti ciechi, aranci lungo le
+acequie, la meridiana in una vasca di marmo e un fusto di colonna
+romana di riuso. Le icone della torre sono gli sprite elencati sopra.
+
+### Arancio dello stemma di Vespolate — `assets/meridiane/`
+
+`arancio-vespolate.svg` è l'albero dello stemma del comune di Vespolate,
+disegnato da **Matteo Garza** (CoachGodzup), pubblicato su Wikimedia Commons
+(https://commons.wikimedia.org/wiki/File:Vespolate-Stemma.svg) con licenza
+**CC BY 4.0** (https://creativecommons.org/licenses/by/4.0/). Il file è
+ritagliato sopra le radici, ricolorato con la palette della corte, con i
+contorni ispessiti e le arance ingrandite di 1,7 volte; niente altro è
+cambiato. Attribuzione richiesta dalla
+licenza: «Albero dello stemma di Vespolate di Matteo Garza, CC BY 4.0».
 
 ## Le sale del palazzo
 
@@ -158,7 +169,8 @@ la fascia di zellige, le vasche e le cornici di marmo, la lastra inclinata del
 salsabil con il velo d'acqua (spento: vetro azzurro opaco, fermo a metà), le
 condotte d'ottone con il collettore e i tre volantini, la ruota di legno della
 noria con i secchi e l'acquedotto a un arco, la canaletta incassata nel
-pavimento, gli aranci in vaso e le giare d'acqua, le gocce sospese, il riflesso
+pavimento, la galleria in ombra dietro gli archi (cassettoni, stucco, alicatado,
+porte e lampade), le fontanelle a calice e le giare d'acqua, le gocce sospese, il riflesso
 del portale (lo stesso portale rovesciato e accorciato) e le aperture ad arco a
 ferro di cavallo nel muro (`fountains.ts`). Niente più stelline di completamento.
 `bucket.svg` e `terrain_sand_horizontal_middle.svg` restano qui perché li usano
@@ -217,6 +229,13 @@ dell'uscita, le ombre e i raggi di luce (`treasure.ts`).
 
 ### Bazar degli alchimisti — `assets/bazaar/`
 
+`assets/bazaar/mihrab.svg` (portale del bazar) è disegnato per questo progetto in SVG,
+sul modello del mihrab della Moschea degli Omayyadi di Damasco (fotografia su
+Wikimedia Commons, `File:Mihrab, Umayyad Mosque.jpg`, usata solo come
+riferimento visivo: nessun pixel copiato). Di proposito mancano gli elementi
+rituali (scrittura, lampada): resta solo il repertorio architettonico di un
+portale civile, con fascia geometrica al posto dell'epigrafe). Stesso riquadro 616 × 856 e stesso vano di `portal.svg`.
+
 **Pirate Pack** e **Platformer Pack: Medieval Expansion** di Kenney (https://www.kenney.nl), licenza
 **CC0 1.0**, scaricati da OpenGameArt; i testi di licenza sono concatenati in
 `assets/bazaar/LICENSE-Kenney.txt` (che contiene anche i testi di pack non più
@@ -253,7 +272,18 @@ soffitto e spiraglio di luce con il suo raggio (`bazaar.ts`).
 | `floor_tile.svg`                                    | Openclipart 169860 "Moorish glazed earthenware tile pattern 2" (Craftsmanspace) | solo la prima piastrella, fondo crema, terracotta e turchese, contorno        |
 | `drop.svg`                                          | disegnato in codice (un percorso, contorno `#3a2418`)                           | nessun pack ha una goccia con contorno                                        |
 
-Animazioni in `rooms/bazaar.css` (bolle, fuoco, gocce, giogo e piatti,
+Le fiamme del braciere e del mortaio sono ora **procedurali in WebGL**
+(`game/fire.ts`), non più immagini: un adattamento dello shader «HYPER VFX
+Fire» di GonchoMaster Industries
+(https://gonchomaster.itch.io/hyper-vfx-godot, pubblicato su
+https://godotshaders.com/shader/hyper-vfx-fire-procedural-flame-with-soft-burn-out/),
+licenza **MIT**, © 2026 GonchoMaster Industries.
+Il testo della licenza è in `assets/bazaar/LICENSE-HYPER-FIRE.txt`. Il contorno
+`#3a2418`, le fasce di colore piatte e i 30 fotogrammi al secondo sono
+adattamenti allo stile della sala. I PNG `fire_*` e `flame_*` restano come
+riserva per i browser senza WebGL.
+
+Animazioni in `rooms/bazaar.css` (bolle, fiamme, gocce, giogo e piatti,
 pestello, ruota).
 
 ### Osservatorio delle Stelle — `assets/observatory/`

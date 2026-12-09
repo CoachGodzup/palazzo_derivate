@@ -114,8 +114,8 @@ function skies(): string {
 
 /*
  * La sala è disegnata nei colori veri della madrasa Tilya-Kori di Samarcanda:
- * in alto un registro di nicchie lobate come quello del mihrab di Cordova, poi
- * cornice a muqarnas, fascia d'iscrizione, muri di lapislazzuli con arabeschi
+ * in alto un registro di nicchie lobate come quello del registro lobato di Cordova, poi
+ * cornice a muqarnas, fascia a motivi geometrici, muri di lapislazzuli con arabeschi
  * d'oro, finestre a sesto acuto e nicchie, zoccolo di marmo e pavimento a
  * scacchi in prospettiva. Al centro il portale della clessidra, sul modello
  * della Puerta de San Esteban (`portal`). Finché la sala non è risolta, il
@@ -222,12 +222,14 @@ function patterns(): string {
   const kufic =
     `<pattern id="tm-kufic" x="0" y="${KUFIC}" width="40" height="26" patternUnits="userSpaceOnUse">` +
     `<rect width="40" height="26" fill="#183a85"/>` +
-    `<path d="M5 20 V6 M5 20 H15 M15 20 V11 M21 20 V4 M21 20 H34 M30 20 V12 M34 12 h-4" fill="none" stroke="${GOLD}" stroke-width="3" stroke-linecap="square"/>` +
+    `<path d="M20 3 L31 13 L20 23 L9 13 Z M0 13 H5 M35 13 H40" fill="none" stroke="${GOLD}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>` +
+    `<circle cx="20" cy="13" r="2.5" fill="${GOLD}"/>` +
     `</pattern>`;
   const kuficTall =
     `<pattern id="tm-kufic-v" width="26" height="40" patternUnits="userSpaceOnUse">` +
     `<rect width="26" height="40" fill="#183a85"/>` +
-    `<path d="M6 5 H20 M6 5 V15 M6 15 H15 M6 21 H22 M6 21 V34 M14 30 V34 M6 34 H14" fill="none" stroke="${GOLD}" stroke-width="3" stroke-linecap="square"/>` +
+    `<path d="M13 8 L22 20 L13 32 L4 20 Z M13 0 V3 M13 37 V40" fill="none" stroke="${GOLD}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>` +
+    `<circle cx="13" cy="20" r="2.5" fill="${GOLD}"/>` +
     `</pattern>`;
   const dadoPanel =
     `<pattern id="tm-dado" x="0" y="${DADO}" width="80" height="64" patternUnits="userSpaceOnUse">` +
@@ -307,9 +309,8 @@ function bay(cx: number): string {
       ) +
       rosette(cx, 312, 34, GOLD) +
       `<circle cx="${cx}" cy="312" r="7" fill="${LAPIS}" stroke="${INK}" stroke-width="2"/>` +
-      // Una lampada appesa nella nicchia.
-      line(`M ${cx} ${SPRING - 60} V ${SPRING + 70}`, GOLD, 2) +
-      `<path d="M ${cx - 12} ${SPRING + 70} h 24 l -6 20 h -12 Z" fill="${GOLD}" stroke="${INK}" stroke-width="3"/>`;
+      // Una stella d'oro nella nicchia (si illumina alla fase 4).
+      rosette(cx, SPRING + 70, 16, GOLD);
   return frame + roundel(cx - 42) + roundel(cx + 42) + body;
 }
 
@@ -448,7 +449,7 @@ const band = (x: number, y: number, w: number, h: number): string =>
 
 /**
  * Il portale della clessidra, sul modello della Puerta de San Esteban della
- * Mezquita di Cordova: alfiz con fascia d'iscrizione, arco a ferro di cavallo
+ * Mezquita di Cordova: alfiz con fascia a motivi geometrici, arco a ferro di cavallo
  * con conci alternati di mattone e di marmo scolpito, lunetta cieca sopra un
  * architrave e, al posto della porta, il vano dove è incastonata la clessidra.
  * Negli stipiti, tre per lato, i sei sigilli; nella lunetta sorge la grande
@@ -458,7 +459,7 @@ function portal(): string {
   const { alfizLeft, alfizRight, alfizTop, impost, band: B, inner, outer, lintel } = PORTAL;
   const width = alfizRight - alfizLeft;
   const { doorLeft, doorRight, jambLeft, jambRight } = PORTAL;
-  // Alfiz: fondo d'oro nei pennacchi, fascia d'iscrizione, rosoni agli angoli.
+  // Alfiz: fondo d'oro nei pennacchi, fascia a motivi geometrici, rosoni agli angoli.
   const alfiz =
     rect(
       alfizLeft,
@@ -584,7 +585,7 @@ const rosette = (x: number, y: number, size: number, fill: string): string =>
       `<circle r="${size / 5}" fill="${LAPIS}" stroke="${INK}" stroke-width="2"/>`,
   );
 
-/** Fase 4: lampade accese nelle nicchie e stelle sopra le finestre. */
+/** Fase 4: luce nelle nicchie e stelle sopra le finestre. */
 function archDecor(): string {
   return group(
     "tm-from-4",

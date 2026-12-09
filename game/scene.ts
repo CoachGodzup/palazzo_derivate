@@ -8,7 +8,9 @@
  * HTML, quindi i filtri CSS dello stato "spento" funzionano su tutti i browser.
  * I colori dell'illustrazione sono qui; quelli dell'interfaccia in `theme.css`.
  */
+import arancioVespolate from "./assets/meridiane/arancio-vespolate.svg";
 import { sky } from "./rooms/sky";
+import { waterSurface } from "./water";
 
 /** Tipo di meccanismo: la chiave del suo disegno dentro la scena. */
 export type MechanismKind = string;
@@ -104,7 +106,6 @@ const SANDSTONE = "#efc68c";
 const SANDSTONE_SHADE = "#d49a5e";
 const BRICK = "#c2412d";
 const CREAM = "#fbe9c8";
-const LEAF = "#2f8f4a";
 const LEAF_LIGHT = "#4fb760";
 const WATER = "#6cc3dd";
 
@@ -238,57 +239,38 @@ function prayerHallRoofs(base: number): string {
 }
 
 /**
- * Un arancio: chioma tonda con le arance e qualche fiore di zagara, in una
- * buca di terra (alcorque). Base del tronco in (0, 0).
+ * Un arancio: l'albero dello stemma di Vespolate, disegnato da Matteo Garza
+ * (Wikimedia Commons, CC BY 4.0) e ritagliato sopra le radici. La chioma ha la
+ * forma piena e un po' irregolare dell'arancio araldico, con le arance piccole
+ * fra le foglie. Base del tronco in (0, 0).
  */
-function orangeTree(x: number, y: number, size: number, seed = 0): string {
-  const fruits = [
-    [-38, -118],
-    [22, -150],
-    [44, -104],
-    [-10, -88],
-    [-50, -158],
-    [8, -186],
-    [58, -150],
-    [-24, -136],
-  ]
-    .filter((_, i) => (i + seed) % 7 !== 0)
-    .map(([fx = 0, fy = 0]) => circle(fx, fy, 9, ORANGE, 3))
-    .join("");
-  const blossoms = [
-    [-60, -126],
-    [34, -176],
-    [64, -122],
-    [-28, -176],
-  ]
-    .map(([bx = 0, by = 0]) => `<circle cx="${bx}" cy="${by}" r="4" fill="${WHITE}"/>`)
-    .join("");
-  return (
-    `<g transform="translate(${x} ${y}) scale(${size})">` +
-    ellipse(0, 2, 46, 11, "#8a4b24", 4) +
-    shape("M -10 0 Q -6 -40 -12 -86 L 12 -86 Q 6 -40 10 0 Z", "#8a5a34", 4) +
-    shape(
-      "M -78 -110 Q -96 -160 -54 -186 Q -36 -226 6 -216 Q 50 -230 70 -192 Q 104 -170 86 -124 Q 90 -82 44 -82 Q 0 -66 -38 -80 Q -82 -78 -78 -110 Z",
-      LEAF,
-    ) +
-    line("M -58 -150 Q -48 -184 -14 -196", LEAF_LIGHT, 9) +
-    line("M 30 -198 Q 58 -192 70 -170", LEAF_LIGHT, 7) +
-    fruits +
-    blossoms +
-    `</g>`
-  );
+const ORANGE_ART_WIDTH = 200.03;
+const ORANGE_ART_HEIGHT = 256;
+const ORANGE_ART_SCALE = 0.85;
+/** Altezza (nel disegno) delle radici in basso, che si tagliano via. */
+const ORANGE_ART_ROOTS = 16;
+
+/**
+ * Scala di un arancio con le radici a quota `y`: segue la stessa prospettiva
+ * del pavimento (le canalette: 0,45 a y = 522, 2,4 a y = 1500), così gli alberi
+ * lontani sono piccoli e quelli vicini grandi, senza misure scelte a occhio.
+ */
+function treeSize(y: number): number {
+  return 1.5 * (0.45 + (1.95 / 978) * (y - 522));
 }
 
-function cypress(x: number, y: number, size: number): string {
+function orangeTree(x: number, y: number, seed = 0, size = treeSize(y)): string {
+  const scale = size * ORANGE_ART_SCALE;
+  // Le piante non sono tutte uguali: le dispari guardano dall'altra parte.
+  const flip = seed % 2 === 0 ? 1 : -1;
   return (
-    `<g transform="translate(${x} ${y}) scale(${size})">` +
-    shape("M -6 0 L -6 -20 L 6 -20 L 6 0 Z", "#8a5a34", 3) +
-    shape(
-      "M 0 -250 Q 34 -150 24 -60 Q 20 -16 0 -16 Q -20 -16 -24 -60 Q -34 -150 0 -250 Z",
-      "#24623a",
-      4,
-    ) +
-    line("M -4 -210 Q -14 -150 -10 -80", "#3d8a4f", 6) +
+    `<g transform="translate(${x} ${y}) scale(${flip * scale} ${scale})">` +
+    // L'aiuola: un bordo di pietra ellittico con la terra dentro.
+    ellipse(0, 2, 54, 12, STONE, 4) +
+    ellipse(0, 2, 44, 8, "#8a5a34", 3) +
+    // Un <svg> annidato ritaglia il disegno: il tronco finisce netto, sopra le radici.
+    `<svg x="${-ORANGE_ART_WIDTH / 2}" y="${-(ORANGE_ART_HEIGHT - ORANGE_ART_ROOTS)}" width="${ORANGE_ART_WIDTH}" height="${ORANGE_ART_HEIGHT - ORANGE_ART_ROOTS}" viewBox="0 0 ${ORANGE_ART_WIDTH} ${ORANGE_ART_HEIGHT - ORANGE_ART_ROOTS}">` +
+    `<image href="${arancioVespolate}" width="${ORANGE_ART_WIDTH}" height="${ORANGE_ART_HEIGHT}"/></svg>` +
     `</g>`
   );
 }
@@ -317,28 +299,93 @@ function background(): string {
   ]
     .map((x) => cordobaArch(x, 470, 50, 364))
     .join("");
-  // Le acequie: canali d'acqua in mattoni che corrono verso la facciata.
+  // Le acequie: un solo canale madre corre lungo il portico e da lì si
+  // diramano le canalette verso il cortile. I tratti si innestano sul bordo
+  // inferiore del canale madre, così i contorni non si sovrappongono in croce:
+  // l'acqua è un impianto unico, non tante strisce appoggiate una sull'altra.
+  const ACEQUIA = { top: 540, bottom: 556 };
   const channel = (x: number): string => {
     const w = 15;
-    return shape(
-      `M ${toward(x - w, 548)} 548 L ${toward(x + w, 548)} 548 L ${toward(x + w, 1500)} 1500 L ${toward(x - w, 1500)} 1500 Z`,
-      WATER,
-      4,
+    const top = ACEQUIA.bottom;
+    const leftTop = toward(x - w, top);
+    const rightTop = toward(x + w, top);
+    const leftBottom = toward(x - w, 1500);
+    const rightBottom = toward(x + w, 1500);
+    return (
+      `<path d="M ${leftTop} ${top} L ${rightTop} ${top} L ${rightBottom} 1500 L ${leftBottom} 1500 Z" fill="${WATER}"/>` +
+      line(`M ${leftTop} ${top} L ${leftBottom} 1500`, INK, 4) +
+      line(`M ${rightTop} ${top} L ${rightBottom} 1500`, INK, 4)
     );
   };
-  const channels = range(-2240, 3520, 480).map(channel).join("");
+  const CANALS = range(-2240, 3520, 480);
+  const channels = CANALS.map(channel).join("");
+  // L'acqua a Voronoi (vedi `water.ts`) dei canali: una sola superficie sul suolo,
+  // in prospettiva come il disegno, ritagliata sulle canalette. Copre il tratto
+  // che si vede; più in là resta il colore piatto.
+  const FLOOR_WATER = { x: -300, y: ACEQUIA.bottom, width: 1880, bottom: 1000 };
+  const canalPolygons = CANALS.filter((x) => x > -700 && x < 1980)
+    .map((x) => {
+      const w = 12.5; // un filo meno dei 15 del canale: il contorno resta visibile
+      const top = ACEQUIA.bottom;
+      return `<polygon points="${toward(x - w, top)},${top} ${toward(x + w, top)},${top} ${toward(x + w, FLOOR_WATER.bottom)},${FLOOR_WATER.bottom} ${toward(x - w, FLOOR_WATER.bottom)},${FLOOR_WATER.bottom}"/>`;
+    })
+    .join("");
+  const canalWater =
+    `<defs><clipPath id="co-canals">${canalPolygons}</clipPath></defs>` +
+    `<g clip-path="url(#co-canals)"><g transform="translate(${FLOOR_WATER.x} ${FLOOR_WATER.y})">` +
+    waterSurface(FLOOR_WATER.width, FLOOR_WATER.bottom - FLOOR_WATER.y, {
+      ground: {
+        x: FLOOR_WATER.x,
+        y: FLOOR_WATER.y,
+        cx: 640,
+        k0: 0.45,
+        y0: 522,
+        slope: 1.95 / 978,
+        depth: 850,
+      },
+      seed: 0,
+      res: 1,
+    }) +
+    `</g></g>`;
+
+  // Il canale madre: tratti di 400 che combaciano (stesso seme, spostamento in x).
+  const madre = range(-1300, 2200, 400)
+    .map(
+      (x0) =>
+        `<g transform="translate(${x0} ${ACEQUIA.top + 2})">${waterSurface(400, ACEQUIA.bottom - ACEQUIA.top - 4, { fast: true, shift: x0 + 200 - 640, seed: 0, cell: 0.4, squash: 0.9 })}</g>`,
+    )
+    .join("");
   const paving = [600, 676, 780, 920, 1100, 1320]
     .map((y) => line(`M -1300 ${y} L 2580 ${y}`, "#cf9a5c", 4))
     .join("");
   const cobbles = range(-2560, 3840, 160)
     .map((x) => line(`M ${toward(x, 560)} 560 L ${toward(x, 1500)} 1500`, "#d8a66a", 3))
     .join("");
+  // Un solo disegno, ripetuto: qui stanno solo le posizioni (x, y delle radici).
+  // La scala viene dalla prospettiva (`treeSize`), il verso si alterna da solo.
+  const grove = (spots: [number, number][]): string =>
+    spots.map(([x, y], i) => orangeTree(x, y, i)).join("");
   // Gli aranci lontani, in fila lungo l'acequia del portico, tra i meccanismi.
-  const farTrees = [
-    -1180, -1020, -860, -700, -540, -380, -220, -60, 100, 1185, 1345, 1505, 1665, 1825, 1985,
-  ]
-    .map((x, i) => orangeTree(x, 536, 0.5, i))
-    .join("");
+  const farTrees = grove(
+    [-1180, -1020, -860, -700, -540, -380, -220, -60, 100, 1185, 1345, 1505, 1665, 1825, 1985].map(
+      (x) => [x, 536],
+    ),
+  );
+  // Davanti, ai margini: restano fuori dalla zona dei meccanismi.
+  const nearTrees = grove([
+    [-10, 618],
+    [1290, 618],
+    [-230, 690],
+    [1510, 690],
+  ]);
+  // In verticale si vede solo il centro della corte: altri aranci lì, ai lati
+  // e dietro i meccanismi (che stanno fra y = 560 e y = 780).
+  const portraitTrees = grove([
+    [418, 586],
+    [862, 586],
+    [335, 650],
+    [945, 650],
+  ]);
 
   return [
     sky("alba"),
@@ -354,23 +401,17 @@ function background(): string {
     `<rect x="-1300" y="520" width="3900" height="1100" fill="#ebbd80" ${stroke()}/>`,
     cobbles,
     paving,
-    shape("M -1300 540 L 2600 540 L 2600 556 L -1300 556 Z", WATER, 4),
-    channels,
-    cypress(-120, 540, 0.9),
-    cypress(1400, 540, 0.9),
-    farTrees,
-    orangeTree(40, 640, 1.15, 3),
-    orangeTree(1240, 640, 1.15, 5),
-    orangeTree(-200, 760, 1.5, 1),
-    orangeTree(1480, 760, 1.5, 2),
-    // In verticale si vede solo il centro della corte: altri aranci lì.
-    group(
-      "co-only-portrait",
-      orangeTree(418, 586, 0.55, 4) +
-        orangeTree(862, 586, 0.55, 6) +
-        orangeTree(392, 930, 1, 2) +
-        orangeTree(888, 930, 1, 3),
+    shape(
+      `M -1300 ${ACEQUIA.top} L 2600 ${ACEQUIA.top} L 2600 ${ACEQUIA.bottom} L -1300 ${ACEQUIA.bottom} Z`,
+      WATER,
+      4,
     ),
+    madre,
+    channels,
+    canalWater,
+    farTrees,
+    nearTrees,
+    group("co-only-portrait", portraitTrees),
   ].join("");
 }
 

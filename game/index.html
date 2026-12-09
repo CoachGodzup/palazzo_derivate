@@ -316,20 +316,26 @@
         <span class="notebook-sign">il sigillo del Visir</span>
         <p class="notebook-fix" hidden></p>
       </aside>
-      <div class="final-score"><span id="final-score">0</span><small>/ 400 PUNTI</small></div>
+      <div class="final-score">
+        <span id="final-score">0</span><small id="final-max">/ 400 PUNTI</small>
+      </div>
       <div class="completion-stats">
         <div><strong id="final-attempts">0</strong><span>Tentativi</span></div>
         <div><strong id="final-hints">0</strong><span>Indizi</span></div>
         <div><strong id="final-time">0:00</strong><span>Tempo attivo</span></div>
       </div>
       <p class="mastery-note">Il punteggio racconta questa partita, non il tuo apprendimento.</p>
-      <button id="next-room" class="primary-button" type="button" hidden>
-        <span id="next-room-label"></span><span aria-hidden="true">→</span>
-      </button>
-      <button id="close-completion" class="primary-button" type="button">
-        <span id="admire-label"></span><span aria-hidden="true">→</span>
-      </button>
-      <button id="replay-button" class="text-button" type="button">Ricomincia la stanza</button>
+      <div class="completion-actions">
+        <button id="next-room" class="primary-button" type="button" hidden>
+          <span id="next-room-label"></span><span aria-hidden="true">→</span>
+        </button>
+        <div class="completion-secondary">
+          <button id="close-completion" class="primary-button" type="button">
+            <span id="admire-label"></span><span aria-hidden="true">→</span>
+          </button>
+          <button id="replay-button" class="text-button" type="button">Ricomincia la stanza</button>
+        </div>
+      </div>
     </dialog>
 
     <dialog id="confirm-dialog" class="modal confirm-modal" aria-labelledby="confirm-title">
