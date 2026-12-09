@@ -5,7 +5,7 @@
  * maniera dell'Alhambra di Granada (portico in `arcade()`). In fondo
  * il portico ad archi sta in ombra fresca (più scuro, freddo e poco saturo, come
  * la torre); davanti il cortile è in pieno sole: lastricato di pietra chiara a
- * lastre grandi con una fascia di zellige, aranci in vaso e giare d'acqua ai lati
+ * lastre grandi con una fascia di zellige, fontanelle a calice e giare d'acqua ai lati
  * perché gli schermi larghi non restino vuoti. I meccanismi sono chiari e
  * colorati e si staccano dal portico anche da spenti.
  *
@@ -31,7 +31,7 @@
  * Il portale e le ante sono quelli comuni a tutte le sale (`assets/portale/`),
  * il muro basso e il cielo della porta immagini già usate dalla torre; l'acqua è
  * fatta di tessere Kenney (CC0). Si disegnano in codice (raccordi: nessun pack li
- * ha) il portico, i cipressi e le montagne, il lastricato e lo zellige, le vasche
+ * ha) il portico e la galleria in ombra, le fontanelle a calice, il lastricato e lo zellige, le vasche
  * di marmo, la lastra, le condotte e i volantini, la noria e l'acquedotto, i
  * vasi e le giare, la canaletta. Il tratto d'acqua della canaletta segue
  * l'inquadratura con `data-layout`, come il gradino della torre. Niente stelline
@@ -384,7 +384,8 @@ function cornice(id: string, y: number, h: number): string {
  * Il portico, come nel patio dei Leoni dell'Alhambra: archi a tutto sesto
  * rialzati con l'intradosso a lobi (i mocárabes), su colonne sottili binate;
  * sopra gli archi lo stucco traforato a rombi (la sebka), in cima la gronda di
- * coppi. Dietro gli archi cipressi e, lontana, la Sierra Nevada innevata.
+ * coppi. Dietro gli archi la galleria in ombra: soffitto di legno a cassettoni,
+ * stucco, zoccolo di piastrelle (alicatado) e le porte buie delle sale.
  */
 function arcade(): { shade: string; garden: string } {
   const SPRING = 262;
@@ -459,37 +460,75 @@ function arcade(): { shade: string; garden: string } {
       .join("") +
     `<line x1="-1300" y1="${TOP - 14}" x2="2600" y2="${TOP - 14}" stroke="${INK}" stroke-width="4"/>`;
 
-  // Sierra Nevada: creste azzurre con la neve, poi cipressi davanti.
-  const peaks = range(-1300, 2600, 260)
-    .map((x, i) => {
-      const h = 120 + ((i * 53) % 70);
-      return `M ${x - 30} ${WALL_TOP} L ${x + 120} ${WALL_TOP - h} L ${x + 290} ${WALL_TOP} Z`;
-    })
-    .join(" ");
-  const snow = range(-1300, 2600, 260)
-    .map((x, i) => {
-      const h = 120 + ((i * 53) % 70);
-      const tx = x + 120;
-      const ty = WALL_TOP - h;
-      return `M ${tx} ${ty} L ${tx - 40} ${ty + 34} L ${tx - 16} ${ty + 26} L ${tx} ${ty + 40} L ${tx + 18} ${ty + 26} L ${tx + 46} ${ty + 34} Z`;
-    })
-    .join(" ");
-  const mountains =
-    `<path d="${peaks}" fill="#8fb1d8" stroke="${INK}" stroke-width="3" stroke-linejoin="round" opacity="0.9"/>` +
-    `<path d="${snow}" fill="#ffffff" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>`;
-  const cypress = (x: number, h: number): string =>
-    `<path d="M ${x} ${WALL_TOP + 6 - h} C ${x + 26} ${WALL_TOP - h * 0.7}, ${x + 30} ${WALL_TOP - h * 0.25}, ${x + 16} ${WALL_TOP + 6} L ${x - 16} ${WALL_TOP + 6} C ${x - 30} ${WALL_TOP - h * 0.25}, ${x - 26} ${WALL_TOP - h * 0.7}, ${x} ${WALL_TOP + 6 - h} Z" fill="#2f7a4a" ${O}/>` +
-    `<path d="M ${x - 6} ${WALL_TOP - h * 0.75} Q ${x - 14} ${WALL_TOP - h * 0.45} ${x - 10} ${WALL_TOP - h * 0.2}" fill="none" stroke="#5aa86a" stroke-width="5" stroke-linecap="round"/>`;
-  const heights = [230, 190, 250, 210];
-  const trees = bays
-    .map((c, i) => {
-      const h = heights[i % heights.length] ?? 220;
-      const dx = i % 2 ? 46 : -46;
-      return cypress(c + dx, h) + cypress(c - dx * 0.4, h * 0.72);
-    })
+  // Dietro gli archi la galleria in ombra: soffitto di legno a cassettoni, stucco
+  // con la fascia epigrafica, zoccolo di piastrelle e le porte scure delle sale.
+  const CEIL = 214;
+  const ZOCALO = 348;
+  const coffer =
+    `<defs><pattern id="fo-artesonado" x="0" y="${TOP}" width="48" height="${CEIL - TOP}" patternUnits="userSpaceOnUse">` +
+    `<rect width="48" height="${CEIL - TOP}" fill="#6b4329"/>` +
+    `<rect x="6" y="14" width="36" height="${CEIL - TOP - 34}" rx="3" fill="#4e2f1d"/>` +
+    `<path d="M 24 ${(CEIL - TOP) / 2 - 16} L 34 ${(CEIL - TOP) / 2 - 3} L 24 ${(CEIL - TOP) / 2 + 10} L 14 ${(CEIL - TOP) / 2 - 3} Z" fill="#c89a4e"/>` +
+    `</pattern>` +
+    `<pattern id="fo-ataurique" x="0" y="${CEIL}" width="36" height="36" patternUnits="userSpaceOnUse">` +
+    `<rect width="36" height="36" fill="#dcc49a"/>` +
+    `<path d="M 0 18 Q 9 4 18 18 T 36 18 M 18 0 Q 4 9 18 18 T 18 36" fill="none" stroke="#b99c6c" stroke-width="2.5"/>` +
+    `<circle cx="18" cy="18" r="3" fill="#b99c6c"/>` +
+    `</pattern>` +
+    `<pattern id="fo-alicatado" x="0" y="${ZOCALO}" width="32" height="32" patternUnits="userSpaceOnUse">` +
+    `<rect width="32" height="32" fill="#f0e2c2"/>` +
+    `<path d="M 16 2 L 30 16 L 16 30 L 2 16 Z" fill="#2f7fae" stroke="#1e3a52" stroke-width="1.5"/>` +
+    `<path d="M 16 10 L 22 16 L 16 22 L 10 16 Z" fill="#e0a444"/>` +
+    `<path d="M 0 0 L 6 0 L 0 6 Z M 32 0 L 26 0 L 32 6 Z M 0 32 L 6 32 L 0 26 Z M 32 32 L 26 32 L 32 26 Z" fill="#2f8a5a"/>` +
+    `</pattern></defs>`;
+  const wallBack =
+    coffer +
+    `<rect x="-1300" y="${TOP}" width="3900" height="${CEIL - TOP}" fill="url(#fo-artesonado)"/>` +
+    `<rect x="-1300" y="${CEIL - 10}" width="3900" height="10" fill="#3e2616"/>` +
+    `<rect x="-1300" y="${CEIL}" width="3900" height="${ZOCALO - CEIL}" fill="url(#fo-ataurique)"/>` +
+    `<rect x="-1300" y="${CEIL + 10}" width="3900" height="16" fill="#e9d6ae"/>` +
+    `<line x1="-1300" y1="${CEIL + 10}" x2="2600" y2="${CEIL + 10}" stroke="${INK}" stroke-width="2"/>` +
+    `<line x1="-1300" y1="${CEIL + 26}" x2="2600" y2="${CEIL + 26}" stroke="${INK}" stroke-width="2"/>` +
+    `<rect x="-1300" y="${ZOCALO}" width="3900" height="${WALL_TOP - ZOCALO + 10}" fill="url(#fo-alicatado)"/>` +
+    `<line x1="-1300" y1="${ZOCALO}" x2="2600" y2="${ZOCALO}" stroke="${INK}" stroke-width="3"/>`;
+  /** Porta di una sala: alfiz, arco a lobi piccolo e buio dentro. */
+  const doorway = (cx: number): string => {
+    const w = 64;
+    const top = 286;
+    const d = `M ${cx - w / 2} ${WALL_TOP + 10} L ${cx - w / 2} ${top} A ${w / 2} ${w / 2} 0 0 1 ${cx + w / 2} ${top} L ${cx + w / 2} ${WALL_TOP + 10} Z`;
+    return (
+      rect(
+        cx - w / 2 - 14,
+        top - w / 2 - 16,
+        w + 28,
+        WALL_TOP + 20 - top + w / 2 + 16,
+        "#e6d2a8",
+        2,
+        O3,
+      ) +
+      `<path d="${d}" fill="#2a2436" ${O3}/>` +
+      `<path d="M ${cx - w / 2 + 6} ${WALL_TOP + 10} L ${cx - w / 2 + 6} ${top + 6} A ${w / 2 - 6} ${w / 2 - 6} 0 0 1 ${cx - 4} ${top - w / 2 + 10}" fill="none" stroke="#4b4260" stroke-width="5"/>`
+    );
+  };
+  /** Lampada d'ottone appesa al soffitto. */
+  const lamp = (cx: number): string =>
+    line(`M ${cx} ${CEIL} L ${cx} ${CEIL + 44}`, INK, 2.5) +
+    path(
+      `M ${cx - 12} ${CEIL + 44} L ${cx + 12} ${CEIL + 44} L ${cx + 8} ${CEIL + 70} Q ${cx} ${CEIL + 80} ${cx - 8} ${CEIL + 70} Z`,
+      BRASS,
+      O3,
+    ) +
+    circle(cx, CEIL + 58, 4, "#fff1b8", "");
+  const rooms = bays
+    .map((c, i) => doorway(c) + (i % 2 ? lamp(c - 62) + lamp(c + 62) : ""))
     .join("");
+  const gallery =
+    wallBack +
+    rooms +
+    `<defs><linearGradient id="fo-gallery-dark" gradientUnits="userSpaceOnUse" x1="0" y1="${TOP}" x2="0" y2="${WALL_TOP}"><stop offset="0" stop-color="#1e2a48" stop-opacity="0.55"/><stop offset="1" stop-color="#1e2a48" stop-opacity="0.2"/></linearGradient></defs>` +
+    `<rect x="-1300" y="${TOP}" width="3900" height="${WALL_TOP - TOP + 10}" fill="url(#fo-gallery-dark)"/>`;
   return {
-    garden: mountains + trees,
+    garden: gallery,
     shade: mask + band + outlines + eave + cornice("fo-cornice", TOP - 2, 22) + columns,
   };
 }
@@ -542,30 +581,36 @@ function pavement(): string {
   );
 }
 
-/** Aranci in vaso e giare d'acqua, per i bordi degli schermi larghi. */
-function orangeTree(x: number, scale = 1): string {
-  const fruit = [
-    [-26, -112],
-    [10, -128],
-    [30, -94],
-    [-8, -88],
-    [-40, -84],
-    [18, -62],
-  ]
-    .map(([fx = 0, fy = 0]) => circle(fx, fy, 7, "#f48a1c", O3))
+/**
+ * Fontanella a calice, come quelle del patio: base a gradini, stelo a balaustro,
+ * coppa larga con il bordo scanalato e un filo d'acqua che sgorga al centro
+ * (fermo da spento, come tutta l'acqua della sala: gocce sospese).
+ */
+function chalice(x: number, scale = 1): string {
+  const flutes = [-34, -17, 0, 17, 34]
+    .map((dx) => line(`M ${dx} -112 L ${dx * 0.8} -98`, MARBLE_DEEP, 3))
     .join("");
   return (
     `<g transform="translate(${x} ${FLOOR + 62}) scale(${scale})">` +
-    shadow(0, 4, 52, 9) +
-    rect(-7, -50, 14, 28, "#9a5a2e", 4) +
-    circle(-30, -88, 30, "#3c9a4a") +
-    circle(30, -88, 30, "#3c9a4a") +
-    circle(0, -112, 36, "#4fb35c") +
-    circle(0, -78, 34, "#4fb35c") +
-    fruit +
-    path("M -34 -34 L 34 -34 L 28 4 L -28 4 Z", TERRA) +
-    rect(-38, -42, 76, 12, "#d98050", 5) +
-    line("M -20 -12 L 20 -12", "#8a4526", 4) +
+    shadow(0, 4, 64, 9) +
+    // Base a due gradini.
+    rect(-56, -22, 112, 22, MARBLE, 5) +
+    rect(-42, -40, 84, 20, MARBLE_LIGHT, 5) +
+    // Stelo a balaustro: collo, rigonfiamento, collo.
+    path("M -12 -40 L 12 -40 L 8 -58 L -8 -58 Z", MARBLE_SHADE) +
+    path("M -8 -58 C -30 -68 -30 -92 -8 -98 L 8 -98 C 30 -92 30 -68 8 -58 Z", MARBLE) +
+    line("M -16 -76 Q -12 -86 -8 -90", MARBLE_LIGHT, 4) +
+    rect(-14, -104, 28, 10, MARBLE_SHADE, 3) +
+    // Coppa: scodella ampia con il bordo.
+    path("M -56 -122 C -56 -100 -30 -92 0 -92 C 30 -92 56 -100 56 -122 Z", MARBLE) +
+    flutes +
+    rect(-62, -132, 124, 14, MARBLE_LIGHT, 7) +
+    `<ellipse cx="0" cy="-124" rx="48" ry="5" fill="${GLASS}" stroke="${INK}" stroke-width="3"/>` +
+    // Zampillo centrale: stelo d'acqua e gocce sospese.
+    line("M 0 -126 L 0 -150", GLASS, 7) +
+    circle(0, -156, 6, GLASS, O3) +
+    circle(-16, -140, 4, GLASS, O3) +
+    circle(16, -140, 4, GLASS, O3) +
     `</g>`
   );
 }
@@ -586,12 +631,12 @@ function waterJar(x: number, scale = 1): string {
   );
 }
 
-/** Vasi ai due lati, a partire dalla soglia dell'inquadratura e fin dove serve. */
+/** Fontanelle a calice e giare ai due lati, dalla soglia dell'inquadratura fin dove serve. */
 function sideGarden(): string {
   const parts: string[] = [];
   for (let k = 0; k < 6; k += 1) {
     const d = 600 + k * 300;
-    parts.push(orangeTree(640 - d, k % 2 ? 0.9 : 1), orangeTree(640 + d, k % 2 ? 1 : 0.9));
+    parts.push(chalice(640 - d, k % 2 ? 0.9 : 1), chalice(640 + d, k % 2 ? 1 : 0.9));
     parts.push(waterJar(640 - d - 150, 0.95), waterJar(640 + d + 150, 0.95));
   }
   return parts.join("");
