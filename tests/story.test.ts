@@ -202,8 +202,14 @@ describe("gate di coerenza con il documento di progetto", () => {
       name.trim(),
     );
     expect(names).toHaveLength(8);
+    // Dal 9 dicembre 2026 l'Hammam delle Soglie sostituisce le Sale del Vento e
+    // delle Campane (docs/design/tre-stanze-nuove.md): variazione dichiarata.
+    const renamed = new Map([["Sale del Vento e delle Campane", "Hammam delle Soglie"]]);
     expect(chapters.map((room) => room.name.replace(/^(La|Il|Le|L') ?/, ""))).toEqual(
-      names.map((name) => name.replace(/^(La|Il|Le|L') ?/, "")),
+      names.map((name) => {
+        const bare = name.replace(/^(La|Il|Le|L') ?/, "");
+        return renamed.get(bare) ?? bare;
+      }),
     );
   });
 

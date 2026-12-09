@@ -65,7 +65,7 @@ describe("contenuti della campagna", () => {
       "bazar",
       "torre",
       "specchi",
-      "campane",
+      "hammam",
       "osservatorio",
       "camera",
     ]);
@@ -91,7 +91,7 @@ describe("contenuti della campagna", () => {
       bazaar: ["flask", "still", "essence", "compound"],
       observatory: ["astrolabe", "armillary", "globe", "quadrant"],
       mirrors: ["facets", "shattered", "twin", "echoes"],
-      bells: ["curtain", "bell", "carillon", "greatbell"],
+      hammam: ["dome", "pipes", "inscription", "hotdoor"],
       time: [
         "seal-gear",
         "seal-sand",
@@ -124,10 +124,11 @@ describe("contenuti della campagna", () => {
     // Il bazar porta prodotto e quoziente, la torre la catena.
     expect(functions(2)).toMatch(/\)\*\(|\)\//);
     expect(functions(3)).toMatch(/\)\^\d/);
-    // Vento e Campane introducono esponenziali, logaritmi e trigonometria.
+    // L'Hammam delle Soglie (ex Vento e Campane) porta esponenziali e logaritmi;
+    // seno e coseno sono rimandati alla Madrasa extra (tre-stanze-nuove.md).
     expect(functions(5)).toMatch(/exp/);
     expect(functions(5)).toMatch(/ln/);
-    expect(functions(5)).toMatch(/sin|cos/);
+    expect(functions(5)).not.toMatch(/sin|cos/);
   });
 
   it("tiene la sala del tesoro come stanza segreta", () => {

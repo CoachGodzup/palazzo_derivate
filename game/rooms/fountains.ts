@@ -385,7 +385,8 @@ function cornice(id: string, y: number, h: number): string {
  * rialzati con l'intradosso a lobi (i mocárabes), su colonne sottili binate;
  * sopra gli archi lo stucco traforato a rombi (la sebka), in cima la gronda di
  * coppi. Dietro gli archi la galleria in ombra: soffitto di legno a cassettoni,
- * stucco, zoccolo di piastrelle (alicatado) e le porte buie delle sale.
+ * stucco, zoccolo di piastrelle (alicatado) e le porte buie delle sale, che
+ * riempiono l'apertura a lobi.
  */
 function arcade(): { shade: string; garden: string } {
   const SPRING = 262;
@@ -491,37 +492,19 @@ function arcade(): { shade: string; garden: string } {
     `<line x1="-1300" y1="${CEIL + 26}" x2="2600" y2="${CEIL + 26}" stroke="${INK}" stroke-width="2"/>` +
     `<rect x="-1300" y="${ZOCALO}" width="3900" height="${WALL_TOP - ZOCALO + 10}" fill="url(#fo-alicatado)"/>` +
     `<line x1="-1300" y1="${ZOCALO}" x2="2600" y2="${ZOCALO}" stroke="${INK}" stroke-width="3"/>`;
-  /** Porta di una sala: alfiz, arco a lobi piccolo e buio dentro. */
-  const doorway = (cx: number): string => {
-    const w = 64;
-    const top = 286;
-    const d = `M ${cx - w / 2} ${WALL_TOP + 10} L ${cx - w / 2} ${top} A ${w / 2} ${w / 2} 0 0 1 ${cx + w / 2} ${top} L ${cx + w / 2} ${WALL_TOP + 10} Z`;
-    return (
-      rect(
-        cx - w / 2 - 14,
-        top - w / 2 - 16,
-        w + 28,
-        WALL_TOP + 20 - top + w / 2 + 16,
-        "#e6d2a8",
-        2,
-        O3,
-      ) +
-      `<path d="${d}" fill="#2a2436" ${O3}/>` +
-      `<path d="M ${cx - w / 2 + 6} ${WALL_TOP + 10} L ${cx - w / 2 + 6} ${top + 6} A ${w / 2 - 6} ${w / 2 - 6} 0 0 1 ${cx - 4} ${top - w / 2 + 10}" fill="none" stroke="#4b4260" stroke-width="5"/>`
-    );
-  };
-  /** Lampada d'ottone appesa al soffitto. */
-  const lamp = (cx: number): string =>
-    line(`M ${cx} ${CEIL} L ${cx} ${CEIL + 44}`, INK, 2.5) +
-    path(
-      `M ${cx - 12} ${CEIL + 44} L ${cx + 12} ${CEIL + 44} L ${cx + 8} ${CEIL + 70} Q ${cx} ${CEIL + 80} ${cx - 8} ${CEIL + 70} Z`,
-      BRASS,
-      O3,
-    ) +
-    circle(cx, CEIL + 58, 4, "#fff1b8", "");
-  const rooms = bays
-    .map((c, i) => doorway(c) + (i % 2 ? lamp(c - 62) + lamp(c + 62) : ""))
-    .join("");
+  /**
+   * Porta di una sala che riempie l'apertura a lobi: la cornice di stucco ha la
+   * forma esatta dell'arco (la ghiera la ricopre), dentro una guida intagliata
+   * e la nicchia buia, ad arco a tutto sesto, appoggiata al muro basso.
+   */
+  const arch = (cx: number, r: number, spring: number): string =>
+    `M ${cx - r} ${WALL_TOP + 10} L ${cx - r} ${spring} A ${r} ${r} 0 0 1 ${cx + r} ${spring} L ${cx + r} ${WALL_TOP + 10} Z`;
+  const doorway = (cx: number): string =>
+    `<path d="${opening(cx, WALL_TOP + 10)} Z" fill="#e6d2a8"/>` +
+    `<path d="${arch(cx, 70, SPRING + 2)}" fill="#f3e4c2" stroke="#b9a07a" stroke-width="3" stroke-linejoin="round"/>` +
+    `<path d="${arch(cx, 58, SPRING + 2)}" fill="#2a2436" ${O3}/>` +
+    `<path d="M ${cx - 48} ${WALL_TOP + 8} L ${cx - 48} ${SPRING + 2} A 48 48 0 0 1 ${cx - 12} ${SPRING - 44}" fill="none" stroke="#4b4260" stroke-width="6" stroke-linecap="round"/>`;
+  const rooms = bays.map(doorway).join("");
   const gallery =
     wallBack +
     rooms +

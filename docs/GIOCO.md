@@ -24,7 +24,7 @@ Flusso di una stanza: benvenuto con il racconto di Sherazade, la battuta del Cus
 | 2   | Il bazar degli alchimisti               | Mezzogiorno      | illustrata              | `?stanza=bazar`        |
 | 3   | La torre degli ingranaggi               | Primo pomeriggio | illustrata              | `?stanza=torre`        |
 | 4   | La galleria degli specchi               | Tramonto         | illustrata, al tramonto | `?stanza=specchi`      |
-| 5   | Le sale del Vento e delle Campane       | Notte            | illustrata (`bells`)    | `?stanza=campane`      |
+| 5   | L'Hammam delle Soglie                   | Notte            | illustrata (`hammam`)   | `?stanza=hammam`       |
 | 6   | L'osservatorio celeste                  | Notte fonda      | illustrata              | `?stanza=osservatorio` |
 | 7   | La Camera del Tempo                     | Fuori dal tempo  | illustrata              | `?stanza=camera`       |
 | —   | La sala del tesoro dei quaranta ladroni | Stanza segreta   | illustrata              | `?stanza=tesoro`       |
@@ -79,7 +79,7 @@ Navigazione:
 Sorgente unica: `content/campaign.json`, letta dal gioco e dal backend.
 
 - Campagna: `version`, `title`, `rooms` (gli otto capitoli in ordine).
-- Capitolo: `id`, `number`, `slug`, `name`, `hour`, `theme`, `scene` (`court` | `tower` | `fountains` | `bazaar` | `bells` | `mirrors` | `observatory` | `time` | `treasure` | `plain`), `secret` facoltativo (stanza segreta), `intro`, `outro` (racconto di Sherazade), `page` (pagina falsa del quaderno), `pageFix` (la correzione) e `pageAt` facoltativo, `lines` (battute: `who` = `custode` | `visir` | `voce`, `when` = `welcome` | `complete` | `solved:<id>`, `text`; regole in `docs/design/narrative.md`), `copy` (testi dell'interfaccia: `eyebrow`, `welcomeTitle`, `welcomeCopy`, `enter`, `completeState`, `completionEyebrow`, `completionTitle`, `admire`, `resetToast`, `exitUnlocked`, `next` facoltativo), `mechanisms`.
+- Capitolo: `id`, `number`, `slug`, `name`, `hour`, `theme`, `scene` (`court` | `tower` | `fountains` | `bazaar` | `hammam` | `mirrors` | `observatory` | `time` | `treasure` | `plain`), `secret` facoltativo (stanza segreta), `intro`, `outro` (racconto di Sherazade), `page` (pagina falsa del quaderno), `pageFix` (la correzione) e `pageAt` facoltativo, `lines` (battute: `who` = `custode` | `visir` | `voce`, `when` = `welcome` | `complete` | `solved:<id>`, `text`; regole in `docs/design/narrative.md`), `copy` (testi dell'interfaccia: `eyebrow`, `welcomeTitle`, `welcomeCopy`, `enter`, `completeState`, `completionEyebrow`, `completionTitle`, `admire`, `resetToast`, `exitUnlocked`, `next` facoltativo), `mechanisms`.
 - Meccanismo: `id`, `name`, `kind` (corte: `gnomon` | `step` | `sigil` | `gate`; torre: `pair` | `eccentric` | `root` | `great`; schermata semplice: `m1` … `m4`; segreti: `secret`), `icon`, `functionDisplay`, `functionSympy`, `functionLatex`, `derivativeSympy`, `prompt`, `rule`, `difficulty`, `targetSeconds`, `hints`, `exit`, `secret` e `lesson` facoltativi.
 - I meccanismi segreti sono nei contenuti e il backend li sa verificare, ma il gioco non li mostra: li attiverà il pannello docente.
 - Il file contiene le derivate attese: nella versione statica servono alla verifica di prova. Il backend non le espone in nessuna risposta.

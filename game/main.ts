@@ -14,7 +14,7 @@ import { prologueRequested, showPassage, showPassageStory, showPrologue } from "
 import { showTangentLesson, tangentLessonSeen } from "./tangent";
 import { COURT, frameScene, mountScene, type MechanismKind, type SceneDefinition } from "./scene";
 import { BAZAAR } from "./rooms/bazaar";
-import { BELLS } from "./rooms/bells";
+import { HAMMAM } from "./rooms/hammam";
 import { FOUNTAINS } from "./rooms/fountains";
 import { MIRRORS } from "./rooms/mirrors";
 import { OBSERVATORY } from "./rooms/observatory";
@@ -127,7 +127,7 @@ const SCENES: Record<string, SceneDefinition> = {
   tower: TOWER,
   treasure: TREASURE,
   bazaar: BAZAAR,
-  bells: BELLS,
+  hammam: HAMMAM,
   observatory: OBSERVATORY,
   mirrors: MIRRORS,
   time: TIME,
