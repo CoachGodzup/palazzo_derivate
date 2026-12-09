@@ -200,7 +200,26 @@
   }
 }
 
+/* Le chiome delle palme dondolano appena, sempre: è la brezza del mattino. */
+.fo-palm-crown {
+  transform-origin: 0 0;
+  animation: fo-palm-sway 5.5s ease-in-out infinite alternate;
+}
+
+@keyframes fo-palm-sway {
+  from {
+    transform: rotate(-1.6deg);
+  }
+  to {
+    transform: rotate(1.8deg);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .fo-palm-crown {
+    animation: none;
+  }
+
   .layer.is-on .fo-streak,
   .layer.is-on .fo-glint,
   .layer.is-on .fo-fish,
