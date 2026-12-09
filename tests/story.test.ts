@@ -123,6 +123,16 @@ const RACCORDI = new Set([
   "Ciò che appare non è ciò che è. Guarda dentro.",
   "Anche ciò che non vedi sta cambiando.",
   "Ogni palazzo ha stanze che nessuno ti mostra. Questa l'hai trovata da te.",
+  // Il Visir nella Camera del Tempo (docs/design/camera-del-tempo-finale.md).
+  "Una crepa non è una porta, ladruncolo.",
+  "Per un ladro, una crepa è già un ottimo inizio.",
+  "Fermati! Ogni granello che cade è un granello che mi rubi.",
+  "Rubare è il mio mestiere. Almeno stavolta è per una buona causa.",
+  "Il fuoco ardeva per me! Chi ti ha dato il permesso di cambiarne il colore?",
+  "Nessuno. È il bello del mio mestiere.",
+  "Il cielo si muove... No! Il Tempo deve restare fermo!",
+  "Lo dici a un ladro? Io non sto fermo nemmeno quando dormo.",
+  "Il Tempo... mi sfugge!",
 ]);
 
 /**

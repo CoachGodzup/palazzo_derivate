@@ -120,7 +120,7 @@ function stars(
 
 const STAR_FIELD = { xs: [-250, 1550] as [number, number], ys: [-250, 400] as [number, number] };
 
-function skyline(href: string, y = HORIZON - 20, opacity = 1): string {
+export function skyline(href: string, y = HORIZON - 20, opacity = 1): string {
   // Due strisce, la seconda rovesciata, per non ripetere lo stesso profilo.
   const w = 560;
   const h = w * (490 / 900);

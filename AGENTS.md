@@ -95,7 +95,7 @@ I test E2E avviano automaticamente i servizi se non sono già attivi. Non usare 
 ## Progressione e accessibilità
 
 - Nessun game over e nessun blocco dovuto a punteggio o aiuti.
-- I capitoli si aprono in sequenza; dentro una stanza i primi tre meccanismi sono in ordine libero e il quarto (campo `exit`) si sblocca dopo gli altri tre.
+- I capitoli si aprono in sequenza; dentro una stanza i meccanismi sono in ordine libero e l'ultimo (campo `exit`) si sblocca dopo gli altri: quattro per stanza, sette nella Camera del Tempo (sei sigilli e la clessidra).
 - Gli indizi sono progressivi, facoltativi e registrati localmente; il punteggio non è una misura diretta dell'apprendimento.
 - Persistenza in `localStorage` con versione contenuto; nessun dato personale.
 - Target touch di almeno 44 px, focus visibile, messaggi testuali oltre al colore, dialoghi con focus nativo e supporto `prefers-reduced-motion`.

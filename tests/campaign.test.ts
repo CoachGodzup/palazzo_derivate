@@ -31,22 +31,27 @@ const mechanismsOf = (index: number): Mechanism[] => chapters[index].mechanisms;
 const all = rooms.flatMap((room) => room.mechanisms);
 
 describe("contenuti della campagna", () => {
-  it("contiene otto capitoli con quattro meccanismi principali e uno segreto", () => {
+  /** Prove principali per sala: quattro, sette nella Camera (sei sigilli e la clessidra). */
+  const mainCount = (room: Chapter): number => (room.slug === "camera" ? 7 : 4);
+
+  it("contiene otto capitoli con le loro prove principali e una segreta", () => {
     expect(chapters).toHaveLength(8);
     for (const room of rooms) {
       expect(
         room.mechanisms.map((m) => m.secret === true),
         room.name,
-      ).toEqual([false, false, false, false, true]);
+      ).toEqual([...Array<boolean>(mainCount(room)).fill(false), true]);
     }
   });
 
-  it("ha come uscita soltanto il quarto meccanismo di ogni capitolo", () => {
+  it("ha come uscita soltanto l'ultima prova principale di ogni capitolo", () => {
     for (const room of rooms) {
+      const exits = Array<boolean>(mainCount(room) + 1).fill(false);
+      exits[mainCount(room) - 1] = true;
       expect(
         room.mechanisms.map((m) => m.exit === true),
         room.name,
-      ).toEqual([false, false, false, true, false]);
+      ).toEqual(exits);
     }
   });
 
@@ -87,7 +92,15 @@ describe("contenuti della campagna", () => {
       observatory: ["astrolabe", "armillary", "globe", "quadrant"],
       mirrors: ["facets", "shattered", "twin", "echoes"],
       bells: ["curtain", "bell", "carillon", "greatbell"],
-      time: ["firstgear", "hourglass", "orbit", "final"],
+      time: [
+        "seal-gear",
+        "seal-sand",
+        "seal-orbit",
+        "seal-flame",
+        "seal-mirror",
+        "seal-water",
+        "hourglass",
+      ],
       plain: PLAIN_KINDS,
     };
     for (const room of rooms) {

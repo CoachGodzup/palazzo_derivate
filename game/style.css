@@ -459,12 +459,25 @@ math-field:focus-visible {
   right: 3%;
   bottom: 16px;
   left: 3%;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
   transition:
     transform 0.65s cubic-bezier(0.5, -0.4, 0.75, 0.4) 0.6s,
     visibility 0s 1.25s;
+}
+
+.device-track {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* Le frecce del carosello servono solo su mobile (sotto). */
+.carousel-arrow {
+  display: none;
 }
 
 .room-stage.is-complete .device-row {
@@ -1259,8 +1272,64 @@ kbd {
     right: 10px;
     bottom: 10px;
     left: 10px;
+    gap: 6px;
+  }
+
+  .device-track {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
+  }
+
+  /* Carosello: una fila che scorre a scatti, due pulsanti alla volta, con le frecce. */
+  .device-row.is-carousel .device-track {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - 8px) / 2);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+
+  .device-row.is-carousel .device-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .device-row.is-carousel .device {
+    scroll-snap-align: start;
+  }
+
+  .device-row.is-carousel .device-name {
+    font-size: 15px;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+
+  .device-row.is-carousel .carousel-arrow:not([hidden]) {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 44px;
+    height: 74px;
+    padding: 0;
+    border: 3px solid var(--ink, #3a2418);
+    border-radius: 14px;
+    background: #fff7e3;
+    color: var(--ink, #3a2418);
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .device-row.is-carousel .carousel-arrow:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+
+  .device-row.is-carousel .carousel-arrow:focus-visible {
+    outline: 3px solid #1f7fb5;
+    outline-offset: 2px;
   }
 
   .device {

@@ -1117,7 +1117,7 @@
       "hour": "Fuori dal tempo",
       "theme": "notte",
       "scene": "time",
-      "intro": "Nel cuore del palazzo il grande Meccanismo del Tempo era fermo. Accanto, ad aspettare il ladro, c'era il Visir.",
+      "intro": "Nel cuore del palazzo il Meccanismo del Tempo era fermo, e la sala ardeva di un rosso senza fiamma. Accanto alla grande clessidra, ad aspettare il ladro, c'era il Visir.",
       "outro": "Il ladro riuscì a ripristinare il Meccanismo del Tempo. L'acqua cadde, le fontane scorsero, le ombre avanzarono, gli ingranaggi ruotarono e le stelle ripresero il loro cammino. Il Visir perse il controllo del meccanismo.",
       "lines": [
         {
@@ -1132,6 +1132,16 @@
         },
         {
           "who": "visir",
+          "when": "progress:1",
+          "text": "Una crepa non è una porta, ladruncolo."
+        },
+        {
+          "who": "ladro",
+          "when": "progress:1",
+          "text": "Per un ladro, una crepa è già un ottimo inizio."
+        },
+        {
+          "who": "visir",
           "when": "progress:2",
           "text": "Ogni cosa obbedirà alla mia volontà!"
         },
@@ -1139,6 +1149,41 @@
           "who": "ladro",
           "when": "progress:2",
           "text": "Se esco vivo da qui, giuro che per un mese non ruberò nulla. Beh... quasi nulla."
+        },
+        {
+          "who": "visir",
+          "when": "progress:3",
+          "text": "Fermati! Ogni granello che cade è un granello che mi rubi."
+        },
+        {
+          "who": "ladro",
+          "when": "progress:3",
+          "text": "Rubare è il mio mestiere. Almeno stavolta è per una buona causa."
+        },
+        {
+          "who": "visir",
+          "when": "progress:4",
+          "text": "Il fuoco ardeva per me! Chi ti ha dato il permesso di cambiarne il colore?"
+        },
+        {
+          "who": "ladro",
+          "when": "progress:4",
+          "text": "Nessuno. È il bello del mio mestiere."
+        },
+        {
+          "who": "visir",
+          "when": "progress:5",
+          "text": "Il cielo si muove... No! Il Tempo deve restare fermo!"
+        },
+        {
+          "who": "ladro",
+          "when": "progress:5",
+          "text": "Lo dici a un ladro? Io non sto fermo nemmeno quando dormo."
+        },
+        {
+          "who": "visir",
+          "when": "complete",
+          "text": "Il Tempo... mi sfugge!"
         },
         {
           "who": "custode",
@@ -1168,27 +1213,27 @@
       ],
       "copy": {
         "eyebrow": "Capitolo VIII · Fuori dal tempo",
-        "welcomeTitle": "Il cuore\ndel palazzo.",
-        "welcomeCopy": "I primi tre meccanismi si risvegliano in qualunque ordine; l'enigma finale si apre per ultimo.",
-        "enter": "Entra nella Camera",
+        "welcomeTitle": "Il cuore\ndel palazzo brucia.",
+        "welcomeCopy": "Sei sigilli tengono prigioniero il tempo. Spezzali, in qualunque ordine. Poi resta la clessidra, e il Visir non ti lascerà passare senza lottare.",
+        "enter": "Affronta il Visir",
         "completeState": "Il tempo scorre di nuovo",
         "completionEyebrow": "Il Meccanismo del Tempo riparte",
         "completionTitle": "Sei libero.",
         "admire": "Ammira la Camera",
-        "resetToast": "La Camera è di nuovo fuori dal tempo.",
-        "exitUnlocked": "L'enigma finale ora si può affrontare."
+        "resetToast": "Il Visir richiude la Camera: tutto torna a bruciare.",
+        "exitUnlocked": "I sigilli cedono. Resta la clessidra: l'ultima prova."
       },
       "mechanisms": [
         {
           "id": "c7-r1",
-          "name": "Il primo ingranaggio del tempo",
-          "kind": "firstgear",
-          "icon": "⏳",
+          "name": "Il sigillo dell'ingranaggio",
+          "kind": "seal-gear",
+          "icon": "⚙",
           "functionDisplay": "x² e^(−x)",
           "functionSympy": "x^2*exp(-x)",
           "functionLatex": "x^{2}e^{-x}",
           "derivativeSympy": "exp(-x)*(2*x-x^2)",
-          "prompt": "Il primo ingranaggio moltiplica una potenza per un esponenziale con l'esponente negativo. Servono prodotto e catena.",
+          "prompt": "L'ingranaggio è bloccato da una potenza che moltiplica un esponenziale negativo. Prodotto e catena: sbloccalo, presto.",
           "rule": "Prodotto e catena",
           "difficulty": 3,
           "targetSeconds": 180,
@@ -1200,14 +1245,14 @@
         },
         {
           "id": "c7-r2",
-          "name": "La clessidra",
-          "kind": "hourglass",
+          "name": "Il sigillo della sabbia",
+          "kind": "seal-sand",
           "icon": "⏳",
           "functionDisplay": "ln(x² + 1) / x",
           "functionSympy": "ln(x^2+1)/x",
           "functionLatex": "\\frac{\\ln(x^{2}+1)}{x}",
           "derivativeSympy": "(2*x^2/(x^2+1)-ln(x^2+1))/x^2",
-          "prompt": "La clessidra divide un logaritmo composto per x. Servono quoziente e catena.",
+          "prompt": "La sabbia è ferma a mezz'aria. Un logaritmo composto diviso per x: quoziente e catena, senza esitare.",
           "rule": "Quoziente e catena",
           "difficulty": 3,
           "targetSeconds": 240,
@@ -1219,14 +1264,14 @@
         },
         {
           "id": "c7-r3",
-          "name": "L'orbita spezzata",
-          "kind": "orbit",
-          "icon": "⏳",
+          "name": "Il sigillo dell'orbita",
+          "kind": "seal-orbit",
+          "icon": "◌",
           "functionDisplay": "cos²(x³ − 2x)",
           "functionSympy": "cos(x^3-2*x)^2",
           "functionLatex": "\\left(\\cos(x^{3}-2x)\\right)^{2}",
           "derivativeSympy": "-2*cos(x^3-2*x)*sin(x^3-2*x)*(3*x^2-2)",
-          "prompt": "Un'orbita avvolge un'altra: un quadrato, un coseno e un polinomio, uno dentro l'altro.",
+          "prompt": "Tre funzioni strette una nell'altra: un quadrato, un coseno, un polinomio. Sciogli la catena, un livello alla volta.",
           "rule": "Catena su più livelli",
           "difficulty": 3,
           "targetSeconds": 240,
@@ -1237,15 +1282,72 @@
           ]
         },
         {
+          "id": "c7-r5",
+          "name": "Il sigillo della fiamma",
+          "kind": "seal-flame",
+          "icon": "✹",
+          "functionDisplay": "e^(2x) · cos x",
+          "functionSympy": "exp(2*x)*cos(x)",
+          "functionLatex": "e^{2x}\\cos x",
+          "derivativeSympy": "exp(2*x)*(2*cos(x)-sin(x))",
+          "prompt": "È il fuoco del Visir: un esponenziale che moltiplica un coseno. Prodotto e catena, prima che divampi.",
+          "rule": "Prodotto, esponenziale e coseno",
+          "difficulty": 3,
+          "targetSeconds": 180,
+          "hints": [
+            "Poni f = e^(2x) e g = cos x.",
+            "Per f serve la catena: f′ = 2e^(2x); poi g′ = −sin x.",
+            "La derivata è 2e^(2x) cos x − e^(2x) sin x, cioè e^(2x)(2cos x − sin x)."
+          ]
+        },
+        {
+          "id": "c7-r6",
+          "name": "Il sigillo dello specchio",
+          "kind": "seal-mirror",
+          "icon": "◐",
+          "functionDisplay": "sin x / (1 + cos x)",
+          "functionSympy": "sin(x)/(1+cos(x))",
+          "functionLatex": "\\frac{\\sin x}{1+\\cos x}",
+          "derivativeSympy": "1/(1+cos(x))",
+          "prompt": "Lo specchio mostra un seno su un coseno. Applica il quoziente e non fidarti del primo riflesso: il risultato si semplifica.",
+          "rule": "Quoziente con seno e coseno",
+          "difficulty": 3,
+          "targetSeconds": 240,
+          "hints": [
+            "Poni f = sin x e g = 1 + cos x: f′ = cos x e g′ = −sin x.",
+            "Il numeratore è cos x(1 + cos x) + sin² x = cos x + cos² x + sin² x.",
+            "Siccome sin² x + cos² x = 1, il numeratore è 1 + cos x: la derivata è 1/(1 + cos x)."
+          ]
+        },
+        {
+          "id": "c7-r7",
+          "name": "Il sigillo dell'acqua",
+          "kind": "seal-water",
+          "icon": "≈",
+          "functionDisplay": "x · √(x² + 1)",
+          "functionSympy": "x*sqrt(x^2+1)",
+          "functionLatex": "x\\sqrt{x^{2}+1}",
+          "derivativeSympy": "(2*x^2+1)/sqrt(x^2+1)",
+          "prompt": "L'acqua è prigioniera di una radice che moltiplica x. Prodotto e catena: liberala.",
+          "rule": "Prodotto, radice e catena",
+          "difficulty": 3,
+          "targetSeconds": 240,
+          "hints": [
+            "Poni f = x e g = √(x² + 1).",
+            "Per g serve la catena: g′ = 2x / (2√(x² + 1)) = x/√(x² + 1).",
+            "La derivata è √(x² + 1) + x²/√(x² + 1) = (2x² + 1)/√(x² + 1)."
+          ]
+        },
+        {
           "id": "c7-r4",
-          "name": "L'enigma finale",
-          "kind": "final",
-          "icon": "✦",
+          "name": "La clessidra",
+          "kind": "hourglass",
+          "icon": "⧗",
           "functionDisplay": "[(x² + 1)³ · sin(2x)] / eˣ",
           "functionSympy": "((x^2+1)^3*sin(2*x))/exp(x)",
           "functionLatex": "\\frac{(x^{2}+1)^{3}\\sin(2x)}{e^{x}}",
           "derivativeSympy": "exp(-x)*(6*x*(x^2+1)^2*sin(2*x)+2*(x^2+1)^3*cos(2*x)-(x^2+1)^3*sin(2*x))",
-          "prompt": "L'ultimo sigillo del Visir combina prodotto, quoziente e catena. Solo una derivata completa può restituire al palazzo il suo tempo.",
+          "prompt": "È la presa del Visir. Prodotto, quoziente e catena, tutti insieme: una sola derivata, completa, capovolge la clessidra e ti restituisce il tempo.",
           "rule": "Tutte le regole",
           "difficulty": 3,
           "targetSeconds": 300,

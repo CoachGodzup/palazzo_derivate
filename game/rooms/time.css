@@ -1,55 +1,280 @@
 /*
- * La Camera del Tempo: clessidra che si riempie, orbita che si richiude,
- * sigillo che si accende. Solo `transform` e `opacity`; tutto fermo (e già nello
- * stato finale) con `prefers-reduced-motion`. Le classi hanno il prefisso `tm-`
- * e agiscono solo dentro un livello acceso.
+ * La Camera del Tempo: sei fasi di colore guidate da `data-phase` sullo stage
+ * (sigilli accesi, da 0 a 6) e la liberazione a sala completa (`is-complete`).
+ * Vedi `time.ts` e `docs/design/camera-del-tempo-finale.md`. Solo `transform`
+ * e `opacity`; con `prefers-reduced-motion` niente moto, solo dissolvenze.
+ * Le classi hanno il prefisso `tm-`.
  */
 
-/* --- Clessidra ------------------------------------------------------------ */
+/* La Camera non si spegne in grigio: la sua corruzione è disegnata. */
+.room-stage[data-scene="time"] .layer {
+  filter: none;
+}
 
-/* La sabbia in alto cala, il mucchio in basso cresce: da accesa parte vuota. */
-.tm-sand-top,
-.tm-sand-bottom {
+/* Il lampo bianco comune arriva con l'onda, dopo il capovolgimento. */
+.room-stage[data-scene="time"].is-complete .scene-flash {
+  animation-delay: 2s;
+}
+
+/* --- Fasi: `tm-from-N` compare dalla fase N, `tm-until-N` sparisce ------------ */
+
+[class*="tm-from-"],
+[class*="tm-until-"],
+.tm-corrupt,
+.tm-dawn {
+  transition: opacity 1.6s ease;
+}
+
+[class*="tm-from-"] {
+  opacity: 0;
+}
+
+.room-stage:is(
+    [data-phase="1"],
+    [data-phase="2"],
+    [data-phase="3"],
+    [data-phase="4"],
+    [data-phase="5"],
+    [data-phase="6"],
+    .is-complete
+  )
+  .tm-from-1,
+.room-stage:is(
+    [data-phase="2"],
+    [data-phase="3"],
+    [data-phase="4"],
+    [data-phase="5"],
+    [data-phase="6"],
+    .is-complete
+  )
+  .tm-from-2,
+.room-stage:is([data-phase="3"], [data-phase="4"], [data-phase="5"], [data-phase="6"], .is-complete)
+  .tm-from-3,
+.room-stage:is([data-phase="4"], [data-phase="5"], [data-phase="6"], .is-complete) .tm-from-4,
+.room-stage:is([data-phase="5"], [data-phase="6"], .is-complete) .tm-from-5 {
+  opacity: 1;
+}
+
+.room-stage:is(
+    [data-phase="2"],
+    [data-phase="3"],
+    [data-phase="4"],
+    [data-phase="5"],
+    [data-phase="6"],
+    .is-complete
+  )
+  .tm-until-2,
+.room-stage:is([data-phase="3"], [data-phase="4"], [data-phase="5"], [data-phase="6"], .is-complete)
+  .tm-until-3,
+.room-stage:is([data-phase="4"], [data-phase="5"], [data-phase="6"], .is-complete) .tm-until-4,
+.room-stage:is([data-phase="5"], [data-phase="6"], .is-complete) .tm-until-5 {
+  opacity: 0;
+}
+
+/*
+ * Il viraggio infernale (velatura cremisi in moltiplica e velo nero) tiene la
+ * sala rossa e nera finché si risolvono le derivate: si dirada appena di fase
+ * in fase e i colori veri della Tilya-Kori tornano solo con l'onda finale.
+ */
+.tm-corrupt {
+  opacity: 0.95;
+}
+
+.room-stage[data-phase="1"] .tm-corrupt {
+  opacity: 0.92;
+}
+
+.room-stage[data-phase="2"] .tm-corrupt {
+  opacity: 0.88;
+}
+
+.room-stage[data-phase="3"] .tm-corrupt {
+  opacity: 0.84;
+}
+
+.room-stage[data-phase="4"] .tm-corrupt {
+  opacity: 0.8;
+}
+
+.room-stage[data-phase="5"] .tm-corrupt {
+  opacity: 0.76;
+}
+
+.room-stage[data-phase="6"] .tm-corrupt {
+  opacity: 0.72;
+}
+
+.room-stage.is-complete .tm-corrupt {
+  opacity: 0;
+  transition-delay: 2.2s;
+}
+
+/* L'alba sulla città: dietro le finestre, quando passa l'onda. */
+.tm-dawn {
+  opacity: 0;
+}
+
+.room-stage.is-complete .tm-dawn {
+  opacity: 1;
+  transition-duration: 2.4s;
+  transition-delay: 2.2s;
+}
+
+/* --- Braci: ferme finché il tempo è fermo, poi cadono piano ---------------- */
+
+.tm-ember {
+  animation: tm-ember 7s linear infinite;
+  animation-play-state: paused;
+}
+
+.tm-ember.t2 {
+  animation-duration: 9s;
+  animation-delay: -3s;
+}
+
+.tm-ember.t3 {
+  animation-duration: 11s;
+  animation-delay: -6s;
+}
+
+.room-stage:not([data-phase="0"]) .tm-ember {
+  animation-play-state: running;
+}
+
+@keyframes tm-ember {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(40px);
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(80px);
+    opacity: 0;
+  }
+}
+
+/* --- Vena di lapislazzuli: si disegna da sinistra a destra ------------------ */
+
+.room-stage:not([data-phase="0"]) .tm-vein {
+  animation: tm-vein-in 2s ease-out both;
+}
+
+@keyframes tm-vein-in {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* --- Ingranaggi: fermi, girano dalla fase 2 --------------------------------- */
+
+.tm-gear,
+.tm-seal-ring,
+.tm-flip,
+.tm-flicker,
+.tm-wave,
+.tm-hg-gold {
   transform-box: fill-box;
+  transform-origin: center;
+}
+
+.tm-gear {
+  animation: tm-spin 22s linear infinite;
+  animation-play-state: paused;
+}
+
+.tm-gear.tm-ccw {
+  animation-direction: reverse;
+  animation-duration: 16s;
+}
+
+.room-stage:is(
+    [data-phase="2"],
+    [data-phase="3"],
+    [data-phase="4"],
+    [data-phase="5"],
+    [data-phase="6"],
+    .is-complete
+  )
+  .tm-gear {
+  animation-play-state: running;
+}
+
+.layer.is-on .tm-seal-ring {
+  animation: tm-spin 26s linear infinite;
+}
+
+@keyframes tm-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* --- Fiamme azzurre dei bracieri (fase 4) ----------------------------------- */
+
+.tm-flicker {
   transform-origin: 50% 100%;
+  animation: tm-flicker 0.9s ease-in-out infinite alternate;
 }
 
-.layer.is-on .tm-sand-top {
-  animation: tm-drain 7s cubic-bezier(0.4, 0, 0.6, 1) forwards;
-}
-
-.layer.is-on .tm-sand-bottom {
-  animation: tm-fill 7s cubic-bezier(0.4, 0, 0.6, 1) forwards;
-}
-
-@keyframes tm-drain {
-  from {
-    transform: scaleY(1);
-  }
+@keyframes tm-flicker {
   to {
-    transform: scaleY(0.5);
+    transform: scale(0.92, 1.08);
   }
 }
 
-@keyframes tm-fill {
-  from {
-    transform: scaleY(0.12);
-  }
-  to {
-    transform: scaleY(1);
-  }
+/* --- La clessidra ------------------------------------------------------------ */
+
+/* Sabbia nera e cremisi finché il vetro è fumé; d'oro dalla fase 3. */
+.tm-sand {
+  fill: #5a0a14;
+  transition: fill 1.6s ease;
 }
 
-/* Granelli che scendono lungo il collo. */
-.layer.is-on .tm-grain {
+.room-stage:is([data-phase="3"], [data-phase="4"], [data-phase="5"], [data-phase="6"], .is-complete)
+  .tm-sand {
+  fill: #f0c46a;
+}
+
+/*
+ * Il livello della sabbia si cambia tagliandola dall'alto (`clip-path`), non
+ * schiacciandola: la sagoma resta quella disegnata dentro il vetro.
+ * Il tempo del Visir è finito: il bulbo alto è vuoto, la sabbia tutta in basso.
+ */
+.tm-sand-top {
+  clip-path: inset(100% 0 0 0);
+}
+
+.tm-sand-bottom {
+  clip-path: inset(0 0 0 0);
+}
+
+/* Un granello fermo nel collo; dalla fase 3 un filo di sabbia scorre. */
+.tm-grain.t2,
+.tm-grain.t3 {
+  opacity: 0;
+}
+
+.tm-grain {
+  transform: translateY(80px);
+}
+
+.room-stage:is([data-phase="3"], [data-phase="4"], [data-phase="5"], [data-phase="6"], .is-complete)
+  .tm-grain {
   animation: tm-grain 1.1s linear infinite;
 }
 
-.layer.is-on .tm-grain.t2 {
+.room-stage:is([data-phase="3"], [data-phase="4"], [data-phase="5"], [data-phase="6"], .is-complete)
+  .tm-grain.t2 {
   animation-delay: -0.37s;
 }
 
-.layer.is-on .tm-grain.t3 {
+.room-stage:is([data-phase="3"], [data-phase="4"], [data-phase="5"], [data-phase="6"], .is-complete)
+  .tm-grain.t3 {
   animation-delay: -0.74s;
 }
 
@@ -70,111 +295,134 @@
   }
 }
 
-/* --- Orbita ----------------------------------------------------------------- */
-
-/* L'ellisse si ottiene con due moti sinusoidali sfasati di un quarto di giro. */
-.layer.is-on .tm-orbit-x {
-  animation: tm-ox 3.2s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
+/* L'alone rosso del Visir: pulsa alla soglia, si spegne con l'onda. */
+.tm-hg-red {
+  transition: opacity 1.4s ease;
 }
 
-.layer.is-on .tm-orbit-y {
-  animation: tm-oy 3.2s cubic-bezier(0.37, 0, 0.63, 1) -4.8s infinite alternate;
+.room-stage[data-phase="6"]:not(.is-complete) .tm-hg-red {
+  animation: tm-throb 1.6s ease-in-out infinite;
 }
 
-@keyframes tm-ox {
-  from {
-    transform: translateX(125px);
-  }
-  to {
-    transform: translateX(-125px);
-  }
+.room-stage.is-complete .tm-hg-red {
+  opacity: 0;
+  transition-delay: 2s;
 }
 
-@keyframes tm-oy {
-  from {
-    transform: translateY(50px);
-  }
-  to {
-    transform: translateY(-50px);
-  }
-}
-
-.layer.is-on .tm-ring-in {
-  animation: tm-ring-in 1.4s ease-out both;
-}
-
-@keyframes tm-ring-in {
-  from {
-    opacity: 0;
-  }
-}
-
-/* --- Sigillo e lucchetto -------------------------------------------------- */
-
-.tm-seal,
-.tm-star,
-.tm-lock {
-  transform-box: fill-box;
-  transform-origin: center;
-}
-
-.layer.is-on .tm-seal {
-  animation: tm-spin 24s linear infinite;
-}
-
-.layer.is-on .tm-star {
-  animation: tm-pulse 2.4s ease-in-out infinite;
-}
-
-.layer.is-on .tm-lock {
-  animation: tm-lock-fall 1.1s cubic-bezier(0.5, 0, 0.9, 0.6) both;
-}
-
-@keyframes tm-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes tm-pulse {
+@keyframes tm-throb {
   50% {
-    transform: scale(1.18);
+    opacity: 0.45;
   }
 }
 
-@keyframes tm-lock-fall {
-  to {
-    transform: translateY(150px) rotate(35deg);
+/*
+ * La liberazione (a sala completa, da quando la scena reagisce):
+ * 0–0,8 s la clessidra si illumina; 0,8–2 s si capovolge; a 2 s parte l'onda
+ * e la sabbia ricomincia a scendere dall'alto.
+ */
+.layer.is-on .tm-hg-gold {
+  animation: tm-glow-in 0.8s ease-out both;
+}
+
+@keyframes tm-glow-in {
+  from {
     opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+.layer.is-on .tm-flip {
+  animation: tm-flip 1.2s 0.8s cubic-bezier(0.6, 0, 0.3, 1);
+}
+
+@keyframes tm-flip {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(180deg);
+  }
+}
+
+/*
+ * La clessidra è simmetrica: a fine giro torna dritta senza che si veda, e la
+ * sabbia si scambia nello stesso istante (a 2 s su 14), poi scende.
+ */
+.layer.is-on .tm-sand-top {
+  animation: tm-refill-top 14s linear forwards;
+}
+
+.layer.is-on .tm-sand-bottom {
+  animation: tm-refill-bottom 14s linear forwards;
+}
+
+@keyframes tm-refill-top {
+  0%,
+  14.2% {
+    clip-path: inset(100% 0 0 0);
+  }
+  14.3% {
+    clip-path: inset(0 0 0 0);
+  }
+  100% {
+    clip-path: inset(50% 0 0 0);
+  }
+}
+
+@keyframes tm-refill-bottom {
+  0%,
+  14.2% {
+    clip-path: inset(0 0 0 0);
+  }
+  14.3% {
+    clip-path: inset(88% 0 0 0);
+  }
+  100% {
+    clip-path: inset(35% 0 0 0);
+  }
+}
+
+.layer.is-on .tm-wave {
+  opacity: 0;
+  animation: tm-wave 1.8s 2s ease-out;
+}
+
+@keyframes tm-wave {
+  from {
+    opacity: 1;
+    transform: scale(0.2);
+  }
+  to {
+    opacity: 0;
+    transform: scale(14);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .tm-ember,
+  .tm-gear,
+  .tm-flicker,
+  .tm-vein,
+  .tm-grain,
+  .tm-hg-red,
+  .layer.is-on .tm-seal-ring,
+  .layer.is-on .tm-hg-gold,
+  .layer.is-on .tm-flip,
+  .layer.is-on .tm-wave,
+  .room-stage .tm-vein,
+  .room-stage .tm-grain,
+  .room-stage .tm-gear,
+  .room-stage .tm-hg-red {
+    animation: none;
+  }
+
   .layer.is-on .tm-sand-top {
     animation: none;
-    transform: scaleY(0.5);
+    clip-path: inset(0 0 0 0);
   }
 
-  .layer.is-on .tm-sand-bottom,
-  .layer.is-on .tm-grain,
-  .layer.is-on .tm-orbit-x,
-  .layer.is-on .tm-orbit-y,
-  .layer.is-on .tm-ring-in,
-  .layer.is-on .tm-seal,
-  .layer.is-on .tm-star,
-  .layer.is-on .tm-lock {
+  .layer.is-on .tm-sand-bottom {
     animation: none;
-  }
-
-  .layer.is-on .tm-lock {
-    opacity: 0;
-  }
-
-  .layer.is-on .tm-orbit-x {
-    transform: translateX(92px);
-  }
-
-  .layer.is-on .tm-orbit-y {
-    transform: translateY(-36px);
+    clip-path: inset(88% 0 0 0);
   }
 }
