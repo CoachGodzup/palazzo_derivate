@@ -118,6 +118,17 @@ negativi o frazionari.
   blocco «roster della demo» in `tests/fighter.test.ts` lo riaccende e controlla
   che per 60 turni escano solo esercizi del roster, delle tre famiglie.
 
+### La somma dentro il campo di risposta (10 dicembre 2026)
+
+Nel pannello del giocatore la derivata accumulata non sta più in una striscia
+separata: è il prefisso della riga di risposta, `f′(x) = (−12x³) + 3 cos x + … +`,
+e il giocatore scrive il nuovo termine dopo il «+», nella stessa cornice. I
+termini restano di sola lettura; con molti addendi la parte già scritta scorre in
+orizzontale e sfuma a sinistra. Su pannelli stretti (sotto i 900 px) la somma
+sta sopra e la riga dove si scrive sotto, nella stessa cornice. Il conteggio
+(«Catena · N») passa sotto l'esercizio. Il pannello della CPU, che non scrive,
+mantiene la striscia sopra l'esercizio.
+
 ## Scelte della demo
 
 - **Mazzo condiviso.** Le caselle (famiglia, difficoltà) escono nella stessa sequenza per i due giocatori, come i pezzi di un puzzle-battler; l'esercizio dentro la casella è diverso per ciascuno, così non si copia dallo schermo accanto. Famiglie a gruppi di cinque (una per tipo), difficoltà a gruppi di sei (3 facili, 2 medie, 1 difficile).

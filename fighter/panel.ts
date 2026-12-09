@@ -136,7 +136,8 @@ export class Panel {
     this.chainStrip = el("div", "chain-strip");
     this.chainStrip.setAttribute("aria-label", "Catena delle derivate risolte");
     this.chainStrip.addEventListener("scroll", () => this.syncChainFade());
-    chain.append(el("span", "chain-label", "f′(x) ="), this.chainStrip, this.chainCount);
+    const chainLabel = el("span", "chain-label", "f′(x) =");
+    chain.append(chainLabel, this.chainStrip, this.chainCount);
 
     // Esercizio.
     const exercise = el("div", "exercise");
@@ -146,6 +147,10 @@ export class Panel {
     this.formula.className = "formula";
     formulaRow.append(el("span", "ddx", "d/dx"), this.formula);
     exercise.append(this.tags, formulaRow);
+    if (!isCpu) {
+      this.chainCount.classList.add("is-inline");
+      exercise.append(this.chainCount);
+    }
 
     // Passaggio risolto dalla tecnica speciale.
     this.revealBox = el("div", "reveal");
@@ -166,7 +171,14 @@ export class Panel {
         this.trySubmit();
       }
     });
-    answerRow.append(el("span", "eq", "="), this.answer);
+    if (isCpu) {
+      answerRow.append(el("span", "eq", "="), this.answer);
+    } else {
+      // La somma arriva dentro il campo: i termini già risolti sono il
+      // prefisso di ciò che si scrive, e il nuovo termine si aggiunge con «+».
+      answerRow.classList.add("has-chain");
+      answerRow.append(chainLabel, this.chainStrip, this.answer);
+    }
     answerRow.hidden = isCpu;
 
     this.thinking = el("div", "thinking");
@@ -197,7 +209,7 @@ export class Panel {
     root.append(
       head,
       gauges,
-      chain,
+      ...(isCpu ? [chain] : []),
       exercise,
       this.revealBox,
       answerRow,
@@ -349,7 +361,7 @@ export class Panel {
     this.chainCount.setAttribute("aria-label", `${chain.length} termini nella catena`);
     if (!chain.length) {
       this.chainStrip.replaceChildren(
-        el("span", "chain-empty", "Il primo termine costruisce la catena"),
+        ...(this.isCpu ? [el("span", "chain-empty", "Il primo termine costruisce la catena")] : []),
       );
       return;
     }
@@ -361,6 +373,8 @@ export class Panel {
       if (term.skipped) chip.title = "Passato";
       children.push(chip);
     });
+    // Nel campo di risposta la catena finisce con il «+» che introduce il nuovo termine.
+    if (!this.isCpu) children.push(el("span", "chain-plus", "+"));
     this.chainStrip.replaceChildren(...children);
     // Il markup statico viene misurato dopo il layout: ancora la vista all'ultimo addendo.
     const toEnd = (): void => {
@@ -369,7 +383,7 @@ export class Panel {
     };
     toEnd();
     requestAnimationFrame(toEnd);
-    const last = children.at(-1);
+    const last = children.at(this.isCpu ? -1 : -2);
     if (last) this.pulse(last, "pop");
   }
 
