@@ -6,7 +6,19 @@ import "mathlive";
 import type { MathfieldElement } from "mathlive";
 import campaign from "../content/campaign.json";
 import { ambientFor, gameAudio, musicFor } from "./audio";
-import { PORTRAITS, SPEAKERS, portrait, showDialogue, type Speaker } from "./dialogue";
+import { PORTRAITS, portrait, showDialogue, speakerName, type Speaker } from "./dialogue";
+import {
+  LANGS,
+  applyStaticTranslations,
+  lang,
+  localizeCampaign,
+  numberWord,
+  plural,
+  quote,
+  setLang,
+  t,
+  type Lang,
+} from "./i18n";
 import { mountKeyboard } from "./keyboard";
 import { plainScene } from "./plain";
 import { initPreview, isPreview } from "./preview";
@@ -133,7 +145,8 @@ const SCENES: Record<string, SceneDefinition> = {
   time: TIME,
 };
 
-const data = campaign as Campaign;
+/** I contenuti nella lingua del gioco (`i18n.ts`): l'italiano resta di riserva. */
+const data = localizeCampaign(campaign as Campaign);
 /** I capitoli in ordine di gioco; le stanze segrete ne restano fuori. */
 const sequence = data.rooms.filter((candidate) => !candidate.secret);
 
@@ -287,11 +300,6 @@ function isRoomComplete(): boolean {
   return solvedCount() === mechanisms.length;
 }
 
-/** Il numero in lettere, per i pochi casi che servono ai pulsanti. */
-function numberWord(n: number): string {
-  return ["zero", "uno", "due", "tre", "quattro", "cinque", "sei", "sette", "otto"][n] ?? String(n);
-}
-
 function isLocked(mechanism: Mechanism): boolean {
   if (!mechanism.exit || progressOf(mechanism.id).solved) return false;
   return mechanisms.some((other) => !other.exit && !progressOf(other.id).solved);
@@ -374,12 +382,8 @@ function showPage(): void {
   if (!room.page) return;
   const complete = isRoomComplete();
   fillPage(element("page-sheet"), room.page, room.pageFix, complete);
-  element("page-title").textContent = complete
-    ? "L'iscrizione, corretta"
-    : "Un'iscrizione del Visir";
-  element("page-note").textContent = complete
-    ? "Il Visir aveva alterato la formula. Nel taccuino ora c'è quella giusta."
-    : "Porta il sigillo del Visir. Copiala nel taccuino: quando la sala si riaccende saprai se diceva il vero.";
+  element("page-title").textContent = t(complete ? "page.titleFixed" : "page.title");
+  element("page-note").textContent = t(complete ? "page.noteFixed" : "page.note");
   markPageFound();
   renderPageObject();
   gameAudio.play("page");
@@ -402,7 +406,8 @@ function renderCollection(): void {
     const sheet = document.createElement("aside");
     sheet.className = "notebook-page";
     sheet.innerHTML =
-      '<p class="notebook-wrong"></p><span class="notebook-sign">il sigillo del Visir</span><p class="notebook-fix" hidden></p>';
+      '<p class="notebook-wrong"></p><span class="notebook-sign"></span><p class="notebook-fix" hidden></p>';
+    sheet.querySelector(".notebook-sign")!.textContent = t("page.seal");
     fillPage(sheet, target.page!, target.pageFix, complete);
     item.append(where, sheet);
     list.append(item);
@@ -410,8 +415,8 @@ function renderCollection(): void {
   const count = withPage.filter((t) => found.has(t.slug)).length;
   element("collection-count").textContent =
     count === 0
-      ? "Non hai ancora trovato iscrizioni del Visir. Guarda bene nelle sale."
-      : `Hai copiato ${count} ${count === 1 ? "iscrizione" : "iscrizioni"} su ${withPage.length}.`;
+      ? t("rules.collectionEmpty")
+      : plural("rules.collectionCount", count, { total: withPage.length });
 }
 
 function frame(): void {
@@ -478,10 +483,10 @@ function deviceCard(mechanism: Mechanism): HTMLButtonElement {
     "aria-label",
     `${mechanism.name}. ${
       progress.solved
-        ? `Riattivato con ${progress.score} punti`
+        ? t("device.solvedLabel", { score: progress.score })
         : locked
-          ? `Bloccato: si sblocca dopo gli altri ${numberWord(mechanisms.length - 1)} meccanismi`
-          : "Da riattivare"
+          ? t("device.lockedLabel", { count: numberWord(mechanisms.length - 1) })
+          : t("device.todoLabel")
     }.`,
   );
   button.addEventListener("click", () => openPuzzle(mechanism));
@@ -498,10 +503,10 @@ function deviceCard(mechanism: Mechanism): HTMLButtonElement {
   const status = document.createElement("span");
   status.className = "device-status";
   status.textContent = progress.solved
-    ? `★ acceso · ${progress.score} punti`
+    ? t("device.solved", { score: progress.score })
     : locked
-      ? `bloccato · prima gli altri ${numberWord(mechanisms.length - 1)}`
-      : `spento · ${mechanism.rule}`;
+      ? t("device.locked", { count: numberWord(mechanisms.length - 1) })
+      : t("device.off", { rule: mechanism.rule });
 
   button.append(icon, name, status);
   return button;
@@ -521,7 +526,7 @@ function renderPanel(): void {
   element("room-title").textContent = room.name;
   element("scene-state").textContent = isRoomComplete()
     ? room.copy.completeState
-    : `${solved} / ${mechanisms.length} meccanismi riattivati`;
+    : t("hud.progress", { solved, total: mechanisms.length });
 }
 
 function openPuzzle(mechanism: Mechanism): void {
@@ -542,7 +547,7 @@ function openPuzzle(mechanism: Mechanism): void {
   element("puzzle-step").textContent = mechanism.name.toUpperCase();
   element("puzzle-difficulty").textContent = `${"◆".repeat(mechanism.difficulty)}${"◇".repeat(
     Math.max(0, 3 - mechanism.difficulty),
-  )} COMPLESSITÀ`;
+  )} ${t("puzzle.complexity")}`;
   element("puzzle-title").textContent = mechanism.name;
   element("puzzle-prompt").textContent = mechanism.prompt;
   const functionField = element<MathfieldElement>("function-field");
@@ -554,7 +559,10 @@ function openPuzzle(mechanism: Mechanism): void {
   answer.disabled = progress.solved;
   const submit = element<HTMLButtonElement>("submit-answer");
   submit.disabled = progress.solved;
-  setSubmitLabel(progress.solved ? "Completato" : "Verifica e attiva", progress.solved ? "✓" : "✦");
+  setSubmitLabel(
+    t(progress.solved ? "puzzle.completed" : "puzzle.submit"),
+    progress.solved ? "✓" : "✦",
+  );
   resetAnswerState();
   const feedback = element("verification-feedback");
   feedback.hidden = true;
@@ -569,7 +577,7 @@ function openPuzzle(mechanism: Mechanism): void {
   if (progress.solved) {
     showFeedback({
       status: "correct",
-      message: "Questo meccanismo è già attivo. Puoi rivedere gli indizi consultati.",
+      message: t("puzzle.alreadySolved"),
     });
   } else {
     window.setTimeout(() => {
@@ -591,8 +599,9 @@ function renderHints(mechanism: Mechanism, progress: MechanismProgress): void {
   element("hint-count").textContent = `${progress.hintsUsed} / ${mechanism.hints.length}`;
   const button = element<HTMLButtonElement>("hint-button");
   button.hidden = progress.solved || progress.hintsUsed >= mechanism.hints.length;
-  element("hint-button-label").textContent =
-    progress.hintsUsed === 0 ? "Rivela il primo indizio" : "Rivela un altro indizio";
+  element("hint-button-label").textContent = t(
+    progress.hintsUsed === 0 ? "puzzle.hintFirst" : "puzzle.hintNext",
+  );
 }
 
 function revealHint(): void {
@@ -631,7 +640,7 @@ function showFeedback(result: { status: VerificationStatus | "correct"; message:
   if (result.status === "correct") {
     const title = document.createElement("strong");
     title.className = "feedback-title";
-    title.textContent = "Ben fatto!";
+    title.textContent = t("puzzle.wellDone");
     const line = document.createElement("span");
     line.textContent = result.message;
     copy.append(title, line);
@@ -745,7 +754,7 @@ function configureCompletion(showStory?: () => void): void {
   const closeButton = element<HTMLButtonElement>("close-completion");
   if (showStory) {
     nextButton.hidden = false;
-    element("next-room-label").textContent = "Prosegui";
+    element("next-room-label").textContent = t("completion.continue");
     // «Ammira la stanza» resta disponibile: chiude il riepilogo e mostra il
     // passaggio in fondo alla stanza, senza aprire la tavola.
     closeButton.hidden = false;
@@ -754,7 +763,7 @@ function configureCompletion(showStory?: () => void): void {
   }
   nextButton.hidden = !nextRoom;
   element("next-room-label").textContent = nextRoom
-    ? (room.copy.next ?? `Prosegui: ${nextRoom.name}`)
+    ? (room.copy.next ?? t("completion.next", { name: nextRoom.name }))
     : "";
   closeButton.hidden = false;
   closeButton.className = nextRoom ? "text-button" : "primary-button";
@@ -781,6 +790,7 @@ function showCompletion(showStory?: () => void): void {
     renderPageObject();
   }
   element("final-score").textContent = String(totalScore());
+  element("final-max").textContent = t("completion.points", { max: MAX_SCORE });
   element("final-attempts").textContent = String(totalAttempts());
   element("final-hints").textContent = String(totalHints());
   element("final-time").textContent = formatTime(totalActiveMs());
@@ -820,7 +830,7 @@ async function verify(mechanism: Mechanism, answer: string): Promise<Verificatio
       const response = await fetch(`/api/puzzles/${encodeURIComponent(mechanism.id)}/verify`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ answer }),
+        body: JSON.stringify({ answer, lang: lang() }),
         signal: AbortSignal.timeout(10_000),
       });
       if (response.ok) return (await response.json()) as VerificationResult;
@@ -841,7 +851,7 @@ async function submitAnswer(): Promise<void> {
   if (progress.solved) return;
   const answer = element<MathfieldElement>("answer-field").getValue("ascii-math").trim();
   if (!answer || answer === "?") {
-    showFeedback({ status: "syntax_error", message: "Scrivi una derivata prima di verificare." });
+    showFeedback({ status: "syntax_error", message: t("localVerify.empty") });
     playError();
     return;
   }
@@ -873,13 +883,17 @@ function celebrateSolve(mechanism: Mechanism, score: number | null, exitWasLocke
   const exit = mechanisms.find((m) => m.exit);
   element<MathfieldElement>("answer-field").disabled = true;
   element<HTMLButtonElement>("submit-answer").disabled = true;
-  setSubmitLabel("Completato", "✓");
+  setSubmitLabel(t("puzzle.completed"), "✓");
   element("answer-row").classList.add("is-correct");
   const exitUnlocked = exitWasLocked && exit !== undefined && !isLocked(exit);
   const unlocked = exitUnlocked ? ` ${room.copy.exitUnlocked}` : "";
   gameAudio.play("solved");
   if (exitUnlocked) window.setTimeout(() => gameAudio.play("unlock"), 1200);
-  showToast(`«${mechanism.name}» si è riattivato. +${score} punti.${unlocked}`, "✓", true);
+  showToast(
+    `${t("puzzle.solvedToast", { name: quote(mechanism.name), score: score ?? 0 })}${unlocked}`,
+    "✓",
+    true,
+  );
   speakAfterSolve(mechanism);
   render();
   completeRoomIfDone();
@@ -900,7 +914,7 @@ function skipForPreview(): void {
   const exitWasLocked = exit !== undefined && isLocked(exit);
   progressOf(mechanism.id).startedAt ??= Date.now();
   const score = recordAttempt(mechanism, "correct");
-  showFeedback({ status: "correct", message: "Prova saltata in anteprima." });
+  showFeedback({ status: "correct", message: t("puzzle.skipped") });
   celebrateSolve(mechanism, score, exitWasLocked);
 }
 
@@ -948,7 +962,7 @@ function bind(): void {
     const skip = document.createElement("button");
     skip.type = "button";
     skip.className = "text-button preview-skip";
-    skip.textContent = "Salta (anteprima)";
+    skip.textContent = t("puzzle.skip");
     skip.addEventListener("click", skipForPreview);
     element("submit-answer").after(skip);
   }
@@ -1098,7 +1112,7 @@ function bindAudio(): void {
   const channels = Object.keys(boxes) as (keyof typeof boxes)[];
   const sync = (): void => {
     const on = gameAudio.isOn("master") && channels.some((channel) => gameAudio.isOn(channel));
-    const label = on ? "Suoni attivi: spegni" : "Suoni spenti: accendi";
+    const label = t(on ? "hud.audioOn" : "hud.audioOff");
     button.setAttribute("aria-pressed", String(on));
     button.setAttribute("aria-label", label);
     button.title = label;
@@ -1127,6 +1141,19 @@ function bindAudio(): void {
   }
 }
 
+/**
+ * I pulsanti IT / EN, nel benvenuto e nel taccuino: la lingua scelta resta
+ * salvata e la pagina si ricarica nella nuova lingua, nello stesso capitolo.
+ */
+function bindLanguage(): void {
+  for (const button of document.querySelectorAll<HTMLButtonElement>("[data-lang]")) {
+    const choice = button.dataset.lang as Lang;
+    if (!LANGS.includes(choice)) continue;
+    button.setAttribute("aria-pressed", String(choice === lang()));
+    button.addEventListener("click", () => setLang(choice));
+  }
+}
+
 function linesFor(when: string): RoomLine[] {
   return (room.lines ?? []).filter((line) => line.when === when);
 }
@@ -1148,7 +1175,7 @@ function speakAfterSolve(mechanism: Mechanism): void {
     // A sala completa parla il dialogo del passaggio, non questo.
     if (isRoomComplete()) return;
     if (document.querySelector("dialog[open]")) window.setTimeout(speak, 500);
-    else showDialogue({ lines, label: "Dialogo nella sala" });
+    else showDialogue({ lines, label: t("dialogue.room") });
   };
   window.setTimeout(speak, 2000);
 }
@@ -1169,7 +1196,8 @@ function renderMap(): void {
     item.className = `map-item${complete ? " is-complete" : ""}${current ? " is-current" : ""}`;
     const label = `${chapterNumber(target)} · ${target.name}`;
     const hour = document.createElement("small");
-    hour.textContent = `${target.hour}${complete ? " · completato" : open ? "" : " · chiuso"}`;
+    const state = complete ? t("map.completed") : open ? "" : t("map.closed");
+    hour.textContent = state ? `${target.hour} · ${state}` : target.hour;
     const mark = document.createElement("span");
     mark.className = "map-mark";
     mark.setAttribute("aria-hidden", "true");
@@ -1202,7 +1230,7 @@ function applyRoomCopy(): void {
     "enter-label": copy.enter,
     "completion-eyebrow": copy.completionEyebrow,
     "completion-title": copy.completionTitle,
-    "room-intro": `«${room.intro}»`,
+    "room-intro": quote(room.intro),
     "admire-label": copy.admire,
   };
   for (const [id, text] of Object.entries(texts)) element(id).textContent = text;
@@ -1216,11 +1244,11 @@ function applyRoomCopy(): void {
     const figure = document.createElement("figure");
     figure.className = "speech";
     figure.dataset.who = line.who;
-    const quote = document.createElement("blockquote");
-    quote.textContent = line.who === "racconto" ? line.text : `«${line.text}»`;
+    const said = document.createElement("blockquote");
+    said.textContent = line.who === "racconto" ? line.text : quote(line.text);
     const who = document.createElement("figcaption");
-    who.textContent = SPEAKERS[line.who];
-    figure.append(portrait(line.who), quote, who);
+    who.textContent = speakerName(line.who);
+    figure.append(portrait(line.who), said, who);
     welcomeLines.append(figure);
   }
   welcomeLines.hidden = welcomeLines.childElementCount === 0;
@@ -1230,7 +1258,7 @@ function applyRoomCopy(): void {
   const nextButton = element<HTMLButtonElement>("next-room");
   nextButton.hidden = !nextRoom;
   element("next-room-label").textContent = nextRoom
-    ? (copy.next ?? `Prosegui: ${nextRoom.name}`)
+    ? (copy.next ?? t("completion.next", { name: nextRoom.name }))
     : "";
   // Con una stanza successiva il passaggio è l'azione principale.
   if (nextRoom) element("close-completion").className = "text-button";
@@ -1238,8 +1266,8 @@ function applyRoomCopy(): void {
   // Mentre si ammira la stanza completata, in basso resta il passaggio alla
   // successiva; nell'ultimo capitolo riapre il riepilogo.
   element("room-next-label").textContent = nextRoom
-    ? (copy.next ?? `Prosegui: ${nextRoom.name}`)
-    : "Rivedi il riepilogo";
+    ? (copy.next ?? t("completion.next", { name: nextRoom.name }))
+    : t("completion.review");
   element("room-next-button").addEventListener("click", () => {
     gameAudio.play("click");
     if (nextRoom) goToRoom(nextRoom.slug);
@@ -1248,6 +1276,8 @@ function applyRoomCopy(): void {
 }
 
 function start(): void {
+  applyStaticTranslations();
+  bindLanguage();
   document.documentElement.dataset.theme = room.theme;
   element("room-stage").dataset.scene = room.scene;
   applyRoomCopy();
@@ -1266,9 +1296,7 @@ function start(): void {
   else showWelcome();
   initPreview(data.rooms, room.slug, completeRoomForPreview);
   void backendAvailable.then((available) => {
-    element("verify-mode").textContent = available
-      ? "La verifica usa il motore simbolico SymPy: accetta ogni forma equivalente, anche non semplificata."
-      : "Verifica di prova: confronta la tua risposta con la derivata attesa in diversi punti, quindi accetta forme equivalenti, anche non semplificate. La verifica simbolica con SymPy è attiva quando il gioco gira con il suo server.";
+    element("verify-mode").textContent = t(available ? "rules.verifySympy" : "rules.verifyLocal");
     document.documentElement.dataset.verify = available ? "sympy" : "locale";
   });
 }

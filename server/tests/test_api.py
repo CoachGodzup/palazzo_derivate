@@ -73,6 +73,15 @@ def test_feedback_comes_from_the_language_catalog(client):
     )
 
 
+def test_feedback_in_english(client):
+    result = verify(client, POLYNOMIAL, "6*x-5", lang="en")
+    assert result["status"] == "correct"
+    assert result["message"] == "Correct: the mechanism comes back to life!"
+    result = verify(client, PRODUCT, "2x*3x^2", lang="en")
+    assert result["feedback_category"] == "product_rule"
+    assert result["message"].startswith("You multiplied the derivatives")
+
+
 def test_unknown_language_on_verify_uses_italian(client):
     result = verify(client, POLYNOMIAL, "6*x-5", lang="xx")
     assert result["status"] == "correct"

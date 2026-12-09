@@ -14,6 +14,7 @@
  */
 import "./book.css";
 import { gameAudio } from "./audio";
+import { t } from "./i18n";
 import themeUrl from "./assets/audio/music/prologo.mp3";
 
 export interface TalePlate {
@@ -120,10 +121,10 @@ export function showTale(options: TaleOptions): void {
       <button class="book-next" type="button"></button>
       <div class="book-side">
         <button class="book-music" type="button" aria-pressed="true"></button>
-        <button class="book-skip" type="button">Salta</button>
+        <button class="book-skip" type="button">${escapeHtml(t("dialogue.skip"))}</button>
       </div>
     </nav>
-    <p class="book-credit">${escapeHtml(options.credit ?? "Tavole di Edmund Dulac (1907)")} · Musica: <i>${escapeHtml(options.music?.title ?? "Suspended time")}</i></p>`;
+    <p class="book-credit">${escapeHtml(options.credit ?? t("book.credit"))} · ${escapeHtml(t("book.music"))}: <i>${escapeHtml(options.music?.title ?? "Suspended time")}</i></p>`;
   document.body.append(dialog);
   gameAudio.hold(true);
 
@@ -159,8 +160,8 @@ export function showTale(options: TaleOptions): void {
   const renderMusicButton = (): void => {
     const on = musicOn();
     musicButton.setAttribute("aria-pressed", String(on));
-    musicButton.innerHTML = `<span aria-hidden="true">♪</span> Musica ${on ? "sì" : "no"}`;
-    musicButton.title = on ? "Spegni la musica" : "Accendi la musica";
+    musicButton.innerHTML = `<span aria-hidden="true">♪</span> ${escapeHtml(t(on ? "book.musicOn" : "book.musicOff"))}`;
+    musicButton.title = t(on ? "book.turnMusicOff" : "book.turnMusicOn");
   };
   renderMusicButton();
   musicButton.addEventListener("click", () => {
@@ -191,7 +192,7 @@ export function showTale(options: TaleOptions): void {
     next.innerHTML =
       i === plates.length - 1
         ? `${escapeHtml(options.finalLabel)} <span aria-hidden="true">→</span>`
-        : 'Avanti <span aria-hidden="true">›</span>';
+        : `${escapeHtml(t("dialogue.next"))} <span aria-hidden="true">›</span>`;
     next.focus();
   };
 

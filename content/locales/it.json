@@ -1,5 +1,6 @@
 {
   "language": "it",
+  "languageName": "Italiano",
   "feedback": {
     "correct": "Corretto: il meccanismo si riattiva!",
     "incorrect": "La derivata non è equivalente: rivedi la regola applicata e i calcoli.",
@@ -27,5 +28,284 @@
     "unsupportedConstruct": "L'espressione utilizza un costrutto non supportato.",
     "engineOffline": "Il motore simbolico non risponde. Verifica che il server FastAPI sia attivo e riprova.",
     "verifyUnavailable": "La verifica non è disponibile in questo momento."
+  },
+  "localVerify": {
+    "empty": "Scrivi una derivata prima di verificare.",
+    "syntax": "La sintassi non è completa: controlla parentesi, operatori e potenze.",
+    "unsupported": "Usa soltanto x, numeri e le funzioni sqrt, sin, cos, tan, ln, log ed exp.",
+    "invalid": "La risposta non è un'espressione supportata.",
+    "correct": "Esatto! La derivata è equivalente a quella attesa. Il meccanismo si riattiva.",
+    "cannotParse": "La verifica locale non riesce a interpretare questa forma. Prova a riscriverla.",
+    "incorrect": "La derivata non è ancora equivalente a quella attesa. Rivedi la regola applicata e i calcoli."
+  },
+  "numbers": ["zero", "uno", "due", "tre", "quattro", "cinque", "sei", "sette", "otto"],
+  "quote": { "open": "«", "close": "»" },
+  "meta": {
+    "description": "Le mille e una derivata: un giovane ladro resta intrappolato in un palazzo fermo nel tempo e ne esce calcolando derivate. Otto capitoli, meccanismi da risvegliare."
+  },
+  "languageSwitch": {
+    "legend": "Lingua · Language",
+    "switch": "Lingua del gioco"
+  },
+  "hud": {
+    "score": "Punteggio attuale",
+    "map": "Mappa del palazzo",
+    "help": "Consulta le regole",
+    "audioOn": "Suoni attivi: spegni",
+    "audioOff": "Suoni spenti: accendi",
+    "reset": "Ricomincia la stanza",
+    "progress": "{solved} / {total} meccanismi riattivati",
+    "devices": "Meccanismi della stanza",
+    "previous": "Meccanismi precedenti",
+    "next": "Meccanismi successivi",
+    "pageObject": "Un'iscrizione con il sigillo del Visir"
+  },
+  "device": {
+    "solvedLabel": "Riattivato con {score} punti",
+    "lockedLabel": "Bloccato: si sblocca dopo gli altri {count} meccanismi",
+    "todoLabel": "Da riattivare",
+    "solved": "★ acceso · {score} punti",
+    "locked": "bloccato · prima gli altri {count}",
+    "off": "spento · {rule}"
+  },
+  "welcome": {
+    "tale": "Racconta Sherazade",
+    "howTo": "Come si gioca",
+    "stepChoose": "Scegli",
+    "stepDerive": "Deriva",
+    "stepAwaken": "Risveglia",
+    "footnote": "Nessun game over · Indizi sempre disponibili"
+  },
+  "puzzle": {
+    "close": "Chiudi l'enigma",
+    "complexity": "COMPLESSITÀ",
+    "functionLabel": "FUNZIONE DEL MECCANISMO",
+    "functionField": "Funzione da derivare",
+    "answerLabel": "La tua derivata",
+    "keyboard": "Tastiera da usare",
+    "keyboardMath": "Matematica",
+    "keyboardMathTitle": "Tastierino matematico del gioco",
+    "keyboardSystem": "Sistema",
+    "keyboardSystemTitle": "Tastiera del dispositivo, con alcune scorciatoie",
+    "shortcuts": "Scorciatoie",
+    "tipPower": "Potenza",
+    "tipRoot": "Radice",
+    "tipFraction": "Frazione",
+    "mathPad": "Tastiera matematica",
+    "submit": "Verifica e attiva",
+    "completed": "Completato",
+    "hintsTitle": "Hai bisogno di un aiuto?",
+    "hintFirst": "Rivela il primo indizio",
+    "hintNext": "Rivela un altro indizio",
+    "scoreNote": "Puoi ottenere fino a 100 punti. Indizi ed errori riducono il punteggio, mai le possibilità di proseguire.",
+    "alreadySolved": "Questo meccanismo è già attivo. Puoi rivedere gli indizi consultati.",
+    "wellDone": "Ben fatto!",
+    "solvedToast": "{name} si è riattivato. +{score} punti.",
+    "skip": "Salta (anteprima)",
+    "skipped": "Prova saltata in anteprima."
+  },
+  "rules": {
+    "close": "Chiudi le regole",
+    "eyebrow": "Il taccuino del viaggiatore",
+    "title": "Formule e appunti",
+    "intro": "Le regole che hai scoperto, quando servono.",
+    "power": "Potenza",
+    "powerText": "Moltiplica per l'esponente e riducilo di uno. Vale anche per esponenti negativi e frazionari.",
+    "sum": "Somma",
+    "sumText": "Deriva ciascun termine separatamente.",
+    "product": "Prodotto",
+    "productText": "Un fattore alla volta, poi somma. Non moltiplicare le due derivate.",
+    "quotient": "Quoziente",
+    "quotientText": "Attenzione all'ordine e al segno del numeratore.",
+    "chain": "Catena",
+    "chainText": "Deriva la funzione esterna e moltiplica per la derivata di quella interna.",
+    "collectionTitle": "Le iscrizioni del Visir",
+    "collectionEmpty": "Non hai ancora trovato iscrizioni del Visir. Guarda bene nelle sale.",
+    "collectionCount": {
+      "one": "Hai copiato {count} iscrizione su {total}.",
+      "other": "Hai copiato {count} iscrizioni su {total}."
+    },
+    "replayTangent": "Rivedi la lezione della tangente",
+    "replayPrologue": "Rivedi il racconto di Sherazade",
+    "verifySympy": "La verifica usa il motore simbolico SymPy: accetta ogni forma equivalente, anche non semplificata.",
+    "verifyLocal": "Verifica di prova: confronta la tua risposta con la derivata attesa in diversi punti, quindi accetta forme equivalenti, anche non semplificate. La verifica simbolica con SymPy è attiva quando il gioco gira con il suo server.",
+    "sounds": "Suoni",
+    "music": "Musica",
+    "ambient": "Ambiente",
+    "sfx": "Effetti sonori",
+    "audioNote": "Il gioco si capisce anche in silenzio: ogni esito è scritto sullo schermo."
+  },
+  "page": {
+    "close": "Chiudi la pagina",
+    "eyebrow": "Le iscrizioni del Visir",
+    "title": "Un'iscrizione del Visir",
+    "titleFixed": "L'iscrizione, corretta",
+    "note": "Porta il sigillo del Visir. Copiala nel taccuino: quando la sala si riaccende saprai se diceva il vero.",
+    "noteFixed": "Il Visir aveva alterato la formula. Nel taccuino ora c'è quella giusta.",
+    "seal": "il sigillo del Visir"
+  },
+  "map": {
+    "close": "Chiudi la mappa",
+    "eyebrow": "Dall'alba a fuori dal tempo",
+    "title": "La mappa del palazzo",
+    "intro": "Ogni capitolo si apre quando hai completato il precedente.",
+    "completed": "completato",
+    "closed": "chiuso"
+  },
+  "completion": {
+    "points": "/ {max} PUNTI",
+    "attempts": "Tentativi",
+    "hints": "Indizi",
+    "time": "Tempo attivo",
+    "mastery": "Il punteggio racconta questa partita, non il tuo apprendimento.",
+    "continue": "Prosegui",
+    "next": "Prosegui: {name}",
+    "review": "Rivedi il riepilogo",
+    "replay": "Ricomincia la stanza"
+  },
+  "confirm": {
+    "eyebrow": "Ricominciare",
+    "title": "Cancellare il progresso?",
+    "text": "Meccanismi, punteggio e indizi torneranno allo stato iniziale.",
+    "cancel": "Continua a giocare",
+    "ok": "Sì, ricomincia"
+  },
+  "dialogue": {
+    "next": "Avanti",
+    "skip": "Salta",
+    "room": "Dialogo nella sala",
+    "complete": "Dialogo a sala completata",
+    "finale": "Dialogo finale"
+  },
+  "speakers": {
+    "racconto": "Racconta Sherazade",
+    "ladro": "Il ladro",
+    "custode": "Il Custode",
+    "visir": "Il Visir",
+    "voce": "La Voce del Palazzo"
+  },
+  "book": {
+    "credit": "Tavole di Edmund Dulac (1907)",
+    "music": "Musica",
+    "musicOn": "Musica sì",
+    "musicOff": "Musica no",
+    "turnMusicOff": "Spegni la musica",
+    "turnMusicOn": "Accendi la musica"
+  },
+  "tangent": {
+    "close": "Chiudi la lezione",
+    "eyebrow": "Il Custode ti mostra l'ombra",
+    "title": "Quanto è ripida l'ombra?",
+    "speech": "L'ombra segue la curva f(x) = x². Avvicina il secondo punto a P: la retta che li unisce ti dirà quanto è ripida l'ombra proprio lì.",
+    "keeper": "Il Custode",
+    "graph": "Grafico di f(x) = x² con il punto P, il secondo punto Q e la retta che li unisce",
+    "where": "Dove sta P",
+    "distance": "Distanza fra P e Q:",
+    "notes": "Taccuino: pendenza in P, con Q vicinissimo",
+    "pAt": "P in x =",
+    "slope": "pendenza",
+    "about": "circa {value}",
+    "done": "Ho capito"
+  },
+  "keyboard": {
+    "power": "Esponente",
+    "sqrt": "Radice quadrata",
+    "fraction": "Frazione",
+    "right": "Sposta a destra",
+    "left": "Sposta a sinistra",
+    "sin": "Seno",
+    "cos": "Coseno",
+    "tan": "Tangente",
+    "ln": "Logaritmo naturale",
+    "exp": "e alla x",
+    "square": "x al quadrato",
+    "open": "Parentesi aperta",
+    "close": "Parentesi chiusa",
+    "plus": "Più",
+    "minus": "Meno",
+    "times": "Per",
+    "delete": "Cancella"
+  },
+  "story": {
+    "title": "Le mille e una derivata",
+    "prologue": {
+      "label": "Prologo: Sherazade racconta al Sultano",
+      "eyebrow": "Racconta Sherazade",
+      "subtitle": "La straordinaria fuga del giovane ladro",
+      "start": "Ascolta il racconto",
+      "finalLabel": "Entra nel palazzo",
+      "credit": "Tavole di Edmund Dulac (1907) e di al-Jazari, Libro dei congegni meccanici (1315)",
+      "plates": [
+        {
+          "alt": "Sherazade, avvolta in uno scialle rosso, fra gli aranci e un pavone bianco.",
+          "text": "Molte sono le storie di ladri astuti e tesori nascosti. Poche, però, raccontano di un ladro che cercò una borsa d'oro e finì per perdere persino la strada di casa..."
+        },
+        {
+          "alt": "Un orologio ad acqua a forma di elefante, con una torre, figure meccaniche, un serpente e un uccello sulla cupola.",
+          "text": "Secoli prima, un grande matematico e astronomo aveva costruito un palazzo che era una macchina meravigliosa. Al centro batteva il Meccanismo del Tempo: non creava il tempo, ne mostrava il ritmo."
+        },
+        {
+          "alt": "Un uomo potente avvolto in un mantello scuro, sotto un cielo immobile.",
+          "text": "Ma il Visir voleva il potere e il controllo del Tempo. Alterò il Meccanismo, e il palazzo si fermò in un istante impossibile: una goccia sopra la vasca, un ingranaggio fra due denti, le stelle ferme nel cielo."
+        },
+        {
+          "alt": "Un uomo davanti alle mura di una città silenziosa.",
+          "text": "Una notte, mio Sultano, un giovane ladro correva sui tetti della città con le guardie alle calcagna. E quel palazzo gli sembrò il nascondiglio perfetto."
+        }
+      ]
+    },
+    "arrival": {
+      "label": "L'arrivo al palazzo",
+      "finalLabel": "Riattiva i meccanismi",
+      "lines": [
+        {
+          "who": "racconto",
+          "text": "Il ladro aveva appena commesso un furto, e le guardie lo inseguivano sui tetti della città."
+        },
+        {
+          "who": "ladro",
+          "text": "Per tutti i geni della lampada! Dovevo proprio scegliere la casa del capitano delle guardie?"
+        },
+        { "who": "ladro", "text": "Magnifico! Un palazzo deserto. Mi nascondo qui." },
+        {
+          "who": "racconto",
+          "text": "Entrò. La porta sbatté con violenza alle sue spalle, e non si riaprì più."
+        },
+        { "who": "ladro", "text": "Ah. Padroni di casa poco socievoli." },
+        { "who": "custode", "text": "Fermati! Chi sei?" },
+        { "who": "ladro", "text": "Uno che cerca l'uscita." },
+        { "who": "custode", "text": "Impossibile. Il palazzo è prigioniero del Tempo." },
+        { "who": "ladro", "text": "Capisco. E chi è il responsabile?" },
+        { "who": "custode", "text": "Il Visir." },
+        { "who": "ladro", "text": "Naturalmente. Mai una volta che sia colpa del portiere!" },
+        { "who": "custode", "text": "Poche ciance. Vuoi uscire di qui?" },
+        { "who": "ladro", "text": "Naturalmente!" },
+        { "who": "custode", "text": "Bene, hai quattro meccanismi. Devi riattivarli." },
+        { "who": "voce", "text": "Non tutte le porte si aprono con una chiave." }
+      ]
+    },
+    "passage": {
+      "label": "Fine del capitolo: racconta Sherazade",
+      "next": "Prosegui",
+      "plates": {
+        "corte": "Un vecchio con il bastone cammina nel sole, e la sua ombra si allunga sul muro bianco.",
+        "fontane": "Una vasca d'acqua in penombra, dietro una tenda sollevata.",
+        "bazar": "Un uomo fra grandi giare di terracotta, al crepuscolo.",
+        "torre": "Una sala buia piena di lanterne appese e di fumo che gira in cerchio.",
+        "specchi": "Alcune donne reggono un grande specchio rotondo.",
+        "campane": "Un cavaliere vola nel vento fra le nuvole, sotto la luna.",
+        "osservatorio": "Una donna davanti a una città notturna punteggiata di luci come stelle.",
+        "tesoro": "Una caverna piena di tesori e di forzieri aperti."
+      }
+    },
+    "finale": {
+      "label": "Finale: il Meccanismo del Tempo riparte",
+      "visirAlt": "Un vecchio visir dalla barba bianca, in piedi su un tappeto.",
+      "next": "Prosegui",
+      "closeLabel": "Finale: racconta Sherazade",
+      "closeAlt": "Il palazzo dorato nella luce dell'alba.",
+      "close": "E così terminò la straordinaria fuga del giovane ladro. Ma questa, mio Sultano, è un'altra storia...",
+      "closeButton": "Chiudi il libro"
+    }
   }
 }

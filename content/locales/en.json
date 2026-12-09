@@ -1,0 +1,311 @@
+{
+  "language": "en",
+  "languageName": "English",
+  "feedback": {
+    "correct": "Correct: the mechanism comes back to life!",
+    "incorrect": "The derivative is not equivalent: check the rule you applied and your working.",
+    "productRule": "You multiplied the derivatives of the two factors. A product needs both contributions: differentiate one factor while keeping the other unchanged.",
+    "puzzleNotFound": "Puzzle not found.",
+    "emptyInput": "Enter a mathematical expression.",
+    "tooLong": "The expression is longer than the 240-character limit.",
+    "invalidCharacters": "The expression contains unsupported characters or constructs.",
+    "invalidNames": "Only x and the functions sqrt, exp, ln, sin and cos are allowed.",
+    "numberTooLong": "A number is longer than the allowed limit.",
+    "parenthesesDepth": "The expression has too many levels of brackets.",
+    "notExpression": "The answer is not a supported mathematical expression.",
+    "extraSymbols": "The expression may only contain the variable x.",
+    "nonFinite": "NaN and infinity are not allowed.",
+    "tooComplex": "The expression is beyond the complexity limit.",
+    "unsupportedFunction": "The function you used is not supported.",
+    "nonFiniteNumber": "Numbers must be finite.",
+    "unsupportedNumber": "The number you used is not supported.",
+    "exponentNotConstant": "Only constant numeric exponents are allowed.",
+    "exponentTooLarge": "The exponent is beyond the allowed limit.",
+    "fractionExponentTooLarge": "The fractional exponent is beyond the allowed limit.",
+    "decimalExponentTooLarge": "The decimal exponent is beyond the allowed limit.",
+    "unsupportedExponent": "Only integer, fractional or decimal exponents are allowed.",
+    "syntaxIncomplete": "The syntax is incomplete: check brackets, operators and fractions.",
+    "unsupportedConstruct": "The expression uses an unsupported construct.",
+    "engineOffline": "The symbolic engine is not responding. Check that the FastAPI server is running and try again.",
+    "verifyUnavailable": "Checking is not available right now."
+  },
+  "localVerify": {
+    "empty": "Write a derivative before checking.",
+    "syntax": "The syntax is incomplete: check brackets, operators and powers.",
+    "unsupported": "Use only x, numbers and the functions sqrt, sin, cos, tan, ln, log and exp.",
+    "invalid": "The answer is not a supported expression.",
+    "correct": "Exactly! The derivative is equivalent to the expected one. The mechanism comes back to life.",
+    "cannotParse": "The local check cannot read this form. Try writing it another way.",
+    "incorrect": "The derivative is not equivalent to the expected one yet. Check the rule you applied and your working."
+  },
+  "numbers": ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight"],
+  "quote": { "open": "“", "close": "”" },
+  "meta": {
+    "description": "The Thousand and One Derivatives: a young thief is trapped in a palace frozen in time and escapes by working out derivatives. Eight chapters, mechanisms to reawaken."
+  },
+  "languageSwitch": {
+    "legend": "Lingua · Language",
+    "switch": "Game language"
+  },
+  "hud": {
+    "score": "Current score",
+    "map": "Map of the palace",
+    "help": "Read the rules",
+    "audioOn": "Sound on: turn off",
+    "audioOff": "Sound off: turn on",
+    "reset": "Restart the room",
+    "progress": "{solved} / {total} mechanisms reawakened",
+    "devices": "Mechanisms in the room",
+    "previous": "Previous mechanisms",
+    "next": "Next mechanisms",
+    "pageObject": "An inscription bearing the Vizier's seal"
+  },
+  "device": {
+    "solvedLabel": "Reawakened with {score} points",
+    "lockedLabel": "Locked: opens after the other {count} mechanisms",
+    "todoLabel": "Still to reawaken",
+    "solved": "★ on · {score} points",
+    "locked": "locked · the other {count} first",
+    "off": "off · {rule}"
+  },
+  "welcome": {
+    "tale": "Scheherazade tells",
+    "howTo": "How to play",
+    "stepChoose": "Choose",
+    "stepDerive": "Differentiate",
+    "stepAwaken": "Reawaken",
+    "footnote": "No game over · Hints always available"
+  },
+  "puzzle": {
+    "close": "Close the puzzle",
+    "complexity": "COMPLEXITY",
+    "functionLabel": "THE MECHANISM'S FUNCTION",
+    "functionField": "Function to differentiate",
+    "answerLabel": "Your derivative",
+    "keyboard": "Keyboard to use",
+    "keyboardMath": "Maths",
+    "keyboardMathTitle": "The game's maths keypad",
+    "keyboardSystem": "Device",
+    "keyboardSystemTitle": "Your device's keyboard, with a few shortcuts",
+    "shortcuts": "Shortcuts",
+    "tipPower": "Power",
+    "tipRoot": "Root",
+    "tipFraction": "Fraction",
+    "mathPad": "Maths keypad",
+    "submit": "Check and activate",
+    "completed": "Completed",
+    "hintsTitle": "Need some help?",
+    "hintFirst": "Reveal the first hint",
+    "hintNext": "Reveal another hint",
+    "scoreNote": "You can earn up to 100 points. Hints and mistakes lower the score, never your chance to carry on.",
+    "alreadySolved": "This mechanism is already working. You can review the hints you used.",
+    "wellDone": "Well done!",
+    "solvedToast": "{name} has come back to life. +{score} points.",
+    "skip": "Skip (preview)",
+    "skipped": "Trial skipped in preview."
+  },
+  "rules": {
+    "close": "Close the rules",
+    "eyebrow": "The traveller's notebook",
+    "title": "Formulas and notes",
+    "intro": "The rules you have discovered, for when you need them.",
+    "power": "Power",
+    "powerText": "Multiply by the exponent and lower it by one. It also works for negative and fractional exponents.",
+    "sum": "Sum",
+    "sumText": "Differentiate each term separately.",
+    "product": "Product",
+    "productText": "One factor at a time, then add. Do not multiply the two derivatives.",
+    "quotient": "Quotient",
+    "quotientText": "Watch the order and the sign of the numerator.",
+    "chain": "Chain",
+    "chainText": "Differentiate the outer function and multiply by the derivative of the inner one.",
+    "collectionTitle": "The Vizier's inscriptions",
+    "collectionEmpty": "You haven't found any of the Vizier's inscriptions yet. Look carefully in the rooms.",
+    "collectionCount": {
+      "one": "You have copied {count} inscription out of {total}.",
+      "other": "You have copied {count} inscriptions out of {total}."
+    },
+    "replayTangent": "Replay the tangent lesson",
+    "replayPrologue": "Replay Scheherazade's tale",
+    "verifySympy": "Answers are checked by the SymPy symbolic engine: any equivalent form is accepted, even if not simplified.",
+    "verifyLocal": "Trial check: your answer is compared with the expected derivative at several points, so equivalent forms are accepted, even if not simplified. Symbolic checking with SymPy is active when the game runs with its server.",
+    "sounds": "Sound",
+    "music": "Music",
+    "ambient": "Ambience",
+    "sfx": "Sound effects",
+    "audioNote": "The game makes sense in silence too: every outcome is written on screen."
+  },
+  "page": {
+    "close": "Close the page",
+    "eyebrow": "The Vizier's inscriptions",
+    "title": "An inscription by the Vizier",
+    "titleFixed": "The inscription, corrected",
+    "note": "It bears the Vizier's seal. Copy it into your notebook: when the room lights up again you will know whether it told the truth.",
+    "noteFixed": "The Vizier had tampered with the formula. Your notebook now holds the right one.",
+    "seal": "the Vizier's seal"
+  },
+  "map": {
+    "close": "Close the map",
+    "eyebrow": "From dawn to outside time",
+    "title": "Map of the palace",
+    "intro": "Each chapter opens once you have completed the one before.",
+    "completed": "completed",
+    "closed": "locked"
+  },
+  "completion": {
+    "points": "/ {max} POINTS",
+    "attempts": "Attempts",
+    "hints": "Hints",
+    "time": "Active time",
+    "mastery": "The score tells the story of this game, not of your learning.",
+    "continue": "Continue",
+    "next": "Continue: {name}",
+    "review": "Review the summary",
+    "replay": "Restart the room"
+  },
+  "confirm": {
+    "eyebrow": "Start over",
+    "title": "Erase your progress?",
+    "text": "Mechanisms, score and hints will go back to the start.",
+    "cancel": "Keep playing",
+    "ok": "Yes, start over"
+  },
+  "dialogue": {
+    "next": "Next",
+    "skip": "Skip",
+    "room": "Dialogue in the room",
+    "complete": "Dialogue in the completed room",
+    "finale": "Final dialogue"
+  },
+  "speakers": {
+    "racconto": "Scheherazade tells",
+    "ladro": "The thief",
+    "custode": "The Keeper",
+    "visir": "The Vizier",
+    "voce": "The Voice of the Palace"
+  },
+  "book": {
+    "credit": "Plates by Edmund Dulac (1907)",
+    "music": "Music",
+    "musicOn": "Music on",
+    "musicOff": "Music off",
+    "turnMusicOff": "Turn the music off",
+    "turnMusicOn": "Turn the music on"
+  },
+  "tangent": {
+    "close": "Close the lesson",
+    "eyebrow": "The Keeper shows you the shadow",
+    "title": "How steep is the shadow?",
+    "speech": "The shadow follows the curve f(x) = x². Bring the second point closer to P: the line joining them will tell you how steep the shadow is right there.",
+    "keeper": "The Keeper",
+    "graph": "Graph of f(x) = x² with the point P, the second point Q and the line joining them",
+    "where": "Where P is",
+    "distance": "Distance between P and Q:",
+    "notes": "Notebook: slope at P, with Q very close",
+    "pAt": "P at x =",
+    "slope": "slope",
+    "about": "about {value}",
+    "done": "Got it"
+  },
+  "keyboard": {
+    "power": "Exponent",
+    "sqrt": "Square root",
+    "fraction": "Fraction",
+    "right": "Move right",
+    "left": "Move left",
+    "sin": "Sine",
+    "cos": "Cosine",
+    "tan": "Tangent",
+    "ln": "Natural logarithm",
+    "exp": "e to the x",
+    "square": "x squared",
+    "open": "Open bracket",
+    "close": "Close bracket",
+    "plus": "Plus",
+    "minus": "Minus",
+    "times": "Times",
+    "delete": "Delete"
+  },
+  "story": {
+    "title": "The Thousand and One Derivatives",
+    "prologue": {
+      "label": "Prologue: Scheherazade tells the Sultan a story",
+      "eyebrow": "Scheherazade tells",
+      "subtitle": "The extraordinary escape of the young thief",
+      "start": "Hear the tale",
+      "finalLabel": "Enter the palace",
+      "credit": "Plates by Edmund Dulac (1907) and al-Jazari, Book of Knowledge of Ingenious Mechanical Devices (1315)",
+      "plates": [
+        {
+          "alt": "Scheherazade, wrapped in a red shawl, among orange trees and a white peacock.",
+          "text": "Many are the tales of cunning thieves and hidden treasures. Few, though, tell of a thief who went looking for a purse of gold and ended up losing even his way home..."
+        },
+        {
+          "alt": "An elephant-shaped water clock, with a tower, mechanical figures, a serpent and a bird on the dome.",
+          "text": "Centuries before, a great mathematician and astronomer had built a palace that was a marvellous machine. At its heart beat the Mechanism of Time: it did not make time, it showed its rhythm."
+        },
+        {
+          "alt": "A powerful man wrapped in a dark cloak, under a motionless sky.",
+          "text": "But the Vizier wanted power, and control over Time. He tampered with the Mechanism, and the palace stopped in an impossible instant: a drop above the basin, a gear between two teeth, the stars frozen in the sky."
+        },
+        {
+          "alt": "A man before the walls of a silent city.",
+          "text": "One night, my Sultan, a young thief was running across the rooftops of the city with the guards at his heels. And that palace looked like the perfect hiding place."
+        }
+      ]
+    },
+    "arrival": {
+      "label": "Arriving at the palace",
+      "finalLabel": "Reawaken the mechanisms",
+      "lines": [
+        {
+          "who": "racconto",
+          "text": "The thief had just pulled off a theft, and the guards were chasing him across the rooftops of the city."
+        },
+        {
+          "who": "ladro",
+          "text": "By all the genies of the lamp! Did I really have to pick the house of the captain of the guard?"
+        },
+        { "who": "ladro", "text": "Splendid! A deserted palace. I'll hide in here." },
+        {
+          "who": "racconto",
+          "text": "He went in. The door slammed violently behind him, and never opened again."
+        },
+        { "who": "ladro", "text": "Ah. Not very sociable hosts." },
+        { "who": "custode", "text": "Stop! Who are you?" },
+        { "who": "ladro", "text": "Someone looking for the way out." },
+        { "who": "custode", "text": "Impossible. The palace is a prisoner of Time." },
+        { "who": "ladro", "text": "I see. And who is responsible?" },
+        { "who": "custode", "text": "The Vizier." },
+        { "who": "ladro", "text": "Naturally. Never once is it the doorman's fault!" },
+        { "who": "custode", "text": "Enough chatter. Do you want to get out of here?" },
+        { "who": "ladro", "text": "Naturally!" },
+        { "who": "custode", "text": "Good, you have four mechanisms. You must reawaken them." },
+        { "who": "voce", "text": "Not every door opens with a key." }
+      ]
+    },
+    "passage": {
+      "label": "End of the chapter: Scheherazade tells",
+      "next": "Continue",
+      "plates": {
+        "corte": "An old man with a stick walks in the sun, and his shadow stretches along the white wall.",
+        "fontane": "A basin of water in half-light, behind a raised curtain.",
+        "bazar": "A man among large terracotta jars, at dusk.",
+        "torre": "A dark hall full of hanging lanterns and smoke swirling in circles.",
+        "specchi": "Some women holding up a large round mirror.",
+        "campane": "A horseman flies on the wind among the clouds, beneath the moon.",
+        "osservatorio": "A woman before a city at night, dotted with lights like stars.",
+        "tesoro": "A cave full of treasure and open chests."
+      }
+    },
+    "finale": {
+      "label": "Finale: the Mechanism of Time starts again",
+      "visirAlt": "An old white-bearded vizier, standing on a carpet.",
+      "next": "Continue",
+      "closeLabel": "Finale: Scheherazade tells",
+      "closeAlt": "The golden palace in the light of dawn.",
+      "close": "And so ended the extraordinary escape of the young thief. But that, my Sultan, is another story...",
+      "closeButton": "Close the book"
+    }
+  }
+}

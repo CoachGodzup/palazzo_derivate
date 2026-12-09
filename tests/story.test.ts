@@ -14,6 +14,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import campaign from "../content/campaign.json";
+import itCatalog from "../content/locales/it.json";
 
 const read = (path: string): string => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 const squash = (text: string): string => text.replace(/\s+/g, " ").trim();
@@ -38,12 +39,17 @@ interface Room {
 const rooms = (campaign as { rooms: Room[] }).rooms;
 const chapters = rooms.filter((room) => !room.secret);
 
-/** Le battute dell'arrivo, lette dal sorgente (il modulo importa audio e stili). */
-const arrival: Line[] = [
-  ...read("game/arrival.ts").matchAll(/\{\s*who: "(\w+)",\s*text:\s*"((?:[^"\\]|\\.)*)",?\s*\}/g),
-].map(([, who, text]) => ({ who: who as Who, text: text.replace(/\\(.)/g, "$1") }));
+/** Le battute dell'arrivo, dal catalogo italiano (`story.arrival`). */
+const arrival = itCatalog.story.arrival.lines as Line[];
 
-const prologue = read("game/prologue.ts");
+/** Tutti i testi del racconto di Sherazade nel catalogo italiano (`story`). */
+const strings = (value: unknown): string[] =>
+  typeof value === "string"
+    ? [value]
+    : value && typeof value === "object"
+      ? Object.values(value).flatMap(strings)
+      : [];
+const prologue = strings(itCatalog.story).join("\n");
 
 /** Tutto ciò che il gioco racconta, per cercarvi i testi della fonte. */
 const told = squash(
@@ -161,7 +167,7 @@ describe("gate di coerenza con il documento di progetto", () => {
 
   it("rispetta le decisioni confermate (§2, §15)", () => {
     expect((campaign as { title: string }).title).toBe("Le mille e una derivata");
-    expect(prologue).toContain('title: "Le mille e una derivata"');
+    expect(itCatalog.story.title).toBe("Le mille e una derivata");
     expect(read("game/index.html")).toContain("<title>Le mille e una derivata</title>");
     // Il protagonista è il ladro, e parla.
     expect(spoken.some((line) => line.who === "ladro")).toBe(true);
@@ -210,6 +216,7 @@ describe("gate di coerenza con il documento di progetto", () => {
   it("non lascia residui delle storie precedenti", () => {
     const files = [
       "content/campaign.json",
+      "content/locales/it.json",
       "game/index.html",
       "game/prologue.ts",
       "game/arrival.ts",
