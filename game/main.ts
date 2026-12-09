@@ -287,6 +287,11 @@ function isRoomComplete(): boolean {
   return solvedCount() === mechanisms.length;
 }
 
+/** Il numero in lettere, per i pochi casi che servono ai pulsanti. */
+function numberWord(n: number): string {
+  return ["zero", "uno", "due", "tre", "quattro", "cinque", "sei", "sette", "otto"][n] ?? String(n);
+}
+
 function isLocked(mechanism: Mechanism): boolean {
   if (!mechanism.exit || progressOf(mechanism.id).solved) return false;
   return mechanisms.some((other) => !other.exit && !progressOf(other.id).solved);
@@ -307,7 +312,10 @@ function renderScene(): void {
       .querySelector(`.layer[data-kind="${mechanism.kind}"]`)
       ?.classList.toggle("is-on", progressOf(mechanism.id).solved);
   }
-  element("room-stage").classList.toggle("is-complete", isRoomComplete());
+  const stage = element("room-stage");
+  // Le fasi di una sala che cambia per gradi (la Camera): prove risolte prima dell'uscita.
+  stage.dataset.phase = String(mechanisms.filter((m) => !m.exit && progressOf(m.id).solved).length);
+  stage.classList.toggle("is-complete", isRoomComplete());
   renderPageObject();
 }
 
@@ -417,11 +425,44 @@ function frame(): void {
 }
 
 function renderDeviceRow(): void {
-  const row = element("device-row");
-  row.replaceChildren();
+  const track = element("device-track");
+  track.replaceChildren();
   mechanisms.forEach((mechanism) => {
-    row.append(deviceCard(mechanism));
+    track.append(deviceCard(mechanism));
   });
+  // Con più di quattro meccanismi, su mobile i pulsanti diventano un carosello.
+  element("device-row").classList.toggle("is-carousel", mechanisms.length > 4);
+  updateCarousel();
+}
+
+/** Frecce del carosello: visibili solo se c'è da scorrere, spente ai due capi. */
+function updateCarousel(): void {
+  const row = element("device-row");
+  const track = element("device-track");
+  const scrollable = track.scrollWidth > track.clientWidth + 1;
+  const [prev, next] = [...row.querySelectorAll<HTMLButtonElement>(".carousel-arrow")];
+  prev.hidden = !scrollable;
+  next.hidden = !scrollable;
+  prev.disabled = track.scrollLeft <= 1;
+  next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 1;
+}
+
+function bindCarousel(): void {
+  const row = element("device-row");
+  const track = element("device-track");
+  const step = (direction: number): void => {
+    gameAudio.play("click");
+    track.scrollBy({ left: direction * track.clientWidth, behavior: "smooth" });
+  };
+  row.querySelector(".is-prev")?.addEventListener("click", () => step(-1));
+  row.querySelector(".is-next")?.addEventListener("click", () => step(1));
+  track.addEventListener("scroll", updateCarousel, { passive: true });
+  window.addEventListener("resize", updateCarousel);
+  // All'ingresso il carosello mostra il primo meccanismo ancora da riattivare.
+  const first = mechanisms.findIndex((m) => !progressOf(m.id).solved && !isLocked(m));
+  const card = track.children[Math.max(0, first)] as HTMLElement | undefined;
+  if (card && first > 0) track.scrollLeft = card.offsetLeft - track.offsetLeft;
+  updateCarousel();
 }
 
 function deviceCard(mechanism: Mechanism): HTMLButtonElement {
@@ -439,7 +480,7 @@ function deviceCard(mechanism: Mechanism): HTMLButtonElement {
       progress.solved
         ? `Riattivato con ${progress.score} punti`
         : locked
-          ? "Bloccato: si sblocca dopo gli altri tre meccanismi"
+          ? `Bloccato: si sblocca dopo gli altri ${numberWord(mechanisms.length - 1)} meccanismi`
           : "Da riattivare"
     }.`,
   );
@@ -459,7 +500,7 @@ function deviceCard(mechanism: Mechanism): HTMLButtonElement {
   status.textContent = progress.solved
     ? `★ acceso · ${progress.score} punti`
     : locked
-      ? "bloccato · prima gli altri tre"
+      ? `bloccato · prima gli altri ${numberWord(mechanisms.length - 1)}`
       : `spento · ${mechanism.rule}`;
 
   button.append(icon, name, status);
@@ -646,19 +687,27 @@ function completeRoomIfDone(): void {
   // Il lampo di luce parte alla chiusura della modale dell'enigma; il
   // riepilogo compare dopo che la scena ha iniziato ad animarsi.
   window.setTimeout(() => gameAudio.setAmbient("acceso"), 1500);
+  // Una sala con un finale lungo (la Camera) cambia brano e fa aspettare il passaggio.
+  const finale = scene.finale;
+  if (finale?.music) {
+    window.setTimeout(() => gameAudio.changeTrack(finale.music, finale.musicAt), 1500);
+  }
   // Poi il dialogo della sala completata e la chiusa di Sherazade (il finale
   // nella Camera), e solo dopo arriva il riepilogo.
-  window.setTimeout(() => {
-    showPassage(
-      {
-        slug: room.slug,
-        number: room.number,
-        outro: room.outro,
-        dialogue: linesFor("complete"),
-      },
-      showCompletion,
-    );
-  }, 3200);
+  window.setTimeout(
+    () => {
+      showPassage(
+        {
+          slug: room.slug,
+          number: room.number,
+          outro: room.outro,
+          dialogue: linesFor("complete"),
+        },
+        showCompletion,
+      );
+    },
+    finale ? 1500 + finale.passageAt : 3200,
+  );
 }
 
 /**
@@ -765,25 +814,46 @@ async function submitAnswer(): Promise<void> {
   const score = recordAttempt(mechanism, result.status);
   showFeedback(result);
   if (result.status === "correct") {
-    element<MathfieldElement>("answer-field").disabled = true;
-    element<HTMLButtonElement>("submit-answer").disabled = true;
-    setSubmitLabel("Completato", "✓");
-    element("answer-row").classList.add("is-correct");
-    const exitUnlocked = exitWasLocked && !isLocked(exit);
-    const unlocked = exitUnlocked ? ` ${room.copy.exitUnlocked}` : "";
-    gameAudio.play("solved");
-    if (exitUnlocked) window.setTimeout(() => gameAudio.play("unlock"), 1200);
-    showToast(`«${mechanism.name}» si è riattivato. +${score} punti.${unlocked}`, "✓", true);
-    speakAfterSolve(mechanism);
-    render();
-    completeRoomIfDone();
-    window.setTimeout(() => {
-      element<HTMLDialogElement>("puzzle-dialog").close();
-      render();
-    }, 1500);
+    celebrateSolve(mechanism, score, exitWasLocked);
   } else {
     playError();
   }
+}
+
+/** Ciò che segue una risposta giusta: punti, voci, scena, eventuale finale. */
+function celebrateSolve(mechanism: Mechanism, score: number | null, exitWasLocked: boolean): void {
+  const exit = mechanisms.find((m) => m.exit);
+  element<MathfieldElement>("answer-field").disabled = true;
+  element<HTMLButtonElement>("submit-answer").disabled = true;
+  setSubmitLabel("Completato", "✓");
+  element("answer-row").classList.add("is-correct");
+  const exitUnlocked = exitWasLocked && exit !== undefined && !isLocked(exit);
+  const unlocked = exitUnlocked ? ` ${room.copy.exitUnlocked}` : "";
+  gameAudio.play("solved");
+  if (exitUnlocked) window.setTimeout(() => gameAudio.play("unlock"), 1200);
+  showToast(`«${mechanism.name}» si è riattivato. +${score} punti.${unlocked}`, "✓", true);
+  speakAfterSolve(mechanism);
+  render();
+  completeRoomIfDone();
+  window.setTimeout(() => {
+    element<HTMLDialogElement>("puzzle-dialog").close();
+    render();
+  }, 1500);
+}
+
+/**
+ * Solo in anteprima: risolve la prova aperta come al primo tentativo, per
+ * vedere la storia e la scena andare avanti senza scrivere la derivata.
+ */
+function skipForPreview(): void {
+  const mechanism = mechanisms.find((m) => m.id === activeMechanismId);
+  if (!mechanism || progressOf(mechanism.id).solved) return;
+  const exit = mechanisms.find((m) => m.exit);
+  const exitWasLocked = exit !== undefined && isLocked(exit);
+  progressOf(mechanism.id).startedAt ??= Date.now();
+  const score = recordAttempt(mechanism, "correct");
+  showFeedback({ status: "correct", message: "Prova saltata in anteprima." });
+  celebrateSolve(mechanism, score, exitWasLocked);
 }
 
 function showToast(message: string, icon = "✦", success = false): void {
@@ -809,6 +879,7 @@ function resetRoom(): void {
   render();
   renderScene();
   gameAudio.setAmbient("spento");
+  gameAudio.changeTrack(musicFor(room.slug, room.theme));
   showToast(room.copy.resetToast, "↻");
   showWelcome(true);
 }
@@ -823,6 +894,15 @@ function showWelcome(force = false): void {
 
 function bind(): void {
   const dialog = element<HTMLDialogElement>("puzzle-dialog");
+  if (isPreview) {
+    // Anteprima: «Salta» accanto a «Verifica», per far avanzare storia e scena.
+    const skip = document.createElement("button");
+    skip.type = "button";
+    skip.className = "text-button preview-skip";
+    skip.textContent = "Salta (anteprima)";
+    skip.addEventListener("click", skipForPreview);
+    element("submit-answer").after(skip);
+  }
   const answer = element<MathfieldElement>("answer-field");
   mountKeyboard({
     field: answer,
@@ -933,7 +1013,8 @@ function bind(): void {
  * è riaccesa.
  */
 function bindAudio(): void {
-  gameAudio.setTrack(musicFor(room.slug, room.theme));
+  const victory = isRoomComplete() ? scene.finale?.music : undefined;
+  gameAudio.setTrack(victory ?? musicFor(room.slug, room.theme));
   gameAudio.setAmbientTracks({
     spento: ambientFor(room.slug, room.theme, "spento"),
     acceso: ambientFor(room.slug, room.theme, "acceso"),
@@ -1117,12 +1198,14 @@ function applyRoomCopy(): void {
 
 function start(): void {
   document.documentElement.dataset.theme = room.theme;
+  element("room-stage").dataset.scene = room.scene;
   applyRoomCopy();
   mountScene(element("scene"), scene);
   bind();
   bindAudio();
   render();
   renderScene();
+  bindCarousel();
   const observer = new ResizeObserver(frame);
   for (const id of ["room-stage", "hud", "device-row"]) observer.observe(element(id));
   frame();

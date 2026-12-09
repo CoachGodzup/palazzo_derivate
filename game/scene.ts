@@ -33,6 +33,13 @@ export interface SceneDefinition {
   layers: MechanismKind[];
   /** Icone dei pulsanti, come markup. */
   icons: Record<MechanismKind, string>;
+  /**
+   * Finale della sala, per una scena che ne ha uno lungo (la Camera del
+   * Tempo): il brano che entra a sala completa, dopo quanti millisecondi dalla
+   * reazione della scena, e quando arriva il passaggio. Senza, il passaggio
+   * arriva come nelle altre sale.
+   */
+  finale?: { music?: string; musicAt: number; passageAt: number };
 }
 
 const LANDSCAPE: Layout = {

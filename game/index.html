@@ -68,7 +68,26 @@
         <p id="scene-state" class="scene-state" role="status">0 / 4 meccanismi riattivati</p>
       </header>
 
-      <div id="device-row" class="device-row" aria-label="Meccanismi della stanza"></div>
+      <div id="device-row" class="device-row" aria-label="Meccanismi della stanza">
+        <!-- Su mobile, con più di quattro meccanismi, i pulsanti scorrono in un carosello. -->
+        <button
+          class="carousel-arrow is-prev"
+          type="button"
+          aria-label="Meccanismi precedenti"
+          hidden
+        >
+          <span aria-hidden="true">‹</span>
+        </button>
+        <div id="device-track" class="device-track"></div>
+        <button
+          class="carousel-arrow is-next"
+          type="button"
+          aria-label="Meccanismi successivi"
+          hidden
+        >
+          <span aria-hidden="true">›</span>
+        </button>
+      </div>
 
       <!-- L'iscrizione del Visir: un oggetto da trovare nella scena. -->
       <button

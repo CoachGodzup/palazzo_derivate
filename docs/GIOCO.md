@@ -13,7 +13,7 @@ URL pubblico: `https://coachgodzup.github.io/palazzo_derivate/`. I vecchi indiri
 
 ## Esperienza
 
-Otto capitoli, uno per ora del giorno, dall'alba alla Camera del Tempo (GDD, sezione 4). Ogni capitolo è una stanza con quattro meccanismi: i primi tre si risolvono in ordine libero, il quarto (`exit`) si sblocca dopo gli altri tre e chiude la stanza. Ogni capitolo si apre quando il precedente è completato.
+Otto capitoli, uno per ora del giorno, dall'alba alla Camera del Tempo (GDD, sezione 4). Ogni capitolo è una stanza con quattro meccanismi: i primi tre si risolvono in ordine libero, il quarto (`exit`) si sblocca dopo gli altri tre e chiude la stanza. Fa eccezione la Camera del Tempo, lo scontro finale, con sette prove: sei sigilli in ordine libero e la clessidra (`docs/design/camera-del-tempo-finale.md`). Ogni capitolo si apre quando il precedente è completato.
 
 Flusso di una stanza: benvenuto con il racconto di Sherazade, la battuta del Custode (del Visir nella Camera) → osservazione, con la pagina strappata del quaderno da trovare nella scena → tre meccanismi in ordine libero → l'uscita si sblocca → passaggio: una tavola di Dulac con la frase della Voce del Palazzo e l'outro di Sherazade (nella Camera il finale in tre tavole) → riepilogo con il pulsante verso il capitolo successivo. Ordine, ore ed esercizi dal 5 dicembre 2026: `docs/design/campaign.md`; storia e voci: `docs/design/narrative.md`.
 

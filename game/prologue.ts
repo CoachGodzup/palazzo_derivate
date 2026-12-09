@@ -8,9 +8,11 @@
  * - Il passaggio chiude ogni capitolo: prima il dialogo della sala completata,
  *   poi una tavola con la chiusa di Sherazade, prima del riepilogo.
  * - La Camera del Tempo chiude con il finale: la tavola del Visir, il dialogo
- *   del documento di progetto (§11) e l'ultima tavola di Sherazade.
+ *   del documento di progetto (§11) e l'ultima tavola di Sherazade. Suona il
+ *   brano della vittoria, ripreso dal punto in cui era nella Camera.
  */
 import { showArrival } from "./arrival";
+import { gameAudio, musicFile } from "./audio";
 import { showTale, type TalePlate } from "./book";
 import { showDialogue, type DialogueLine } from "./dialogue";
 import plate1 from "./assets/prologue/tavola-1.jpg";
@@ -29,6 +31,16 @@ import tesoro from "./assets/tavole/tesoro.jpg";
 import visir from "./assets/tavole/visir.jpg";
 
 const SEEN_KEY = "palazzo-derivate:prologo-visto";
+
+/** Il brano della vittoria (`music/vittoria.mp3`), se c'è. */
+const VICTORY_URL = musicFile("vittoria");
+const victory = (): { music?: { url: string; title: string }; musicFrom?: number } =>
+  VICTORY_URL
+    ? {
+        music: { url: VICTORY_URL, title: "The Triumph of Al-Zahra" },
+        musicFrom: gameAudio.trackTime(),
+      }
+    : {};
 
 const PROLOGUE: TalePlate[] = [
   {
@@ -179,6 +191,7 @@ function showFinale(room: PassageRoom, onDone: () => void): void {
       ],
       finalLabel: "Chiudi il libro",
       musicFrom: 150,
+      ...victory(),
       onDone,
     });
   showTale({
@@ -193,6 +206,7 @@ function showFinale(room: PassageRoom, onDone: () => void): void {
     ],
     finalLabel: "Prosegui",
     musicFrom: 120,
+    ...victory(),
     onDone: () => showDialogue({ lines: room.dialogue, label: "Dialogo finale", onDone: close }),
   });
 }

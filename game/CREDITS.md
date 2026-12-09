@@ -469,9 +469,11 @@ volume alzato in modo uniforme.
 Brani pubblicati su Pixabay dall'account del progetto (gritz16), senza Content
 ID, compreso il brano del prologo. Per ogni file indicare qui titolo, pagina e capitolo.
 
-| File          | Brano                                                   | Pagina                                           | Capitolo                                                                                                            |
-| ------------- | ------------------------------------------------------- | ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
-| `prologo.mp3` | _Suspended time_, gritz16 (progetto), generato con Suno | https://pixabay.com/music/suspended-time-647249/ | prologo, passaggi fra i capitoli e finale (185 s, ogni racconto parte da un punto diverso), normalizzato a −18 LUFS |
+| File           | Brano                                                             | Pagina                                                       | Capitolo                                                                                                                 |
+| -------------- | ----------------------------------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ |
+| `prologo.mp3`  | _Suspended time_, gritz16 (progetto), generato con Suno           | https://pixabay.com/music/suspended-time-647249/             | prologo, passaggi fra i capitoli e finale (185 s, ogni racconto parte da un punto diverso), normalizzato a −18 LUFS      |
+| `camera.mp3`   | _The Shadow of the Caliph_, gritz16 (progetto), generato con Suno | https://suno.com/s/8pRzZ3AjGEO7JEJU (Pixabay: da pubblicare) | Capitolo VIII, La Camera del Tempo: lo scontro finale (212 s), normalizzato a −18 LUFS, 128 kbps                         |
+| `vittoria.mp3` | _The Triumph of Al-Zahra_, gritz16 (progetto), generato con Suno  | https://suno.com/s/iSjpEZ3PzIx7IaCG (Pixabay: da pubblicare) | Epilogo: la liberazione della Camera del Tempo (219 s), normalizzato a −18 LUFS, 128 kbps; ancora non collegato al gioco |
 
 Prima di _Suspended time_ il prologo usava una trascrizione per pianoforte della
 _Shéhérazade_ di Rimsky-Korsakov (CC0, Wikimedia Commons), sostituita perché

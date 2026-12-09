@@ -62,3 +62,14 @@ Stato: **implementato** per la demo-2 in `demo-2/theme.css`.
 - MathLive non distribuisce temi pronti: l'aspetto si controlla con le sue variabili CSS (`--keyboard-*`, `--keycap-*`, `--selection-*`, `--caret-color`). Il tema assegna alla tastiera virtuale fondo `--r82-bg-dark`, tasti `--r82-bg-light` e tasto premuto arancione `--r82-accent` con testo `--r82-bg-darker`, così nessun tasto resta bianco su bianco.
 - La selezione nel campo matematico usa il blu profondo Retro 82 (`#134e5a`) con testo crema; la selezione HTML condivisa segue la stessa regola. In precedenza il fondo di selezione predefinito era quasi bianco e il testo del campo chiaro, rendendo il testo evidenziato illeggibile.
 - Le regole di contrasto valgono anche per hint, feedback, pulsanti e toast: verde/ciano Retro 82 per il successo, rosso per l'errore, arancio per i richiami.
+
+## Carosello dei meccanismi su mobile
+
+Dal 2026-12-09: quando una stanza ha più di quattro meccanismi (la Camera del
+Tempo ne ha sette), sotto gli 820 px di larghezza la fila dei pulsanti diventa un
+carosello orizzontale con scorrimento a scatti (`scroll-snap`), due pulsanti alla
+volta, e due frecce da 44 px ai lati, disattivate ai capi e nascoste se non c'è
+da scorrere. All'ingresso il carosello si porta sul primo meccanismo ancora da
+riattivare. Le stanze con quattro meccanismi restano a griglia 2 × 2. Codice:
+`#device-track` in `game/index.html`, `renderDeviceRow` e `bindCarousel` in
+`game/main.ts`.
