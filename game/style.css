@@ -1181,11 +1181,36 @@ kbd {
   font-size: 56px;
   font-weight: 700;
   line-height: 1;
+  text-align: center;
 }
 
 .final-score small {
   margin-left: 8px;
   font-size: 16px;
+  white-space: nowrap;
+}
+
+/* Le azioni del riepilogo stanno su righe centrate: la CTA principale da sola,
+   i due comandi secondari affiancati con spazio e pronti a impilarsi sui
+   telefoni stretti. */
+.completion-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  margin-top: 2px;
+}
+
+.completion-actions .primary-button {
+  width: min(100%, 280px);
+}
+
+.completion-secondary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 20px;
+  align-items: center;
+  justify-content: center;
 }
 
 .completion-stats {
@@ -1205,7 +1230,7 @@ kbd {
 }
 
 #replay-button {
-  margin: 0 auto;
+  margin: 0;
 }
 
 .confirm-actions {
