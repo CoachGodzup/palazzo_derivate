@@ -1,3 +1,5 @@
+// La lingua va fissata prima di tutto: tastierino e campi la leggono all'avvio.
+import "./lang";
 // Lo stile va caricato prima di MathLive: dichiara i suoi font statici.
 import "./style.css";
 import "mathlive";
