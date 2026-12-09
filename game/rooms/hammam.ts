@@ -32,7 +32,7 @@ import tabletIcon from "../assets/hammam/tablet.svg";
 import doorLeft from "../assets/portale/door-left.svg";
 import doorRight from "../assets/portale/door-right.svg";
 import portal from "../assets/portale/portal.svg";
-import star from "../assets/tower/kenney/star.svg";
+import { steamSurface } from "../steam";
 import { waterSurface } from "../water";
 
 /** Quota del pavimento, uguale a quella della torre. */
@@ -53,8 +53,6 @@ const group = (className: string, content: string, style = ""): string =>
   `<g class="${className}"${style ? ` style="${style}"` : ""}>${content}</g>`;
 const at = (x: number, y: number, content: string): string =>
   `<g transform="translate(${x} ${y})">${content}</g>`;
-const sparkle = (x: number, y: number, size = 40): string =>
-  image(star, x - size / 2, y - size / 2, size);
 const rect = (x: number, y: number, w: number, h: number, fill: string, r = 4): string =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${INK}" stroke-width="4"/>`;
 const circle = (x: number, y: number, r: number, fill: string, width = 4): string =>
@@ -156,7 +154,7 @@ function walls(): string {
 const floorScale = (y: number): number => (y - VANISH_Y) / (FLOOR - VANISH_Y);
 
 /**
- * La piscina: una vasca bassa incassata nel pavimento davanti alla porta, con
+ * Il bacino ottagonale (la vasca fredda della sala di riposo): una vasca bassa incassata nel pavimento davanti alla porta, con
  * un bordo rialzato e due gradini che scendono verso l'acqua. È disegnata con
  * la stessa prospettiva del pavimento: un punto più in basso (o più in alto) di
  * `d` unità sta alla stessa x e `d · scala(y)` pixel sotto (o sopra). Ogni
@@ -169,26 +167,36 @@ function poolMarkup(): string {
   const cx = 640;
   const CURB = 10; // altezza del bordo sul pavimento
   const TREAD2 = 12; // il secondo gradino, sotto il pavimento
-  const WATER_DROP = 24; // il pelo dell'acqua
-  const BOTTOM = 32; // il fondo asciutto
+  const WATER_DROP = 32; // il pelo dell'acqua
+  const BOTTOM = 40; // il fondo asciutto
   type Plan = { back: number; front: number; half: number };
-  const outer: Plan = { back: rowY(1) - 16, front: rowY(3) + 34, half: 360 };
-  const stepA: Plan = { back: rowY(1) - 6, front: rowY(3) + 24, half: 330 };
-  const stepB: Plan = { back: rowY(1) + 4, front: rowY(3) + 14, half: 296 };
-  const inner: Plan = { back: rowY(1) + 14, front: rowY(3) + 6, half: 262 };
-  /** Poligono del piano alla quota `d` (positiva verso il basso). */
-  const poly = (r: Plan, d = 0): string =>
-    [
-      [cx - r.half * floorScale(r.back), r.back],
-      [cx + r.half * floorScale(r.back), r.back],
-      [cx + r.half * floorScale(r.front), r.front],
-      [cx - r.half * floorScale(r.front), r.front],
+  const outer: Plan = { back: rowY(1) - 16, front: rowY(3) + 34, half: 270 };
+  const stepA: Plan = { back: rowY(1) - 6, front: rowY(3) + 24, half: 244 };
+  const stepB: Plan = { back: rowY(1) + 4, front: rowY(3) + 14, half: 216 };
+  const inner: Plan = { back: rowY(1) + 14, front: rowY(3) + 6, half: 188 };
+  /**
+   * Ottagono del piano alla quota `d` (positiva verso il basso): un rettangolo
+   * con gli angoli smussati, come i bacini d'acqua dei bagni arabi.
+   */
+  const poly = (r: Plan, d = 0): string => {
+    const c = r.half * 0.3; // smusso in larghezza
+    const k = (r.front - r.back) * 0.3; // smusso in profondità
+    return [
+      [-r.half + c, r.back],
+      [r.half - c, r.back],
+      [r.half, r.back + k],
+      [r.half, r.front - k],
+      [r.half - c, r.front],
+      [-r.half + c, r.front],
+      [-r.half, r.front - k],
+      [-r.half, r.back + k],
     ]
       .map(([x, y]) => {
         const yy = y ?? 0;
-        return `${(x ?? 0).toFixed(1)},${(yy + d * floorScale(yy)).toFixed(1)}`;
+        return `${(cx + (x ?? 0) * floorScale(yy)).toFixed(1)},${(yy + d * floorScale(yy)).toFixed(1)}`;
       })
       .join(" ");
+  };
   const stroke = (w = 5): string => `stroke="${INK}" stroke-width="${w}" stroke-linejoin="round"`;
 
   /** Un livello: la parete (dalla quota `top`) e il piano (alla quota `floor`) dentro l'apertura. */
@@ -223,7 +231,7 @@ function poolMarkup(): string {
   // Stella a otto punte sul fondo asciutto.
   const midY = (inner.back + BOTTOM * floorScale(inner.back) + inner.front) / 2;
   const star8 =
-    `<g transform="translate(640 ${midY.toFixed(1)}) scale(1.15 0.3)">` +
+    `<g transform="translate(640 ${midY.toFixed(1)}) scale(0.85 0.3)">` +
     `<circle r="150" fill="${PETROL}" stroke="${INK}" stroke-width="7"/>` +
     `<polygon points="${starPoints(0, 0, 124, 66)}" fill="${BRONZE_LIGHT}" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>` +
     `<polygon points="${starPoints(0, 0, 70, 38)}" fill="${PETROL_DEEP}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>` +
@@ -239,7 +247,7 @@ function poolMarkup(): string {
     `<g clip-path="url(#hm-pool-hole)"><polygon points="${poly(inner, BOTTOM)}" fill="#4a3322"/>${star8}` +
       `<polygon points="${poly(inner, BOTTOM)}" fill="url(#hm-riser-shade)" opacity="0.7"/></g>`,
   );
-  const waterW = inner.half * 2 * floorScale(inner.front + WATER_DROP);
+  const waterW = inner.half * 2 * floorScale(inner.front + WATER_DROP) + 8;
   const waterX = cx - waterW / 2;
   const waterTop = inner.back + WATER_DROP * floorScale(inner.back);
   const waterBottom = inner.front + WATER_DROP * floorScale(inner.front);
@@ -328,12 +336,17 @@ function haze(): string {
     [980, FLOOR - 50, 280, 50, 24],
     [1280, FLOOR - 20, 240, 40, 28],
   ];
-  return banks
+  // Le ellissi sono la riserva senza WebGL; con lo shader sta la foschia in tempo reale.
+  const fallback = banks
     .map(
       ([x, y, rx, ry, dur], i) =>
         `<g class="hm-haze p${i % 2}" style="--dur:${dur}s"><ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#fff6e2" opacity="0.2"/></g>`,
     )
     .join("");
+  const live = `<g class="hm-haze-live" transform="translate(-200 ${FLOOR - 230})">${steamSurface(1680, 250, { shape: "haze", seed: 3, speed: 0.8, density: 0.7 })}</g>`;
+  // Un velo leggero su tutta la sala: il vapore c'è sempre, anche a sala spenta.
+  const veil = `<g class="hm-haze-live" transform="translate(-200 ${FLOOR - 560})">${steamSurface(1680, 600, { shape: "haze", seed: 4.2, speed: 0.5, density: 0.4 })}</g>`;
+  return fallback + veil + live;
 }
 
 /** Calore dorato che riempie la sala a stanza completata. */
@@ -405,15 +418,7 @@ function domeMechanism(): string {
         `<polygon class="hm-beam p${i % 3}" points="${x - r * 0.7},${y + r * 0.6} ${x + r * 0.7},${y + r * 0.6} ${x + r * 1.5 + 50},${FLOOR - 62 - 20} ${x - r * 1.5 - 50},${FLOOR - 62 - 20}" fill="url(#hm-beam)"/>`,
     )
     .join("");
-  return (
-    apertures +
-    beamDefs +
-    group("when-on", beams) +
-    group(
-      "when-on sparkles",
-      sparkle(-150, 90, 30) + sparkle(150, 96, 28) + sparkle(-440, 60, 26) + sparkle(440, 70, 26),
-    )
-  );
+  return apertures + beamDefs + group("when-on", beams);
 }
 
 /* --- Le condutture ------------------------------------------------------- */
@@ -480,6 +485,11 @@ function pipesMechanism(): string {
       ),
     )
     .join("");
+  // Vapore che sale dalla vasca; le nuvolette sono la riserva senza WebGL.
+  const plume = group(
+    "when-on hm-plume",
+    `<g transform="translate(${SPOUT - 200} -400)">${steamSurface(400, 340, { seed: 1.5, density: 1 })}</g>`,
+  );
   return (
     `<ellipse cx="${(PX + SPOUT) / 2}" cy="2" rx="170" ry="9" fill="${INK}" opacity="0.28"/>` +
     rect(PX - 34, -14, 68, 14, STONE, 3) +
@@ -489,7 +499,7 @@ function pipesMechanism(): string {
     clog +
     stream +
     group("when-on", puffs) +
-    group("when-on sparkles", sparkle(PX - 60, -200, 30) + sparkle(SPOUT + 120, -150, 28))
+    plume
   );
 }
 
@@ -538,8 +548,7 @@ function inscriptionMechanism(): string {
     `<rect class="hm-tablet" x="${-W + 14}" y="-240" width="${W * 2 - 28}" height="118" rx="6" fill="#6a4a2e" stroke="${INK}" stroke-width="4"/>` +
     `<g class="hm-glyphs" fill="none" transform="translate(0 -10)">${glyphs}</g>` +
     lamp +
-    plinth +
-    `<g class="when-on sparkles">${sparkle(-W - 20, -250, 30)}${sparkle(W + 28, -130, 26)}</g>`
+    plinth
   );
 }
 
@@ -604,11 +613,7 @@ function hotDoor(): string {
     leaf(-1) +
     leaf(1) +
     sill +
-    group("when-on", rays) +
-    group(
-      "when-on sparkles",
-      sparkle(-150, 320, 32) + sparkle(160, 250, 28) + sparkle(-170, 230, 26),
-    )
+    group("when-on", rays)
   );
 }
 

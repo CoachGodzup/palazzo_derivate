@@ -124,6 +124,12 @@
   opacity: 0;
 }
 
+/* Con lo shader del vapore le nuvolette di riserva spariscono. */
+.steam-live .hm-puff,
+.steam-live .hm-haze {
+  display: none;
+}
+
 .layer.is-on .hm-puff {
   animation: hm-rise 3.6s ease-out infinite;
 }

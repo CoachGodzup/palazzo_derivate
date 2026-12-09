@@ -286,6 +286,13 @@ riserva per i browser senza WebGL.
 Animazioni in `rooms/bazaar.css` (bolle, fiamme, gocce, giogo e piatti,
 pestello, ruota).
 
+Il vapore dell'Hammam (pennacchio sulla vasca e foschia sul pavimento) è
+**procedurale in WebGL** (`game/steam.ts`): rumore frattale con domain warping,
+tecnica classica descritta da Inigo Quilez («warping»); il codice GLSL è scritto
+da noi, nessuno shader altrui è stato copiato. Lo shader «Smoke» di
+shader-effects-inc (WebGPU compute, Stable Fluids) è stato valutato e scartato.
+Le nuvolette CSS restano come riserva per i browser senza WebGL.
+
 ### Osservatorio delle Stelle — `assets/observatory/`
 
 Direzione artistica in `docs/design/fonti/osservatorio-2026-12-08-direzione-artistica.md`.
