@@ -24,7 +24,11 @@ _ALLOWED_CHARACTERS = re.compile(r"[A-Za-z0-9+\-*/^(). \t]+\Z")
 # Un esponente lasciato vuoto (x^, x^{}, x^(()) dal segnaposto di MathLive)
 # equivale all'assenza dell'esponente, non a un errore di sintassi.
 _EMPTY_EXPONENT = re.compile(r"\^(?:\s*(?:\{[^{}]*\}|\(\s*[()\s]*\))\s*|\s*(?=\Z))")
-_ALLOWED_NAMES = {"x", "sqrt", "exp", "ln", "sin", "cos"}
+# In italiano il seno si scrive «sen»: stessa funzione di «sin».
+_ALLOWED_NAMES = {"x", "sqrt", "exp", "ln", "sin", "sen", "cos"}
+# MathLive scrive le lettere di «sen» separate («s e n(x)»): nessun nome valido
+# contiene una «s» da sola, quindi la sequenza si ricompone senza ambiguità.
+_SEN_LETTERS = re.compile(r"s\s*e\s*n(?![A-Za-z])")
 _NAME = re.compile(r"[A-Za-z]+")
 _NUMBER = re.compile(r"(?:\d+(?:\.\d*)?|\.\d+)")
 _TRANSFORMATIONS = standard_transformations + (convert_xor, implicit_multiplication)
@@ -38,6 +42,7 @@ _LOCAL_DICT = {
     "exp": sp.exp,
     "ln": sp.log,
     "sin": sp.sin,
+    "sen": sp.sin,
     "cos": sp.cos,
     "Integer": sp.Integer,
     "Float": sp.Float,
@@ -65,7 +70,7 @@ def _unsupported(key: str) -> ExpressionError:
 
 
 def _normalize_source(source: str) -> str:
-    return _EMPTY_EXPONENT.sub("", source)
+    return _SEN_LETTERS.sub("sen", _EMPTY_EXPONENT.sub("", source))
 
 
 def _check_source(source: str) -> None:

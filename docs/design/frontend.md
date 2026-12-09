@@ -14,7 +14,7 @@ Stato: **implementato** in `game/keyboard.ts` (30 novembre 2026). Sostituisce la
 
    |     |     |     |     |     |     |     |
    | --- | --- | --- | --- | --- | --- | --- |
-   | sin | cos | tan | ln  | 7   | 8   | 9   |
+   | sen | cos | tan | ln  | 7   | 8   | 9   |
    | eˣ  | √   | a/b | □ⁿ  | 4   | 5   | 6   |
    | x   | x²  | (   | )   | 1   | 2   | 3   |
    | +   | −   | ·   | ←   | →   | 0   | ⌫   |

@@ -394,7 +394,7 @@
     {
       "id": "trig_h1",
       "expression": "7*sin(x)",
-      "latex": "7 \\sin{\\left(x \\right)}",
+      "latex": "7 \\operatorname{sen}{\\left(x \\right)}",
       "derivative": "7*cos(x)",
       "derivativeLatex": "7 \\cos{\\left(x \\right)}",
       "primaryFamily": "trig",
@@ -409,7 +409,7 @@
       "expression": "-6*cos(x)",
       "latex": "- 6 \\cos{\\left(x \\right)}",
       "derivative": "6*sin(x)",
-      "derivativeLatex": "6 \\sin{\\left(x \\right)}",
+      "derivativeLatex": "6 \\operatorname{sen}{\\left(x \\right)}",
       "primaryFamily": "trig",
       "difficulty": "hard",
       "basePoints": 220,
@@ -420,7 +420,7 @@
     {
       "id": "trig_e1",
       "expression": "sin(x)",
-      "latex": "\\sin{\\left(x \\right)}",
+      "latex": "\\operatorname{sen}{\\left(x \\right)}",
       "derivative": "cos(x)",
       "derivativeLatex": "\\cos{\\left(x \\right)}",
       "primaryFamily": "trig",
@@ -435,7 +435,7 @@
       "expression": "cos(x)",
       "latex": "\\cos{\\left(x \\right)}",
       "derivative": "-sin(x)",
-      "derivativeLatex": "- \\sin{\\left(x \\right)}",
+      "derivativeLatex": "- \\operatorname{sen}{\\left(x \\right)}",
       "primaryFamily": "trig",
       "difficulty": "easy",
       "basePoints": 100,
@@ -446,7 +446,7 @@
     {
       "id": "trig_e3",
       "expression": "-sin(x)",
-      "latex": "- \\sin{\\left(x \\right)}",
+      "latex": "- \\operatorname{sen}{\\left(x \\right)}",
       "derivative": "-cos(x)",
       "derivativeLatex": "- \\cos{\\left(x \\right)}",
       "primaryFamily": "trig",
@@ -459,7 +459,7 @@
     {
       "id": "trig_m1",
       "expression": "3*sin(x)",
-      "latex": "3 \\sin{\\left(x \\right)}",
+      "latex": "3 \\operatorname{sen}{\\left(x \\right)}",
       "derivative": "3*cos(x)",
       "derivativeLatex": "3 \\cos{\\left(x \\right)}",
       "primaryFamily": "trig",
@@ -474,7 +474,7 @@
       "expression": "-2*cos(x)",
       "latex": "- 2 \\cos{\\left(x \\right)}",
       "derivative": "2*sin(x)",
-      "derivativeLatex": "2 \\sin{\\left(x \\right)}",
+      "derivativeLatex": "2 \\operatorname{sen}{\\left(x \\right)}",
       "primaryFamily": "trig",
       "difficulty": "medium",
       "basePoints": 150,
@@ -487,7 +487,7 @@
       "expression": "5*cos(x)",
       "latex": "5 \\cos{\\left(x \\right)}",
       "derivative": "-5*sin(x)",
-      "derivativeLatex": "- 5 \\sin{\\left(x \\right)}",
+      "derivativeLatex": "- 5 \\operatorname{sen}{\\left(x \\right)}",
       "primaryFamily": "trig",
       "difficulty": "medium",
       "basePoints": 150,
@@ -628,9 +628,9 @@
     {
       "id": "product_e2",
       "expression": "x*sin(x)",
-      "latex": "x \\sin{\\left(x \\right)}",
+      "latex": "x \\operatorname{sen}{\\left(x \\right)}",
       "derivative": "x*cos(x) + sin(x)",
-      "derivativeLatex": "\\sin{\\left(x \\right)} + x \\cos{\\left(x \\right)}",
+      "derivativeLatex": "\\operatorname{sen}{\\left(x \\right)} + x \\cos{\\left(x \\right)}",
       "primaryFamily": "product",
       "difficulty": "easy",
       "basePoints": 100,
@@ -640,11 +640,11 @@
         "product": {
           "label": "f'\\cdot g",
           "ascii": "sin(x)",
-          "latex": "\\sin{\\left(x \\right)}",
-          "prefill": "\\sin{\\left(x \\right)}+\\placeholder{}"
+          "latex": "\\operatorname{sen}{\\left(x \\right)}",
+          "prefill": "\\operatorname{sen}{\\left(x \\right)}+\\placeholder{}"
         },
         "trig": {
-          "label": "\\left(\\sin{\\left(x \\right)}\\right)'",
+          "label": "\\left(\\operatorname{sen}{\\left(x \\right)}\\right)'",
           "ascii": "cos(x)",
           "latex": "\\cos{\\left(x \\right)}",
           "prefill": null
@@ -680,9 +680,9 @@
     {
       "id": "product_m1",
       "expression": "x^2*sin(x)",
-      "latex": "x^{2} \\sin{\\left(x \\right)}",
+      "latex": "x^{2} \\operatorname{sen}{\\left(x \\right)}",
       "derivative": "x^2*cos(x) + 2*x*sin(x)",
-      "derivativeLatex": "2 x \\sin{\\left(x \\right)} + x^{2} \\cos{\\left(x \\right)}",
+      "derivativeLatex": "2 x \\operatorname{sen}{\\left(x \\right)} + x^{2} \\cos{\\left(x \\right)}",
       "primaryFamily": "product",
       "difficulty": "medium",
       "basePoints": 150,
@@ -692,11 +692,11 @@
         "product": {
           "label": "f'\\cdot g",
           "ascii": "2*x*sin(x)",
-          "latex": "2 x \\sin{\\left(x \\right)}",
-          "prefill": "2 x \\sin{\\left(x \\right)}+\\placeholder{}"
+          "latex": "2 x \\operatorname{sen}{\\left(x \\right)}",
+          "prefill": "2 x \\operatorname{sen}{\\left(x \\right)}+\\placeholder{}"
         },
         "trig": {
-          "label": "\\left(\\sin{\\left(x \\right)}\\right)'",
+          "label": "\\left(\\operatorname{sen}{\\left(x \\right)}\\right)'",
           "ascii": "cos(x)",
           "latex": "\\cos{\\left(x \\right)}",
           "prefill": null
@@ -734,7 +734,7 @@
       "expression": "x*cos(x)",
       "latex": "x \\cos{\\left(x \\right)}",
       "derivative": "-x*sin(x) + cos(x)",
-      "derivativeLatex": "\\cos{\\left(x \\right)} - x \\sin{\\left(x \\right)}",
+      "derivativeLatex": "\\cos{\\left(x \\right)} - x \\operatorname{sen}{\\left(x \\right)}",
       "primaryFamily": "product",
       "difficulty": "medium",
       "basePoints": 150,
@@ -750,7 +750,7 @@
         "trig": {
           "label": "\\left(\\cos{\\left(x \\right)}\\right)'",
           "ascii": "-sin(x)",
-          "latex": "- \\sin{\\left(x \\right)}",
+          "latex": "- \\operatorname{sen}{\\left(x \\right)}",
           "prefill": null
         }
       }
@@ -758,9 +758,9 @@
     {
       "id": "product_h1",
       "expression": "sin(x)*cos(x)",
-      "latex": "\\sin{\\left(x \\right)} \\cos{\\left(x \\right)}",
+      "latex": "\\operatorname{sen}{\\left(x \\right)} \\cos{\\left(x \\right)}",
       "derivative": "-sin(x)^2 + cos(x)^2",
-      "derivativeLatex": "\\cos^{2}{\\left(x \\right)} - \\sin^{2}{\\left(x \\right)}",
+      "derivativeLatex": "\\cos^{2}{\\left(x \\right)} - \\operatorname{sen}^{2}{\\left(x \\right)}",
       "primaryFamily": "product",
       "difficulty": "hard",
       "basePoints": 220,
@@ -774,7 +774,7 @@
           "prefill": "\\cos^{2}{\\left(x \\right)}+\\placeholder{}"
         },
         "trig": {
-          "label": "\\left(\\sin{\\left(x \\right)}\\right)'",
+          "label": "\\left(\\operatorname{sen}{\\left(x \\right)}\\right)'",
           "ascii": "cos(x)",
           "latex": "\\cos{\\left(x \\right)}",
           "prefill": null
@@ -784,9 +784,9 @@
     {
       "id": "product_h2",
       "expression": "exp(x)*sin(x)",
-      "latex": "e^{x} \\sin{\\left(x \\right)}",
+      "latex": "e^{x} \\operatorname{sen}{\\left(x \\right)}",
       "derivative": "exp(x)*sin(x) + exp(x)*cos(x)",
-      "derivativeLatex": "e^{x} \\sin{\\left(x \\right)} + e^{x} \\cos{\\left(x \\right)}",
+      "derivativeLatex": "e^{x} \\operatorname{sen}{\\left(x \\right)} + e^{x} \\cos{\\left(x \\right)}",
       "primaryFamily": "product",
       "difficulty": "hard",
       "basePoints": 220,
@@ -796,11 +796,11 @@
         "product": {
           "label": "f'\\cdot g",
           "ascii": "exp(x)*sin(x)",
-          "latex": "e^{x} \\sin{\\left(x \\right)}",
-          "prefill": "e^{x} \\sin{\\left(x \\right)}+\\placeholder{}"
+          "latex": "e^{x} \\operatorname{sen}{\\left(x \\right)}",
+          "prefill": "e^{x} \\operatorname{sen}{\\left(x \\right)}+\\placeholder{}"
         },
         "trig": {
-          "label": "\\left(\\sin{\\left(x \\right)}\\right)'",
+          "label": "\\left(\\operatorname{sen}{\\left(x \\right)}\\right)'",
           "ascii": "cos(x)",
           "latex": "\\cos{\\left(x \\right)}",
           "prefill": null
@@ -818,7 +818,7 @@
       "expression": "exp(x)*cos(x)",
       "latex": "e^{x} \\cos{\\left(x \\right)}",
       "derivative": "-exp(x)*sin(x) + exp(x)*cos(x)",
-      "derivativeLatex": "e^{x} \\cos{\\left(x \\right)} - e^{x} \\sin{\\left(x \\right)}",
+      "derivativeLatex": "e^{x} \\cos{\\left(x \\right)} - e^{x} \\operatorname{sen}{\\left(x \\right)}",
       "primaryFamily": "product",
       "difficulty": "hard",
       "basePoints": 220,
@@ -834,7 +834,7 @@
         "trig": {
           "label": "\\left(\\cos{\\left(x \\right)}\\right)'",
           "ascii": "-sin(x)",
-          "latex": "- \\sin{\\left(x \\right)}",
+          "latex": "- \\operatorname{sen}{\\left(x \\right)}",
           "prefill": null
         },
         "logexp": {
@@ -908,9 +908,9 @@
     {
       "id": "quotient_m1",
       "expression": "sin(x)/x",
-      "latex": "\\frac{\\sin{\\left(x \\right)}}{x}",
+      "latex": "\\frac{\\operatorname{sen}{\\left(x \\right)}}{x}",
       "derivative": "cos(x)/x - sin(x)/x^2",
-      "derivativeLatex": "\\frac{x \\cos{\\left(x \\right)} - \\sin{\\left(x \\right)}}{x^{2}}",
+      "derivativeLatex": "\\frac{x \\cos{\\left(x \\right)} - \\operatorname{sen}{\\left(x \\right)}}{x^{2}}",
       "primaryFamily": "quotient",
       "difficulty": "medium",
       "basePoints": 150,
@@ -924,7 +924,7 @@
           "prefill": "\\frac{x \\cos{\\left(x \\right)}-\\placeholder{}}{x^{2}}"
         },
         "trig": {
-          "label": "\\left(\\sin{\\left(x \\right)}\\right)'",
+          "label": "\\left(\\operatorname{sen}{\\left(x \\right)}\\right)'",
           "ascii": "cos(x)",
           "latex": "\\cos{\\left(x \\right)}",
           "prefill": null
@@ -988,7 +988,7 @@
       "expression": "cos(x)/x",
       "latex": "\\frac{\\cos{\\left(x \\right)}}{x}",
       "derivative": "-sin(x)/x - cos(x)/x^2",
-      "derivativeLatex": "\\frac{- x \\sin{\\left(x \\right)} - \\cos{\\left(x \\right)}}{x^{2}}",
+      "derivativeLatex": "\\frac{- x \\operatorname{sen}{\\left(x \\right)} - \\cos{\\left(x \\right)}}{x^{2}}",
       "primaryFamily": "quotient",
       "difficulty": "hard",
       "basePoints": 220,
@@ -998,13 +998,13 @@
         "quotient": {
           "label": "f'\\cdot g \\text{ (numeratore)}",
           "ascii": "-x*sin(x)",
-          "latex": "- x \\sin{\\left(x \\right)}",
-          "prefill": "\\frac{- x \\sin{\\left(x \\right)}-\\placeholder{}}{x^{2}}"
+          "latex": "- x \\operatorname{sen}{\\left(x \\right)}",
+          "prefill": "\\frac{- x \\operatorname{sen}{\\left(x \\right)}-\\placeholder{}}{x^{2}}"
         },
         "trig": {
           "label": "\\left(\\cos{\\left(x \\right)}\\right)'",
           "ascii": "-sin(x)",
-          "latex": "- \\sin{\\left(x \\right)}",
+          "latex": "- \\operatorname{sen}{\\left(x \\right)}",
           "prefill": null
         }
       }
@@ -1058,7 +1058,7 @@
     {
       "id": "chain_b1",
       "expression": "sin(3*x)",
-      "latex": "\\sin{\\left(3 x \\right)}",
+      "latex": "\\operatorname{sen}{\\left(3 x \\right)}",
       "derivative": "3*cos(3*x)",
       "derivativeLatex": "3 \\cos{\\left(3 x \\right)}",
       "primaryFamily": "chain",
@@ -1106,7 +1106,7 @@
       "expression": "cos(4*x)",
       "latex": "\\cos{\\left(4 x \\right)}",
       "derivative": "-4*sin(4*x)",
-      "derivativeLatex": "- 4 \\sin{\\left(4 x \\right)}",
+      "derivativeLatex": "- 4 \\operatorname{sen}{\\left(4 x \\right)}",
       "primaryFamily": "chain",
       "difficulty": "hard",
       "basePoints": 220,

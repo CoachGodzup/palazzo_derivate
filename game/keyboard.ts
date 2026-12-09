@@ -56,7 +56,7 @@ const RIGHT = action("→", "Sposta a destra", "moveToNextChar");
  */
 export const PAD_ROWS: readonly (readonly PadKey[])[] = [
   [
-    key("sin", "Seno", "function", "\\sin(#?)"),
+    key("sen", "Seno", "function", "\\operatorname{sen}(#?)"),
     key("cos", "Coseno", "function", "\\cos(#?)"),
     key("tan", "Tangente", "function", "\\tan(#?)"),
     key("ln", "Logaritmo naturale", "function", "\\ln(#?)"),
@@ -123,6 +123,22 @@ function keyButton(padKey: PadKey, field: MathfieldElement): HTMLButtonElement {
   return button;
 }
 
+/**
+ * In italiano il seno si scrive «sen»: digitando «sen» il campo lo trasforma in
+ * un operatore, come MathLive fa già con «sin». Il motore accetta entrambi.
+ */
+export function enableItalianSine(field: MathfieldElement): void {
+  const apply = (): void => {
+    field.inlineShortcuts = { ...field.inlineShortcuts, sen: "\\operatorname{sen}" };
+  };
+  // Prima del montaggio nel DOM MathLive non permette di leggere le scorciatoie.
+  try {
+    apply();
+  } catch {
+    field.addEventListener("mount", apply, { once: true });
+  }
+}
+
 /** Collega tastierino, acceleratori e selettore di modalità al campo risposta. */
 export function mountKeyboard(options: {
   field: MathfieldElement;
@@ -133,6 +149,7 @@ export function mountKeyboard(options: {
   const { field, pad, accelerators, switches } = options;
   // La tastiera virtuale di MathLive non si apre mai: la sostituisce il tastierino.
   field.mathVirtualKeyboardPolicy = "manual";
+  enableItalianSine(field);
 
   pad.replaceChildren(...PAD_ROWS.flat().map((padKey) => keyButton(padKey, field)));
   accelerators.prepend(...ACCELERATORS.map((padKey) => keyButton(padKey, field)));

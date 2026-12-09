@@ -12,7 +12,7 @@ describe("tastiera del gioco", () => {
     const inserts = PAD_ROWS.flat().map((key) => key.insert ?? key.command);
     expect(inserts).toEqual(
       expect.arrayContaining([
-        "\\sin(#?)",
+        "\\operatorname{sen}(#?)",
         "\\cos(#?)",
         "\\tan(#?)",
         "\\ln(#?)",

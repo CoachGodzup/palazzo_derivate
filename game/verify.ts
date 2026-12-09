@@ -33,6 +33,8 @@ class ExpressionError extends Error {
 const FUNCTIONS: Record<string, (value: number) => number> = {
   sqrt: Math.sqrt,
   sin: Math.sin,
+  // In italiano il seno si scrive «sen»: stessa funzione.
+  sen: Math.sin,
   cos: Math.cos,
   tan: Math.tan,
   ln: Math.log,
@@ -338,7 +340,7 @@ export function verifyDerivative(input: string, expectedDerivative: string): Ver
         message:
           error.kind === "syntax"
             ? "La sintassi non è completa: controlla parentesi, operatori e potenze."
-            : "Usa soltanto x, numeri e le funzioni sqrt, sin, cos, tan, ln, log ed exp.",
+            : "Usa soltanto x, numeri e le funzioni sqrt, sen (o sin), cos, tan, ln, log ed exp.",
       };
     }
     return { status: "syntax_error", message: "La risposta non è un'espressione supportata." };

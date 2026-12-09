@@ -20,7 +20,7 @@ Per questo la verifica usa SymPy e solo SymPy.
 
 `server/app/symbolic.py` interpreta l'ASCII Math con un parser a whitelist:
 
-- caratteri ammessi, nomi ammessi (`x`, `sqrt`, `exp`, `ln`, `sin`, `cos`) e
+- caratteri ammessi, nomi ammessi (`x`, `sqrt`, `exp`, `ln`, `sin`, `sen`, `cos`; in italiano il seno si scrive `sen`, sinonimo di `sin`: MathLive lo manda come `s e n(x)` e il parser ricompone le lettere) e
   nessun namespace globale ereditato;
 - limiti su lunghezza, nodi, parentesi, cifre, valore assoluto, esponenti e
   numero di funzioni;

@@ -156,3 +156,16 @@ resta nella somma finale come traccia di cosa non si sapeva.
 ## Aperto
 
 Tutto ciò che la specifica elenca al paragrafo 14, più: recap della catena completa nei risultati, verifica SymPy via backend, input di due giocatori con una sola tastiera, attacchi a frammenti, calibrazione dei parametri CPU sui test con studenti. `tan` resta fuori dalla whitelist finché il programma della classe non lo richiede.
+
+## Seno: «sen» (10 dicembre 2026)
+
+In italiano il seno si scrive **sen**. Per il motore `sen` e `sin` sono la stessa
+funzione: `game/verify.ts` (client) e `server/app/symbolic.py` (whitelist) li
+accettano entrambi. MathLive manda `sen(x)` come `s e n(x)`: il client toglie gli
+spazi, il server ricompone le lettere (nessun nome ammesso contiene una `s`
+sola). Il tasto del tastierino è «sen», digitando `sen` il campo lo trasforma in
+operatore (`enableItalianSine` in `game/keyboard.ts`), e il LaTeX generato da
+`scripts/fighter_content.py` scrive `\operatorname{sen}` (solo nel testo
+mostrato, mai nelle formule da verificare). Test: `tests/campaign.test.ts`,
+`server/tests/test_sen.py`. Restano da allineare i LaTeX della campagna del
+Palazzo (`content/campaign.json`), che mostrano ancora `\sin`.

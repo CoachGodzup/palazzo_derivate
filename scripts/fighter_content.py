@@ -237,8 +237,13 @@ SPECS: list[Spec] = [
 ]
 
 
+def italian(text: str) -> str:
+    """In italiano il seno si scrive «sen»: solo nel LaTeX mostrato, mai nelle formule da verificare."""
+    return text.replace(r"\sin", r"\operatorname{sen}")
+
+
 def latex(expression: sp.Expr) -> str:
-    return sp.latex(expression, ln_notation=True)
+    return italian(sp.latex(expression, ln_notation=True))
 
 
 def authored(source: str) -> sp.Expr:
@@ -259,7 +264,7 @@ def authored(source: str) -> sp.Expr:
 
 
 def shown(source: str) -> str:
-    text = sp.latex(authored(source), ln_notation=True, order="none")
+    text = italian(sp.latex(authored(source), ln_notation=True, order="none"))
     # Senza valutazione SymPy scrive 1/x come «1 · 1/x».
     return text.removeprefix("1 ") if text.startswith(r"1 \frac") else text
 

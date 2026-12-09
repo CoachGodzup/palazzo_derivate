@@ -180,6 +180,16 @@ describe("verifica di prova", () => {
     expect(verifyDerivative("2xy", "2*x").status).toBe("unsupported_expression");
   });
 
+  it("in italiano il seno è «sen»: stessa funzione di «sin»", () => {
+    expect(verifyDerivative("sen(x)", "sin(x)").status).toBe("correct");
+    expect(verifyDerivative("3sen(x)", "3*sin(x)").status).toBe("correct");
+    // MathLive separa le lettere: «s e n(x)».
+    expect(verifyDerivative("3s e n(x)", "3*sin(x)").status).toBe("correct");
+    expect(verifyDerivative("-2 sen x", "-2*sin(x)").status).toBe("correct");
+    expect(verifyDerivative("sen(x)", "cos(x)").status).toBe("incorrect");
+    expect(equivalentExpressions("cos(x)^2-sin(x)^2", "cos^2x-sen^(2)(x)")).toBe(true);
+  });
+
   it("legge la potenza scritta sul nome della funzione, come cos^2(x)", () => {
     expect(equivalentExpressions("1/cos(x)^2", "(1)/(cos ^2(x))")).toBe(true);
     expect(equivalentExpressions("1/cos(x)^2", "1+tan^2(x)")).toBe(true);
