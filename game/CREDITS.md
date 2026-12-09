@@ -1,7 +1,7 @@
 # Il gioco — Crediti e licenze degli asset
 
 Tutti i file in `game/assets/` sono elencati qui. Sono ammessi solo asset con
-licenza CC0 o OFL verificata, più i brani musicali pubblicati dal progetto stesso su Pixabay (sezione Musica) e le opere di pubblico dominio in Italia e negli Stati Uniti, con fonte verificata (sezione Prologo).
+licenza CC0 o OFL verificata, più i brani musicali pubblicati dal progetto stesso su Pixabay (sezione Musica), le opere di pubblico dominio in Italia e negli Stati Uniti, con fonte verificata (sezione Prologo), e l'arancio dello stemma di Vespolate (sezione Illustrazione della corte), **CC BY 4.0**, usato su indicazione dell'autore.
 
 ## Interfaccia — `assets/ui/`
 
@@ -111,14 +111,25 @@ vecchio `portal.png`, che sostituiscono in tutte le sale.
 ## Illustrazione della corte
 
 La scena della corte e le icone dei suoi meccanismi sono disegnate per questo
-progetto in `scene.ts`; l'unico asset esterno è il cielo comune
-(`rooms/sky.ts`, ora `alba`). La corte è il Patio de los Naranjos davanti alla
-Mezquita di Cordova: archi a ferro di cavallo con conci alternati rossi e
-bianchi e archi in ombra uno dentro l'altro, merli a gradini, tetti a capanna
-della sala di preghiera, minareto con le tre sfere d'oro, portale con alfiz e
-archetti ciechi, aranci lungo le acequie, cipressi, la meridiana in una vasca
-di marmo e un fusto di colonna romana di riuso. Le icone della torre sono gli
-sprite elencati sopra.
+progetto in `scene.ts`; gli unici asset esterni sono il cielo comune
+(`rooms/sky.ts`, ora `alba`) e l'arancio dello stemma di Vespolate. La corte è
+il Patio de los Naranjos davanti alla Mezquita di Cordova: archi a ferro di
+cavallo con conci alternati rossi e bianchi e archi in ombra uno dentro
+l'altro, merli a gradini, tetti a capanna della sala di preghiera, minareto con
+le tre sfere d'oro, portale con alfiz e archetti ciechi, aranci lungo le
+acequie, la meridiana in una vasca di marmo e un fusto di colonna
+romana di riuso. Le icone della torre sono gli sprite elencati sopra.
+
+### Arancio dello stemma di Vespolate — `assets/meridiane/`
+
+`arancio-vespolate.svg` è l'albero dello stemma del comune di Vespolate,
+disegnato da **Matteo Garza** (CoachGodzup), pubblicato su Wikimedia Commons
+(https://commons.wikimedia.org/wiki/File:Vespolate-Stemma.svg) con licenza
+**CC BY 4.0** (https://creativecommons.org/licenses/by/4.0/). Il file è
+ritagliato sopra le radici, ricolorato con la palette della corte, con i
+contorni ispessiti e le arance ingrandite di 1,7 volte; niente altro è
+cambiato. Attribuzione richiesta dalla
+licenza: «Albero dello stemma di Vespolate di Matteo Garza, CC BY 4.0».
 
 ## Le sale del palazzo
 
