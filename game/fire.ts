@@ -43,6 +43,9 @@ uniform float uEdge;      // morbidezza del bordo
 uniform float uOutline;   // spessore del contorno d'inchiostro
 uniform float uEnergy;
 uniform float uFps;       // fotogrammi al secondo della fiamma: bassi = anime
+uniform float uAmount;    // grandezza e opacità della fiamma (0 spenta, 1 piena)
+uniform float uTop;       // altezza della punta: sotto 1 la fiamma si accorcia
+uniform float uFade;      // 1 accesa, 0 spenta: raffredda e si assottiglia
 uniform vec3 uPrimary;    // colore caldo, all'interno
 uniform vec3 uSecondary;  // colore freddo, all'esterno
 uniform vec3 uInk;
@@ -101,18 +104,24 @@ void main() {
   // Profilo a goccia: base tonda, corpo quasi diritto, punta affilata.
   float taper = pow(clamp(1.0 - h, 0.0, 1.0), 0.35);
   float tip = 1.0 - smoothstep(0.78, 1.0, h);
-  float profile = uWidth * smoothstep(0.0, 0.10, h) * (0.55 * taper + 0.45 * tip);
+  float profile = uWidth * uAmount * smoothstep(0.0, 0.10, h) * (0.55 * taper + 0.45 * tip);
   float s = 1.0 - abs(x) / max(profile, 0.0005);
   float f = s - (n2 - 0.5) * (0.6 + 0.7 * h) * uTurb - h * 0.2
           - (1.0 - smoothstep(0.0, 0.08, h)) * 0.12;
-  f *= 1.0 - smoothstep(0.86, 1.0, h);
+  f *= 1.0 - smoothstep(0.86 * uTop, uTop, h);
+  f -= (1.0 - uTop) * 1.15 * n2;
+
+  float dying = 1.0 - clamp(uFade, 0.0, 1.0);
+  f -= dying * (0.25 + 0.55 * n2) * (0.6 + 0.8 * h);
 
   float a_in = smoothstep(0.0, uEdge, f);
   float a_out = smoothstep(0.0, uEdge, f + uOutline);
-  float heat = smoothstep(0.05, 0.90, f) * (1.0 - h * 0.55);
+  float heat = smoothstep(0.05, 0.90, f) * (1.0 - h * 0.55) * (1.0 - 0.6 * dying);
 
   vec3 col = mix(uInk, heat_ramp(heat) * uEnergy, a_in);
-  float alpha = clamp(a_out, 0.0, 1.0);
+  // Il bordo superiore del canvas non deve disegnare una linea d'inchiostro.
+  float top_fade = 1.0 - smoothstep(0.94, 1.0, h);
+  float alpha = clamp(a_out * min(uAmount * 3.0, 1.0) * uFade * top_fade, 0.0, 1.0);
   gl_FragColor = vec4(col * alpha, alpha);
 }
 `;
@@ -130,6 +139,9 @@ interface Renderer {
   uOutline: WebGLUniformLocation | null;
   uEnergy: WebGLUniformLocation | null;
   uFps: WebGLUniformLocation | null;
+  uAmount: WebGLUniformLocation | null;
+  uTop: WebGLUniformLocation | null;
+  uFade: WebGLUniformLocation | null;
   uPrimary: WebGLUniformLocation | null;
   uSecondary: WebGLUniformLocation | null;
   uInk: WebGLUniformLocation | null;
@@ -143,6 +155,8 @@ function createRenderer(): Renderer | null {
     alpha: true,
     premultipliedAlpha: true,
     antialias: false,
+    // Il buffer resta leggibile finché lo copiamo sul canvas visibile.
+    preserveDrawingBuffer: true,
   });
   if (!gl) return null;
   const compile = (type: number, source: string): WebGLShader | null => {
@@ -181,6 +195,9 @@ function createRenderer(): Renderer | null {
     uOutline: at("uOutline"),
     uEnergy: at("uEnergy"),
     uFps: at("uFps"),
+    uAmount: at("uAmount"),
+    uTop: at("uTop"),
+    uFade: at("uFade"),
     uPrimary: at("uPrimary"),
     uSecondary: at("uSecondary"),
     uInk: at("uInk"),
@@ -222,6 +239,9 @@ function paint(r: Renderer, target: HTMLCanvasElement, time: number): void {
   gl.uniform1f(r.uOutline, Number(target.dataset.outline));
   gl.uniform1f(r.uEnergy, Number(target.dataset.energy));
   gl.uniform1f(r.uFps, Number(target.dataset.fps));
+  gl.uniform1f(r.uAmount, Number(target.dataset.amount));
+  gl.uniform1f(r.uTop, Number(target.dataset.top));
+  gl.uniform1f(r.uFade, Number(target.dataset.fade));
   gl.uniform3f(r.uPrimary, ...primary);
   gl.uniform3f(r.uSecondary, ...secondary);
   gl.uniform3f(r.uInk, ...INK);
@@ -256,6 +276,12 @@ export interface FlameOptions {
   energy?: number;
   /** Fotogrammi al secondo della fiamma (predefinito 12, come l'animazione 2D). */
   fps?: number;
+  /** Grandezza e opacità della fiamma: 0 spenta, 1 piena (predefinito 1). */
+  amount?: number;
+  /** Altezza della punta: sotto 1 la fiamma si accorcia (predefinito 1). */
+  top?: number;
+  /** 1 accesa, 0 spenta: raffredda e si assottiglia (predefinito 1). */
+  fade?: number;
   /** Pixel per unità di scena (predefinito `RES`). */
   res?: number;
 }
@@ -278,6 +304,9 @@ export function fireSurface(width: number, height: number, options: FlameOptions
     outline = 0.035,
     energy = 1.0,
     fps = 12,
+    amount = 1.0,
+    top = 1.0,
+    fade = 1.0,
     res = RES,
   } = options;
   const seed = fixedSeed ?? (seedCounter++ * 0.43) % 5;
@@ -288,9 +317,50 @@ export function fireSurface(width: number, height: number, options: FlameOptions
     `<canvas xmlns="http://www.w3.org/1999/xhtml" class="${CLASS}" width="${pw}" height="${ph}" ` +
     `data-w="${width}" data-h="${height}" data-seed="${seed.toFixed(2)}" data-speed="${speed}" ` +
     `data-width="${profile}" data-turb="${turbulence}" data-edge="${edge}" data-outline="${outline}" ` +
-    `data-energy="${energy}" data-fps="${fps}" data-primary="${primary}" data-secondary="${secondary}" ` +
+    `data-energy="${energy}" data-fps="${fps}" data-amount="${amount}" data-top="${top}" data-fade="${fade}" ` +
+    `data-primary="${primary}" data-secondary="${secondary}" ` +
     `style="display:block;width:100%;height:100%;pointer-events:none"></canvas></foreignObject>`
   );
+}
+
+const DATA_KEYS: Record<string, string> = {
+  seed: "seed",
+  speed: "speed",
+  width: "width",
+  turbulence: "turb",
+  edge: "edge",
+  outline: "outline",
+  energy: "energy",
+  fps: "fps",
+  amount: "amount",
+  top: "top",
+  fade: "fade",
+  primary: "primary",
+  secondary: "secondary",
+};
+
+/**
+ * Cambia i parametri delle fiamme già disegnate, anche mentre bruciano: lo
+ * shader li rilegge a ogni fotogramma. `root` limita la scelta (un elemento o un
+ * selettore, ad es. `.bz-flame`); senza, vale per tutte le fiamme.
+ */
+export function setFlame(
+  params: Partial<FlameOptions>,
+  root: ParentNode | string = document,
+): void {
+  const scope = typeof root === "string" ? document.querySelector(root) : root;
+  if (!scope) return;
+  for (const canvas of Array.from(scope.querySelectorAll<HTMLCanvasElement>(`.${CLASS}`))) {
+    for (const [key, value] of Object.entries(params)) {
+      const name = DATA_KEYS[key];
+      if (name && value !== undefined) canvas.dataset[name] = String(value);
+    }
+  }
+}
+
+if (typeof window !== "undefined") {
+  // Per provare i valori dalla console: `fire.set({ energy: 1.4, turbulence: 1 }, ".bz-flame")`.
+  (window as unknown as { fire: { set: typeof setFlame } }).fire = { set: setFlame };
 }
 
 let started = false;

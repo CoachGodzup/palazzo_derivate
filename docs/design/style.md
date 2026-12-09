@@ -308,6 +308,6 @@ Il cielo è il modulo comune `game/rooms/sky.ts` (`sky(hour)`), così le ore res
 
 Le fiamme del braciere e del mortaio del bazar sono **procedurali in WebGL**
 (`game/fire.ts`): un adattamento dello shader «HYPER VFX Fire» di GonchoMaster
-Industries (MIT, crediti in `game/CREDITS.md`), con il tempo campionato a 12
+Industries (MIT, crediti in `game/CREDITS.md`), con il tempo a 30
 fotogrammi al secondo, fasce di colore piatte e contorno d'inchiostro `#3a2418`
 come il resto della sala. Se WebGL non c'è, restano le immagini di riserva.

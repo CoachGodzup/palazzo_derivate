@@ -271,7 +271,7 @@ Fire» di GonchoMaster Industries
 https://godotshaders.com/shader/hyper-vfx-fire-procedural-flame-with-soft-burn-out/),
 licenza **MIT**, © 2026 GonchoMaster Industries.
 Il testo della licenza è in `assets/bazaar/LICENSE-HYPER-FIRE.txt`. Il contorno
-`#3a2418`, le fasce di colore piatte e i 12 fotogrammi al secondo sono
+`#3a2418`, le fasce di colore piatte e i 30 fotogrammi al secondo sono
 adattamenti allo stile della sala. I PNG `fire_*` e `flame_*` restano come
 riserva per i browser senza WebGL.
 

@@ -56,7 +56,7 @@ import column from "../assets/tower/arch/column.png";
 import dado from "../assets/tower/arch/dado.png";
 import doorLeft from "../assets/portale/door-left.svg";
 import doorRight from "../assets/portale/door-right.svg";
-import portal from "../assets/portale/portal.svg";
+import mihrab from "../assets/bazaar/mihrab.svg";
 import gearBrass from "../assets/tower/kenney/gear_brass.svg";
 import star from "../assets/tower/kenney/star.svg";
 
@@ -77,6 +77,19 @@ const sparkle = (x: number, y: number, size = 40): string =>
 const fireTongue = (x: number, base: number, h: number, options: FlameOptions): string => {
   const w = h * 0.7;
   return `<g transform="translate(${x - w / 2} ${base - h})">${fireSurface(w, h, options)}</g>`;
+};
+
+/** Parametri comuni delle fiamme del bazar: fuoco pieno, calmo e continuo. */
+const FLAME: Omit<FlameOptions, "primary" | "secondary" | "seed"> = {
+  energy: 1,
+  speed: 1,
+  width: 0.42,
+  turbulence: 0.7,
+  edge: 0.06,
+  amount: 1,
+  top: 1,
+  fade: 1,
+  fps: 30,
 };
 
 /** Fascia orizzontale ottenuta ripetendo un'immagine. */
@@ -209,14 +222,29 @@ function background(): string {
   ];
   const gap = [520, 760];
   const sails = [sailRed, sailSaffron, sailTeal];
+  // Le cuciture delle tende cadono sulle colonne: da ogni lato del varco, ogni
+  // tenda va da una cucitura alla successiva (oltre l'ultima colonna, 259).
+  const seams = (from: number, joints: number[], dir: 1 | -1): number[] => {
+    const list = [from, ...joints];
+    while (list.length < 8) list.push((list[list.length - 1] ?? from) + dir * 259);
+    return list;
+  };
+  const leftSeams = seams(gap[0], [221, -55], -1);
+  const rightSeams = seams(gap[1], [1058, 1324, 1575], 1);
   const awnings: string[] = [];
-  for (let i = 0; i < 6; i += 1) {
-    const l = sails[i % 3] ?? sailRed;
-    const r = sails[(i + 1) % 3] ?? sailRed;
-    awnings.push(image(l, gap[0] - 259 * (i + 1) + 6, -22, 259, 209));
-    awnings.push(image(r, gap[1] + 259 * i - 6, -22, 259, 209));
-  }
-  const columns = [-176, 114, 1166, 1456]
+  const hang = (seam: number[], first: number): void => {
+    for (let i = 0; i + 1 < seam.length; i += 1) {
+      const a = seam[i] ?? 0;
+      const b = seam[i + 1] ?? 0;
+      const sail = sails[(first + i) % 3] ?? sailRed;
+      awnings.push(image(sail, Math.min(a, b) - 6, -22, Math.abs(b - a) + 12, 209));
+    }
+  };
+  hang(leftSeams, 0);
+  hang(rightSeams, 1);
+  // Ogni colonna (112 di larghezza) è centrata sul giunto fra due scaffali.
+  const columns = [-55, 221, 1058, 1324, 1575]
+    .map((joint) => joint - 56)
     .map((x) => image(column, x, FLOOR - 372, 56 * 2, 374))
     .join("");
   return [
@@ -267,9 +295,10 @@ function background(): string {
     // Soffitto della tenda e spiraglio di luce piena fra due tende.
     `<rect x="-1300" y="-2000" width="3900" height="2000" fill="#4a2c1c"/>`,
     `<rect x="${gap[0] + 14}" y="-2000" width="${gap[1] - gap[0] - 28}" height="2018" fill="#fff6c2"/>`,
+    columns,
+    // Le tende coprono le cime delle colonne.
     awnings.join(""),
     `<rect x="-1300" y="-14" width="3900" height="14" fill="#7a4a2c" stroke="${INK}" stroke-width="4"/>`,
-    columns,
     // Raggio di luce: appena accennato, a stanza completata si scalda.
     group(
       "when-off",
@@ -399,30 +428,34 @@ function alembicArt(): string {
     `<circle cx="-30" cy="20" r="9" fill="#5b4a42" stroke="${INK}" stroke-width="5"/>` +
     `<circle cx="-8" cy="18" r="8" fill="#6b5a50" stroke="${INK}" stroke-width="5"/>`;
   const fire = group(
-    "flame",
-    group(
-      "bz-fire-fallback",
-      image(fireA, -98, -26, 40, 56) +
-        image(fireA, -22, -26, 40, 56) +
-        image(fireB, -62, -34, 44, 64),
-    ) +
-      fireTongue(-78, 30, 58, {
+    "bz-flame",
+    // Ombra morbida sulle punte del tricorno, sotto le fiamme.
+    `<ellipse cx="-102" cy="27" rx="17" ry="5" fill="${INK}" opacity="0.3"/>` +
+      `<ellipse cx="-43" cy="17" rx="13" ry="4" fill="${INK}" opacity="0.3"/>` +
+      `<ellipse cx="17" cy="27" rx="17" ry="5" fill="${INK}" opacity="0.3"/>` +
+      group(
+        "bz-fire-fallback",
+        image(fireA, -122, -30, 40, 56) +
+          image(fireA, -3, -30, 40, 56) +
+          image(fireB, -65, -48, 44, 64),
+      ) +
+      fireTongue(-102, 26, 58, {
+        ...FLAME,
         primary: "#ffd21f",
         secondary: "#ff9900",
         seed: 0.2,
-        speed: 1.15,
       }) +
-      fireTongue(-2, 30, 54, {
+      fireTongue(17, 26, 54, {
+        ...FLAME,
         primary: "#ffd21f",
         secondary: "#ff9900",
         seed: 1.3,
-        speed: 1.25,
       }) +
-      fireTongue(-40, 30, 66, {
+      fireTongue(-43, 16, 46, {
+        ...FLAME,
         primary: "#ffb340",
         secondary: "#f2792b",
         seed: 0.7,
-        speed: 0.95,
       }),
   );
   const drips = [0, 0.5, 1].map(
@@ -579,7 +612,7 @@ function portalBackground(): string {
       ),
     );
   return (
-    image(portal, cx - width / 2, top, width, height) +
+    image(mihrab, cx - width / 2, top, width, height) +
     `<svg x="${door.x}" y="${door.y}" width="${door.half * 2}" height="${door.height}" viewBox="0 0 160 256" preserveAspectRatio="xMidYMid slice">` +
     `<rect width="160" height="256" fill="#3a2418"/><circle cx="80" cy="128" r="84" fill="#ffc83d" opacity="0.5"/>` +
     group("bz-wheel bz-center", image(gearBrass, 16, 64, 128)) +
@@ -615,22 +648,22 @@ function compoundMechanism(): string {
             fallback(violetA, violetB, 0, 76),
         ) +
           fireTongue(-30, base, 58, {
+            ...FLAME,
             primary: "#5fdf9e",
             secondary: "#2fa56c",
             seed: 0.4,
-            speed: 0.9,
           }) +
           fireTongue(30, base, 54, {
+            ...FLAME,
             primary: "#ffcc00",
             secondary: "#f2792b",
             seed: 1.1,
-            speed: 1.1,
           }) +
           fireTongue(0, base, 76, {
+            ...FLAME,
             primary: "#b07ee8",
             secondary: "#7a3fb0",
             seed: 2,
-            speed: 0.95,
           }),
       ) +
         mortarBack() +
