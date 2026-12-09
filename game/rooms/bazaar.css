@@ -1,14 +1,23 @@
 /*
- * Il bazar degli alchimisti: bolle nel calderone, fiamme procedurali
+ * Il bazar degli alchimisti: bolle nel calderone, fiamme a goccia
  * nell'alambicco e nel mortaio, bilancino che oscilla, pestello, ruota nel
  * portale. Solo `transform` e `opacity`; tutto fermo (e ben leggibile) con
  * `prefers-reduced-motion`. Le classi hanno il prefisso `bz-` e agiscono solo
  * dentro un livello acceso.
  */
 
-/* Le fiamme sono canvas WebGL: se il contesto c'è, le immagini di riserva spariscono. */
-.fire-live .bz-fire-fallback {
-  display: none;
+/* Fiamme a goccia: un lieve guizzo, sfasato con `--d`. */
+.layer.is-on .bz-flicker {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: bz-flicker 0.9s ease-in-out infinite alternate;
+  animation-delay: var(--d, 0s);
+}
+
+@keyframes bz-flicker {
+  to {
+    transform: scale(0.92, 1.08);
+  }
 }
 
 .bz-center {
@@ -150,6 +159,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .layer.is-on .bz-bubble,
+  .layer.is-on .bz-flicker,
   .layer.is-on .bz-surface,
   .layer.is-on .bz-drip,
   .layer.is-on .bz-beam,

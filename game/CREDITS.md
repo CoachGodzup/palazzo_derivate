@@ -58,10 +58,9 @@ https://opengameart.org/content/new-platformer-pack. Testo della licenza in
 | `star.svg`                      | stesso nome             | nessuno          |
 | `terrain_sand_block_center.svg` | stesso nome             | nessuno          |
 | `terrain_sand_block_top.svg`    | stesso nome             | nessuno          |
-| `torch_off.svg`                 | stesso nome             | nessuno          |
-| `torch_on_a.svg`                | stesso nome             | nessuno          |
-| `torch_on_b.svg`                | stesso nome             | nessuno          |
 | `weight.svg`                    | stesso nome             | nessuno          |
+
+Le torce a muro (torre e tesoro) sono disegnate in codice (`game/torch.ts`): le torce Kenney sono state sostituite.
 
 ## Torre degli ingranaggi — scenario — `assets/tower/arch/`
 
@@ -258,8 +257,6 @@ soffitto e spiraglio di luce con il suo raggio (`bazaar.ts`).
 
 | File                                                | Originale                                                                       | Ritocco                                                                       |
 | --------------------------------------------------- | ------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| `fire_a.png`, `fire_b.png`                          | Pirate Pack, `Vector/shipsMiscellaneous_vector.svg` (fiamma grande e piccola)   | esportate in PNG, contorno `#3a2418` (Pillow)                                 |
-| `flame_green_a/b.png`, `flame_violet_a/b.png`       | le stesse fiamme                                                                | ricolorate per luminanza (verde smeraldo, viola), contorno                    |
 | `sail_red.png`, `sail_saffron.png`, `sail_teal.png` | Pirate Pack, `shipsMiscellaneous_vector.svg` (vela crema)                       | ricolorata in tre tinte, contorno; usata come tenda                           |
 | `tripod.png`                                        | Platformer Pack Medieval, `Vector/medieval_vector.svg` (braciere spento)        | contorno `#3a2418`                                                            |
 | `cabinet.svg`                                       | Openclipart 289376 "Bookshelf Empty" (Mahua_Sarkar)                             | contorno `#3a2418` di 4, riquadro ritagliato                                  |
@@ -272,16 +269,10 @@ soffitto e spiraglio di luce con il suo raggio (`bazaar.ts`).
 | `floor_tile.svg`                                    | Openclipart 169860 "Moorish glazed earthenware tile pattern 2" (Craftsmanspace) | solo la prima piastrella, fondo crema, terracotta e turchese, contorno        |
 | `drop.svg`                                          | disegnato in codice (un percorso, contorno `#3a2418`)                           | nessun pack ha una goccia con contorno                                        |
 
-Le fiamme del braciere e del mortaio sono ora **procedurali in WebGL**
-(`game/fire.ts`), non più immagini: un adattamento dello shader «HYPER VFX
-Fire» di GonchoMaster Industries
-(https://gonchomaster.itch.io/hyper-vfx-godot, pubblicato su
-https://godotshaders.com/shader/hyper-vfx-fire-procedural-flame-with-soft-burn-out/),
-licenza **MIT**, © 2026 GonchoMaster Industries.
-Il testo della licenza è in `assets/bazaar/LICENSE-HYPER-FIRE.txt`. Il contorno
-`#3a2418`, le fasce di colore piatte e i 30 fotogrammi al secondo sono
-adattamenti allo stile della sala. I PNG `fire_*` e `flame_*` restano come
-riserva per i browser senza WebGL.
+Le fiamme del braciere e del mortaio sono **disegnate in codice** (`flame` in
+`bazaar.ts`): una goccia con contorno `#3a2418` e cuore chiaro, come i bracieri
+della Camera del Tempo. Lo shader «HYPER VFX Fire» di GonchoMaster Industries
+(MIT) usato in precedenza è stato rimosso perché non si abbinava al resto del gioco.
 
 Animazioni in `rooms/bazaar.css` (bolle, fiamme, gocce, giogo e piatti,
 pestello, ruota).

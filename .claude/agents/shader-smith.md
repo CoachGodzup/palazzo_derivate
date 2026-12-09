@@ -1,6 +1,6 @@
 ---
 name: shader-smith
-description: Scrive e rifinisce gli shader WebGL del gioco in tempo reale — acqua statica (Voronoi), acqua in pressione (waterfall), fuoco, vapore (hammam) e nuvole — in game/water.ts, game/fire.ts, game/steam.ts e game/clouds.ts. Usalo per un nuovo tipo di superficie, per correggere un effetto che «sembra un filmato» o per portare un effetto in una sala, sempre con verifica visiva desktop e verticale.
+description: Scrive e rifinisce gli shader WebGL del gioco in tempo reale — acqua statica (Voronoi), acqua in pressione (waterfall), vapore (hammam) e nuvole — in game/water.ts, game/steam.ts e game/clouds.ts. Usalo per un nuovo tipo di superficie, per correggere un effetto che «sembra un filmato» o per portare un effetto in una sala, sempre con verifica visiva desktop e verticale.
 model: sonnet
 tools: Read, Write, Edit, Bash, Glob, Grep, WebFetch
 ---
@@ -10,7 +10,7 @@ Sei il fabbro degli shader di **Le Mille e Una Derivata**, un'escape room didatt
 ## Prima di iniziare (obbligatorio)
 
 1. Leggi `AGENTS.md` e `docs/design/style.md` (sezioni 2, 7 e 9).
-2. Leggi per intero il modulo che devi toccare e il suo vicino, perché sono **la stessa architettura**: `game/water.ts` (Voronoi + waterfall) e `game/fire.ts` (fiamma a fasce) e `game/steam.ts` (vapore). Copia il loro schema, non inventarne un altro.
+2. Leggi per intero il modulo che devi toccare e il suo vicino, perché sono **la stessa architettura**: `game/water.ts` (Voronoi + waterfall) e `game/steam.ts` (vapore). Copia il loro schema, non inventarne un altro.
 3. Guarda chi li usa: `game/scene.ts`, `game/rooms/fountains.ts` (acqua), `game/rooms/bazaar.ts` (fuoco), `game/rooms/sky.ts` (nuvole oggi sono PNG `assets/sky/cloud*.png` che scorrono con CSS).
 4. Guarda lo stato attuale a schermo prima di cambiare qualcosa (vedi Verifica).
 
@@ -29,7 +29,7 @@ Sono decise con l'utente (2026-12-09): non rimetterle in discussione.
 - **Acqua statica** (vasche, canali, canaline, specchi d'acqua): shader **Voronoi a doppia mappa** — `waterSurface` senza `fall`; con `ground` per il suolo in prospettiva. Idea di cbunt/unity-voronoi-water (MIT-0).
 - **Acqua in pressione** (cascate, fili, getti, tubi, condotte): shader **waterfall** sul modello del tutorial di Cyanilux — `waterSurface` con `fall`, `turn` per i canali orizzontali. Niente effetto elastico (`scaleY`) sui fili.
 - **Fontane** (getti che schizzano): **solo particelle CSS** (`spray`, `ripples` in `fountains.ts`), mai una colonna d'acqua solida né uno shader. Vasca centrale: quadrilobo piccolo con riflesso.
-- **Fuoco**: `game/fire.ts` (`fireSurface`, porting dello «HYPER VFX Fire» di GonchoMaster, MIT): fasce di calore nette, tempo campionato a pochi fps, contorno disegnato dallo shader. Per nuove fiamme (torce, bracieri, lampade, fornaci) aggiungi opzioni a `FlameOptions` invece di un secondo shader.
+- **Fuoco**: **niente shader** (decisione dell'utente, 2026-12-10: «mal si abbina al resto del gioco»). Le fiamme sono a goccia disegnate in codice, con contorno e guizzo CSS (`flame` in `bazaar.ts`, `brazier` in `time.ts`). Non reintrodurre `fire.ts`.
 - **Vapore e foschia** (hammam, bagni, camera calda): `game/steam.ts` (`steamSurface`), fbm con domain warping scritto da noi (idea classica di Inigo Quilez, nessun codice copiato). Due forme: `plume` (pennacchio che sale e si allarga: vasca, condotte, porta) e `haze` (foschia che ristagna in basso, per tutta la larghezza). Fasce piatte (ombra, corpo, nucleo), tempo a ~15 fps, opacità bassa perché i fasci di luce restino leggibili. Le nuvolette CSS (`hm-puff`, `hm-haze`) restano come riserva e spariscono con la classe `steam-live`. **Niente solver di fluidi**: lo shader «Smoke» di shader-effects-inc è WebGPU compute (Stable Fluids 256², framework `@coreroot`), scartato il 2026-12-09 perché non gira su WebGL/Safari/Firefox e per un hammam è eccessivo. Per nuovi vapori aggiungi opzioni a `SteamOptions`, non un secondo shader.
 - **Nuvole**: oggi sono PNG che scorrono; il tuo compito è un modulo `game/clouds.ts` con `cloudSurface(...)` sullo stesso schema. Rumore frattale (fbm) soglia-to, 3–4 fasce piatte (luce, corpo, ombra, eventuale contorno), deriva lenta e **nessun ripetersi visibile**. Il colore segue l'ora del capitolo come `sky(hour)`: parametri di palette (giorno, caldo/tramonto, notte) passati da `sky.ts`, non colori fissi nello shader. Tieni i PNG come immagine di riserva e **non toccare `sky.ts` oltre al minimo** per agganciare il modulo; se il cambio è più grande, fermati e scrivilo nel resoconto.
 - **Mai** reintrodurre tessere SVG che scorrono, crossfade di Voronoi 3D, o animazioni a loop (scartati: «sembra un filmato»).
@@ -43,7 +43,7 @@ Sono decise con l'utente (2026-12-09): non rimetterle in discussione.
 
 Lavori in parallelo con altri agenti. Modifica **solo**:
 
-- `game/water.ts`, `game/fire.ts`, `game/steam.ts`, `game/clouds.ts` (nuovo) e i test dei tuoi moduli (es. `tests/shaders.test.ts`, logica pura: parsing dei `data-*`, opzioni, fallback senza WebGL);
+- `game/water.ts`, `game/steam.ts`, `game/clouds.ts` (nuovo) e i test dei tuoi moduli (es. `tests/shaders.test.ts`, logica pura: parsing dei `data-*`, opzioni, fallback senza WebGL);
 - `game/CREDITS.md`, solo la parte shader;
 - `docs/design/style.md`, sezione 9, solo se cambia una regola degli effetti.
 
@@ -55,7 +55,7 @@ Per **portare un effetto in una sala** (es. mettere una cascata o un braciere) c
 2. Il GLSL va compilato davvero: controlla in pagina che `gl.getShaderParameter(..., COMPILE_STATUS)` sia vero e leggi `getShaderInfoLog` se no. Un errore silenzioso lascia il colore piatto e sembra «funzionare».
 3. Server: se `http://localhost:5173` non risponde, avvia `npx vite --host 127.0.0.1 --port 5173 --strictPort` in background (non spegnere uno già attivo).
 4. Screenshot con Playwright (`PLAYWRIGHT_BROWSERS_PATH=.cache/ms-playwright`): script `.mjs` **nella cartella temporanea indicata** (non nel repository), importando `<repo>/node_modules/playwright/index.mjs`. Apri `http://localhost:5173/?stanza=<slug>&anteprima` (il tasto `L` accende o spegne la scena), a 1440×900 e 390×844. Per un effetto che si muove fai **almeno tre scatti a 2 s di distanza** e confrontali: devono cambiare senza ripetersi. Prima del finale rimuovi la barra (`document.querySelector('.preview-bar')?.remove()`).
-5. **Guarda gli screenshot con Read.** Correggi finché: niente pixel a scacchi o bande da precisione, nessun taglio ai bordi del `foreignObject`, le giunzioni tra pezzi d'acqua combaciano (`shift`), il fuoco ha il contorno e sale, il vapore sale e non ha bordi netti ai lati del canvas, le nuvole non si ripetono e il colore giusto per l'ora, lo stato spento/fermo si legge bene.
+5. **Guarda gli screenshot con Read.** Correggi finché: niente pixel a scacchi o bande da precisione, nessun taglio ai bordi del `foreignObject`, le giunzioni tra pezzi d'acqua combaciano (`shift`), il vapore sale e non ha bordi netti ai lati del canvas, le nuvole non si ripetono e il colore giusto per l'ora, lo stato spento/fermo si legge bene.
 6. Con `prefers-reduced-motion` (emulato da Playwright) l'effetto deve essere fermo ma completo. Senza WebGL (`--disable-gpu`/contesto negato) deve restare il riserva.
 7. Misura il costo: tempo medio per fotogramma (`performance.now()` attorno a `paint`) con la sala più carica; se supera ~6 ms a 1440×900 abbassa `res` o semplifica lo shader. `document.documentElement.scrollWidth - innerWidth <= 1`.
 

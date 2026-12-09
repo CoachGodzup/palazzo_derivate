@@ -233,13 +233,15 @@ math-field:focus-visible {
   display: none;
 }
 
-.layer .flame {
-  animation: flame 0.5s steps(1) infinite;
+.torch-flicker {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: torch-flicker 0.9s ease-in-out infinite alternate;
 }
 
-@keyframes flame {
-  50% {
-    opacity: 0;
+@keyframes torch-flicker {
+  to {
+    transform: scale(0.92, 1.08);
   }
 }
 

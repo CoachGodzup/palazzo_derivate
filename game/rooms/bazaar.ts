@@ -22,15 +22,13 @@
  *   prima ruota dentata.
  *
  * Scenario e immagini di riserva delle fiamme vengono da `assets/bazaar/` e
- * `assets/tower/`; le fiamme accese sono procedurali in WebGL (`fire.ts`), così
- * non ripetono lo stesso disegno. Le ampolle usano i tracciati di
+ * `assets/tower/`; le fiamme accese sono disegnate a mano (`flame`), con il guizzo in CSS. Le ampolle usano i tracciati di
  * `bazaar-paths.ts` (Potion Icons, CC0); calderoni e scaffali vengono da
  * Openclipart (pubblico dominio). Si disegnano in codice liquidi, bolle, raggio
  * di luce, tubo e carboni. Crediti in `CREDITS.md`.
  */
 import "./bazaar.css";
 import type { SceneDefinition } from "../scene";
-import { fireSurface, type FlameOptions } from "../fire";
 import { FLASK_CORK, FLASK_OUTER } from "./bazaar-paths";
 import booksRed from "../assets/bazaar/books_red.svg";
 import booksTeal from "../assets/bazaar/books_teal.svg";
@@ -43,12 +41,6 @@ import cauldronCopper from "../assets/bazaar/cauldron_copper.svg";
 import cauldronCopperBig from "../assets/bazaar/cauldron_copper_big.svg";
 import floorTile from "../assets/bazaar/floor_tile.svg";
 import drop from "../assets/bazaar/drop.svg";
-import fireA from "../assets/bazaar/fire_a.png";
-import fireB from "../assets/bazaar/fire_b.png";
-import greenA from "../assets/bazaar/flame_green_a.png";
-import greenB from "../assets/bazaar/flame_green_b.png";
-import violetA from "../assets/bazaar/flame_violet_a.png";
-import violetB from "../assets/bazaar/flame_violet_b.png";
 import sailRed from "../assets/bazaar/sail_red.png";
 import sailSaffron from "../assets/bazaar/sail_saffron.png";
 import sailTeal from "../assets/bazaar/sail_teal.png";
@@ -86,23 +78,27 @@ const at = (x: number, y: number, content: string): string =>
 const sparkle = (x: number, y: number, size = 40): string =>
   image(star, x - size / 2, y - size / 2, size);
 
-/** Fiamma procedurale alta `h`, con la base appoggiata alla quota `base`. */
-const fireTongue = (x: number, base: number, h: number, options: FlameOptions): string => {
-  const w = h * 0.7;
-  return `<g transform="translate(${x - w / 2} ${base - h})">${fireSurface(w, h, options)}</g>`;
-};
-
-/** Parametri comuni delle fiamme del bazar: fuoco pieno, calmo e continuo. */
-const FLAME: Omit<FlameOptions, "primary" | "secondary" | "seed"> = {
-  energy: 1,
-  speed: 1,
-  width: 0.42,
-  turbulence: 0.7,
-  edge: 0.06,
-  amount: 1,
-  top: 1,
-  fade: 1,
-  fps: 30,
+/**
+ * Fiamma a goccia disegnata a mano, come i bracieri della Camera del Tempo:
+ * sagoma con contorno d'inchiostro, cuore chiaro e un lieve guizzo (`bz-flicker`).
+ * Alta `h`, con la base appoggiata alla quota `base`; `seed` sfasa il guizzo.
+ */
+const flame = (
+  x: number,
+  base: number,
+  h: number,
+  outer: string,
+  inner: string,
+  seed: number,
+): string => {
+  const k = h / 84;
+  return (
+    `<g transform="translate(${x} ${base + 10 * k}) scale(${k.toFixed(3)})">` +
+    `<g class="bz-flicker" style="--d:${(-seed * 0.37).toFixed(2)}s">` +
+    `<path d="M0 -92 C 20 -60, 30 -40, 16 -18 C 9 -8, -9 -8, -16 -18 C -30 -40, -20 -60, 0 -92 Z" fill="${outer}" stroke="${INK}" stroke-width="${(3.5 / k).toFixed(1)}" stroke-linejoin="round"/>` +
+    `<path d="M0 -60 C 10 -44, 14 -32, 7 -20 C 3 -15, -3 -15, -7 -20 C -14 -32, -10 -44, 0 -60 Z" fill="${inner}"/>` +
+    `</g></g>`
+  );
 };
 
 /** Fascia orizzontale ottenuta ripetendo un'immagine. */
@@ -504,30 +500,9 @@ function alembicArt(): string {
     `<ellipse cx="-102" cy="27" rx="17" ry="5" fill="${INK}" opacity="0.3"/>` +
       `<ellipse cx="-43" cy="17" rx="13" ry="4" fill="${INK}" opacity="0.3"/>` +
       `<ellipse cx="17" cy="27" rx="17" ry="5" fill="${INK}" opacity="0.3"/>` +
-      group(
-        "bz-fire-fallback",
-        image(fireA, -122, -30, 40, 56) +
-          image(fireA, -3, -30, 40, 56) +
-          image(fireB, -65, -48, 44, 64),
-      ) +
-      fireTongue(-102, 26, 58, {
-        ...FLAME,
-        primary: "#ffd21f",
-        secondary: "#ff9900",
-        seed: 0.2,
-      }) +
-      fireTongue(17, 26, 54, {
-        ...FLAME,
-        primary: "#ffd21f",
-        secondary: "#ff9900",
-        seed: 1.3,
-      }) +
-      fireTongue(-43, 16, 46, {
-        ...FLAME,
-        primary: "#ffb340",
-        secondary: "#f2792b",
-        seed: 0.7,
-      }),
+      flame(-102, 26, 58, "#ff9900", "#ffd21f", 0.2) +
+      flame(17, 26, 54, "#ff9900", "#ffd21f", 1.3) +
+      flame(-43, 16, 46, "#f2792b", "#ffb340", 0.7),
   );
   const drips = [0, 0.5, 1].map(
     (d) =>
@@ -699,9 +674,6 @@ function compoundMechanism(): string {
   const pestle = (className: string): string =>
     `<g class="${className}">${image(pestleSvg, 8.6, -141, 75.75, 63.9)}</g>`;
   const base = MORTAR_RIM.cy - 4;
-  const fallback = (big: string, small: string, x: number, h: number): string =>
-    image(big, x - h * 0.31, base - h, h * 0.63, h) +
-    image(small, x - h * 0.22, base - h * 0.7, h * 0.44, h * 0.7);
   const { cy, rx, ry } = MORTAR_RIM;
   return (
     table(170, 56) +
@@ -709,30 +681,9 @@ function compoundMechanism(): string {
       "bounce",
       group(
         "when-on",
-        group(
-          "bz-fire-fallback",
-          fallback(greenA, greenB, -30, 58) +
-            fallback(fireA, fireB, 30, 54) +
-            fallback(violetA, violetB, 0, 76),
-        ) +
-          fireTongue(-30, base, 58, {
-            ...FLAME,
-            primary: "#5fdf9e",
-            secondary: "#2fa56c",
-            seed: 0.4,
-          }) +
-          fireTongue(30, base, 54, {
-            ...FLAME,
-            primary: "#ffcc00",
-            secondary: "#f2792b",
-            seed: 1.1,
-          }) +
-          fireTongue(0, base, 76, {
-            ...FLAME,
-            primary: "#b07ee8",
-            secondary: "#7a3fb0",
-            seed: 2,
-          }),
+        flame(-30, base, 58, "#2fa56c", "#5fdf9e", 0.4) +
+          flame(30, base, 54, "#f2792b", "#ffcc00", 1.1) +
+          flame(0, base, 76, "#7a3fb0", "#b07ee8", 2),
       ) +
         mortarBack() +
         group(

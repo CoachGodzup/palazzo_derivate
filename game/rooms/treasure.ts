@@ -51,9 +51,7 @@ import column from "../assets/tower/arch/column.png";
 import floorCenter from "../assets/tower/kenney/terrain_sand_block_center.svg";
 import floorTop from "../assets/tower/kenney/terrain_sand_block_top.svg";
 import star from "../assets/tower/kenney/star.svg";
-import torchA from "../assets/tower/kenney/torch_on_a.svg";
-import torchB from "../assets/tower/kenney/torch_on_b.svg";
-import torchOff from "../assets/tower/kenney/torch_off.svg";
+import { torch } from "../torch";
 
 /** Quota del pavimento, uguale a quella della torre. */
 const FLOOR = 522;
@@ -102,17 +100,6 @@ function coinPile(cx: number, y: number, scale = 1): string {
 }
 
 /* --- Sfondo: roccia, nicchie, spiraglio, torce, pavimento ------------------ */
-
-/** Torcia spenta; si accende quando l'intera stanza è risolta. */
-function torch(x: number, y: number): string {
-  return (
-    group("when-off", image(torchOff, x - 36, y - 36, 72)) +
-    group(
-      "when-on",
-      image(torchA, x - 36, y - 36, 72) + group("flame", image(torchB, x - 36, y - 36, 72)),
-    )
-  );
-}
 
 /** Il bordo scheggiato della fessura da cui entra la luce dello spiraglio. */
 const CREVICE = [

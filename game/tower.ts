@@ -40,10 +40,8 @@ import crate from "./assets/tower/kenney/block_planks.svg";
 import gearBrass from "./assets/tower/kenney/gear_brass.svg";
 import gearCopper from "./assets/tower/kenney/gear_copper.svg";
 import gearTeal from "./assets/tower/kenney/gear_teal.svg";
-import torchA from "./assets/tower/kenney/torch_on_a.svg";
-import torchB from "./assets/tower/kenney/torch_on_b.svg";
-import torchOff from "./assets/tower/kenney/torch_off.svg";
 import weight from "./assets/tower/kenney/weight.svg";
+import { torch } from "./torch";
 
 /** Quota del pavimento, uguale a quella della corte. */
 const FLOOR = 522;
@@ -93,17 +91,6 @@ function tiled(id: string, href: string, y: number, w: number, h: number, height
   return (
     `<defs><pattern id="${id}" x="0" y="${y}" width="${w}" height="${h}" patternUnits="userSpaceOnUse">${image(href, 0, 0, w + 0.5, h + 0.5)}</pattern></defs>` +
     `<rect x="-1300" y="${y}" width="3900" height="${height}" fill="url(#${id})"/>`
-  );
-}
-
-/** Torcia spenta; si accende quando l'intera stanza è risolta. */
-function torch(x: number, y: number): string {
-  return (
-    group("when-off", image(torchOff, x - 36, y - 36, 72)) +
-    group(
-      "when-on",
-      image(torchA, x - 36, y - 36, 72) + group("flame", image(torchB, x - 36, y - 36, 72)),
-    )
   );
 }
 
