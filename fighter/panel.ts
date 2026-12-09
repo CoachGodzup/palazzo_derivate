@@ -283,10 +283,12 @@ export class Panel {
     if (!this.isCpu) this.message("Esatto!", "good");
   }
 
-  showWrong(lostCombo: number): void {
+  /** Errore: mostra la soluzione in rosso, che sfuma; l'esercizio cambia. */
+  showWrong(lostCombo: number, previous: Exercise): void {
     this.message(
-      lostCombo > 1 ? `Non ancora — combo ×${lostCombo} persa` : "Non ancora: riprova",
+      lostCombo > 1 ? `Non ancora — combo ×${lostCombo} persa. Era:` : "Non ancora. Era:",
       "bad",
+      previous.derivativeLatex,
     );
     this.pulse(this.isCpu ? this.thinking : this.answer, "shake");
   }
@@ -368,9 +370,13 @@ export class Panel {
     const children: HTMLElement[] = [];
     chain.forEach((term, index) => {
       if (index > 0) children.push(el("span", "chain-plus", "+"));
-      const chip = el("span", `chain-term${term.skipped ? " is-skipped" : ""}`);
+      const chip = el(
+        "span",
+        `chain-term${term.skipped ? " is-skipped" : ""}${term.missed ? " is-missed" : ""}`,
+      );
       chip.innerHTML = convertLatexToMarkup(chainTermLatex(term.latex));
-      if (term.skipped) chip.title = "Passato";
+      if (term.skipped && index === chain.length - 1) chip.classList.add("is-new");
+      if (term.skipped) chip.title = term.missed ? "Sbagliato" : "Passato";
       children.push(chip);
     });
     // Nel campo di risposta la catena finisce con il «+» che introduce il nuovo termine.
@@ -405,6 +411,10 @@ export class Panel {
     this.feedback.dataset.tone = tone;
     if (latex) this.solution.setValue(latex);
     this.solution.hidden = !latex;
+    // La soluzione di un errore compare in rosso e sfuma; il reflow riavvia l'animazione.
+    this.solution.classList.remove("is-fading");
+    void this.solution.offsetWidth;
+    if (latex && tone !== "good") this.solution.classList.add("is-fading");
     window.clearTimeout(this.feedbackTimer);
     this.feedbackTimer = window.setTimeout(() => {
       this.feedback.textContent = "";

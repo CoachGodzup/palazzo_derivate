@@ -30,8 +30,10 @@ export type Status = "countdown" | "playing" | "finished";
 export interface ChainTerm {
   /** Derivata del termine, in LaTeX. */
   latex: string;
-  /** Termine passato, non risolto: resta nella catena ma marcato. */
+  /** Termine non risolto (passato o sbagliato): resta nella catena, in rosso. */
   skipped: boolean;
+  /** Il termine non risolto è stato sbagliato, non passato. */
+  missed?: boolean;
 }
 
 export interface PlayerStats {
@@ -174,7 +176,9 @@ export class Battle {
       const lostCombo = player.combo;
       player.combo = 0;
       player.stats.wrong += 1;
-      return [{ type: "wrong", player: index, lostCombo }];
+      // Ogni errore è didattico: la soluzione entra nella catena e arriva un altro termine.
+      player.chain.push({ latex: player.exercise.derivativeLatex, skipped: true, missed: true });
+      return [{ type: "wrong", player: index, lostCombo }, this.nextExercise(index)];
     }
 
     const events: BattleEvent[] = [];
@@ -273,10 +277,15 @@ export class Battle {
     return { type: "attack", from, level, blocked };
   }
 
-  private draw(index: PlayerIndex, attack: AttackLevel | undefined): Exercise {
+  private draw(index: PlayerIndex, attack: AttackLevel | undefined, exclude?: string): Exercise {
     const slot = raiseSlot(this.deck.slot(this.draws[index]), attack);
     this.draws[index] += 1;
-    const exercise = pickExercise({ slot, seen: this.seen[index], random: this.random });
+    const exercise = pickExercise({
+      slot,
+      seen: this.seen[index],
+      random: this.random,
+      exclude,
+    });
     this.seen[index].add(exercise.id);
     return exercise;
   }
@@ -285,7 +294,7 @@ export class Battle {
     const player = this.players[index];
     // Con gli attacchi in pausa la difficoltà sale con la catena stessa.
     const attack = this.attacksEnabled ? player.incoming.shift() : chainEscalation(player.combo);
-    player.exercise = this.draw(index, attack);
+    player.exercise = this.draw(index, attack, player.exercise.id);
     player.exerciseAttack = attack ?? null;
     player.reveal = null;
     return { type: "exercise", player: index, exercise: player.exercise, attack: attack ?? null };

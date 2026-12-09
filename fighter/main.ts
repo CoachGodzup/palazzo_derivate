@@ -195,7 +195,8 @@ function dispatch(events: BattleEvent[]): void {
         play("correct", 1 + 0.07 * Math.min(event.combo - 1, 6));
         break;
       case "wrong":
-        panels[event.player].showWrong(event.lostCombo);
+        // Gli eventi arrivano prima del cambio di esercizio: `shown` è ancora quello sbagliato.
+        panels[event.player].showWrong(event.lostCombo, shown[event.player]!);
         play("wrong", 1, 0.45);
         break;
       case "skip":

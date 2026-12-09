@@ -74,9 +74,8 @@ Decisioni:
 - **Niente `tan`.** La whitelist del parser resta `x, sqrt, exp, ln, sin, cos`.
   Aggiungere la tangente è un lavoro a sé (parser, derivate, contenuti, test) e
   non serve per validare il flow.
-- **Errore e «Passa».** L'errore azzera la combo ma non tocca la catena: lo
-  stesso termine resta da risolvere. «Passa» aggiunge la soluzione alla catena
-  marcata come passata, così il risultato finale resta leggibile.
+- **Errore e «Passa».** Entrambi azzerano la combo, aggiungono la soluzione alla
+  catena in rosso e cambiano termine (sezione «Errore e «Passa» sono didattici»).
 - **Attacchi in pausa, non cancellati.** `BALANCE.attacksEnabled` è `false`; il
   motore accetta `BattleOptions.attacks` per riattivarli nei test o in una
   versione futura. Con gli attacchi spenti la difficoltà sale da sola con la
@@ -129,10 +128,22 @@ sta sopra e la riga dove si scrive sotto, nella stessa cornice. Il conteggio
 («Catena · N») passa sotto l'esercizio. Il pannello della CPU, che non scrive,
 mantiene la striscia sopra l'esercizio.
 
+### Errore e «Passa» sono didattici (10 dicembre 2026)
+
+Una risposta sbagliata non lascia più lo stesso termine: la combo si azzera, la
+**soluzione entra nella catena in rosso** (sottolineata a tratteggio, con un
+lampo che sfuma) e arriva un termine diverso (mai lo stesso appena sbagliato).
+Sotto il campo compare «Non ancora. Era: …» con la soluzione in rosso, che
+sfuma da sola in qualche secondo. «Passa» fa lo stesso (la soluzione compare in
+rosso e sfuma). La catena distingue i due casi con `ChainTerm.missed` (sbagliato)
+rispetto al solo `skipped` (passato) per tooltip e statistiche, ma li disegna
+allo stesso modo. Così ogni occasione di errore mostra la derivata giusta, e
+resta nella somma finale come traccia di cosa non si sapeva.
+
 ## Scelte della demo
 
 - **Mazzo condiviso.** Le caselle (famiglia, difficoltà) escono nella stessa sequenza per i due giocatori, come i pezzi di un puzzle-battler; l'esercizio dentro la casella è diverso per ciascuno, così non si copia dallo schermo accanto. Famiglie a gruppi di cinque (una per tipo), difficoltà a gruppi di sei (3 facili, 2 medie, 1 difficile).
-- **Errore.** Risposta sbagliata: combo azzerata, stesso termine, catena invariata, nessun punto tolto. Formula incompleta o non supportata: solo un messaggio, la combo resta (non è un errore di matematica).
+- **Errore.** Risposta sbagliata: combo azzerata, nessun punto tolto; dal 10 dicembre 2026 si comporta come «Passa» (vedi sotto): la soluzione entra nella catena e arriva un altro termine. Formula incompleta o non supportata: solo un messaggio, la combo resta (non è un errore di matematica).
 - **Passa.** Aggiunto rispetto alla specifica: senza, un termine bloccante fermerebbe il giocatore per tutta la partita. Costa la combo e aggiunge la soluzione alla catena, marcata come passata.
 - **Punteggio.** `base × moltiplicatore combo × (1,15 se famiglia favorita)`, arrotondato; bonus velocità disattivato (`speedBonus: 1`).
 - **Barra.** +15 per risposta corretta, +5 da combo 3 in su, +5 sugli esercizi difficili; massimo 100.

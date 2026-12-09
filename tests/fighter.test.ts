@@ -121,17 +121,17 @@ describe("Deriv Fighter: motore di battaglia", () => {
     expect(comboMultiplier(9)).toBe(2);
   });
 
-  it("risposta errata: nessuna sottrazione, combo azzerata, stesso esercizio", () => {
+  it("risposta errata: nessuna sottrazione, combo azzerata, un altro esercizio", () => {
     const battle = playing();
     setExercise(battle, 0, easyPoly);
     battle.answer(0, true);
-    const { score, exercise } = battle.players[0];
-    const chain = battle.players[0].chain;
-    battle.answer(0, false);
+    const { score } = battle.players[0];
+    const wrongOne = battle.players[0].exercise;
+    const events = battle.answer(0, false);
+    expect(events.map((event) => event.type)).toEqual(["wrong", "exercise"]);
     expect(battle.players[0].score).toBe(score);
     expect(battle.players[0].combo).toBe(0);
-    expect(battle.players[0].exercise).toBe(exercise);
-    expect(battle.players[0].chain).toBe(chain);
+    expect(battle.players[0].exercise).not.toBe(wrongOne);
     expect(battle.players[0].stats.wrong).toBe(1);
   });
 
@@ -235,7 +235,7 @@ describe("Deriv Fighter: motore di battaglia", () => {
 });
 
 describe("Deriv Fighter: catena", () => {
-  it("ogni termine risolto allunga la derivata accumulata; l'errore non la tocca", () => {
+  it("ogni termine risolto allunga la derivata accumulata", () => {
     const battle = playing();
     setExercise(battle, 0, easyPoly);
     battle.answer(0, true);
@@ -246,8 +246,17 @@ describe("Deriv Fighter: catena", () => {
       easyProduct.derivativeLatex,
     ]);
     expect(battle.players[0].chain.every((term) => !term.skipped)).toBe(true);
+  });
+
+  it("un errore aggiunge la soluzione alla catena, marcata come sbagliata, e cambia termine", () => {
+    const battle = playing();
+    setExercise(battle, 0, easyPoly);
     battle.answer(0, false);
-    expect(battle.players[0].chain).toHaveLength(2);
+    expect(battle.players[0].chain).toEqual([
+      { latex: easyPoly.derivativeLatex, skipped: true, missed: true },
+    ]);
+    expect(battle.players[0].exercise).not.toBe(easyPoly);
+    expect(battle.players[0].combo).toBe(0);
   });
 
   it("«Passa» aggiunge la soluzione, marcata come passata", () => {

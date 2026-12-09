@@ -720,9 +720,15 @@ kbd {
   line-height: 1.2;
 }
 
+/* Termine passato o sbagliato: la soluzione resta nella catena, in rosso */
 .chain-term.is-skipped {
-  border-bottom: 1px dashed var(--muted);
-  opacity: 0.55;
+  border-bottom: 1px dashed var(--bad);
+  color: var(--bad);
+  opacity: 0.8;
+}
+
+.chain-term.is-skipped.is-new {
+  animation: miss-in 2.6s ease-out;
 }
 
 .chain-plus {
@@ -912,6 +918,11 @@ math-field::part(virtual-keyboard-toggle) {
 .solution {
   font-size: 1.05rem;
   color: var(--muted);
+}
+
+.solution.is-fading {
+  color: var(--bad);
+  animation: fade-red 3.5s ease-out forwards;
 }
 
 /* Tastierino e azioni */
@@ -1241,6 +1252,29 @@ math-field::part(virtual-keyboard-toggle) {
   }
   60% {
     transform: scale(1.06);
+  }
+}
+
+@keyframes miss-in {
+  0% {
+    opacity: 1;
+    text-shadow: 0 0 14px var(--bad);
+  }
+  100% {
+    opacity: 0.8;
+    text-shadow: 0 0 0 transparent;
+  }
+}
+
+@keyframes fade-red {
+  0%,
+  45% {
+    opacity: 1;
+    text-shadow: 0 0 12px color-mix(in srgb, var(--bad) 60%, transparent);
+  }
+  100% {
+    opacity: 0;
+    text-shadow: 0 0 0 transparent;
   }
 }
 
