@@ -426,3 +426,48 @@
     clip-path: inset(88% 0 0 0);
   }
 }
+
+/* --- Easter egg: la deframmentazione di Windows 98 sul pavimento ------------ */
+
+.tm-defrag {
+  opacity: 0.9;
+  transition: opacity 1.2s ease;
+}
+
+.tm-defrag polygon {
+  fill: transparent;
+  transition: fill 0.25s ease;
+}
+
+/* Frammentati: carminio. Contigui: brace. Liberi: nero. */
+.tm-defrag .df-frag {
+  fill: #d8484a;
+}
+
+.tm-defrag .df-cont {
+  fill: #f0a04a;
+}
+
+.tm-defrag .df-free {
+  fill: #12030a;
+}
+
+/* Il cursore che legge: oro pallido. Ottimizzati: vinaccia. */
+.tm-defrag .df-read {
+  fill: #fff2c4;
+  transition: none;
+}
+
+.tm-defrag .df-opt {
+  fill: #6e1020;
+}
+
+.room-stage.is-complete .tm-defrag {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tm-defrag {
+    display: none;
+  }
+}

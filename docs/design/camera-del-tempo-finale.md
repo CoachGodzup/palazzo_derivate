@@ -75,6 +75,32 @@ un carosello a scatti, due alla volta, con le frecce (44 px) spente ai capi;
 all'ingresso mostra il primo meccanismo ancora da riattivare
 (`docs/design/frontend.md`).
 
+**Il disco da deframmentare (easter egg).** Finché la sala è corrotta, sul
+pavimento passa la deframmentazione di Windows 98: le piastrelle sono i blocchi
+del disco, sparsi fra frammentati, contigui e liberi, e un cursore li legge uno
+per uno, in ordine come righe di testo, e li lascia ottimizzati. Finito il
+disco, ricomincia. I colori sono quelli della sala corrotta (carminio, brace,
+nero, vinaccia), non quelli di Windows, e il disco sta sotto la velatura: si
+vede appena. Si spegne con la liberazione, ed è nascosto con il movimento
+ridotto.
+
+### Fonti d'ispirazione
+
+- **Madrasa Tilya-Kori**, Samarcanda (Registan, XVII secolo): muri di
+  lapislazzuli e oro, cornice a muqarnas, fascia d'iscrizione cufica, zoccolo
+  di marmo. Dà i colori veri della sala liberata.
+- **Mihrab della Mezquita di Cordova** (X secolo): il registro alto di nicchie
+  lobate con l'albero d'oro, ripreso nei due ordini sotto il soffitto.
+- **Puerta de San Esteban**, Mezquita di Cordova (IX secolo): alfiz, arco a
+  ferro di cavallo con conci alternati di mattone e pietra scolpita, lunetta,
+  architrave e porta fra due stipiti. È il portale della clessidra e, in
+  arenaria, la porta della Corte delle Meridiane.
+  [Foto di riferimento](https://commons.wikimedia.org/wiki/File:Puerta_de_San_Esteban,_Mosque-Cathedral_of_C%C3%B3rdoba.jpg).
+- **Deframmentazione di Windows 98**, rivista su
+  [defrag98.com](https://defrag98.com/): il pavimento corrotto.
+- La conversazione con ChatGPT da cui è nata l'idea della sala infernale con
+  la clessidra e le prove, e i due brani dell'utente su Suno (sezione 7).
+
 ## 4. Le sette prove
 
 Sei sigilli negli stipiti del portale, in qualunque ordine, poi la clessidra (`exit: true`),

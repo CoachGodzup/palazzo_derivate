@@ -246,6 +246,14 @@ function windowMask(): string {
     `<defs><mask id="tm-windows" maskUnits="userSpaceOnUse" x="-1300" y="${TOP}" width="3900" height="${FLOOR + 1600 - TOP}">` +
     `<rect x="-1300" y="${TOP}" width="3900" height="${FLOOR + 1600 - TOP}" fill="#fff"/>` +
     WINDOWS.map((c) => `<path d="${pointed(c, SILL)} Z" fill="#000"/>`).join("") +
+    `</mask>` +
+    // La velatura lascia fuori solo il cielo: i fori sono più stretti della
+    // cornice d'oro, così anche la cornice vira nel carminio.
+    `<mask id="tm-corrupt-mask" maskUnits="userSpaceOnUse" x="-1300" y="${TOP}" width="3900" height="${FLOOR + 1600 - TOP}">` +
+    `<rect x="-1300" y="${TOP}" width="3900" height="${FLOOR + 1600 - TOP}" fill="#fff"/>` +
+    WINDOWS.map(
+      (c) => `<path d="${pointed(c, SILL - 6, HALF - 7, ARC_R - 7, SPRING)} Z" fill="#000"/>`,
+    ).join("") +
     `</mask></defs>`
   );
 }
@@ -326,34 +334,106 @@ function arcade(): string {
   );
 }
 
-/** Pavimento a scacchi di marmo e lapislazzuli, in prospettiva verso il mihrab. */
-function floor(): string {
-  const VY = 180;
-  const K = (FLOOR - VY) * 10;
-  const rows: number[] = [];
-  for (let z = 10; z > 1.2; z -= 0.55) rows.push(VY + K / z);
-  const TILE = 44;
-  const xAt = (i: number, y: number): number => 640 + i * TILE * ((y - VY) / (FLOOR - VY));
-  let tiles = "";
-  for (let j = 0; j < rows.length - 1; j += 1) {
-    const [y0, y1] = [rows[j], rows[j + 1]];
-    const reach = Math.ceil(1500 / (TILE * ((y0 - VY) / (FLOOR - VY))));
-    for (let i = -reach; i < reach; i += 1) {
-      const points = [
-        [xAt(i, y0), y0],
-        [xAt(i + 1, y0), y0],
-        [xAt(i + 1, y1), y1],
-        [xAt(i, y1), y1],
-      ]
-        .map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`)
-        .join(" ");
-      const fill = (i + j) % 2 === 0 ? IVORY : (i + j) % 4 === 1 ? LAPIS : TURQUOISE;
-      tiles += `<polygon points="${points}" fill="${fill}" stroke="#b8923e" stroke-width="2"/>`;
-    }
+/** Geometria del pavimento in prospettiva: righe, colonne e piastrelle. */
+const FLOOR_VY = 180;
+const FLOOR_TILE = 44;
+const floorX = (i: number, y: number): number =>
+  640 + i * FLOOR_TILE * ((y - FLOOR_VY) / (FLOOR - FLOOR_VY));
+const FLOOR_ROWS: number[] = [];
+for (let z = 10; z > 1.2; z -= 0.55) FLOOR_ROWS.push(FLOOR_VY + ((FLOOR - FLOOR_VY) * 10) / z);
+interface Tile {
+  i: number;
+  j: number;
+  points: string;
+  cx: number;
+}
+const TILES: Tile[] = [];
+for (let j = 0; j < FLOOR_ROWS.length - 1; j += 1) {
+  const [y0, y1] = [FLOOR_ROWS[j], FLOOR_ROWS[j + 1]];
+  const reach = Math.ceil(1500 / (FLOOR_TILE * ((y0 - FLOOR_VY) / (FLOOR - FLOOR_VY))));
+  for (let i = -reach; i < reach; i += 1) {
+    const corners = [
+      [floorX(i, y0), y0],
+      [floorX(i + 1, y0), y0],
+      [floorX(i + 1, y1), y1],
+      [floorX(i, y1), y1],
+    ];
+    TILES.push({
+      i,
+      j,
+      points: corners.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(" "),
+      cx: (corners[0][0] + corners[2][0]) / 2,
+    });
   }
-  // Un tappeto davanti al mihrab, rosso scuro con bordo d'oro.
-  const carpet = `<polygon points="${xAt(-3, FLOOR + 6)},${FLOOR + 6} ${xAt(3, FLOOR + 6)},${FLOOR + 6} ${xAt(3.6, rows[4])},${rows[4]} ${xAt(-3.6, rows[4])},${rows[4]}" fill="#9c2a2a" stroke="${GOLD}" stroke-width="5"/>`;
+}
+
+/** Pavimento a scacchi di marmo e lapislazzuli, in prospettiva verso il portale. */
+function floor(): string {
+  const tiles = TILES.map(({ i, j, points }) => {
+    const fill = (i + j) % 2 === 0 ? IVORY : (i + j) % 4 === 1 ? LAPIS : TURQUOISE;
+    return `<polygon points="${points}" fill="${fill}" stroke="#b8923e" stroke-width="2"/>`;
+  }).join("");
+  // Un tappeto davanti al portale, rosso scuro con bordo d'oro.
+  const near = FLOOR_ROWS[4];
+  const carpet = `<polygon points="${floorX(-3, FLOOR + 6)},${FLOOR + 6} ${floorX(3, FLOOR + 6)},${FLOOR + 6} ${floorX(3.6, near)},${near} ${floorX(-3.6, near)},${near}" fill="#9c2a2a" stroke="${GOLD}" stroke-width="5"/>`;
   return `<g>${rect(-1300, FLOOR, 3900, 2000, IVORY)}${tiles}${carpet}</g>`;
+}
+
+/*
+ * Easter egg: finché la sala è corrotta, sul pavimento passa la
+ * deframmentazione di Windows 98. Le piastrelle visibili sono i blocchi del
+ * disco, letti in ordine come righe di testo: frammentati, contigui e liberi;
+ * il cursore li legge e li riscrive ottimizzati. Finito il disco, dopo una
+ * pausa ricomincia. I colori non sono quelli di Windows ma quelli della sala
+ * corrotta (`time.css`); il disco sta sotto la velatura e si spegne con la
+ * liberazione. Ispirato a https://defrag98.com/.
+ */
+const DEFRAG_STEP_MS = 45;
+const DEFRAG_PAUSE_MS = 2600;
+const DEFRAG_STATES = ["df-frag", "df-frag", "df-cont", "df-free"];
+
+function defrag(): string {
+  const visible = TILES.filter((t) => t.cx > -200 && t.cx < 1480);
+  // Una volta inserita la scena nella pagina, parte il cursore.
+  queueMicrotask(startDefrag);
+  return group("tm-defrag", visible.map(({ points }) => `<polygon points="${points}"/>`).join(""));
+}
+
+let defragTimer = 0;
+
+function startDefrag(): void {
+  window.clearTimeout(defragTimer);
+  const layer = document.querySelector<SVGGElement>(".tm-defrag");
+  if (!layer || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const blocks = [...layer.querySelectorAll<SVGPolygonElement>("polygon")];
+  const next = random(98);
+  const scramble = (): void => {
+    for (const block of blocks) {
+      block.setAttribute("class", DEFRAG_STATES[Math.floor(next() * DEFRAG_STATES.length)]);
+    }
+  };
+  let cursor = 0;
+  scramble();
+  const tick = (): void => {
+    if (!layer.isConnected) return;
+    // A sala liberata, o con la scheda nascosta, il disco resta fermo.
+    const done = layer.closest(".room-stage")?.classList.contains("is-complete");
+    if (done || document.hidden) {
+      defragTimer = window.setTimeout(tick, 1000);
+      return;
+    }
+    if (cursor >= blocks.length) {
+      cursor = 0;
+      scramble();
+      defragTimer = window.setTimeout(tick, DEFRAG_PAUSE_MS);
+      return;
+    }
+    blocks[cursor - 1]?.setAttribute("class", "df-opt");
+    blocks[cursor].setAttribute("class", "df-read");
+    cursor += 1;
+    defragTimer = window.setTimeout(tick, DEFRAG_STEP_MS);
+  };
+  tick();
 }
 
 /** Fascia d'iscrizione verticale o orizzontale dell'alfiz. */
@@ -540,7 +620,7 @@ function vines(): string {
 function corruption(): string {
   return group(
     "tm-corrupt",
-    `<g mask="url(#tm-windows)">` +
+    `<g mask="url(#tm-corrupt-mask)">` +
       rect(-1300, TOP, 3900, FLOOR + 1600 - TOP, "#a3121f", ' style="mix-blend-mode:multiply"') +
       rect(-1300, TOP, 3900, FLOOR + 1600 - TOP, "#0c0306", ' opacity="0.48"') +
       `</g>`,
@@ -690,6 +770,7 @@ function background(): string {
     archDecor() +
     vines() +
     lectern(1170) +
+    defrag() +
     corruption() +
     cracks() +
     vein() +
