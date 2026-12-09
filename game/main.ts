@@ -1152,6 +1152,36 @@ function bindLanguage(): void {
     button.setAttribute("aria-pressed", String(choice === lang()));
     button.addEventListener("click", () => setLang(choice));
   }
+
+  // Il pulsante rotondo della barra in alto: mostra la lingua a cui si passa.
+  const toggle = element<HTMLButtonElement>("lang-button");
+  const next = LANGS[(LANGS.indexOf(lang()) + 1) % LANGS.length] ?? lang();
+  toggle.textContent = next.toUpperCase();
+  toggle.lang = next;
+  toggle.addEventListener("click", () => setLang(next));
+}
+
+/**
+ * Su schermi stretti i comandi secondari (suoni, lingua, ricomincia) stanno in
+ * un menu a hamburger: si chiude con un clic fuori, con Esc o dopo una scelta.
+ */
+function bindHudMenu(): void {
+  const actions = document.querySelector<HTMLElement>(".hud-actions");
+  const toggle = element<HTMLButtonElement>("menu-button");
+  const more = element("hud-more");
+  if (!actions) return;
+  const setOpen = (open: boolean): void => {
+    actions.classList.toggle("is-open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+  };
+  toggle.addEventListener("click", () => setOpen(toggle.getAttribute("aria-expanded") !== "true"));
+  more.addEventListener("click", () => setOpen(false));
+  document.addEventListener("click", (event) => {
+    if (!actions.contains(event.target as Node)) setOpen(false);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") setOpen(false);
+  });
 }
 
 function linesFor(when: string): RoomLine[] {
@@ -1285,6 +1315,7 @@ function applyRoomCopy(): void {
 function start(): void {
   applyStaticTranslations();
   bindLanguage();
+  bindHudMenu();
   document.documentElement.dataset.theme = room.theme;
   element("room-stage").dataset.scene = room.scene;
   applyRoomCopy();

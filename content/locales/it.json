@@ -53,6 +53,8 @@
     "help": "Consulta le regole",
     "audioOn": "Suoni attivi: spegni",
     "audioOff": "Suoni spenti: accendi",
+    "menu": "Altri comandi",
+    "language": "Lingua: italiano. Passa all'inglese",
     "reset": "Ricomincia la stanza",
     "progress": "{solved} / {total} meccanismi riattivati",
     "devices": "Meccanismi della stanza",

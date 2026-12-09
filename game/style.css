@@ -401,8 +401,25 @@ math-field:focus-visible {
 .hud-actions {
   grid-area: actions;
   justify-self: end;
+  position: relative;
   display: flex;
   gap: 10px;
+}
+
+/* Comandi secondari (suoni, lingua, ricomincia): in riga sugli schermi larghi,
+   nel menu a hamburger su quelli stretti (vedi in fondo, `max-width: 600px`). */
+.hud-more {
+  display: contents;
+}
+
+.menu-button {
+  display: none;
+}
+
+/* Il codice della lingua a cui si passa, in un pulsante rotondo. */
+.lang-button {
+  font-size: 20px;
+  letter-spacing: 0.02em;
 }
 
 .round-button {
@@ -1875,4 +1892,39 @@ kbd {
 .welcome-lines .speech[data-who="voce"] blockquote {
   font-family: var(--theme-story-font);
   font-style: italic;
+}
+
+/* Menu a hamburger: ⌂ e ? restano in vista, il resto sta in un pannello. */
+@media (max-width: 600px) {
+  .menu-button {
+    display: block;
+  }
+
+  .hud-more {
+    display: none;
+    position: absolute;
+    z-index: 3;
+    top: calc(100% + 8px);
+    right: 0;
+    gap: 6px;
+    padding: 8px;
+    border: 3px solid var(--ink, #3a2418);
+    border-radius: 18px;
+    background: var(--theme-paper, #fff1d2);
+    box-shadow: 0 6px 0 rgba(58, 36, 24, 0.35);
+  }
+
+  .hud-actions.is-open .hud-more {
+    display: flex;
+  }
+
+  .hud-actions.is-open .menu-button {
+    transform: translateY(-2px) rotate(-6deg);
+  }
+}
+
+@media (max-width: 440px) {
+  .lang-button {
+    font-size: 15px;
+  }
 }

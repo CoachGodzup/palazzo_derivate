@@ -44,6 +44,12 @@ async function closePassage(page: Page): Promise<void> {
   await expect(book).toHaveCount(0);
 }
 
+/** Su schermi stretti i comandi secondari stanno nel menu a hamburger: lo apre. */
+async function openHudMenu(page: Page): Promise<void> {
+  const menu = page.locator("#menu-button");
+  if (await menu.isVisible()) await menu.click();
+}
+
 async function enterCourt(page: Page): Promise<void> {
   await page.goto("/");
   await page.getByRole("button", { name: /Entra nella corte/ }).click();
@@ -132,6 +138,7 @@ test.describe("corte delle meridiane", () => {
     await expect(litLayer(page, "sigil")).toHaveCount(1);
     await expect(page.locator("#hud-score")).toHaveText("100");
 
+    await openHudMenu(page);
     await page.getByRole("button", { name: "Ricomincia la stanza" }).first().click();
     await page.getByRole("button", { name: /Sì, ricomincia/ }).click();
     await expect(page.locator(".layer.is-on")).toHaveCount(0);
@@ -561,6 +568,7 @@ test.describe("suoni", () => {
     const button = page.locator("#audio-button");
     await expect(button).toHaveAttribute("aria-pressed", "true");
 
+    await openHudMenu(page);
     await button.click();
     await expect(button).toHaveAttribute("aria-pressed", "false");
     await page.reload();
@@ -616,5 +624,36 @@ test.describe("lingua inglese", () => {
     await page.locator("#rules-dialog").getByRole("button", { name: "Italiano" }).click();
     await expect(page.locator("html")).toHaveAttribute("lang", "it");
     await expect(page.locator("#room-title")).toHaveText("La Corte delle Meridiane");
+  });
+});
+
+test.describe("pulsante di lingua", () => {
+  test("il pulsante in alto passa da italiano a inglese e ritorno", async ({ page }) => {
+    await enterCourt(page);
+    await expect(page.locator("html")).toHaveAttribute("lang", "it");
+    await openHudMenu(page);
+    await expect(page.locator("#lang-button")).toHaveText("EN");
+    await page.locator("#lang-button").click();
+
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
+    await expect(page.locator("#room-title")).toHaveText("The Court of Sundials");
+    await openHudMenu(page);
+    await expect(page.locator("#lang-button")).toHaveText("IT");
+    await page.locator("#lang-button").click();
+    await expect(page.locator("html")).toHaveAttribute("lang", "it");
+  });
+
+  test("su schermo stretto i comandi secondari stanno nell'hamburger", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await enterCourt(page);
+    const menu = page.locator("#menu-button");
+    await expect(menu).toBeVisible();
+    await expect(page.locator("#lang-button")).toBeHidden();
+    await menu.click();
+    await expect(menu).toHaveAttribute("aria-expanded", "true");
+    await expect(page.locator("#lang-button")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(menu).toHaveAttribute("aria-expanded", "false");
+    await expect(page.locator("#lang-button")).toBeHidden();
   });
 });

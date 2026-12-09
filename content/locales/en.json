@@ -53,6 +53,8 @@
     "help": "Read the rules",
     "audioOn": "Sound on: turn off",
     "audioOff": "Sound off: turn on",
+    "menu": "More controls",
+    "language": "Language: English. Switch to Italian",
     "reset": "Restart the room",
     "progress": "{solved} / {total} mechanisms reawakened",
     "devices": "Mechanisms in the room",

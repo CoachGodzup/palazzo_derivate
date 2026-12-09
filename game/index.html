@@ -51,26 +51,52 @@
             ?
           </button>
           <button
-            class="round-button audio-button"
-            id="audio-button"
+            class="round-button menu-button"
+            id="menu-button"
             type="button"
-            aria-pressed="true"
-            aria-label="Suoni attivi"
-            title="Suoni attivi"
+            aria-expanded="false"
+            aria-controls="hud-more"
+            aria-label="Altri comandi"
+            title="Altri comandi"
+            data-i18n-aria-label="hud.menu"
+            data-i18n-title="hud.menu"
           >
-            ♪
+            ☰
           </button>
-          <button
-            class="round-button"
-            id="reset-button"
-            type="button"
-            aria-label="Ricomincia la stanza"
-            title="Ricomincia la stanza"
-            data-i18n-aria-label="hud.reset"
-            data-i18n-title="hud.reset"
-          >
-            ↻
-          </button>
+          <div class="hud-more" id="hud-more">
+            <button
+              class="round-button audio-button"
+              id="audio-button"
+              type="button"
+              aria-pressed="true"
+              aria-label="Suoni attivi"
+              title="Suoni attivi"
+            >
+              ♪
+            </button>
+            <button
+              class="round-button lang-button"
+              id="lang-button"
+              type="button"
+              aria-label="Lingua: italiano. Passa all'inglese"
+              title="Lingua: italiano. Passa all'inglese"
+              data-i18n-aria-label="hud.language"
+              data-i18n-title="hud.language"
+            >
+              EN
+            </button>
+            <button
+              class="round-button"
+              id="reset-button"
+              type="button"
+              aria-label="Ricomincia la stanza"
+              title="Ricomincia la stanza"
+              data-i18n-aria-label="hud.reset"
+              data-i18n-title="hud.reset"
+            >
+              ↻
+            </button>
+          </div>
         </div>
         <p id="scene-state" class="scene-state" role="status"></p>
       </header>
