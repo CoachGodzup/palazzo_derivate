@@ -140,7 +140,7 @@ Poi la cornice si chiude. Fuori dal palazzo del sultano spunta l'alba, e la mill
 
 ### 6.1 I passaggi fra i capitoli
 
-Il filo che lega le sale. Quando una sala si riaccende, prima del riepilogo si apre una tavola di Dulac a tutto schermo, nello stile del prologo: sopra, in oro, la frase della Voce del Palazzo; sotto, l'outro di Sherazade, che chiude la sala e annuncia la successiva. La musica è _Suspended time_, ripresa ogni volta da un punto diverso. «Prosegui» porta al riepilogo, «Salta» ed Esc chiudono subito.
+Il filo che lega le sale. Quando una sala si riaccende si apre prima il riepilogo del capitolo; poi una tavola di Dulac a tutto schermo, nello stile del prologo: sopra, in oro, la frase della Voce del Palazzo; sotto, l'outro di Sherazade, che chiude la sala e annuncia la successiva. La musica è _Suspended time_, ripresa ogni volta da un punto diverso. «Prosegui» porta al capitolo successivo, «Salta» lo raggiunge subito.
 
 Così ogni capitolo si chiude come una pagina del libro di Sherazade, e la Voce parla sempre nello stesso posto: quando nel finale si rivela, il giocatore riconosce la voce delle tavole. Le tavole (`game/assets/tavole/`, crediti in `game/CREDITS.md`) sono scelte per il fenomeno della sala: un vecchio con il bastone e la sua ombra per la corte, una vasca per le fontane, le giare per il bazar, le lanterne che girano per la torre, uno specchio per la galleria, un cavaliere nel vento per le campane, una città di luci per l'osservatorio.
 

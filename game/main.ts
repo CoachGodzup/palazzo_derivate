@@ -692,8 +692,8 @@ function completeRoomIfDone(): void {
   if (finale?.music) {
     window.setTimeout(() => gameAudio.changeTrack(finale.music, finale.musicAt), 1500);
   }
-  // Poi il dialogo della sala completata e la chiusa di Sherazade (il finale
-  // nella Camera), e solo dopo arriva il riepilogo.
+  // Poi il dialogo della sala completata, il riepilogo e infine la tavola di
+  // Sherazade, prima di passare al capitolo successivo.
   window.setTimeout(
     () => {
       showPassage(
@@ -703,6 +703,7 @@ function completeRoomIfDone(): void {
           outro: room.outro,
           dialogue: linesFor("complete"),
         },
+        leavePassage,
         showCompletion,
       );
     },
@@ -727,7 +728,53 @@ function completeRoomForPreview(): void {
   completeRoomIfDone();
 }
 
-function showCompletion(): void {
+/**
+ * Cosa esegue la CTA del riepilogo: aprire la tavola del passaggio (`showStory`)
+ * oppure, quando il riepilogo si riapre dalla stanza, navigare al capitolo.
+ */
+let completionContinue: (() => void) | null = null;
+
+/**
+ * Prepara i pulsanti del riepilogo. Con `showStory` la CTA è «Prosegui» e porta
+ * alla tavola di Sherazade; senza, torna al comportamento normale (capitolo
+ * successivo oppure ammirare la stanza).
+ */
+function configureCompletion(showStory?: () => void): void {
+  completionContinue = showStory ?? null;
+  const nextButton = element<HTMLButtonElement>("next-room");
+  const closeButton = element<HTMLButtonElement>("close-completion");
+  if (showStory) {
+    nextButton.hidden = false;
+    element("next-room-label").textContent = "Prosegui";
+    // «Ammira la stanza» resta disponibile: chiude il riepilogo e mostra il
+    // passaggio in fondo alla stanza, senza aprire la tavola.
+    closeButton.hidden = false;
+    closeButton.className = "text-button";
+    return;
+  }
+  nextButton.hidden = !nextRoom;
+  element("next-room-label").textContent = nextRoom
+    ? (room.copy.next ?? `Prosegui: ${nextRoom.name}`)
+    : "";
+  closeButton.hidden = false;
+  closeButton.className = nextRoom ? "text-button" : "primary-button";
+}
+
+/** La CTA del riepilogo: prima la tavola del passaggio, poi il capitolo successivo. */
+function leaveCompletion(): void {
+  element<HTMLDialogElement>("completion-dialog").close();
+  const action = completionContinue;
+  completionContinue = null;
+  if (action) action();
+  else if (nextRoom) goToRoom(nextRoom.slug);
+}
+
+/** Finita la tavola che chiude il capitolo, si passa al successivo. */
+function leavePassage(): void {
+  if (nextRoom) goToRoom(nextRoom.slug);
+}
+
+function showCompletion(showStory?: () => void): void {
   if (room.page) {
     fillPage(element("completion-page"), room.page, room.pageFix, true);
     markPageFound();
@@ -737,12 +784,13 @@ function showCompletion(): void {
   element("final-attempts").textContent = String(totalAttempts());
   element("final-hints").textContent = String(totalHints());
   element("final-time").textContent = formatTime(totalActiveMs());
+  configureCompletion(showStory);
   const dialog = element<HTMLDialogElement>("completion-dialog");
   if (!dialog.open) {
     gameAudio.play("complete");
     dialog.showModal();
   }
-  element<HTMLButtonElement>(nextRoom ? "next-room" : "close-completion").focus();
+  element<HTMLButtonElement>(showStory || nextRoom ? "next-room" : "close-completion").focus();
 }
 
 interface VerificationResult {
@@ -878,6 +926,7 @@ function resetRoom(): void {
   element<HTMLDialogElement>("confirm-dialog").close();
   render();
   renderScene();
+  element("room-stage").classList.remove("is-admiring");
   gameAudio.setAmbient("spento");
   gameAudio.changeTrack(musicFor(room.slug, room.theme));
   showToast(room.copy.resetToast, "↻");
@@ -997,8 +1046,11 @@ function bind(): void {
   });
   element("confirm-reset").addEventListener("click", resetRoom);
 
+  element("next-room").addEventListener("click", leaveCompletion);
   element("close-completion").addEventListener("click", () => {
     element<HTMLDialogElement>("completion-dialog").close();
+    // Il passaggio in fondo alla stanza compare solo quando la si ammira.
+    element("room-stage").classList.add("is-admiring");
   });
   element("replay-button").addEventListener("click", () => {
     element<HTMLDialogElement>("completion-dialog").close();
@@ -1177,12 +1229,11 @@ function applyRoomCopy(): void {
 
   const nextButton = element<HTMLButtonElement>("next-room");
   nextButton.hidden = !nextRoom;
-  if (nextRoom) {
-    element("next-room-label").textContent = copy.next ?? `Prosegui: ${nextRoom.name}`;
-    nextButton.addEventListener("click", () => goToRoom(nextRoom.slug));
-    // Con una stanza successiva il passaggio è l'azione principale.
-    element("close-completion").className = "text-button";
-  }
+  element("next-room-label").textContent = nextRoom
+    ? (copy.next ?? `Prosegui: ${nextRoom.name}`)
+    : "";
+  // Con una stanza successiva il passaggio è l'azione principale.
+  if (nextRoom) element("close-completion").className = "text-button";
 
   // Mentre si ammira la stanza completata, in basso resta il passaggio alla
   // successiva; nell'ultimo capitolo riapre il riepilogo.

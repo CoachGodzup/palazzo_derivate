@@ -6,7 +6,8 @@
  * - Il prologo si apre da solo la prima volta che si entra nella corte, poi
  *   con `?prologo` o dal taccuino; dopo viene l'arrivo (`arrival.ts`).
  * - Il passaggio chiude ogni capitolo: prima il dialogo della sala completata,
- *   poi una tavola con la chiusa di Sherazade, prima del riepilogo.
+ *   poi il riepilogo, infine una tavola con la chiusa di Sherazade che porta al
+ *   capitolo successivo.
  * - La Camera del Tempo chiude con il finale: la tavola del Visir, il dialogo
  *   del documento di progetto (§11) e l'ultima tavola di Sherazade. Suona il
  *   brano della vittoria, ripreso dal punto in cui era nella Camera.
@@ -152,10 +153,17 @@ export function showPrologue(onDone: () => void): void {
 /**
  * Il passaggio che chiude un capitolo: il dialogo della sala completata, poi la
  * tavola con la chiusa di Sherazade. La Camera del Tempo apre invece il finale.
+ *
+ * `beforeStory` si inserisce fra il dialogo e la tavola: la corte lo usa per
+ * mostrare prima il riepilogo e lasciare la tavola come ultima schermata.
  */
-export function showPassage(room: PassageRoom, onDone: () => void): void {
+export function showPassage(
+  room: PassageRoom,
+  onDone: () => void,
+  beforeStory?: (showStory: () => void) => void,
+): void {
   if (room.slug === "camera") {
-    showFinale(room, onDone);
+    showFinale(room, onDone, beforeStory);
     return;
   }
   const plate = PASSAGE_PLATES[room.slug];
@@ -163,26 +171,34 @@ export function showPassage(room: PassageRoom, onDone: () => void): void {
     lines: room.dialogue,
     label: "Dialogo a sala completata",
     onDone: () => {
-      if (!plate) {
-        onDone();
-        return;
-      }
-      showTale({
-        label: "Fine del capitolo: racconta Sherazade",
-        variant: "is-passage",
-        plates: [{ ...plate, text: room.outro }],
-        finalLabel: "Prosegui",
-        // Ogni passaggio riprende il brano da un punto diverso.
-        musicFrom: (room.number * 23) % 150,
-        onDone,
-      });
+      const showStory = (): void => {
+        if (!plate) {
+          onDone();
+          return;
+        }
+        showTale({
+          label: "Fine del capitolo: racconta Sherazade",
+          variant: "is-passage",
+          plates: [{ ...plate, text: room.outro }],
+          finalLabel: "Prosegui",
+          // Ogni passaggio riprende il brano da un punto diverso.
+          musicFrom: (room.number * 23) % 150,
+          onDone,
+        });
+      };
+      if (beforeStory) beforeStory(showStory);
+      else showStory();
     },
   });
 }
 
 /** Il finale: il palazzo riparte, il dialogo della libertà, la chiusa di Sherazade. */
-function showFinale(room: PassageRoom, onDone: () => void): void {
-  const close = (): void =>
+function showFinale(
+  room: PassageRoom,
+  onDone: () => void,
+  beforeStory?: (showStory: () => void) => void,
+): void {
+  const showStory = (): void =>
     showTale({
       label: "Finale: racconta Sherazade",
       variant: "is-finale",
@@ -207,6 +223,14 @@ function showFinale(room: PassageRoom, onDone: () => void): void {
     finalLabel: "Prosegui",
     musicFrom: 120,
     ...victory(),
-    onDone: () => showDialogue({ lines: room.dialogue, label: "Dialogo finale", onDone: close }),
+    onDone: () =>
+      showDialogue({
+        lines: room.dialogue,
+        label: "Dialogo finale",
+        onDone: () => {
+          if (beforeStory) beforeStory(showStory);
+          else showStory();
+        },
+      }),
   });
 }

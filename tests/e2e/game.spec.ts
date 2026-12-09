@@ -24,10 +24,19 @@ test.beforeEach(async ({ page }, testInfo) => {
 });
 
 /**
- * Chiude la tavola di Sherazade che conclude il capitolo e apre il riepilogo.
- * Il dialogo della sala completata, che viene prima, lo salta il gestore dei
- * dialoghi di `beforeEach`.
+ * Dalla fine di un capitolo: il dialogo della sala completata lo salta il
+ * gestore di `beforeEach`; il riepilogo si apre prima e la tavola di Sherazade
+ * dopo. Qui si apre la tavola con «Prosegui» e poi la si chiude, il che porta
+ * al capitolo successivo.
  */
+async function openPassage(page: Page): Promise<void> {
+  const completion = page.locator("#completion-dialog");
+  await expect(completion).toBeVisible({ timeout: 8_000 });
+  await completion.getByRole("button", { name: "Prosegui" }).click();
+  await expect(completion).not.toBeVisible();
+}
+
+/** Chiude la tavola di Sherazade che conclude il capitolo. */
 async function closePassage(page: Page): Promise<void> {
   const book = page.locator("dialog.book");
   await expect(book).toBeVisible({ timeout: 8_000 });
@@ -106,11 +115,13 @@ test.describe("corte delle meridiane", () => {
     await expect(litLayer(page, "gate")).toHaveCount(1);
 
     await expect(page.locator(".room-stage")).toHaveClass(/is-complete/);
-    await closePassage(page);
-    await expect(page.locator("#completion-dialog")).toBeVisible();
+    // Il riepilogo arriva prima della tavola e chiude con «Prosegui».
+    const completion = page.locator("#completion-dialog");
+    await expect(completion).toBeVisible({ timeout: 8_000 });
     await expect(page.locator("#final-score")).toHaveText("400");
-    await page.getByRole("button", { name: /Ammira la corte/ }).click();
-    await expect(page.locator(".device").first()).not.toBeVisible();
+    await openPassage(page);
+    await closePassage(page);
+    await expect(page).toHaveURL(/stanza=fontane/);
   });
 
   test("ripristina la corte dopo un reload e la spegne con il reset @smoke", async ({ page }) => {
@@ -184,18 +195,21 @@ test.describe("sala degli ingranaggi", () => {
     await expect(litLayer(page, "great")).toHaveCount(1);
 
     await expect(page.locator(".room-stage")).toHaveClass(/is-complete/);
-    // Prima parla la Voce, poi Sherazade chiude il capitolo con una tavola.
+    // Prima parla la Voce, poi il riepilogo, e solo alla fine Sherazade chiude
+    // il capitolo con una tavola.
     const dialogue = page.locator("dialog.dialogue-scene");
     await expect(dialogue).toBeVisible({ timeout: 8_000 });
     await expect(dialogue.locator(".dialogue-text")).toHaveText("Nessuna ruota gira da sola.");
     await dialogue.getByRole("button", { name: /Avanti/ }).click();
+    const completion = page.locator("#completion-dialog");
+    await expect(completion).toBeVisible({ timeout: 8_000 });
+    await expect(page.locator("#final-score")).toHaveText("400");
+    await expect(completion.getByRole("button", { name: "Prosegui" })).toBeVisible();
+    await completion.getByRole("button", { name: "Prosegui" }).click();
     const book = page.locator("dialog.book");
     await expect(book).toBeVisible({ timeout: 8_000 });
     await expect(book.locator(".book-text")).toContainText("Galleria degli Specchi");
-    await book.getByRole("button", { name: "Prosegui" }).click();
-    await expect(page.locator("#completion-dialog")).toBeVisible();
-    await expect(page.locator("#final-score")).toHaveText("400");
-    await expect(page.locator("#next-room")).toContainText("Entra nella Galleria degli Specchi");
+    await expect(book.getByRole("button", { name: "Prosegui" })).toBeVisible();
   });
 
   test("ha progressi separati dalla corte", async ({ page }) => {
@@ -317,12 +331,10 @@ test.describe("campagna", () => {
     await solve(page, /sigillo solare/, "2x+2");
     await solve(page, /porta delle meridiane/, "6x-5");
 
-    // Il passaggio si prende dal riepilogo: il pulsante in fondo alla stanza ha lo
-    // stesso testo e compare per un attimo prima che il riepilogo si apra.
+    // Il riepilogo precede la tavola: si prosegue prima al riepilogo, poi si
+    // chiude la tavola e si scende alle fontane.
+    await openPassage(page);
     await closePassage(page);
-    const completion = page.locator("#completion-dialog");
-    await expect(completion).toBeVisible();
-    await completion.getByRole("button", { name: /Scendi nel Cortile delle Fontane/ }).click();
     await expect(page).toHaveURL(/stanza=fontane/);
     await expect(page.locator("#room-title")).toHaveText("Il Cortile delle Fontane");
     await expect(page.locator("#welcome-eyebrow")).toHaveText("Capitolo II · Mattina");
@@ -332,30 +344,21 @@ test.describe("campagna", () => {
     await expect(page.locator("#room-title")).toHaveText("Il Cortile delle Fontane");
   });
 
-  test("chi ammira la stanza completata trova in basso il passaggio alla successiva", async ({
-    page,
-  }) => {
+  test("il riepilogo mostra l'iscrizione corretta prima della tavola", async ({ page }) => {
     await enterCourt(page);
     await solve(page, /Lo gnomone/, "2x");
     await solve(page, /passo dell'ombra/, "4");
     await solve(page, /sigillo solare/, "2x+2");
     await solve(page, /porta delle meridiane/, "6x-5");
 
-    await closePassage(page);
-    // Il riepilogo mostra l'iscrizione della corte cancellata e corretta.
+    // Il riepilogo arriva prima della tavola e mostra l'iscrizione cancellata e corretta.
+    const completion = page.locator("#completion-dialog");
+    await expect(completion).toBeVisible({ timeout: 8_000 });
     const completionPage = page.locator("#completion-page");
     await expect(completionPage.locator("s")).toContainText("la derivata di 5 è 5");
     await expect(completionPage.locator(".notebook-fix")).toContainText("(5)′ = 0");
-    await page.getByRole("button", { name: /Ammira la corte/ }).click();
-    // L'iscrizione compare sulla soglia solo a sala completata, e risulta già trovata.
-    await expect(
-      page.getByRole("button", { name: "Un'iscrizione con il sigillo del Visir" }),
-    ).toHaveClass(/is-found/);
-    await expect(page.locator("#completion-dialog")).not.toBeVisible();
-    const next = page.locator("#room-next-button");
-    await expect(next).toBeVisible();
-    await expect(next).toContainText("Scendi nel Cortile delle Fontane");
-    await next.click();
+    await openPassage(page);
+    await closePassage(page);
     await expect(page).toHaveURL(/stanza=fontane/);
   });
 
