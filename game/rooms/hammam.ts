@@ -18,7 +18,7 @@
  * - `hotdoor` (l'uscita): la porta monumentale della camera calda; spenta è
  *   chiusa, accesa le ante si aprono su una luce ambrata.
  *
- * Asset ripresi dalla torre (`assets/tower/`): colonne, portale. Il resto è
+ * Asset ripresi dalla torre (`assets/tower/`): il portale. Il resto è
  * disegnato in SVG semplice nello stile; le quattro icone sono in
  * `assets/hammam/`. Il dettaglio che si accende a stanza completata: il
  * calore dorato che riempie la sala. Crediti in `CREDITS.md`.
@@ -29,7 +29,6 @@ import domeIcon from "../assets/hammam/dome_star.svg";
 import doorIcon from "../assets/hammam/door.svg";
 import pipeIcon from "../assets/hammam/pipe.svg";
 import tabletIcon from "../assets/hammam/tablet.svg";
-import column from "../assets/tower/arch/column.png";
 import doorLeft from "../assets/portale/door-left.svg";
 import doorRight from "../assets/portale/door-right.svg";
 import portal from "../assets/portale/portal.svg";
@@ -351,16 +350,11 @@ function background(): string {
     `<defs><radialGradient id="hm-vignette" cx="640" cy="300" r="780" gradientUnits="userSpaceOnUse">` +
     `<stop offset="0.5" stop-color="#1c1008" stop-opacity="0"/><stop offset="1" stop-color="#1c1008" stop-opacity="0.55"/></radialGradient></defs>` +
     `<rect x="-1300" y="-200" width="3900" height="1200" fill="url(#hm-vignette)"/>`;
-  const columns = [-2, -1, 0, 1, 2]
-    .map((k) => bayCenter(k) + BAY.half)
-    .map((x) => image(column, x - 36, FLOOR - 372, 72, 374))
-    .join("");
   return [
     `<rect x="-1300" y="-400" width="3900" height="1600" fill="${PETROL_DEEP}"/>`,
     walls(),
     vault(),
     dado(),
-    columns,
     floor(),
     vignette,
     group("hm-haze-bank", haze()),
