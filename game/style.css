@@ -1449,8 +1449,11 @@ kbd {
   }
 }
 
-/* Telefoni stretti: quattro pulsanti rotondi e il punteggio sulla stessa riga. */
-@media (max-width: 400px) {
+/* Telefoni stretti: quattro pulsanti rotondi e il punteggio sulla stessa riga.
+   La soglia arriva a 440 px perché fra 401 e 414 px i pulsanti da 48 px e il
+   punteggio non ci stavano più: l'HUD sbordava a destra e l'ultimo pulsante
+   (ricomincia) restava tagliato. */
+@media (max-width: 440px) {
   .hud {
     column-gap: 8px;
   }
@@ -1480,8 +1483,8 @@ kbd {
   }
 }
 
-/* Sotto i 340 px le stelle (decorative) lasciano posto ai pulsanti. */
-@media (max-width: 340px) {
+/* Sotto i 370 px le stelle (decorative) lasciano posto ai pulsanti. */
+@media (max-width: 370px) {
   .stars {
     display: none;
   }

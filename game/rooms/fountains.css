@@ -16,32 +16,6 @@
   display: none;
 }
 
-/* Onde: la riga di tessere d'acqua scorre di una tessera (64) e ricomincia. */
-.layer.is-on .fo-wave {
-  animation: fo-wave 4s linear infinite;
-}
-
-.layer.is-on .fo-wave-fast {
-  animation-duration: 2s;
-}
-
-@keyframes fo-wave {
-  to {
-    transform: translateX(-64px);
-  }
-}
-
-/* Il velo d'acqua del salsabil scende lento sulla lastra. */
-.layer.is-on .fo-veil {
-  animation: fo-veil 3.2s linear infinite;
-}
-
-@keyframes fo-veil {
-  to {
-    transform: translateY(64px);
-  }
-}
-
 .layer.is-on .fo-streak {
   animation: fo-streak 2.6s ease-in infinite;
 }
@@ -125,28 +99,60 @@
   transform: rotate(90deg);
 }
 
-/* L'acqua nei tubi: capsule che scendono (passo 30). */
-.layer.is-on .fo-pipe-d {
-  animation: fo-pipe-d 1.1s linear infinite;
+/* Particelle della fontana: gocce che schizzano e anelli sull'acqua.
+   Ogni goccia è due animazioni su due elementi: il guscio va in orizzontale (lineare),
+   la goccia sale e ricade (ease-out poi ease-in), così la traiettoria è una parabola.
+   Parametri per goccia: --dx, --rise, --fall, --dur, --delay. Solo transform e opacity. */
+.layer.is-on .fo-spray {
+  animation: fo-spray-x var(--dur) var(--delay) linear infinite;
 }
 
-@keyframes fo-pipe-d {
+.layer.is-on .fo-drop {
+  animation: fo-spray-y var(--dur) var(--delay) infinite;
+}
+
+@keyframes fo-spray-x {
   to {
-    transform: translateY(30px);
+    transform: translateX(var(--dx));
   }
 }
 
-/* Il filo d'acqua che cade e la cascatella dell'acquedotto. */
-.layer.is-on .fo-stream,
-.layer.is-on .fo-pour {
-  transform-box: fill-box;
-  transform-origin: 50% 0;
-  animation: fo-stream 1.2s ease-in-out infinite alternate;
+@keyframes fo-spray-y {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  10% {
+    opacity: 1;
+  }
+  38% {
+    transform: translateY(calc(var(--rise) * -1));
+    animation-timing-function: ease-in;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(var(--fall));
+    opacity: 0;
+  }
 }
 
-@keyframes fo-stream {
+.layer.is-on .fo-ripple {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: fo-ripple 2.2s linear infinite;
+}
+
+@keyframes fo-ripple {
   from {
-    transform: scaleY(0.78);
+    transform: scale(0.2);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1.15);
+    opacity: 0;
   }
 }
 
@@ -192,15 +198,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .layer.is-on .fo-wave,
-  .layer.is-on .fo-veil,
   .layer.is-on .fo-streak,
   .layer.is-on .fo-glint,
   .layer.is-on .fo-fish,
   .layer.is-on .fo-bubble,
-  .layer.is-on .fo-pipe-d,
-  .layer.is-on .fo-stream,
-  .layer.is-on .fo-pour,
   .layer.is-on .fo-noria,
   .layer.is-on .fo-bucket-up {
     animation: none;
@@ -208,5 +209,10 @@
 
   .fo-valve {
     transition: none;
+  }
+
+  .fo-spray,
+  .fo-ripple {
+    display: none;
   }
 }

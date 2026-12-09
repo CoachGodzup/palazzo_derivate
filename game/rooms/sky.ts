@@ -66,6 +66,18 @@ const group = (className: string, content: string): string =>
 const picture = (href: string, x: number, y: number, width: number, ratio: number): string =>
   image(href, x, y, width, width * ratio);
 
+/**
+ * Passo di una fila di nuvole, in unità di scena (lo stesso numero è in
+ * `sky.css`, `@keyframes sky-drift`). Le nuvole di una fila stanno entro un
+ * passo e la fila è copiata una volta a sinistra: scorrendo di un passo si
+ * ritrova uguale a se stessa, quindi le nuvole vanno sempre nello stesso verso
+ * e rientrano senza rimbalzi.
+ */
+const CLOUD_PERIOD = 1700;
+/** Una fila di nuvole che scorre in continuo (`sky-drift` più vicina, `-slow` lontana: parallasse). */
+const cloudRow = (className: string, content: string): string =>
+  group(className, `${content}<g transform="translate(${-CLOUD_PERIOD} 0)">${content}</g>`);
+
 /** Gradiente verticale; la prima fermata vale per tutto ciò che sta più in alto. */
 function gradient(id: string, stops: [number, string][], from = -260, to = HORIZON): string {
   const colors = stops
@@ -161,11 +173,11 @@ function dawn(): string {
     ]) +
     image(glow, 20, -40, 420) +
     group("sky-dawn-sun", image(sunOrange, 168, 150, 120)) +
-    group(
+    cloudRow(
       "sky-drift",
       picture(cloud1Warm, 520, 90, 240, 242 / 406) + picture(cloud3Warm, 1080, 30, 220, 278 / 432),
     ) +
-    group(
+    cloudRow(
       "sky-drift-slow",
       picture(cloud2Warm, -200, 60, 170, 312 / 392) +
         picture(cloud1Warm, 860, -120, 160, 242 / 406),
@@ -187,13 +199,13 @@ function morning(): string {
       [1, "#fff0c4"],
     ]) +
     skyline(skylineDay, HORIZON - 10) +
-    group(
+    cloudRow(
       "sky-drift",
       picture(cloud1, 120, 120, 230, 242 / 406) +
         picture(cloud3, 820, 70, 270, 278 / 432) +
         picture(cloud2, 460, 250, 150, 312 / 392),
     ) +
-    group(
+    cloudRow(
       "sky-drift-slow",
       picture(cloud3, -180, 230, 200, 278 / 432) +
         picture(cloud1, 1150, 220, 190, 242 / 406) +
@@ -250,11 +262,11 @@ function sunset(): string {
     image(glow, 400, 180, 480) +
     image(sunOrange, 548, 330, 184) +
     skyline(skylineDusk, HORIZON - 10) +
-    group(
+    cloudRow(
       "sky-drift",
       picture(cloud1Warm, 100, 190, 260, 242 / 406) + picture(cloud3Warm, 880, 150, 250, 278 / 432),
     ) +
-    group(
+    cloudRow(
       "sky-drift-slow",
       picture(cloud2Warm, 360, 40, 150, 312 / 392) + picture(cloud1Warm, 1020, 330, 180, 242 / 406),
     ) +
@@ -279,7 +291,7 @@ function night(): string {
     halo("sky-notte-moon", "#fff0b8", 860, 110, 170, 0.5) +
     image(moon, 790, 30, 150, 154) +
     skyline(skylineNight, HORIZON - 10) +
-    group(
+    cloudRow(
       "sky-drift",
       picture(cloud1Night, 130, 300, 220, 242 / 406) +
         picture(cloud2Night, 960, 180, 120, 312 / 392),

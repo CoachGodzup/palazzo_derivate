@@ -62,8 +62,17 @@ const AXIS = 640;
 
 /** Raggio e perno del quadrante, in coordinate dell'uscita (origine in x = 640). */
 const QUAD = { x: 166, y: FLOOR + 56, r: 136 };
-/** La stella polare, nell'arco a destra del portale: il quadrante acceso la punta (circa 68°). */
+/**
+ * La stella polare, dove punta il quadrante acceso (circa 68°).
+ *
+ * In orizzontale il quadrante sta a destra del portale ed è specchiato: la
+ * stella è nell'arco a destra. In verticale il quadrante sta a sinistra e non
+ * è specchiato, quindi la stella deve stare nell'arco a sinistra, lungo la
+ * linea di mira. Con la sola posizione orizzontale (x = 960) restava fuori
+ * dall'inquadratura verticale e il quadrante sembrava mirare al vuoto.
+ */
 const POLESTAR = { x: 960, y: 206 };
+const POLESTAR_PORTRAIT = { x: 424, y: 315 };
 
 const INK = "#3a2418";
 const BRASS = "#d6a64f";
@@ -293,6 +302,14 @@ function floor(): string {
   );
 }
 
+/** La stella polare con il suo alone, centrata in `pos`. */
+function polestarAt(pos: { x: number; y: number }): string {
+  return (
+    image(glow, pos.x - 110, pos.y - 110, 220, 220) +
+    at(pos.x, pos.y, group("os-polestar", centered(polestar, 96)))
+  );
+}
+
 function background(): string {
   const tile = 44;
   const defs =
@@ -307,10 +324,11 @@ function background(): string {
     group("os-hall", loggia() + parapet()),
     floor(),
     // A stanza completata si accende la stella polare, dove punta il quadrante.
+    // La posizione cambia con l'inquadratura (vedi `POLESTAR`).
     group(
       "when-on sky-fade",
-      image(glow, POLESTAR.x - 110, POLESTAR.y - 110, 220, 220) +
-        at(POLESTAR.x, POLESTAR.y, group("os-polestar", centered(polestar, 96))),
+      group("os-only-landscape", polestarAt(POLESTAR)) +
+        group("os-only-portrait", polestarAt(POLESTAR_PORTRAIT)),
     ),
   ].join("");
 }
