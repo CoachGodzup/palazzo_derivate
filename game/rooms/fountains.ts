@@ -41,6 +41,7 @@
 import "./fountains.css";
 import type { SceneDefinition } from "../scene";
 import { sky } from "./sky";
+import { waterSurface } from "../water";
 import bubbleDot from "../assets/fountains/bubble_dot.svg";
 import bubbleRing from "../assets/fountains/bubble_ring.svg";
 import fishOrange from "../assets/fountains/fish_orange.svg";
@@ -168,16 +169,38 @@ function inScene(layout: Layout, kind: string, content: string): string {
 
 /* --- Acqua ---------------------------------------------------------------- */
 
-/** Acqua con la riga delle onde che scorre; `fast` per i canali. */
+/**
+ * Acqua a doppia mappa di Voronoi in tempo reale (vedi `water.ts`): fondo
+ * piatto e sopra la superficie calcolata dallo shader. `fast` per i canali
+ * stretti. Senza WebGL resta il colore di fondo.
+ */
 function waterRows(width: number, height: number, fast = false): string {
-  const tiles = Math.ceil(width / 64) + 2;
-  const row = Array.from({ length: tiles }, (_, i) =>
-    image(waterTop, i * 64, 0, 64.5, height),
-  ).join("");
   return (
     `<rect width="${width}" height="${height}" fill="${WATER}"/>` +
-    group(`fo-wave${fast ? " fo-wave-fast" : ""}`, row) +
+    waterSurface(width, height, { fast }) +
     `<rect width="${width}" height="6" fill="${INK}" opacity="0.18"/>`
+  );
+}
+
+let streamId = 0;
+
+/**
+ * Un filo d'acqua verticale (rettangolo arrotondato col contorno) con dentro la
+ * cascata dello shader, in scala. `className` porta l'oscillazione in CSS;
+ * `foam` mette la schiuma di labbro e base.
+ */
+function streamWater(x: number, y: number, w: number, h: number, className: string): string {
+  const id = `fo-stream-${streamId++}`;
+  const inset = 1;
+  const iw = w - 2 * inset;
+  const ih = h - 2 * inset;
+  return (
+    `<g class="${className}">` +
+    `<defs><clipPath id="${id}"><rect x="${x + inset}" y="${y + inset}" width="${iw}" height="${ih}" rx="${w / 2 - inset}"/></clipPath></defs>` +
+    `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${w / 2}" fill="${WATER}" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>` +
+    `<g clip-path="url(#${id})"><g transform="translate(${x + inset} ${y + inset})">` +
+    waterSurface(iw, ih, { fall: { top: iw / 2, bottom: iw / 2 } }) +
+    `</g></g></g>`
   );
 }
 
@@ -287,10 +310,7 @@ function spout(x: number, y: number): string {
     group(
       "fo-only-landscape",
       group("when-off", drop(x, y + 24, 0.7)) +
-        group(
-          "when-on",
-          `<rect class="fo-stream" x="${x - 4}" y="${y + 12}" width="8" height="${fall}" rx="4" fill="${WATER}" ${O3}/>`,
-        ),
+        group("when-on", streamWater(x - 4, y + 12, 8, fall, "fo-stream")),
     )
   );
 }
@@ -623,12 +643,12 @@ function dry(): string {
       .join("")}</g>` +
     drop(-36, stopAt + 30, 0.9) +
     drop(30, stopAt + 40, 0.75);
-  const veilTiles = Array.from({ length: 4 }, (_, c) =>
-    Array.from({ length: 5 }, (_, r) =>
-      image(water, -128 + c * 64, TOP - 64 + r * 64, 64.5, 64.5),
-    ).join(""),
-  ).join("");
-  const veilOn = `<g clip-path="url(#fo-veil-clip)"><g opacity="0.92">${group("fo-veil", veilTiles)}</g>${glints([-44, -4, 32, -22], TOP + 10, 22, "fo-streak")}</g>`;
+  // Velo acceso: la cascata (vedi `water.ts`), con i suoi bordi ondulati dentro
+  // il clip della lastra; le incisioni del marmo si vedono appena sotto.
+  const veilOn =
+    `<g clip-path="url(#fo-veil-clip)"><g opacity="0.92" transform="translate(-120 ${TOP})">` +
+    `${waterSurface(240, BOTTOM - TOP, { fall: { top: hw(TOP, 25), bottom: hw(BOTTOM, 25) } })}</g>` +
+    `${glints([-44, -4, 32, -22], TOP + 10, 22, "fo-streak")}</g>`;
   const slab =
     `<defs><clipPath id="fo-veil-clip"><polygon points="${poly(22)}"/></clipPath><clipPath id="fo-slab-clip"><polygon points="${surface}"/></clipPath></defs>` +
     // contatto con il muro
@@ -712,16 +732,8 @@ function channels(): string {
       `<defs><clipPath id="fo-pipe-${i}"><rect x="${x - 4}" y="${HEADER_Y + 12}" width="8" height="${length - 24}" rx="4"/></clipPath></defs>` +
       group(
         "when-on",
-        `<g clip-path="url(#fo-pipe-${i})"><rect x="${x - 4}" y="${HEADER_Y}" width="8" height="${length}" fill="${WATER}"/><g class="fo-pipe-d">${range(
-          0,
-          length,
-          30,
-        )
-          .map(
-            (d) =>
-              `<rect x="${x - 4}" y="${HEADER_Y + d - 30}" width="8" height="11" rx="4" fill="#d9f2ff"/>`,
-          )
-          .join("")}</g></g>`,
+        `<g clip-path="url(#fo-pipe-${i})"><rect x="${x - 4}" y="${HEADER_Y}" width="8" height="${length}" fill="${WATER}"/>` +
+          `<g transform="translate(${x - 4} ${HEADER_Y + 12})">${waterSurface(8, length - 24, { fall: { top: 4.5, bottom: 4.5, foam: false } })}</g></g>`,
       );
     return (
       rect(x - 10, HEADER_Y, 20, length, BRASS, 6) +
@@ -735,10 +747,7 @@ function channels(): string {
       ) +
       // spento: la goccia resta sospesa; acceso: il filo cade nella canaletta
       group("when-off", drop(x, NOZZLE + 28, 0.95)) +
-      group(
-        "when-on",
-        `<rect class="fo-stream" x="${x - 4}" y="${NOZZLE + 10}" width="8" height="${CANAL.waterTop - NOZZLE - 8}" rx="4" fill="${WATER}" ${O3}/>`,
-      )
+      group("when-on", streamWater(x - 4, NOZZLE + 10, 8, CANAL.waterTop - NOZZLE - 8, "fo-stream"))
     );
   }).join("");
   const wheels = PIPES.map(({ x, wheel }) => handwheel(x, wheel)).join("");
@@ -820,7 +829,10 @@ function well(): string {
       tw - 14,
       8,
       group("when-off", `<rect width="${tw}" height="8" fill="${GLASS}"/>`) +
-        group("when-on", waterRows(tw, 8, true)),
+        group(
+          "when-on",
+          waterSurface(tw, 8, { fall: { top: 4.5, bottom: 4.5, foam: false, turn: true } }),
+        ),
     ) +
     // da spenta: un getto sospeso a mezz'aria sotto la bocca, in goccioline
     group(
@@ -833,10 +845,7 @@ function well(): string {
         `<path d="M 14 -190 Q 28 -196 34 -212" fill="none" stroke="${INK}" stroke-width="13" stroke-linecap="round"/><path d="M 14 -190 Q 28 -196 34 -212" fill="none" stroke="${GLASS}" stroke-width="6" stroke-linecap="round"/>` +
         drop(24, -176, 0.7),
     ) +
-    group(
-      "when-on",
-      `<rect class="fo-pour" x="199" y="-214" width="10" height="230" rx="5" fill="${WATER}" ${O3}/>`,
-    );
+    group("when-on", streamWater(199, -214, 10, 230, "fo-pour"));
   const inside = (w: number, h: number): string =>
     group("when-off", stoneBed(w, h)) + group("when-on", waterRows(w, h));
   const b = basin({
@@ -882,14 +891,20 @@ function grand(): string {
       ),
     );
   const doorSkyView = `<svg x="${door.x}" y="${door.y}" width="${door.half * 2}" height="${door.height}" viewBox="0 0 160 256" preserveAspectRatio="xMidYMid slice">${image(doorSky, -48, 0, 256)}</svg>`;
-  const W = 340;
-  const POOL_TOP = 526;
-  const win = { y: POOL_TOP + 16 };
+  // La piscina a quadrilobo (come quella del Partal all'Alhambra), incassata nel
+  // lastricato e vista di sbieco: una croce dalle estremità tonde. Piccola: sta fra i
+  // tubi e la noria, nei 94 px fra la base del muro (FLOOR) e la canaletta.
+  const QA = 135; // semi-lunghezza dei bracci laterali
+  const QC = 52; // semi-larghezza di un braccio (raggio delle estremità)
+  const QB = 100; // semi-lunghezza dei bracci davanti e dietro
+  const QS = 0.34; // schiacciamento verticale
+  const QY = 561; // centro, in coordinate di scena
+  const win = { y: QY - QB * QS };
   // Il riflesso è il portale rovesciato sulla linea dell'acqua e accorciato:
   // nella finestra stretta si vede la porta e il cielo oltre le ante.
-  const mirrorY = win.y;
+  const mirrorY = FLOOR;
   const mirrored =
-    `<g transform="translate(0 ${mirrorY * 1.3}) scale(1 -0.3)" opacity="0.9">` +
+    `<g transform="translate(0 ${mirrorY * (1 + QS)}) scale(1 ${-QS})" opacity="0.9">` +
     image(portal, -width / 2, top, width, height) +
     doorSkyView +
     `</g>`;
@@ -918,31 +933,38 @@ function grand(): string {
         group("fo-fish", at(w * 0.16, h * 0.4, image(fishOrange, 0, 0, 34))) +
         `<g transform="translate(${w / 2} 0)">${glints([-130, -70, 56, 110], 8, 36, "fo-streak")}</g>`,
     );
-  const p = basin({
-    cx: 0,
-    width: W,
-    top: POOL_TOP,
-    inner: 30,
-    face: 30,
-    inside,
-    // la bocca sotto la vasca: la canaletta entra qui
-    onFace: (faceTop, bottom) =>
-      path(
-        `M -15 ${bottom} L -15 ${faceTop + 12} A 15 13 0 0 1 15 ${faceTop + 12} L 15 ${bottom} Z`,
-        "#6d5a44",
-        O3,
-      ) +
-      group(
-        "when-on",
-        `<svg x="-13" y="${faceTop + 8}" width="26" height="${bottom - faceTop - 8}" viewBox="0 0 26 ${bottom - faceTop - 8}">${waterRows(26, bottom - faceTop - 8, true)}</svg>`,
-      ),
-  });
+  const quatrefoil = (): string => {
+    const f = (n: number): string => n.toFixed(1);
+    const arc = (x: number, y: number): string => `A ${QC} ${f(QC * QS)} 0 0 1 ${f(x)} ${f(y)}`;
+    const d =
+      `M ${-QC} ${f(-(QB - QC) * QS)} ${arc(QC, -(QB - QC) * QS)} L ${QC} ${f(-QC * QS)} L ${QA - QC} ${f(-QC * QS)} ` +
+      `${arc(QA - QC, QC * QS)} L ${QC} ${f(QC * QS)} L ${QC} ${f((QB - QC) * QS)} ${arc(-QC, (QB - QC) * QS)} ` +
+      `L ${-QC} ${f(QC * QS)} L ${-(QA - QC)} ${f(QC * QS)} ${arc(-(QA - QC), -QC * QS)} L ${-QC} ${f(-QC * QS)} Z`;
+    const ring = (dy: number, outer: string, inner: string): string =>
+      `<path d="${d}" transform="translate(0 ${dy})" fill="${inner}" stroke="${INK}" stroke-width="26" stroke-linejoin="round"/>` +
+      `<path d="${d}" transform="translate(0 ${dy})" fill="${inner}" stroke="${outer}" stroke-width="20" stroke-linejoin="round"/>`;
+    return (
+      `<g transform="translate(0 ${QY})">` +
+      `<defs><clipPath id="fo-quat-clip"><path d="${d}"/></clipPath></defs>` +
+      shadow(0, QB * QS + 14, QA + 14, 11) +
+      // il fianco di marmo, poi il bordo
+      ring(9, MARBLE_SHADE, MARBLE_SHADE) +
+      ring(0, MARBLE, MARBLE) +
+      `<g clip-path="url(#fo-quat-clip)"><g transform="translate(${-QA} ${f(-QB * QS)})">${inside(2 * QA, 2 * QB * QS)}</g></g>` +
+      `<path d="${d}" fill="none" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>` +
+      // il getto al centro: da spento una goccia sospesa, da acceso la cascata
+      rect(-11, -5, 22, 12, BRASS, 4, O3) +
+      group("when-off", drop(0, -30, 0.8)) +
+      group("when-on", streamWater(-4, -56, 8, 52, "fo-stream")) +
+      `</g>`
+    );
+  };
   return (
     image(portal, -width / 2, top, width, height) +
     doorSkyView +
     leaf(-1) +
     leaf(1) +
-    p.svg +
+    quatrefoil() +
     canalFor("grand")
   );
 }
