@@ -31,8 +31,9 @@ def test_campaign_loads_independently_from_cwd(monkeypatch):
     campaign = load_campaign()
     assert campaign.version == "gioco-2"
     # Otto capitoli più la stanza segreta del tesoro: quattro meccanismi
-    # principali e uno segreto ciascuno.
-    assert len(campaign.mechanisms) == 45
+    # principali e uno segreto ciascuno, ma sette principali nella Camera del
+    # Tempo (sei sigilli e la clessidra).
+    assert len(campaign.mechanisms) == 48
     assert {POLYNOMIAL, PRODUCT, RADICAL} <= set(campaign.mechanisms)
 
 
