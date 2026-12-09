@@ -275,10 +275,24 @@
 }
 
 /*
- * Il livello della sabbia si cambia tagliandola dall'alto (`clip-path`), non
- * schiacciandola: la sagoma resta quella disegnata dentro il vetro.
- * Il tempo del Visir è finito: il bulbo alto è vuoto, la sabbia tutta in basso.
+ * Con WebGL la sabbia è lo shader di `game/sand.ts` (colore = `color` del
+ * canvas, livelli e moto dalle fasi); queste sagome sono la riserva senza WebGL:
+ * ferme, con il bulbo alto vuoto finché il vetro è fumé, mezze piene poi.
  */
+.fo-sand {
+  color: #5a0a14;
+  transition: color 1.6s ease;
+}
+
+.room-stage:is([data-phase="3"], [data-phase="4"], [data-phase="5"], [data-phase="6"], .is-complete)
+  .fo-sand {
+  color: #f0c46a;
+}
+
+.sand-live .tm-sand {
+  display: none;
+}
+
 .tm-sand-top {
   clip-path: inset(100% 0 0 0);
 }
@@ -287,46 +301,14 @@
   clip-path: inset(0 0 0 0);
 }
 
-/* Un granello fermo nel collo; dalla fase 3 un filo di sabbia scorre. */
-.tm-grain.t2,
-.tm-grain.t3 {
-  opacity: 0;
-}
-
-.tm-grain {
-  transform: translateY(80px);
+.room-stage:is([data-phase="3"], [data-phase="4"], [data-phase="5"], [data-phase="6"], .is-complete)
+  .tm-sand-top {
+  clip-path: inset(50% 0 0 0);
 }
 
 .room-stage:is([data-phase="3"], [data-phase="4"], [data-phase="5"], [data-phase="6"], .is-complete)
-  .tm-grain {
-  animation: tm-grain 1.1s linear infinite;
-}
-
-.room-stage:is([data-phase="3"], [data-phase="4"], [data-phase="5"], [data-phase="6"], .is-complete)
-  .tm-grain.t2 {
-  animation-delay: -0.37s;
-}
-
-.room-stage:is([data-phase="3"], [data-phase="4"], [data-phase="5"], [data-phase="6"], .is-complete)
-  .tm-grain.t3 {
-  animation-delay: -0.74s;
-}
-
-@keyframes tm-grain {
-  0% {
-    transform: translateY(0);
-    opacity: 0;
-  }
-  15% {
-    opacity: 1;
-  }
-  85% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(var(--tm-fall, 210px));
-    opacity: 0;
-  }
+  .tm-sand-bottom {
+  clip-path: inset(35% 0 0 0);
 }
 
 /* L'alone rosso del Visir: pulsa alla soglia, si spegne con l'onda. */
@@ -378,44 +360,6 @@
   }
 }
 
-/*
- * La clessidra è simmetrica: a fine giro torna dritta senza che si veda, e la
- * sabbia si scambia nello stesso istante (a 2 s su 14), poi scende.
- */
-.layer.is-on .tm-sand-top {
-  animation: tm-refill-top 14s linear forwards;
-}
-
-.layer.is-on .tm-sand-bottom {
-  animation: tm-refill-bottom 14s linear forwards;
-}
-
-@keyframes tm-refill-top {
-  0%,
-  14.2% {
-    clip-path: inset(100% 0 0 0);
-  }
-  14.3% {
-    clip-path: inset(0 0 0 0);
-  }
-  100% {
-    clip-path: inset(50% 0 0 0);
-  }
-}
-
-@keyframes tm-refill-bottom {
-  0%,
-  14.2% {
-    clip-path: inset(0 0 0 0);
-  }
-  14.3% {
-    clip-path: inset(88% 0 0 0);
-  }
-  100% {
-    clip-path: inset(35% 0 0 0);
-  }
-}
-
 .layer.is-on .tm-wave {
   opacity: 0;
   animation: tm-wave 1.8s 2s ease-out;
@@ -437,27 +381,15 @@
   .tm-gear,
   .tm-flicker,
   .tm-vein,
-  .tm-grain,
   .tm-hg-red,
   .layer.is-on .tm-seal-ring,
   .layer.is-on .tm-hg-gold,
   .layer.is-on .tm-flip,
   .layer.is-on .tm-wave,
   .room-stage .tm-vein,
-  .room-stage .tm-grain,
   .room-stage .tm-gear,
   .room-stage .tm-hg-red {
     animation: none;
-  }
-
-  .layer.is-on .tm-sand-top {
-    animation: none;
-    clip-path: inset(0 0 0 0);
-  }
-
-  .layer.is-on .tm-sand-bottom {
-    animation: none;
-    clip-path: inset(88% 0 0 0);
   }
 }
 
