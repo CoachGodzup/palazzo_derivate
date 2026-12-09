@@ -57,7 +57,6 @@ const LAPIS = "#2456b8";
 const TURQUOISE = "#21a3a8";
 const EMERALD = "#2f9e63";
 const CRIMSON = "#d3202a";
-const AMBER = "#ffb347";
 
 /** L'arco a ferro di cavallo del portale della clessidra: centro e raggio medio. */
 const ARCH = { cx: 640, cy: 205 };
@@ -119,8 +118,8 @@ function skies(): string {
  * cornice a muqarnas, fascia d'iscrizione, muri di lapislazzuli con arabeschi
  * d'oro, finestre a sesto acuto e nicchie, zoccolo di marmo e pavimento a
  * scacchi in prospettiva. Al centro il portale della clessidra, sul modello
- * della Puerta de San Esteban (`portal`). La velatura `tm-corrupt` (moltiplica)
- * vira l'oro in carminio e il blu in nero finché la sala non è risolta.
+ * della Puerta de San Esteban (`portal`). Finché la sala non è risolta, il
+ * viraggio `tm-corrupt` manda il blu in arancio e il verde in bruno.
  */
 
 const IVORY = "#f1e6cc";
@@ -613,24 +612,50 @@ function vines(): string {
 }
 
 /**
- * Il viraggio infernale: una velatura cremisi in moltiplica, più un velo nero.
- * Sull'oro dà carminio, sul blu quasi nero, sull'avorio rosso. Si dirada poco
- * di fase in fase e sparisce solo a sala risolta (`time.css`).
+ * Il viraggio infernale. Una matrice di colore, ricavata ai minimi quadrati
+ * dai colori della sala, manda il lapislazzuli in arancio, il turchese e lo
+ * smeraldo in bruno e lascia l'oro all'oro; sopra, una velatura cremisi e
+ * nera (`tm-veil`) che si dirada a ogni sigillo. La sala virata è una copia (`<use>`) dell'architettura
+ * stesa sopra l'originale: si dirada poco di fase in fase e sparisce a sala
+ * risolta (`time.css`), scoprendo i colori veri.
  */
+const SHIFT_MATRIX =
+  "0.737 -0.412 0.623 0 0.297 " +
+  "0.516 0.117 0.427 0 -0.056 " +
+  "0.305 0.105 0.411 0 -0.209 " +
+  "0 0 0 1 0";
+
 function corruption(): string {
-  return group(
-    "tm-corrupt",
-    `<g mask="url(#tm-corrupt-mask)">` +
-      rect(-1300, TOP, 3900, FLOOR + 1600 - TOP, "#a3121f", ' style="mix-blend-mode:multiply"') +
-      rect(-1300, TOP, 3900, FLOOR + 1600 - TOP, "#0c0306", ' opacity="0.48"') +
-      `</g>`,
+  return (
+    `<defs><filter id="tm-shift" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">` +
+    `<feColorMatrix type="matrix" values="${SHIFT_MATRIX}"/></filter></defs>` +
+    group(
+      "tm-corrupt",
+      `<use href="#tm-arch" filter="url(#tm-shift)" mask="url(#tm-corrupt-mask)"/>`,
+    ) +
+    // Sopra il viraggio, la velatura cremisi e nera che si dirada a ogni
+    // sigillo acceso.
+    group(
+      "tm-veil",
+      `<g mask="url(#tm-corrupt-mask)">` +
+        rect(
+          -1300,
+          TOP,
+          3900,
+          FLOOR + 1600 - TOP,
+          "#a3121f",
+          ' style="mix-blend-mode:multiply" opacity="0.6"',
+        ) +
+        rect(-1300, TOP, 3900, FLOOR + 1600 - TOP, "#0c0306", ' opacity="0.34"') +
+        `</g>`,
+    )
   );
 }
 
 /**
  * Fenditure che bruciano lungo i giunti dell'architettura: i bordi dell'alfiz,
  * i giunti dei conci, l'intradosso, le cornici delle campate, le fughe del
- * pavimento. Rosse, poi ambra (fase 2), poi spente (fase 4).
+ * pavimento. Gialle, poi più pallide (fase 2), poi spente (fase 4).
  */
 function cracks(): string {
   const { alfizLeft, alfizRight, alfizTop, band: B, inner, outer, impost, lintel } = PORTAL;
@@ -678,7 +703,8 @@ function cracks(): string {
       .join("");
   return group(
     "tm-until-4",
-    group("tm-until-2", draw(CRIMSON, "#ffd2a0")) + group("tm-from-2", draw(AMBER, "#fff3c4")),
+    group("tm-until-2", draw("#ffc21a", "#fff6c8")) +
+      group("tm-from-2", draw("#ffe27a", "#fffbe6")),
   );
 }
 
@@ -762,15 +788,17 @@ function background(): string {
     windowMask() +
     noMihrabMask() +
     skies() +
+    `<g id="tm-arch">` +
     walls() +
     arcade() +
     floor() +
+    defrag() +
     zellige() +
     portal() +
     archDecor() +
     vines() +
     lectern(1170) +
-    defrag() +
+    `</g>` +
     corruption() +
     cracks() +
     vein() +
@@ -850,17 +878,12 @@ function hourglass(): string {
         `<g class="tm-grain${i > 1 ? ` t${i}` : ""}"><circle cx="1456" cy="1500" r="15" class="tm-sand" stroke="${INK}" stroke-width="7"/></g>`,
     )
     .join("");
-  // Fumo cremisi dentro il vetro, che si dirada alla fase 3.
-  const smoke =
-    `<g class="tm-until-3"><ellipse cx="1455" cy="1080" rx="380" ry="260" fill="#2a0509" opacity="0.6"/>` +
-    `<ellipse cx="1455" cy="1760" rx="380" ry="260" fill="#2a0509" opacity="0.6"/></g>`;
   const clock =
     `<svg x="${-W / 2}" y="${-PLINTH - CLOCK}" width="${W}" height="${CLOCK}" viewBox="990 700 930 1430" overflow="visible" style="--tm-fall:260px">` +
     glass +
     asClass(top, "tm-sand tm-sand-top") +
     asClass(bottom, "tm-sand tm-sand-bottom") +
     grains +
-    smoke +
     baseBottom +
     baseTop +
     shine +

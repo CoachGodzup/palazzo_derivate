@@ -32,8 +32,8 @@ colore.
 
 È il centro della scena: alta 360 su un basamento, incorniciata da un **arco a
 ferro di cavallo di bronzo annerito** che regge i sei sigilli e torna d'oro alla
-fase 2. Viene da Sand Clock di sonild (CC0), incorporata come SVG. Il vetro è
-velato di fumo cremisi fino alla fase 3, la sabbia è nera e cremisi e sta tutta
+fase 2. Viene da Sand Clock di sonild (CC0), incorporata come SVG. La sabbia è
+nera e cremisi fino alla fase 3 e sta tutta
 in basso: il tempo del Visir è finito. Il livello della sabbia cambia con un
 taglio (`clip-path`), non schiacciandola, così la sagoma resta dentro il vetro.
 
@@ -58,14 +58,19 @@ quanto basta a coprire la ruota. I sei sigilli sono incastonati negli stipiti,
 tre per lato.
 
 **Viraggio infernale.** I colori veri si vedono solo a sala risolta. Finché si
-risolvono le derivate una velatura cremisi in moltiplica e un velo nero
-(`tm-corrupt`) virano l'oro in carminio, il blu in nero e l'avorio in rosso; si
-dirada appena di fase in fase (da 0,95 a 0,72) e sparisce con l'onda finale.
+risolvono le derivate la sala è virata (`tm-corrupt`): una matrice di colore,
+ricavata ai minimi quadrati dai colori della sala, manda il lapislazzuli in
+arancio, il turchese e lo smeraldo in bruno e lascia l'oro all'oro. Sopra, una
+velatura cremisi e nera (`tm-veil`) si dirada a ogni sigillo acceso, fin quasi
+a sparire alla fase 6. Il viraggio è una copia
+(`<use>`) dell'architettura stesa sull'originale: si dirada di fase in fase (da
+1 a 0,7) e sparisce con l'onda finale, scoprendo i colori veri. (La prima
+versione, una velatura cremisi e nera, rendeva la sala quasi illeggibile.)
 
 **Fenditure.** Larghe e incandescenti, corrono lungo i giunti dell'architettura:
 bordi dell'alfiz, giunti dei conci e intradosso, cornici delle campate, linee
-della cornice e dell'iscrizione, fughe del pavimento. Rosse, ambra dalla fase 2,
-spente dalla fase 4.
+della cornice e dell'iscrizione, fughe del pavimento. Gialle come neon, più
+pallide dalla fase 2, spente dalla fase 4.
 
 **Testi.** Benvenuto, pulsante d'ingresso («Affronta il Visir»), consegne delle
 prove e messaggi della Camera sono riscritti in tono incalzante.
@@ -123,8 +128,8 @@ verificate con SymPy.
 ## 5. Le sei fasi di colore
 
 `data-phase` sullo stage conta i sigilli accesi (0–6). La sala è disegnata nei
-colori veri e la corruzione sta sopra, a livelli: una velatura cremisi e nera
-(`tm-corrupt`) che si dirada a ogni fase, più gli elementi `tm-from-N` (compaiono
+colori veri e la corruzione sta sopra, a livelli: il viraggio (`tm-corrupt`) che
+si dirada a ogni fase, più gli elementi `tm-from-N` (compaiono
 dalla fase N) e `tm-until-N` (spariscono dalla fase N), in `time.css`.
 
 | Fase               | Cosa cambia                                                                                                                     |
@@ -132,7 +137,7 @@ dalla fase N) e `tm-until-N` (spariscono dalla fase N), in `time.css`.
 | 0 · **Corruzione** | Velatura fitta, cielo rosso e fermo, crepe rosse nel muro, braci sospese, fiamme rosse immobili, sigilli carminio, sabbia nera. |
 | 1 · **Crepa**      | Una vena di lapislazzuli si disegna nel pavimento; le braci ricominciano a cadere.                                              |
 | 2 · **Ingranaggi** | L'arco torna d'oro, le ruote girano, le crepe passano all'ambra.                                                                |
-| 3 · **Vetro**      | Il fumo nel vetro si dirada, la sabbia si fa d'oro e scorre nel collo; maioliche turchesi sulla fascia bassa.                   |
+| 3 · **Vetro**      | La sabbia si fa d'oro e scorre nel collo; maioliche turchesi sulla fascia bassa.                                                |
 | 4 · **Fiamme**     | Bracieri azzurri e vivi; archi delle finestre bordati di lapislazzuli e oro, con rosette; le crepe si spengono.                 |
 | 5 · **Cielo**      | Il cielo rosso si apre sulla notte stellata; le braci spariscono; rampicanti e fiori sui davanzali.                             |
 | 6 · **Soglia**     | Resta solo l'alone rosso della clessidra, che pulsa: la clessidra si può affrontare.                                            |

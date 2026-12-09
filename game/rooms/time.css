@@ -72,24 +72,24 @@
 }
 
 /*
- * Il viraggio infernale (velatura cremisi in moltiplica e velo nero) tiene la
- * sala rossa e nera finché si risolvono le derivate: si dirada appena di fase
+ * Il viraggio infernale (blu in arancio, verde in bruno, velatura di rosso)
+ * tiene la sala corrotta finché si risolvono le derivate: si dirada di fase
  * in fase e i colori veri della Tilya-Kori tornano solo con l'onda finale.
  */
 .tm-corrupt {
-  opacity: 0.95;
+  opacity: 1;
 }
 
 .room-stage[data-phase="1"] .tm-corrupt {
-  opacity: 0.92;
+  opacity: 0.95;
 }
 
 .room-stage[data-phase="2"] .tm-corrupt {
-  opacity: 0.88;
+  opacity: 0.9;
 }
 
 .room-stage[data-phase="3"] .tm-corrupt {
-  opacity: 0.84;
+  opacity: 0.85;
 }
 
 .room-stage[data-phase="4"] .tm-corrupt {
@@ -97,11 +97,45 @@
 }
 
 .room-stage[data-phase="5"] .tm-corrupt {
-  opacity: 0.76;
+  opacity: 0.75;
 }
 
 .room-stage[data-phase="6"] .tm-corrupt {
-  opacity: 0.72;
+  opacity: 0.7;
+}
+
+/* La velatura cremisi e nera si dirada a ogni sigillo, fin quasi a sparire. */
+.tm-veil {
+  opacity: 1;
+  transition: opacity 1.6s ease;
+}
+
+.room-stage[data-phase="1"] .tm-veil {
+  opacity: 0.84;
+}
+
+.room-stage[data-phase="2"] .tm-veil {
+  opacity: 0.68;
+}
+
+.room-stage[data-phase="3"] .tm-veil {
+  opacity: 0.52;
+}
+
+.room-stage[data-phase="4"] .tm-veil {
+  opacity: 0.36;
+}
+
+.room-stage[data-phase="5"] .tm-veil {
+  opacity: 0.2;
+}
+
+.room-stage[data-phase="6"] .tm-veil {
+  opacity: 0.08;
+}
+
+.room-stage.is-complete .tm-veil {
+  opacity: 0;
 }
 
 .room-stage.is-complete .tm-corrupt {
@@ -430,7 +464,7 @@
 /* --- Easter egg: la deframmentazione di Windows 98 sul pavimento ------------ */
 
 .tm-defrag {
-  opacity: 0.9;
+  opacity: 0.45;
   transition: opacity 1.2s ease;
 }
 
