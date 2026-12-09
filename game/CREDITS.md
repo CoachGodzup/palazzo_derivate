@@ -170,7 +170,7 @@ salsabil con il velo d'acqua (spento: vetro azzurro opaco, fermo a metà), le
 condotte d'ottone con il collettore e i tre volantini, la ruota di legno della
 noria con i secchi e l'acquedotto a un arco, la canaletta incassata nel
 pavimento, la galleria in ombra dietro gli archi (cassettoni, stucco, alicatado,
-porte e lampade), le fontanelle a calice e le giare d'acqua, le gocce sospese, il riflesso
+porte e lampade), le palme dietro il tetto del portico (`palm()`), le fontanelle a calice e le giare d'acqua, le gocce sospese, il riflesso
 del portale (lo stesso portale rovesciato e accorciato) e le aperture ad arco a
 ferro di cavallo nel muro (`fountains.ts`). Niente più stelline di completamento.
 `bucket.svg` e `terrain_sand_horizontal_middle.svg` restano qui perché li usano

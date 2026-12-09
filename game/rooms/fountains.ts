@@ -642,10 +642,77 @@ function sideGarden(): string {
   return parts.join("");
 }
 
+/**
+ * Una palma che spunta da dietro il portico: il tronco sale in ombra dietro la
+ * gronda (la fascia opaca del portico lo nasconde) e solo la chioma, con il
+ * suo ciuffo di datteri, esce sopra il tetto. Origine locale nel centro della
+ * chioma; `lean` la inclina di qualche grado, `delay` sfasa il leggero
+ * ondeggiare (`.fo-palm-crown` in `fountains.css`).
+ */
+function palm(x: number, top: number, scale: number, lean: number, delay: number): string {
+  const frond = (angle: number, side: 1 | -1, fill: string, length: number): string => {
+    const l = length;
+    return (
+      `<g transform="scale(${side} 1) rotate(${angle})">` +
+      `<path d="M 0 0 Q ${l * 0.45} ${-l * 0.42} ${l} ${l * 0.1} Q ${l * 0.5} ${-l * 0.1} 0 ${l * 0.07} Z" fill="${fill}" ${O}/>` +
+      `<path d="M 6 0 Q ${l * 0.45} ${-l * 0.24} ${l * 0.86} ${l * 0.07}" fill="none" stroke="#2f6b3a" stroke-width="2.5" stroke-linecap="round"/>` +
+      `</g>`
+    );
+  };
+  // Prima le foglie lontane (più scure e più alte), poi quelle vicine.
+  const back = [-86, -58, -30].flatMap((a) => [
+    frond(a, 1, "#3f8f4a", 104),
+    frond(a, -1, "#3f8f4a", 104),
+  ]);
+  const front = [-72, -44, -16, 14, 44].flatMap((a) => [
+    frond(a, 1, "#62b955", 118),
+    frond(a, -1, "#62b955", 118),
+  ]);
+  const rings = range(36, 190, 22)
+    .map(
+      (y) =>
+        `<path d="M ${-8 - y * 0.012} ${y} Q 0 ${y + 6} ${9 + y * 0.012} ${y}" fill="none" stroke="#7a4d2b" stroke-width="3" stroke-linecap="round"/>`,
+    )
+    .join("");
+  return (
+    `<g transform="translate(${x} ${top}) rotate(${lean}) scale(${scale})">` +
+    `<path d="M -9 230 Q -6 110 -5 10 L 5 10 Q 6 110 10 230 Z" fill="#a9774a" ${O}/>` +
+    rings +
+    `<g class="fo-palm-crown" style="animation-delay:${delay}s">` +
+    back.join("") +
+    circle(-7, 12, 7, "#7a4d2b", O3) +
+    circle(8, 14, 7, "#7a4d2b", O3) +
+    front.join("") +
+    `</g></g>`
+  );
+}
+
+/**
+ * Palme dietro il portico, ai due lati dell'inquadratura e fin dove servono
+ * sugli schermi larghi: rompono la linea piatta del tetto. Altezze e
+ * inclinazioni diverse, e mai due uguali accanto.
+ */
+function palms(): string {
+  const spec: [number, number, number, number][] = [
+    // [x, y della chioma, scala, inclinazione]
+    [118, 26, 1.1, -4],
+    [372, 52, 0.85, 3],
+    [905, 40, 0.95, -3],
+    [1168, 16, 1.2, 4],
+    [-190, 44, 1, 3],
+    [1470, 36, 0.9, -5],
+    [-520, 18, 1.15, -3],
+    [1790, 50, 0.85, 4],
+  ];
+  return spec.map(([x, y, k, lean], i) => palm(x, y, k, lean, -i * 0.9)).join("");
+}
+
 function background(): string {
   const { shade, garden } = arcade();
   return [
     sky("mattina"),
+    // Le palme stanno dietro al portico: il tetto ne nasconde i tronchi.
+    palms(),
     garden,
     // Il portico è in ombra fresca: più scuro, freddo e poco saturo.
     group(
