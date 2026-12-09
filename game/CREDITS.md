@@ -350,26 +350,24 @@ Kenney dentro l'ovale.
 | `crest.png`                                 | Puzzle Pack II, `Tiles grey/tileGrey_41.png`                                          | grigi → argento caldo, bordo `#3a2418` (il sigillo sopra il portale)                                    |
 | `glint_star8.png`                           | Particle Pack, `particleWhite_6`                                                      | luminanza → trasparenza, tinta crema (luccichii)                                                        |
 
-### Sale del Vento e delle Campane — `assets/bells/`
+### L'Hammam delle Soglie — `assets/hammam/`
 
-Nessun pack di Kenney ha campane, tende o carillon: gli sprite di questa sala
-sono **disegnati in SVG semplice** nello stile della demo-3 (contorno `#3a2418`,
-colori pieni) e sono opera del progetto, senza licenza esterna. La sala riusa
-inoltre, senza copiarli, gli asset della torre (`assets/tower/arch/`: muro,
-colonne, portale, ante; `assets/tower/kenney/`: pavimento, stella),
-`assets/fountains/terrain_sand_horizontal_middle.svg` (davanzali) e il cielo
-comune (`assets/sky/`).
+Le quattro icone dei pulsanti sono **disegnate in SVG semplice** nello stile
+della demo-3 (contorno `#3a2418`, colori pieni) e sono opera del progetto,
+senza licenza esterna. Cupola, condutture, nicchia, lampada, vapore e raggi
+sono disegnati in codice (`rooms/hammam.ts`). La sala riusa inoltre, senza
+copiarli, gli asset della torre (`assets/tower/arch/`: muro, colonne, portale,
+ante; `assets/tower/kenney/`: pavimento, stella) e
+`assets/fountains/terrain_sand_horizontal_middle.svg` (davanzali).
 
-| File                                                    | Origine                                                          |
-| ------------------------------------------------------- | ---------------------------------------------------------------- |
-| `bell_bronze.svg`, `bell_copper.svg`, `bell_teal.svg`   | disegnati in SVG (campana in tre colori: bronzo, rame, turchese) |
-| `curtain.svg`                                           | disegnato in SVG (tenda bombata con orlo a onde)                 |
-| `carillon_wheel.svg`                                    | disegnato in SVG (ruota con pioli)                               |
-| `ribbon_gold.svg`, `ribbon_rose.svg`, `ribbon_teal.svg` | disegnati in SVG (nastri portati dal vento)                      |
-| `leaf.svg`, `note.svg`                                  | disegnati in SVG (foglia, nota musicale)                         |
+| File            | Origine                                          |
+| --------------- | ------------------------------------------------ |
+| `dome_star.svg` | disegnato in SVG (stella a otto punte in cupola) |
+| `pipe.svg`      | disegnato in SVG (condotta di bronzo ad angolo)  |
+| `tablet.svg`    | disegnato in SVG (nicchia con tavola incisa)     |
+| `door.svg`      | disegnato in SVG (porta ad arco con stella)      |
 
-Anche telai di legno, asta, anelli, battagli e onde sonore sono disegnati in
-codice (`rooms/bells.ts`).
+Ispirazione architettonica: Baños de Comares (Alhambra) e Bañuelo di Granada.
 
 ### Camera del Tempo — `assets/time/`
 
@@ -435,18 +433,18 @@ Altre tavole dello stesso libro di Dulac (stessa licenza, fonte e ritocco del
 prologo). Ognuna chiude un capitolo insieme all'outro di Sherazade e alla frase
 della Voce (`game/prologue.ts`).
 
-| File               | Originale su Wikimedia Commons                                      | Dove                      |
-| ------------------ | ------------------------------------------------------------------- | ------------------------- |
-| `corte.jpg`        | `File:Stories from the Arabian nights - London 1907 - plate 06.jpg` | fine della corte          |
-| `fontane.jpg`      | `File:Stories from the Arabian nights - London 1907 - plate 28.jpg` | fine delle fontane        |
-| `bazar.jpg`        | `File:Stories from the Arabian nights - London 1907 - plate 23.jpg` | fine del bazar            |
-| `torre.jpg`        | `File:Stories from the Arabian nights - London 1907 - plate 12.jpg` | fine della torre          |
-| `specchi.jpg`      | `File:Stories from the Arabian nights - London 1907 - plate 30.jpg` | fine degli specchi        |
-| `campane.jpg`      | `File:Stories from the Arabian nights - London 1907 - plate 27.jpg` | fine delle campane        |
-| `osservatorio.jpg` | `File:Stories from the Arabian nights - London 1907 - plate 10.jpg` | fine dell'osservatorio    |
-| `visir.jpg`        | `File:Stories from the Arabian nights - London 1907 - plate 17.jpg` | finale, il Visir          |
-| `maestro.jpg`      | `File:Stories from the Arabian nights - London 1907 - plate 13.jpg` | finale, la Voce si rivela |
-| `tesoro.jpg`       | `File:Stories from the Arabian nights - London 1907 - plate 18.jpg` | fine della stanza segreta |
+| File               | Originale su Wikimedia Commons                                      | Dove                                                            |
+| ------------------ | ------------------------------------------------------------------- | --------------------------------------------------------------- |
+| `corte.jpg`        | `File:Stories from the Arabian nights - London 1907 - plate 06.jpg` | fine della corte                                                |
+| `fontane.jpg`      | `File:Stories from the Arabian nights - London 1907 - plate 28.jpg` | fine delle fontane                                              |
+| `bazar.jpg`        | `File:Stories from the Arabian nights - London 1907 - plate 23.jpg` | fine del bazar                                                  |
+| `torre.jpg`        | `File:Stories from the Arabian nights - London 1907 - plate 12.jpg` | fine della torre                                                |
+| `specchi.jpg`      | `File:Stories from the Arabian nights - London 1907 - plate 30.jpg` | fine degli specchi                                              |
+| `campane.jpg`      | `File:Stories from the Arabian nights - London 1907 - plate 27.jpg` | fine dell'hammam (da sostituire: tavola dell'ex sala del vento) |
+| `osservatorio.jpg` | `File:Stories from the Arabian nights - London 1907 - plate 10.jpg` | fine dell'osservatorio                                          |
+| `visir.jpg`        | `File:Stories from the Arabian nights - London 1907 - plate 17.jpg` | finale, il Visir                                                |
+| `maestro.jpg`      | `File:Stories from the Arabian nights - London 1907 - plate 13.jpg` | finale, la Voce si rivela                                       |
+| `tesoro.jpg`       | `File:Stories from the Arabian nights - London 1907 - plate 18.jpg` | fine della stanza segreta                                       |
 
 ## Personaggi — `assets/personaggi/`
 

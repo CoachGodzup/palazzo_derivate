@@ -1,0 +1,233 @@
+/*
+ * L'Hammam delle Soglie: luce dalle aperture stellate, vapore che sale dalle
+ * condutture, lampada e iscrizioni, porta ambrata. Solo `transform` e
+ * `opacity`; tutto fermo con `prefers-reduced-motion`. Classi con prefisso
+ * `hm-`. Le rotazioni partono dall'origine locale del gruppo
+ * (`transform-origin: 0 0`): la posizione sta sempre in un `<g>` esterno.
+ */
+
+/*
+ * Velo di nebbia sopra tutta la scena (meccanismi compresi): più fitto verso il
+ * pavimento, leggero in alto, con due masse che si spostano piano. Non
+ * intercetta i tocchi.
+ */
+.room-stage[data-scene="hammam"]::after {
+  content: "";
+  position: absolute;
+  inset: 0 -6%;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 55% 22% at 25% 70%, rgba(255, 246, 226, 0.34), transparent 70%),
+    radial-gradient(ellipse 50% 20% at 78% 62%, rgba(255, 246, 226, 0.3), transparent 70%),
+    linear-gradient(
+      to bottom,
+      rgba(255, 244, 222, 0.06) 0%,
+      rgba(255, 244, 222, 0.1) 45%,
+      rgba(255, 244, 222, 0.3) 100%
+    );
+  animation: hm-veil 26s ease-in-out infinite alternate;
+}
+
+@keyframes hm-veil {
+  from {
+    transform: translateX(-2.5%);
+  }
+  to {
+    transform: translateX(2.5%);
+  }
+}
+
+/* Foschia bassa: si sposta lentamente avanti e indietro, senza coprire. */
+.hm-haze {
+  animation: hm-drift var(--dur, 24s) ease-in-out infinite alternate;
+}
+
+.hm-haze.p1 {
+  animation-direction: alternate-reverse;
+}
+
+@keyframes hm-drift {
+  from {
+    transform: translateX(-40px);
+  }
+  to {
+    transform: translateX(40px);
+  }
+}
+
+/* Aperture: l'imposta chiusa è ferma; a luce accesa il fascio respira. */
+.hm-beam {
+  opacity: 0.55;
+}
+
+.layer.is-on .hm-beam {
+  animation: hm-beam 7s ease-in-out infinite;
+}
+
+.layer.is-on .hm-beam.p1 {
+  animation-delay: -2.3s;
+}
+
+.layer.is-on .hm-beam.p2 {
+  animation-delay: -4.6s;
+}
+
+@keyframes hm-beam {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 0.75;
+  }
+}
+
+.layer.is-on .hm-pulse {
+  animation: hm-glow 3.4s ease-in-out infinite;
+}
+
+.layer.is-on .hm-pulse.p1 {
+  animation-delay: -1.1s;
+}
+
+.layer.is-on .hm-pulse.p2 {
+  animation-delay: -2.2s;
+}
+
+@keyframes hm-glow {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Condutture: il volante gira, il vapore sale e svanisce, cadono gocce. */
+.hm-valve {
+  transform-origin: 0 0;
+}
+
+.layer.is-on .hm-valve {
+  animation: hm-turn 9s linear infinite;
+}
+
+@keyframes hm-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.hm-puff {
+  opacity: 0;
+}
+
+.layer.is-on .hm-puff {
+  animation: hm-rise 3.6s ease-out infinite;
+}
+
+.layer.is-on .hm-puff.p1 {
+  animation-delay: -1.2s;
+}
+
+.layer.is-on .hm-puff.p2 {
+  animation-delay: -2.4s;
+}
+
+@keyframes hm-rise {
+  0% {
+    transform: translate(0, 0) scale(0.5);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate(14px, -80px) scale(1.4);
+    opacity: 0;
+  }
+}
+
+.hm-ripple {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.layer.is-on .hm-ripple {
+  animation: hm-ring 2.2s ease-out infinite;
+}
+
+@keyframes hm-ring {
+  from {
+    transform: scale(0.6);
+    opacity: 1;
+  }
+  to {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
+
+/* Nicchia: spenta ha la tavola buia e le righe spente; accesa le righe si illuminano. */
+.hm-glyphs path {
+  stroke: #8d7357;
+  opacity: 0.55;
+}
+
+.layer.is-on .hm-glyphs path {
+  stroke: #ffd77a;
+  opacity: 1;
+  animation: hm-glow 3.8s ease-in-out infinite;
+}
+
+.layer.is-on .hm-glyphs path:nth-child(2n) {
+  animation-delay: -1.4s;
+}
+
+.layer.is-on .hm-glyphs path:nth-child(3n) {
+  animation-delay: -2.6s;
+}
+
+.hm-flame {
+  transform-origin: 0 -86px;
+}
+
+.layer.is-on .hm-flame {
+  animation: hm-flicker 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes hm-flicker {
+  from {
+    transform: scale(1, 0.92);
+  }
+  to {
+    transform: scale(1.06, 1.06);
+  }
+}
+
+/* Porta: il vapore dentro la camera calda sale piano; i raggi respirano. */
+.layer.is-on .hm-door-steam {
+  animation: hm-glow 4.2s ease-in-out infinite;
+}
+
+.layer.is-on .hm-door-ray {
+  animation: hm-beam 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .room-stage[data-scene="hammam"]::after,
+  .hm-haze,
+  .layer.is-on .hm-beam,
+  .layer.is-on .hm-pulse,
+  .layer.is-on .hm-valve,
+  .layer.is-on .hm-puff,
+  .layer.is-on .hm-ripple,
+  .layer.is-on .hm-glyphs path,
+  .layer.is-on .hm-flame,
+  .layer.is-on .hm-door-steam,
+  .layer.is-on .hm-door-ray {
+    animation: none;
+  }
+}
