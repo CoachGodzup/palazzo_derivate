@@ -4,10 +4,10 @@ import "./lang";
 import "./style.css";
 import "mathlive";
 import { Battle, type BattleEvent, type PlayerIndex } from "./battle";
-import { ABILITIES, CHARACTERS, characterById, type Character } from "./characters";
+import { CHARACTERS, characterById, type Character } from "./characters";
 import { checkDerivativeAnswer } from "./check";
 import { CpuController, type CpuLevel } from "./cpu";
-import { FAMILY_NAMES, seededRandom, type Exercise } from "./exercises";
+import { seededRandom, type Exercise } from "./exercises";
 import { Panel, portrait } from "./panel";
 import {
   isMusicMuted,
@@ -30,7 +30,7 @@ const $ = <T extends HTMLElement = HTMLElement>(id: string): T => {
 const params = new URLSearchParams(location.search);
 const choice: { mode: Mode; characters: [string, string] } = {
   mode: "normale",
-  characters: ["leibniz", "quotient"],
+  characters: ["newton", "leibniz"],
 };
 
 let battle: Battle | null = null;
@@ -42,36 +42,105 @@ let frame = 0;
 
 // --- Selezione ---------------------------------------------------------------
 
-function renderRosters(): void {
+/** Lato che sta scegliendo: dopo il giocatore 1 tocca al 2 (o alla CPU). */
+let active: PlayerIndex = 0;
+/** Anteprima al passaggio del mouse, prima della conferma. */
+const preview: [string | null, string | null] = [null, null];
+
+function shownId(side: PlayerIndex): string {
+  return preview[side] ?? choice.characters[side];
+}
+
+function setupGrid(): void {
+  const grid = $("grid");
+  const tiles = CHARACTERS.map((character) => {
+    const tile = document.createElement("button");
+    tile.type = "button";
+    tile.className = "tile";
+    tile.dataset.id = character.id;
+    tile.style.setProperty("--hue", String(character.hue));
+    tile.setAttribute("aria-label", `${character.name}, ${character.years}, ${character.place}`);
+    const name = document.createElement("span");
+    name.className = "tile-name";
+    name.textContent = character.name;
+    tile.append(portrait(character, 0), name);
+    const hover = (): void => {
+      preview[active] = character.id;
+      renderRosters();
+    };
+    tile.addEventListener("mouseenter", hover);
+    tile.addEventListener("focus", hover);
+    tile.addEventListener("click", () => {
+      choice.characters[active] = character.id;
+      preview[active] = null;
+      play("click", 1, 0.3);
+      if (active === 0) active = 1;
+      renderRosters();
+    });
+    return tile;
+  });
+  grid.replaceChildren(...tiles);
+  grid.addEventListener("mouseleave", () => {
+    preview[0] = preview[1] = null;
+    renderRosters();
+  });
+  // Frecce: spostano il cursore sulla griglia.
+  grid.addEventListener("keydown", (event) => {
+    const cols = getComputedStyle(grid).gridTemplateColumns.split(" ").length;
+    const step: Record<string, number> = {
+      ArrowLeft: -1,
+      ArrowRight: 1,
+      ArrowUp: -cols,
+      ArrowDown: cols,
+    };
+    const delta = step[event.key];
+    if (delta === undefined) return;
+    const index = tiles.indexOf(document.activeElement as HTMLButtonElement);
+    const next = tiles[index + delta];
+    if (next) {
+      event.preventDefault();
+      next.focus();
+    }
+  });
   for (const side of [0, 1] as const) {
-    const cards = document.querySelector<HTMLElement>(`.cards[data-side="${side}"]`)!;
-    cards.replaceChildren(
-      ...CHARACTERS.map((character) => {
-        const card = document.createElement("button");
-        card.type = "button";
-        card.className = "card";
-        card.style.setProperty("--hue", String(character.hue));
-        card.setAttribute("aria-pressed", String(choice.characters[side] === character.id));
-        const ability = ABILITIES[character.ability];
-        const text = document.createElement("span");
-        text.className = "card-text";
-        text.innerHTML = `
-          <strong class="card-name">${character.name}</strong>
-          <span class="card-title">${character.title}</span>
-          <span class="card-line"><b>Favorite:</b> ${character.favoredFamilies.map((f) => FAMILY_NAMES[f]).join(", ")} (+15%)</span>
-          <span class="card-line"><b>${ability.name}:</b> ${ability.description}</span>
-          <span class="card-identity">${character.identity}</span>`;
-        card.append(portrait(character.glyph, character.hue, side), text);
-        card.addEventListener("click", () => {
-          choice.characters[side] = character.id;
-          play("click", 1, 0.3);
-          renderRosters();
-        });
-        return card;
-      }),
-    );
+    $(`pick-${side}`).addEventListener("click", () => {
+      active = side;
+      renderRosters();
+    });
   }
-  $("roster-1").textContent = choice.mode === "2p" ? "Giocatore 2" : `CPU ${choice.mode}`;
+}
+
+function renderRosters(): void {
+  const secondName = choice.mode === "2p" ? "G2" : "CPU";
+  for (const side of [0, 1] as const) {
+    const character = characterById(shownId(side));
+    const box = $(`pick-${side}`);
+    box.style.setProperty("--hue", String(character.hue));
+    box.classList.toggle("is-active", active === side);
+    box.replaceChildren();
+    const tag = document.createElement("span");
+    tag.className = "pick-tag";
+    tag.textContent =
+      side === 0 ? "Giocatore 1" : choice.mode === "2p" ? "Giocatore 2" : `CPU ${choice.mode}`;
+    const name = document.createElement("strong");
+    name.className = "pick-name";
+    name.textContent = character.name;
+    const meta = document.createElement("span");
+    meta.className = "pick-meta";
+    meta.textContent = `${character.years} · ${character.place}`;
+    const bio = document.createElement("p");
+    bio.className = "pick-bio";
+    bio.textContent = character.bio;
+    box.append(tag, portrait(character, side), name, meta, bio);
+  }
+  for (const tile of document.querySelectorAll<HTMLElement>("#grid .tile")) {
+    const id = tile.dataset.id;
+    const cursors = ([0, 1] as const).filter((side) => shownId(side) === id);
+    tile.dataset.cursor = cursors.join(" ");
+    tile.dataset.tag = cursors.map((side) => (side === 0 ? "G1" : secondName)).join("+");
+  }
+  $("grid-title").textContent = `Scegli: ${active === 0 ? "Giocatore 1" : secondName}`;
+  $("grid-title").style.setProperty("--accent", active === 0 ? "var(--p1)" : "var(--p2)");
 }
 
 function setupSelect(): void {
@@ -110,6 +179,7 @@ function setupSelect(): void {
   $("fight").addEventListener("click", startBattle);
   $("rematch").addEventListener("click", startBattle);
   $("change").addEventListener("click", () => show("select"));
+  setupGrid();
   renderRosters();
 }
 
@@ -301,14 +371,16 @@ function showResults(done: Battle, winner: PlayerIndex | null): void {
         ...(done.attacksEnabled
           ? ([["Attacchi inviati", String(stats.attacksSent)]] as [string, string][])
           : []),
-        ["Tecniche speciali", String(stats.specials)],
+        ...(player.character.ability
+          ? ([["Tecniche speciali", String(stats.specials)]] as [string, string][])
+          : []),
       ];
       card.innerHTML = `
         <p class="result-label">${label(player.index)}</p>
         <h3>${player.character.name}</h3>
         <p class="result-score">${player.score.toLocaleString("it-IT")}<small> punti</small></p>
         <dl>${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>`;
-      card.prepend(portrait(player.character.glyph, player.character.hue, player.index));
+      card.prepend(portrait(player.character, player.index));
       return card;
     }),
   );

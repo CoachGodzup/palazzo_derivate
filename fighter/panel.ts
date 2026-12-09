@@ -1,7 +1,7 @@
 import { convertLatexToMarkup, type MathfieldElement } from "mathlive";
 import { PAD_ROWS, enableItalianSine, type PadKey } from "../game/keyboard";
 import type { PlayerState, Reveal } from "./battle";
-import { ABILITIES } from "./characters";
+import { ABILITIES, type Character } from "./characters";
 import { BALANCE, comboMultiplier, type AttackLevel } from "./config";
 import { FAMILY_NAMES, type Exercise } from "./exercises";
 import { play } from "./sound";
@@ -51,11 +51,15 @@ function chainTermLatex(latex: string): string {
   return /^\s*[-−]/.test(latex) ? `\\left(${latex}\\right)` : latex;
 }
 
-export function portrait(glyph: string, hue: number, side: 0 | 1): HTMLElement {
+export function portrait(character: Character, side: 0 | 1): HTMLElement {
   const box = el("div", `portrait side-${side}`);
-  box.style.setProperty("--hue", String(hue));
+  box.style.setProperty("--hue", String(character.hue));
   box.setAttribute("aria-hidden", "true");
-  box.append(el("span", "portrait-glyph", glyph));
+  const image = document.createElement("img");
+  image.src = character.portrait;
+  image.alt = "";
+  image.loading = "lazy";
+  box.append(image);
   return box;
 }
 
@@ -91,9 +95,8 @@ export class Panel {
     private readonly actions: PanelActions,
   ) {
     const { character, index } = state;
-    const ability = ABILITIES[character.ability];
+    const ability = character.ability ? ABILITIES[character.ability] : null;
     const root = el("section", `panel side-${index}${isCpu ? " is-cpu" : ""}`);
-    root.dataset.glyph = character.glyph;
     root.style.setProperty("--hue", String(character.hue));
     root.setAttribute("aria-label", `${label}: ${character.name}`);
     this.root = root;
@@ -104,15 +107,11 @@ export class Panel {
     who.append(
       el("p", "player-tag", label),
       el("h2", "fighter-name", character.name),
-      el(
-        "p",
-        "fighter-spec",
-        `${character.favoredFamilies.map((f) => FAMILY_NAMES[f]).join(" · ")} +${Math.round(character.passiveBonus * 100)}%`,
-      ),
+      el("p", "fighter-spec", `${character.years} · ${character.place}`),
     );
     this.incoming = el("div", "incoming");
     this.incoming.setAttribute("aria-live", "polite");
-    head.append(portrait(character.glyph, character.hue, index), who, this.incoming);
+    head.append(portrait(character, index), who, this.incoming);
 
     // Combo e barra speciale.
     const gauges = el("div", "gauges");
@@ -122,11 +121,12 @@ export class Panel {
     combo.append(el("span", "combo-label", "Combo"), this.comboValue, this.comboMult);
     const meter = el("div", "meter");
     meter.setAttribute("role", "meter");
-    meter.setAttribute("aria-label", `Barra speciale: ${ability.name}`);
+    meter.hidden = !ability;
+    meter.setAttribute("aria-label", `Barra speciale: ${ability?.name ?? "nessuna"}`);
     meter.setAttribute("aria-valuemin", "0");
     meter.setAttribute("aria-valuemax", String(BALANCE.meter.max));
     this.meterFill = el("span", "meter-fill");
-    this.meterLabel = el("span", "meter-label", ability.name);
+    this.meterLabel = el("span", "meter-label", ability?.name ?? "");
     meter.append(this.meterFill, this.meterLabel);
     gauges.append(combo, meter);
 
@@ -204,6 +204,7 @@ export class Panel {
     this.specialButton = this.actionButton("special", "Speciale", () => this.actions.special());
     const skip = this.actionButton("skip", "Passa", () => this.actions.skip());
     const send = this.actionButton("send", "Invia ⏎", () => this.trySubmit());
+    this.specialButton.hidden = !ability;
     actionsRow.append(this.specialButton, skip, send);
     actionsRow.hidden = isCpu;
 
@@ -240,7 +241,7 @@ export class Panel {
       el("span", "tag family", FAMILY_NAMES[exercise.primaryFamily]),
       el("span", `tag diff-${exercise.difficulty}`, DIFFICULTY_NAMES[exercise.difficulty]),
     );
-    if (this.state.character.favoredFamilies.includes(exercise.primaryFamily)) {
+    if (this.state.character.favoredFamilies?.includes(exercise.primaryFamily)) {
       this.tags.append(el("span", "tag favored", "Bonus +15%"));
     }
     if (attack) {
@@ -337,12 +338,14 @@ export class Panel {
     this.meterFill.style.width = `${meter}%`;
     const ready = meter >= BALANCE.meter.max;
     this.meterFill.parentElement!.setAttribute("aria-valuenow", String(meter));
-    const ability = ABILITIES[this.state.character.ability];
-    this.meterLabel.textContent = !ready
-      ? ability.name
-      : usable
-        ? `SPECIAL READY · ${ability.name}`
-        : `Carica · aspetta ${ability.target}`;
+    const ability = this.state.character.ability && ABILITIES[this.state.character.ability];
+    this.meterLabel.textContent = !ability
+      ? ""
+      : !ready
+        ? ability.name
+        : usable
+          ? `SPECIAL READY · ${ability.name}`
+          : `Carica · aspetta ${ability.target}`;
     this.root.classList.toggle("is-ready", ready && usable);
     this.root.classList.toggle("is-charged", ready && !usable && !this.state.reveal);
     if (!this.isCpu) this.specialButton.disabled = !usable || !this.enabled;

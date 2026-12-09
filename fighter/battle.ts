@@ -189,23 +189,26 @@ export class Battle {
     player.chain.push({ latex: exercise.derivativeLatex, skipped: false });
 
     const multiplier = comboMultiplier(player.combo);
-    const bonus = player.character.favoredFamilies.includes(exercise.primaryFamily);
+    const bonus = player.character.favoredFamilies?.includes(exercise.primaryFamily) ?? false;
     const points = Math.round(
       exercise.basePoints *
         multiplier *
-        (bonus ? 1 + player.character.passiveBonus : 1) *
+        (bonus ? 1 + (player.character.passiveBonus ?? 0) : 1) *
         BALANCE.speedBonus,
     );
     player.score += points;
     events.push({ type: "correct", player: index, points, combo: player.combo, multiplier, bonus });
 
-    const wasReady = player.meter >= BALANCE.meter.max;
-    let gain = BALANCE.meter.perCorrect;
-    if (player.combo > 2) gain += BALANCE.meter.perStreak;
-    if (exercise.difficulty === "hard") gain += BALANCE.meter.perHard;
-    player.meter = Math.min(BALANCE.meter.max, player.meter + gain);
-    if (!wasReady && player.meter >= BALANCE.meter.max) {
-      events.push({ type: "special-ready", player: index });
+    // Senza poteri la barra speciale non si carica.
+    if (player.character.ability) {
+      const wasReady = player.meter >= BALANCE.meter.max;
+      let gain = BALANCE.meter.perCorrect;
+      if (player.combo > 2) gain += BALANCE.meter.perStreak;
+      if (exercise.difficulty === "hard") gain += BALANCE.meter.perHard;
+      player.meter = Math.min(BALANCE.meter.max, player.meter + gain);
+      if (!wasReady && player.meter >= BALANCE.meter.max) {
+        events.push({ type: "special-ready", player: index });
+      }
     }
 
     if (this.attacksEnabled) {
@@ -236,6 +239,7 @@ export class Battle {
    */
   specialStep(index: PlayerIndex): Step | undefined {
     const player = this.players[index];
+    if (!player.character.ability) return undefined;
     const ability = ABILITIES[player.character.ability];
     return ability.steps
       .map((key) => player.exercise.steps[key])
@@ -258,7 +262,7 @@ export class Battle {
     const player = this.players[index];
     const step = this.specialStep(index)!;
     player.meter = 0;
-    player.reveal = { ability: ABILITIES[player.character.ability], step };
+    player.reveal = { ability: ABILITIES[player.character.ability!], step };
     player.stats.specials += 1;
     return [{ type: "special", player: index, reveal: player.reveal }];
   }

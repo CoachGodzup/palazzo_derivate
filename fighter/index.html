@@ -26,16 +26,13 @@
         </button>
       </fieldset>
 
-      <div class="rosters">
-        <section class="roster side-0" aria-labelledby="roster-0">
-          <h2 id="roster-0">Giocatore 1</h2>
-          <div class="cards" data-side="0"></div>
-        </section>
-        <div class="vs" aria-hidden="true">VS</div>
-        <section class="roster side-1" aria-labelledby="roster-1">
-          <h2 id="roster-1">Giocatore 2</h2>
-          <div class="cards" data-side="1"></div>
-        </section>
+      <div class="stage">
+        <section class="pick side-0" id="pick-0" aria-live="polite"></section>
+        <div class="grid-wrap">
+          <h2 class="grid-title" id="grid-title">Scegli il personaggio</h2>
+          <div class="grid" id="grid" role="group" aria-label="Personaggi"></div>
+        </div>
+        <section class="pick side-1" id="pick-1" aria-live="polite"></section>
       </div>
 
       <button type="button" id="fight" class="fight">Combatti!</button>

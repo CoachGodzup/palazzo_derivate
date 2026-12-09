@@ -169,3 +169,11 @@ operatore (`enableItalianSine` in `game/keyboard.ts`), e il LaTeX generato da
 mostrato, mai nelle formule da verificare). Test: `tests/campaign.test.ts`,
 `server/tests/test_sen.py`. Restano da allineare i LaTeX della campagna del
 Palazzo (`content/campaign.json`), che mostrano ancora `\sin`.
+
+## Roster di matematici (9 dicembre 2026)
+
+Il roster dei quattro personaggi-tecnica è sostituito da **24 matematici** di tutto il mondo, ciascuno con il ritratto preso da Wikipedia/Wikimedia Commons (`fighter/assets/portraits/`, crediti in `fighter/CREDITS.md`) e una breve descrizione in selezione. Aree: Europa 11 (Pitagora, Euclide, Archimede, Fibonacci, Newton, Leibniz, Euler, Noether, Germain, Agnesi, Kovalevskaja), mondo islamico 4 (al-Khwarizmi, Omar Khayyam, Ibn al-Haytham, al-Biruni), Africa 2 (Ipazia, Angela Tabiri), Americhe 3 (Johnson, Blackwell, Robinson), Asia 4 (Liu Hui, Zu Chongzhi, Chen Jingrun, Ramanujan). Sette donne. Griglia di selezione a 6 colonne × 4 righe, stile Street Fighter: due cursori (G1 ciano, G2/CPU rosa), anteprima grande ai lati con nome, anni e descrizione.
+
+**Nessun potere per ora**: `ability`, `favoredFamilies` e `passiveBonus` sono opzionali in `Character`; senza `ability` la barra speciale e il pulsante «Speciale» non compaiono, non c'è bonus sulla famiglia. Il motore resta intatto, i test usano personaggi di prova con i poteri. Prossimo passo deciso: stance statica, guadagna punto, perdi punto, vinci, perdi.
+
+Da verificare: la scheda di Angela Tabiri (nessuna pagina su en.wikipedia, solo Wikidata «matematica ghanese» e la foto su Commons); il ritratto di Ipazia è la figura tradizionalmente identificata nella «Scuola di Atene» di Raffaello.

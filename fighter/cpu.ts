@@ -87,7 +87,7 @@ export class CpuController {
 
   private favored(battle: Battle): boolean {
     const me = battle.players[this.index];
-    return me.character.favoredFamilies.includes(me.exercise.primaryFamily);
+    return me.character.favoredFamilies?.includes(me.exercise.primaryFamily) ?? false;
   }
 
   private accuracy(battle: Battle): number {

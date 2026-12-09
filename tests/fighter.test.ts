@@ -1,6 +1,12 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { Battle, type BattleEvent, type BattleOptions, type PlayerIndex } from "../fighter/battle";
-import { ABILITIES, CHARACTERS, characterById } from "../fighter/characters";
+import {
+  ABILITIES,
+  CHARACTERS,
+  characterById,
+  type AbilityId,
+  type Character,
+} from "../fighter/characters";
 import { checkDerivativeAnswer } from "../fighter/check";
 import { BALANCE, MODE, chainEscalation, comboMultiplier } from "../fighter/config";
 import { CpuController } from "../fighter/cpu";
@@ -17,8 +23,23 @@ import {
 // in fondo la riaccende.
 MODE.demoOnly = false;
 
-const leibniz = characterById("leibniz");
-const quotient = characterById("quotient");
+/**
+ * Il roster non ha poteri (decisione del 9 dicembre 2026), ma il motore li
+ * supporta ancora: i test li assegnano a personaggi di prova.
+ */
+function withPower(
+  id: string,
+  ability: AbilityId,
+  favored: Character["favoredFamilies"],
+): Character {
+  return { ...characterById(id), ability, favoredFamilies: favored, passiveBonus: 0.15 };
+}
+
+const leibniz = withPower("leibniz", "product_decomposition", ["product"]);
+const quotient = withPower("newton", "quotient_numerator", ["quotient"]);
+const logaritmica = withPower("euler", "logexp_transform", ["logexp"]);
+const catena = withPower("noether", "inner_derivative", ["trig", "chain"]);
+const POWERED = [leibniz, quotient, logaritmica, catena];
 
 function playing(seed = 1, options: BattleOptions = {}): Battle {
   const battle = new Battle([leibniz, quotient], seed, options);
@@ -69,7 +90,7 @@ describe("Deriv Fighter: contenuti e verifica", () => {
 
   it("ogni tecnica speciale ha un passaggio diverso", () => {
     const steps = new Set(Object.values(ABILITIES).map((ability) => ability.steps[0]));
-    expect(steps.size).toBe(CHARACTERS.length);
+    expect(steps.size).toBe(POWERED.length);
   });
 
   it("le funzioni composte restano fuori dal gioco normale: solo boss", () => {
@@ -192,11 +213,11 @@ describe("Deriv Fighter: motore di battaglia", () => {
   });
 
   it("le quattro tecniche risolvono un passaggio e azzerano la barra", () => {
-    for (const character of CHARACTERS) {
+    for (const character of POWERED) {
       const battle = new Battle([character, quotient], 9);
       battle.advance(BALANCE.countdownMs);
       const player = battle.players[0];
-      const keys = ABILITIES[character.ability].steps;
+      const keys = ABILITIES[character.ability!].steps;
       const target = find((e) => e.primaryFamily !== BOSS_FAMILY && keys.some((k) => e.steps[k]));
       player.exercise = target;
       expect(battle.activateSpecial(0)).toEqual([]);
@@ -320,10 +341,10 @@ describe("Deriv Fighter: boss", () => {
   it("sul boss Catena rivela la derivata interna, Logaritmica la derivata esterna", () => {
     const boss = find((e) => e.id === "chain_b5");
     for (const [id, key] of [
-      ["catena", "inner"],
-      ["logaritmica", "logexp"],
+      [catena, "inner"],
+      [logaritmica, "logexp"],
     ] as const) {
-      const battle = new Battle([characterById(id), quotient], 2);
+      const battle = new Battle([id, quotient], 2);
       battle.advance(BALANCE.countdownMs);
       battle.players[0].exercise = boss;
       battle.players[0].meter = 100;
@@ -394,5 +415,34 @@ describe("Deriv Fighter: roster della demo", () => {
     expect(battle.players[0].combo).toBe(60);
     expect(chainEscalation(5)).toBe("hard");
     expect(chainEscalation(10)).toBe("hard");
+  });
+});
+
+describe("Deriv Fighter: roster di matematici", () => {
+  it("ha ventiquattro personaggi con ritratto e descrizione, senza poteri", () => {
+    expect(CHARACTERS).toHaveLength(24);
+    expect(new Set(CHARACTERS.map((c) => c.id)).size).toBe(24);
+    for (const c of CHARACTERS) {
+      expect(c.portrait, c.id).toBeTruthy();
+      expect(c.bio.length, c.id).toBeGreaterThan(30);
+      expect(c.ability, c.id).toBeUndefined();
+    }
+  });
+
+  it("copre tutte le aree richieste, con almeno cinque europei", () => {
+    const count = (region: string) => CHARACTERS.filter((c) => c.region === region).length;
+    expect(count("Europa")).toBeGreaterThanOrEqual(5);
+    for (const region of ["Mondo islamico", "Americhe", "Asia", "Africa"]) {
+      expect(count(region), region).toBeGreaterThanOrEqual(2);
+    }
+  });
+
+  it("senza poteri la barra speciale non si carica e non c'è bonus", () => {
+    const battle = new Battle([characterById("euler"), characterById("noether")], 4);
+    battle.advance(BALANCE.countdownMs);
+    const exercise = battle.players[0].exercise;
+    battle.answer(0, true);
+    expect(battle.players[0].meter).toBe(0);
+    expect(battle.players[0].score).toBe(exercise.basePoints);
   });
 });

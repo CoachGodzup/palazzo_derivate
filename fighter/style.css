@@ -97,19 +97,15 @@ button:disabled {
   --accent: var(--p2);
 }
 
-/* --- Ritratti provvisori ------------------------------------------------- */
+/* --- Ritratti ------------------------------------------------------------- */
 
 .portrait {
   position: relative;
-  display: grid;
-  place-items: center;
   width: 64px;
   aspect-ratio: 1;
   flex: none;
   overflow: hidden;
-  background:
-    repeating-linear-gradient(-55deg, hsl(var(--hue) 90% 60% / 18%) 0 6px, transparent 6px 14px),
-    linear-gradient(160deg, hsl(var(--hue) 85% 52%), hsl(var(--hue) 70% 18%));
+  background: linear-gradient(160deg, hsl(var(--hue) 85% 52%), hsl(var(--hue) 70% 18%));
   clip-path: polygon(12% 0, 100% 0, 88% 100%, 0 100%);
   box-shadow: inset 0 0 0 2px hsl(var(--hue) 95% 75% / 50%);
 }
@@ -118,16 +114,14 @@ button:disabled {
   clip-path: polygon(0 0, 88% 0, 100% 100%, 12% 100%);
 }
 
-.portrait-glyph {
-  font-family: "KaTeX_Math", "Times New Roman", serif;
-  font-style: italic;
-  font-weight: 700;
-  font-size: 1.55em;
-  color: #fff;
-  text-shadow:
-    0 2px 0 hsl(var(--hue) 80% 20%),
-    0 0 14px hsl(var(--hue) 100% 70% / 70%);
-  transform: skewX(-8deg);
+.portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 18%;
+  /* Le stampe antiche e le foto moderne sembrano della stessa famiglia. */
+  filter: saturate(0.85) contrast(1.05);
 }
 
 /* --- Selezione ------------------------------------------------------------ */
@@ -225,92 +219,155 @@ kbd {
   font-size: 0.85rem;
 }
 
-.rosters {
+/* Selezione alla Street Fighter: griglia al centro, anteprime ai lati. */
+.stage {
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: minmax(200px, 1fr) minmax(0, 640px) minmax(200px, 1fr);
   align-items: start;
   gap: 18px;
   width: 100%;
 }
 
-.roster h2 {
-  margin: 0 0 10px;
-  color: var(--accent);
-  font-size: 1rem;
-  font-style: italic;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.roster.side-1 h2 {
-  text-align: right;
-}
-
-.vs {
-  align-self: center;
-  font-size: 3rem;
-  font-weight: 800;
-  font-style: italic;
-  color: var(--gold);
-  text-shadow: 0 0 20px rgb(255 210 63 / 50%);
-}
-
-.cards {
+.grid-wrap {
   display: grid;
   gap: 10px;
 }
 
-.card {
-  display: flex;
-  gap: 12px;
-  align-items: flex-start;
-  padding: 10px 12px;
-  border: 2px solid var(--line);
-  border-radius: 12px;
-  background: linear-gradient(120deg, hsl(var(--hue) 60% 20% / 35%), var(--bg-2) 55%);
-  text-align: left;
-  transition:
-    border-color 0.15s,
-    transform 0.15s;
-}
-
-.card:hover {
-  transform: translateY(-1px);
-}
-
-.card[aria-pressed="true"] {
-  border-color: var(--accent);
-  box-shadow:
-    0 0 0 2px var(--accent),
-    0 0 24px color-mix(in srgb, var(--accent) 35%, transparent);
-}
-
-.card-text {
-  display: grid;
-  gap: 2px;
-  font-size: 0.86rem;
-  color: var(--muted);
-}
-
-.card-name {
-  color: var(--ink);
-  font-size: 1.2rem;
+.grid-title {
+  margin: 0;
+  color: var(--accent);
+  font-size: 1rem;
   font-style: italic;
-  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-align: center;
   text-transform: uppercase;
 }
 
-.card-title {
+.grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+  padding: 8px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg-2);
+}
+
+.tile {
+  position: relative;
+  display: grid;
+  gap: 3px;
+  padding: 3px 3px 5px;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  background: hsl(var(--hue) 40% 14%);
+}
+
+.tile .portrait {
+  width: 100%;
+  clip-path: none;
+  box-shadow: none;
+}
+
+.tile-name {
+  overflow: hidden;
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Cursori: ciano per il giocatore 1, rosa per il 2 o la CPU. */
+.tile[data-cursor~="0"] {
+  border-color: var(--p1);
+  box-shadow: 0 0 14px rgb(53 208 255 / 60%);
+}
+.tile[data-cursor~="1"] {
+  border-color: var(--p2);
+  box-shadow: 0 0 14px rgb(255 79 139 / 60%);
+}
+.tile[data-cursor~="0"][data-cursor~="1"] {
+  border-color: var(--p1);
+  box-shadow:
+    0 0 0 2px var(--p2),
+    0 0 14px rgb(255 79 139 / 60%);
+}
+
+.tile::after {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  z-index: 1;
+  padding: 0 4px;
+  border-radius: 3px;
+  color: #10121c;
+  font-size: 0.65rem;
+  font-weight: 800;
+  content: attr(data-tag);
+}
+.tile[data-tag=""]::after {
+  display: none;
+}
+.tile[data-cursor~="0"]::after {
+  background: var(--p1);
+}
+.tile[data-cursor~="1"]::after {
+  background: var(--p2);
+}
+
+.pick {
+  display: grid;
+  gap: 6px;
+  padding: 12px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: linear-gradient(180deg, hsl(var(--hue) 60% 20% / 45%), var(--bg-2) 70%);
+  text-align: center;
+  cursor: pointer;
+}
+
+.pick.is-active {
+  border-color: var(--accent);
+  box-shadow: 0 0 24px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+.pick-tag {
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.pick .portrait {
+  width: min(100%, 220px);
+  aspect-ratio: 3 / 4;
+  justify-self: center;
+  clip-path: none;
+}
+
+.pick-name {
+  color: var(--ink);
+  font-size: 1.3rem;
+  font-style: italic;
+  font-weight: 800;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.pick-meta {
   color: hsl(var(--hue) 90% 72%);
+  font-size: 0.85rem;
   font-weight: 700;
 }
 
-.card-line b {
-  color: var(--ink);
-}
-
-.card-identity {
-  font-style: italic;
+.pick-bio {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.35;
 }
 
 .fight {
@@ -1368,33 +1425,14 @@ math-field::part(virtual-keyboard-toggle) {
   .answer-row.has-chain .answer {
     flex: 1 1 100%;
   }
-  .rosters {
-    grid-template-columns: 1fr;
+  /* Anteprime sopra, affiancate; griglia sotto. */
+  .stage {
+    grid-template-columns: 1fr 1fr;
   }
-  .vs {
-    justify-self: center;
+  .grid-wrap {
+    grid-row: 2;
+    grid-column: 1 / -1;
   }
-  .roster.side-1 h2 {
-    text-align: left;
-  }
-}
-
-/* Il pannello della CPU non ha tastierino: il ritratto riempie lo spazio. */
-.panel.is-cpu::after {
-  content: attr(data-glyph);
-  position: absolute;
-  right: 0;
-  bottom: -0.15em;
-  left: 0;
-  z-index: 0;
-  color: hsl(var(--hue) 80% 60% / 9%);
-  font-family: "KaTeX_Math", serif;
-  font-size: clamp(8rem, 18vw, 16rem);
-  font-style: italic;
-  font-weight: 700;
-  line-height: 1;
-  text-align: center;
-  pointer-events: none;
 }
 
 .panel.is-cpu > * {
