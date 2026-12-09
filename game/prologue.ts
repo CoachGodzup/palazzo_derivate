@@ -82,7 +82,7 @@ const PASSAGE_PLATES: Record<string, { image: string; alt: string }> = {
     alt: "Una sala buia piena di lanterne appese e di fumo che gira in cerchio.",
   },
   specchi: { image: specchi, alt: "Alcune donne reggono un grande specchio rotondo." },
-  campane: {
+  hammam: {
     image: campane,
     alt: "Un cavaliere vola nel vento fra le nuvole, sotto la luna.",
   },

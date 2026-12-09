@@ -257,7 +257,7 @@ Le opere a cui ci siamo ispirati, anche quando non ne usiamo le immagini.
 
 ## 9. Le sale del palazzo (capitoli 1, 3–7)
 
-Stato: **in corso**. Ogni capitolo ha un modulo in `game/rooms/` (`fountains.ts`, `bazaar.ts`, `mirrors.ts`, `bells.ts`, `observatory.ts`, `time.ts`, `treasure.ts`) registrato in `SCENES` di `main.ts`; finché una sala non è illustrata il modulo usa la schermata semplice con i tipi di meccanismo definitivi.
+Stato: **in corso**. Ogni capitolo ha un modulo in `game/rooms/` (`fountains.ts`, `bazaar.ts`, `mirrors.ts`, `hammam.ts`, `observatory.ts`, `time.ts`, `treasure.ts`) registrato in `SCENES` di `main.ts`; finché una sala non è illustrata il modulo usa la schermata semplice con i tipi di meccanismo definitivi.
 
 ### 9.1 L'idea: una notte che passa dalle finestre
 
@@ -277,7 +277,7 @@ Tutte le stanze sono sale dello stesso palazzo, viste di fronte come la torre. C
 
 Il cielo è il modulo comune `game/rooms/sky.ts` (`sky(hour)`), così le ore restano coerenti fra le sale.
 
-> **Aggiornata il 6 dicembre 2026** al nuovo ordine delle sale (`campaign.md`): gli specchi sono al tramonto (`sky("tramonto")`), le campane di notte, l'osservatorio a notte fonda.
+> **Aggiornata il 6 dicembre 2026** al nuovo ordine delle sale (`campaign.md`): gli specchi sono al tramonto (`sky("tramonto")`), l'hammam sotterraneo (notte, senza cielo), l'osservatorio a notte fonda.
 
 ### 9.2 Composizione della scena
 
