@@ -228,6 +228,13 @@ dell'uscita, le ombre e i raggi di luce (`treasure.ts`).
 
 ### Bazar degli alchimisti — `assets/bazaar/`
 
+`assets/bazaar/mihrab.svg` (portale del bazar) è disegnato per questo progetto in SVG,
+sul modello del mihrab della Moschea degli Omayyadi di Damasco (fotografia su
+Wikimedia Commons, `File:Mihrab, Umayyad Mosque.jpg`, usata solo come
+riferimento visivo: nessun pixel copiato). Di proposito mancano gli elementi
+rituali (scrittura, lampada): resta solo il repertorio architettonico di un
+portale civile, con fascia geometrica al posto dell'epigrafe). Stesso riquadro 616 × 856 e stesso vano di `portal.svg`.
+
 **Pirate Pack** e **Platformer Pack: Medieval Expansion** di Kenney (https://www.kenney.nl), licenza
 **CC0 1.0**, scaricati da OpenGameArt; i testi di licenza sono concatenati in
 `assets/bazaar/LICENSE-Kenney.txt` (che contiene anche i testi di pack non più

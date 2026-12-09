@@ -41,8 +41,8 @@ taglio (`clip-path`), non schiacciandola, così la sagoma resta dentro il vetro.
 
 La sala è disegnata in codice nei colori veri della **madrasa Tilya-Kori** di
 Samarcanda: soffitto blu con stelle d'oro, cornice a muqarnas turchese e oro,
-fascia d'iscrizione cufica, parete di lapislazzuli con arabeschi d'oro, campate
-con cornice d'oro alternate fra finestre a sesto acuto e nicchie con lampada,
+fascia a motivi geometrici (rombi d'oro, niente scrittura), parete di lapislazzuli con arabeschi d'oro, campate
+con cornice d'oro alternate fra finestre a sesto acuto e nicchie con una stella d'oro,
 zoccolo di marmo e **pavimento a scacchi in prospettiva** con un tappeto davanti
 al mihrab.
 
@@ -50,7 +50,7 @@ In alto, sotto un soffitto a cassettoni, **due ordini di nicchie lobate** con
 un albero d'oro, come il registro alto del mihrab di Cordova.
 
 La clessidra è incastonata in un portale sul modello della **Puerta de San
-Esteban** della Mezquita di Cordova: alfiz con fascia d'iscrizione e rosoni,
+Esteban** della Mezquita di Cordova: alfiz con fascia a motivi geometrici e rosoni,
 arco a ferro di cavallo con conci alternati di mattone rosso e marmo scolpito,
 lunetta di lapislazzuli dove sorge la grande ruota del Meccanismo del Tempo,
 architrave scolpito e, al posto della porta, il vano della clessidra, alta
@@ -92,7 +92,7 @@ ridotto.
 ### Fonti d'ispirazione
 
 - **Madrasa Tilya-Kori**, Samarcanda (Registan, XVII secolo): muri di
-  lapislazzuli e oro, cornice a muqarnas, fascia d'iscrizione cufica, zoccolo
+  lapislazzuli e oro, cornice a muqarnas, fascia a motivi geometrici (rombi d'oro, niente scrittura), zoccolo
   di marmo. Dà i colori veri della sala liberata.
 - **Mihrab della Mezquita di Cordova** (X secolo): il registro alto di nicchie
   lobate con l'albero d'oro, ripreso nei due ordini sotto il soffitto.
@@ -203,3 +203,10 @@ prove: con le quattro di oggi, `progress:4` coinciderebbe con la fine.
 1. L'epilogo: da estendere e raccontare meglio (rimandato).
 2. Gli asset della vecchia Camera non più usati (lucchetto, anelli dell'orbita):
    tenerli o toglierli.
+
+## Scelta del 2026-12-09: niente elementi rituali
+
+Nella Camera del Tempo e nel bazar si evitano gli elementi legati al culto: né scrittura (neanche finta,
+come il pseudo-cufico), né lampade appese nelle nicchie. Restano il repertorio architettonico
+(arco a ferro di cavallo, muqarnas, nicchie lobate, colonne, zellige) e i motivi geometrici. Il portale del
+bazar (`game/assets/bazaar/mihrab.svg`) segue la stessa regola; vedi `game/CREDITS.md`.
