@@ -410,14 +410,19 @@ pubblicate prima del 1929. File presi da Wikimedia Commons, scansioni
 dell'Internet Archive; ritocco comune: ridimensionate a 1200 px sul lato lungo,
 JPEG qualità 72.
 
-| File            | Originale su Wikimedia Commons                                      | Soggetto nel prologo |
-| --------------- | ------------------------------------------------------------------- | -------------------- |
-| `copertina.jpg` | `File:Stories from the Arabian nights - London 1907 - plate 07.jpg` | il palazzo           |
-| `tavola-1.jpg`  | `File:Stories from the Arabian nights - frontipiece.jpg`            | Sherazade            |
-| `tavola-2.jpg`  | `File:Stories from the Arabian nights - London 1907 - plate 03.jpg` | il Visir             |
-| `tavola-3.jpg`  | `File:Stories from the Arabian nights - London 1907 - plate 16.jpg` | il viaggiatore       |
+| File            | Originale su Wikimedia Commons                                      | Soggetto nel prologo  |
+| --------------- | ------------------------------------------------------------------- | --------------------- |
+| `copertina.jpg` | `File:Stories from the Arabian nights - London 1907 - plate 07.jpg` | il palazzo            |
+| `tavola-1.jpg`  | `File:Stories from the Arabian nights - frontipiece.jpg`            | Sherazade             |
+| `tavola-2.jpg`  | `File:Stories from the Arabian nights - London 1907 - plate 03.jpg` | il Visir              |
+| `tavola-3.jpg`  | composizione (vedi sotto)                                           | il ladro nella loggia |
 
 La copertina torna nell'ultima tavola del finale, l'alba.
+
+`tavola-3.jpg` è una composizione: lo sfondo è una foto dell'autore del
+progetto, una loggia moresca, rielaborata con un filtro in stile Dulac
+(ChatGPT); il ladro è il ritaglio `assets/personaggi/ladro.webp`, da Dulac
+(pubblico dominio), tinto di blu, con ombra e grana, sfumato in basso.
 
 La seconda tavola del prologo, il Meccanismo del Tempo, non è di Dulac:
 
