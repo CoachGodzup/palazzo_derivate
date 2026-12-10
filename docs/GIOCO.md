@@ -73,6 +73,7 @@ Navigazione:
 
 - Per meccanismo: 50 primo tentativo, 25 senza indizi, 15 senza errori, 10 entro il tempo indicativo (massimo 400 per stanza). Nessun blocco dovuto a punteggio, errori o indizi.
 - Progresso per capitolo in `localStorage`, chiave `palazzo-derivate:gioco:<slug>`, con la versione dei contenuti (`gioco-2` dal 5 dicembre 2026): cambiando versione i progressi ripartono. I progressi delle vecchie demo non vengono ripresi.
+- **Giri terminati**: quando la Camera del Tempo viene completata si incrementa `palazzo-derivate:giri` (`{ completati, ultimo }`, data ISO), una volta per giro. Sull'ultima tavola del finale «Ricomincia dalla prima pagina» cancella i progressi (`palazzo-derivate:gioco*`, iscrizioni del taccuino, prologo e tangente già visti) e torna alla corte con il prologo; lingua, audio, anteprima e giri terminati restano. «Chiudi il libro» lascia invece il giocatore nella Camera.
 - Ingresso nella stanza in `sessionStorage` (`palazzo-derivate:gioco-entered:<slug>`), per non riproporre il benvenuto a ogni ricarica.
 
 ## Contenuti

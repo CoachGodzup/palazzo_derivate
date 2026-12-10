@@ -8,9 +8,12 @@
  * - Il passaggio chiude ogni capitolo: prima il dialogo della sala completata,
  *   poi il riepilogo, infine una tavola con la chiusa di Sherazade che porta al
  *   capitolo successivo.
- * - La Camera del Tempo chiude con il finale: la tavola del Visir, il dialogo
- *   del documento di progetto (§11) e l'ultima tavola di Sherazade. Suona il
- *   brano della vittoria, ripreso dal punto in cui era nella Camera.
+ * - La Camera del Tempo chiude con il finale (documento di progetto, §11),
+ *   lungo come prologo e arrivo: sei tavole in cui il palazzo riparte (il
+ *   Meccanismo, l'acqua, le ombre, gli ingranaggi, le stelle, il Visir), il
+ *   dialogo a tutto schermo fino alla porta che si apre, il riepilogo e altre
+ *   tre tavole (il destino del Visir, lasciato aperto come nel documento, il
+ *   ladro all'alba e la chiusa di Sherazade). Suona il brano della vittoria.
  */
 import { showArrival } from "./arrival";
 import { gameAudio, musicFile } from "./audio";
@@ -31,6 +34,12 @@ import campane from "./assets/tavole/campane.jpg";
 import osservatorio from "./assets/tavole/osservatorio.jpg";
 import tesoro from "./assets/tavole/tesoro.jpg";
 import visir from "./assets/tavole/visir.jpg";
+import finaleAcqua from "./assets/tavole/finale-acqua.jpg";
+import finaleOmbre from "./assets/tavole/finale-ombre.jpg";
+import finaleIngranaggi from "./assets/tavole/finale-ingranaggi.jpg";
+import finaleStelle from "./assets/tavole/finale-stelle.jpg";
+import finaleDestino from "./assets/tavole/finale-destino.jpg";
+import finaleAlba from "./assets/tavole/finale-alba.jpg";
 
 const SEEN_KEY = "palazzo-derivate:prologo-visto";
 
@@ -47,12 +56,23 @@ const victory = (): { music?: { url: string; title: string }; musicFrom?: number
 /** Le immagini del prologo, nell'ordine delle tavole di `story.prologue.plates`. */
 const PROLOGUE_IMAGES = [plate1, mechanism, plate2, plate3];
 
+/**
+ * Le immagini del finale, nell'ordine di `story.finale.plates`: prima di loro
+ * il Meccanismo del Tempo, la stessa tavola del prologo, con l'outro della Camera.
+ */
+const FINALE_IMAGES = [finaleAcqua, finaleOmbre, finaleIngranaggi, finaleStelle, visir];
+
+/** Le tavole dopo il riepilogo (`story.finale.epilogue`), prima della chiusa. */
+const EPILOGUE_IMAGES = [finaleDestino, finaleAlba];
+
+type CatalogPlate = { alt: string; text: string };
+
+/** Le tavole di una chiave del catalogo (testi) con le loro immagini, nell'ordine. */
+const withImages = (key: string, images: string[]): TalePlate[] =>
+  catalogValue<CatalogPlate[]>(key).map((plate, i) => ({ image: images[i] ?? cover, ...plate }));
+
 /** Il prologo nella lingua del gioco: immagini qui, testi nel catalogo. */
-const prologuePlates = (): TalePlate[] =>
-  catalogValue<{ alt: string; text: string }[]>("story.prologue.plates").map((plate, i) => ({
-    image: PROLOGUE_IMAGES[i] ?? cover,
-    ...plate,
-  }));
+const prologuePlates = (): TalePlate[] => withImages("story.prologue.plates", PROLOGUE_IMAGES);
 
 /** La tavola di ogni passaggio, per slug del capitolo appena finito. */
 const PASSAGE_IMAGES: Record<string, string> = {
@@ -77,6 +97,10 @@ export interface PassageRoom {
   outro: string;
   /** Il dialogo a sala completata, se c'è. */
   dialogue: DialogueLine[];
+  /** Solo per il finale: vero se il ladro ha svuotato la stanza segreta del tesoro. */
+  treasure?: boolean;
+  /** Solo per il finale: ricomincia la partita dalla prima pagina. */
+  restart?: () => void;
 }
 
 /** Il prologo si apre con `?prologo` o da solo alla prima entrata nella corte. */
@@ -157,7 +181,7 @@ export function showPassage(
  */
 export function showPassageStory(room: PassageRoom, onDone: () => void): void {
   if (room.slug === "camera") {
-    finaleStory(onDone);
+    finaleStory(onDone, room.treasure, room.restart);
     return;
   }
   passageStory(room, onDone);
@@ -181,46 +205,69 @@ function passageStory(room: PassageRoom, onDone: () => void): void {
   });
 }
 
-/** L'ultima tavola del finale (la chiusa di Sherazade). */
-function finaleStory(onDone: () => void): void {
+/**
+ * Le tavole dopo il riepilogo: il destino del Visir, l'alba e la chiusa di
+ * Sherazade. Il finale è doppio: all'alba il ladro esce a mani vuote oppure,
+ * se ha trovato la stanza segreta del tesoro, con le tasche piene.
+ */
+function finaleStory(onDone: () => void, treasure = false, restart?: () => void): void {
+  const epilogue = withImages("story.finale.epilogue", EPILOGUE_IMAGES);
+  if (treasure) epilogue[1] = { ...epilogue[1], text: t("story.finale.dawnTreasure") };
   showTale({
     label: t("story.finale.closeLabel"),
     variant: "is-finale",
-    plates: [{ image: cover, alt: t("story.finale.closeAlt"), text: t("story.finale.close") }],
-    finalLabel: t("story.finale.closeButton"),
+    plates: [
+      ...epilogue,
+      { image: cover, alt: t("story.finale.closeAlt"), text: t("story.finale.close") },
+    ],
+    // Alla fine si può ricominciare il libro dalla prima pagina; «Chiudi il
+    // libro» lascia il giocatore nella Camera.
+    finalLabel: t(restart ? "story.finale.restart" : "story.finale.closeButton"),
+    finalSkipLabel: restart ? t("story.finale.closeButton") : undefined,
     musicFrom: 150,
     ...victory(),
-    onDone,
+    onDone: (skipped) => (skipped || !restart ? onDone() : restart()),
   });
 }
 
-/** Il finale: il palazzo riparte, il dialogo della libertà, la chiusa di Sherazade. */
+/**
+ * Il finale: il palazzo riparte in sei tavole, poi il dialogo a tutto schermo
+ * (come l'arrivo) con il brano che continua, il riepilogo e le ultime tavole.
+ * «Salta» nelle tavole porta al dialogo, che non si perde mai.
+ */
 function showFinale(
   room: PassageRoom,
   onDone: () => void,
   beforeStory?: (showStory: () => void) => void,
 ): void {
-  const showStory = (): void => finaleStory(onDone);
+  const showStory = (): void => finaleStory(onDone, room.treasure, room.restart);
+  const afterTale = (): void => {
+    if (beforeStory) beforeStory(showStory);
+    else showStory();
+  };
   showTale({
     label: t("story.finale.label"),
     variant: "is-finale",
     plates: [
-      {
-        image: visir,
-        alt: t("story.finale.visirAlt"),
-        text: room.outro,
-      },
+      { image: mechanism, alt: t("story.finale.outroAlt"), text: room.outro },
+      ...withImages("story.finale.plates", FINALE_IMAGES),
     ],
     finalLabel: t("story.finale.next"),
+    credit: t("story.finale.credit"),
     musicFrom: 120,
     ...victory(),
-    onDone: () =>
+    keepMusic: true,
+    // Il dialogo (il Custode, il ladro e il suo «lavoro senza matematica») si
+    // vede anche se si saltano le tavole.
+    onDone: (_skipped, release) =>
       showDialogue({
         lines: room.dialogue,
-        label: t("dialogue.finale"),
+        label: t("story.finale.dialogueLabel"),
+        finalLabel: t("story.finale.dialogueNext"),
+        variant: "book",
         onDone: () => {
-          if (beforeStory) beforeStory(showStory);
-          else showStory();
+          release();
+          afterTale();
         },
       }),
   });

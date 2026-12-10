@@ -27,6 +27,11 @@ export type Speaker = "racconto" | "ladro" | "custode" | "visir" | "voce";
 export interface DialogueLine {
   who: Speaker;
   text: string;
+  /**
+   * Solo per la Voce: vero dopo la rivelazione del finale (è un alter ego del
+   * Visir). Nel dialogo a tutto schermo ha allora un volto, il riflesso del Visir.
+   */
+  revealed?: boolean;
 }
 
 /** Il nome di chi parla, nella lingua del gioco (`speakers.*` nel catalogo). */
@@ -141,11 +146,17 @@ export function showDialogue({
     who.textContent = speakerName(current.who);
     text.textContent = current.text;
     // Nell'arrivo la figura intera di chi parla; nelle sale il suo ritratto.
-    const src = FIGURES[current.who];
+    // La Voce rivelata è il riflesso del Visir: la sua figura specchiata e dorata.
+    const alter = current.who === "voce" && Boolean(current.revealed);
+    const src = alter ? visirFigure : FIGURES[current.who];
     figure.hidden = variant !== "book" || !src;
-    figure.dataset.side = SIDE[current.who];
-    if (src && figure.getAttribute("src") !== src) {
+    figure.dataset.side = alter ? "right" : SIDE[current.who];
+    if (
+      src &&
+      (figure.getAttribute("src") !== src || figure.classList.contains("is-alter") !== alter)
+    ) {
       figure.src = src;
+      figure.classList.toggle("is-alter", alter);
       figure.classList.remove("is-shown");
       void figure.offsetWidth;
     }

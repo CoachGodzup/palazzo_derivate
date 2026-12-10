@@ -662,7 +662,7 @@
       "name": "The Chamber of Time",
       "hour": "Outside time",
       "intro": "In the heart of the palace the Mechanism of Time stood still, and the chamber glowed with a flameless red. Beside the great hourglass, waiting for the thief, stood the Vizier.",
-      "outro": "The thief managed to restore the Mechanism of Time. The water fell, the fountains flowed, the shadows moved on, the gears turned and the stars resumed their journey. The Vizier lost control of the mechanism.",
+      "outro": "The thief managed to restore the Mechanism of Time. In the heart of the palace the great device began to beat again, and its rhythm ran from hall to hall.",
       "lines": [
         {
           "text": "You have crossed my palace, but you will not escape my power!"
@@ -707,6 +707,9 @@
           "text": "You did it! You are free!"
         },
         {
+          "text": "At last! I couldn't wait."
+        },
+        {
           "text": "And what will you do now?"
         },
         {
@@ -716,7 +719,37 @@
           "text": "You have learned that everything changes. Understanding change is a kind of freedom."
         },
         {
+          "text": "That voice... I know it..."
+        },
+        {
+          "text": "...It is mine."
+        },
+        {
+          "text": "Yours, yes. From when you were young, and watched time flow without wanting to stop it."
+        },
+        {
+          "text": "Let me get this straight: all this time, my enemy was helping me?"
+        },
+        {
+          "text": "I am what you left outside, when you stopped Time."
+        },
+        {
+          "text": "I couldn't accept that things would change. It consumed me: I wanted to lock time, to stop it in a perfect instant, so it would never wear away."
+        },
+        {
+          "text": "But in the end, as the most beautiful flowers wither, the state of things changes too, to become something new and just as beautiful."
+        },
+        {
           "text": "Lovely. Can I go now?"
+        },
+        {
+          "text": "The great door of the palace, the one that had slammed shut behind him, opened by itself."
+        },
+        {
+          "text": "Some open only with knowledge."
+        },
+        {
+          "text": "And to think I always used a lockpick."
         }
       ],
       "copy": {

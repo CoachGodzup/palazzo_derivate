@@ -436,18 +436,32 @@ Altre tavole dello stesso libro di Dulac (stessa licenza, fonte e ritocco del
 prologo). Ognuna chiude un capitolo insieme all'outro di Sherazade e alla frase
 della Voce (`game/prologue.ts`).
 
-| File               | Originale su Wikimedia Commons                                      | Dove                                                            |
-| ------------------ | ------------------------------------------------------------------- | --------------------------------------------------------------- |
-| `corte.jpg`        | `File:Stories from the Arabian nights - London 1907 - plate 06.jpg` | fine della corte                                                |
-| `fontane.jpg`      | `File:Stories from the Arabian nights - London 1907 - plate 28.jpg` | fine delle fontane                                              |
-| `bazar.jpg`        | `File:Stories from the Arabian nights - London 1907 - plate 23.jpg` | fine del bazar                                                  |
-| `torre.jpg`        | `File:Stories from the Arabian nights - London 1907 - plate 12.jpg` | fine della torre                                                |
-| `specchi.jpg`      | `File:Stories from the Arabian nights - London 1907 - plate 30.jpg` | fine degli specchi                                              |
-| `campane.jpg`      | `File:Stories from the Arabian nights - London 1907 - plate 27.jpg` | fine dell'hammam (da sostituire: tavola dell'ex sala del vento) |
-| `osservatorio.jpg` | `File:Stories from the Arabian nights - London 1907 - plate 10.jpg` | fine dell'osservatorio                                          |
-| `visir.jpg`        | `File:Stories from the Arabian nights - London 1907 - plate 17.jpg` | finale, il Visir                                                |
-| `maestro.jpg`      | `File:Stories from the Arabian nights - London 1907 - plate 13.jpg` | finale, la Voce si rivela                                       |
-| `tesoro.jpg`       | `File:Stories from the Arabian nights - London 1907 - plate 18.jpg` | fine della stanza segreta                                       |
+| File                 | Originale su Wikimedia Commons                                      | Dove                                                            |
+| -------------------- | ------------------------------------------------------------------- | --------------------------------------------------------------- |
+| `corte.jpg`          | `File:Stories from the Arabian nights - London 1907 - plate 06.jpg` | fine della corte                                                |
+| `fontane.jpg`        | `File:Stories from the Arabian nights - London 1907 - plate 28.jpg` | fine delle fontane                                              |
+| `bazar.jpg`          | `File:Stories from the Arabian nights - London 1907 - plate 23.jpg` | fine del bazar                                                  |
+| `torre.jpg`          | `File:Stories from the Arabian nights - London 1907 - plate 12.jpg` | fine della torre                                                |
+| `specchi.jpg`        | `File:Stories from the Arabian nights - London 1907 - plate 30.jpg` | fine degli specchi                                              |
+| `campane.jpg`        | `File:Stories from the Arabian nights - London 1907 - plate 27.jpg` | fine dell'hammam (da sostituire: tavola dell'ex sala del vento) |
+| `osservatorio.jpg`   | `File:Stories from the Arabian nights - London 1907 - plate 10.jpg` | fine dell'osservatorio                                          |
+| `visir.jpg`          | `File:Stories from the Arabian nights - London 1907 - plate 17.jpg` | finale, il Visir                                                |
+| `maestro.jpg`        | `File:Stories from the Arabian nights - London 1907 - plate 13.jpg` | non usata (era la Voce che si rivela, storia precedente)        |
+| `tesoro.jpg`         | `File:Stories from the Arabian nights - London 1907 - plate 18.jpg` | fine della stanza segreta                                       |
+| `finale-acqua.jpg`   | `File:Stories from the Arabian nights - London 1907 - plate 33.jpg` | finale, l'acqua riparte                                         |
+| `finale-ombre.jpg`   | `File:Stories from the Arabian nights - London 1907 - plate 36.jpg` | finale, le ombre avanzano                                       |
+| `finale-stelle.jpg`  | `File:Stories from the Arabian nights - London 1907 - plate 41.jpg` | finale, le stelle ripartono                                     |
+| `finale-destino.jpg` | `File:Stories from the Arabian nights - London 1907 - plate 49.jpg` | finale, il destino del Visir                                    |
+| `finale-alba.jpg`    | `File:Stories from the Arabian nights - London 1907 - plate 16.jpg` | finale, il ladro all'alba                                       |
+
+Le tavole `finale-*.jpg` sono state ricompresse con qualità JPEG 55 (le altre 72) per tenerle sotto i 300 KB. Il finale riprende anche `meccanismo.jpg` del
+prologo e la copertina.
+
+Il finale ha anche un foglio di al-Jazari, come il prologo:
+
+| File                    | Originale                                                                                                                                                                                                                                                                                                                                                                                                                                       | Soggetto nel finale    |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------- |
+| `finale-ingranaggi.jpg` | «Design on Each Side for Waterwheel Worked by Donkey Power», foglio dal _Libro della conoscenza dei congegni meccanici ingegnosi_ di al-Jazari, copia del 1315. The Metropolitan Museum of Art, 55.121.11, Open Access (pubblico dominio, CC0); file su Wikimedia Commons: `File:"Design on Each Side for Waterwheel Worked by Donkey Power", Folio from a Book of the Knowledge of Ingenious Mechanical Devices by al-Jazari MET DT221792.jpg` | gli ingranaggi ruotano |
 
 ## Personaggi — `assets/personaggi/`
 

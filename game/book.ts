@@ -43,6 +43,8 @@ export interface TaleOptions {
   cover?: TaleCover;
   /** Testo del pulsante sull'ultima tavola. */
   finalLabel: string;
+  /** Testo di «Salta» sull'ultima tavola, se serve un altro nome (il finale: «Chiudi il libro»). */
+  finalSkipLabel?: string;
   /** Secondi del brano da cui partire, perché ogni racconto suoni diverso. */
   musicFrom?: number;
   /** Un brano diverso da «Suspended time», con il titolo per i crediti. */
@@ -134,6 +136,7 @@ export function showTale(options: TaleOptions): void {
   const text = q<HTMLElement>(".book-text");
   const voice = q<HTMLElement>(".book-voice");
   const next = q<HTMLButtonElement>(".book-next");
+  const skip = q<HTMLButtonElement>(".book-skip");
   const dots = [...dialog.querySelectorAll<HTMLLIElement>(".book-dots li")];
   if (cover) q<HTMLElement>(".book-cover").style.setProperty("--cover", `url("${cover.image}")`);
   for (const plate of plates) new Image().src = plate.image;
@@ -189,10 +192,13 @@ export function showTale(options: TaleOptions): void {
     voice.textContent = plate.voice ?? "";
     figure.classList.add("is-shown");
     dots.forEach((dot, n) => dot.classList.toggle("is-current", n === i));
-    next.innerHTML =
-      i === plates.length - 1
-        ? `${escapeHtml(options.finalLabel)} <span aria-hidden="true">→</span>`
-        : `${escapeHtml(t("dialogue.next"))} <span aria-hidden="true">›</span>`;
+    const last = i === plates.length - 1;
+    next.innerHTML = last
+      ? `${escapeHtml(options.finalLabel)} <span aria-hidden="true">→</span>`
+      : `${escapeHtml(t("dialogue.next"))} <span aria-hidden="true">›</span>`;
+    if (options.finalSkipLabel) {
+      skip.textContent = last ? options.finalSkipLabel : t("dialogue.skip");
+    }
     next.focus();
   };
 
@@ -227,7 +233,7 @@ export function showTale(options: TaleOptions): void {
     if (index < plates.length - 1) show(index + 1);
     else void finish();
   });
-  q<HTMLButtonElement>(".book-skip").addEventListener("click", () => void finish(true));
+  skip.addEventListener("click", () => void finish(true));
   dialog.addEventListener("cancel", (event) => {
     event.preventDefault();
     void finish(true);

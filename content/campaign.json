@@ -1118,7 +1118,7 @@
       "theme": "notte",
       "scene": "time",
       "intro": "Nel cuore del palazzo il Meccanismo del Tempo era fermo, e la sala ardeva di un rosso senza fiamma. Accanto alla grande clessidra, ad aspettare il ladro, c'era il Visir.",
-      "outro": "Il ladro riuscì a ripristinare il Meccanismo del Tempo. L'acqua cadde, le fontane scorsero, le ombre avanzarono, gli ingranaggi ruotarono e le stelle ripresero il loro cammino. Il Visir perse il controllo del meccanismo.",
+      "outro": "Il ladro riuscì a ripristinare il Meccanismo del Tempo. Nel cuore del palazzo il grande congegno riprese a battere, e il suo ritmo corse di sala in sala.",
       "lines": [
         {
           "who": "visir",
@@ -1191,6 +1191,11 @@
           "text": "Ce l'hai fatta! Sei libero!"
         },
         {
+          "who": "ladro",
+          "when": "complete",
+          "text": "Finalmente! Non vedevo l'ora."
+        },
+        {
           "who": "custode",
           "when": "complete",
           "text": "E che cosa farai adesso?"
@@ -1206,9 +1211,61 @@
           "text": "Hai imparato che ogni cosa cambia. Comprendere il cambiamento è una forma di libertà."
         },
         {
+          "who": "custode",
+          "when": "complete",
+          "text": "Quella voce... La conosco..."
+        },
+        {
+          "who": "visir",
+          "when": "complete",
+          "text": "...È la mia."
+        },
+        {
+          "who": "custode",
+          "when": "complete",
+          "text": "La tua, sì. Di quando eri giovane, e guardavi il tempo scorrere senza volerlo fermare."
+        },
+        {
+          "who": "ladro",
+          "when": "complete",
+          "text": "Fammi capire: per tutto questo tempo mi ha aiutato il mio nemico?"
+        },
+        {
+          "who": "voce",
+          "when": "complete",
+          "text": "Sono ciò che hai lasciato fuori, quando hai fermato il Tempo.",
+          "revealed": true
+        },
+        {
+          "who": "visir",
+          "when": "complete",
+          "text": "Non sapevo accettare che lo stato delle cose cambiasse. E ciò mi ha consumato: volevo bloccare il tempo, fermarlo in un istante perfetto, in modo tale che non si consumasse."
+        },
+        {
+          "who": "visir",
+          "when": "complete",
+          "text": "Ma alla fine, come i più bei fiori appassiscono, anche lo stato delle cose cambia, per diventare qualcosa di nuovo e altrettanto bello."
+        },
+        {
           "who": "ladro",
           "when": "complete",
           "text": "Bellissimo. Ora posso andare?"
+        },
+        {
+          "who": "racconto",
+          "when": "complete",
+          "text": "La grande porta del palazzo, quella che si era chiusa alle sue spalle, si aprì da sola."
+        },
+        {
+          "who": "voce",
+          "when": "complete",
+          "text": "Alcune si aprono soltanto con la conoscenza.",
+          "revealed": true
+        },
+        {
+          "who": "ladro",
+          "when": "complete",
+          "text": "Pensare che ho sempre usato il grimaldello."
         }
       ],
       "copy": {

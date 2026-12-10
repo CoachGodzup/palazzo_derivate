@@ -162,6 +162,7 @@
     "mastery": "The score tells the story of this game, not of your learning.",
     "continue": "Continue",
     "next": "Continue: {name}",
+    "finale": "Hear the ending",
     "review": "Review the summary",
     "replay": "Restart the room"
   },
@@ -176,8 +177,7 @@
     "next": "Next",
     "skip": "Skip",
     "room": "Dialogue in the room",
-    "complete": "Dialogue in the completed room",
-    "finale": "Final dialogue"
+    "complete": "Dialogue in the completed room"
   },
   "speakers": {
     "racconto": "Scheherazade tells",
@@ -302,11 +302,48 @@
     },
     "finale": {
       "label": "Finale: the Mechanism of Time starts again",
-      "visirAlt": "An old white-bearded vizier, standing on a carpet.",
+      "credit": "Plates by Edmund Dulac (1907) and by al-Jazari, Book of Ingenious Mechanical Devices (1315)",
+      "outroAlt": "A water clock shaped like an elephant, with a tower, mechanical figures, a snake and a bird on the dome.",
+      "plates": [
+        {
+          "alt": "A palace lit up in the night, reflected in a long canal between dark trees.",
+          "text": "The palace came back to motion, little by little. First the water: the drop hanging above the basin fell, and the fountains began to flow again."
+        },
+        {
+          "alt": "A man with a staff walks down a sunny street; two children spy on him from behind a wall.",
+          "text": "Then the shadows. On the walls of the Court of Sundials they moved on again, slowly, as if they had never stopped."
+        },
+        {
+          "alt": "A donkey turns a toothed wheel that lifts water from a tank: a device drawn by al-Jazari.",
+          "text": "The gears turned, tooth after tooth, and each wheel passed the motion on to the next."
+        },
+        {
+          "alt": "Two young people beside a basin, under the moon, in front of a domed mosque.",
+          "text": "And the stars, still for who knows how long, resumed their journey across the sky."
+        },
+        {
+          "alt": "An old white-bearded vizier, standing on a carpet, before a woman who accuses him.",
+          "text": "The Vizier lost control of the mechanism. There was no duel, my Sultan: Time simply stopped obeying him."
+        }
+      ],
       "next": "Continue",
+      "dialogueLabel": "Finale: the door opens",
+      "dialogueNext": "Leave the palace",
       "closeLabel": "Finale: Scheherazade tells",
+      "epilogue": [
+        {
+          "alt": "An old man with a long white beard, a great turban and a staff, walking with a younger man through a courtyard.",
+          "text": "And the Vizier? Some say he repented, others that he ended up in prison, others still that he vanished with the last grain of the hourglass. On this, my Sultan, the tales do not agree."
+        },
+        {
+          "alt": "A man with two donkeys loaded with wood, among palm trees, in the yellow morning light; a city in the distance.",
+          "text": "At dawn the city woke up as it did every morning. The young thief had gone looking for a bag of gold and lost even the road home. Now he found it again, yawning, empty-handed. For once."
+        }
+      ],
+      "dawnTreasure": "At dawn the city woke up as it did every morning. The young thief had gone looking for a bag of gold and lost even the road home. Now he found it again, yawning, his pockets full of gold. The month without stealing could start tomorrow.",
       "closeAlt": "The golden palace in the light of dawn.",
       "close": "And so ended the extraordinary escape of the young thief. But that, my Sultan, is another story...",
+      "restart": "Start again from the first page",
       "closeButton": "Close the book"
     }
   }
