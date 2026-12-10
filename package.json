@@ -1,6 +1,6 @@
 {
   "name": "le-mille-e-una-derivata",
-  "version": "0.4.1",
+  "version": "0.5.0-pre-release",
   "private": true,
   "type": "module",
   "scripts": {
