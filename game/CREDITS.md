@@ -284,6 +284,39 @@ da noi, nessuno shader altrui è stato copiato. Lo shader «Smoke» di
 shader-effects-inc (WebGPU compute, Stable Fluids) è stato valutato e scartato.
 Le nuvolette CSS restano come riserva per i browser senza WebGL.
 
+### Cucina delle Spezie — `assets/kitchen/`
+
+Tutti gli asset vengono da **Openclipart** (https://openclipart.org), dove sono
+dichiarati di pubblico dominio (CC0 1.0; testo in
+`assets/kitchen/LICENSE-Openclipart.txt`); nessun asset della sala richiede
+attribuzione. La sala usa anche `assets/tower/arch/dado.png` (maiolica),
+`assets/sky/cloud2.png` (vapore, fumo e polvere,
+tinta con un filtro) già presenti, più il cielo comune `sky("mattina")`. Riferimento
+visivo: la tavola di Dulac `assets/tavole/cucina.jpg` (pavimento a scacchi, fornello
+tondo, nicchia ad arco acuto con le trecce d'aglio).
+
+| File                                                               | Originale                                                                                                                                              | Ritocco                                                                           |
+| ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------- |
+| `forno.svg`                                                        | disegnato per il gioco (raccordo SVG): forno a cupola visto di fronte, con comignolo e basamento, al posto di Openclipart 151315 che era di tre quarti | —                                                                                 |
+| `pane-crudo.svg`, `pane-cotto.svg`                                 | Openclipart 16974 «bread» (jean_victor_balin), https://openclipart.org/detail/16974                                                                    | due ricolorazioni: pasta pallida e crosta dorata; contorno `#3a2418`              |
+| `mortaio.svg`                                                      | Openclipart 17714 «Mortar and Pestle» (johnpwarren), https://openclipart.org/detail/17714                                                              | senza pestello, riquadro ritagliato, riempimento pietra, contorno `#3a2418` di 16 |
+| `aglio.svg`                                                        | Openclipart 296638 «Garlic (#2)» (oksmith), https://openclipart.org/detail/296638                                                                      | gradiente → crema, contorno `#3a2418`                                             |
+| `peperoncino.svg`                                                  | Openclipart 341805 «Red hot chili pepper» (LarryBuster), https://openclipart.org/detail/341805                                                         | contorno `#3a2418`, rosso più caldo                                               |
+| `melograno.svg`                                                    | Openclipart 178986 «Pomegranate» (darkness3560), https://openclipart.org/detail/178986                                                                 | rosso → granata `#b8323a`, contorno `#3a2418`                                     |
+| `legna.svg`                                                        | Openclipart 8744 «Campfires and cooking cranes» (Gerald_G), https://openclipart.org/detail/8744                                                        | contorno `#3a2418`                                                                |
+| `pentola.svg`                                                      | Openclipart 245369 «Bubbling Potion» (Astro), già `bazaar/cauldron_copper.svg`                                                                         | nessuno (copia)                                                                   |
+| `bilancia-giogo.svg`, `bilancia-gancio.svg`, `bilancia-piatto.svg` | Openclipart 249202 «Scales 2» (Firkin), già `bazaar/bal_*.svg`                                                                                         | nessuno (copie)                                                                   |
+| `pestello.svg`                                                     | Openclipart 17714 (johnpwarren), già `bazaar/pestle.svg`                                                                                               | nessuno (copia)                                                                   |
+
+Disegnati in codice (`rooms/kitchen.ts`), perché nessun asset li ha: pavimento a
+scacchi in prospettiva, muro con le finestre ad arco acuto e la grata, nicchia ad
+arco acuto, fornello tondo di terracotta con la bocchetta e la lastra, cupolette
+con i camini oltre le finestre, mensole, sbarre e ganci, giare panciute, ciotole
+di maiolica, ceppo del mortaio, piedistallo e sostegno della bilancia, sacco di
+farina, mucchietti di spezie e di polvere, pala del forno, bocca del forno (arco di
+mattoni, interno buio e fuoco). Le fiamme sono a goccia (`flame` in `kitchen.ts`),
+senza shader. Animazioni in `rooms/kitchen.css`.
+
 ### Osservatorio delle Stelle — `assets/observatory/`
 
 Direzione artistica in `docs/design/fonti/osservatorio-2026-12-08-direzione-artistica.md`.

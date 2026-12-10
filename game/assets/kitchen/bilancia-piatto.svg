@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 151 154 254">
+  <defs id="defs104">
+    </defs>
+  <g id="g4" transform="translate(-1331.362,780.95277)">
+    <g id="g6">
+      <g id="g8">
+        <g style="fill:#e0ad3e;fill-opacity:1;stroke:#3a2418;stroke-width:11;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" id="balanza" transform="matrix(0.79681186,0,0,0.79681186,889.56517,-1610.8321)">
+          <ellipse style="fill:#e0ad3e;fill-opacity:1;stroke:#3a2418;stroke-width:11;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" id="ellipse3482" ry="29" rx="75" cy="1501" cx="644" />
+          <path style="fill:#e0ad3e;fill-opacity:1;fill-rule:evenodd;stroke:#3a2418;stroke-width:11;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" id="path3484" d="m 627,1244 -72,253 4,6 4,5 4,5 5,4 10,9 11,6 12,5 13,4 13,2 13,0 13,-1 12,-2 12,-4 12,-5 10,-6 10,-8 4,-5 4,-4 3,-6 3,-5 -71,-253 -29,0 z m 21,6 65,241 -65,0 0,-241 z m -11,-2 0,243 -70,0 70,-243 z" />
+          </g>
+      </g>
+    </g>
+  </g>
+</svg>

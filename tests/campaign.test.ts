@@ -61,8 +61,8 @@ describe("contenuti della campagna", () => {
     );
     expect(chapters.map((chapter) => chapter.slug)).toEqual([
       "corte",
-      "cucina",
       "fontane",
+      "cucina",
       "bazar",
       "torre",
       "specchi",
@@ -124,10 +124,13 @@ describe("contenuti della campagna", () => {
     for (const index of [0, 1, 2, 3]) {
       expect(functions(index)).not.toMatch(/exp|ln|sin|cos/);
     }
-    // La cucina porta frazioni e potenze negative, prima dei radicali delle fontane.
-    expect(functions(1)).toMatch(/\/x/);
-    expect(functions(1)).not.toMatch(/sqrt|\^\(/);
-    expect(functions(2)).toMatch(/sqrt/);
+    // Le fontane portano radicali e potenze frazionarie, senza potenze negative;
+    // la cucina, subito dopo, frazioni e potenze negative.
+    expect(functions(1)).toMatch(/sqrt/);
+    expect(functions(1)).toMatch(/\^\(\d+\/\d+\)/);
+    expect(functions(1)).not.toMatch(/\/x|\^\(-/);
+    expect(functions(2)).toMatch(/\/x/);
+    expect(functions(2)).not.toMatch(/sqrt|\^\(/);
     expect(functions(3)).toMatch(/\)\*\(|\)\//);
     // Torre: seno e coseno; specchi: esponenziali e logaritmi.
     expect(functions(4)).toMatch(/sin/);

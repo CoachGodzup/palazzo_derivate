@@ -108,7 +108,7 @@
         "admire": "Ammira la corte",
         "resetToast": "La corte è tornata al suo silenzio iniziale.",
         "exitUnlocked": "La porta delle meridiane ora si può aprire.",
-        "next": "Entra nella Cucina delle Spezie"
+        "next": "Scendi nel Cortile delle Fontane"
       },
       "mechanisms": [
         {
@@ -214,13 +214,160 @@
     {
       "id": "c1",
       "number": 1,
+      "slug": "fontane",
+      "name": "Il Cortile delle Fontane",
+      "hour": "Mattina",
+      "theme": "fiaba-solare",
+      "scene": "fountains",
+      "intro": "Oltre la porta, il giovane ladro trovò il Cortile delle Fontane. L'acqua era bloccata in forme innaturali: getti sospesi, rivoli immobili, ruote idrauliche ferme.",
+      "outro": "Il cortile tornò a colori e la fontana riprese a scorrere. Il ladro seguì un profumo di pane e di spezie fino alle cucine del palazzo.",
+      "page": "Il Visir decreta: per derivare 3x⁴ basta abbassare l'esponente, 3x³.",
+      "pageFix": "L'esponente scende e moltiplica il coefficiente: (3x⁴)′ = 12x³.",
+      "lines": [
+        {
+          "who": "ladro",
+          "when": "welcome",
+          "text": "Se qualcuno mi avesse detto che un giorno avrei camminato sull'acqua, avrei chiesto un compenso!"
+        },
+        {
+          "who": "custode",
+          "when": "welcome",
+          "text": "Quel sigillo è del Visir. Non fidarti delle sue iscrizioni."
+        },
+        {
+          "who": "ladro",
+          "when": "progress:2",
+          "text": "Un problema? Nessun problema. Basta trovare qualcun altro che lo risolva!"
+        },
+        {
+          "who": "voce",
+          "when": "complete",
+          "text": "L'acqua non è mai la stessa, eppure la fontana resta."
+        }
+      ],
+      "copy": {
+        "eyebrow": "Capitolo II · Mattina",
+        "welcomeTitle": "Quattro getti,\nun solo cortile.",
+        "welcomeCopy": "I primi tre meccanismi si risvegliano in qualunque ordine; la grande fontana si riapre per ultima.",
+        "enter": "Entra nel cortile",
+        "completeState": "Le fontane hanno ritrovato il loro ritmo",
+        "completionEyebrow": "L'acqua torna a cantare",
+        "completionTitle": "I getti risalgono.",
+        "admire": "Ammira il cortile",
+        "resetToast": "Le fontane sono di nuovo ferme.",
+        "exitUnlocked": "La grande fontana ora si può riaprire.",
+        "next": "Entra nella Cucina delle Spezie"
+      },
+      "mechanisms": [
+        {
+          "id": "c1-r1",
+          "name": "La fontana ferma",
+          "kind": "dry",
+          "icon": "≈",
+          "functionDisplay": "5x⁴ − 3x² + 7x − 2",
+          "functionSympy": "5*x^4-3*x^2+7*x-2",
+          "functionLatex": "5x^{4}-3x^{2}+7x-2",
+          "derivativeSympy": "20*x^3-6*x+7",
+          "prompt": "Il velo d'acqua è fermo a metà della lastra. Deriva il polinomio inciso sulla vasca per restituire all'acqua la sua spinta.",
+          "rule": "Potenze e somme",
+          "difficulty": 1,
+          "targetSeconds": 90,
+          "hints": [
+            "Deriva termine per termine: 5x⁴, −3x², 7x e −2.",
+            "Per ogni potenza moltiplica per l'esponente e abbassalo di uno.",
+            "La derivata di −2 è zero; il termine 7x produce 7."
+          ]
+        },
+        {
+          "id": "c1-r2",
+          "name": "I canali ostruiti",
+          "kind": "channels",
+          "icon": "≋",
+          "functionDisplay": "6x^(4/3) − 2x³ + 3",
+          "functionSympy": "6*x^(4/3)-2*x^3+3",
+          "functionLatex": "6x^{\\frac{4}{3}}-2x^{3}+3",
+          "derivativeSympy": "8*x^(1/3)-6*x^2",
+          "prompt": "I canali sono bloccati da una formula incisa con un esponente frazionario. Applica la stessa regola delle potenze, anche quando l'esponente è una frazione.",
+          "rule": "Potenze frazionarie",
+          "difficulty": 2,
+          "targetSeconds": 120,
+          "hints": [
+            "x^(4/3) è una potenza come le altre: porta 4/3 davanti al coefficiente.",
+            "Derivando 6x^(4/3) ottieni 6·(4/3)x^(1/3), cioè 8x^(1/3).",
+            "Puoi scrivere 8x^(1/3) oppure 8∛x: sono la stessa espressione."
+          ]
+        },
+        {
+          "id": "c1-r3",
+          "name": "Il pozzo delle radici",
+          "kind": "well",
+          "icon": "√",
+          "functionDisplay": "3√x + 2x^(3/2)",
+          "functionSympy": "3*sqrt(x)+2*x^(3/2)",
+          "functionLatex": "3\\sqrt{x}+2x^{\\frac{3}{2}}",
+          "derivativeSympy": "3/(2*sqrt(x))+3*sqrt(x)",
+          "prompt": "Dal pozzo sale un ritmo fatto di radici e potenze frazionarie. Trova la derivata per sincronizzare il flusso.",
+          "rule": "Radicali",
+          "difficulty": 2,
+          "targetSeconds": 150,
+          "hints": [
+            "Riscrivi √x come x^(1/2), così ogni addendo è una potenza.",
+            "La derivata di x^(1/2) è (1/2)x^(−1/2), cioè 1/(2√x).",
+            "La derivata di 2x^(3/2) è 3x^(1/2), cioè 3√x."
+          ]
+        },
+        {
+          "id": "c1-r4",
+          "name": "La grande fontana",
+          "kind": "grand",
+          "icon": "✺",
+          "functionDisplay": "2(x³ − 1) + 5√x + 4x√x",
+          "functionSympy": "2*(x^3-1)+5*sqrt(x)+4*x*sqrt(x)",
+          "functionLatex": "2(x^{3}-1)+5\\sqrt{x}+4x\\sqrt{x}",
+          "derivativeSympy": "6*x^2+5/(2*sqrt(x))+6*sqrt(x)",
+          "prompt": "La grande fontana riunisce parentesi, coefficienti e radicali. Solo una derivata completa può riaprire tutti i getti.",
+          "rule": "Potenze, radicali e somme",
+          "difficulty": 3,
+          "targetSeconds": 210,
+          "hints": [
+            "Il 2 davanti alla parentesi moltiplica la derivata di x³ − 1; scrivi √x come x^(1/2) e x√x come x^(3/2).",
+            "Deriva i tre addendi separatamente, poi somma i risultati.",
+            "Controlla i coefficienti: 2·3 = 6, 5·(1/2) = 5/2 e 4·(3/2) = 6."
+          ],
+          "exit": true
+        },
+        {
+          "id": "c1-s1",
+          "name": "La vasca nascosta",
+          "kind": "secret",
+          "icon": "❖",
+          "functionDisplay": "x^(5/2) + 6x^(1/3)",
+          "functionSympy": "x^(5/2)+6*x^(1/3)",
+          "functionLatex": "x^{\\frac{5}{2}}+6x^{\\frac{1}{3}}",
+          "derivativeSympy": "5*x^(3/2)/2+2/x^(2/3)",
+          "prompt": "Dietro la cascata si nasconde una vasca con esponenti frazionari. La sua iscrizione mette alla prova la regola delle potenze oltre i polinomi.",
+          "rule": "Potenze frazionarie",
+          "difficulty": 3,
+          "targetSeconds": 180,
+          "hints": [
+            "Applica n·xⁿ⁻¹ anche a n = 5/2 e n = 1/3.",
+            "Per x^(5/2) ottieni (5/2)x^(3/2).",
+            "Per 6x^(1/3) moltiplica 6 per 1/3 e abbassa l'esponente a −2/3."
+          ],
+          "secret": true
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "number": 2,
       "slug": "cucina",
       "name": "La Cucina delle Spezie",
-      "hour": "Prima mattina",
+      "hour": "Tarda mattina",
       "theme": "fiaba-solare",
       "scene": "kitchen",
-      "intro": "Oltre la corte il ladro sentì odore di pane e di spezie. Nelle cucine del palazzo i fuochi erano accesi, ma le fiamme non si muovevano, e il pane restava a metà nel forno.",
-      "outro": "Il forno riprese a cuocere, ma il ladro non fece in tempo ad assaggiare nulla: una porta di servizio si aprì sul rumore dell'acqua.",
+      "intro": "Il profumo veniva dalle cucine del palazzo. I fuochi erano accesi, ma le fiamme non si muovevano, e il pane restava a metà nel forno.",
+      "outro": "Il forno riprese a cuocere, ma il ladro non fece in tempo ad assaggiare nulla: una porta di servizio si aprì sul Bazar degli Alchimisti, e lui ci entrò convinto che l'uscita fosse lì dietro.",
       "page": "Per gli esponenti negativi decido io: si sale, (x⁻²)′ = −2x⁻¹.",
       "pageFix": "Anche sotto lo zero l'esponente cala di uno: (x⁻²)′ = −2x⁻³.",
       "lines": [
@@ -256,7 +403,7 @@
         }
       ],
       "copy": {
-        "eyebrow": "Capitolo II · Prima mattina",
+        "eyebrow": "Capitolo III · Tarda mattina",
         "welcomeTitle": "Una pentola,\ntroppi commensali.",
         "welcomeCopy": "Qui ogni funzione è una dose divisa: frazioni e potenze negative. Il grande forno si accende per ultimo, dopo gli altri tre.",
         "enter": "Entra nella cucina",
@@ -266,11 +413,11 @@
         "admire": "Ammira la cucina",
         "resetToast": "La cucina è di nuovo ferma.",
         "exitUnlocked": "Il grande forno ora si può accendere.",
-        "next": "Esci nel Cortile delle Fontane"
+        "next": "Entra nel Bazar degli Alchimisti"
       },
       "mechanisms": [
         {
-          "id": "c1-r1",
+          "id": "c2-r1",
           "name": "La pentola della zuppa",
           "kind": "pot",
           "icon": "♨",
@@ -289,7 +436,7 @@
           ]
         },
         {
-          "id": "c1-r2",
+          "id": "c2-r2",
           "name": "La bilancia delle dosi",
           "kind": "balance",
           "icon": "⚖",
@@ -308,7 +455,7 @@
           ]
         },
         {
-          "id": "c1-r3",
+          "id": "c2-r3",
           "name": "Il mortaio delle spezie",
           "kind": "mortar",
           "icon": "✣",
@@ -327,7 +474,7 @@
           ]
         },
         {
-          "id": "c1-r4",
+          "id": "c2-r4",
           "name": "Il grande forno",
           "kind": "oven",
           "icon": "◉",
@@ -347,7 +494,7 @@
           "exit": true
         },
         {
-          "id": "c1-s1",
+          "id": "c2-s1",
           "name": "La ricetta nascosta",
           "kind": "secret",
           "icon": "❖",
@@ -363,153 +510,6 @@
             "(x² + 1)/x = x²/x + 1/x.",
             "Cioè x + x⁻¹.",
             "La derivata di x è 1, quella di x⁻¹ è −x⁻²."
-          ],
-          "secret": true
-        }
-      ]
-    },
-    {
-      "id": "c2",
-      "number": 2,
-      "slug": "fontane",
-      "name": "Il Cortile delle Fontane",
-      "hour": "Mattina",
-      "theme": "fiaba-solare",
-      "scene": "fountains",
-      "intro": "Oltre la porta, il giovane ladro trovò il Cortile delle Fontane. L'acqua era bloccata in forme innaturali: getti sospesi, rivoli immobili, ruote idrauliche ferme.",
-      "outro": "Il cortile tornò a colori e la fontana riprese a scorrere. Il ladro seguì il mormorio dell'acqua fino al Bazar degli Alchimisti, convinto che l'uscita fosse lì dietro.",
-      "page": "Il Visir decreta: per derivare 3x⁴ basta abbassare l'esponente, 3x³.",
-      "pageFix": "L'esponente scende e moltiplica il coefficiente: (3x⁴)′ = 12x³.",
-      "lines": [
-        {
-          "who": "ladro",
-          "when": "welcome",
-          "text": "Se qualcuno mi avesse detto che un giorno avrei camminato sull'acqua, avrei chiesto un compenso!"
-        },
-        {
-          "who": "custode",
-          "when": "welcome",
-          "text": "Quel sigillo è del Visir. Non fidarti delle sue iscrizioni."
-        },
-        {
-          "who": "ladro",
-          "when": "progress:2",
-          "text": "Un problema? Nessun problema. Basta trovare qualcun altro che lo risolva!"
-        },
-        {
-          "who": "voce",
-          "when": "complete",
-          "text": "L'acqua non è mai la stessa, eppure la fontana resta."
-        }
-      ],
-      "copy": {
-        "eyebrow": "Capitolo III · Mattina",
-        "welcomeTitle": "Quattro getti,\nun solo cortile.",
-        "welcomeCopy": "I primi tre meccanismi si risvegliano in qualunque ordine; la grande fontana si riapre per ultima.",
-        "enter": "Entra nel cortile",
-        "completeState": "Le fontane hanno ritrovato il loro ritmo",
-        "completionEyebrow": "L'acqua torna a cantare",
-        "completionTitle": "I getti risalgono.",
-        "admire": "Ammira il cortile",
-        "resetToast": "Le fontane sono di nuovo ferme.",
-        "exitUnlocked": "La grande fontana ora si può riaprire.",
-        "next": "Entra nel Bazar degli Alchimisti"
-      },
-      "mechanisms": [
-        {
-          "id": "c2-r1",
-          "name": "La fontana ferma",
-          "kind": "dry",
-          "icon": "≈",
-          "functionDisplay": "5x⁴ − 3x² + 7x − 2",
-          "functionSympy": "5*x^4-3*x^2+7*x-2",
-          "functionLatex": "5x^{4}-3x^{2}+7x-2",
-          "derivativeSympy": "20*x^3-6*x+7",
-          "prompt": "Il velo d'acqua è fermo a metà della lastra. Deriva il polinomio inciso sulla vasca per restituire all'acqua la sua spinta.",
-          "rule": "Potenze e somme",
-          "difficulty": 1,
-          "targetSeconds": 90,
-          "hints": [
-            "Deriva termine per termine: 5x⁴, −3x², 7x e −2.",
-            "Per ogni potenza moltiplica per l'esponente e abbassalo di uno.",
-            "La derivata di −2 è zero; il termine 7x produce 7."
-          ]
-        },
-        {
-          "id": "c2-r2",
-          "name": "I canali ostruiti",
-          "kind": "channels",
-          "icon": "≋",
-          "functionDisplay": "2x⁵ − 4x⁻² + 3",
-          "functionSympy": "2*x^5-4*x^(-2)+3",
-          "functionLatex": "2x^{5}-4x^{-2}+3",
-          "derivativeSympy": "10*x^4+8/x^3",
-          "prompt": "I canali sono bloccati da una formula incisa con potenze negative. Applica la stessa regola delle potenze, anche quando l'esponente scende sotto zero.",
-          "rule": "Potenze negative",
-          "difficulty": 2,
-          "targetSeconds": 120,
-          "hints": [
-            "x⁻² è una potenza come le altre: porta −2 davanti al coefficiente.",
-            "Derivando −4x⁻² ottieni −4·(−2)x⁻³, cioè 8x⁻³.",
-            "Puoi scrivere 8x⁻³ oppure 8/x³: sono la stessa espressione per x ≠ 0."
-          ]
-        },
-        {
-          "id": "c2-r3",
-          "name": "Il pozzo delle radici",
-          "kind": "well",
-          "icon": "√",
-          "functionDisplay": "3√x + 2x^(3/2)",
-          "functionSympy": "3*sqrt(x)+2*x^(3/2)",
-          "functionLatex": "3\\sqrt{x}+2x^{\\frac{3}{2}}",
-          "derivativeSympy": "3/(2*sqrt(x))+3*sqrt(x)",
-          "prompt": "Dal pozzo sale un ritmo fatto di radici e potenze frazionarie. Trova la derivata per sincronizzare il flusso.",
-          "rule": "Radicali",
-          "difficulty": 2,
-          "targetSeconds": 150,
-          "hints": [
-            "Riscrivi √x come x^(1/2), così ogni addendo è una potenza.",
-            "La derivata di x^(1/2) è (1/2)x^(−1/2), cioè 1/(2√x).",
-            "La derivata di 2x^(3/2) è 3x^(1/2), cioè 3√x."
-          ]
-        },
-        {
-          "id": "c2-r4",
-          "name": "La grande fontana",
-          "kind": "grand",
-          "icon": "✺",
-          "functionDisplay": "2(x³ − 1) + 5√x − 4/x²",
-          "functionSympy": "2*(x^3-1)+5*sqrt(x)-4/x^2",
-          "functionLatex": "2(x^{3}-1)+5\\sqrt{x}-\\frac{4}{x^{2}}",
-          "derivativeSympy": "6*x^2+5/(2*sqrt(x))+8/x^3",
-          "prompt": "La grande fontana riunisce parentesi, coefficienti, radicali e potenze negative. Solo una derivata completa può riaprire tutti i getti.",
-          "rule": "Potenze, radicali e frazioni",
-          "difficulty": 3,
-          "targetSeconds": 210,
-          "hints": [
-            "Il 2 davanti alla parentesi moltiplica la derivata di x³ − 1; scrivi √x come x^(1/2) e 4/x² come 4x⁻².",
-            "Deriva i tre addendi separatamente, poi somma i risultati.",
-            "Controlla coefficienti e segni: 2·3 = 6, 5·(1/2) = 5/2 e −4·(−2) = 8."
-          ],
-          "exit": true
-        },
-        {
-          "id": "c2-s1",
-          "name": "La vasca nascosta",
-          "kind": "secret",
-          "icon": "❖",
-          "functionDisplay": "x⁻³ + 5x^(1/3)",
-          "functionSympy": "x^(-3)+5*x^(1/3)",
-          "functionLatex": "x^{-3}+5x^{\\frac{1}{3}}",
-          "derivativeSympy": "-3/x^4+5/(3*x^(2/3))",
-          "prompt": "Dietro la cascata si nasconde una vasca con esponenti estremi. La sua iscrizione mette alla prova la regola delle potenze oltre i polinomi.",
-          "rule": "Potenze negative e frazionarie",
-          "difficulty": 3,
-          "targetSeconds": 180,
-          "hints": [
-            "Applica n·xⁿ⁻¹ anche a n = −3 e n = 1/3.",
-            "Per x⁻³ ottieni −3x⁻⁴.",
-            "Per 5x^(1/3) moltiplica 5 per 1/3 e abbassa l'esponente a −2/3."
           ],
           "secret": true
         }

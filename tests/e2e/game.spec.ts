@@ -127,7 +127,7 @@ test.describe("corte delle meridiane", () => {
     await expect(page.locator("#final-score")).toHaveText("400");
     await openPassage(page);
     await closePassage(page);
-    await expect(page).toHaveURL(/stanza=cucina/);
+    await expect(page).toHaveURL(/stanza=fontane/);
   });
 
   test("ripristina la corte dopo un reload e la spegne con il reset @smoke", async ({ page }) => {
@@ -331,7 +331,7 @@ test.describe("sala degli ingranaggi", () => {
 });
 
 test.describe("campagna", () => {
-  test("dalla corte completata si entra in cucina, poi si riparte da lì", async ({ page }) => {
+  test("dalla corte completata si scende alle fontane, poi si riparte da lì", async ({ page }) => {
     await enterCourt(page);
     await solve(page, /Lo gnomone/, "2x");
     await solve(page, /passo dell'ombra/, "4");
@@ -339,16 +339,16 @@ test.describe("campagna", () => {
     await solve(page, /porta delle meridiane/, "6x-5");
 
     // Il riepilogo precede la tavola: si prosegue prima al riepilogo, poi si
-    // chiude la tavola e si entra in cucina.
+    // chiude la tavola e si scende alle fontane.
     await openPassage(page);
     await closePassage(page);
-    await expect(page).toHaveURL(/stanza=cucina/);
-    await expect(page.locator("#room-title")).toHaveText("La Cucina delle Spezie");
-    await expect(page.locator("#welcome-eyebrow")).toHaveText("Capitolo II · Prima mattina");
+    await expect(page).toHaveURL(/stanza=fontane/);
+    await expect(page.locator("#room-title")).toHaveText("Il Cortile delle Fontane");
+    await expect(page.locator("#welcome-eyebrow")).toHaveText("Capitolo II · Mattina");
 
     // Senza indirizzo il gioco riprende dal primo capitolo non completato.
     await page.goto("/");
-    await expect(page.locator("#room-title")).toHaveText("La Cucina delle Spezie");
+    await expect(page.locator("#room-title")).toHaveText("Il Cortile delle Fontane");
   });
 
   test("il riepilogo mostra l'iscrizione corretta prima della tavola", async ({ page }) => {
@@ -366,7 +366,7 @@ test.describe("campagna", () => {
     await expect(completionPage.locator(".notebook-fix")).toContainText("(5)′ = 0");
     await openPassage(page);
     await closePassage(page);
-    await expect(page).toHaveURL(/stanza=cucina/);
+    await expect(page).toHaveURL(/stanza=fontane/);
   });
 
   test("il passaggio in fondo alla stanza compare solo dopo «Ammira»", async ({ page }) => {
@@ -385,11 +385,11 @@ test.describe("campagna", () => {
     await completion.getByRole("button", { name: /Ammira la corte/ }).click();
     await expect(completion).not.toBeVisible();
     await expect(next).toBeVisible();
-    await expect(next).toContainText("Entra nella Cucina delle Spezie");
+    await expect(next).toContainText("Scendi nel Cortile delle Fontane");
     // La CTA non salta il racconto: apre la tavola, poi si passa al capitolo.
     await next.click();
     await closePassage(page);
-    await expect(page).toHaveURL(/stanza=cucina/);
+    await expect(page).toHaveURL(/stanza=fontane/);
   });
 
   test("il cortile delle fontane accende il pozzo delle radici", async ({ page }) => {

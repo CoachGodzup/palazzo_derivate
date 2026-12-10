@@ -20,8 +20,8 @@ Flusso di una stanza: benvenuto con il racconto di Sherazade, la battuta del Cus
 | #   | Capitolo                                | Ora              | Scena                   | Indirizzo              |
 | --- | --------------------------------------- | ---------------- | ----------------------- | ---------------------- |
 | 0   | La Corte delle Meridiane                | Alba             | illustrata              | `?stanza=corte`        |
-| 1   | La Cucina delle Spezie                  | Prima mattina    | schermata semplice      | `?stanza=cucina`       |
-| 2   | Il cortile delle fontane                | Mattina          | illustrata              | `?stanza=fontane`      |
+| 1   | Il cortile delle fontane                | Mattina          | illustrata              | `?stanza=fontane`      |
+| 2   | La Cucina delle Spezie                  | Tarda mattina    | illustrata (`kitchen`)  | `?stanza=cucina`       |
 | 3   | Il bazar degli alchimisti               | Mezzogiorno      | illustrata              | `?stanza=bazar`        |
 | 4   | La torre degli ingranaggi               | Primo pomeriggio | illustrata              | `?stanza=torre`        |
 | 5   | La galleria degli specchi               | Tramonto         | illustrata, al tramonto | `?stanza=specchi`      |
@@ -103,6 +103,6 @@ Pannello docente e sessioni (prossimo passo), backend ospitato online, meccanism
 
 ## Revisione
 
-I test E2E (`tests/e2e/game.spec.ts`, desktop e portrait) girano con il backend e coprono: errori, sintassi e indizi; completamento di corte e torre; ripresa e reset; visibilità dei meccanismi e immagini caricate; tastiera; verifica SymPy con feedback sul prodotto (nel bazar); passaggio dalla corte alla cucina e ripresa dal primo capitolo non completato; fumetto del Custode nelle fontane; pagina del quaderno nella scena, nel taccuino e corretta nel riepilogo della corte; sala illustrata delle campane e stanza segreta del tesoro; mappa con capitoli chiusi; prologo alla prima visita della corte e dal taccuino; lezione della tangente prima del primo gnomone e dal taccuino; tavola del passaggio con la frase della Voce. I test unitari controllano contenuti (anche la progressione di `campaign.md`), verifica di prova, tastiera e redirect delle vecchie demo; quelli del backend (`server/tests/`) la verifica simbolica su tutta la campagna.
+I test E2E (`tests/e2e/game.spec.ts`, desktop e portrait) girano con il backend e coprono: errori, sintassi e indizi; completamento di corte e torre; ripresa e reset; visibilità dei meccanismi e immagini caricate; tastiera; verifica SymPy con feedback sul prodotto (nel bazar); passaggio dalla corte alle fontane e ripresa dal primo capitolo non completato; fumetto del Custode nelle fontane; pagina del quaderno nella scena, nel taccuino e corretta nel riepilogo della corte; sala illustrata delle campane e stanza segreta del tesoro; mappa con capitoli chiusi; prologo alla prima visita della corte e dal taccuino; lezione della tangente prima del primo gnomone e dal taccuino; tavola del passaggio con la frase della Voce. I test unitari controllano contenuti (anche la progressione di `campaign.md`), verifica di prova, tastiera e redirect delle vecchie demo; quelli del backend (`server/tests/`) la verifica simbolica su tutta la campagna.
 
 Restano manuali il giudizio su disegno e animazioni e il controllo della build statica (verifica di prova attiva, `data-verify="locale"`).

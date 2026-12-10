@@ -69,7 +69,7 @@
         "admire": "Admire the court",
         "resetToast": "The court has fallen back into its first silence.",
         "exitUnlocked": "The sundial door can now be opened.",
-        "next": "Enter the Spice Kitchen"
+        "next": "Go down to the Courtyard of Fountains"
       },
       "mechanisms": {
         "c0-r1": {
@@ -125,10 +125,97 @@
       }
     },
     "c1": {
+      "name": "The Courtyard of Fountains",
+      "hour": "Morning",
+      "intro": "Beyond the door, the young thief found the Courtyard of Fountains. The water was frozen in unnatural shapes: jets hanging in the air, motionless streams, still water wheels.",
+      "outro": "The courtyard regained its colours and the fountain flowed again. The thief followed a smell of bread and spices to the palace kitchens.",
+      "page": "The Vizier decrees: to differentiate 3x⁴ just lower the exponent, 3x³.",
+      "pageFix": "The exponent comes down and multiplies the coefficient: (3x⁴)′ = 12x³.",
+      "lines": [
+        {
+          "text": "If someone had told me I'd walk on water one day, I'd have asked for a fee!"
+        },
+        {
+          "text": "That seal belongs to the Vizier. Do not trust his inscriptions."
+        },
+        {
+          "text": "A problem? No problem. Just find someone else to solve it!"
+        },
+        {
+          "text": "The water is never the same, and yet the fountain remains."
+        }
+      ],
+      "copy": {
+        "eyebrow": "Chapter II · Morning",
+        "welcomeTitle": "Four jets,\none courtyard.",
+        "welcomeCopy": "The first three mechanisms wake in any order; the great fountain opens last.",
+        "enter": "Enter the courtyard",
+        "completeState": "The fountains have found their rhythm again",
+        "completionEyebrow": "The water sings again",
+        "completionTitle": "The jets rise again.",
+        "admire": "Admire the courtyard",
+        "resetToast": "The fountains are still once more.",
+        "exitUnlocked": "The great fountain can now flow again.",
+        "next": "Enter the Spice Kitchen"
+      },
+      "mechanisms": {
+        "c1-r1": {
+          "name": "The frozen fountain",
+          "prompt": "The veil of water has stopped halfway down the slab. Differentiate the polynomial carved on the basin to give the water back its push.",
+          "rule": "Powers and sums",
+          "hints": [
+            "Differentiate term by term: 5x⁴, −3x², 7x and −2.",
+            "For each power, multiply by the exponent and lower it by one.",
+            "The derivative of −2 is zero; the term 7x gives 7."
+          ]
+        },
+        "c1-r2": {
+          "name": "The blocked channels",
+          "prompt": "The channels are blocked by a formula carved with a fractional exponent. Apply the same power rule, even when the exponent is a fraction.",
+          "rule": "Fractional powers",
+          "hints": [
+            "x^(4/3) is a power like any other: bring 4/3 in front of the coefficient.",
+            "Differentiating 6x^(4/3) gives 6·(4/3)x^(1/3), that is 8x^(1/3).",
+            "You can write 8x^(1/3) or 8∛x: they are the same expression."
+          ]
+        },
+        "c1-r3": {
+          "name": "The well of roots",
+          "prompt": "From the well rises a rhythm made of roots and fractional powers. Find the derivative to bring the flow back in time.",
+          "rule": "Roots",
+          "hints": [
+            "Rewrite √x as x^(1/2), so every term is a power.",
+            "The derivative of x^(1/2) is (1/2)x^(−1/2), that is 1/(2√x).",
+            "The derivative of 2x^(3/2) is 3x^(1/2), that is 3√x."
+          ]
+        },
+        "c1-r4": {
+          "name": "The great fountain",
+          "prompt": "The great fountain brings together brackets, coefficients and roots. Only a complete derivative can reopen every jet.",
+          "rule": "Powers, roots and sums",
+          "hints": [
+            "The 2 in front of the bracket multiplies the derivative of x³ − 1; write √x as x^(1/2) and x√x as x^(3/2).",
+            "Differentiate the three terms separately, then add the results.",
+            "Check the coefficients: 2·3 = 6, 5·(1/2) = 5/2 and 4·(3/2) = 6."
+          ]
+        },
+        "c1-s1": {
+          "name": "The hidden basin",
+          "prompt": "Behind the waterfall hides a basin with fractional exponents. Its inscription tests the power rule beyond polynomials.",
+          "rule": "Fractional powers",
+          "hints": [
+            "Apply n·xⁿ⁻¹ to n = 5/2 and n = 1/3 as well.",
+            "For x^(5/2) you get (5/2)x^(3/2).",
+            "For 6x^(1/3) multiply 6 by 1/3 and lower the exponent to −2/3."
+          ]
+        }
+      }
+    },
+    "c2": {
       "name": "The Spice Kitchen",
-      "hour": "Early morning",
-      "intro": "Beyond the courtyard the thief smelled bread and spices. In the palace kitchens the fires were lit, but the flames did not move, and the bread sat half-baked in the oven.",
-      "outro": "The oven began to bake again, but the thief had no time to taste anything: a service door opened onto the sound of water.",
+      "hour": "Late morning",
+      "intro": "The smell came from the palace kitchens. The fires were lit, but the flames did not move, and the bread sat half-baked in the oven.",
+      "outro": "The oven began to bake again, but the thief had no time to taste anything: a service door opened onto the Alchemists' Bazaar, and he went in, sure the way out lay just beyond.",
       "page": "With negative exponents I decide: they go up, (x⁻²)′ = −2x⁻¹.",
       "pageFix": "Below zero too the exponent drops by one: (x⁻²)′ = −2x⁻³.",
       "lines": [
@@ -152,7 +239,7 @@
         }
       ],
       "copy": {
-        "eyebrow": "Chapter II · Early morning",
+        "eyebrow": "Chapter III · Late morning",
         "welcomeTitle": "One pot,\ntoo many guests.",
         "welcomeCopy": "Here every function is a shared-out measure: fractions and negative powers. The great oven is lit last, after the other three.",
         "enter": "Enter the kitchen",
@@ -162,10 +249,10 @@
         "admire": "Admire the kitchen",
         "resetToast": "The kitchen is still once more.",
         "exitUnlocked": "The great oven can now be lit.",
-        "next": "Go out to the Courtyard of Fountains"
+        "next": "Enter the Alchemists' Bazaar"
       },
       "mechanisms": {
-        "c1-r1": {
+        "c2-r1": {
           "name": "The soup pot",
           "prompt": "A pot of soup for x guests: each one gets 1/x. The more guests arrive, the less is left for each. Write 1/x as a power and differentiate it.",
           "rule": "Negative powers",
@@ -175,7 +262,7 @@
             "x⁻¹ becomes −1 · x⁻²: the minus sign says the portion shrinks."
           ]
         },
-        "c1-r2": {
+        "c2-r2": {
           "name": "The scale of measures",
           "prompt": "On the scale four measures of flour are shared among x loaves, while the salt grows by 3 pinches for every loaf. Differentiate both pans of the scale.",
           "rule": "Fractions and negative powers",
@@ -185,7 +272,7 @@
             "The derivative of 3x is 3."
           ]
         },
-        "c1-r3": {
+        "c2-r3": {
           "name": "The spice mortar",
           "prompt": "In the mortar the spices are ground twice, then three times: the finer the powder, the smaller the grain. Rewrite each fraction as a negative power.",
           "rule": "Negative powers",
@@ -195,7 +282,7 @@
             "Mind the signs: −2 · (−3x⁻⁴) turns positive."
           ]
         },
-        "c1-r4": {
+        "c2-r4": {
           "name": "The great oven",
           "prompt": "The great oven bakes for everyone: the fire grows like a power, while the bread is shared among the guests. Differentiate one term at a time.",
           "rule": "Whole and negative powers",
@@ -205,7 +292,7 @@
             "You can go back to fractions: 6x² + 5/x² − 8/x³."
           ]
         },
-        "c1-s1": {
+        "c2-s1": {
           "name": "The hidden recipe",
           "prompt": "In a drawer there is a hidden recipe, written as a single fraction. Split it into two portions before differentiating.",
           "rule": "Fractions and negative powers",
@@ -213,93 +300,6 @@
             "(x² + 1)/x = x²/x + 1/x.",
             "That is x + x⁻¹.",
             "The derivative of x is 1, that of x⁻¹ is −x⁻²."
-          ]
-        }
-      }
-    },
-    "c2": {
-      "name": "The Courtyard of Fountains",
-      "hour": "Morning",
-      "intro": "Beyond the door, the young thief found the Courtyard of Fountains. The water was frozen in unnatural shapes: jets hanging in the air, motionless streams, still water wheels.",
-      "outro": "The courtyard regained its colours and the fountain flowed again. The thief followed the murmur of the water to the Alchemists' Bazaar, sure that the way out lay just beyond.",
-      "page": "The Vizier decrees: to differentiate 3x⁴ just lower the exponent, 3x³.",
-      "pageFix": "The exponent comes down and multiplies the coefficient: (3x⁴)′ = 12x³.",
-      "lines": [
-        {
-          "text": "If someone had told me I'd walk on water one day, I'd have asked for a fee!"
-        },
-        {
-          "text": "That seal belongs to the Vizier. Do not trust his inscriptions."
-        },
-        {
-          "text": "A problem? No problem. Just find someone else to solve it!"
-        },
-        {
-          "text": "The water is never the same, and yet the fountain remains."
-        }
-      ],
-      "copy": {
-        "eyebrow": "Chapter III · Morning",
-        "welcomeTitle": "Four jets,\none courtyard.",
-        "welcomeCopy": "The first three mechanisms wake in any order; the great fountain opens last.",
-        "enter": "Enter the courtyard",
-        "completeState": "The fountains have found their rhythm again",
-        "completionEyebrow": "The water sings again",
-        "completionTitle": "The jets rise again.",
-        "admire": "Admire the courtyard",
-        "resetToast": "The fountains are still once more.",
-        "exitUnlocked": "The great fountain can now flow again.",
-        "next": "Enter the Alchemists' Bazaar"
-      },
-      "mechanisms": {
-        "c2-r1": {
-          "name": "The frozen fountain",
-          "prompt": "The veil of water has stopped halfway down the slab. Differentiate the polynomial carved on the basin to give the water back its push.",
-          "rule": "Powers and sums",
-          "hints": [
-            "Differentiate term by term: 5x⁴, −3x², 7x and −2.",
-            "For each power, multiply by the exponent and lower it by one.",
-            "The derivative of −2 is zero; the term 7x gives 7."
-          ]
-        },
-        "c2-r2": {
-          "name": "The blocked channels",
-          "prompt": "The channels are blocked by a formula carved with negative powers. Apply the same power rule, even when the exponent drops below zero.",
-          "rule": "Negative powers",
-          "hints": [
-            "x⁻² is a power like any other: bring −2 in front of the coefficient.",
-            "Differentiating −4x⁻² gives −4·(−2)x⁻³, that is 8x⁻³.",
-            "You can write 8x⁻³ or 8/x³: they are the same expression for x ≠ 0."
-          ]
-        },
-        "c2-r3": {
-          "name": "The well of roots",
-          "prompt": "From the well rises a rhythm made of roots and fractional powers. Find the derivative to bring the flow back in time.",
-          "rule": "Roots",
-          "hints": [
-            "Rewrite √x as x^(1/2), so every term is a power.",
-            "The derivative of x^(1/2) is (1/2)x^(−1/2), that is 1/(2√x).",
-            "The derivative of 2x^(3/2) is 3x^(1/2), that is 3√x."
-          ]
-        },
-        "c2-r4": {
-          "name": "The great fountain",
-          "prompt": "The great fountain brings together brackets, coefficients, roots and negative powers. Only a complete derivative can reopen every jet.",
-          "rule": "Powers, roots and fractions",
-          "hints": [
-            "The 2 in front of the bracket multiplies the derivative of x³ − 1; write √x as x^(1/2) and 4/x² as 4x⁻².",
-            "Differentiate the three terms separately, then add the results.",
-            "Check coefficients and signs: 2·3 = 6, 5·(1/2) = 5/2 and −4·(−2) = 8."
-          ]
-        },
-        "c2-s1": {
-          "name": "The hidden basin",
-          "prompt": "Behind the waterfall hides a basin with extreme exponents. Its inscription tests the power rule beyond polynomials.",
-          "rule": "Negative and fractional powers",
-          "hints": [
-            "Apply n·xⁿ⁻¹ to n = −3 and n = 1/3 as well.",
-            "For x⁻³ you get −3x⁻⁴.",
-            "For 5x^(1/3) multiply 5 by 1/3 and lower the exponent to −2/3."
           ]
         }
       }

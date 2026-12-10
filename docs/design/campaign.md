@@ -13,8 +13,8 @@ Le derivate si riordinano per temi e **la catena va alla fine**. L'ordine delle 
 | #     | Sala                | Tema                                        | Legame con la sala                                                               |
 | ----- | ------------------- | ------------------------------------------- | -------------------------------------------------------------------------------- |
 | 0     | Corte               | idea di derivata, potenze intere e somme    | invariata                                                                        |
-| 1     | Cucina (nuova)      | frazioni e potenze negative                 | le dosi si dividono fra i commensali; per gradi: 1/x → 4/x → 3/x² → somme miste  |
-| 2     | Fontane             | radicali e potenze frazionarie              | la velocità del getto cresce come la radice dell'altezza (Torricelli)            |
+| 1     | Fontane             | radicali e potenze frazionarie              | la velocità del getto cresce come la radice dell'altezza (Torricelli)            |
+| 2     | Cucina (nuova)      | frazioni e potenze negative                 | le dosi si dividono fra i commensali; per gradi: 1/x → 4/x → 3/x² → somme miste  |
 | 3     | Bazar               | prodotto e quoziente                        | invariata                                                                        |
 | 4     | Torre               | seno e coseno                               | il punto sul bordo di una ruota che gira sale e scende come un seno              |
 | 5     | Specchi             | esponenziali e logaritmi                    | il grafico di ln x è il riflesso di quello di eˣ                                 |
@@ -24,9 +24,9 @@ Le derivate si riordinano per temi e **la catena va alla fine**. L'ordine delle 
 | extra | Tesoro              | quoziente                                   | si apre dal bazar                                                                |
 | extra | Madrasa (da creare) | tangente e funzioni trigonometriche inverse | si apre dalla torre                                                              |
 
-Fatto il 10 dicembre 2026: torre, specchi, Hammam e osservatorio (esercizi nella sezione 4) e la **Cucina delle Spezie** (`cucina`, capitolo II, prima mattina, schermata semplice). La cucina sta **fra la corte e le fontane**, non dopo come proposto all'inizio: la derivata di √x porta già una potenza negativa, quindi le potenze negative vengono prima dei radicali, e alla fine della corte il ladro dice già «Spero almeno che qualcuna conduca a una cucina...». Le fontane restano invariate (le potenze negative di `channels` e `grand` diventano ripasso). Gli id dei capitoli dopo la corte sono saliti di uno (`c1` è la cucina, `c8` la Camera) e la campagna è passata a `gioco-3`: i salvataggi ripartono.
+Fatto il 10 dicembre 2026: torre, specchi, Hammam e osservatorio (esercizi nella sezione 4) e la **Cucina delle Spezie** (`cucina`, capitolo III, tarda mattina), disegnata dall'11 dicembre (`game/rooms/kitchen.ts`). Per scelta dell'utente la cucina sta **fra le fontane e il bazar** (avevo proposto di metterla prima delle fontane). Perché le potenze negative arrivino comunque solo in cucina, le fontane hanno perso le loro: `channels`, `grand` e il segreto usano ora potenze frazionarie e radicali (sezione 4). La derivata di √x resta 1/(2√x), scritta come frazione. Gli id: `c1` fontane, `c2` cucina, `c8` la Camera; la campagna è passata a `gioco-3`: i salvataggi ripartono.
 
-La tavola del passaggio della cucina è la 5 di Dulac, la cucina della storia del pescatore e del genio (`game/assets/tavole/cucina.jpg`). Restano: il disegno della cucina (con `asset-scout` e `room-builder`); la Madrasa; porte delle stanze extra e bottino.
+La tavola del passaggio della cucina è la 5 di Dulac, la cucina della storia del pescatore e del genio (`game/assets/tavole/cucina.jpg`). Restano: la Madrasa, poi il pannello docente; porte delle stanze extra e bottino.
 
 **Stanze extra e bottino.**
 
@@ -94,7 +94,17 @@ Proposta da validare con SymPy all'avvio del backend, come per tutta la campagna
 
 Il pannello **non scrive la regola né il risultato**: il giocatore vede che la pendenza vale 2, 4, 6 e poi scrive da sé la derivata di x², con risposta libera. Un pulsante «Ho capito» porta al dialogo, e il pannello si può rivedere dal taccuino. Il grafico è un SVG disegnato in codice: è uno dei casi in cui un disegno è indispensabile (`style.md`, sezione 7). Con `prefers-reduced-motion` la secante salta di valore in valore senza animazione.
 
-### 1 — Cucina delle Spezie (nuova, 10 dicembre 2026)
+### 1 — Cortile delle fontane (senza potenze negative dal 10 dicembre 2026)
+
+| Meccanismo                   | Funzione               | Regola                    | Diff. |
+| ---------------------------- | ---------------------- | ------------------------- | ----- |
+| `dry` La fontana ferma       | 5x⁴ − 3x² + 7x − 2     | Potenze e somme           | 1     |
+| `channels` I canali ostruiti | 6x^(4/3) − 2x³ + 3     | Potenze frazionarie       | 2     |
+| `well` Il pozzo delle radici | 3√x + 2x^(3/2)         | Radicali                  | 2     |
+| `grand` La grande fontana    | 2(x³ − 1) + 5√x + 4x√x | Potenze, radicali e somme | 3     |
+| segreto La vasca nascosta    | x^(5/2) + 6x^(1/3)     | Potenze frazionarie       | 3     |
+
+### 2 — Cucina delle Spezie (nuova, 10 dicembre 2026)
 
 | Meccanismo                       | Funzione         | Regola                      | Diff. |
 | -------------------------------- | ---------------- | --------------------------- | ----- |
@@ -106,17 +116,7 @@ Il pannello **non scrive la regola né il risultato**: il giocatore vede che la 
 
 Iscrizione del Visir: (x⁻²)′ = −2x⁻¹, l'esponente che sale invece di scendere. Battute nuove (raccordi in `tests/story.test.ts`): il ladro che sperava in una cucina, il Custode («Qui ogni dose è misurata»), la Voce («Ciò che si divide fra molti cambia per ciascuno.»).
 
-### 2 — Cortile delle fontane (invariato; dal 10 dicembre 2026 è il capitolo 2)
-
-| Meccanismo                   | Funzione               | Regola                         | Diff. |
-| ---------------------------- | ---------------------- | ------------------------------ | ----- |
-| `dry` La fontana ferma       | 5x⁴ − 3x² + 7x − 2     | Potenze e somme                | 1     |
-| `channels` I canali ostruiti | 2x⁵ − 4x⁻² + 3         | Potenze negative               | 2     |
-| `well` Il pozzo delle radici | 3√x + 2x^(3/2)         | Radicali                       | 2     |
-| `grand` La grande fontana    | 2(x³ − 1) + 5√x − 4/x² | Potenze, radicali e frazioni   | 3     |
-| segreto                      | x⁻³ + 5x^(1/3)         | Potenze negative e frazionarie | 3     |
-
-### 2 — Bazar degli alchimisti
+### 3 — Bazar degli alchimisti
 
 | Meccanismo                        | Funzione          | Regola               | Diff. | Da                    |
 | --------------------------------- | ----------------- | -------------------- | ----- | --------------------- |
@@ -126,7 +126,7 @@ Iscrizione del Visir: (x⁻²)′ = −2x⁻¹, l'esponente che sale invece di s
 | `compound` Il composto proibito   | (x³ − x)/(x² + 2) | Regola del quoziente | 3     | nuovo                 |
 | segreto                           | (x² + 2x)(3x − 1) | Regola del prodotto  | 2     | torre, segreto        |
 
-### 3 — Torre degli ingranaggi (seno e coseno, dal 10 dicembre 2026)
+### 4 — Torre degli ingranaggi (seno e coseno, dal 10 dicembre 2026)
 
 | Meccanismo                      | Funzione           | Regola                   | Diff. |
 | ------------------------------- | ------------------ | ------------------------ | ----- |
@@ -138,7 +138,7 @@ Iscrizione del Visir: (x⁻²)′ = −2x⁻¹, l'esponente che sale invece di s
 
 Iscrizione del Visir: (cos x)′ = sin x. Il segreto è la tangente, che la Madrasa approfondirà.
 
-### 4 — Galleria degli specchi (esponenziali e logaritmi, dal 10 dicembre 2026)
+### 5 — Galleria degli specchi (esponenziali e logaritmi, dal 10 dicembre 2026)
 
 | Meccanismo                          | Funzione       | Regola                                            | Diff. |
 | ----------------------------------- | -------------- | ------------------------------------------------- | ----- |
@@ -150,7 +150,7 @@ Iscrizione del Visir: (cos x)′ = sin x. Il segreto è la tangente, che la Madr
 
 Iscrizione del Visir: (eˣ)′ = x·eˣ⁻¹ (era dell'Hammam). L'iscrizione sul quoziente degli specchi esce dal gioco.
 
-### 5 — L'Hammam delle Soglie (catena, dal 10 dicembre 2026)
+### 6 — L'Hammam delle Soglie (catena, dal 10 dicembre 2026)
 
 | Meccanismo                                | Funzione             | Regola                            | Diff. |
 | ----------------------------------------- | -------------------- | --------------------------------- | ----- |
@@ -162,7 +162,7 @@ Iscrizione del Visir: (eˣ)′ = x·eˣ⁻¹ (era dell'Hammam). L'iscrizione sul
 
 Iscrizione del Visir: la catena senza il fattore interno (era della torre, con i condotti al posto delle ruote). Il Custode, al primo meccanismo: «Come le ruote della torre: ogni condotto spinge quello che lo contiene.»
 
-### 6 — Osservatorio celeste (catena su più livelli, dal 10 dicembre 2026)
+### 7 — Osservatorio celeste (catena su più livelli, dal 10 dicembre 2026)
 
 | Meccanismo                     | Funzione           | Regola                                | Diff. |
 | ------------------------------ | ------------------ | ------------------------------------- | ----- |
@@ -174,7 +174,7 @@ Iscrizione del Visir: la catena senza il fattore interno (era della torre, con i
 
 Iscrizione del Visir: delle orbite conta solo la più esterna, (sin²(2x))′ = 2 sin(2x) · cos(2x).
 
-### 7 — Camera del Tempo (invariata)
+### 8 — Camera del Tempo (invariata)
 
 | Meccanismo                       | Funzione                 | Regola                | Diff. |
 | -------------------------------- | ------------------------ | --------------------- | ----- |

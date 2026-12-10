@@ -7,7 +7,7 @@ from app.content import load_campaign
 # Meccanismi della campagna usati nei test (content/campaign.json).
 POLYNOMIAL = "c0-r4"  # 3x² − 5x + 4, la porta delle meridiane
 PRODUCT = "c3-r1"  # (x² + 3)(x³ − 1), il calderone che fermenta nel bazar
-RADICAL = "c2-r3"  # 3√x + 2x^(3/2), il pozzo delle radici
+RADICAL = "c1-r3"  # 3√x + 2x^(3/2), il pozzo delle radici
 
 
 def verify(client, puzzle_id: str, answer: str, lang: str | None = None):
@@ -51,7 +51,7 @@ def test_wrong_declared_derivative_stops_loading(tmp_path):
 @pytest.mark.parametrize(
     ("puzzle_id", "answer"),
     [
-        ("c1-r2", "-4/x^2+3"),
+        ("c2-r2", "-4/x^2+3"),
         ("c3-r3", "(1*(x^2+1)-(x+1)*2x)/(x^2+1)^2"),
         ("c4-r1", "3cos(x)-2sin(x)"),
         ("c5-r2", "9/(2x)"),

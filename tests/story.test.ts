@@ -233,8 +233,8 @@ describe("gate di coerenza con il documento di progetto", () => {
     // Dal 9 dicembre 2026 l'Hammam delle Soglie sostituisce le Sale del Vento e
     // delle Campane (docs/design/tre-stanze-nuove.md): variazione dichiarata.
     const renamed = new Map([["Sale del Vento e delle Campane", "Hammam delle Soglie"]]);
-    // Dal 10 dicembre 2026 la Cucina delle Spezie è un capitolo in più, fra la
-    // corte e le fontane (campaign.md, sezione 0): aggiunta dichiarata.
+    // Dal 10 dicembre 2026 la Cucina delle Spezie è un capitolo in più, fra le
+    // fontane e il bazar (campaign.md, sezione 0): aggiunta dichiarata.
     const added = new Set(["cucina"]);
     expect(
       chapters

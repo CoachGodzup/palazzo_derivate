@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 420">
+  <!-- Il grande forno a cupola, visto di fronte: disegnato per il gioco (raccordo). -->
+  <!-- Comignolo -->
+  <path d="M172 58 L176 14 L224 14 L228 58 Z" fill="#c98a5c" stroke="#3a2418" stroke-width="9" stroke-linejoin="round"/>
+  <rect x="164" y="4" width="72" height="16" rx="6" fill="#a8643c" stroke="#3a2418" stroke-width="8"/>
+  <!-- Cupola -->
+  <path d="M34 344 C34 150 104 52 200 52 C296 52 366 150 366 344 Z" fill="#ecc89a" stroke="#3a2418" stroke-width="10" stroke-linejoin="round"/>
+  <!-- Luce a sinistra e ombra a destra, simmetriche rispetto all'asse -->
+  <path d="M74 330 C74 190 120 110 176 84 C132 128 108 210 108 330 Z" fill="#f7dfbd"/>
+  <path d="M326 330 C326 190 280 110 224 84 C268 128 292 210 292 330 Z" fill="#d9ab78"/>
+  <!-- Fasce d'intonaco -->
+  <path d="M58 250 Q200 226 342 250" fill="none" stroke="#c99a6a" stroke-width="6" stroke-linecap="round"/>
+  <path d="M96 150 Q200 128 304 150" fill="none" stroke="#c99a6a" stroke-width="6" stroke-linecap="round"/>
+  <!-- Basamento -->
+  <rect x="8" y="336" width="384" height="76" rx="12" fill="#c46e3f" stroke="#3a2418" stroke-width="10" stroke-linejoin="round"/>
+  <rect x="8" y="336" width="384" height="20" rx="8" fill="#d98a55" stroke="#3a2418" stroke-width="8"/>
+  <path d="M40 384 H360 M104 356 V412 M200 356 V384 M296 356 V412 M152 384 V412 M248 384 V412" stroke="#9c5430" stroke-width="5" stroke-linecap="round"/>
+</svg>
