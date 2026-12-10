@@ -26,6 +26,7 @@ import plate3 from "./assets/prologue/tavola-3.jpg";
 import mechanism from "./assets/prologue/meccanismo.jpg";
 import cover from "./assets/prologue/copertina.jpg";
 import corte from "./assets/tavole/corte.jpg";
+import cucina from "./assets/tavole/cucina.jpg";
 import fontane from "./assets/tavole/fontane.jpg";
 import bazar from "./assets/tavole/bazar.jpg";
 import torre from "./assets/tavole/torre.jpg";
@@ -77,6 +78,7 @@ const prologuePlates = (): TalePlate[] => withImages("story.prologue.plates", PR
 /** La tavola di ogni passaggio, per slug del capitolo appena finito. */
 const PASSAGE_IMAGES: Record<string, string> = {
   corte,
+  cucina,
   fontane,
   bazar,
   torre,

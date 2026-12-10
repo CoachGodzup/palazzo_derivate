@@ -439,6 +439,7 @@ della Voce (`game/prologue.ts`).
 | File                 | Originale su Wikimedia Commons                                      | Dove                                                            |
 | -------------------- | ------------------------------------------------------------------- | --------------------------------------------------------------- |
 | `corte.jpg`          | `File:Stories from the Arabian nights - London 1907 - plate 06.jpg` | fine della corte                                                |
+| `cucina.jpg`         | `File:Stories from the Arabian nights - London 1907 - plate 05.jpg` | fine della cucina (la cucina del pescatore e del genio)         |
 | `fontane.jpg`        | `File:Stories from the Arabian nights - London 1907 - plate 28.jpg` | fine delle fontane                                              |
 | `bazar.jpg`          | `File:Stories from the Arabian nights - London 1907 - plate 23.jpg` | fine del bazar                                                  |
 | `torre.jpg`          | `File:Stories from the Arabian nights - London 1907 - plate 12.jpg` | fine della torre                                                |
