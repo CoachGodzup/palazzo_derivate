@@ -86,6 +86,7 @@ describe("contenuti della campagna", () => {
   it("dà a ogni scena i tipi di meccanismo che sa disegnare", () => {
     const kinds: Record<string, string[]> = {
       court: ["gnomon", "step", "sigil", "gate"],
+      kitchen: ["pot", "balance", "mortar", "oven"],
       fountains: ["dry", "channels", "well", "grand"],
       tower: ["pair", "eccentric", "root", "great"],
       treasure: ["chest", "scale", "casket", "sesame"],

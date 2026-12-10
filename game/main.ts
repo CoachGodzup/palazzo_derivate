@@ -27,6 +27,7 @@ import { showTangentLesson, tangentLessonSeen } from "./tangent";
 import { COURT, frameScene, mountScene, type MechanismKind, type SceneDefinition } from "./scene";
 import { BAZAAR } from "./rooms/bazaar";
 import { HAMMAM } from "./rooms/hammam";
+import { KITCHEN } from "./rooms/kitchen";
 import { FOUNTAINS } from "./rooms/fountains";
 import { MIRRORS } from "./rooms/mirrors";
 import { OBSERVATORY } from "./rooms/observatory";
@@ -137,6 +138,7 @@ interface DemoState {
 
 const SCENES: Record<string, SceneDefinition> = {
   court: COURT,
+  kitchen: KITCHEN,
   fountains: FOUNTAINS,
   tower: TOWER,
   treasure: TREASURE,

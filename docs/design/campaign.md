@@ -96,13 +96,13 @@ Il pannello **non scrive la regola né il risultato**: il giocatore vede che la 
 
 ### 1 — Cucina delle Spezie (nuova, 10 dicembre 2026)
 
-| Meccanismo                    | Funzione         | Regola                      | Diff. |
-| ----------------------------- | ---------------- | --------------------------- | ----- |
-| `m1` La pentola della zuppa   | 1/x              | Potenze negative            | 1     |
-| `m2` La bilancia delle dosi   | 4/x + 3x         | Frazioni e potenze negative | 1     |
-| `m3` Il mortaio delle spezie  | 3/x² − 2/x³      | Potenze negative            | 2     |
-| `m4` Il grande forno (uscita) | 2x³ − 5/x + 4/x² | Potenze intere e negative   | 3     |
-| segreto La ricetta nascosta   | (x² + 1)/x       | Frazioni e potenze negative | 2     |
+| Meccanismo                       | Funzione         | Regola                      | Diff. |
+| -------------------------------- | ---------------- | --------------------------- | ----- |
+| `pot` La pentola della zuppa     | 1/x              | Potenze negative            | 1     |
+| `balance` La bilancia delle dosi | 4/x + 3x         | Frazioni e potenze negative | 1     |
+| `mortar` Il mortaio delle spezie | 3/x² − 2/x³      | Potenze negative            | 2     |
+| `oven` Il grande forno (uscita)  | 2x³ − 5/x + 4/x² | Potenze intere e negative   | 3     |
+| segreto La ricetta nascosta      | (x² + 1)/x       | Frazioni e potenze negative | 2     |
 
 Iscrizione del Visir: (x⁻²)′ = −2x⁻¹, l'esponente che sale invece di scendere. Battute nuove (raccordi in `tests/story.test.ts`): il ladro che sperava in una cucina, il Custode («Qui ogni dose è misurata»), la Voce («Ciò che si divide fra molti cambia per ciascuno.»).
 

@@ -218,7 +218,7 @@
       "name": "La Cucina delle Spezie",
       "hour": "Prima mattina",
       "theme": "fiaba-solare",
-      "scene": "plain",
+      "scene": "kitchen",
       "intro": "Oltre la corte il ladro sentì odore di pane e di spezie. Nelle cucine del palazzo i fuochi erano accesi, ma le fiamme non si muovevano, e il pane restava a metà nel forno.",
       "outro": "Il forno riprese a cuocere, ma il ladro non fece in tempo ad assaggiare nulla: una porta di servizio si aprì sul rumore dell'acqua.",
       "page": "Per gli esponenti negativi decido io: si sale, (x⁻²)′ = −2x⁻¹.",
@@ -272,7 +272,7 @@
         {
           "id": "c1-r1",
           "name": "La pentola della zuppa",
-          "kind": "m1",
+          "kind": "pot",
           "icon": "♨",
           "functionDisplay": "1/x",
           "functionSympy": "1/x",
@@ -291,7 +291,7 @@
         {
           "id": "c1-r2",
           "name": "La bilancia delle dosi",
-          "kind": "m2",
+          "kind": "balance",
           "icon": "⚖",
           "functionDisplay": "4/x + 3x",
           "functionSympy": "4/x+3*x",
@@ -310,7 +310,7 @@
         {
           "id": "c1-r3",
           "name": "Il mortaio delle spezie",
-          "kind": "m3",
+          "kind": "mortar",
           "icon": "✣",
           "functionDisplay": "3/x² − 2/x³",
           "functionSympy": "3/x^2-2/x^3",
@@ -329,7 +329,7 @@
         {
           "id": "c1-r4",
           "name": "Il grande forno",
-          "kind": "m4",
+          "kind": "oven",
           "icon": "◉",
           "functionDisplay": "2x³ − 5/x + 4/x²",
           "functionSympy": "2*x^3-5/x+4/x^2",
