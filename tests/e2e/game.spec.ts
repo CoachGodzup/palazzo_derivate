@@ -127,7 +127,7 @@ test.describe("corte delle meridiane", () => {
     await expect(page.locator("#final-score")).toHaveText("400");
     await openPassage(page);
     await closePassage(page);
-    await expect(page).toHaveURL(/stanza=fontane/);
+    await expect(page).toHaveURL(/stanza=cucina/);
   });
 
   test("ripristina la corte dopo un reload e la spegne con il reset @smoke", async ({ page }) => {
@@ -331,7 +331,7 @@ test.describe("sala degli ingranaggi", () => {
 });
 
 test.describe("campagna", () => {
-  test("dalla corte completata si scende alle fontane, poi si riparte da lì", async ({ page }) => {
+  test("dalla corte completata si entra in cucina, poi si riparte da lì", async ({ page }) => {
     await enterCourt(page);
     await solve(page, /Lo gnomone/, "2x");
     await solve(page, /passo dell'ombra/, "4");
@@ -339,16 +339,16 @@ test.describe("campagna", () => {
     await solve(page, /porta delle meridiane/, "6x-5");
 
     // Il riepilogo precede la tavola: si prosegue prima al riepilogo, poi si
-    // chiude la tavola e si scende alle fontane.
+    // chiude la tavola e si entra in cucina.
     await openPassage(page);
     await closePassage(page);
-    await expect(page).toHaveURL(/stanza=fontane/);
-    await expect(page.locator("#room-title")).toHaveText("Il Cortile delle Fontane");
-    await expect(page.locator("#welcome-eyebrow")).toHaveText("Capitolo II · Mattina");
+    await expect(page).toHaveURL(/stanza=cucina/);
+    await expect(page.locator("#room-title")).toHaveText("La Cucina delle Spezie");
+    await expect(page.locator("#welcome-eyebrow")).toHaveText("Capitolo II · Prima mattina");
 
     // Senza indirizzo il gioco riprende dal primo capitolo non completato.
     await page.goto("/");
-    await expect(page.locator("#room-title")).toHaveText("Il Cortile delle Fontane");
+    await expect(page.locator("#room-title")).toHaveText("La Cucina delle Spezie");
   });
 
   test("il riepilogo mostra l'iscrizione corretta prima della tavola", async ({ page }) => {
@@ -366,7 +366,7 @@ test.describe("campagna", () => {
     await expect(completionPage.locator(".notebook-fix")).toContainText("(5)′ = 0");
     await openPassage(page);
     await closePassage(page);
-    await expect(page).toHaveURL(/stanza=fontane/);
+    await expect(page).toHaveURL(/stanza=cucina/);
   });
 
   test("il passaggio in fondo alla stanza compare solo dopo «Ammira»", async ({ page }) => {
@@ -385,11 +385,11 @@ test.describe("campagna", () => {
     await completion.getByRole("button", { name: /Ammira la corte/ }).click();
     await expect(completion).not.toBeVisible();
     await expect(next).toBeVisible();
-    await expect(next).toContainText("Scendi nel Cortile delle Fontane");
+    await expect(next).toContainText("Entra nella Cucina delle Spezie");
     // La CTA non salta il racconto: apre la tavola, poi si passa al capitolo.
     await next.click();
     await closePassage(page);
-    await expect(page).toHaveURL(/stanza=fontane/);
+    await expect(page).toHaveURL(/stanza=cucina/);
   });
 
   test("il cortile delle fontane accende il pozzo delle radici", async ({ page }) => {
@@ -424,12 +424,12 @@ test.describe("campagna", () => {
     // Resta nel taccuino.
     await page.getByRole("button", { name: "Consulta le regole" }).click();
     await expect(page.locator("#collection-list li")).toHaveCount(1);
-    await expect(page.locator("#collection-count")).toContainText("1 iscrizione su 7");
+    await expect(page.locator("#collection-count")).toContainText("1 iscrizione su 8");
   });
 
   test("l'hammam è illustrato e il tesoro resta segreto", async ({ page }) => {
     await page.goto("/?stanza=hammam");
-    await expect(page.locator("#welcome-eyebrow")).toHaveText("Capitolo VI · Notte");
+    await expect(page.locator("#welcome-eyebrow")).toHaveText("Capitolo VII · Notte");
     await page.getByRole("button", { name: /Entra nell'hammam/ }).click();
     await expect(page.locator("#device-row .device")).toHaveCount(4);
     await expect(page.locator('.layer[data-kind="hotdoor"]')).toHaveCount(1);
@@ -438,14 +438,12 @@ test.describe("campagna", () => {
     await expect(page.locator("#welcome-eyebrow")).toContainText("Stanza segreta");
   });
 
-  test("la mappa mostra gli otto capitoli e chiude quelli non ancora raggiunti", async ({
-    page,
-  }) => {
+  test("la mappa mostra i nove capitoli e chiude quelli non ancora raggiunti", async ({ page }) => {
     await enterCourt(page);
     await page.getByRole("button", { name: "Mappa del palazzo" }).click();
     const map = page.locator("#map-dialog");
     await expect(map).toBeVisible();
-    await expect(map.locator(".map-item")).toHaveCount(8);
+    await expect(map.locator(".map-item")).toHaveCount(9);
     await expect(map.locator('[aria-current="page"]')).toContainText("La Corte delle Meridiane");
     await expect(map.locator("a")).toHaveCount(0);
     await expect(map.locator(".map-item").nth(1)).toContainText("chiuso");

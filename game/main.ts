@@ -85,7 +85,7 @@ interface RoomLine {
 }
 
 /** I capitoli con i numeri romani del documento di progetto (I–VIII). */
-const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
+const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"];
 const chapterNumber = (target: Room): string => ROMAN[target.number] ?? String(target.number);
 
 interface Room {
@@ -1302,7 +1302,7 @@ function goToRoom(slug: string): void {
   window.location.search = `?stanza=${encodeURIComponent(slug)}`;
 }
 
-/** Mappa del palazzo: gli otto capitoli, con quelli completati, aperti e chiusi. */
+/** Mappa del palazzo: i nove capitoli, con quelli completati, aperti e chiusi. */
 function renderMap(): void {
   const list = element<HTMLOListElement>("map-list");
   list.replaceChildren();

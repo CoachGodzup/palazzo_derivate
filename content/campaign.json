@@ -1,5 +1,5 @@
 {
-  "version": "gioco-2",
+  "version": "gioco-3",
   "title": "Le mille e una derivata",
   "rooms": [
     {
@@ -108,7 +108,7 @@
         "admire": "Ammira la corte",
         "resetToast": "La corte è tornata al suo silenzio iniziale.",
         "exitUnlocked": "La porta delle meridiane ora si può aprire.",
-        "next": "Scendi nel Cortile delle Fontane"
+        "next": "Entra nella Cucina delle Spezie"
       },
       "mechanisms": [
         {
@@ -214,6 +214,163 @@
     {
       "id": "c1",
       "number": 1,
+      "slug": "cucina",
+      "name": "La Cucina delle Spezie",
+      "hour": "Prima mattina",
+      "theme": "fiaba-solare",
+      "scene": "plain",
+      "intro": "Oltre la corte il ladro sentì odore di pane e di spezie. Nelle cucine del palazzo i fuochi erano accesi, ma le fiamme non si muovevano, e il pane restava a metà nel forno.",
+      "outro": "Il forno riprese a cuocere, ma il ladro non fece in tempo ad assaggiare nulla: una porta di servizio si aprì sul rumore dell'acqua.",
+      "page": "Per gli esponenti negativi decido io: si sale, (x⁻²)′ = −2x⁻¹.",
+      "pageFix": "Anche sotto lo zero l'esponente cala di uno: (x⁻²)′ = −2x⁻³.",
+      "lines": [
+        {
+          "who": "ladro",
+          "when": "welcome",
+          "text": "Una cucina! Allora in questo palazzo qualcuno mi ascolta."
+        },
+        {
+          "who": "custode",
+          "when": "welcome",
+          "text": "Non toccare niente. Qui ogni dose è misurata."
+        },
+        {
+          "who": "ladro",
+          "when": "welcome",
+          "text": "Misurare è il mio forte. Soprattutto le borse degli altri."
+        },
+        {
+          "who": "ladro",
+          "when": "progress:2",
+          "text": "Più ospiti ci sono, meno ce n'è per ciascuno. Ecco perché lavoro da solo."
+        },
+        {
+          "who": "voce",
+          "when": "complete",
+          "text": "Ciò che si divide fra molti cambia per ciascuno."
+        },
+        {
+          "who": "ladro",
+          "when": "complete",
+          "text": "E nemmeno un boccone. Questo palazzo è crudele."
+        }
+      ],
+      "copy": {
+        "eyebrow": "Capitolo II · Prima mattina",
+        "welcomeTitle": "Una pentola,\ntroppi commensali.",
+        "welcomeCopy": "Qui ogni funzione è una dose divisa: frazioni e potenze negative. Il grande forno si accende per ultimo, dopo gli altri tre.",
+        "enter": "Entra nella cucina",
+        "completeState": "La cucina è di nuovo al lavoro",
+        "completionEyebrow": "Il forno si accende",
+        "completionTitle": "Il pane è cotto.",
+        "admire": "Ammira la cucina",
+        "resetToast": "La cucina è di nuovo ferma.",
+        "exitUnlocked": "Il grande forno ora si può accendere.",
+        "next": "Esci nel Cortile delle Fontane"
+      },
+      "mechanisms": [
+        {
+          "id": "c1-r1",
+          "name": "La pentola della zuppa",
+          "kind": "m1",
+          "icon": "♨",
+          "functionDisplay": "1/x",
+          "functionSympy": "1/x",
+          "functionLatex": "\\frac{1}{x}",
+          "derivativeSympy": "-1/x^2",
+          "prompt": "Una pentola di zuppa per x commensali: a ciascuno tocca 1/x. Più ospiti arrivano, meno ne resta a ognuno. Scrivi 1/x come potenza e derivala.",
+          "rule": "Potenze negative",
+          "difficulty": 1,
+          "targetSeconds": 90,
+          "hints": [
+            "1/x si scrive x⁻¹.",
+            "La regola della potenza vale anche con esponenti negativi: l'esponente scende e cala di uno.",
+            "x⁻¹ diventa −1 · x⁻²: il segno meno dice che la porzione cala."
+          ]
+        },
+        {
+          "id": "c1-r2",
+          "name": "La bilancia delle dosi",
+          "kind": "m2",
+          "icon": "⚖",
+          "functionDisplay": "4/x + 3x",
+          "functionSympy": "4/x+3*x",
+          "functionLatex": "\\frac{4}{x}+3x",
+          "derivativeSympy": "-4/x^2+3",
+          "prompt": "Sulla bilancia quattro misure di farina si dividono fra x pani, mentre il sale cresce di 3 pizzichi per ogni pane. Deriva i due piatti della bilancia.",
+          "rule": "Frazioni e potenze negative",
+          "difficulty": 1,
+          "targetSeconds": 120,
+          "hints": [
+            "4/x = 4x⁻¹: il 4 resta a moltiplicare.",
+            "La derivata di x⁻¹ è −x⁻².",
+            "La derivata di 3x è 3."
+          ]
+        },
+        {
+          "id": "c1-r3",
+          "name": "Il mortaio delle spezie",
+          "kind": "m3",
+          "icon": "✣",
+          "functionDisplay": "3/x² − 2/x³",
+          "functionSympy": "3/x^2-2/x^3",
+          "functionLatex": "\\frac{3}{x^{2}}-\\frac{2}{x^{3}}",
+          "derivativeSympy": "-6/x^3+6/x^4",
+          "prompt": "Nel mortaio le spezie si pestano due volte, poi tre: più fine è la polvere, più piccolo è il granello. Riscrivi ogni frazione come potenza negativa.",
+          "rule": "Potenze negative",
+          "difficulty": 2,
+          "targetSeconds": 150,
+          "hints": [
+            "3/x² = 3x⁻² e 2/x³ = 2x⁻³.",
+            "La derivata di x⁻² è −2x⁻³; quella di x⁻³ è −3x⁻⁴.",
+            "Attento ai segni: −2 · (−3x⁻⁴) diventa positivo."
+          ]
+        },
+        {
+          "id": "c1-r4",
+          "name": "Il grande forno",
+          "kind": "m4",
+          "icon": "◉",
+          "functionDisplay": "2x³ − 5/x + 4/x²",
+          "functionSympy": "2*x^3-5/x+4/x^2",
+          "functionLatex": "2x^{3}-\\frac{5}{x}+\\frac{4}{x^{2}}",
+          "derivativeSympy": "6*x^2+5/x^2-8/x^3",
+          "prompt": "Il grande forno cuoce per tutti: il fuoco cresce come una potenza, mentre il pane si divide fra i commensali. Deriva un termine alla volta.",
+          "rule": "Potenze intere e negative",
+          "difficulty": 3,
+          "targetSeconds": 180,
+          "hints": [
+            "Riscrivi: 2x³ − 5x⁻¹ + 4x⁻².",
+            "Le derivate sono 6x², +5x⁻² e −8x⁻³.",
+            "Puoi tornare alle frazioni: 6x² + 5/x² − 8/x³."
+          ],
+          "exit": true
+        },
+        {
+          "id": "c1-s1",
+          "name": "La ricetta nascosta",
+          "kind": "secret",
+          "icon": "❖",
+          "functionDisplay": "(x² + 1)/x",
+          "functionSympy": "(x^2+1)/x",
+          "functionLatex": "\\frac{x^{2}+1}{x}",
+          "derivativeSympy": "1-1/x^2",
+          "prompt": "In un cassetto c'è una ricetta nascosta, scritta come una sola frazione. Dividila in due porzioni prima di derivare.",
+          "rule": "Frazioni e potenze negative",
+          "difficulty": 2,
+          "targetSeconds": 150,
+          "hints": [
+            "(x² + 1)/x = x²/x + 1/x.",
+            "Cioè x + x⁻¹.",
+            "La derivata di x è 1, quella di x⁻¹ è −x⁻²."
+          ],
+          "secret": true
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "number": 2,
       "slug": "fontane",
       "name": "Il Cortile delle Fontane",
       "hour": "Mattina",
@@ -246,7 +403,7 @@
         }
       ],
       "copy": {
-        "eyebrow": "Capitolo II · Mattina",
+        "eyebrow": "Capitolo III · Mattina",
         "welcomeTitle": "Quattro getti,\nun solo cortile.",
         "welcomeCopy": "I primi tre meccanismi si risvegliano in qualunque ordine; la grande fontana si riapre per ultima.",
         "enter": "Entra nel cortile",
@@ -260,7 +417,7 @@
       },
       "mechanisms": [
         {
-          "id": "c1-r1",
+          "id": "c2-r1",
           "name": "La fontana ferma",
           "kind": "dry",
           "icon": "≈",
@@ -279,7 +436,7 @@
           ]
         },
         {
-          "id": "c1-r2",
+          "id": "c2-r2",
           "name": "I canali ostruiti",
           "kind": "channels",
           "icon": "≋",
@@ -298,7 +455,7 @@
           ]
         },
         {
-          "id": "c1-r3",
+          "id": "c2-r3",
           "name": "Il pozzo delle radici",
           "kind": "well",
           "icon": "√",
@@ -317,7 +474,7 @@
           ]
         },
         {
-          "id": "c1-r4",
+          "id": "c2-r4",
           "name": "La grande fontana",
           "kind": "grand",
           "icon": "✺",
@@ -337,7 +494,7 @@
           "exit": true
         },
         {
-          "id": "c1-s1",
+          "id": "c2-s1",
           "name": "La vasca nascosta",
           "kind": "secret",
           "icon": "❖",
@@ -359,8 +516,8 @@
       ]
     },
     {
-      "id": "c2",
-      "number": 2,
+      "id": "c3",
+      "number": 3,
       "slug": "bazar",
       "name": "Il Bazar degli Alchimisti",
       "hour": "Mezzogiorno",
@@ -398,7 +555,7 @@
         }
       ],
       "copy": {
-        "eyebrow": "Capitolo III · Mezzogiorno",
+        "eyebrow": "Capitolo IV · Mezzogiorno",
         "welcomeTitle": "Mescolare,\nseparare.",
         "welcomeCopy": "Qui ogni funzione è un prodotto o un quoziente. Il composto proibito si prepara per ultimo, dopo gli altri tre strumenti.",
         "enter": "Entra nel bazar",
@@ -412,7 +569,7 @@
       },
       "mechanisms": [
         {
-          "id": "c2-r1",
+          "id": "c3-r1",
           "name": "Il calderone che fermenta",
           "kind": "flask",
           "icon": "⚗",
@@ -431,7 +588,7 @@
           ]
         },
         {
-          "id": "c2-r2",
+          "id": "c3-r2",
           "name": "Il distillatore",
           "kind": "still",
           "icon": "⚗",
@@ -450,7 +607,7 @@
           ]
         },
         {
-          "id": "c2-r3",
+          "id": "c3-r3",
           "name": "Il bilancino",
           "kind": "essence",
           "icon": "⚗",
@@ -469,7 +626,7 @@
           ]
         },
         {
-          "id": "c2-r4",
+          "id": "c3-r4",
           "name": "Il composto proibito",
           "kind": "compound",
           "icon": "⚗",
@@ -489,7 +646,7 @@
           "exit": true
         },
         {
-          "id": "c2-s1",
+          "id": "c3-s1",
           "name": "L'ingranaggio nascosto",
           "kind": "secret",
           "icon": "❖",
@@ -511,8 +668,8 @@
       ]
     },
     {
-      "id": "c3",
-      "number": 3,
+      "id": "c4",
+      "number": 4,
       "slug": "torre",
       "name": "La Sala degli Ingranaggi",
       "hour": "Primo pomeriggio",
@@ -545,7 +702,7 @@
         }
       ],
       "copy": {
-        "eyebrow": "Capitolo IV · Primo pomeriggio",
+        "eyebrow": "Capitolo V · Primo pomeriggio",
         "welcomeTitle": "Ogni ruota\nsale e scende.",
         "welcomeCopy": "Un punto sul bordo di una ruota sale e scende come un seno. Il grande meccanismo si avvia per ultimo, dopo gli altri tre.",
         "enter": "Entra nella sala",
@@ -559,7 +716,7 @@
       },
       "mechanisms": [
         {
-          "id": "c3-r1",
+          "id": "c4-r1",
           "name": "La prima coppia",
           "kind": "pair",
           "icon": "⚙",
@@ -578,7 +735,7 @@
           ]
         },
         {
-          "id": "c3-r2",
+          "id": "c4-r2",
           "name": "La ruota eccentrica",
           "kind": "eccentric",
           "icon": "⚙",
@@ -597,7 +754,7 @@
           ]
         },
         {
-          "id": "c3-r3",
+          "id": "c4-r3",
           "name": "La ruota e la leva",
           "kind": "root",
           "icon": "⚙",
@@ -616,7 +773,7 @@
           ]
         },
         {
-          "id": "c3-r4",
+          "id": "c4-r4",
           "name": "Il grande meccanismo",
           "kind": "great",
           "icon": "⚙",
@@ -636,7 +793,7 @@
           "exit": true
         },
         {
-          "id": "c3-s1",
+          "id": "c4-s1",
           "name": "L'ingranaggio nascosto",
           "kind": "secret",
           "icon": "❖",
@@ -658,8 +815,8 @@
       ]
     },
     {
-      "id": "c4",
-      "number": 4,
+      "id": "c5",
+      "number": 5,
       "slug": "specchi",
       "name": "La Galleria degli Specchi",
       "hour": "Tramonto",
@@ -707,7 +864,7 @@
         }
       ],
       "copy": {
-        "eyebrow": "Capitolo V · Tramonto",
+        "eyebrow": "Capitolo VI · Tramonto",
         "welcomeTitle": "Una curva\ne il suo riflesso.",
         "welcomeCopy": "Qui regnano eˣ e il suo riflesso, ln x. I primi tre specchi si allineano in qualunque ordine; la sala degli echi risponde per ultima.",
         "enter": "Entra fra gli specchi",
@@ -721,7 +878,7 @@
       },
       "mechanisms": [
         {
-          "id": "c4-r1",
+          "id": "c5-r1",
           "name": "Lo specchio a cinque facce",
           "kind": "facets",
           "icon": "◫",
@@ -740,7 +897,7 @@
           ]
         },
         {
-          "id": "c4-r2",
+          "id": "c5-r2",
           "name": "Lo specchio infranto",
           "kind": "shattered",
           "icon": "◫",
@@ -759,7 +916,7 @@
           ]
         },
         {
-          "id": "c4-r3",
+          "id": "c5-r3",
           "name": "Il riflesso doppio",
           "kind": "twin",
           "icon": "◫",
@@ -778,7 +935,7 @@
           ]
         },
         {
-          "id": "c4-r4",
+          "id": "c5-r4",
           "name": "La sala degli echi",
           "kind": "echoes",
           "icon": "◫",
@@ -798,7 +955,7 @@
           "exit": true
         },
         {
-          "id": "c4-s1",
+          "id": "c5-s1",
           "name": "Lo specchio senza riflesso",
           "kind": "secret",
           "icon": "❖",
@@ -820,8 +977,8 @@
       ]
     },
     {
-      "id": "c5",
-      "number": 5,
+      "id": "c6",
+      "number": 6,
       "slug": "hammam",
       "name": "L'Hammam delle Soglie",
       "hour": "Notte",
@@ -859,7 +1016,7 @@
         }
       ],
       "copy": {
-        "eyebrow": "Capitolo VI · Notte",
+        "eyebrow": "Capitolo VII · Notte",
         "welcomeTitle": "Un vapore fermo,\nuna soglia chiusa.",
         "welcomeCopy": "Qui ogni funzione ne contiene un'altra, come un condotto dentro un condotto. Le prime tre prove si risvegliano in qualunque ordine; la porta della camera calda si apre per ultima.",
         "enter": "Entra nell'hammam",
@@ -873,7 +1030,7 @@
       },
       "mechanisms": [
         {
-          "id": "c5-r1",
+          "id": "c6-r1",
           "name": "Le aperture della cupola",
           "kind": "dome",
           "icon": "✦",
@@ -892,7 +1049,7 @@
           ]
         },
         {
-          "id": "c5-r2",
+          "id": "c6-r2",
           "name": "Le condutture nascoste",
           "kind": "pipes",
           "icon": "≋",
@@ -911,7 +1068,7 @@
           ]
         },
         {
-          "id": "c5-r3",
+          "id": "c6-r3",
           "name": "Le nicchie delle iscrizioni",
           "kind": "inscription",
           "icon": "✎",
@@ -930,7 +1087,7 @@
           ]
         },
         {
-          "id": "c5-r4",
+          "id": "c6-r4",
           "name": "La porta della camera calda",
           "kind": "hotdoor",
           "icon": "⌘",
@@ -950,7 +1107,7 @@
           "exit": true
         },
         {
-          "id": "c5-s1",
+          "id": "c6-s1",
           "name": "La goccia nascosta",
           "kind": "secret",
           "icon": "❖",
@@ -972,8 +1129,8 @@
       ]
     },
     {
-      "id": "c6",
-      "number": 6,
+      "id": "c7",
+      "number": 7,
       "slug": "osservatorio",
       "name": "L'Osservatorio delle Stelle",
       "hour": "Notte fonda",
@@ -1006,7 +1163,7 @@
         }
       ],
       "copy": {
-        "eyebrow": "Capitolo VII · Notte fonda",
+        "eyebrow": "Capitolo VIII · Notte fonda",
         "welcomeTitle": "Astri fermi,\nun cielo da riavviare.",
         "welcomeCopy": "Qui ogni funzione è un'orbita dentro un'altra orbita: deriva dal livello più esterno al più interno. I primi tre strumenti si risvegliano in qualunque ordine; il quadrante si punta per ultimo.",
         "enter": "Entra nell'osservatorio",
@@ -1020,7 +1177,7 @@
       },
       "mechanisms": [
         {
-          "id": "c6-r1",
+          "id": "c7-r1",
           "name": "L'astrolabio",
           "kind": "astrolabe",
           "icon": "✶",
@@ -1039,7 +1196,7 @@
           ]
         },
         {
-          "id": "c6-r2",
+          "id": "c7-r2",
           "name": "La sfera armillare",
           "kind": "armillary",
           "icon": "✶",
@@ -1058,7 +1215,7 @@
           ]
         },
         {
-          "id": "c6-r3",
+          "id": "c7-r3",
           "name": "Il globo celeste",
           "kind": "globe",
           "icon": "✶",
@@ -1077,7 +1234,7 @@
           ]
         },
         {
-          "id": "c6-r4",
+          "id": "c7-r4",
           "name": "Il quadrante",
           "kind": "quadrant",
           "icon": "⌘",
@@ -1097,7 +1254,7 @@
           "exit": true
         },
         {
-          "id": "c6-s1",
+          "id": "c7-s1",
           "name": "La stella doppia",
           "kind": "secret",
           "icon": "❖",
@@ -1119,8 +1276,8 @@
       ]
     },
     {
-      "id": "c7",
-      "number": 7,
+      "id": "c8",
+      "number": 8,
       "slug": "camera",
       "name": "La Camera del Tempo",
       "hour": "Fuori dal tempo",
@@ -1278,7 +1435,7 @@
         }
       ],
       "copy": {
-        "eyebrow": "Capitolo VIII · Fuori dal tempo",
+        "eyebrow": "Capitolo IX · Fuori dal tempo",
         "welcomeTitle": "Il cuore\ndel palazzo brucia.",
         "welcomeCopy": "Sei sigilli tengono prigioniero il tempo. Spezzali, in qualunque ordine. Poi resta la clessidra, e il Visir non ti lascerà passare senza lottare.",
         "enter": "Affronta il Visir",
@@ -1291,7 +1448,7 @@
       },
       "mechanisms": [
         {
-          "id": "c7-r1",
+          "id": "c8-r1",
           "name": "Il sigillo dell'ingranaggio",
           "kind": "seal-gear",
           "icon": "⚙",
@@ -1310,7 +1467,7 @@
           ]
         },
         {
-          "id": "c7-r2",
+          "id": "c8-r2",
           "name": "Il sigillo della sabbia",
           "kind": "seal-sand",
           "icon": "⏳",
@@ -1329,7 +1486,7 @@
           ]
         },
         {
-          "id": "c7-r3",
+          "id": "c8-r3",
           "name": "Il sigillo dell'orbita",
           "kind": "seal-orbit",
           "icon": "◌",
@@ -1348,7 +1505,7 @@
           ]
         },
         {
-          "id": "c7-r5",
+          "id": "c8-r5",
           "name": "Il sigillo della fiamma",
           "kind": "seal-flame",
           "icon": "✹",
@@ -1367,7 +1524,7 @@
           ]
         },
         {
-          "id": "c7-r6",
+          "id": "c8-r6",
           "name": "Il sigillo dello specchio",
           "kind": "seal-mirror",
           "icon": "◐",
@@ -1386,7 +1543,7 @@
           ]
         },
         {
-          "id": "c7-r7",
+          "id": "c8-r7",
           "name": "Il sigillo dell'acqua",
           "kind": "seal-water",
           "icon": "≈",
@@ -1405,7 +1562,7 @@
           ]
         },
         {
-          "id": "c7-r4",
+          "id": "c8-r4",
           "name": "La clessidra",
           "kind": "hourglass",
           "icon": "⧗",
@@ -1425,7 +1582,7 @@
           "exit": true
         },
         {
-          "id": "c7-s1",
+          "id": "c8-s1",
           "name": "La camera oltre il tempo",
           "kind": "secret",
           "icon": "❖",

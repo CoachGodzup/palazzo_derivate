@@ -133,6 +133,13 @@ const RACCORDI = new Set([
   // Riordino per temi del 2026-12-10: la catena passa all'Hammam e il Custode
   // ricorda le ruote della torre (campaign.md, sezione 0).
   "Come le ruote della torre: ogni condotto spinge quello che lo contiene.",
+  // La Cucina delle Spezie, capitolo aggiunto il 2026-12-10 (campaign.md, sezione 0).
+  "Una cucina! Allora in questo palazzo qualcuno mi ascolta.",
+  "Non toccare niente. Qui ogni dose è misurata.",
+  "Misurare è il mio forte. Soprattutto le borse degli altri.",
+  "Più ospiti ci sono, meno ce n'è per ciascuno. Ecco perché lavoro da solo.",
+  "Ciò che si divide fra molti cambia per ciascuno.",
+  "E nemmeno un boccone. Questo palazzo è crudele.",
   // Il Visir nella Camera del Tempo (docs/design/camera-del-tempo-finale.md).
   "Una crepa non è una porta, ladruncolo.",
   "Per un ladro, una crepa è già un ottimo inizio.",
@@ -226,7 +233,14 @@ describe("gate di coerenza con il documento di progetto", () => {
     // Dal 9 dicembre 2026 l'Hammam delle Soglie sostituisce le Sale del Vento e
     // delle Campane (docs/design/tre-stanze-nuove.md): variazione dichiarata.
     const renamed = new Map([["Sale del Vento e delle Campane", "Hammam delle Soglie"]]);
-    expect(chapters.map((room) => room.name.replace(/^(La|Il|Le|L') ?/, ""))).toEqual(
+    // Dal 10 dicembre 2026 la Cucina delle Spezie è un capitolo in più, fra la
+    // corte e le fontane (campaign.md, sezione 0): aggiunta dichiarata.
+    const added = new Set(["cucina"]);
+    expect(
+      chapters
+        .filter((room) => !added.has(room.slug))
+        .map((room) => room.name.replace(/^(La|Il|Le|L') ?/, "")),
+    ).toEqual(
       names.map((name) => {
         const bare = name.replace(/^(La|Il|Le|L') ?/, "");
         return renamed.get(bare) ?? bare;

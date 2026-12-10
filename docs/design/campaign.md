@@ -13,8 +13,8 @@ Le derivate si riordinano per temi e **la catena va alla fine**. L'ordine delle 
 | #     | Sala                | Tema                                        | Legame con la sala                                                               |
 | ----- | ------------------- | ------------------------------------------- | -------------------------------------------------------------------------------- |
 | 0     | Corte               | idea di derivata, potenze intere e somme    | invariata                                                                        |
-| 1     | Fontane             | radicali e potenze frazionarie              | la velocità del getto cresce come la radice dell'altezza (Torricelli)            |
-| 2     | Cucina (nuova)      | frazioni e potenze negative                 | le dosi si dividono fra i commensali; per gradi: 1/x → 4/x → 3/x² → somme miste  |
+| 1     | Cucina (nuova)      | frazioni e potenze negative                 | le dosi si dividono fra i commensali; per gradi: 1/x → 4/x → 3/x² → somme miste  |
+| 2     | Fontane             | radicali e potenze frazionarie              | la velocità del getto cresce come la radice dell'altezza (Torricelli)            |
 | 3     | Bazar               | prodotto e quoziente                        | invariata                                                                        |
 | 4     | Torre               | seno e coseno                               | il punto sul bordo di una ruota che gira sale e scende come un seno              |
 | 5     | Specchi             | esponenziali e logaritmi                    | il grafico di ln x è il riflesso di quello di eˣ                                 |
@@ -24,7 +24,9 @@ Le derivate si riordinano per temi e **la catena va alla fine**. L'ordine delle 
 | extra | Tesoro              | quoziente                                   | si apre dal bazar                                                                |
 | extra | Madrasa (da creare) | tangente e funzioni trigonometriche inverse | si apre dalla torre                                                              |
 
-Ordine di lavoro: torre, specchi, Hammam, osservatorio (non dipendono dalla cucina; **fatti il 10 dicembre 2026**, esercizi nella sezione 4); poi fontane e contenuti della cucina con la schermata semplice; il disegno della cucina per ultimo, con `asset-scout` e `room-builder`. La cucina sposta gli id dei capitoli successivi e la `version` della campagna (i salvataggi ripartono), e va inserita nel racconto, nelle ore e nella mappa.
+Fatto il 10 dicembre 2026: torre, specchi, Hammam e osservatorio (esercizi nella sezione 4) e la **Cucina delle Spezie** (`cucina`, capitolo II, prima mattina, schermata semplice). La cucina sta **fra la corte e le fontane**, non dopo come proposto all'inizio: la derivata di √x porta già una potenza negativa, quindi le potenze negative vengono prima dei radicali, e alla fine della corte il ladro dice già «Spero almeno che qualcuna conduca a una cucina...». Le fontane restano invariate (le potenze negative di `channels` e `grand` diventano ripasso). Gli id dei capitoli dopo la corte sono saliti di uno (`c1` è la cucina, `c8` la Camera) e la campagna è passata a `gioco-3`: i salvataggi ripartono.
+
+Restano: il disegno della cucina (con `asset-scout` e `room-builder`) e la sua tavola di passaggio, che oggi manca (alla fine della cucina si passa subito alle fontane); la Madrasa; porte delle stanze extra e bottino.
 
 **Stanze extra e bottino.**
 
@@ -92,7 +94,19 @@ Proposta da validare con SymPy all'avvio del backend, come per tutta la campagna
 
 Il pannello **non scrive la regola né il risultato**: il giocatore vede che la pendenza vale 2, 4, 6 e poi scrive da sé la derivata di x², con risposta libera. Un pulsante «Ho capito» porta al dialogo, e il pannello si può rivedere dal taccuino. Il grafico è un SVG disegnato in codice: è uno dei casi in cui un disegno è indispensabile (`style.md`, sezione 7). Con `prefers-reduced-motion` la secante salta di valore in valore senza animazione.
 
-### 1 — Cortile delle fontane (invariato)
+### 1 — Cucina delle Spezie (nuova, 10 dicembre 2026)
+
+| Meccanismo                    | Funzione         | Regola                      | Diff. |
+| ----------------------------- | ---------------- | --------------------------- | ----- |
+| `m1` La pentola della zuppa   | 1/x              | Potenze negative            | 1     |
+| `m2` La bilancia delle dosi   | 4/x + 3x         | Frazioni e potenze negative | 1     |
+| `m3` Il mortaio delle spezie  | 3/x² − 2/x³      | Potenze negative            | 2     |
+| `m4` Il grande forno (uscita) | 2x³ − 5/x + 4/x² | Potenze intere e negative   | 3     |
+| segreto La ricetta nascosta   | (x² + 1)/x       | Frazioni e potenze negative | 2     |
+
+Iscrizione del Visir: (x⁻²)′ = −2x⁻¹, l'esponente che sale invece di scendere. Battute nuove (raccordi in `tests/story.test.ts`): il ladro che sperava in una cucina, il Custode («Qui ogni dose è misurata»), la Voce («Ciò che si divide fra molti cambia per ciascuno.»).
+
+### 2 — Cortile delle fontane (invariato; dal 10 dicembre 2026 è il capitolo 2)
 
 | Meccanismo                   | Funzione               | Regola                         | Diff. |
 | ---------------------------- | ---------------------- | ------------------------------ | ----- |

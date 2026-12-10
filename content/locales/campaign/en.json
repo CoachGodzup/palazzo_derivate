@@ -69,7 +69,7 @@
         "admire": "Admire the court",
         "resetToast": "The court has fallen back into its first silence.",
         "exitUnlocked": "The sundial door can now be opened.",
-        "next": "Go down to the Courtyard of Fountains"
+        "next": "Enter the Spice Kitchen"
       },
       "mechanisms": {
         "c0-r1": {
@@ -125,6 +125,99 @@
       }
     },
     "c1": {
+      "name": "The Spice Kitchen",
+      "hour": "Early morning",
+      "intro": "Beyond the courtyard the thief smelled bread and spices. In the palace kitchens the fires were lit, but the flames did not move, and the bread sat half-baked in the oven.",
+      "outro": "The oven began to bake again, but the thief had no time to taste anything: a service door opened onto the sound of water.",
+      "page": "With negative exponents I decide: they go up, (x⁻²)′ = −2x⁻¹.",
+      "pageFix": "Below zero too the exponent drops by one: (x⁻²)′ = −2x⁻³.",
+      "lines": [
+        {
+          "text": "A kitchen! So someone in this palace does listen to me."
+        },
+        {
+          "text": "Don't touch anything. Every measure here is weighed."
+        },
+        {
+          "text": "Measuring is my strong point. Especially other people's purses."
+        },
+        {
+          "text": "The more guests there are, the less there is for each. That's why I work alone."
+        },
+        {
+          "text": "What is shared among many changes for each one."
+        },
+        {
+          "text": "And not even a bite. This palace is cruel."
+        }
+      ],
+      "copy": {
+        "eyebrow": "Chapter II · Early morning",
+        "welcomeTitle": "One pot,\ntoo many guests.",
+        "welcomeCopy": "Here every function is a shared-out measure: fractions and negative powers. The great oven is lit last, after the other three.",
+        "enter": "Enter the kitchen",
+        "completeState": "The kitchen is at work again",
+        "completionEyebrow": "The oven is lit",
+        "completionTitle": "The bread is baked.",
+        "admire": "Admire the kitchen",
+        "resetToast": "The kitchen is still once more.",
+        "exitUnlocked": "The great oven can now be lit.",
+        "next": "Go out to the Courtyard of Fountains"
+      },
+      "mechanisms": {
+        "c1-r1": {
+          "name": "The soup pot",
+          "prompt": "A pot of soup for x guests: each one gets 1/x. The more guests arrive, the less is left for each. Write 1/x as a power and differentiate it.",
+          "rule": "Negative powers",
+          "hints": [
+            "1/x can be written x⁻¹.",
+            "The power rule holds for negative exponents too: the exponent comes down and drops by one.",
+            "x⁻¹ becomes −1 · x⁻²: the minus sign says the portion shrinks."
+          ]
+        },
+        "c1-r2": {
+          "name": "The scale of measures",
+          "prompt": "On the scale four measures of flour are shared among x loaves, while the salt grows by 3 pinches for every loaf. Differentiate both pans of the scale.",
+          "rule": "Fractions and negative powers",
+          "hints": [
+            "4/x = 4x⁻¹: the 4 stays as a factor.",
+            "The derivative of x⁻¹ is −x⁻².",
+            "The derivative of 3x is 3."
+          ]
+        },
+        "c1-r3": {
+          "name": "The spice mortar",
+          "prompt": "In the mortar the spices are ground twice, then three times: the finer the powder, the smaller the grain. Rewrite each fraction as a negative power.",
+          "rule": "Negative powers",
+          "hints": [
+            "3/x² = 3x⁻² and 2/x³ = 2x⁻³.",
+            "The derivative of x⁻² is −2x⁻³; that of x⁻³ is −3x⁻⁴.",
+            "Mind the signs: −2 · (−3x⁻⁴) turns positive."
+          ]
+        },
+        "c1-r4": {
+          "name": "The great oven",
+          "prompt": "The great oven bakes for everyone: the fire grows like a power, while the bread is shared among the guests. Differentiate one term at a time.",
+          "rule": "Whole and negative powers",
+          "hints": [
+            "Rewrite: 2x³ − 5x⁻¹ + 4x⁻².",
+            "The derivatives are 6x², +5x⁻² and −8x⁻³.",
+            "You can go back to fractions: 6x² + 5/x² − 8/x³."
+          ]
+        },
+        "c1-s1": {
+          "name": "The hidden recipe",
+          "prompt": "In a drawer there is a hidden recipe, written as a single fraction. Split it into two portions before differentiating.",
+          "rule": "Fractions and negative powers",
+          "hints": [
+            "(x² + 1)/x = x²/x + 1/x.",
+            "That is x + x⁻¹.",
+            "The derivative of x is 1, that of x⁻¹ is −x⁻²."
+          ]
+        }
+      }
+    },
+    "c2": {
       "name": "The Courtyard of Fountains",
       "hour": "Morning",
       "intro": "Beyond the door, the young thief found the Courtyard of Fountains. The water was frozen in unnatural shapes: jets hanging in the air, motionless streams, still water wheels.",
@@ -146,7 +239,7 @@
         }
       ],
       "copy": {
-        "eyebrow": "Chapter II · Morning",
+        "eyebrow": "Chapter III · Morning",
         "welcomeTitle": "Four jets,\none courtyard.",
         "welcomeCopy": "The first three mechanisms wake in any order; the great fountain opens last.",
         "enter": "Enter the courtyard",
@@ -159,7 +252,7 @@
         "next": "Enter the Alchemists' Bazaar"
       },
       "mechanisms": {
-        "c1-r1": {
+        "c2-r1": {
           "name": "The frozen fountain",
           "prompt": "The veil of water has stopped halfway down the slab. Differentiate the polynomial carved on the basin to give the water back its push.",
           "rule": "Powers and sums",
@@ -169,7 +262,7 @@
             "The derivative of −2 is zero; the term 7x gives 7."
           ]
         },
-        "c1-r2": {
+        "c2-r2": {
           "name": "The blocked channels",
           "prompt": "The channels are blocked by a formula carved with negative powers. Apply the same power rule, even when the exponent drops below zero.",
           "rule": "Negative powers",
@@ -179,7 +272,7 @@
             "You can write 8x⁻³ or 8/x³: they are the same expression for x ≠ 0."
           ]
         },
-        "c1-r3": {
+        "c2-r3": {
           "name": "The well of roots",
           "prompt": "From the well rises a rhythm made of roots and fractional powers. Find the derivative to bring the flow back in time.",
           "rule": "Roots",
@@ -189,7 +282,7 @@
             "The derivative of 2x^(3/2) is 3x^(1/2), that is 3√x."
           ]
         },
-        "c1-r4": {
+        "c2-r4": {
           "name": "The great fountain",
           "prompt": "The great fountain brings together brackets, coefficients, roots and negative powers. Only a complete derivative can reopen every jet.",
           "rule": "Powers, roots and fractions",
@@ -199,7 +292,7 @@
             "Check coefficients and signs: 2·3 = 6, 5·(1/2) = 5/2 and −4·(−2) = 8."
           ]
         },
-        "c1-s1": {
+        "c2-s1": {
           "name": "The hidden basin",
           "prompt": "Behind the waterfall hides a basin with extreme exponents. Its inscription tests the power rule beyond polynomials.",
           "rule": "Negative and fractional powers",
@@ -211,7 +304,7 @@
         }
       }
     },
-    "c2": {
+    "c3": {
       "name": "The Alchemists' Bazaar",
       "hour": "Noon",
       "intro": "In the Alchemists' Bazaar the thief hoped to find a treasure, or at least an advantage. He found flasks, scales and furnaces, all motionless.",
@@ -236,7 +329,7 @@
         }
       ],
       "copy": {
-        "eyebrow": "Chapter III · Noon",
+        "eyebrow": "Chapter IV · Noon",
         "welcomeTitle": "Mix,\nseparate.",
         "welcomeCopy": "Here every function is a product or a quotient. The forbidden compound is prepared last, after the other three instruments.",
         "enter": "Enter the bazaar",
@@ -249,7 +342,7 @@
         "next": "Enter the Hall of Gears"
       },
       "mechanisms": {
-        "c2-r1": {
+        "c3-r1": {
           "name": "The fermenting cauldron",
           "prompt": "In the cauldron two substances ferment together, and the mixture is their product. Differentiate the mixture, taking both into account.",
           "rule": "Product rule",
@@ -259,7 +352,7 @@
             "f′ = 2x and g′ = 3x². Do not multiply f′ by g′."
           ]
         },
-        "c2-r2": {
+        "c3-r2": {
           "name": "The still",
           "prompt": "In the still a polynomial heats a root: the two functions are multiplied. The product needs both derivatives.",
           "rule": "Product and roots",
@@ -269,7 +362,7 @@
             "The answer is f′g + fg′: you need both terms."
           ]
         },
-        "c2-r3": {
+        "c3-r3": {
           "name": "The assay balance",
           "prompt": "On the balance, one pan holds the substance above the fraction bar and the other the one below: the two pans are weighed against each other. The derivative of a quotient is not the quotient of the derivatives.",
           "rule": "Quotient rule",
@@ -279,7 +372,7 @@
             "The numerator is 1·(x² + 1) − (x + 1)·2x."
           ]
         },
-        "c2-r4": {
+        "c3-r4": {
           "name": "The forbidden compound",
           "prompt": "The compound no alchemist dares to touch divides two polynomials. Apply the quotient rule and check the signs before simplifying.",
           "rule": "Quotient rule",
@@ -289,7 +382,7 @@
             "Expand f′g − fg′ and leave (x² + 2)² in the denominator."
           ]
         },
-        "c2-s1": {
+        "c3-s1": {
           "name": "The hidden gear",
           "prompt": "At the back of the apothecary's counter lies a forgotten mixture: two factors multiplied together.",
           "rule": "Product rule",
@@ -301,7 +394,7 @@
         }
       }
     },
-    "c3": {
+    "c4": {
       "name": "The Hall of Gears",
       "hour": "Early afternoon",
       "intro": "In the Hall of Gears, cogwheels, levers, counterweights and automatons stood still. Every movement set off another: he had to work out where to begin.",
@@ -323,7 +416,7 @@
         }
       ],
       "copy": {
-        "eyebrow": "Chapter IV · Early afternoon",
+        "eyebrow": "Chapter V · Early afternoon",
         "welcomeTitle": "Every wheel\nrises and falls.",
         "welcomeCopy": "A point on the rim of a wheel rises and falls like a sine. The great mechanism starts last, after the other three.",
         "enter": "Enter the hall",
@@ -336,7 +429,7 @@
         "next": "Enter the Gallery of Mirrors"
       },
       "mechanisms": {
-        "c3-r1": {
+        "c4-r1": {
           "name": "The first pair",
           "prompt": "In the first pair two wheels turn together: a point on the rim of the first follows the sine, one on the second the cosine. Differentiate the sum one term at a time.",
           "rule": "Sine and cosine",
@@ -346,7 +439,7 @@
             "The derivative of cos x is −sin x: mind the sign."
           ]
         },
-        "c3-r2": {
+        "c4-r2": {
           "name": "The eccentric wheel",
           "prompt": "The eccentric wheel does not turn in a circle: a power pushes it, a cosine makes it swing. Differentiate the two terms.",
           "rule": "Sine, cosine and powers",
@@ -356,7 +449,7 @@
             "The −4 in front of the cosine meets the minus sign: −4 · (−sin x) = 4 sin x."
           ]
         },
-        "c3-r3": {
+        "c4-r3": {
           "name": "The wheel and the lever",
           "prompt": "A lever of length x holds the wheel by its rim: its push is x times the sine of the angle. It is a product, as in the bazaar.",
           "rule": "Product and sine",
@@ -366,7 +459,7 @@
             "Add f′g and fg′: do not multiply the two derivatives."
           ]
         },
-        "c3-r4": {
+        "c4-r4": {
           "name": "The great mechanism",
           "prompt": "The great mechanism moves a wheel pushed by a lever together with one that turns on its own. The first term is a product, the second a sine.",
           "rule": "Product, sine and cosine",
@@ -376,7 +469,7 @@
             "Then subtract the derivative of 2 sin x, that is 2 cos x."
           ]
         },
-        "c3-s1": {
+        "c4-s1": {
           "name": "The hidden gear",
           "prompt": "Behind the mechanism panel a forgotten wheel is turning: a sine divided by a cosine.",
           "rule": "Quotient, sine and cosine",
@@ -388,7 +481,7 @@
         }
       }
     },
-    "c4": {
+    "c5": {
       "name": "The Gallery of Mirrors",
       "hour": "Sunset",
       "intro": "In the Gallery of Mirrors the Vizier had tampered with the reflections: warped images, broken symmetries, passages that did not lead where they seemed to.",
@@ -419,7 +512,7 @@
         }
       ],
       "copy": {
-        "eyebrow": "Chapter V · Sunset",
+        "eyebrow": "Chapter VI · Sunset",
         "welcomeTitle": "A curve\nand its reflection.",
         "welcomeCopy": "Here eˣ and its reflection, ln x, hold sway. The first three mirrors line up in any order; the hall of echoes answers last.",
         "enter": "Step among the mirrors",
@@ -432,7 +525,7 @@
         "next": "Go down to the hammam"
       },
       "mechanisms": {
-        "c4-r1": {
+        "c5-r1": {
           "name": "The five-faced mirror",
           "prompt": "The mirror repeats the image five times: on one side the curve eˣ, on the other its reflection, ln x. Differentiate the two terms.",
           "rule": "Exponentials and logarithms",
@@ -442,7 +535,7 @@
             "The derivative of ln x is 1/x; the coefficients 5 and −3 stay."
           ]
         },
-        "c4-r2": {
+        "c5-r2": {
           "name": "The shattered mirror",
           "prompt": "The shattered mirror has split the image into pieces: the logarithm of a product breaks up too. Rewrite it with the properties and differentiate.",
           "rule": "Properties of logarithms",
@@ -452,7 +545,7 @@
             "The derivative of ln x is 1/x."
           ]
         },
-        "c4-r3": {
+        "c5-r3": {
           "name": "The double reflection",
           "prompt": "Two facing mirrors: one holds eˣ, the other its reflection ln x. They multiply, as in the bazaar.",
           "rule": "Product, exponentials and logarithms",
@@ -462,7 +555,7 @@
             "Add f′g and fg′; you can factor out eˣ."
           ]
         },
-        "c4-r4": {
+        "c5-r4": {
           "name": "The hall of echoes",
           "prompt": "In the hall of echoes every voice comes back changed: an exponential divided by x, a logarithm multiplied by x². Differentiate both terms with the bazaar's rules.",
           "rule": "Exponentials and logarithms with product and quotient",
@@ -472,7 +565,7 @@
             "x² · (1/x) simplifies to x."
           ]
         },
-        "c4-s1": {
+        "c5-s1": {
           "name": "The mirror without a reflection",
           "prompt": "A mirror with no reflection hides a function that, once differentiated, shrinks to almost nothing. Find out what to.",
           "rule": "Product and logarithms",
@@ -484,7 +577,7 @@
         }
       }
     },
-    "c5": {
+    "c6": {
       "name": "The Hammam of the Thresholds",
       "hour": "Night",
       "intro": "Deep in the palace the thief found an ancient hammam. The basins were dry, the pipes silent, and the steam gathered in the halls without ever dispersing.",
@@ -509,7 +602,7 @@
         }
       ],
       "copy": {
-        "eyebrow": "Chapter VI · Night",
+        "eyebrow": "Chapter VII · Night",
         "welcomeTitle": "A still steam,\na closed threshold.",
         "welcomeCopy": "Here every function holds another one, like a pipe inside a pipe. The first three trials wake in any order; the door of the hot room opens last.",
         "enter": "Enter the hammam",
@@ -522,7 +615,7 @@
         "next": "Climb to the Observatory of the Stars"
       },
       "mechanisms": {
-        "c5-r1": {
+        "c6-r1": {
           "name": "The openings of the dome",
           "prompt": "The openings in the dome unfold in rings, one inside the other: a power holds a polynomial, and that one moves too.",
           "rule": "Chain rule",
@@ -532,7 +625,7 @@
             "g′(x) = 6x, so the outer factor becomes 30x."
           ]
         },
-        "c5-r2": {
+        "c6-r2": {
           "name": "The hidden pipes",
           "prompt": "The steam passes from one pipe to the next: a root wraps around a polynomial. Complete the derivative with the factor of the inner pipe.",
           "rule": "Chain and roots",
@@ -542,7 +635,7 @@
             "Multiply by g′ = 12x² − 2 and cancel the 2 with the denominator."
           ]
         },
-        "c5-r3": {
+        "c6-r3": {
           "name": "The inscription niches",
           "prompt": "Two inscriptions are carved on the wall: an exponential and a sine, each with its own argument. Differentiate the outside and multiply by the inside.",
           "rule": "Chain, exponentials and sine",
@@ -552,7 +645,7 @@
             "The derivative of sin u is cos u · u′, with u = 3x: 3 cos(3x)."
           ]
         },
-        "c5-r4": {
+        "c6-r4": {
           "name": "The door of the hot room",
           "prompt": "The door of the hot room has two locks, multiplied together, and each one hides an inner function.",
           "rule": "Product and chain",
@@ -562,7 +655,7 @@
             "Add f′g and fg′: there is no need to expand the power."
           ]
         },
-        "c5-s1": {
+        "c6-s1": {
           "name": "The hidden drop",
           "prompt": "Behind a niche a hidden drop runs through two pipes: an exponential and a logarithm, each with its own inner function.",
           "rule": "Chain, exponentials and logarithms",
@@ -574,7 +667,7 @@
         }
       }
     },
-    "c6": {
+    "c7": {
       "name": "The Observatory of the Stars",
       "hour": "Deep night",
       "intro": "At the top of the palace, in the Observatory of the Stars, astrolabes and armillary spheres were jammed, and the stars seemed nailed to the dome.",
@@ -596,7 +689,7 @@
         }
       ],
       "copy": {
-        "eyebrow": "Chapter VII · Deep night",
+        "eyebrow": "Chapter VIII · Deep night",
         "welcomeTitle": "Frozen stars,\na sky to restart.",
         "welcomeCopy": "Here every function is an orbit inside another orbit: differentiate from the outermost level to the innermost. The first three instruments wake in any order; the quadrant is aimed last.",
         "enter": "Enter the observatory",
@@ -609,7 +702,7 @@
         "next": "Enter the Chamber of Time"
       },
       "mechanisms": {
-        "c6-r1": {
+        "c7-r1": {
           "name": "The astrolabe",
           "prompt": "The astrolabe's rete turns inside its ring, and the ring inside the mother: a square, a sine, an argument 3x. Three levels, three factors.",
           "rule": "Chain over several levels",
@@ -619,7 +712,7 @@
             "Multiply 2u by u′: 2 sin(3x) · 3 cos(3x)."
           ]
         },
-        "c6-r2": {
+        "c7-r2": {
           "name": "The armillary sphere",
           "prompt": "The rings of the armillary sphere sit one inside the other: a logarithm, a root, a polynomial. Differentiate from the outermost to the innermost, or bring out the root's exponent.",
           "rule": "Chain over several levels and logarithms",
@@ -629,7 +722,7 @@
             "(1/2) · 2x/(x² + 1): the 2 cancels."
           ]
         },
-        "c6-r3": {
+        "c7-r3": {
           "name": "The celestial globe",
           "prompt": "The celestial globe turns on a tilted axis, and inside every turn there is a fraction: a power holds a quotient. Differentiate the power and then what it holds.",
           "rule": "Quotient and chain",
@@ -639,7 +732,7 @@
             "Multiply 5u⁴ by u′."
           ]
         },
-        "c6-r4": {
+        "c7-r4": {
           "name": "The quadrant",
           "prompt": "The quadrant follows a star that circles another, which circles a third: three levels. Differentiate from the outermost to the innermost.",
           "rule": "Chain over several levels",
@@ -649,7 +742,7 @@
             "Multiply 2u by u′, without expanding the powers."
           ]
         },
-        "c6-s1": {
+        "c7-s1": {
           "name": "The double star",
           "prompt": "Behind a lens there is a double star: a square divided by a root that holds a polynomial.",
           "rule": "Quotient and chain",
@@ -661,7 +754,7 @@
         }
       }
     },
-    "c7": {
+    "c8": {
       "name": "The Chamber of Time",
       "hour": "Outside time",
       "intro": "In the heart of the palace the Mechanism of Time stood still, and the chamber glowed with a flameless red. Beside the great hourglass, waiting for the thief, stood the Vizier.",
@@ -756,7 +849,7 @@
         }
       ],
       "copy": {
-        "eyebrow": "Chapter VIII · Outside time",
+        "eyebrow": "Chapter IX · Outside time",
         "welcomeTitle": "The heart\nof the palace is burning.",
         "welcomeCopy": "Six seals hold time prisoner. Break them, in any order. Then the hourglass remains, and the Vizier will not let you pass without a fight.",
         "enter": "Face the Vizier",
@@ -768,7 +861,7 @@
         "exitUnlocked": "The seals give way. The hourglass remains: the last trial."
       },
       "mechanisms": {
-        "c7-r1": {
+        "c8-r1": {
           "name": "The seal of the gear",
           "prompt": "The gear is jammed by a power multiplying a negative exponential. Product and chain: free it, quickly.",
           "rule": "Product and chain",
@@ -778,7 +871,7 @@
             "The derivative is 2x e⁻ˣ − x² e⁻ˣ, that is e⁻ˣ(2x − x²)."
           ]
         },
-        "c7-r2": {
+        "c8-r2": {
           "name": "The seal of the sand",
           "prompt": "The sand hangs in mid-air. A composite logarithm divided by x: quotient and chain, without hesitating.",
           "rule": "Quotient and chain",
@@ -788,7 +881,7 @@
             "The derivative is (f′g − fg′)/g²."
           ]
         },
-        "c7-r3": {
+        "c8-r3": {
           "name": "The seal of the orbit",
           "prompt": "Three functions wrapped one inside the other: a square, a cosine, a polynomial. Undo the chain, one layer at a time.",
           "rule": "Chain on several layers",
@@ -798,7 +891,7 @@
             "v = x³ − 2x, so v′ = 3x² − 2."
           ]
         },
-        "c7-r5": {
+        "c8-r5": {
           "name": "The seal of the flame",
           "prompt": "It is the Vizier's fire: an exponential multiplying a cosine. Product and chain, before it flares up.",
           "rule": "Product, exponential and cosine",
@@ -808,7 +901,7 @@
             "The derivative is 2e^(2x) cos x − e^(2x) sin x, that is e^(2x)(2cos x − sin x)."
           ]
         },
-        "c7-r6": {
+        "c8-r6": {
           "name": "The seal of the mirror",
           "prompt": "The mirror shows a sine over a cosine. Apply the quotient rule and don't trust the first reflection: the result simplifies.",
           "rule": "Quotient with sine and cosine",
@@ -818,7 +911,7 @@
             "Since sin² x + cos² x = 1, the numerator is 1 + cos x: the derivative is 1/(1 + cos x)."
           ]
         },
-        "c7-r7": {
+        "c8-r7": {
           "name": "The seal of the water",
           "prompt": "The water is held prisoner by a root multiplying x. Product and chain: set it free.",
           "rule": "Product, root and chain",
@@ -828,7 +921,7 @@
             "The derivative is √(x² + 1) + x²/√(x² + 1) = (2x² + 1)/√(x² + 1)."
           ]
         },
-        "c7-r4": {
+        "c8-r4": {
           "name": "The hourglass",
           "prompt": "It is the Vizier's grip. Product, quotient and chain, all together: a single complete derivative turns the hourglass over and gives you back your time.",
           "rule": "All the rules",
@@ -838,7 +931,7 @@
             "The numerator of the derivative is f′eˣ − feˣ; factor out e⁻ˣ and simplify."
           ]
         },
-        "c7-s1": {
+        "c8-s1": {
           "name": "The chamber beyond time",
           "prompt": "Beyond the Chamber of Time there is a room that appears on no map: three functions, one inside the other.",
           "rule": "Chain on several layers",
