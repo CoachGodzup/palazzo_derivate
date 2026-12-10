@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+<svg
+    xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xmlns="http://www.w3.org/2000/svg"
+    xmlns:cc="http://creativecommons.org/ns#"
+    xmlns:dc="http://purl.org/dc/elements/1.1/"
+    xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+    xmlns:svg="http://www.w3.org/2000/svg"
+    xmlns:ns1="http://sozi.baierouge.fr"
+    xmlns:xlink="http://www.w3.org/1999/xlink"
+    id="svg2"
+    sodipodi:docname="mortar_and_pestle.svg"
+    viewBox="0 375 740 520"
+    sodipodi:version="0.32"
+    version="1.0"
+    inkscape:output_extension="org.inkscape.output.svg.inkscape"
+    inkscape:version="0.46"
+  >
+  <sodipodi:namedview
+      id="base"
+      bordercolor="#666666"
+      inkscape:pageshadow="2"
+      guidetolerance="10"
+      pagecolor="#ffffff"
+      gridtolerance="10000"
+      inkscape:showpageshadow="false"
+      inkscape:zoom="0.49497475"
+      objecttolerance="10"
+      inkscape:window-height="722"
+      showgrid="false"
+      borderopacity="1.0"
+      inkscape:current-layer="layer1"
+      inkscape:cx="192.60949"
+      inkscape:cy="379.23882"
+      inkscape:window-y="24"
+      inkscape:window-x="4"
+      inkscape:window-width="1355"
+      showborder="false"
+      inkscape:pageopacity="0.0"
+      inkscape:document-units="px"
+  />
+  <g
+      id="layer1"
+      inkscape:label="Layer 1"
+      inkscape:groupmode="layer"
+      transform="translate(395.72 -281.07)"
+    >
+    <path
+        id="path3155"
+        sodipodi:nodetypes="cscc"
+        style="stroke-linejoin:round;stroke:#3a2418;stroke-linecap:round;stroke-width:16;fill:#cdb994"
+        d="m337.26 674.52c0 187.02-163.29 338.78-364.49 338.78s-364.49-151.76-364.49-338.78c360.2-1.45 366.06-2.06 728.98 0z"
+    />
+    <path
+        id="path3160"
+        sodipodi:nodetypes="ccsc"
+        style="stroke-linejoin:round;stroke:#3a2418;stroke-linecap:round;stroke-width:16;fill:#cdb994"
+        d="m271.8 1170.4c-300.28-0.2-307.1 0.6-598.05 0 0-83 133.96-150.4 299.02-150.4 165.07 0 299.03 67.4 299.03 150.4z"
+    />
+    <path
+        id="rect3163"
+        sodipodi:nodetypes="ccccc"
+        style="stroke-linejoin:round;stroke:#3a2418;stroke-linecap:round;stroke-width:16;fill:#cdb994"
+        d="m367.7 351.7l78.79 26.26-193.95 280.83h-204.05l319.21-307.09z"
+    />
+    <path
+        id="path3165"
+        sodipodi:rx="94.954338"
+        sodipodi:ry="73.741135"
+        style="stroke-linejoin:round;stroke:#3a2418;stroke-linecap:round;stroke-width:10.979;fill:#cdb994"
+        sodipodi:type="arc"
+        d="m351.53 271.51a94.954 73.741 0 1 1 -189.91 0 94.954 73.741 0 1 1 189.91 0z"
+        transform="matrix(.98050 .23521 -.11269 .51445 211.37 129.06)"
+        sodipodi:cy="271.51425"
+        sodipodi:cx="256.57874"
+    />
+  </g
+  >
+  <metadata
+    >
+    <rdf:RDF
+      >
+      <cc:Work
+        >
+        <dc:format
+          >image/svg+xml</dc:format
+        >
+        <dc:type
+            rdf:resource="http://purl.org/dc/dcmitype/StillImage"
+        />
+        <cc:license
+            rdf:resource="http://creativecommons.org/licenses/publicdomain/"
+        />
+        <dc:publisher
+          >
+          <cc:Agent
+              rdf:about="http://openclipart.org/"
+            >
+            <dc:title
+              >Openclipart</dc:title
+            >
+          </cc:Agent
+          >
+        </dc:publisher
+        >
+        <dc:title
+          >Mortar and Pestle</dc:title
+        >
+        <dc:date
+          >2008-07-11T22:12:21</dc:date
+        >
+        <dc:description
+          >A simple stylized mortar and pestle svg.</dc:description
+        >
+        <dc:source
+          >https://openclipart.org/detail/17714/mortar-and-pestle-by-johnpwarren</dc:source
+        >
+        <dc:creator
+          >
+          <cc:Agent
+            >
+            <dc:title
+              >johnpwarren</dc:title
+            >
+          </cc:Agent
+          >
+        </dc:creator
+        >
+        <dc:subject
+          >
+          <rdf:Bag
+            >
+            <rdf:li
+              >herbalism</rdf:li
+            >
+            <rdf:li
+              >how i did it</rdf:li
+            >
+            <rdf:li
+              >medicine</rdf:li
+            >
+            <rdf:li
+              >tool</rdf:li
+            >
+          </rdf:Bag
+          >
+        </dc:subject
+        >
+      </cc:Work
+      >
+      <cc:License
+          rdf:about="http://creativecommons.org/licenses/publicdomain/"
+        >
+        <cc:permits
+            rdf:resource="http://creativecommons.org/ns#Reproduction"
+        />
+        <cc:permits
+            rdf:resource="http://creativecommons.org/ns#Distribution"
+        />
+        <cc:permits
+            rdf:resource="http://creativecommons.org/ns#DerivativeWorks"
+        />
+      </cc:License
+      >
+    </rdf:RDF
+    >
+  </metadata
+  >
+</svg
+>

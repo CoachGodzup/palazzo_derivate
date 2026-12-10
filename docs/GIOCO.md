@@ -15,18 +15,19 @@ URL pubblico: `https://coachgodzup.github.io/palazzo_derivate/`. I vecchi indiri
 
 Otto capitoli, uno per ora del giorno, dall'alba alla Camera del Tempo (GDD, sezione 4). Ogni capitolo è una stanza con quattro meccanismi: i primi tre si risolvono in ordine libero, il quarto (`exit`) si sblocca dopo gli altri tre e chiude la stanza. Fa eccezione la Camera del Tempo, lo scontro finale, con sette prove: sei sigilli in ordine libero e la clessidra (`docs/design/camera-del-tempo-finale.md`). Ogni capitolo si apre quando il precedente è completato.
 
-Flusso di una stanza: benvenuto con il racconto di Sherazade, la battuta del Custode (del Visir nella Camera) → osservazione, con la pagina strappata del quaderno da trovare nella scena → tre meccanismi in ordine libero → l'uscita si sblocca → dialogo della sala completata → riepilogo → passaggio: una tavola di Dulac con la frase della Voce del Palazzo e l'outro di Sherazade, che porta al capitolo successivo (nella Camera il finale in tre tavole). Ordine, ore ed esercizi dal 5 dicembre 2026: `docs/design/campaign.md`; storia e voci: `docs/design/narrative.md`.
+Flusso di una stanza: benvenuto con il racconto di Sherazade, la battuta del Custode (del Visir nella Camera) → osservazione, con la pagina strappata del quaderno da trovare nella scena → tre meccanismi in ordine libero → l'uscita si sblocca → dialogo della sala completata → riepilogo → passaggio: una tavola di Dulac con la frase della Voce del Palazzo e l'outro di Sherazade, che porta al capitolo successivo (nella Camera il finale in tre tavole). Ordine, ore ed esercizi (riordinati per temi il 10 dicembre 2026, sezione 0): `docs/design/campaign.md`; storia e voci: `docs/design/narrative.md`.
 
 | #   | Capitolo                                | Ora              | Scena                   | Indirizzo              |
 | --- | --------------------------------------- | ---------------- | ----------------------- | ---------------------- |
 | 0   | La Corte delle Meridiane                | Alba             | illustrata              | `?stanza=corte`        |
 | 1   | Il cortile delle fontane                | Mattina          | illustrata              | `?stanza=fontane`      |
-| 2   | Il bazar degli alchimisti               | Mezzogiorno      | illustrata              | `?stanza=bazar`        |
-| 3   | La torre degli ingranaggi               | Primo pomeriggio | illustrata              | `?stanza=torre`        |
-| 4   | La galleria degli specchi               | Tramonto         | illustrata, al tramonto | `?stanza=specchi`      |
-| 5   | L'Hammam delle Soglie                   | Notte            | illustrata (`hammam`)   | `?stanza=hammam`       |
-| 6   | L'osservatorio celeste                  | Notte fonda      | illustrata              | `?stanza=osservatorio` |
-| 7   | La Camera del Tempo                     | Fuori dal tempo  | illustrata              | `?stanza=camera`       |
+| 2   | La Cucina delle Spezie                  | Tarda mattina    | illustrata (`kitchen`)  | `?stanza=cucina`       |
+| 3   | Il bazar degli alchimisti               | Mezzogiorno      | illustrata              | `?stanza=bazar`        |
+| 4   | La torre degli ingranaggi               | Primo pomeriggio | illustrata              | `?stanza=torre`        |
+| 5   | La galleria degli specchi               | Tramonto         | illustrata, al tramonto | `?stanza=specchi`      |
+| 6   | L'Hammam delle Soglie                   | Notte            | illustrata (`hammam`)   | `?stanza=hammam`       |
+| 7   | L'osservatorio celeste                  | Notte fonda      | illustrata              | `?stanza=osservatorio` |
+| 8   | La Camera del Tempo                     | Fuori dal tempo  | illustrata              | `?stanza=camera`       |
 | —   | La sala del tesoro dei quaranta ladroni | Stanza segreta   | illustrata              | `?stanza=tesoro`       |
 
 La sala del tesoro è una **stanza segreta** (`"secret": true`): fuori dalla sequenza, dalla mappa e dallo sblocco dei capitoli, raggiungibile solo dall'indirizzo e dall'anteprima finché il pannello docente non deciderà come aprirla.
@@ -34,7 +35,7 @@ La sala del tesoro è una **stanza segreta** (`"secret": true`): fuori dalla seq
 Navigazione:
 
 - senza `?stanza=` il gioco riprende dal primo capitolo non completato (le stanze segrete non contano);
-- la **mappa del palazzo** (pulsante ⌂ nell'HUD) mostra gli otto capitoli: completati (★), corrente, aperti (link) e chiusi (🔒); le stanze segrete non compaiono;
+- la **mappa del palazzo** (pulsante ⌂ nell'HUD) mostra i nove capitoli: completati (★), corrente, aperti (link) e chiusi (🔒); le stanze segrete non compaiono;
 - il prologo di Sherazade (tavole di Dulac e musica, `game/prologue.ts` sul libro di `game/book.ts`) si apre da solo alla prima entrata nella corte, poi con `?prologo` o con «Rivedi il prologo» nel taccuino; ha «Salta» e «Musica sì/no», e la scelta della musica è la stessa del taccuino. Lo stesso libro mostra i passaggi fra i capitoli e il finale;
 - il gioco è in **italiano e inglese** (`game/i18n.ts`, `docs/design/frontend.md`, sezione «Lingue»): `?lang=en` o `?lang=it`, oppure il selettore IT/EN nel benvenuto e nel taccuino; la scelta resta salvata e senza scelta vale la lingua del browser, altrimenti l'italiano;
 - con `?stanza=` si apre un capitolo anche se è chiuso: è una scorciatoia di revisione, finché il pannello docente non deciderà quali capitoli aprire;
@@ -72,7 +73,7 @@ Navigazione:
 ## Punteggio e salvataggio
 
 - Per meccanismo: 50 primo tentativo, 25 senza indizi, 15 senza errori, 10 entro il tempo indicativo (massimo 400 per stanza). Nessun blocco dovuto a punteggio, errori o indizi.
-- Progresso per capitolo in `localStorage`, chiave `palazzo-derivate:gioco:<slug>`, con la versione dei contenuti (`gioco-2` dal 5 dicembre 2026): cambiando versione i progressi ripartono. I progressi delle vecchie demo non vengono ripresi.
+- Progresso per capitolo in `localStorage`, chiave `palazzo-derivate:gioco:<slug>`, con la versione dei contenuti (`gioco-3` dal 10 dicembre 2026, con la cucina e il riordino per temi): cambiando versione i progressi ripartono. I progressi delle vecchie demo non vengono ripresi.
 - **Giri terminati**: quando la Camera del Tempo viene completata si incrementa `palazzo-derivate:giri` (`{ completati, ultimo }`, data ISO), una volta per giro. Sull'ultima tavola del finale «Ricomincia dalla prima pagina» cancella i progressi (`palazzo-derivate:gioco*`, iscrizioni del taccuino, prologo e tangente già visti) e torna alla corte con il prologo; lingua, audio, anteprima e giri terminati restano. «Chiudi il libro» lascia invece il giocatore nella Camera.
 - Ingresso nella stanza in `sessionStorage` (`palazzo-derivate:gioco-entered:<slug>`), per non riproporre il benvenuto a ogni ricarica.
 
@@ -80,7 +81,7 @@ Navigazione:
 
 Sorgente unica: `content/campaign.json`, letta dal gioco e dal backend.
 
-- Campagna: `version`, `title`, `rooms` (gli otto capitoli in ordine).
+- Campagna: `version`, `title`, `rooms` (i nove capitoli in ordine).
 - Capitolo: `id`, `number`, `slug`, `name`, `hour`, `theme`, `scene` (`court` | `tower` | `fountains` | `bazaar` | `hammam` | `mirrors` | `observatory` | `time` | `treasure` | `plain`), `secret` facoltativo (stanza segreta), `intro`, `outro` (racconto di Sherazade), `page` (pagina falsa del quaderno), `pageFix` (la correzione) e `pageAt` facoltativo, `lines` (battute: `who` = `custode` | `visir` | `voce`, `when` = `welcome` | `complete` | `solved:<id>`, `text`; regole in `docs/design/narrative.md`), `copy` (testi dell'interfaccia: `eyebrow`, `welcomeTitle`, `welcomeCopy`, `enter`, `completeState`, `completionEyebrow`, `completionTitle`, `admire`, `resetToast`, `exitUnlocked`, `next` facoltativo), `mechanisms`.
 - Meccanismo: `id`, `name`, `kind` (corte: `gnomon` | `step` | `sigil` | `gate`; torre: `pair` | `eccentric` | `root` | `great`; schermata semplice: `m1` … `m4`; segreti: `secret`), `icon`, `functionDisplay`, `functionSympy`, `functionLatex`, `derivativeSympy`, `prompt`, `rule`, `difficulty`, `targetSeconds`, `hints`, `exit`, `secret` e `lesson` facoltativi.
 - I meccanismi segreti sono nei contenuti e il backend li sa verificare, ma il gioco non li mostra: li attiverà il pannello docente.

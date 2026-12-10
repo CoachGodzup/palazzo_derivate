@@ -1,5 +1,5 @@
 {
-  "version": "gioco-2",
+  "version": "gioco-3",
   "title": "Le mille e una derivata",
   "rooms": [
     {
@@ -220,7 +220,7 @@
       "theme": "fiaba-solare",
       "scene": "fountains",
       "intro": "Oltre la porta, il giovane ladro trovò il Cortile delle Fontane. L'acqua era bloccata in forme innaturali: getti sospesi, rivoli immobili, ruote idrauliche ferme.",
-      "outro": "Il cortile tornò a colori e la fontana riprese a scorrere. Il ladro seguì il mormorio dell'acqua fino al Bazar degli Alchimisti, convinto che l'uscita fosse lì dietro.",
+      "outro": "Il cortile tornò a colori e la fontana riprese a scorrere. Il ladro seguì un profumo di pane e di spezie fino alle cucine del palazzo.",
       "page": "Il Visir decreta: per derivare 3x⁴ basta abbassare l'esponente, 3x³.",
       "pageFix": "L'esponente scende e moltiplica il coefficiente: (3x⁴)′ = 12x³.",
       "lines": [
@@ -256,7 +256,7 @@
         "admire": "Ammira il cortile",
         "resetToast": "Le fontane sono di nuovo ferme.",
         "exitUnlocked": "La grande fontana ora si può riaprire.",
-        "next": "Entra nel Bazar degli Alchimisti"
+        "next": "Entra nella Cucina delle Spezie"
       },
       "mechanisms": [
         {
@@ -283,18 +283,18 @@
           "name": "I canali ostruiti",
           "kind": "channels",
           "icon": "≋",
-          "functionDisplay": "2x⁵ − 4x⁻² + 3",
-          "functionSympy": "2*x^5-4*x^(-2)+3",
-          "functionLatex": "2x^{5}-4x^{-2}+3",
-          "derivativeSympy": "10*x^4+8/x^3",
-          "prompt": "I canali sono bloccati da una formula incisa con potenze negative. Applica la stessa regola delle potenze, anche quando l'esponente scende sotto zero.",
-          "rule": "Potenze negative",
+          "functionDisplay": "6x^(4/3) − 2x³ + 3",
+          "functionSympy": "6*x^(4/3)-2*x^3+3",
+          "functionLatex": "6x^{\\frac{4}{3}}-2x^{3}+3",
+          "derivativeSympy": "8*x^(1/3)-6*x^2",
+          "prompt": "I canali sono bloccati da una formula incisa con un esponente frazionario. Applica la stessa regola delle potenze, anche quando l'esponente è una frazione.",
+          "rule": "Potenze frazionarie",
           "difficulty": 2,
           "targetSeconds": 120,
           "hints": [
-            "x⁻² è una potenza come le altre: porta −2 davanti al coefficiente.",
-            "Derivando −4x⁻² ottieni −4·(−2)x⁻³, cioè 8x⁻³.",
-            "Puoi scrivere 8x⁻³ oppure 8/x³: sono la stessa espressione per x ≠ 0."
+            "x^(4/3) è una potenza come le altre: porta 4/3 davanti al coefficiente.",
+            "Derivando 6x^(4/3) ottieni 6·(4/3)x^(1/3), cioè 8x^(1/3).",
+            "Puoi scrivere 8x^(1/3) oppure 8∛x: sono la stessa espressione."
           ]
         },
         {
@@ -321,18 +321,18 @@
           "name": "La grande fontana",
           "kind": "grand",
           "icon": "✺",
-          "functionDisplay": "2(x³ − 1) + 5√x − 4/x²",
-          "functionSympy": "2*(x^3-1)+5*sqrt(x)-4/x^2",
-          "functionLatex": "2(x^{3}-1)+5\\sqrt{x}-\\frac{4}{x^{2}}",
-          "derivativeSympy": "6*x^2+5/(2*sqrt(x))+8/x^3",
-          "prompt": "La grande fontana riunisce parentesi, coefficienti, radicali e potenze negative. Solo una derivata completa può riaprire tutti i getti.",
-          "rule": "Potenze, radicali e frazioni",
+          "functionDisplay": "2(x³ − 1) + 5√x + 4x√x",
+          "functionSympy": "2*(x^3-1)+5*sqrt(x)+4*x*sqrt(x)",
+          "functionLatex": "2(x^{3}-1)+5\\sqrt{x}+4x\\sqrt{x}",
+          "derivativeSympy": "6*x^2+5/(2*sqrt(x))+6*sqrt(x)",
+          "prompt": "La grande fontana riunisce parentesi, coefficienti e radicali. Solo una derivata completa può riaprire tutti i getti.",
+          "rule": "Potenze, radicali e somme",
           "difficulty": 3,
           "targetSeconds": 210,
           "hints": [
-            "Il 2 davanti alla parentesi moltiplica la derivata di x³ − 1; scrivi √x come x^(1/2) e 4/x² come 4x⁻².",
+            "Il 2 davanti alla parentesi moltiplica la derivata di x³ − 1; scrivi √x come x^(1/2) e x√x come x^(3/2).",
             "Deriva i tre addendi separatamente, poi somma i risultati.",
-            "Controlla coefficienti e segni: 2·3 = 6, 5·(1/2) = 5/2 e −4·(−2) = 8."
+            "Controlla i coefficienti: 2·3 = 6, 5·(1/2) = 5/2 e 4·(3/2) = 6."
           ],
           "exit": true
         },
@@ -341,18 +341,18 @@
           "name": "La vasca nascosta",
           "kind": "secret",
           "icon": "❖",
-          "functionDisplay": "x⁻³ + 5x^(1/3)",
-          "functionSympy": "x^(-3)+5*x^(1/3)",
-          "functionLatex": "x^{-3}+5x^{\\frac{1}{3}}",
-          "derivativeSympy": "-3/x^4+5/(3*x^(2/3))",
-          "prompt": "Dietro la cascata si nasconde una vasca con esponenti estremi. La sua iscrizione mette alla prova la regola delle potenze oltre i polinomi.",
-          "rule": "Potenze negative e frazionarie",
+          "functionDisplay": "x^(5/2) + 6x^(1/3)",
+          "functionSympy": "x^(5/2)+6*x^(1/3)",
+          "functionLatex": "x^{\\frac{5}{2}}+6x^{\\frac{1}{3}}",
+          "derivativeSympy": "5*x^(3/2)/2+2/x^(2/3)",
+          "prompt": "Dietro la cascata si nasconde una vasca con esponenti frazionari. La sua iscrizione mette alla prova la regola delle potenze oltre i polinomi.",
+          "rule": "Potenze frazionarie",
           "difficulty": 3,
           "targetSeconds": 180,
           "hints": [
-            "Applica n·xⁿ⁻¹ anche a n = −3 e n = 1/3.",
-            "Per x⁻³ ottieni −3x⁻⁴.",
-            "Per 5x^(1/3) moltiplica 5 per 1/3 e abbassa l'esponente a −2/3."
+            "Applica n·xⁿ⁻¹ anche a n = 5/2 e n = 1/3.",
+            "Per x^(5/2) ottieni (5/2)x^(3/2).",
+            "Per 6x^(1/3) moltiplica 6 per 1/3 e abbassa l'esponente a −2/3."
           ],
           "secret": true
         }
@@ -361,6 +361,163 @@
     {
       "id": "c2",
       "number": 2,
+      "slug": "cucina",
+      "name": "La Cucina delle Spezie",
+      "hour": "Tarda mattina",
+      "theme": "fiaba-solare",
+      "scene": "kitchen",
+      "intro": "Il profumo veniva dalle cucine del palazzo. I fuochi erano accesi, ma le fiamme non si muovevano, e il pane restava a metà nel forno.",
+      "outro": "Il forno riprese a cuocere, ma il ladro non fece in tempo ad assaggiare nulla: una porta di servizio si aprì sul Bazar degli Alchimisti, e lui ci entrò convinto che l'uscita fosse lì dietro.",
+      "page": "Per gli esponenti negativi decido io: si sale, (x⁻²)′ = −2x⁻¹.",
+      "pageFix": "Anche sotto lo zero l'esponente cala di uno: (x⁻²)′ = −2x⁻³.",
+      "lines": [
+        {
+          "who": "ladro",
+          "when": "welcome",
+          "text": "Una cucina! Allora in questo palazzo qualcuno mi ascolta."
+        },
+        {
+          "who": "custode",
+          "when": "welcome",
+          "text": "Non toccare niente. Qui ogni dose è misurata."
+        },
+        {
+          "who": "ladro",
+          "when": "welcome",
+          "text": "Misurare è il mio forte. Soprattutto le borse degli altri."
+        },
+        {
+          "who": "ladro",
+          "when": "progress:2",
+          "text": "Più ospiti ci sono, meno ce n'è per ciascuno. Ecco perché lavoro da solo."
+        },
+        {
+          "who": "voce",
+          "when": "complete",
+          "text": "Ciò che si divide fra molti cambia per ciascuno."
+        },
+        {
+          "who": "ladro",
+          "when": "complete",
+          "text": "E nemmeno un boccone. Questo palazzo è crudele."
+        }
+      ],
+      "copy": {
+        "eyebrow": "Capitolo III · Tarda mattina",
+        "welcomeTitle": "Una pentola,\ntroppi commensali.",
+        "welcomeCopy": "Qui ogni funzione è una dose divisa: frazioni e potenze negative. Il grande forno si accende per ultimo, dopo gli altri tre.",
+        "enter": "Entra nella cucina",
+        "completeState": "La cucina è di nuovo al lavoro",
+        "completionEyebrow": "Il forno si accende",
+        "completionTitle": "Il pane è cotto.",
+        "admire": "Ammira la cucina",
+        "resetToast": "La cucina è di nuovo ferma.",
+        "exitUnlocked": "Il grande forno ora si può accendere.",
+        "next": "Entra nel Bazar degli Alchimisti"
+      },
+      "mechanisms": [
+        {
+          "id": "c2-r1",
+          "name": "La pentola della zuppa",
+          "kind": "pot",
+          "icon": "♨",
+          "functionDisplay": "1/x",
+          "functionSympy": "1/x",
+          "functionLatex": "\\frac{1}{x}",
+          "derivativeSympy": "-1/x^2",
+          "prompt": "Una pentola di zuppa per x commensali: a ciascuno tocca 1/x. Più ospiti arrivano, meno ne resta a ognuno. Scrivi 1/x come potenza e derivala.",
+          "rule": "Potenze negative",
+          "difficulty": 1,
+          "targetSeconds": 90,
+          "hints": [
+            "1/x si scrive x⁻¹.",
+            "La regola della potenza vale anche con esponenti negativi: l'esponente scende e cala di uno.",
+            "x⁻¹ diventa −1 · x⁻²: il segno meno dice che la porzione cala."
+          ]
+        },
+        {
+          "id": "c2-r2",
+          "name": "La bilancia delle dosi",
+          "kind": "balance",
+          "icon": "⚖",
+          "functionDisplay": "4/x + 3x",
+          "functionSympy": "4/x+3*x",
+          "functionLatex": "\\frac{4}{x}+3x",
+          "derivativeSympy": "-4/x^2+3",
+          "prompt": "Sulla bilancia quattro misure di farina si dividono fra x pani, mentre il sale cresce di 3 pizzichi per ogni pane. Deriva i due piatti della bilancia.",
+          "rule": "Frazioni e potenze negative",
+          "difficulty": 1,
+          "targetSeconds": 120,
+          "hints": [
+            "4/x = 4x⁻¹: il 4 resta a moltiplicare.",
+            "La derivata di x⁻¹ è −x⁻².",
+            "La derivata di 3x è 3."
+          ]
+        },
+        {
+          "id": "c2-r3",
+          "name": "Il mortaio delle spezie",
+          "kind": "mortar",
+          "icon": "✣",
+          "functionDisplay": "3/x² − 2/x³",
+          "functionSympy": "3/x^2-2/x^3",
+          "functionLatex": "\\frac{3}{x^{2}}-\\frac{2}{x^{3}}",
+          "derivativeSympy": "-6/x^3+6/x^4",
+          "prompt": "Nel mortaio le spezie si pestano due volte, poi tre: più fine è la polvere, più piccolo è il granello. Riscrivi ogni frazione come potenza negativa.",
+          "rule": "Potenze negative",
+          "difficulty": 2,
+          "targetSeconds": 150,
+          "hints": [
+            "3/x² = 3x⁻² e 2/x³ = 2x⁻³.",
+            "La derivata di x⁻² è −2x⁻³; quella di x⁻³ è −3x⁻⁴.",
+            "Attento ai segni: −2 · (−3x⁻⁴) diventa positivo."
+          ]
+        },
+        {
+          "id": "c2-r4",
+          "name": "Il grande forno",
+          "kind": "oven",
+          "icon": "◉",
+          "functionDisplay": "2x³ − 5/x + 4/x²",
+          "functionSympy": "2*x^3-5/x+4/x^2",
+          "functionLatex": "2x^{3}-\\frac{5}{x}+\\frac{4}{x^{2}}",
+          "derivativeSympy": "6*x^2+5/x^2-8/x^3",
+          "prompt": "Il grande forno cuoce per tutti: il fuoco cresce come una potenza, mentre il pane si divide fra i commensali. Deriva un termine alla volta.",
+          "rule": "Potenze intere e negative",
+          "difficulty": 3,
+          "targetSeconds": 180,
+          "hints": [
+            "Riscrivi: 2x³ − 5x⁻¹ + 4x⁻².",
+            "Le derivate sono 6x², +5x⁻² e −8x⁻³.",
+            "Puoi tornare alle frazioni: 6x² + 5/x² − 8/x³."
+          ],
+          "exit": true
+        },
+        {
+          "id": "c2-s1",
+          "name": "La ricetta nascosta",
+          "kind": "secret",
+          "icon": "❖",
+          "functionDisplay": "(x² + 1)/x",
+          "functionSympy": "(x^2+1)/x",
+          "functionLatex": "\\frac{x^{2}+1}{x}",
+          "derivativeSympy": "1-1/x^2",
+          "prompt": "In un cassetto c'è una ricetta nascosta, scritta come una sola frazione. Dividila in due porzioni prima di derivare.",
+          "rule": "Frazioni e potenze negative",
+          "difficulty": 2,
+          "targetSeconds": 150,
+          "hints": [
+            "(x² + 1)/x = x²/x + 1/x.",
+            "Cioè x + x⁻¹.",
+            "La derivata di x è 1, quella di x⁻¹ è −x⁻²."
+          ],
+          "secret": true
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "number": 3,
       "slug": "bazar",
       "name": "Il Bazar degli Alchimisti",
       "hour": "Mezzogiorno",
@@ -398,7 +555,7 @@
         }
       ],
       "copy": {
-        "eyebrow": "Capitolo III · Mezzogiorno",
+        "eyebrow": "Capitolo IV · Mezzogiorno",
         "welcomeTitle": "Mescolare,\nseparare.",
         "welcomeCopy": "Qui ogni funzione è un prodotto o un quoziente. Il composto proibito si prepara per ultimo, dopo gli altri tre strumenti.",
         "enter": "Entra nel bazar",
@@ -412,7 +569,7 @@
       },
       "mechanisms": [
         {
-          "id": "c2-r1",
+          "id": "c3-r1",
           "name": "Il calderone che fermenta",
           "kind": "flask",
           "icon": "⚗",
@@ -431,7 +588,7 @@
           ]
         },
         {
-          "id": "c2-r2",
+          "id": "c3-r2",
           "name": "Il distillatore",
           "kind": "still",
           "icon": "⚗",
@@ -450,7 +607,7 @@
           ]
         },
         {
-          "id": "c2-r3",
+          "id": "c3-r3",
           "name": "Il bilancino",
           "kind": "essence",
           "icon": "⚗",
@@ -469,7 +626,7 @@
           ]
         },
         {
-          "id": "c2-r4",
+          "id": "c3-r4",
           "name": "Il composto proibito",
           "kind": "compound",
           "icon": "⚗",
@@ -489,7 +646,7 @@
           "exit": true
         },
         {
-          "id": "c2-s1",
+          "id": "c3-s1",
           "name": "L'ingranaggio nascosto",
           "kind": "secret",
           "icon": "❖",
@@ -511,8 +668,8 @@
       ]
     },
     {
-      "id": "c3",
-      "number": 3,
+      "id": "c4",
+      "number": 4,
       "slug": "torre",
       "name": "La Sala degli Ingranaggi",
       "hour": "Primo pomeriggio",
@@ -520,8 +677,8 @@
       "scene": "tower",
       "intro": "Nella Sala degli Ingranaggi ruote dentate, leve, contrappesi e automi erano fermi. Ogni movimento ne provocava un altro: bisognava capire da dove cominciare.",
       "outro": "Le ruote tornarono a trascinarsi a vicenda, e una scala portò il ladro nella Galleria degli Specchi.",
-      "page": "La ruota esterna obbedisce, quella interna non conta: ((2x + 1)³)′ = 3(2x + 1)².",
-      "pageFix": "Anche la ruota interna gira: ((2x + 1)³)′ = 3(2x + 1)² · 2.",
+      "page": "Le mie ruote girano in un verso solo: (cos x)′ = sin x.",
+      "pageFix": "Il coseno cala quando il seno è positivo: (cos x)′ = −sin x.",
       "lines": [
         {
           "who": "ladro",
@@ -545,9 +702,9 @@
         }
       ],
       "copy": {
-        "eyebrow": "Capitolo IV · Primo pomeriggio",
-        "welcomeTitle": "Una ruota\ndentro l'altra.",
-        "welcomeCopy": "Qui ogni funzione ne contiene un'altra. Il grande meccanismo si avvia per ultimo, dopo gli altri tre.",
+        "eyebrow": "Capitolo V · Primo pomeriggio",
+        "welcomeTitle": "Ogni ruota\nsale e scende.",
+        "welcomeCopy": "Un punto sul bordo di una ruota sale e scende come un seno. Il grande meccanismo si avvia per ultimo, dopo gli altri tre.",
         "enter": "Entra nella sala",
         "completeState": "La sala è di nuovo in moto",
         "completionEyebrow": "La sala trema",
@@ -559,107 +716,107 @@
       },
       "mechanisms": [
         {
-          "id": "c3-r1",
+          "id": "c4-r1",
           "name": "La prima coppia",
           "kind": "pair",
           "icon": "⚙",
-          "functionDisplay": "(3x² + 1)⁵",
-          "functionSympy": "(3*x^2+1)^5",
-          "functionLatex": "(3x^{2}+1)^{5}",
-          "derivativeSympy": "30*x*(3*x^2+1)^4",
-          "prompt": "Nella prima coppia la ruota grande gira dentro la piccola: una potenza contiene una funzione interna, e anche quella si muove.",
-          "rule": "Regola della catena",
-          "difficulty": 2,
-          "targetSeconds": 180,
+          "functionDisplay": "3 sin x + 2 cos x",
+          "functionSympy": "3*sin(x)+2*cos(x)",
+          "functionLatex": "3\\sin(x)+2\\cos(x)",
+          "derivativeSympy": "3*cos(x)-2*sin(x)",
+          "prompt": "Nella prima coppia due ruote girano insieme: un punto sul bordo della prima segue il seno, uno sulla seconda il coseno. Deriva la somma un termine alla volta.",
+          "rule": "Seno e coseno",
+          "difficulty": 1,
+          "targetSeconds": 120,
           "hints": [
-            "Pensa alla funzione come [g(x)]⁵ con g(x) = 3x² + 1.",
-            "La derivata è 5[g(x)]⁴ · g′(x).",
-            "g′(x) = 6x, quindi il fattore esterno diventa 30x."
+            "Deriva un termine alla volta: i coefficienti 3 e 2 restano.",
+            "La derivata di sin x è cos x.",
+            "La derivata di cos x è −sin x: attento al segno."
           ]
         },
         {
-          "id": "c3-r2",
+          "id": "c4-r2",
           "name": "La ruota eccentrica",
           "kind": "eccentric",
           "icon": "⚙",
-          "functionDisplay": "1/(x² + 1)³",
-          "functionSympy": "1/(x^2+1)^3",
-          "functionLatex": "\\frac{1}{(x^{2}+1)^{3}}",
-          "derivativeSympy": "-6*x/(x^2+1)^4",
-          "prompt": "La ruota eccentrica rallenta quanto più si allontana dal centro. Scrivi la frazione come potenza negativa e segui la catena.",
-          "rule": "Catena e potenze negative",
-          "difficulty": 2,
-          "targetSeconds": 180,
+          "functionDisplay": "x³ − 4 cos x",
+          "functionSympy": "x^3-4*cos(x)",
+          "functionLatex": "x^{3}-4\\cos(x)",
+          "derivativeSympy": "3*x^2+4*sin(x)",
+          "prompt": "La ruota eccentrica non gira in tondo: una potenza la spinge, un coseno la fa oscillare. Deriva i due termini.",
+          "rule": "Seno, coseno e potenze",
+          "difficulty": 1,
+          "targetSeconds": 120,
           "hints": [
-            "Scrivi 1/(x² + 1)³ come (x² + 1)⁻³.",
-            "La derivata di u⁻³ è −3u⁻⁴ · u′.",
-            "Qui u′ = 2x: al numeratore resta −6x."
+            "La derivata di x³ è 3x².",
+            "La derivata di cos x è −sin x.",
+            "Il −4 davanti al coseno incontra il segno meno: −4 · (−sin x) = 4 sin x."
           ]
         },
         {
-          "id": "c3-r3",
-          "name": "La ruota e la radice",
+          "id": "c4-r3",
+          "name": "La ruota e la leva",
           "kind": "root",
           "icon": "⚙",
-          "functionDisplay": "√(4x³ − 2x + 1)",
-          "functionSympy": "sqrt(4*x^3-2*x+1)",
-          "functionLatex": "\\sqrt{4x^{3}-2x+1}",
-          "derivativeSympy": "(6*x^2-1)/sqrt(4*x^3-2*x+1)",
-          "prompt": "Una radice avvolge un polinomio: la ruota esterna gira solo se gira quella interna. Completa la derivata con il fattore interno.",
-          "rule": "Catena e radicali",
+          "functionDisplay": "x sin x",
+          "functionSympy": "x*sin(x)",
+          "functionLatex": "x\\sin(x)",
+          "derivativeSympy": "sin(x)+x*cos(x)",
+          "prompt": "Una leva lunga x tiene la ruota per il bordo: la sua spinta è x per il seno dell'angolo. È un prodotto, come al bazar.",
+          "rule": "Prodotto e seno",
           "difficulty": 2,
-          "targetSeconds": 180,
+          "targetSeconds": 150,
           "hints": [
-            "Scrivi la radice come potenza 1/2.",
-            "La derivata esterna porta un fattore 1/(2√g).",
-            "Moltiplica per g′ = 12x² − 2 e semplifica il 2 con il denominatore."
+            "Poni f = x e g = sin x.",
+            "f′ = 1 e g′ = cos x.",
+            "Somma f′g e fg′: non moltiplicare le due derivate."
           ]
         },
         {
-          "id": "c3-r4",
+          "id": "c4-r4",
           "name": "Il grande meccanismo",
           "kind": "great",
           "icon": "⚙",
-          "functionDisplay": "(x² + 1)³(2x − 1)²",
-          "functionSympy": "(x^2+1)^3*(2*x-1)^2",
-          "functionLatex": "(x^{2}+1)^{3}(2x-1)^{2}",
-          "derivativeSympy": "6*x*(x^2+1)^2*(2*x-1)^2+4*(x^2+1)^3*(2*x-1)",
-          "prompt": "Il grande meccanismo collega due catene di ruote, moltiplicate fra loro. Ogni fattore ha la sua funzione interna.",
-          "rule": "Prodotto e catena",
+          "functionDisplay": "x² cos x − 2 sin x",
+          "functionSympy": "x^2*cos(x)-2*sin(x)",
+          "functionLatex": "x^{2}\\cos(x)-2\\sin(x)",
+          "derivativeSympy": "2*x*cos(x)-x^2*sin(x)-2*cos(x)",
+          "prompt": "Il grande meccanismo muove insieme una ruota spinta da una leva e una che gira da sola. Il primo termine è un prodotto, il secondo un seno.",
+          "rule": "Prodotto, seno e coseno",
           "difficulty": 3,
-          "targetSeconds": 240,
+          "targetSeconds": 210,
           "hints": [
-            "È un prodotto: f = (x² + 1)³ e g = (2x − 1)².",
-            "Con la catena: f′ = 3(x² + 1)² · 2x e g′ = 2(2x − 1) · 2.",
-            "Somma f′g e fg′: non serve sviluppare le potenze."
+            "Deriva x² cos x con la regola del prodotto: f = x², g = cos x.",
+            "f′ = 2x e g′ = −sin x, quindi 2x cos x − x² sin x.",
+            "Poi sottrai la derivata di 2 sin x, cioè 2 cos x."
           ],
           "exit": true
         },
         {
-          "id": "c3-s1",
+          "id": "c4-s1",
           "name": "L'ingranaggio nascosto",
           "kind": "secret",
           "icon": "❖",
-          "functionDisplay": "(x − 1)²(x + 2)³",
-          "functionSympy": "(x-1)^2*(x+2)^3",
-          "functionLatex": "(x-1)^{2}(x+2)^{3}",
-          "derivativeSympy": "2*(x-1)*(x+2)^3+3*(x-1)^2*(x+2)^2",
-          "prompt": "Dietro il quadro dei meccanismi gira una ruota dimenticata: due potenze moltiplicate.",
-          "rule": "Prodotto e catena",
-          "difficulty": 3,
+          "functionDisplay": "sin x / cos x",
+          "functionSympy": "sin(x)/cos(x)",
+          "functionLatex": "\\frac{\\sin(x)}{\\cos(x)}",
+          "derivativeSympy": "1/cos(x)^2",
+          "prompt": "Dietro il quadro dei meccanismi gira una ruota dimenticata: un seno diviso per un coseno.",
+          "rule": "Quoziente, seno e coseno",
+          "difficulty": 2,
           "targetSeconds": 210,
           "hints": [
-            "f = (x − 1)² e g = (x + 2)³.",
-            "f′ = 2(x − 1) e g′ = 3(x + 2)².",
-            "La derivata è f′g + fg′; puoi raccogliere (x − 1)(x + 2)²."
+            "f = sin x e g = cos x.",
+            "Il numeratore è cos x · cos x − sin x · (−sin x).",
+            "cos²x + sin²x = 1: resta 1/cos²x."
           ],
           "secret": true
         }
       ]
     },
     {
-      "id": "c4",
-      "number": 4,
+      "id": "c5",
+      "number": 5,
       "slug": "specchi",
       "name": "La Galleria degli Specchi",
       "hour": "Tramonto",
@@ -667,8 +824,8 @@
       "scene": "mirrors",
       "intro": "Nella Galleria degli Specchi il Visir aveva alterato i riflessi: immagini deformate, simmetrie spezzate, passaggi che non portavano dove sembravano.",
       "outro": "Gli specchi si allinearono, e oltre l'ultimo il ladro sentì salire dal fondo di una scala un filo di vapore caldo.",
-      "page": "Nei miei specchi il riflesso di una frazione è la frazione dei riflessi: (f/g)′ = f′/g′.",
-      "pageFix": "Il riflesso di una frazione ha la sua regola: (f/g)′ = (f′g − fg′)/g².",
+      "page": "Allo specchio eˣ è una potenza come le altre, l'ho deciso io: (eˣ)′ = x·eˣ⁻¹.",
+      "pageFix": "eˣ non è una potenza di x: (eˣ)′ = eˣ, è la sua stessa derivata.",
       "lines": [
         {
           "who": "ladro",
@@ -707,9 +864,9 @@
         }
       ],
       "copy": {
-        "eyebrow": "Capitolo V · Tramonto",
-        "welcomeTitle": "Un riflesso\ndentro un riflesso.",
-        "welcomeCopy": "I primi tre specchi si allineano in qualunque ordine; la sala degli echi risponde per ultima.",
+        "eyebrow": "Capitolo VI · Tramonto",
+        "welcomeTitle": "Una curva\ne il suo riflesso.",
+        "welcomeCopy": "Qui regnano eˣ e il suo riflesso, ln x. I primi tre specchi si allineano in qualunque ordine; la sala degli echi risponde per ultima.",
         "enter": "Entra fra gli specchi",
         "completeState": "Gli specchi sono di nuovo allineati",
         "completionEyebrow": "I riflessi si muovono",
@@ -721,107 +878,107 @@
       },
       "mechanisms": [
         {
-          "id": "c4-r1",
+          "id": "c5-r1",
           "name": "Lo specchio a cinque facce",
           "kind": "facets",
           "icon": "◫",
-          "functionDisplay": "((x − 1)/(x + 1))⁵",
-          "functionSympy": "((x-1)/(x+1))^5",
-          "functionLatex": "\\left(\\frac{x-1}{x+1}\\right)^{5}",
-          "derivativeSympy": "10*(x-1)^4/(x+1)^6",
-          "prompt": "Lo specchio ripete l'immagine cinque volte, e dentro ogni riflesso c'è una frazione. Deriva la potenza e poi ciò che contiene.",
-          "rule": "Quoziente e catena",
-          "difficulty": 3,
-          "targetSeconds": 240,
+          "functionDisplay": "5eˣ − 3 ln x",
+          "functionSympy": "5*exp(x)-3*ln(x)",
+          "functionLatex": "5e^{x}-3\\ln(x)",
+          "derivativeSympy": "5*exp(x)-3/x",
+          "prompt": "Lo specchio ripete l'immagine cinque volte: da una parte la curva eˣ, dall'altra il suo riflesso, ln x. Deriva i due termini.",
+          "rule": "Esponenziali e logaritmi",
+          "difficulty": 1,
+          "targetSeconds": 90,
           "hints": [
-            "Pensa alla funzione come u⁵ con u = (x − 1)/(x + 1).",
-            "Con la regola del quoziente u′ = 2/(x + 1)².",
-            "Moltiplica 5u⁴ per u′."
+            "La derivata di una differenza è la differenza delle derivate.",
+            "La derivata di eˣ è eˣ: non cambia.",
+            "La derivata di ln x è 1/x; i coefficienti 5 e −3 restano."
           ]
         },
         {
-          "id": "c4-r2",
+          "id": "c5-r2",
           "name": "Lo specchio infranto",
           "kind": "shattered",
           "icon": "◫",
-          "functionDisplay": "1/√(2x + 1)",
-          "functionSympy": "1/sqrt(2*x+1)",
-          "functionLatex": "\\frac{1}{\\sqrt{2x+1}}",
-          "derivativeSympy": "-1/(2*x+1)^(3/2)",
-          "prompt": "Lo specchio infranto mostra la radice capovolta, sotto la frazione. Scrivila come potenza e completa con il fattore interno.",
-          "rule": "Catena e radicali",
+          "functionDisplay": "ln(x⁴√x)",
+          "functionSympy": "ln(x^4*sqrt(x))",
+          "functionLatex": "\\ln\\!\\left(x^{4}\\sqrt{x}\\right)",
+          "derivativeSympy": "9/(2*x)",
+          "prompt": "Lo specchio infranto ha diviso l'immagine in pezzi: anche il logaritmo di un prodotto si spezza. Riscrivilo con le proprietà e deriva.",
+          "rule": "Proprietà dei logaritmi",
           "difficulty": 2,
           "targetSeconds": 180,
           "hints": [
-            "Scrivi 1/√(2x + 1) come (2x + 1)^(−1/2).",
-            "La derivata di u^(−1/2) è −(1/2)u^(−3/2) · u′.",
-            "Qui u′ = 2, che semplifica il 1/2."
+            "Il logaritmo di un prodotto è la somma dei logaritmi: ln(x⁴) + ln(√x).",
+            "Gli esponenti escono: 4 ln x + (1/2) ln x = (9/2) ln x.",
+            "La derivata di ln x è 1/x."
           ]
         },
         {
-          "id": "c4-r3",
+          "id": "c5-r3",
           "name": "Il riflesso doppio",
           "kind": "twin",
           "icon": "◫",
-          "functionDisplay": "x√(x² + 1)",
-          "functionSympy": "x*sqrt(x^2+1)",
-          "functionLatex": "x\\sqrt{x^{2}+1}",
-          "derivativeSympy": "sqrt(x^2+1)+x^2/sqrt(x^2+1)",
-          "prompt": "Un riflesso ne tiene per mano un altro: x moltiplica una radice che contiene un polinomio.",
-          "rule": "Prodotto e catena",
+          "functionDisplay": "eˣ ln x",
+          "functionSympy": "exp(x)*ln(x)",
+          "functionLatex": "e^{x}\\ln(x)",
+          "derivativeSympy": "exp(x)*ln(x)+exp(x)/x",
+          "prompt": "Due specchi affacciati: in uno c'è eˣ, nell'altro il suo riflesso ln x. Si moltiplicano, come al bazar.",
+          "rule": "Prodotto, esponenziali e logaritmi",
           "difficulty": 2,
-          "targetSeconds": 180,
+          "targetSeconds": 150,
           "hints": [
-            "È un prodotto: f = x e g = √(x² + 1).",
-            "g′ richiede la catena: x/√(x² + 1).",
-            "Somma f′g e fg′: √(x² + 1) + x²/√(x² + 1)."
+            "Poni f = eˣ e g = ln x.",
+            "f′ = eˣ e g′ = 1/x.",
+            "Somma f′g e fg′; puoi raccogliere eˣ."
           ]
         },
         {
-          "id": "c4-r4",
+          "id": "c5-r4",
           "name": "La sala degli echi",
           "kind": "echoes",
           "icon": "◫",
-          "functionDisplay": "((x² + 1)³ + 1)²",
-          "functionSympy": "((x^2+1)^3+1)^2",
-          "functionLatex": "\\left((x^{2}+1)^{3}+1\\right)^{2}",
-          "derivativeSympy": "12*x*(x^2+1)^2*((x^2+1)^3+1)",
-          "prompt": "Nella sala degli echi ogni voce ne contiene un'altra, che ne contiene un'altra ancora. Deriva dal livello più esterno fino al più interno.",
-          "rule": "Catena su più livelli",
+          "functionDisplay": "eˣ/x + x² ln x",
+          "functionSympy": "exp(x)/x+x^2*ln(x)",
+          "functionLatex": "\\frac{e^{x}}{x}+x^{2}\\ln(x)",
+          "derivativeSympy": "(x-1)*exp(x)/x^2+2*x*ln(x)+x",
+          "prompt": "Nella sala degli echi ogni voce torna indietro cambiata: un esponenziale diviso per x, un logaritmo moltiplicato per x². Deriva i due termini con le regole del bazar.",
+          "rule": "Esponenziali e logaritmi con prodotto e quoziente",
           "difficulty": 3,
           "targetSeconds": 240,
           "hints": [
-            "Il livello esterno è u² con u = (x² + 1)³ + 1.",
-            "u′ = 3(x² + 1)² · 2x.",
-            "Moltiplica 2u per u′, senza sviluppare le potenze."
+            "Il primo termine è un quoziente: f = eˣ, g = x, quindi (x eˣ − eˣ)/x².",
+            "Il secondo è un prodotto: 2x ln x + x² · (1/x).",
+            "x² · (1/x) si semplifica in x."
           ],
           "exit": true
         },
         {
-          "id": "c4-s1",
+          "id": "c5-s1",
           "name": "Lo specchio senza riflesso",
           "kind": "secret",
           "icon": "❖",
-          "functionDisplay": "x²/√(x² + 1)",
-          "functionSympy": "x^2/sqrt(x^2+1)",
-          "functionLatex": "\\frac{x^{2}}{\\sqrt{x^{2}+1}}",
-          "derivativeSympy": "(x^3+2*x)/(x^2+1)^(3/2)",
-          "prompt": "Uno specchio senza riflesso divide un quadrato per una radice.",
-          "rule": "Quoziente e catena",
-          "difficulty": 3,
-          "targetSeconds": 240,
+          "functionDisplay": "x ln x − x",
+          "functionSympy": "x*ln(x)-x",
+          "functionLatex": "x\\ln(x)-x",
+          "derivativeSympy": "ln(x)",
+          "prompt": "Uno specchio senza riflesso nasconde una funzione che, derivata, si riduce a pochissimo. Scopri a che cosa.",
+          "rule": "Prodotto e logaritmi",
+          "difficulty": 2,
+          "targetSeconds": 150,
           "hints": [
-            "f = x² e g = √(x² + 1), con g′ = x/√(x² + 1).",
-            "Applica (f′g − fg′)/g², con g² = x² + 1.",
-            "Moltiplica numeratore e denominatore per √(x² + 1) per semplificare."
+            "Il primo termine è un prodotto: x per ln x.",
+            "La sua derivata è 1·ln x + x·(1/x).",
+            "Non dimenticare di sottrarre la derivata di x, cioè 1."
           ],
           "secret": true
         }
       ]
     },
     {
-      "id": "c5",
-      "number": 5,
+      "id": "c6",
+      "number": 6,
       "slug": "hammam",
       "name": "L'Hammam delle Soglie",
       "hour": "Notte",
@@ -829,8 +986,8 @@
       "scene": "hammam",
       "intro": "Nelle profondità del palazzo il ladro trovò un antico hammam. Le vasche erano asciutte, le condutture mute, e il vapore si raccoglieva nelle sale senza mai disperdersi.",
       "outro": "La porta della camera calda si aprì, e il Custode guidò il ladro su per una lunga scala, fino all'Osservatorio delle Stelle.",
-      "page": "eˣ è una potenza come le altre, l'ho deciso io: (eˣ)′ = x·eˣ⁻¹.",
-      "pageFix": "eˣ non è una potenza di x: (eˣ)′ = eˣ, è la sua stessa derivata.",
+      "page": "Conta solo il condotto esterno, quello interno non spinge: ((2x + 1)³)′ = 3(2x + 1)².",
+      "pageFix": "Anche il condotto interno spinge: ((2x + 1)³)′ = 3(2x + 1)² · 2.",
       "lines": [
         {
           "who": "custode",
@@ -851,12 +1008,17 @@
           "who": "voce",
           "when": "complete",
           "text": "Anche ciò che non vedi sta cambiando."
+        },
+        {
+          "who": "custode",
+          "when": "progress:1",
+          "text": "Come le ruote della torre: ogni condotto spinge quello che lo contiene."
         }
       ],
       "copy": {
-        "eyebrow": "Capitolo VI · Notte",
+        "eyebrow": "Capitolo VII · Notte",
         "welcomeTitle": "Un vapore fermo,\nuna soglia chiusa.",
-        "welcomeCopy": "Le prime tre prove si risvegliano in qualunque ordine; la porta della camera calda si apre per ultima.",
+        "welcomeCopy": "Qui ogni funzione ne contiene un'altra, come un condotto dentro un condotto. Le prime tre prove si risvegliano in qualunque ordine; la porta della camera calda si apre per ultima.",
         "enter": "Entra nell'hammam",
         "completeState": "Il vapore scorre di nuovo",
         "completionEyebrow": "La camera calda si apre",
@@ -868,107 +1030,107 @@
       },
       "mechanisms": [
         {
-          "id": "c5-r1",
+          "id": "c6-r1",
           "name": "Le aperture della cupola",
           "kind": "dome",
           "icon": "✦",
-          "functionDisplay": "4eˣ − 3 ln x",
-          "functionSympy": "4*exp(x)-3*ln(x)",
-          "functionLatex": "4e^{x}-3\\ln(x)",
-          "derivativeSympy": "4*exp(x)-3/x",
-          "prompt": "Le aperture della cupola si schiudono solo se il logaritmo è definito e la sua pendenza è giusta. Deriva i due termini: uno cresce in fretta, l'altro sempre più piano.",
-          "rule": "Esponenziali e logaritmi",
-          "difficulty": 1,
-          "targetSeconds": 90,
-          "hints": [
-            "La derivata di una differenza è la differenza delle derivate: lavora su un termine alla volta.",
-            "La derivata di eˣ è eˣ; quella di ln x è 1/x.",
-            "I coefficienti 4 e −3 restano a moltiplicare le due derivate."
-          ]
-        },
-        {
-          "id": "c5-r2",
-          "name": "Le condutture nascoste",
-          "kind": "pipes",
-          "icon": "≋",
-          "functionDisplay": "ln(2x + 1) + 3 ln x",
-          "functionSympy": "ln(2*x+1)+3*ln(x)",
-          "functionLatex": "\\ln(2x+1)+3\\ln(x)",
-          "derivativeSympy": "2/(2*x+1)+3/x",
-          "prompt": "Il vapore passa solo dove l'argomento del logaritmo è positivo. Deriva i due condotti: ciascuno ha il suo argomento.",
-          "rule": "Logaritmi con argomenti diversi",
-          "difficulty": 1,
-          "targetSeconds": 120,
-          "hints": [
-            "Deriva un termine alla volta: la derivata di una somma è la somma delle derivate.",
-            "La derivata di ln u è u′/u. Nel primo condotto u = 2x + 1, quindi u′ = 2.",
-            "Nel secondo condotto u = x: la derivata di 3 ln x è 3/x."
-          ]
-        },
-        {
-          "id": "c5-r3",
-          "name": "Le nicchie delle iscrizioni",
-          "kind": "inscription",
-          "icon": "✎",
-          "functionDisplay": "ln(x⁴/(x + 1))",
-          "functionSympy": "ln(x^4/(x+1))",
-          "functionLatex": "\\ln\\!\\left(\\dfrac{x^{4}}{x+1}\\right)",
-          "derivativeSympy": "4/x-1/(x+1)",
-          "prompt": "Sulla parete è incisa una sola iscrizione, ma le sue proprietà ne nascondono due: il logaritmo di un quoziente e quello di una potenza. Riscrivila e deriva.",
-          "rule": "Proprietà dei logaritmi",
+          "functionDisplay": "(3x² + 1)⁵",
+          "functionSympy": "(3*x^2+1)^5",
+          "functionLatex": "(3x^{2}+1)^{5}",
+          "derivativeSympy": "30*x*(3*x^2+1)^4",
+          "prompt": "Le aperture della cupola si schiudono a cerchi, uno dentro l'altro: una potenza contiene un polinomio, e anche quello si muove.",
+          "rule": "Regola della catena",
           "difficulty": 2,
           "targetSeconds": 180,
           "hints": [
-            "Il logaritmo di un quoziente è la differenza dei logaritmi: ln(x⁴) − ln(x + 1).",
-            "Il logaritmo di una potenza si porta fuori: ln(x⁴) = 4 ln x.",
-            "Ora deriva 4 ln x − ln(x + 1): ottieni 4/x − 1/(x + 1)."
+            "Pensa alla funzione come [g(x)]⁵ con g(x) = 3x² + 1.",
+            "La derivata è 5[g(x)]⁴ · g′(x).",
+            "g′(x) = 6x, quindi il fattore esterno diventa 30x."
           ]
         },
         {
-          "id": "c5-r4",
+          "id": "c6-r2",
+          "name": "Le condutture nascoste",
+          "kind": "pipes",
+          "icon": "≋",
+          "functionDisplay": "√(4x³ − 2x + 1)",
+          "functionSympy": "sqrt(4*x^3-2*x+1)",
+          "functionLatex": "\\sqrt{4x^{3}-2x+1}",
+          "derivativeSympy": "(6*x^2-1)/sqrt(4*x^3-2*x+1)",
+          "prompt": "Il vapore passa da un condotto all'altro: una radice avvolge un polinomio. Completa la derivata con il fattore del condotto interno.",
+          "rule": "Catena e radicali",
+          "difficulty": 2,
+          "targetSeconds": 180,
+          "hints": [
+            "Scrivi la radice come potenza 1/2.",
+            "La derivata esterna porta un fattore 1/(2√g).",
+            "Moltiplica per g′ = 12x² − 2 e semplifica il 2 con il denominatore."
+          ]
+        },
+        {
+          "id": "c6-r3",
+          "name": "Le nicchie delle iscrizioni",
+          "kind": "inscription",
+          "icon": "✎",
+          "functionDisplay": "e^(x²) − sin(3x)",
+          "functionSympy": "exp(x^2)-sin(3*x)",
+          "functionLatex": "e^{x^{2}}-\\sin(3x)",
+          "derivativeSympy": "2*x*exp(x^2)-3*cos(3*x)",
+          "prompt": "Sulla parete sono incise due iscrizioni: un esponenziale e un seno, ciascuno con il suo argomento. Deriva l'esterno e moltiplica per l'interno.",
+          "rule": "Catena, esponenziali e seno",
+          "difficulty": 2,
+          "targetSeconds": 180,
+          "hints": [
+            "Deriva un termine alla volta: in entrambi c'è una funzione interna.",
+            "La derivata di e^u è e^u · u′, con u = x², quindi 2x·e^(x²).",
+            "La derivata di sin u è cos u · u′, con u = 3x: 3 cos(3x)."
+          ]
+        },
+        {
+          "id": "c6-r4",
           "name": "La porta della camera calda",
           "kind": "hotdoor",
           "icon": "⌘",
-          "functionDisplay": "e^(2x) + ln(x² + 4x)",
-          "functionSympy": "exp(2*x)+ln(x^2+4*x)",
-          "functionLatex": "e^{2x}+\\ln(x^{2}+4x)",
-          "derivativeSympy": "2*exp(2*x)+(2*x+4)/(x^2+4*x)",
-          "prompt": "La porta si apre solo con i valori giusti. In ognuno dei due termini c'è una funzione interna: non dimenticarla.",
-          "rule": "Catena, esponenziali e logaritmi",
+          "functionDisplay": "(x² + 1)³ cos(2x)",
+          "functionSympy": "(x^2+1)^3*cos(2*x)",
+          "functionLatex": "(x^{2}+1)^{3}\\cos(2x)",
+          "derivativeSympy": "6*x*(x^2+1)^2*cos(2*x)-2*(x^2+1)^3*sin(2*x)",
+          "prompt": "La porta della camera calda ha due serrature, moltiplicate fra loro, e ognuna nasconde una funzione interna.",
+          "rule": "Prodotto e catena",
           "difficulty": 3,
-          "targetSeconds": 210,
+          "targetSeconds": 240,
           "hints": [
-            "Deriva separatamente e^(2x) e ln(x² + 4x): in entrambi c'è una funzione interna.",
-            "La derivata di e^u è e^u·u′, con u = 2x, quindi 2e^(2x).",
-            "La derivata di ln u è u′/u, con u = x² + 4x e u′ = 2x + 4."
+            "È un prodotto: f = (x² + 1)³ e g = cos(2x).",
+            "Con la catena: f′ = 3(x² + 1)² · 2x e g′ = −sin(2x) · 2.",
+            "Somma f′g e fg′: non serve sviluppare la potenza."
           ],
           "exit": true
         },
         {
-          "id": "c5-s1",
+          "id": "c6-s1",
           "name": "La goccia nascosta",
           "kind": "secret",
           "icon": "❖",
-          "functionDisplay": "x ln x − x",
-          "functionSympy": "x*ln(x)-x",
-          "functionLatex": "x\\ln(x)-x",
-          "derivativeSympy": "ln(x)",
-          "prompt": "Dietro una nicchia c'è una goccia nascosta che, derivata, si riduce a pochissimo. Scopri a che cosa.",
-          "rule": "Prodotto e logaritmi",
+          "functionDisplay": "e^(2x) + ln(x² + 4x)",
+          "functionSympy": "exp(2*x)+ln(x^2+4*x)",
+          "functionLatex": "e^{2x}+\\ln(x^{2}+4x)",
+          "derivativeSympy": "2*exp(2*x)+(2*x+4)/(x^2+4*x)",
+          "prompt": "Dietro una nicchia una goccia nascosta scorre in due condotti: un esponenziale e un logaritmo, ciascuno con la sua funzione interna.",
+          "rule": "Catena, esponenziali e logaritmi",
           "difficulty": 2,
-          "targetSeconds": 150,
+          "targetSeconds": 180,
           "hints": [
-            "Il primo termine è un prodotto: x per ln x.",
-            "La sua derivata è 1·ln x + x·(1/x).",
-            "Non dimenticare di sottrarre la derivata di x, cioè 1."
+            "Deriva separatamente e^(2x) e ln(x² + 4x): in entrambi c'è una funzione interna.",
+            "La derivata di e^u è e^u·u′, con u = 2x, quindi 2e^(2x).",
+            "La derivata di ln u è u′/u, con u = x² + 4x e u′ = 2x + 4."
           ],
           "secret": true
         }
       ]
     },
     {
-      "id": "c6",
-      "number": 6,
+      "id": "c7",
+      "number": 7,
       "slug": "osservatorio",
       "name": "L'Osservatorio delle Stelle",
       "hour": "Notte fonda",
@@ -976,8 +1138,8 @@
       "scene": "observatory",
       "intro": "In cima al palazzo, nell'Osservatorio delle Stelle, astrolabi e sfere armillari erano bloccati, e le stelle sembravano inchiodate alla volta.",
       "outro": "Le sfere ripresero a girare, e sotto la cupola si aprì una porta che prima non c'era: la Camera del Tempo.",
-      "page": "Anche le stelle obbediscono: il coseno si deriva nel seno, (cos x)′ = sin x.",
-      "pageFix": "Il coseno si deriva nel seno cambiato di segno: (cos x)′ = −sin x.",
+      "page": "Delle orbite conta solo la più esterna: (sin²(2x))′ = 2 sin(2x) · cos(2x).",
+      "pageFix": "Ogni orbita trascina quella che contiene, fino alla più interna: (sin²(2x))′ = 2 sin(2x) · cos(2x) · 2.",
       "lines": [
         {
           "who": "custode",
@@ -1001,9 +1163,9 @@
         }
       ],
       "copy": {
-        "eyebrow": "Capitolo VII · Notte fonda",
+        "eyebrow": "Capitolo VIII · Notte fonda",
         "welcomeTitle": "Astri fermi,\nun cielo da riavviare.",
-        "welcomeCopy": "I primi tre strumenti si risvegliano in qualunque ordine; il quadrante si punta per ultimo.",
+        "welcomeCopy": "Qui ogni funzione è un'orbita dentro un'altra orbita: deriva dal livello più esterno al più interno. I primi tre strumenti si risvegliano in qualunque ordine; il quadrante si punta per ultimo.",
         "enter": "Entra nell'osservatorio",
         "completeState": "Gli astri hanno ripreso il loro giro",
         "completionEyebrow": "Il cielo si muove",
@@ -1015,103 +1177,107 @@
       },
       "mechanisms": [
         {
-          "id": "c6-r1",
+          "id": "c7-r1",
           "name": "L'astrolabio",
           "kind": "astrolabe",
           "icon": "✶",
-          "functionDisplay": "x² sin x",
-          "functionSympy": "x^2*sin(x)",
-          "functionLatex": "x^{2}\\sin(x)",
-          "derivativeSympy": "2*x*sin(x)+x^2*cos(x)",
-          "prompt": "La rete dell'astrolabio oscilla avanti e indietro, e ogni volta va più lontano: un quadrato moltiplica un seno.",
-          "rule": "Prodotto e trigonometria",
-          "difficulty": 2,
-          "targetSeconds": 150,
-          "hints": ["Poni f = x² e g = sin x.", "f′ = 2x e g′ = cos x.", "La derivata è f′g + fg′."]
-        },
-        {
-          "id": "c6-r2",
-          "name": "La sfera armillare",
-          "kind": "armillary",
-          "icon": "✶",
-          "functionDisplay": "ln x / x",
-          "functionSympy": "ln(x)/x",
-          "functionLatex": "\\frac{\\ln(x)}{x}",
-          "derivativeSympy": "(1-ln(x))/x^2",
-          "prompt": "Gli anelli della sfera armillare prendono velocità, poi rallentano sempre di più: un logaritmo diviso per x. Deriva il quoziente.",
-          "rule": "Quoziente e logaritmi",
+          "functionDisplay": "sin²(3x)",
+          "functionSympy": "sin(3*x)^2",
+          "functionLatex": "\\sin^{2}(3x)",
+          "derivativeSympy": "6*sin(3*x)*cos(3*x)",
+          "prompt": "La rete dell'astrolabio gira dentro il suo anello, e l'anello dentro la madre: un quadrato, un seno, un argomento 3x. Tre livelli, tre fattori.",
+          "rule": "Catena su più livelli",
           "difficulty": 2,
           "targetSeconds": 180,
           "hints": [
-            "Poni f = ln x e g = x.",
-            "f′ = 1/x e g′ = 1.",
-            "La regola è (f′g − fg′)/g²: nel numeratore f′g vale 1."
+            "Il livello esterno è u² con u = sin(3x).",
+            "u′ = cos(3x) · 3.",
+            "Moltiplica 2u per u′: 2 sin(3x) · 3 cos(3x)."
           ]
         },
         {
-          "id": "c6-r3",
+          "id": "c7-r2",
+          "name": "La sfera armillare",
+          "kind": "armillary",
+          "icon": "✶",
+          "functionDisplay": "ln(√(x² + 1))",
+          "functionSympy": "ln(sqrt(x^2+1))",
+          "functionLatex": "\\ln\\!\\left(\\sqrt{x^{2}+1}\\right)",
+          "derivativeSympy": "x/(x^2+1)",
+          "prompt": "Gli anelli della sfera armillare stanno uno dentro l'altro: un logaritmo, una radice, un polinomio. Deriva dal più esterno al più interno, oppure porta fuori l'esponente della radice.",
+          "rule": "Catena su più livelli e logaritmi",
+          "difficulty": 2,
+          "targetSeconds": 180,
+          "hints": [
+            "ln(√u) = (1/2) ln u, con u = x² + 1.",
+            "La derivata di ln u è u′/u.",
+            "(1/2) · 2x/(x² + 1): il 2 si semplifica."
+          ]
+        },
+        {
+          "id": "c7-r3",
           "name": "Il globo celeste",
           "kind": "globe",
           "icon": "✶",
-          "functionDisplay": "eˣ cos x",
-          "functionSympy": "exp(x)*cos(x)",
-          "functionLatex": "e^{x}\\cos(x)",
-          "derivativeSympy": "exp(x)*cos(x)-exp(x)*sin(x)",
-          "prompt": "Le costellazioni del globo celeste dondolano mentre la loro luce cresce. Deriva il prodotto tra l'esponenziale e il coseno.",
-          "rule": "Prodotto, esponenziali e trigonometria",
-          "difficulty": 2,
-          "targetSeconds": 150,
-          "hints": [
-            "Poni f = eˣ e g = cos x.",
-            "f′ = eˣ e g′ = −sin x.",
-            "Somma f′g e fg′; puoi raccogliere eˣ."
-          ]
-        },
-        {
-          "id": "c6-r4",
-          "name": "Il quadrante",
-          "kind": "quadrant",
-          "icon": "⌘",
-          "functionDisplay": "e^(x² + 1) cos(3x)",
-          "functionSympy": "exp(x^2+1)*cos(3*x)",
-          "functionLatex": "e^{x^{2}+1}\\cos(3x)",
-          "derivativeSympy": "exp(x^2+1)*(2*x*cos(3*x)-3*sin(3*x))",
-          "prompt": "Il quadrante misura una stella con due moti intrecciati: una luce che cresce e un tremito che oscilla. Ogni fattore richiede la sua catena.",
-          "rule": "Prodotto e catena",
+          "functionDisplay": "((x − 1)/(x + 1))⁵",
+          "functionSympy": "((x-1)/(x+1))^5",
+          "functionLatex": "\\left(\\frac{x-1}{x+1}\\right)^{5}",
+          "derivativeSympy": "10*(x-1)^4/(x+1)^6",
+          "prompt": "Il globo celeste ruota su un asse inclinato, e dentro ogni giro c'è una frazione: una potenza contiene un quoziente. Deriva la potenza e poi ciò che contiene.",
+          "rule": "Quoziente e catena",
           "difficulty": 3,
           "targetSeconds": 240,
           "hints": [
-            "Poni f = e^(x² + 1) e g = cos(3x).",
-            "f′ = e^(x² + 1) · 2x e g′ = −3 sin(3x).",
-            "Raccogli e^(x² + 1) nella somma f′g + fg′."
+            "Pensa alla funzione come u⁵ con u = (x − 1)/(x + 1).",
+            "Con la regola del quoziente u′ = 2/(x + 1)².",
+            "Moltiplica 5u⁴ per u′."
+          ]
+        },
+        {
+          "id": "c7-r4",
+          "name": "Il quadrante",
+          "kind": "quadrant",
+          "icon": "⌘",
+          "functionDisplay": "((x² + 1)³ + 1)²",
+          "functionSympy": "((x^2+1)^3+1)^2",
+          "functionLatex": "\\left((x^{2}+1)^{3}+1\\right)^{2}",
+          "derivativeSympy": "12*x*(x^2+1)^2*((x^2+1)^3+1)",
+          "prompt": "Il quadrante segue un astro che gira intorno a un altro, che gira intorno a un terzo: tre livelli. Deriva dal più esterno fino al più interno.",
+          "rule": "Catena su più livelli",
+          "difficulty": 3,
+          "targetSeconds": 240,
+          "hints": [
+            "Il livello esterno è u² con u = (x² + 1)³ + 1.",
+            "u′ = 3(x² + 1)² · 2x.",
+            "Moltiplica 2u per u′, senza sviluppare le potenze."
           ],
           "exit": true
         },
         {
-          "id": "c6-s1",
+          "id": "c7-s1",
           "name": "La stella doppia",
           "kind": "secret",
           "icon": "❖",
-          "functionDisplay": "(eˣ + 1)/(eˣ − 1)",
-          "functionSympy": "(exp(x)+1)/(exp(x)-1)",
-          "functionLatex": "\\frac{e^{x}+1}{e^{x}-1}",
-          "derivativeSympy": "-2*exp(x)/(exp(x)-1)^2",
-          "prompt": "Dietro una lente c'è una stella doppia: due esponenziali, uno diviso per l'altro.",
-          "rule": "Quoziente ed esponenziali",
+          "functionDisplay": "x²/√(x² + 1)",
+          "functionSympy": "x^2/sqrt(x^2+1)",
+          "functionLatex": "\\frac{x^{2}}{\\sqrt{x^{2}+1}}",
+          "derivativeSympy": "(x^3+2*x)/(x^2+1)^(3/2)",
+          "prompt": "Dietro una lente c'è una stella doppia: un quadrato diviso per una radice che contiene un polinomio.",
+          "rule": "Quoziente e catena",
           "difficulty": 3,
           "targetSeconds": 240,
           "hints": [
-            "f = eˣ + 1 e g = eˣ − 1 hanno entrambi derivata eˣ.",
-            "Il numeratore è eˣ(eˣ − 1) − eˣ(eˣ + 1).",
-            "Semplifica: resta −2eˣ al numeratore, con (eˣ − 1)² al denominatore."
+            "f = x² e g = √(x² + 1), con g′ = x/√(x² + 1).",
+            "Applica (f′g − fg′)/g², con g² = x² + 1.",
+            "Moltiplica numeratore e denominatore per √(x² + 1) per semplificare."
           ],
           "secret": true
         }
       ]
     },
     {
-      "id": "c7",
-      "number": 7,
+      "id": "c8",
+      "number": 8,
       "slug": "camera",
       "name": "La Camera del Tempo",
       "hour": "Fuori dal tempo",
@@ -1269,7 +1435,7 @@
         }
       ],
       "copy": {
-        "eyebrow": "Capitolo VIII · Fuori dal tempo",
+        "eyebrow": "Capitolo IX · Fuori dal tempo",
         "welcomeTitle": "Il cuore\ndel palazzo brucia.",
         "welcomeCopy": "Sei sigilli tengono prigioniero il tempo. Spezzali, in qualunque ordine. Poi resta la clessidra, e il Visir non ti lascerà passare senza lottare.",
         "enter": "Affronta il Visir",
@@ -1282,7 +1448,7 @@
       },
       "mechanisms": [
         {
-          "id": "c7-r1",
+          "id": "c8-r1",
           "name": "Il sigillo dell'ingranaggio",
           "kind": "seal-gear",
           "icon": "⚙",
@@ -1301,7 +1467,7 @@
           ]
         },
         {
-          "id": "c7-r2",
+          "id": "c8-r2",
           "name": "Il sigillo della sabbia",
           "kind": "seal-sand",
           "icon": "⏳",
@@ -1320,7 +1486,7 @@
           ]
         },
         {
-          "id": "c7-r3",
+          "id": "c8-r3",
           "name": "Il sigillo dell'orbita",
           "kind": "seal-orbit",
           "icon": "◌",
@@ -1339,7 +1505,7 @@
           ]
         },
         {
-          "id": "c7-r5",
+          "id": "c8-r5",
           "name": "Il sigillo della fiamma",
           "kind": "seal-flame",
           "icon": "✹",
@@ -1358,7 +1524,7 @@
           ]
         },
         {
-          "id": "c7-r6",
+          "id": "c8-r6",
           "name": "Il sigillo dello specchio",
           "kind": "seal-mirror",
           "icon": "◐",
@@ -1377,7 +1543,7 @@
           ]
         },
         {
-          "id": "c7-r7",
+          "id": "c8-r7",
           "name": "Il sigillo dell'acqua",
           "kind": "seal-water",
           "icon": "≈",
@@ -1396,7 +1562,7 @@
           ]
         },
         {
-          "id": "c7-r4",
+          "id": "c8-r4",
           "name": "La clessidra",
           "kind": "hourglass",
           "icon": "⧗",
@@ -1416,7 +1582,7 @@
           "exit": true
         },
         {
-          "id": "c7-s1",
+          "id": "c8-s1",
           "name": "La camera oltre il tempo",
           "kind": "secret",
           "icon": "❖",

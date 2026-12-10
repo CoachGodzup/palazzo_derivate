@@ -34,8 +34,8 @@ describe("contenuti della campagna", () => {
   /** Prove principali per sala: quattro, sette nella Camera (sei sigilli e la clessidra). */
   const mainCount = (room: Chapter): number => (room.slug === "camera" ? 7 : 4);
 
-  it("contiene otto capitoli con le loro prove principali e una segreta", () => {
-    expect(chapters).toHaveLength(8);
+  it("contiene nove capitoli con le loro prove principali e una segreta", () => {
+    expect(chapters).toHaveLength(9);
     for (const room of rooms) {
       expect(
         room.mechanisms.map((m) => m.secret === true),
@@ -57,11 +57,12 @@ describe("contenuti della campagna", () => {
 
   it("numera i capitoli in ordine, con indirizzi e testi propri", () => {
     expect(campaign.rooms.filter((room) => !("secret" in room)).map((room) => room.number)).toEqual(
-      [0, 1, 2, 3, 4, 5, 6, 7],
+      [0, 1, 2, 3, 4, 5, 6, 7, 8],
     );
     expect(chapters.map((chapter) => chapter.slug)).toEqual([
       "corte",
       "fontane",
+      "cucina",
       "bazar",
       "torre",
       "specchi",
@@ -76,7 +77,7 @@ describe("contenuti della campagna", () => {
     }
     // Solo l'ultimo capitolo e le stanze segrete non hanno un pulsante verso il successivo.
     expect(campaign.rooms.map((room) => "next" in room.copy)).toEqual([
-      ...Array<boolean>(7).fill(true),
+      ...Array<boolean>(8).fill(true),
       false,
       ...Array<boolean>(secretRooms.length).fill(false),
     ]);
@@ -85,6 +86,7 @@ describe("contenuti della campagna", () => {
   it("dà a ogni scena i tipi di meccanismo che sa disegnare", () => {
     const kinds: Record<string, string[]> = {
       court: ["gnomon", "step", "sigil", "gate"],
+      kitchen: ["pot", "balance", "mortar", "oven"],
       fountains: ["dry", "channels", "well", "grand"],
       tower: ["pair", "eccentric", "root", "great"],
       treasure: ["chest", "scale", "casket", "sesame"],
@@ -117,18 +119,38 @@ describe("contenuti della campagna", () => {
       mechanismsOf(index)
         .map((m) => m.functionSympy)
         .join(" ");
-    // Fino agli specchi solo funzioni algebriche: la catena si impara su polinomi e radici.
-    for (const index of [0, 1, 2, 3, 4]) {
+    // Sezione 0: una regola nuova per sala, la catena per ultima.
+    // Fino al bazar solo funzioni algebriche, e il bazar porta prodotto e quoziente.
+    for (const index of [0, 1, 2, 3]) {
       expect(functions(index)).not.toMatch(/exp|ln|sin|cos/);
     }
-    // Il bazar porta prodotto e quoziente, la torre la catena.
-    expect(functions(2)).toMatch(/\)\*\(|\)\//);
-    expect(functions(3)).toMatch(/\)\^\d/);
-    // L'Hammam delle Soglie (ex Vento e Campane) porta esponenziali e logaritmi;
-    // seno e coseno sono rimandati alla Madrasa extra (tre-stanze-nuove.md).
+    // Le fontane portano radicali e potenze frazionarie, senza potenze negative;
+    // la cucina, subito dopo, frazioni e potenze negative.
+    expect(functions(1)).toMatch(/sqrt/);
+    expect(functions(1)).toMatch(/\^\(\d+\/\d+\)/);
+    expect(functions(1)).not.toMatch(/\/x|\^\(-/);
+    expect(functions(2)).toMatch(/\/x/);
+    expect(functions(2)).not.toMatch(/sqrt|\^\(/);
+    expect(functions(3)).toMatch(/\)\*\(|\)\//);
+    // Torre: seno e coseno; specchi: esponenziali e logaritmi.
+    expect(functions(4)).toMatch(/sin/);
+    expect(functions(4)).toMatch(/cos/);
+    expect(functions(4)).not.toMatch(/exp|ln/);
     expect(functions(5)).toMatch(/exp/);
     expect(functions(5)).toMatch(/ln/);
     expect(functions(5)).not.toMatch(/sin|cos/);
+    // Prima dell'Hammam niente catena: nessun argomento diverso da x nelle
+    // funzioni elementari e nessuna potenza di una parentesi.
+    for (const index of [0, 1, 2, 3, 4, 5]) {
+      for (const mechanism of mechanismsOf(index)) {
+        const f = mechanism.functionSympy;
+        expect(f, mechanism.id).not.toMatch(/(exp|sin|cos)\((?!x\))/);
+        expect(f, mechanism.id).not.toMatch(/\)\^/);
+      }
+    }
+    // Hammam e osservatorio portano la catena.
+    expect(functions(6)).toMatch(/\)\^|(exp|sin|cos|sqrt)\((?!x\))/);
+    expect(functions(7)).toMatch(/\)\^/);
   });
 
   it("tiene la sala del tesoro come stanza segreta", () => {

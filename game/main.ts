@@ -27,6 +27,7 @@ import { showTangentLesson, tangentLessonSeen } from "./tangent";
 import { COURT, frameScene, mountScene, type MechanismKind, type SceneDefinition } from "./scene";
 import { BAZAAR } from "./rooms/bazaar";
 import { HAMMAM } from "./rooms/hammam";
+import { KITCHEN } from "./rooms/kitchen";
 import { FOUNTAINS } from "./rooms/fountains";
 import { MIRRORS } from "./rooms/mirrors";
 import { OBSERVATORY } from "./rooms/observatory";
@@ -85,7 +86,7 @@ interface RoomLine {
 }
 
 /** I capitoli con i numeri romani del documento di progetto (I–VIII). */
-const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
+const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"];
 const chapterNumber = (target: Room): string => ROMAN[target.number] ?? String(target.number);
 
 interface Room {
@@ -137,6 +138,7 @@ interface DemoState {
 
 const SCENES: Record<string, SceneDefinition> = {
   court: COURT,
+  kitchen: KITCHEN,
   fountains: FOUNTAINS,
   tower: TOWER,
   treasure: TREASURE,
@@ -1302,7 +1304,7 @@ function goToRoom(slug: string): void {
   window.location.search = `?stanza=${encodeURIComponent(slug)}`;
 }
 
-/** Mappa del palazzo: gli otto capitoli, con quelli completati, aperti e chiusi. */
+/** Mappa del palazzo: i nove capitoli, con quelli completati, aperti e chiusi. */
 function renderMap(): void {
   const list = element<HTMLOListElement>("map-list");
   list.replaceChildren();

@@ -184,21 +184,21 @@ test.describe("sala degli ingranaggi", () => {
     await expect(page.locator("#welcome-dialog")).not.toBeVisible();
   }
 
-  test("la regola della catena rimette in moto la torre @smoke", async ({ page }) => {
+  test("seno e coseno rimettono in moto la torre @smoke", async ({ page }) => {
     // Qui il dialogo finale si legge: niente salto automatico.
     await page.removeLocatorHandler(page.locator("dialog.dialogue-scene"));
     await enterTower(page);
     const great = page.locator("#device-row").getByRole("button", { name: /grande meccanismo/ });
     await expect(great).toBeDisabled();
 
-    await solve(page, /prima coppia/, "30x(3x^{2}+1)^{4}");
+    await solve(page, /prima coppia/, "3\\cos(x)-2\\sin(x)");
     await expect(litLayer(page, "pair")).toHaveCount(1);
-    await solve(page, /ruota eccentrica/, "\\frac{-6x}{(x^{2}+1)^{4}}");
+    await solve(page, /ruota eccentrica/, "3x^{2}+4\\sin(x)");
     await expect(litLayer(page, "eccentric")).toHaveCount(1);
-    await solve(page, /ruota e la radice/, "\\frac{6x^{2}-1}{\\sqrt{4x^{3}-2x+1}}");
+    await solve(page, /ruota e la leva/, "\\sin(x)+x\\cos(x)");
     await expect(litLayer(page, "root")).toHaveCount(1);
     await expect(great).toBeEnabled();
-    await solve(page, /grande meccanismo/, "6x(x^{2}+1)^{2}(2x-1)^{2}+4(x^{2}+1)^{3}(2x-1)");
+    await solve(page, /grande meccanismo/, "2x\\cos(x)-x^{2}\\sin(x)-2\\cos(x)");
     await expect(litLayer(page, "great")).toHaveCount(1);
 
     await expect(page.locator(".room-stage")).toHaveClass(/is-complete/);
@@ -221,7 +221,7 @@ test.describe("sala degli ingranaggi", () => {
 
   test("ha progressi separati dalla corte", async ({ page }) => {
     await enterTower(page);
-    await solve(page, /prima coppia/, "30x(3x^{2}+1)^{4}");
+    await solve(page, /prima coppia/, "3\\cos(x)-2\\sin(x)");
 
     await page.goto("/");
     await expect(page.locator("#hud-score")).toHaveText("0");
@@ -424,12 +424,12 @@ test.describe("campagna", () => {
     // Resta nel taccuino.
     await page.getByRole("button", { name: "Consulta le regole" }).click();
     await expect(page.locator("#collection-list li")).toHaveCount(1);
-    await expect(page.locator("#collection-count")).toContainText("1 iscrizione su 7");
+    await expect(page.locator("#collection-count")).toContainText("1 iscrizione su 8");
   });
 
   test("l'hammam è illustrato e il tesoro resta segreto", async ({ page }) => {
     await page.goto("/?stanza=hammam");
-    await expect(page.locator("#welcome-eyebrow")).toHaveText("Capitolo VI · Notte");
+    await expect(page.locator("#welcome-eyebrow")).toHaveText("Capitolo VII · Notte");
     await page.getByRole("button", { name: /Entra nell'hammam/ }).click();
     await expect(page.locator("#device-row .device")).toHaveCount(4);
     await expect(page.locator('.layer[data-kind="hotdoor"]')).toHaveCount(1);
@@ -438,14 +438,12 @@ test.describe("campagna", () => {
     await expect(page.locator("#welcome-eyebrow")).toContainText("Stanza segreta");
   });
 
-  test("la mappa mostra gli otto capitoli e chiude quelli non ancora raggiunti", async ({
-    page,
-  }) => {
+  test("la mappa mostra i nove capitoli e chiude quelli non ancora raggiunti", async ({ page }) => {
     await enterCourt(page);
     await page.getByRole("button", { name: "Mappa del palazzo" }).click();
     const map = page.locator("#map-dialog");
     await expect(map).toBeVisible();
-    await expect(map.locator(".map-item")).toHaveCount(8);
+    await expect(map.locator(".map-item")).toHaveCount(9);
     await expect(map.locator('[aria-current="page"]')).toContainText("La Corte delle Meridiane");
     await expect(map.locator("a")).toHaveCount(0);
     await expect(map.locator(".map-item").nth(1)).toContainText("chiuso");

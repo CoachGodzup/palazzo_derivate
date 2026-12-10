@@ -6,6 +6,36 @@ Deciso il **5 dicembre 2026**, integrando il canovaccio del 2 dicembre (`docs/de
 
 Stato (6 dicembre 2026): **il piano è completo** (sezione 6). Tutte le sale sono illustrate: il bazar (coperto, a mezzogiorno), gli specchi al tramonto con il riflesso doppio (`twin`), l'Hammam delle Soglie (`hammam`, che il 9 dicembre 2026 ha sostituito le sale del Vento e delle Campane); la lezione della tangente è in `game/tangent.ts`. La cornice è completa: prologo alla prima entrata nella corte, passaggi illustrati e finale (`narrative.md`, sezioni 5, 6 e 6.1).
 
+## 0. Riordino per temi (deciso il 10 dicembre 2026, in corso)
+
+Le derivate si riordinano per temi e **la catena va alla fine**. L'ordine delle sale non cambia: lo decidono il percorso nel palazzo e la storia, non la matematica. Si spostano gli esercizi, e con loro indizi e battute; meccanismi (`kind`) e disegni restano. Si lavora **una sala alla volta**, mostrando il risultato prima della successiva; man mano, questa tabella sostituisce la colonna «Matematica» della sezione 1 e le tabelle della sezione 4.
+
+| #     | Sala                | Tema                                        | Legame con la sala                                                               |
+| ----- | ------------------- | ------------------------------------------- | -------------------------------------------------------------------------------- |
+| 0     | Corte               | idea di derivata, potenze intere e somme    | invariata                                                                        |
+| 1     | Fontane             | radicali e potenze frazionarie              | la velocità del getto cresce come la radice dell'altezza (Torricelli)            |
+| 2     | Cucina (nuova)      | frazioni e potenze negative                 | le dosi si dividono fra i commensali; per gradi: 1/x → 4/x → 3/x² → somme miste  |
+| 3     | Bazar               | prodotto e quoziente                        | invariata                                                                        |
+| 4     | Torre               | seno e coseno                               | il punto sul bordo di una ruota che gira sale e scende come un seno              |
+| 5     | Specchi             | esponenziali e logaritmi                    | il grafico di ln x è il riflesso di quello di eˣ                                 |
+| 6     | Hammam              | catena                                      | una conduttura che ne alimenta un'altra; il Custode ricorda le ruote della torre |
+| 7     | Osservatorio        | catena su più livelli                       | orbite dentro orbite (epicicli)                                                  |
+| 8     | Camera del Tempo    | tutte le regole                             | invariata                                                                        |
+| extra | Tesoro              | quoziente                                   | si apre dal bazar                                                                |
+| extra | Madrasa (da creare) | tangente e funzioni trigonometriche inverse | si apre dalla torre                                                              |
+
+Fatto il 10 dicembre 2026: torre, specchi, Hammam e osservatorio (esercizi nella sezione 4) e la **Cucina delle Spezie** (`cucina`, capitolo III, tarda mattina), disegnata dall'11 dicembre (`game/rooms/kitchen.ts`). Per scelta dell'utente la cucina sta **fra le fontane e il bazar** (avevo proposto di metterla prima delle fontane). Perché le potenze negative arrivino comunque solo in cucina, le fontane hanno perso le loro: `channels`, `grand` e il segreto usano ora potenze frazionarie e radicali (sezione 4). La derivata di √x resta 1/(2√x), scritta come frazione. Gli id: `c1` fontane, `c2` cucina, `c8` la Camera; la campagna è passata a `gioco-3`: i salvataggi ripartono.
+
+La tavola del passaggio della cucina è la 5 di Dulac, la cucina della storia del pescatore e del genio (`game/assets/tavole/cucina.jpg`). Restano: la Madrasa, poi il pannello docente; porte delle stanze extra e bottino.
+
+**Stanze extra e bottino.**
+
+- Ogni stanza extra è **facoltativa** e approfondisce il tema di una sala principale: si apre da quella sala, quando il suo meccanismo segreto rivela la porta.
+- Se le stanze extra (e i meccanismi segreti) ci sono o no lo sceglie **il docente**, per sessione (`teacher-sessions.md`). Senza docente, per ora, sono aperte.
+- Il ladro accumula un **bottino**: ogni stanza extra completata dà un tesoro suo, legato al luogo (l'oro dei quaranta ladroni, uno strumento d'oro della Madrasa…); ogni meccanismo segreto delle sale principali dà un bottino minore (monete, una gemma).
+- Il bottino **si mostra solo alla fine**, nella tavola del ladro all'alba (`narrative.md`, sezione 6): durante il gioco non c'è nessuna borsa né contatore.
+- Il finale si gradua sul bottino rispetto a quello disponibile nella sessione: chi gioca senza stanze extra non è penalizzato.
+
 ## 1. Le otto sale
 
 L'ordine è quello del canovaccio. Ogni sala resta una stanza con quattro meccanismi, più un meccanismo segreto; i primi tre si risolvono in ordine libero, il quarto (`exit`) si sblocca dopo gli altri.
@@ -64,17 +94,29 @@ Proposta da validare con SymPy all'avvio del backend, come per tutta la campagna
 
 Il pannello **non scrive la regola né il risultato**: il giocatore vede che la pendenza vale 2, 4, 6 e poi scrive da sé la derivata di x², con risposta libera. Un pulsante «Ho capito» porta al dialogo, e il pannello si può rivedere dal taccuino. Il grafico è un SVG disegnato in codice: è uno dei casi in cui un disegno è indispensabile (`style.md`, sezione 7). Con `prefers-reduced-motion` la secante salta di valore in valore senza animazione.
 
-### 1 — Cortile delle fontane (invariato)
+### 1 — Cortile delle fontane (senza potenze negative dal 10 dicembre 2026)
 
-| Meccanismo                   | Funzione               | Regola                         | Diff. |
-| ---------------------------- | ---------------------- | ------------------------------ | ----- |
-| `dry` La fontana ferma       | 5x⁴ − 3x² + 7x − 2     | Potenze e somme                | 1     |
-| `channels` I canali ostruiti | 2x⁵ − 4x⁻² + 3         | Potenze negative               | 2     |
-| `well` Il pozzo delle radici | 3√x + 2x^(3/2)         | Radicali                       | 2     |
-| `grand` La grande fontana    | 2(x³ − 1) + 5√x − 4/x² | Potenze, radicali e frazioni   | 3     |
-| segreto                      | x⁻³ + 5x^(1/3)         | Potenze negative e frazionarie | 3     |
+| Meccanismo                   | Funzione               | Regola                    | Diff. |
+| ---------------------------- | ---------------------- | ------------------------- | ----- |
+| `dry` La fontana ferma       | 5x⁴ − 3x² + 7x − 2     | Potenze e somme           | 1     |
+| `channels` I canali ostruiti | 6x^(4/3) − 2x³ + 3     | Potenze frazionarie       | 2     |
+| `well` Il pozzo delle radici | 3√x + 2x^(3/2)         | Radicali                  | 2     |
+| `grand` La grande fontana    | 2(x³ − 1) + 5√x + 4x√x | Potenze, radicali e somme | 3     |
+| segreto La vasca nascosta    | x^(5/2) + 6x^(1/3)     | Potenze frazionarie       | 3     |
 
-### 2 — Bazar degli alchimisti
+### 2 — Cucina delle Spezie (nuova, 10 dicembre 2026)
+
+| Meccanismo                       | Funzione         | Regola                      | Diff. |
+| -------------------------------- | ---------------- | --------------------------- | ----- |
+| `pot` La pentola della zuppa     | 1/x              | Potenze negative            | 1     |
+| `balance` La bilancia delle dosi | 4/x + 3x         | Frazioni e potenze negative | 1     |
+| `mortar` Il mortaio delle spezie | 3/x² − 2/x³      | Potenze negative            | 2     |
+| `oven` Il grande forno (uscita)  | 2x³ − 5/x + 4/x² | Potenze intere e negative   | 3     |
+| segreto La ricetta nascosta      | (x² + 1)/x       | Frazioni e potenze negative | 2     |
+
+Iscrizione del Visir: (x⁻²)′ = −2x⁻¹, l'esponente che sale invece di scendere. Battute nuove (raccordi in `tests/story.test.ts`): il ladro che sperava in una cucina, il Custode («Qui ogni dose è misurata»), la Voce («Ciò che si divide fra molti cambia per ciascuno.»).
+
+### 3 — Bazar degli alchimisti
 
 | Meccanismo                        | Funzione          | Regola               | Diff. | Da                    |
 | --------------------------------- | ----------------- | -------------------- | ----- | --------------------- |
@@ -84,49 +126,55 @@ Il pannello **non scrive la regola né il risultato**: il giocatore vede che la 
 | `compound` Il composto proibito   | (x³ − x)/(x² + 2) | Regola del quoziente | 3     | nuovo                 |
 | segreto                           | (x² + 2x)(3x − 1) | Regola del prodotto  | 2     | torre, segreto        |
 
-### 3 — Torre degli ingranaggi
+### 4 — Torre degli ingranaggi (seno e coseno, dal 10 dicembre 2026)
 
-| Meccanismo                      | Funzione           | Regola                    | Diff. | Da                         |
-| ------------------------------- | ------------------ | ------------------------- | ----- | -------------------------- |
-| `pair` La prima coppia          | (3x² + 1)⁵         | Regola della catena       | 2     | specchi, cinque facce      |
-| `eccentric` La ruota eccentrica | 1/(x² + 1)³        | Catena e potenze negative | 2     | nuovo                      |
-| `root` La ruota e la radice     | √(4x³ − 2x + 1)    | Catena e radicali         | 2     | specchi, specchio infranto |
-| `great` Il grande meccanismo    | (x² + 1)³(2x − 1)² | Prodotto e catena         | 3     | nuovo                      |
-| segreto                         | (x − 1)²(x + 2)³   | Prodotto e catena         | 3     | nuovo                      |
+| Meccanismo                      | Funzione           | Regola                   | Diff. |
+| ------------------------------- | ------------------ | ------------------------ | ----- |
+| `pair` La prima coppia          | 3 sin x + 2 cos x  | Seno e coseno            | 1     |
+| `eccentric` La ruota eccentrica | x³ − 4 cos x       | Seno, coseno e potenze   | 1     |
+| `root` La ruota e la leva       | x sin x            | Prodotto e seno          | 2     |
+| `great` Il grande meccanismo    | x² cos x − 2 sin x | Prodotto, seno e coseno  | 3     |
+| segreto L'ingranaggio nascosto  | sin x / cos x      | Quoziente, seno e coseno | 2     |
 
-### 4 — Galleria degli specchi
+Iscrizione del Visir: (cos x)′ = sin x. Il segreto è la tangente, che la Madrasa approfondirà.
 
-| Meccanismo                          | Funzione           | Regola                | Diff. | Da                                                           |
-| ----------------------------------- | ------------------ | --------------------- | ----- | ------------------------------------------------------------ |
-| `facets` Lo specchio a cinque facce | ((x − 1)/(x + 1))⁵ | Quoziente e catena    | 3     | nuovo                                                        |
-| `shattered` Lo specchio infranto    | 1/√(2x + 1)        | Catena e radicali     | 2     | nuovo                                                        |
-| `twin` «Il riflesso doppio»         | x√(x² + 1)         | Prodotto e catena     | 2     | nuovo: due specchi affacciati, ognuno con un riflesso dentro |
-| `echoes` La sala degli echi         | ((x² + 1)³ + 1)²   | Catena su più livelli | 3     | nuovo                                                        |
-| segreto                             | x²/√(x² + 1)       | Quoziente e catena    | 3     | nuovo                                                        |
+### 5 — Galleria degli specchi (esponenziali e logaritmi, dal 10 dicembre 2026)
 
-### 5 — L'Hammam delle Soglie (sostituisce le Sale del Vento e delle Campane, 9 dicembre 2026)
+| Meccanismo                          | Funzione       | Regola                                            | Diff. |
+| ----------------------------------- | -------------- | ------------------------------------------------- | ----- |
+| `facets` Lo specchio a cinque facce | 5eˣ − 3 ln x   | Esponenziali e logaritmi                          | 1     |
+| `shattered` Lo specchio infranto    | ln(x⁴√x)       | Proprietà dei logaritmi                           | 2     |
+| `twin` Il riflesso doppio           | eˣ ln x        | Prodotto, esponenziali e logaritmi                | 2     |
+| `echoes` La sala degli echi         | eˣ/x + x² ln x | Esponenziali e logaritmi con prodotto e quoziente | 3     |
+| segreto Lo specchio senza riflesso  | x ln x − x     | Prodotto e logaritmi (era il segreto dell'Hammam) | 2     |
 
-| Meccanismo                                | Funzione             | Regola                           | Diff. | Da               |
-| ----------------------------------------- | -------------------- | -------------------------------- | ----- | ---------------- |
-| `dome` Le aperture della cupola           | 4eˣ − 3 ln x         | Esponenziali e logaritmi         | 1     | ex tenda sospesa |
-| `pipes` Le condutture nascoste            | ln(2x + 1) + 3 ln x  | Logaritmi con argomenti diversi  | 1     | nuovo            |
-| `inscription` Le nicchie delle iscrizioni | ln(x⁴/(x + 1))       | Proprietà dei logaritmi          | 2     | nuovo            |
-| `hotdoor` La porta della camera calda     | e^(2x) + ln(x² + 4x) | Catena, esponenziali e logaritmi | 3     | nuovo            |
-| segreto La goccia nascosta                | x ln x − x           | Prodotto e logaritmi             | 2     | invariato        |
+Iscrizione del Visir: (eˣ)′ = x·eˣ⁻¹ (era dell'Hammam). L'iscrizione sul quoziente degli specchi esce dal gioco.
 
-Fonti e direzione artistica: `tre-stanze-nuove.md`. Seno e coseno non sono più in questa sala: andranno alla Madrasa delle Geometrie (stanza extra).
+### 6 — L'Hammam delle Soglie (catena, dal 10 dicembre 2026)
 
-### 6 — Osservatorio celeste
+| Meccanismo                                | Funzione             | Regola                            | Diff. |
+| ----------------------------------------- | -------------------- | --------------------------------- | ----- |
+| `dome` Le aperture della cupola           | (3x² + 1)⁵           | Regola della catena (dalla torre) | 2     |
+| `pipes` Le condutture nascoste            | √(4x³ − 2x + 1)      | Catena e radicali (dalla torre)   | 2     |
+| `inscription` Le nicchie delle iscrizioni | e^(x²) − sin(3x)     | Catena, esponenziali e seno       | 2     |
+| `hotdoor` La porta della camera calda     | (x² + 1)³ cos(2x)    | Prodotto e catena                 | 3     |
+| segreto La goccia nascosta                | e^(2x) + ln(x² + 4x) | Catena, esponenziali e logaritmi  | 2     |
 
-| Meccanismo                     | Funzione           | Regola                                 | Diff. | Da                       |
-| ------------------------------ | ------------------ | -------------------------------------- | ----- | ------------------------ |
-| `astrolabe` L'astrolabio       | x² sin x           | Prodotto e trigonometria               | 2     | osservatorio, planetario |
-| `armillary` La sfera armillare | ln x / x           | Quoziente e logaritmi                  | 2     | bazar, essenza           |
-| `globe` Il globo celeste       | eˣ cos x           | Prodotto, esponenziali e trigonometria | 2     | invariato                |
-| `quadrant` Il quadrante        | e^(x² + 1) cos(3x) | Prodotto e catena                      | 3     | specchi, segreto         |
-| segreto                        | (eˣ + 1)/(eˣ − 1)  | Quoziente ed esponenziali              | 3     | bazar, composto          |
+Iscrizione del Visir: la catena senza il fattore interno (era della torre, con i condotti al posto delle ruote). Il Custode, al primo meccanismo: «Come le ruote della torre: ogni condotto spinge quello che lo contiene.»
 
-### 7 — Camera del Tempo (invariata)
+### 7 — Osservatorio celeste (catena su più livelli, dal 10 dicembre 2026)
+
+| Meccanismo                     | Funzione           | Regola                                | Diff. |
+| ------------------------------ | ------------------ | ------------------------------------- | ----- |
+| `astrolabe` L'astrolabio       | sin²(3x)           | Catena su più livelli                 | 2     |
+| `armillary` La sfera armillare | ln(√(x² + 1))      | Catena su più livelli e logaritmi     | 2     |
+| `globe` Il globo celeste       | ((x − 1)/(x + 1))⁵ | Quoziente e catena (dagli specchi)    | 3     |
+| `quadrant` Il quadrante        | ((x² + 1)³ + 1)²   | Catena su più livelli (dagli specchi) | 3     |
+| segreto La stella doppia       | x²/√(x² + 1)       | Quoziente e catena (dagli specchi)    | 3     |
+
+Iscrizione del Visir: delle orbite conta solo la più esterna, (sin²(2x))′ = 2 sin(2x) · cos(2x).
+
+### 8 — Camera del Tempo (invariata)
 
 | Meccanismo                       | Funzione                 | Regola                | Diff. |
 | -------------------------------- | ------------------------ | --------------------- | ----- |

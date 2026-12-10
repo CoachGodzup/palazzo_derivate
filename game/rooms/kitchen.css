@@ -1,0 +1,349 @@
+/*
+ * La Cucina delle Spezie: fiamme a goccia, zuppa che bolle e vapore, ciotole
+ * che si riempiono, bilancia che si equilibra, pestello e polvere di spezie,
+ * bocca del forno con il fuoco, pani che si dorano e fumo dai camini. Solo
+ * `transform` e `opacity`; tutto fermo (e leggibile) con
+ * `prefers-reduced-motion`. Le classi hanno il prefisso `kt-`; le animazioni
+ * partono solo dentro un livello acceso (o a stanza completata, per i camini
+ * dello sfondo).
+ */
+
+.kt-center {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+
+/* Fiamme a goccia: un lieve guizzo, sfasato con `--d`. */
+.layer.is-on .kt-flicker {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: kt-flicker 0.9s ease-in-out infinite alternate;
+  animation-delay: var(--d, 0s);
+}
+
+@keyframes kt-flicker {
+  to {
+    transform: scale(0.9, 1.1);
+  }
+}
+
+/* Bagliore del forno: pulsa piano. */
+.layer.is-on .kt-glow {
+  animation: kt-glow 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes kt-glow {
+  from {
+    opacity: 0.8;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Bolle: salgono dal pelo della zuppa e scoppiano. */
+.layer.is-on .kt-bubble {
+  animation: kt-rise 1.8s ease-in infinite both;
+  animation-delay: var(--d, 0s);
+}
+
+@keyframes kt-rise {
+  0% {
+    transform: translateY(0) scale(0.4);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    transform: translateY(-14px) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-18px) scale(1.25);
+    opacity: 0;
+  }
+}
+
+.layer.is-on .kt-surface {
+  animation: kt-wobble 0.7s ease-in-out infinite alternate;
+}
+
+@keyframes kt-wobble {
+  to {
+    transform: translateY(-2px) scaleX(1.03);
+  }
+}
+
+/* Vapore: sale dalla pentola, si allarga e svanisce. */
+.layer.is-on .kt-steam {
+  animation: kt-steam 2.8s ease-out infinite both;
+  animation-delay: var(--d, 0s);
+}
+
+@keyframes kt-steam {
+  0% {
+    transform: translateY(0) scale(0.5);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(-90px) scale(1.4);
+    opacity: 0;
+  }
+}
+
+/* Le ciotole si riempiono una dopo l'altra. */
+.layer.is-on .kt-fill {
+  animation: kt-fill 0.9s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+  animation-delay: var(--d, 0s);
+}
+
+@keyframes kt-fill {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/*
+ * Bilancia: il giogo parte storto (come da spento), oscilla smorzandosi e si
+ * ferma in equilibrio. I piatti seguono (9° di giogo = circa 15 px).
+ */
+.layer.is-on .kt-beam {
+  transform-box: fill-box;
+  transform-origin: 50.3% 54.5%;
+  animation: kt-swing 3.6s ease-in-out both;
+}
+
+@keyframes kt-swing {
+  0% {
+    transform: rotate(-9deg);
+  }
+  20% {
+    transform: rotate(6deg);
+  }
+  40% {
+    transform: rotate(-3.5deg);
+  }
+  60% {
+    transform: rotate(1.6deg);
+  }
+  80% {
+    transform: rotate(-0.5deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+.layer.is-on .kt-pan-l {
+  animation: kt-pan-l 3.6s ease-in-out both;
+}
+
+.layer.is-on .kt-pan-r {
+  animation: kt-pan-r 3.6s ease-in-out both;
+}
+
+@keyframes kt-pan-l {
+  0% {
+    transform: translateY(15px);
+  }
+  20% {
+    transform: translateY(-10px);
+  }
+  40% {
+    transform: translateY(6px);
+  }
+  60% {
+    transform: translateY(-3px);
+  }
+  80% {
+    transform: translateY(1px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes kt-pan-r {
+  0% {
+    transform: translateY(-15px);
+  }
+  20% {
+    transform: translateY(10px);
+  }
+  40% {
+    transform: translateY(-6px);
+  }
+  60% {
+    transform: translateY(3px);
+  }
+  80% {
+    transform: translateY(-1px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* Pizzichi di sale che cadono sul piatto destro. */
+.layer.is-on .kt-grain {
+  animation: kt-grain 1.1s ease-in infinite both;
+  animation-delay: var(--d, 0s);
+}
+
+@keyframes kt-grain {
+  0% {
+    transform: translateY(-50px);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+}
+
+/* Pestello: alza e batte nel mortaio, la punta resta nella coppa. */
+.layer.is-on .kt-pestle {
+  transform-box: fill-box;
+  transform-origin: 6% 96%;
+  animation: kt-pound 1s cubic-bezier(0.5, 0, 0.9, 0.6) infinite;
+}
+
+@keyframes kt-pound {
+  0% {
+    transform: translate(2px, -30px) rotate(-12deg);
+  }
+  42% {
+    transform: translate(0, 2px) rotate(2deg);
+  }
+  55% {
+    transform: translate(0, 2px) rotate(2deg);
+  }
+  100% {
+    transform: translate(2px, -30px) rotate(-12deg);
+  }
+}
+
+/* A ogni colpo, una nuvoletta di spezie e qualche granello. */
+.layer.is-on .kt-dust {
+  animation: kt-dust 1s ease-out infinite both;
+  animation-delay: var(--d, 0s);
+  opacity: 0;
+}
+
+@keyframes kt-dust {
+  0%,
+  40% {
+    transform: translate(0, 4px) scale(0.3);
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate(var(--dx, 0px), -44px) scale(1.2);
+    opacity: 0;
+  }
+}
+
+.layer.is-on .kt-fleck {
+  animation: kt-fleck 1s ease-out infinite both;
+  animation-delay: var(--d, 0s);
+  opacity: 0;
+}
+
+@keyframes kt-fleck {
+  0%,
+  42% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--dx, 0px), -36px);
+    opacity: 0;
+  }
+}
+
+/* Pani: la crosta dorata compare uno dopo l'altro. */
+.layer.is-on .kt-bake {
+  animation: kt-bake 1.6s ease-in-out both;
+  animation-delay: var(--d, 0s);
+}
+
+@keyframes kt-bake {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Fumo dai camini (forno acceso; camini dello sfondo a stanza completata). */
+.layer.is-on .kt-smoke,
+.room-stage.is-complete .layer-background .kt-smoke {
+  animation: kt-smoke 4s ease-out infinite both;
+  animation-delay: var(--d, 0s);
+}
+
+@keyframes kt-smoke {
+  0% {
+    transform: translateY(0) scale(0.4);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(-70px) translateX(10px) scale(1.5);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .layer.is-on .kt-flicker,
+  .layer.is-on .kt-glow,
+  .layer.is-on .kt-bubble,
+  .layer.is-on .kt-surface,
+  .layer.is-on .kt-steam,
+  .layer.is-on .kt-fill,
+  .layer.is-on .kt-beam,
+  .layer.is-on .kt-pan-l,
+  .layer.is-on .kt-pan-r,
+  .layer.is-on .kt-grain,
+  .layer.is-on .kt-pestle,
+  .layer.is-on .kt-dust,
+  .layer.is-on .kt-fleck,
+  .layer.is-on .kt-bake,
+  .layer.is-on .kt-smoke,
+  .room-stage.is-complete .layer-background .kt-smoke {
+    animation: none;
+  }
+
+  /* Ferme ma leggibili: vapore e fumo a mezza altezza, polvere nascosta. */
+  .layer.is-on .kt-steam,
+  .layer.is-on .kt-smoke,
+  .room-stage.is-complete .layer-background .kt-smoke {
+    opacity: 0.6;
+  }
+
+  .layer.is-on .kt-dust,
+  .layer.is-on .kt-fleck,
+  .layer.is-on .kt-grain {
+    opacity: 0;
+  }
+}
