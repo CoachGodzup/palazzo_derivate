@@ -184,21 +184,21 @@ test.describe("sala degli ingranaggi", () => {
     await expect(page.locator("#welcome-dialog")).not.toBeVisible();
   }
 
-  test("la regola della catena rimette in moto la torre @smoke", async ({ page }) => {
+  test("seno e coseno rimettono in moto la torre @smoke", async ({ page }) => {
     // Qui il dialogo finale si legge: niente salto automatico.
     await page.removeLocatorHandler(page.locator("dialog.dialogue-scene"));
     await enterTower(page);
     const great = page.locator("#device-row").getByRole("button", { name: /grande meccanismo/ });
     await expect(great).toBeDisabled();
 
-    await solve(page, /prima coppia/, "30x(3x^{2}+1)^{4}");
+    await solve(page, /prima coppia/, "3\\cos(x)-2\\sin(x)");
     await expect(litLayer(page, "pair")).toHaveCount(1);
-    await solve(page, /ruota eccentrica/, "\\frac{-6x}{(x^{2}+1)^{4}}");
+    await solve(page, /ruota eccentrica/, "3x^{2}+4\\sin(x)");
     await expect(litLayer(page, "eccentric")).toHaveCount(1);
-    await solve(page, /ruota e la radice/, "\\frac{6x^{2}-1}{\\sqrt{4x^{3}-2x+1}}");
+    await solve(page, /ruota e la leva/, "\\sin(x)+x\\cos(x)");
     await expect(litLayer(page, "root")).toHaveCount(1);
     await expect(great).toBeEnabled();
-    await solve(page, /grande meccanismo/, "6x(x^{2}+1)^{2}(2x-1)^{2}+4(x^{2}+1)^{3}(2x-1)");
+    await solve(page, /grande meccanismo/, "2x\\cos(x)-x^{2}\\sin(x)-2\\cos(x)");
     await expect(litLayer(page, "great")).toHaveCount(1);
 
     await expect(page.locator(".room-stage")).toHaveClass(/is-complete/);
@@ -221,7 +221,7 @@ test.describe("sala degli ingranaggi", () => {
 
   test("ha progressi separati dalla corte", async ({ page }) => {
     await enterTower(page);
-    await solve(page, /prima coppia/, "30x(3x^{2}+1)^{4}");
+    await solve(page, /prima coppia/, "3\\cos(x)-2\\sin(x)");
 
     await page.goto("/");
     await expect(page.locator("#hud-score")).toHaveText("0");

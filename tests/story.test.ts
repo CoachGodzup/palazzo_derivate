@@ -130,6 +130,9 @@ const RACCORDI = new Set([
   "Ciò che appare non è ciò che è. Guarda dentro.",
   "Anche ciò che non vedi sta cambiando.",
   "Ogni palazzo ha stanze che nessuno ti mostra. Questa l'hai trovata da te.",
+  // Riordino per temi del 2026-12-10: la catena passa all'Hammam e il Custode
+  // ricorda le ruote della torre (campaign.md, sezione 0).
+  "Come le ruote della torre: ogni condotto spinge quello che lo contiene.",
   // Il Visir nella Camera del Tempo (docs/design/camera-del-tempo-finale.md).
   "Una crepa non è una porta, ladruncolo.",
   "Per un ladro, una crepa è già un ottimo inizio.",

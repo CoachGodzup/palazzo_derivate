@@ -117,18 +117,31 @@ describe("contenuti della campagna", () => {
       mechanismsOf(index)
         .map((m) => m.functionSympy)
         .join(" ");
-    // Fino agli specchi solo funzioni algebriche: la catena si impara su polinomi e radici.
-    for (const index of [0, 1, 2, 3, 4]) {
+    // Sezione 0: una regola nuova per sala, la catena per ultima.
+    // Fino al bazar solo funzioni algebriche, e il bazar porta prodotto e quoziente.
+    for (const index of [0, 1, 2]) {
       expect(functions(index)).not.toMatch(/exp|ln|sin|cos/);
     }
-    // Il bazar porta prodotto e quoziente, la torre la catena.
     expect(functions(2)).toMatch(/\)\*\(|\)\//);
-    expect(functions(3)).toMatch(/\)\^\d/);
-    // L'Hammam delle Soglie (ex Vento e Campane) porta esponenziali e logaritmi;
-    // seno e coseno sono rimandati alla Madrasa extra (tre-stanze-nuove.md).
-    expect(functions(5)).toMatch(/exp/);
-    expect(functions(5)).toMatch(/ln/);
-    expect(functions(5)).not.toMatch(/sin|cos/);
+    // Torre: seno e coseno; specchi: esponenziali e logaritmi.
+    expect(functions(3)).toMatch(/sin/);
+    expect(functions(3)).toMatch(/cos/);
+    expect(functions(3)).not.toMatch(/exp|ln/);
+    expect(functions(4)).toMatch(/exp/);
+    expect(functions(4)).toMatch(/ln/);
+    expect(functions(4)).not.toMatch(/sin|cos/);
+    // Prima dell'Hammam niente catena: nessun argomento diverso da x nelle
+    // funzioni elementari e nessuna potenza di una parentesi.
+    for (const index of [0, 1, 2, 3, 4]) {
+      for (const mechanism of mechanismsOf(index)) {
+        const f = mechanism.functionSympy;
+        expect(f, mechanism.id).not.toMatch(/(exp|sin|cos)\((?!x\))/);
+        expect(f, mechanism.id).not.toMatch(/\)\^/);
+      }
+    }
+    // Hammam e osservatorio portano la catena.
+    expect(functions(5)).toMatch(/\)\^|(exp|sin|cos|sqrt)\((?!x\))/);
+    expect(functions(6)).toMatch(/\)\^/);
   });
 
   it("tiene la sala del tesoro come stanza segreta", () => {

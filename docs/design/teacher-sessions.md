@@ -85,6 +85,14 @@ true`). Il backend li sa già verificare; il gioco per ora li esclude da scena,
 punteggio e completamento. Il pannello docente deciderà se attivarli per una
 sessione.
 
+Allo stesso modo il docente sceglie, per sessione, se ci sono le **stanze
+extra** (tesoro, Madrasa e le prossime): sono facoltative e si aprono dal
+meccanismo segreto della sala di cui approfondiscono il tema. Stanze extra e
+meccanismi segreti alimentano il bottino del ladro, che si vede solo nel
+finale e si misura su quello che la sessione rendeva disponibile
+(`campaign.md`, sezione 0). Senza docente, per ora, le stanze extra sono
+aperte (decisione del 10 dicembre 2026).
+
 ## Capitoli aperti
 
 Oggi i capitoli si aprono in sequenza e `?stanza=` apre un capitolo anche se è
