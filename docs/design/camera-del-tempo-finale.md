@@ -135,7 +135,7 @@ dalla fase N) e `tm-until-N` (spariscono dalla fase N), in `time.css`.
 | Fase               | Cosa cambia                                                                                                                     |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
 | 0 · **Corruzione** | Velatura fitta, cielo rosso e fermo, crepe rosse nel muro, braci sospese, fiamme rosse immobili, sigilli carminio, sabbia nera. |
-| 1 · **Crepa**      | Una vena di lapislazzuli si disegna nel pavimento; le braci ricominciano a cadere.                                              |
+| 1 · **Crepa**      | Le braci ricominciano a cadere. (La vena di lapislazzuli nel pavimento è stata tolta il 2026-12-10: restava come riga azzurra.) |
 | 2 · **Ingranaggi** | L'arco torna d'oro, le ruote girano, le crepe passano all'ambra.                                                                |
 | 3 · **Vetro**      | La sabbia si fa d'oro e scorre nel collo; maioliche turchesi sulla fascia bassa.                                                |
 | 4 · **Fiamme**     | Bracieri azzurri e vivi; archi delle finestre bordati di lapislazzuli e oro, con rosette; le crepe si spengono.                 |
