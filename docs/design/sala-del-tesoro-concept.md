@@ -75,3 +75,7 @@ L'Hammam (che sostituisce `c5`) è la sala sotterranea dimenticata del palazzo. 
 2. Aggiornare `intro` e `outro` di `s1` solo se serve a nominare la grotta abitata.
 3. Rifare la scena in `game/rooms/treasure.ts` / `treasure.css` secondo le sezioni 3-5, con screenshot di verifica prima di procedere.
 4. Aggiornare `style.md` (sezione tesoro) e `CREDITS.md`.
+
+## Finale doppio (10 dicembre 2026)
+
+Se la sala del tesoro è completata, la tavola dell'alba del finale cambia: il ladro esce dal palazzo con le tasche piene d'oro invece che a mani vuote (`docs/design/narrative.md`, sezione 6; `treasureFound()` in `game/main.ts`). Perché il finale col tesoro sia raggiungibile giocando serve decidere l'accesso alla sala (domanda aperta sopra): oggi ci si arriva solo con `?stanza=tesoro`.

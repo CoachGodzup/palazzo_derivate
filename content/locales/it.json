@@ -162,6 +162,7 @@
     "mastery": "Il punteggio racconta questa partita, non il tuo apprendimento.",
     "continue": "Prosegui",
     "next": "Prosegui: {name}",
+    "finale": "Ascolta il finale",
     "review": "Rivedi il riepilogo",
     "replay": "Ricomincia la stanza"
   },
@@ -176,8 +177,7 @@
     "next": "Avanti",
     "skip": "Salta",
     "room": "Dialogo nella sala",
-    "complete": "Dialogo a sala completata",
-    "finale": "Dialogo finale"
+    "complete": "Dialogo a sala completata"
   },
   "speakers": {
     "racconto": "Racconta Sherazade",
@@ -302,11 +302,48 @@
     },
     "finale": {
       "label": "Finale: il Meccanismo del Tempo riparte",
-      "visirAlt": "Un vecchio visir dalla barba bianca, in piedi su un tappeto.",
+      "credit": "Tavole di Edmund Dulac (1907) e di al-Jazari, Libro dei congegni meccanici (1315)",
+      "outroAlt": "Un orologio ad acqua a forma di elefante, con una torre, figure meccaniche, un serpente e un uccello sulla cupola.",
+      "plates": [
+        {
+          "alt": "Un palazzo illuminato nella notte, riflesso in un lungo canale fra alberi scuri.",
+          "text": "Il palazzo tornò in movimento, poco alla volta. Prima l'acqua: la goccia sospesa sopra la vasca cadde, e le fontane ripresero a scorrere."
+        },
+        {
+          "alt": "Un uomo con il bastone cammina in una strada assolata; due bambini lo spiano da dietro un muro.",
+          "text": "Poi le ombre. Sui muri della Corte delle Meridiane avanzarono di nuovo, piano, come se non si fossero mai fermate."
+        },
+        {
+          "alt": "Un asino fa girare una ruota dentata che solleva l'acqua da una vasca: un congegno disegnato da al-Jazari.",
+          "text": "Gli ingranaggi ruotarono, dente dopo dente, e ogni ruota passò il movimento alla successiva."
+        },
+        {
+          "alt": "Due giovani accanto a una vasca, sotto la luna, davanti a una moschea con la cupola.",
+          "text": "E le stelle, ferme da chissà quanto, ripresero il loro cammino nel cielo."
+        },
+        {
+          "alt": "Un vecchio visir dalla barba bianca, in piedi su un tappeto, davanti a una donna che lo accusa.",
+          "text": "Il Visir perse il controllo del meccanismo. Non ci fu nessun duello, mio Sultano: il Tempo, semplicemente, smise di obbedirgli."
+        }
+      ],
       "next": "Prosegui",
+      "dialogueLabel": "Finale: la porta si apre",
+      "dialogueNext": "Esci dal palazzo",
       "closeLabel": "Finale: racconta Sherazade",
+      "epilogue": [
+        {
+          "alt": "Un vecchio dalla lunga barba bianca, con un grande turbante e il bastone, accompagnato da un uomo più giovane in un cortile.",
+          "text": "E il Visir? Alcuni dicono che si pentì, altri che finì in prigione, altri ancora che scomparve con l'ultimo granello della clessidra. Su questo, mio Sultano, i racconti non sono d'accordo."
+        },
+        {
+          "alt": "Un uomo con due asini carichi di legna, fra le palme, nella luce gialla del mattino; in lontananza una città.",
+          "text": "All'alba la città si svegliò come ogni mattina. Il giovane ladro aveva cercato una borsa d'oro e perso persino la strada di casa. Ora la ritrovava, sbadigliando, a mani vuote. Per una volta."
+        }
+      ],
+      "dawnTreasure": "All'alba la città si svegliò come ogni mattina. Il giovane ladro aveva cercato una borsa d'oro e perso persino la strada di casa. Ora la ritrovava, sbadigliando, con le tasche piene d'oro. Il mese senza rubare poteva cominciare domani.",
       "closeAlt": "Il palazzo dorato nella luce dell'alba.",
       "close": "E così terminò la straordinaria fuga del giovane ladro. Ma questa, mio Sultano, è un'altra storia...",
+      "restart": "Ricomincia dalla prima pagina",
       "closeButton": "Chiudi il libro"
     }
   }

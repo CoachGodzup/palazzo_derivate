@@ -26,6 +26,7 @@ interface Line {
   who: Who;
   when?: string;
   text: string;
+  revealed?: boolean;
 }
 interface Room {
   slug: string;
@@ -139,6 +140,17 @@ const RACCORDI = new Set([
   "Il cielo si muove... No! Il Tempo deve restare fermo!",
   "Lo dici a un ladro? Io non sto fermo nemmeno quando dormo.",
   "Il Tempo... mi sfugge!",
+  // L'epilogo: la porta si apre (game/prologue.ts, showFinale).
+  "Pensare che ho sempre usato il grimaldello.",
+  // La rivelazione della Voce, alter ego del Visir (decisione del 2026-12-10).
+  "Quella voce... La conosco...",
+  "...È la mia.",
+  // La spiegazione del Visir, scritta dall'utente.
+  "Non sapevo accettare che lo stato delle cose cambiasse. E ciò mi ha consumato: volevo bloccare il tempo, fermarlo in un istante perfetto, in modo tale che non si consumasse.",
+  "Ma alla fine, come i più bei fiori appassiscono, anche lo stato delle cose cambia, per diventare qualcosa di nuovo e altrettanto bello.",
+  "La tua, sì. Di quando eri giovane, e guardavi il tempo scorrere senza volerlo fermare.",
+  "Fammi capire: per tutto questo tempo mi ha aiutato il mio nemico?",
+  "Sono ciò che hai lasciato fuori, quando hai fermato il Tempo.",
 ]);
 
 /**
@@ -281,9 +293,19 @@ describe("gate di coerenza con il documento di progetto", () => {
     }
   });
 
-  it("lascia segreta l'identità della Voce (§6)", () => {
-    for (const line of spoken.filter((l) => l.who === "voce")) {
-      expect(line.text).not.toMatch(/\b(ero|sono) (il|la) /i);
+  it("lascia segreta l'identità della Voce fino al finale (§6)", () => {
+    // Si rivela solo nel dialogo finale della Camera: è un alter ego del Visir.
+    const finale = rooms.find((room) => room.slug === "camera")!.lines!;
+    const revealIndex = finale.findIndex((l) => l.who === "voce" && l.revealed);
+    expect(revealIndex, "manca la rivelazione della Voce").toBeGreaterThan(-1);
+    expect(finale[revealIndex].when).toBe("complete");
+    const before = spoken.filter((l) => l.who === "voce" && !l.revealed);
+    for (const line of before) {
+      expect(line.text).not.toMatch(/\b(ero|sono) (il|la) |\bsono ciò\b|\bVisir\b/i);
+    }
+    // Dopo la rivelazione la Voce ha sempre il suo volto.
+    for (const line of finale.slice(revealIndex).filter((l) => l.who === "voce")) {
+      expect(line.revealed, line.text).toBe(true);
     }
   });
 });

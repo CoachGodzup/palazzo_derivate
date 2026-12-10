@@ -80,6 +80,8 @@ interface RoomLine {
    */
   when: string;
   text: string;
+  /** Solo per la Voce, dopo la rivelazione del finale (`DialogueLine.revealed`). */
+  revealed?: boolean;
 }
 
 /** I capitoli con i numeri romani del documento di progetto (I–VIII). */
@@ -702,22 +704,107 @@ function completeRoomIfDone(): void {
     window.setTimeout(() => gameAudio.changeTrack(finale.music, finale.musicAt), 1500);
   }
   // Poi il dialogo della sala completata, il riepilogo e infine la tavola di
-  // Sherazade, prima di passare al capitolo successivo.
-  window.setTimeout(
-    () => {
-      showPassage(
-        {
-          slug: room.slug,
-          number: room.number,
-          outro: room.outro,
-          dialogue: linesFor("complete"),
-        },
-        leavePassage,
-        showCompletion,
-      );
+  // Sherazade, prima di passare al capitolo successivo. Nella Camera il
+  // pulsante «Ascolta il finale» compare poco dopo che la clessidra si è girata.
+  if (finale) {
+    markRoundCompleted();
+    showFinaleButtonAfterFlip();
+  }
+  finaleTimer = window.setTimeout(playPassage, finale ? 1500 + finale.passageAt : 3200);
+}
+
+/**
+ * Mostra «Ascolta il finale» 0,6 s dopo la fine della rotazione della clessidra
+ * (`tm-flip` in `rooms/time.css`). Senza animazione (movimento ridotto) l'evento
+ * non arriva: il pulsante compare comunque dopo 4 s.
+ */
+function showFinaleButtonAfterFlip(): void {
+  const stage = element("room-stage");
+  let shown = false;
+  const show = (): void => {
+    if (shown) return;
+    shown = true;
+    stage.removeEventListener("animationend", onEnd);
+    window.setTimeout(() => {
+      if (isRoomComplete()) stage.classList.add("is-admiring");
+    }, 600);
+  };
+  const onEnd = (event: AnimationEvent): void => {
+    if (event.animationName === "tm-flip") show();
+  };
+  stage.addEventListener("animationend", onEnd);
+  window.setTimeout(show, 4000);
+}
+
+/** L'attesa prima del passaggio (o del finale) dopo l'ultima soluzione. */
+let finaleTimer: number | undefined;
+
+/** Il passaggio completo: dialogo della sala, riepilogo e tavole di Sherazade. */
+function playPassage(): void {
+  window.clearTimeout(finaleTimer);
+  finaleTimer = undefined;
+  showPassage(
+    {
+      slug: room.slug,
+      number: room.number,
+      outro: room.outro,
+      dialogue: linesFor("complete"),
+      treasure: treasureFound(),
+      restart: restartGame,
     },
-    finale ? 1500 + finale.passageAt : 3200,
+    leavePassage,
+    showCompletion,
   );
+}
+
+/**
+ * I giri terminati: quante volte la Camera del Tempo è stata completata, e
+ * quando l'ultima. Sta in una chiave sua, che «Ricomincia dalla prima pagina»
+ * non cancella. Si conta una volta per giro (riascoltare il finale non conta).
+ */
+const ROUNDS_KEY = "palazzo-derivate:giri";
+
+function markRoundCompleted(): void {
+  try {
+    const saved = JSON.parse(localStorage.getItem(ROUNDS_KEY) ?? "{}") as { completati?: unknown };
+    const done = typeof saved.completati === "number" ? saved.completati : 0;
+    localStorage.setItem(
+      ROUNDS_KEY,
+      JSON.stringify({ completati: done + 1, ultimo: new Date().toISOString() }),
+    );
+  } catch {
+    // Senza localStorage il giro non resta segnato.
+  }
+}
+
+/**
+ * Ricomincia la partita dalla prima pagina (ultima tavola del finale): cancella
+ * i progressi (stanze, iscrizioni del taccuino, prologo e tangente già visti) e
+ * torna alla corte, dove il prologo si riapre da solo. Restano lingua, audio,
+ * anteprima e i giri terminati.
+ */
+const GAME_KEYS = [
+  "palazzo-derivate:gioco",
+  PAGES_KEY,
+  "palazzo-derivate:prologo-visto",
+  "palazzo-derivate:tangente-vista",
+];
+
+function restartGame(): void {
+  try {
+    for (const key of Object.keys(localStorage)) {
+      if (GAME_KEYS.some((prefix) => key.startsWith(prefix))) localStorage.removeItem(key);
+    }
+  } catch {
+    // Senza localStorage non c'è niente da cancellare.
+  }
+  window.location.assign(window.location.pathname);
+}
+
+/** Vero se è completa la stanza segreta del tesoro: cambia l'alba del finale. */
+function treasureFound(): boolean {
+  const treasure = data.rooms.find((candidate) => candidate.slug === "tesoro");
+  return treasure !== undefined && isStoredRoomComplete(treasure);
 }
 
 /**
@@ -936,6 +1023,7 @@ function resetRoom(): void {
   state.mechanisms = Object.fromEntries(mechanisms.map((m) => [m.id, emptyProgress()]));
   save();
   activeMechanismId = null;
+  window.clearTimeout(finaleTimer);
   element<HTMLDialogElement>("puzzle-dialog").close();
   element<HTMLDialogElement>("confirm-dialog").close();
   render();
@@ -1295,11 +1383,21 @@ function applyRoomCopy(): void {
 
   // Mentre si ammira la stanza completata, in basso resta il passaggio: apre la
   // tavola del racconto e poi porta al capitolo successivo.
-  element("room-next-label").textContent = nextRoom
-    ? (copy.next ?? t("completion.next", { name: nextRoom.name }))
-    : t("completion.review");
+  // Nella Camera del Tempo il pulsante riapre tutto il finale: c'è sempre, a
+  // sala completata, anche dopo aver ricaricato la pagina.
+  const finaleRoom = Boolean(scene.finale);
+  element("room-next-label").textContent = finaleRoom
+    ? t("completion.finale")
+    : nextRoom
+      ? (copy.next ?? t("completion.next", { name: nextRoom.name }))
+      : t("completion.review");
+  if (finaleRoom && isRoomComplete()) element("room-stage").classList.add("is-admiring");
   element("room-next-button").addEventListener("click", () => {
     gameAudio.play("click");
+    if (finaleRoom) {
+      playPassage();
+      return;
+    }
     showPassageStory(
       {
         slug: room.slug,

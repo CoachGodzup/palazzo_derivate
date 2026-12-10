@@ -189,21 +189,6 @@
   }
 }
 
-/* --- Vena di lapislazzuli: si disegna da sinistra a destra ------------------ */
-
-.room-stage:not([data-phase="0"]) .tm-vein {
-  animation: tm-vein-in 2s ease-out both;
-}
-
-@keyframes tm-vein-in {
-  from {
-    clip-path: inset(0 100% 0 0);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-  }
-}
-
 /* --- Ingranaggi: fermi, girano dalla fase 2 --------------------------------- */
 
 .tm-gear,
@@ -380,13 +365,11 @@
   .tm-ember,
   .tm-gear,
   .tm-flicker,
-  .tm-vein,
   .tm-hg-red,
   .layer.is-on .tm-seal-ring,
   .layer.is-on .tm-hg-gold,
   .layer.is-on .tm-flip,
   .layer.is-on .tm-wave,
-  .room-stage .tm-vein,
   .room-stage .tm-gear,
   .room-stage .tm-hg-red {
     animation: none;

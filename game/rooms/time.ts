@@ -13,7 +13,7 @@
  * livelli. Ogni sigillo acceso porta una fase (`data-phase` sullo stage, da
  * 0 a 6), e ogni fase spegne qualcosa e ne accende un'altra (`time.css`):
  *
- * 1. crepa: una vena di lapislazzuli nel pavimento, le braci ricominciano a cadere;
+ * 1. crepa: le braci ricominciano a cadere;
  * 2. ingranaggi: l'arco torna d'oro, le ruote girano, le crepe diventano ambra;
  * 3. vetro: le ampolle si schiariscono, la sabbia si fa d'oro e scorre, compaiono le maioliche;
  * 4. fiamme: i bracieri passano all'azzurro, gli archi delle finestre si decorano;
@@ -368,6 +368,17 @@ for (let j = 0; j < FLOOR_ROWS.length - 1; j += 1) {
   }
 }
 
+/**
+ * Il tappeto davanti al portale: i lati seguono due fughe del pavimento (±3
+ * piastrelle), così puntano al punto di fuga come le piastrelle. Le fenditure
+ * della sala corrotta corrono sugli stessi lati (`cracks`).
+ */
+const CARPET_HALF = 3;
+const CARPET_TOP = FLOOR + 6;
+const CARPET_NEAR = FLOOR_ROWS[4];
+const carpetSide = (side: -1 | 1, from: number, to: number): string =>
+  `M ${floorX(side * CARPET_HALF, from).toFixed(1)} ${from} L ${floorX(side * CARPET_HALF, to).toFixed(1)} ${to.toFixed(1)}`;
+
 /** Pavimento a scacchi di marmo e lapislazzuli, in prospettiva verso il portale. */
 function floor(): string {
   const tiles = TILES.map(({ i, j, points }) => {
@@ -375,8 +386,15 @@ function floor(): string {
     return `<polygon points="${points}" fill="${fill}" stroke="#b8923e" stroke-width="2"/>`;
   }).join("");
   // Un tappeto davanti al portale, rosso scuro con bordo d'oro.
-  const near = FLOOR_ROWS[4];
-  const carpet = `<polygon points="${floorX(-3, FLOOR + 6)},${FLOOR + 6} ${floorX(3, FLOOR + 6)},${FLOOR + 6} ${floorX(3.6, near)},${near} ${floorX(-3.6, near)},${near}" fill="#9c2a2a" stroke="${GOLD}" stroke-width="5"/>`;
+  const corners = [
+    [-CARPET_HALF, CARPET_TOP],
+    [CARPET_HALF, CARPET_TOP],
+    [CARPET_HALF, CARPET_NEAR],
+    [-CARPET_HALF, CARPET_NEAR],
+  ]
+    .map(([i, y]) => `${floorX(i, y).toFixed(1)},${y.toFixed(1)}`)
+    .join(" ");
+  const carpet = `<polygon points="${corners}" fill="#9c2a2a" stroke="${GOLD}" stroke-width="5"/>`;
   return `<g>${rect(-1300, FLOOR, 3900, 2000, IVORY)}${tiles}${carpet}</g>`;
 }
 
@@ -694,10 +712,10 @@ function cracks(): string {
     `M ${alfizRight} ${ARCADE} H 1500`,
     `M -200 ${CORNICE} H 260`,
     `M 1020 ${CORNICE} H 1500`,
-    // Le fughe del pavimento, dal portale verso chi guarda.
+    // Le fughe del pavimento, dal portale verso chi guarda, lungo i lati del tappeto.
     `M 220 ${FLOOR + 2} H 1060`,
-    `M 570 ${FLOOR} L 430 ${FLOOR + 140}`,
-    `M 710 ${FLOOR} L 850 ${FLOOR + 140}`,
+    carpetSide(-1, FLOOR, CARPET_NEAR),
+    carpetSide(1, FLOOR, CARPET_NEAR),
   ];
   const draw = (color: string, hot: string): string =>
     paths
@@ -708,12 +726,6 @@ function cracks(): string {
     group("tm-until-2", draw("#ffc21a", "#fff6c8")) +
       group("tm-from-2", draw("#ffe27a", "#fffbe6")),
   );
-}
-
-/** La vena di lapislazzuli che corre nelle fughe del pavimento (fase 1). */
-function vein(): string {
-  const d = `M -1300 ${FLOOR + 30} H 2600`;
-  return group("tm-from-1 tm-vein", line(d, LAPIS, 7) + line(d, "#cfe2ff", 2));
 }
 
 /** Braci sospese a mezz'aria: ferme, poi cadono (fase 1), poi spariscono (fase 5). */
@@ -800,7 +812,6 @@ function background(): string {
     `</g>` +
     corruption() +
     cracks() +
-    vein() +
     brazier(292) +
     brazier(988) +
     embers()
