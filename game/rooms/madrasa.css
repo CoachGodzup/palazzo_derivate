@@ -1,0 +1,229 @@
+/*
+ * La Madrasa delle Geometrie: tessere che tornano al loro posto e retta della
+ * pendenza, disco dell'astrolabio e indice, portali che si illuminano insieme,
+ * spicchi della cupola che si accendono a turno, campanelli e onde, stella che
+ * ruota a stanza completata. Solo `transform` e `opacity`; tutto fermo con
+ * `prefers-reduced-motion`. Le classi hanno il prefisso `md-`; le animazioni
+ * dei meccanismi partono solo dentro un livello acceso.
+ */
+
+.md-center {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+
+/* Tessere: volano dal pavimento al loro buco. */
+.layer.is-on .md-tile {
+  animation: md-fly 1.1s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+  animation-delay: var(--d, 0s);
+}
+
+@keyframes md-fly {
+  from {
+    transform: translate(var(--fx), var(--fy)) rotate(var(--fr));
+  }
+}
+
+/* Retta della pendenza: parte piatta e si alza sempre più ripida. */
+.layer.is-on .md-slope {
+  transform-origin: 0 0;
+  animation: md-slope 7s cubic-bezier(0.5, 0, 0.7, 1) 1.8s infinite alternate both;
+}
+
+@keyframes md-slope {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-74deg);
+  }
+}
+
+/* Astrolabio: il disco gira, l'indice sale verso un angolo che resta sotto 90 gradi. */
+.layer.is-on .md-wheel {
+  animation: md-spin 22s linear infinite;
+}
+
+@keyframes md-spin {
+  from {
+    transform: rotate(14deg);
+  }
+  to {
+    transform: rotate(374deg);
+  }
+}
+
+.md-alidada {
+  transform-origin: 0 0;
+}
+
+.layer.is-on .md-alidada {
+  animation: md-alidada 6s cubic-bezier(0.2, 0.8, 0.4, 1) infinite alternate;
+}
+
+@keyframes md-alidada {
+  from {
+    transform: rotate(38deg);
+  }
+  to {
+    transform: rotate(-52deg);
+  }
+}
+
+/* Portali: la luce pulsa, uguale nei due. */
+.layer.is-on .md-glow {
+  animation: md-pulse 2.8s ease-in-out infinite alternate;
+}
+
+@keyframes md-pulse {
+  from {
+    opacity: 0.55;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+/* Cupola: gli spicchi si accendono uno dopo l'altro. */
+.layer.is-on .md-wedge {
+  animation: md-wedge 2.64s ease-in-out infinite both;
+  animation-delay: var(--d, 0s);
+}
+
+@keyframes md-wedge {
+  0% {
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.8;
+  }
+  32%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Campanelli: oscillano ognuno col suo periodo, appesi alla catenella. */
+.md-bell {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+}
+
+.layer.is-on .md-bell {
+  animation: md-swing var(--p, 2.4s) ease-in-out infinite alternate;
+}
+
+@keyframes md-swing {
+  from {
+    transform: rotate(calc(var(--a, 1) * -11deg));
+  }
+  to {
+    transform: rotate(calc(var(--a, 1) * 11deg));
+  }
+}
+
+/* Onde sonore: si allargano dalla cupola e svaniscono. */
+.layer.is-on .md-ring {
+  animation: md-ring 3.6s ease-out infinite both;
+  animation-delay: var(--d, 0s);
+}
+
+@keyframes md-ring {
+  from {
+    opacity: 0.75;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.3);
+  }
+}
+
+.layer.is-on .md-tip {
+  animation: md-pulse 1.6s ease-in-out infinite alternate;
+}
+
+/* Stella sospesa: giro lento. */
+.room-stage.is-complete .layer-background .md-turn {
+  animation: md-turn var(--t, 40s) linear infinite;
+}
+
+@keyframes md-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Mosaico del pavimento: le tessere a stella compaiono a ondate dal centro verso i bordi. */
+.md-ftile {
+  stroke: #3a2418;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+
+.md-ftile.c0 {
+  fill: #2fa3a0;
+}
+
+.md-ftile.c1 {
+  fill: #e0b04a;
+}
+
+.md-ftile.c2 {
+  fill: #7fd0b5;
+}
+
+.md-ftile.c3 {
+  fill: #b8693e;
+}
+
+.md-ftile.c4 {
+  fill: #f3ead8;
+}
+
+.room-stage.is-complete .layer-background .md-ftile {
+  animation: md-ftile 0.9s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+  animation-delay: var(--d, 0s);
+}
+
+@keyframes md-ftile {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .room-stage.is-complete .layer-background .md-ftile {
+    animation: none;
+  }
+
+  .layer.is-on .md-tile,
+  .layer.is-on .md-slope,
+  .layer.is-on .md-wheel,
+  .layer.is-on .md-alidada,
+  .layer.is-on .md-glow,
+  .layer.is-on .md-wedge,
+  .layer.is-on .md-bell,
+  .layer.is-on .md-ring,
+  .layer.is-on .md-tip,
+  .room-stage.is-complete .layer-background .md-turn {
+    animation: none;
+  }
+
+  .layer.is-on .md-slope {
+    transform: rotate(-38deg);
+  }
+
+  .layer.is-on .md-alidada {
+    transform: rotate(-20deg);
+  }
+
+  .layer.is-on .md-wedge {
+    opacity: 0;
+  }
+}

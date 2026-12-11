@@ -206,25 +206,22 @@ La sala usa anche asset già presenti: `assets/tower/arch/column.png` (pilastri 
 fusto della bilancia), `assets/tower/kenney/` (pavimento, catena, stella, torce)
 e il cielo di `rooms/sky.ts`.
 
-| File                                   | Originale                                                                                        | Ritocco                                                                                                              |
-| -------------------------------------- | ------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------- |
-| `chest_closed.svg`, `chest_open.svg`   | spriteattack, `FreeArt_treasurchest.svg` (primo e terzo forziere del foglio)                     | ritaglio con `viewBox` (via cornice tratteggiata e marchio), metadati Inkscape tolti, contorno `#000000` → `#3a2418` |
-| `rock_center.svg`                      | New Platformer Pack, `Vector/Tiles/terrain_stone_block_center.svg`                               | pietra scaldata: `#CFD5DA→#e0b47a`, `#BBC4CB→#c99a62`, `#A6B2BB→#ad7f4c`                                             |
-| `boulder.svg`                          | `Vector/Tiles/rock.svg`                                                                          | scaldato come la roccia, contorno                                                                                    |
-| `bricks.svg`                           | `Vector/Tiles/bricks_brown.svg`                                                                  | contorno                                                                                                             |
-| `ladder_mid.svg`                       | `Vector/Tiles/ladder_mid.svg`                                                                    | contorno; legno scurito (`#DE7E4F→#b8683f`, `#BD6341→#9a512f`, `#9F5438→#7f4128`)                                    |
-| `beam.svg`                             | `Vector/Tiles/bridge.svg`                                                                        | contorno (allungato in scena)                                                                                        |
-| `casket_closed.svg`, `casket_open.svg` | `Vector/Tiles/block_strong_empty.svg`, `block_strong_empty_active.svg`                           | contorno                                                                                                             |
-| `lock_red.svg`                         | `Vector/Tiles/lock_red.svg`                                                                      | contorno                                                                                                             |
-| `gem_rossa/blu/verde/gialla.svg`       | `Vector/Tiles/gem_red/blue/green/yellow.svg`                                                     | contorno                                                                                                             |
-| `dust.png`                             | Particle Pack, `PNG/dirt_02.png` (https://opengameart.org/content/particle-pack-80-sprites, CC0) | luminanza usata come trasparenza, tinta sabbia `#e8c48a` (Pillow)                                                    |
+| File                                 | Originale                                                                    | Ritocco                                                                                                                                                       |
+| ------------------------------------ | ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `chest_closed.svg`, `chest_open.svg` | spriteattack, `FreeArt_treasurchest.svg` (primo e terzo forziere del foglio) | un solo forziere per file, tolti riflessi bianchi e stelle, metadati e stili ridondanti, numeri arrotondati (da 53 a 9–15 KB), contorno `#000000` → `#3a2418` |
+| `rock_center.svg`                    | New Platformer Pack, `Vector/Tiles/terrain_stone_block_center.svg`           | pietra scaldata: `#CFD5DA→#e0b47a`, `#BBC4CB→#c99a62`, `#A6B2BB→#ad7f4c`                                                                                      |
+| `bricks.svg`                         | `Vector/Tiles/bricks_brown.svg`                                              | contorno                                                                                                                                                      |
+| `ladder_mid.svg`                     | `Vector/Tiles/ladder_mid.svg`                                                | contorno; legno scurito (`#DE7E4F→#b8683f`, `#BD6341→#9a512f`, `#9F5438→#7f4128`)                                                                             |
+| `beam.svg`                           | `Vector/Tiles/bridge.svg`                                                    | contorno (allungato in scena)                                                                                                                                 |
+| `gem_rossa/blu/verde/gialla.svg`     | `Vector/Tiles/gem_red/blue/green/yellow.svg`                                 | contorno                                                                                                                                                      |
 
-Disegnati in codice, perché nessun pack li ha o per raccordo: i piatti della
-bilancia (scodella d'ottone con tre cordicelle; il giogo è `beam.svg`, il fusto
-`column.png`, le catene quelle della torre), le monete (ellissi d'oro, in tinta
-con quelle del forziere di spriteattack), i mucchi di monete, le nicchie ad arco
-e la fessura dello spiraglio nella roccia, la cornice scavata e la crepa
-dell'uscita, le ombre e i raggi di luce (`treasure.ts`).
+Disegnati in codice, perché nessun pack li ha o per raccordo (`treasure.ts`):
+il pavimento di lastre d'arenaria e i tappeti, i mucchi di monete (un solo
+modulo ripetuto con `<use>`), la bilancia del cambiavalute (piatti a mezzaluna,
+basamento e ago; il giogo è `beam.svg`, il fusto `column.png`, le catene quelle
+della torre), lo scrigno delle radici con il suo lucchetto, la nuvola di polvere
+dell'uscita, le nicchie ad arco e la fessura dello spiraglio nella roccia, la
+cornice scavata e la crepa dell'uscita, le ombre e i raggi di luce.
 
 ### Bazar degli alchimisti — `assets/bazaar/`
 
@@ -399,6 +396,35 @@ ante; `assets/tower/kenney/`: pavimento, stella) e
 | `door.svg`      | disegnato in SVG (porta ad arco con stella)      |
 
 Ispirazione architettonica: Baños de Comares (Alhambra) e Bañuelo di Granada.
+
+### La Madrasa delle Geometrie — `assets/madrasa/`
+
+La sala è quasi tutta costruita in codice da pochi moduli ripetuti (peso degli asset
+sotto i 50 KB). Asset **CC0 / pubblico dominio** (Openclipart: testo in
+`assets/madrasa/LICENSE-Openclipart.txt`; Commons: `LICENSE-Wikimedia-Commons.txt`) e **un solo file CC BY-SA 3.0**, il pannello girih del pavimento (testo della licenza in
+`assets/madrasa/LICENSE-CC-BY-SA-3.0.txt`). La sala riusa anche
+`assets/tower/arch/wall.png` e `dado.png` (Desert Mosque and Madrasa Courtyard, CC0)
+e il cielo comune `sky("mattina")`. I blu degli originali sono portati a turchese o
+verde acqua; contorno `#3a2418`.
+
+| File                                                                    | Originale                                                                                                                                                                                      | Ritocco                                                                                                                                                                                                                                                                                                                                                   |
+| ----------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `girih-pannello.svg`                                                    | **«Girih tiles4»** di **Cronholm144**, Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Girih_tiles4.svg, licenza **CC BY-SA 3.0** (https://creativecommons.org/licenses/by-sa/3.0/) | solo le 52 tessere del rettangolo usato, coordinate arrotondate, cinque classi di colore (turchese, oro, verde acqua, terracotta, avorio) assegnate dal codice; **il file ritoccato, e il mosaico del pavimento che ne deriva (tessere ritagliate e messe in prospettiva in `rooms/madrasa.ts`), restano distribuiti con la stessa licenza CC BY-SA 3.0** |
+| `astrolabio-madre.svg`, `astrolabio-rete.svg`, `astrolabio-alidada.svg` | Commons «Astrolabe mater / rete / alidade icon» (User:Ulugh, CC0), https://commons.wikimedia.org/wiki/File:Astrolabe_mater_icon.svg                                                            | sagome nere → ottone con contorno `#3a2418`                                                                                                                                                                                                                                                                                                               |
+| `calotta.svg`                                                           | Openclipart 223468 «Rainbow Half Dome» (GDJ), https://openclipart.org/detail/223468                                                                                                            | 12 spicchi alterni turchese e verde acqua, contorno `#3a2418`                                                                                                                                                                                                                                                                                             |
+| `campanello.svg`                                                        | Openclipart 22885 «Yellow Bell Icon» (chovynz), https://openclipart.org/detail/22885                                                                                                           | giallo → bronzo `#c9953f`, contorno `#3a2418`                                                                                                                                                                                                                                                                                                             |
+
+Disegnati in codice (`rooms/madrasa.ts`), perché nessun asset li ha o per alleggerire:
+muro basso con coronamento e fascia, **pishtaq** con l'arco acuto e i pennacchi,
+**muqarnas** (sotto la calotta e lungo l'arco), **minareti bassi**, pavimento a maioliche
+in prospettiva, cornici, nicchia e basamento dell'astrolabio, piedistalli, dais della cupola,
+**retta della pendenza**, onde sonore, catene, la **stella a otto punte** sospesa (due
+quadrati ruotati) e la **messa in prospettiva** del mosaico del pavimento a sala completata (pannelli girih ritagliati, da bordo a bordo). Moduli ripetuti: il **reticolo girih**
+(una cella 40 × 40 come pattern: fasce, pennacchi, tamburo, portali), la **tessera** del
+mosaico (un solo `<symbol>` usato nove volte), il **rosone** a sedici punte del disco
+dell'astrolabio e la **scala dei gradi** (cerchi tratteggiati); tamburo e portali sono
+ricostruiti da questi moduli, ispirati ai rilievi di Humayun's Tomb di Nina Garman (CC0), ma
+non ne usano più i file. Animazioni in `rooms/madrasa.css`.
 
 ### Camera del Tempo — `assets/time/`
 
