@@ -38,6 +38,7 @@ import { TOWER } from "./tower";
 import { verifyDerivative, type VerificationStatus } from "./verify";
 import { duelDue, duelRecord, duelRequested, openDuel, sealWon } from "./duel";
 import { duelDebugTool } from "./duel-debug";
+import { DUEL_AFTER } from "../fighter/themes";
 import { sessionSettings } from "./session";
 
 interface Mechanism {
@@ -176,12 +177,22 @@ const storageKey = (target: Room): string => `palazzo-derivate:gioco:${target.sl
 function selectRoom(): Room {
   const slug = new URLSearchParams(window.location.search).get("stanza");
   const found =
-    data.rooms.find((candidate) => candidate.slug === slug) ??
+    data.rooms.find((candidate) => candidate.slug === (slug === LOGGIA ? duelRoom?.slug : slug)) ??
     sequence.find((candidate) => !isStoredRoomComplete(candidate)) ??
     sequence[0];
   if (!found) throw new Error("Nessun capitolo configurato.");
   return found;
 }
+
+/**
+ * La loggia del Visir (`?stanza=loggia`): la stanza del duello, fra il Bazar e
+ * il capitolo successivo. Il Bazar si chiude col suo passaggio come le altre
+ * sale e porta qui; la loggia apre il duello e, finito, prosegue. Usa la scena
+ * del Bazar (già accesa) dietro l'arena a tutto schermo.
+ */
+const LOGGIA = "loggia";
+const duelRoom = data.rooms.find((candidate) => candidate.id === DUEL_AFTER);
+const inLoggia = new URLSearchParams(window.location.search).get("stanza") === LOGGIA;
 
 const room = selectRoom();
 const roomIndex = sequence.indexOf(room);
@@ -821,7 +832,16 @@ function restartGame(): void {
  * meccanismi come al primo tentativo e fa partire il finale della stanza.
  */
 function completeRoomForPreview(): void {
-  if (isRoomComplete()) return;
+  if (inLoggia) {
+    leaveLoggia();
+    return;
+  }
+  // Già completa (anche da una partita precedente): si rivede il passaggio,
+  // con riepilogo e tavola, fino al capitolo successivo.
+  if (isRoomComplete()) {
+    playPassage();
+    return;
+  }
   for (const mechanism of mechanisms) {
     const progress = progressOf(mechanism.id);
     progress.startedAt ??= Date.now();
@@ -876,13 +896,28 @@ function leaveCompletion(): void {
 
 /**
  * Finita la tavola che chiude il capitolo, si passa al successivo. Dopo il
- * Bazar, la prima volta, il Visir sfida il ladro al duello (`duel.ts`).
+ * Bazar, la prima volta, si passa dalla loggia del Visir, la stanza del duello.
  */
 function leavePassage(): void {
   if (!nextRoom) return;
-  const next = nextRoom.slug;
-  if (duelDue(room.id)) openDuel({ onDone: () => goToRoom(next) });
-  else goToRoom(next);
+  goToRoom(duelDue(room.id) ? LOGGIA : nextRoom.slug);
+}
+
+/**
+ * Nella loggia il Visir sfida il ladro (`duel.ts`); finita la chiusa si va al
+ * capitolo successivo. Col duello spento dal docente la loggia si attraversa.
+ */
+function enterLoggia(): void {
+  if (!sessionSettings().duel.enabled) {
+    leaveLoggia();
+    return;
+  }
+  openDuel({ onDone: leaveLoggia });
+}
+
+/** Esce dalla loggia verso il capitolo successivo al Bazar. */
+function leaveLoggia(): void {
+  if (nextRoom) goToRoom(nextRoom.slug);
 }
 
 function showCompletion(showStory?: () => void): void {
@@ -1430,6 +1465,29 @@ function applyRoomCopy(): void {
   });
 }
 
+/**
+ * Senza `?stanza=` il gioco riprende dal primo capitolo da completare: se è
+ * quello dopo il Bazar e il duello non è ancora stato giocato, si riprende
+ * dalla loggia.
+ */
+function resumeInLoggia(): boolean {
+  const chosen = new URLSearchParams(window.location.search).has("stanza");
+  const previous = sequence[roomIndex - 1];
+  return !chosen && previous !== undefined && duelDue(previous.id);
+}
+
+/** I capitoli della barra di anteprima, con la loggia dopo il Bazar. */
+function previewRooms(): { slug: string; number: number; name: string }[] {
+  return data.rooms.flatMap((candidate) =>
+    candidate.id === DUEL_AFTER
+      ? [
+          candidate,
+          { slug: LOGGIA, number: candidate.number, name: "La loggia del Visir (duello)" },
+        ]
+      : [candidate],
+  );
+}
+
 function start(): void {
   applyStaticTranslations();
   bindLanguage();
@@ -1448,10 +1506,17 @@ function start(): void {
   frame();
   // Il prologo di Sherazade e l'arrivo precedono il benvenuto alla prima entrata nella corte
   // (o con `?prologo`).
-  if (prologueRequested(roomIndex === 0)) showPrologue(() => showWelcome(true));
+  if (inLoggia) enterLoggia();
+  else if (resumeInLoggia()) goToRoom(LOGGIA);
+  else if (prologueRequested(roomIndex === 0)) showPrologue(() => showWelcome(true));
   else if (duelRequested()) openDuel({ onDone: () => showWelcome() });
   else showWelcome();
-  initPreview(data.rooms, room.slug, completeRoomForPreview, isPreview ? [duelDebugTool()] : []);
+  initPreview(
+    previewRooms(),
+    inLoggia ? LOGGIA : room.slug,
+    completeRoomForPreview,
+    isPreview ? [duelDebugTool()] : [],
+  );
   void backendAvailable.then((available) => {
     element("verify-mode").textContent = t(available ? "rules.verifySympy" : "rules.verifyLocal");
     document.documentElement.dataset.verify = available ? "sympy" : "locale";

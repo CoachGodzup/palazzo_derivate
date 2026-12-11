@@ -64,6 +64,15 @@ sfondo, le figure intere del Visir e del ladro ai lati (si illumina chi è in
 vantaggio) e la pergamena dell'arena in mezzo. Su schermi stretti restano solo
 i ritratti nella barra della borsa.
 
+**Una tappa a sé, `?stanza=loggia` (11 dicembre 2026).** Il duello non si apre
+più in coda al passaggio del Bazar: il Bazar si chiude come le altre sale
+(dialogo, riepilogo, tavola) e, se il duello è acceso e non ancora giocato,
+porta alla loggia; la loggia apre il duello e, finita la chiusa, va alla
+Torre. Dietro l'arena c'è la scena del Bazar. Senza `?stanza=` il gioco
+riprende dalla loggia se il Bazar è fatto e il duello no; col duello spento
+la loggia si attraversa. In anteprima la loggia è nella tendina dopo il Bazar
+e «Completa» la lascia verso la Torre senza scrivere un esito.
+
 ## Meccanica
 
 - Al centro dello schermo c'è la **borsa contesa** su una barra.
@@ -134,6 +143,9 @@ pannello di debug (`game/duel-debug.ts`):
   Bazar il Visir sfida di nuovo il ladro;
 - «Forza vittoria», «Forza sconfitta», «Forza salto», per provare il finale;
 - «Apri il duello».
+
+«✓ Completa» in una sala già completa (anche da una partita precedente)
+rilancia il passaggio: dialogo, riepilogo, tavola e capitolo successivo.
 
 Dentro l'arena, sempre in anteprima, una striscia mostra borsa, combo,
 taratura, esercizio e derivata attesa, con i pulsanti «✓ Giusta»,
