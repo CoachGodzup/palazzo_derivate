@@ -13,7 +13,7 @@ import { DEFAULT_DUEL, DUEL_LEVELS, DUEL_SECONDS, type DuelLevel } from "../figh
 export const SESSION_KEY = "palazzo-derivate:sessione";
 
 export interface DuelSessionSettings {
-  /** Il duello del bazar c'è; spento, il finale vale come una vittoria. */
+  /** Il duello del bazar c'è; spento, il finale è quello standard, a mani vuote. */
   enabled: boolean;
   /** Il bonus della risposta giusta. */
   level: DuelLevel;

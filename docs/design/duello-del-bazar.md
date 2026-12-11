@@ -115,8 +115,8 @@ arrivano dopo il duello, quindi nel duello non escono mai.
 - Controlli e formato in `teacher-sessions.md`, sezione «Duello del bazar»;
   il gioco li legge da `game/session.ts`.
 - Un interruttore per sessione accende o spegne il duello. **Duello spento =
-  finale come una vittoria**, così nessuno perde il bottino per una scelta del
-  docente.
+  finale standard, a mani vuote** (11 dicembre 2026; prima avevo proposto il
+  finale col bottino), e niente eco negli Specchi.
 - I temi sbloccati dal docente restringono gli esercizi, come sopra.
 - Nei risultati: esito (vinto, perso, saltato), tentativi, risposte giuste ed
   errori per tema.

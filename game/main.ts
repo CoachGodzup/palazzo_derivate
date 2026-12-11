@@ -37,6 +37,7 @@ import { TOWER } from "./tower";
 import { verifyDerivative, type VerificationStatus } from "./verify";
 import { duelDue, duelRecord, duelRequested, openDuel, sealWon } from "./duel";
 import { duelDebugTool } from "./duel-debug";
+import { sessionSettings } from "./session";
 
 interface Mechanism {
   id: string;
@@ -760,7 +761,7 @@ function playPassage(): void {
       outro: room.outro,
       dialogue: linesFor("complete"),
       // L'alba col bottino solo se il ladro ha vinto il sigillo del Visir nel
-      // duello del bazar (con il duello spento dal docente vale come vinto).
+      // duello del bazar; col duello spento dal docente l'alba è a mani vuote.
       treasure: sealWon(),
       restart: restartGame,
     },
@@ -1285,7 +1286,8 @@ function bindHudMenu(): void {
 }
 
 function linesFor(when: string): RoomLine[] {
-  const duel = duelRecord()?.migliore;
+  // Col duello spento dal docente l'eco non parla, anche se c'è un esito vecchio.
+  const duel = sessionSettings().duel.enabled ? duelRecord()?.migliore : undefined;
   const outcome = duel === "vinto" ? "vinto" : duel ? "perso" : undefined;
   return (room.lines ?? []).filter(
     (line) => line.when === when && (!line.duel || line.duel === outcome),

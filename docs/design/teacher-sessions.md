@@ -112,9 +112,9 @@ secondi:
 - **normale:** quattro di fila o cinque sparse;
 - **difficile:** cinque di fila o sette sparse.
 
-Con il duello spento il finale vale come una vittoria: nessuno perde il
-bottino per una scelta del docente. Gli esercizi del duello seguono i temi
-sbloccati nella sessione.
+Con il duello spento il finale è quello standard, a mani vuote (decisione
+dell'11 dicembre 2026), e negli Specchi il Visir non fa l'eco del duello. Gli
+esercizi del duello seguono i temi sbloccati nella sessione.
 
 Il pannello non esiste ancora. Il gioco legge già queste impostazioni
 (`game/session.ts`) da `localStorage`, chiave `palazzo-derivate:sessione`:

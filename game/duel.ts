@@ -67,7 +67,7 @@ export function forceDuelOutcome(outcome: DuelOutcome): void {
 
 /** Vero se il ladro ha il sigillo del Visir: decide il bottino nel finale. */
 export const sealWon = (): boolean =>
-  !sessionSettings().duel.enabled || duelRecord()?.migliore === "vinto";
+  sessionSettings().duel.enabled && duelRecord()?.migliore === "vinto";
 
 function saveOutcome(outcome: DuelOutcome): DuelOutcome {
   const previous = duelRecord();
