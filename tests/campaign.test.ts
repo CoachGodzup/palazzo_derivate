@@ -90,6 +90,7 @@ describe("contenuti della campagna", () => {
       fountains: ["dry", "channels", "well", "grand"],
       tower: ["pair", "eccentric", "root", "great"],
       treasure: ["chest", "scale", "casket", "sesame"],
+      madrasa: ["mosaic", "starwheel", "portals", "harmonic"],
       bazaar: ["flask", "still", "essence", "compound"],
       observatory: ["astrolabe", "armillary", "globe", "quadrant"],
       mirrors: ["facets", "shattered", "twin", "echoes"],
@@ -153,8 +154,8 @@ describe("contenuti della campagna", () => {
     expect(functions(7)).toMatch(/\)\^/);
   });
 
-  it("tiene la sala del tesoro come stanza segreta", () => {
-    expect(secretRooms.map((room) => room.slug)).toEqual(["tesoro"]);
+  it("tiene il tesoro e la Madrasa come stanze segrete", () => {
+    expect(secretRooms.map((room) => room.slug)).toEqual(["tesoro", "madrasa"]);
   });
 
   it("dà un'iscrizione falsa del Visir, con la sua correzione, a ogni capitolo tranne la Camera", () => {

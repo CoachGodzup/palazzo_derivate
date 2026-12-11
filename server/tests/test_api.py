@@ -30,10 +30,10 @@ def test_campaign_loads_independently_from_cwd(monkeypatch):
     monkeypatch.chdir(Path(__file__).parent)
     campaign = load_campaign()
     assert campaign.version == "gioco-3"
-    # Nove capitoli più la stanza segreta del tesoro: quattro meccanismi
-    # principali e uno segreto ciascuno, ma sette principali nella Camera del
+    # Nove capitoli più le stanze segrete del tesoro e della Madrasa: quattro
+    # meccanismi principali e uno segreto ciascuno, ma sette principali nella Camera del
     # Tempo (sei sigilli e la clessidra).
-    assert len(campaign.mechanisms) == 53
+    assert len(campaign.mechanisms) == 58
     assert {POLYNOMIAL, PRODUCT, RADICAL} <= set(campaign.mechanisms)
 
 
@@ -60,6 +60,8 @@ def test_wrong_declared_derivative_stops_loading(tmp_path):
         ("c7-r4", "2((x^2+1)^3+1)*3(x^2+1)^2*2x"),
         ("c8-s1", "cos(x^2)*2x*exp(sin(x^2))"),
         ("s1-r1", "((2x)(x+1)-(x^2+3))/(x+1)^2"),
+        ("s2-r4", "tan(x)+x(1+tan(x)^2)-1/sqrt(1-x^2)"),
+        ("s2-r3", "0"),
     ],
 )
 def test_every_chapter_is_verified_by_sympy(client, puzzle_id, answer):
@@ -188,7 +190,7 @@ def test_broken_syntax(client):
     assert result["feedback_category"] is None
 
 
-@pytest.mark.parametrize("answer", ["tan(x)", "x+y", "Derivative(x^2,x)", "Integral(x,x)"])
+@pytest.mark.parametrize("answer", ["sec(x)", "x+y", "Derivative(x^2,x)", "Integral(x,x)"])
 def test_unsupported_functions_symbols_and_calculus_constructs(client, answer):
     result = verify(client, POLYNOMIAL, answer)
     assert result["status"] == "unsupported_expression"

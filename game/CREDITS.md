@@ -482,6 +482,7 @@ della Voce (`game/prologue.ts`).
 | `visir.jpg`          | `File:Stories from the Arabian nights - London 1907 - plate 17.jpg` | finale, il Visir                                                |
 | `maestro.jpg`        | `File:Stories from the Arabian nights - London 1907 - plate 13.jpg` | non usata (era la Voce che si rivela, storia precedente)        |
 | `tesoro.jpg`         | `File:Stories from the Arabian nights - London 1907 - plate 18.jpg` | fine della stanza segreta                                       |
+| `madrasa.jpg`        | `File:Stories from the Arabian nights - London 1907 - plate 35.jpg` | fine della Madrasa delle Geometrie (stanza segreta)             |
 | `finale-acqua.jpg`   | `File:Stories from the Arabian nights - London 1907 - plate 33.jpg` | finale, l'acqua riparte                                         |
 | `finale-ombre.jpg`   | `File:Stories from the Arabian nights - London 1907 - plate 36.jpg` | finale, le ombre avanzano                                       |
 | `finale-stelle.jpg`  | `File:Stories from the Arabian nights - London 1907 - plate 41.jpg` | finale, le stelle ripartono                                     |

@@ -28,6 +28,7 @@ import { COURT, frameScene, mountScene, type MechanismKind, type SceneDefinition
 import { BAZAAR } from "./rooms/bazaar";
 import { HAMMAM } from "./rooms/hammam";
 import { KITCHEN } from "./rooms/kitchen";
+import { MADRASA } from "./rooms/madrasa";
 import { FOUNTAINS } from "./rooms/fountains";
 import { MIRRORS } from "./rooms/mirrors";
 import { OBSERVATORY } from "./rooms/observatory";
@@ -142,6 +143,7 @@ const SCENES: Record<string, SceneDefinition> = {
   fountains: FOUNTAINS,
   tower: TOWER,
   treasure: TREASURE,
+  madrasa: MADRASA,
   bazaar: BAZAAR,
   hammam: HAMMAM,
   observatory: OBSERVATORY,

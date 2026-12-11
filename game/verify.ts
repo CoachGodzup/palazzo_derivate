@@ -38,6 +38,10 @@ const FUNCTIONS: Record<string, (value: number) => number> = {
   sen: Math.sin,
   cos: Math.cos,
   tan: Math.tan,
+  // Le inverse come le scrive MathLive (Madrasa delle Geometrie).
+  arcsin: Math.asin,
+  arccos: Math.acos,
+  arctan: Math.atan,
   ln: Math.log,
   log: Math.log10,
   exp: Math.exp,

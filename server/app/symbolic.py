@@ -25,7 +25,19 @@ _ALLOWED_CHARACTERS = re.compile(r"[A-Za-z0-9+\-*/^(). \t]+\Z")
 # equivale all'assenza dell'esponente, non a un errore di sintassi.
 _EMPTY_EXPONENT = re.compile(r"\^(?:\s*(?:\{[^{}]*\}|\(\s*[()\s]*\))\s*|\s*(?=\Z))")
 # In italiano il seno si scrive «sen»: stessa funzione di «sin».
-_ALLOWED_NAMES = {"x", "sqrt", "exp", "ln", "sin", "sen", "cos"}
+_ALLOWED_NAMES = {
+    "x",
+    "sqrt",
+    "exp",
+    "ln",
+    "sin",
+    "sen",
+    "cos",
+    "tan",
+    "arcsin",
+    "arccos",
+    "arctan",
+}
 # MathLive scrive le lettere di «sen» separate («s e n(x)»): nessun nome valido
 # contiene una «s» da sola, quindi la sequenza si ricompone senza ambiguità.
 _SEN_LETTERS = re.compile(r"s\s*e\s*n(?![A-Za-z])")
@@ -44,12 +56,18 @@ _LOCAL_DICT = {
     "sin": sp.sin,
     "sen": sp.sin,
     "cos": sp.cos,
+    # Tangente e funzioni goniometriche inverse (Madrasa delle Geometrie):
+    # MathLive le scrive come «tan», «arcsin», «arccos», «arctan».
+    "tan": sp.tan,
+    "arcsin": sp.asin,
+    "arccos": sp.acos,
+    "arctan": sp.atan,
     "Integer": sp.Integer,
     "Float": sp.Float,
     "Rational": sp.Rational,
     "Symbol": sp.Symbol,
 }
-_ALLOWED_FUNCTIONS = {sp.sin, sp.cos, sp.exp, sp.log}
+_ALLOWED_FUNCTIONS = {sp.sin, sp.cos, sp.tan, sp.asin, sp.acos, sp.atan, sp.exp, sp.log}
 
 
 class ExpressionError(ValueError):
@@ -219,7 +237,7 @@ def expressions_equivalent(left: sp.Expr, right: sp.Expr) -> bool:
     """Confronto simbolico, senza campionamento né semplificazioni force."""
     difference = _exact_literals(left) - _exact_literals(right)
     simplifiers = [sp.expand, sp.cancel, sp.radsimp, sp.ratsimp]
-    if difference.has(sp.sin, sp.cos):
+    if difference.has(sp.sin, sp.cos, sp.tan):
         simplifiers.append(lambda value: sp.trigsimp(sp.expand(value)))
     simplifiers.append(sp.simplify)
 

@@ -1605,7 +1605,7 @@
     },
     {
       "id": "s1",
-      "number": 8,
+      "number": 9,
       "slug": "tesoro",
       "name": "La sala del tesoro dei quaranta ladroni",
       "hour": "Stanza segreta",
@@ -1734,6 +1734,147 @@
             "f′ = 2x e g′ = 2x.",
             "Il numeratore è 2x(x² + 1) − (x² − 1) · 2x."
           ],
+          "secret": true
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "number": 10,
+      "slug": "madrasa",
+      "name": "La Madrasa delle Geometrie",
+      "hour": "Stanza segreta",
+      "theme": "fiaba-solare",
+      "scene": "madrasa",
+      "secret": true,
+      "intro": "Dietro una ruota della torre il ladro trovò una scala che saliva verso la luce: un cortile di mattoni e maioliche turchesi, dove un tempo il costruttore insegnava la geometria.",
+      "outro": "La grande stella riprese a girare, e le sue ombre tornarono a correre sulle pareti. Il ladro scese di nuovo nella torre, con in tasca qualcosa che luccicava.",
+      "lines": [
+        {
+          "who": "ladro",
+          "when": "welcome",
+          "text": "Una scuola? Speravo in un'altra cucina."
+        },
+        {
+          "who": "custode",
+          "when": "welcome",
+          "text": "Qui il costruttore insegnava. Chi entrava non ne usciva uguale."
+        },
+        {
+          "who": "ladro",
+          "when": "welcome",
+          "text": "Basta che ne esca con le tasche piene."
+        },
+        {
+          "who": "voce",
+          "when": "complete",
+          "text": "Ogni angolo ha la sua misura. Anche quello che non vedi."
+        }
+      ],
+      "copy": {
+        "eyebrow": "Stanza segreta · Pieno giorno",
+        "welcomeTitle": "Angoli, ombre\ne una stella.",
+        "welcomeCopy": "Qui si studiano la tangente e le funzioni che dagli angoli tornano indietro: arcoseno, arcocoseno, arcotangente. La cupola armonica suona per ultima, dopo gli altri tre.",
+        "enter": "Entra nella madrasa",
+        "completeState": "La madrasa è di nuovo in moto",
+        "completionEyebrow": "La stella gira",
+        "completionTitle": "La lezione è finita.",
+        "admire": "Ammira la madrasa",
+        "resetToast": "La madrasa è di nuovo ferma.",
+        "exitUnlocked": "La cupola armonica ora può suonare."
+      },
+      "mechanisms": [
+        {
+          "id": "s2-r1",
+          "name": "Il mosaico incompleto",
+          "kind": "mosaic",
+          "icon": "✧",
+          "functionDisplay": "tan x + x²",
+          "functionSympy": "tan(x)+x^2",
+          "functionLatex": "\\tan(x)+x^{2}",
+          "derivativeSympy": "1/cos(x)^2+2*x",
+          "prompt": "Nel mosaico manca una tessera: la pendenza di una retta che parte dal centro. La tangente è il seno diviso il coseno, e la sua derivata l'hai già incontrata nella torre.",
+          "rule": "Tangente",
+          "difficulty": 1,
+          "targetSeconds": 120,
+          "hints": [
+            "(tan x)′ = 1/cos²x, oppure 1 + tan²x: sono la stessa cosa.",
+            "La derivata di x² è 2x.",
+            "Somma le due derivate."
+          ]
+        },
+        {
+          "id": "s2-r2",
+          "name": "La ruota delle stelle",
+          "kind": "starwheel",
+          "icon": "✶",
+          "functionDisplay": "x² + 3 arctan x",
+          "functionSympy": "x^2+3*arctan(x)",
+          "functionLatex": "x^{2}+3\\arctan(x)",
+          "derivativeSympy": "2*x+3/(1+x^2)",
+          "prompt": "La ruota delle stelle misura gli angoli all'indietro: dalla pendenza risale all'angolo. È l'arcotangente, e la sua derivata è una frazione senza angoli.",
+          "rule": "Arcotangente",
+          "difficulty": 2,
+          "targetSeconds": 150,
+          "hints": [
+            "(arctan x)′ = 1/(1 + x²).",
+            "Il 3 resta a moltiplicare: 3/(1 + x²).",
+            "Aggiungi la derivata di x², cioè 2x."
+          ]
+        },
+        {
+          "id": "s2-r3",
+          "name": "I portali simmetrici",
+          "kind": "portals",
+          "icon": "⌂",
+          "functionDisplay": "arcsin x + arccos x",
+          "functionSympy": "arcsin(x)+arccos(x)",
+          "functionLatex": "\\arcsin(x)+\\arccos(x)",
+          "derivativeSympy": "0",
+          "prompt": "Due portali si guardano come in uno specchio: uno misura l'arcoseno, l'altro l'arcocoseno. Insieme fanno sempre un angolo retto. Che cosa succede alla derivata della somma?",
+          "rule": "Arcoseno e arcocoseno",
+          "difficulty": 2,
+          "targetSeconds": 150,
+          "hints": [
+            "(arcsin x)′ = 1/√(1 − x²).",
+            "(arccos x)′ = −1/√(1 − x²): stesso valore, segno opposto.",
+            "Una somma che resta costante (π/2) ha derivata 0."
+          ]
+        },
+        {
+          "id": "s2-r4",
+          "name": "La cupola armonica",
+          "kind": "harmonic",
+          "icon": "◠",
+          "functionDisplay": "x tan x − arcsin x",
+          "functionSympy": "x*tan(x)-arcsin(x)",
+          "functionLatex": "x\\tan(x)-\\arcsin(x)",
+          "derivativeSympy": "tan(x)+x/cos(x)^2-1/sqrt(1-x^2)",
+          "prompt": "La cupola armonica suona solo se ogni voce è giusta: una tangente moltiplicata per x, e un arcoseno da togliere.",
+          "rule": "Prodotto, tangente e arcoseno",
+          "difficulty": 3,
+          "targetSeconds": 240,
+          "hints": [
+            "x tan x è un prodotto: f = x, g = tan x.",
+            "f′g + fg′ = tan x + x/cos²x.",
+            "Poi sottrai (arcsin x)′ = 1/√(1 − x²)."
+          ],
+          "exit": true
+        },
+        {
+          "id": "s2-s1",
+          "name": "La stella a otto punte",
+          "kind": "secret",
+          "icon": "❖",
+          "functionDisplay": "tan x − x",
+          "functionSympy": "tan(x)-x",
+          "functionLatex": "\\tan(x)-x",
+          "derivativeSympy": "tan(x)^2",
+          "prompt": "Al centro del pavimento una stella a otto punte nasconde una sottrazione: la tangente meno la retta y = x.",
+          "rule": "Tangente",
+          "difficulty": 2,
+          "targetSeconds": 150,
+          "hints": ["(tan x)′ = 1 + tan²x.", "La derivata di x è 1.", "1 + tan²x − 1 = tan²x."],
           "secret": true
         }
       ]

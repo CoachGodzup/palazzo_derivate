@@ -34,6 +34,7 @@ import specchi from "./assets/tavole/specchi.jpg";
 import campane from "./assets/tavole/campane.jpg";
 import osservatorio from "./assets/tavole/osservatorio.jpg";
 import tesoro from "./assets/tavole/tesoro.jpg";
+import madrasa from "./assets/tavole/madrasa.jpg";
 import visir from "./assets/tavole/visir.jpg";
 import finaleAcqua from "./assets/tavole/finale-acqua.jpg";
 import finaleOmbre from "./assets/tavole/finale-ombre.jpg";
@@ -86,6 +87,7 @@ const PASSAGE_IMAGES: Record<string, string> = {
   hammam: campane,
   osservatorio,
   tesoro,
+  madrasa,
 };
 
 function passagePlate(slug: string): { image: string; alt: string } | undefined {
