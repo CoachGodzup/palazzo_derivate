@@ -25,7 +25,7 @@ Se modifichi architettura, struttura, comandi, workflow o perimetro descritti qu
 
 ## Struttura
 
-- `game/`: il gioco. `main.ts` (stato, navigazione fra capitoli, mappa, dialoghi, verifica), `scene.ts` (cornice delle scene a livelli e corte disegnata), `tower.ts` (torre composta da immagini), `rooms/` (le altre sale illustrate, una per capitolo, e il cielo comune `sky.ts`; stile in `docs/design/style.md`, sezione 9), `plain.ts` (schermata semplice per i capitoli senza stanza disegnata), `preview.ts` (modalità anteprima `?anteprima` per rivedere le sale), `i18n.ts` (lingue italiano e inglese, `?lang=`), `verify.ts` (verifica di prova), `keyboard.ts` (tastierino matematico e scorciatoie per la tastiera di sistema), `theme.css` (temi per ora del giorno), `style.css`, `assets/` (CC0/OFL, licenze in `game/CREDITS.md`), `public/` (redirect dei vecchi indirizzi delle demo).
+- `game/`: il gioco. `main.ts` (stato, navigazione fra capitoli, mappa, dialoghi, verifica), `scene.ts` (cornice delle scene a livelli e corte disegnata), `tower.ts` (torre composta da immagini), `rooms/` (le altre sale illustrate, una per capitolo, e il cielo comune `sky.ts`; stile in `docs/design/style.md`, sezione 9), `plain.ts` (schermata semplice per i capitoli senza stanza disegnata), `preview.ts` (modalità anteprima `?anteprima` per rivedere le sale), `i18n.ts` (lingue italiano e inglese, `?lang=`), `verify.ts` (verifica di prova), `keyboard.ts` (tastierino matematico e scorciatoie per la tastiera di sistema), `theme.css` (temi per ora del giorno), `style.css`, `assets/` (licenze in `game/CREDITS.md`), `public/` (redirect dei vecchi indirizzi delle demo).
 - `content/campaign.json`: sorgente unica dei contenuti, letta dal gioco e dal backend (capitoli, testi, meccanismi, funzioni, derivate attese, indizi).
 - `content/locales/it.json` ed `en.json`: cataloghi di lingua con le stesse chiavi (interfaccia, racconto di Sherazade, feedback del backend); `content/locales/campaign/en.json` traduce i testi di `campaign.json` per id. Modulo `game/i18n.ts`; decisioni in `docs/design/frontend.md`, sezione «Lingue». Ogni nuova scritta va in entrambe le lingue.
 - `server/app/`: API FastAPI (`/api/health`, `POST /api/puzzles/{id}/verify`), caricamento e controllo della campagna (`content.py`), motore simbolico (`symbolic.py`).
@@ -101,7 +101,7 @@ I test E2E avviano automaticamente i servizi se non sono già attivi. Non usare 
 - Persistenza in `localStorage` con versione contenuto; nessun dato personale.
 - Target touch di almeno 44 px, focus visibile, messaggi testuali oltre al colore, dialoghi con focus nativo e supporto `prefers-reduced-motion`.
 - Layout desktop e smartphone verticale sono entrambi criteri di accettazione.
-- La corte è disegnata in codice; dalla torre in poi le stanze usano asset pronti e disegnano solo se indispensabile (`docs/design/style.md`, sezione 7). I capitoli non ancora illustrati usano la schermata semplice. Sono ammessi asset esterni solo con licenza CC0 o OFL verificata e registrata in `game/CREDITS.md`, controllandone la resa responsive.
+- La corte è disegnata in codice; dalla torre in poi le stanze usano asset pronti e disegnano solo se indispensabile (`docs/design/style.md`, sezione 7). I capitoli non ancora illustrati usano la schermata semplice. Sono ammessi asset esterni con licenza CC0, OFL, CC-BY, CC-BY-SA o GPL (dal 7 dicembre 2026; a qualità pari CC0) verificata e registrata in `game/CREDITS.md` con autore e attribuzione, controllandone la resa responsive.
 
 ## Documentazione del design
 

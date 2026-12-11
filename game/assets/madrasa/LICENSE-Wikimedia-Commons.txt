@@ -1,0 +1,16 @@
+File di Wikimedia Commons da cui derivano gli asset della Madrasa delle Geometrie
+(licenze lette dall'API di Commons, 2026-12-11).
+
+Pubblico dominio / CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/):
+- astrolabio-madre.svg, astrolabio-rete.svg, astrolabio-alidada.svg
+  da User:Ulugh: «Astrolabe mater icon», «Astrolabe rete icon», «Astrolabe alidade icon»
+  (https://commons.wikimedia.org/wiki/File:Astrolabe_mater_icon.svg e omonimi).
+
+CC BY-SA 3.0 (attribuzione e condivisione allo stesso modo obbligatorie;
+testo in LICENSE-CC-BY-SA-3.0.txt):
+- girih-pannello.svg
+  da «Girih tiles4» di Cronholm144, Wikimedia Commons,
+  https://commons.wikimedia.org/wiki/File:Girih_tiles4.svg
+  Il file e' stato ritoccato (solo le tessere nel rettangolo usato, coordinate arrotondate,
+  tinte riassegnate a cinque classi) e resta distribuito con la stessa licenza CC BY-SA 3.0,
+  come il mosaico del pavimento che ne deriva.

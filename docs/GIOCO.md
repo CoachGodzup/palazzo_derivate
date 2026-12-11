@@ -17,18 +17,19 @@ Otto capitoli, uno per ora del giorno, dall'alba alla Camera del Tempo (GDD, sez
 
 Flusso di una stanza: benvenuto con il racconto di Sherazade, la battuta del Custode (del Visir nella Camera) → osservazione, con la pagina strappata del quaderno da trovare nella scena → tre meccanismi in ordine libero → l'uscita si sblocca → dialogo della sala completata → riepilogo → passaggio: una tavola di Dulac con la frase della Voce del Palazzo e l'outro di Sherazade, che porta al capitolo successivo (nella Camera il finale in tre tavole). Ordine, ore ed esercizi (riordinati per temi il 10 dicembre 2026, sezione 0): `docs/design/campaign.md`; storia e voci: `docs/design/narrative.md`.
 
-| #   | Capitolo                                | Ora              | Scena                   | Indirizzo              |
-| --- | --------------------------------------- | ---------------- | ----------------------- | ---------------------- |
-| 0   | La Corte delle Meridiane                | Alba             | illustrata              | `?stanza=corte`        |
-| 1   | Il cortile delle fontane                | Mattina          | illustrata              | `?stanza=fontane`      |
-| 2   | La Cucina delle Spezie                  | Tarda mattina    | illustrata (`kitchen`)  | `?stanza=cucina`       |
-| 3   | Il bazar degli alchimisti               | Mezzogiorno      | illustrata              | `?stanza=bazar`        |
-| 4   | La torre degli ingranaggi               | Primo pomeriggio | illustrata              | `?stanza=torre`        |
-| 5   | La galleria degli specchi               | Tramonto         | illustrata, al tramonto | `?stanza=specchi`      |
-| 6   | L'Hammam delle Soglie                   | Notte            | illustrata (`hammam`)   | `?stanza=hammam`       |
-| 7   | L'osservatorio celeste                  | Notte fonda      | illustrata              | `?stanza=osservatorio` |
-| 8   | La Camera del Tempo                     | Fuori dal tempo  | illustrata              | `?stanza=camera`       |
-| —   | La sala del tesoro dei quaranta ladroni | Stanza segreta   | illustrata              | `?stanza=tesoro`       |
+| #   | Capitolo                     | Ora              | Scena                   | Indirizzo              |
+| --- | ---------------------------- | ---------------- | ----------------------- | ---------------------- |
+| 0   | La Corte delle Meridiane     | Alba             | illustrata              | `?stanza=corte`        |
+| 1   | Il cortile delle fontane     | Mattina          | illustrata              | `?stanza=fontane`      |
+| 2   | La Cucina delle Spezie       | Tarda mattina    | illustrata (`kitchen`)  | `?stanza=cucina`       |
+| 3   | Il bazar degli alchimisti    | Mezzogiorno      | illustrata              | `?stanza=bazar`        |
+| 4   | La torre degli ingranaggi    | Primo pomeriggio | illustrata              | `?stanza=torre`        |
+| 5   | La galleria degli specchi    | Tramonto         | illustrata, al tramonto | `?stanza=specchi`      |
+| 6   | L'Hammam delle Soglie        | Notte            | illustrata (`hammam`)   | `?stanza=hammam`       |
+| 7   | L'osservatorio celeste       | Notte fonda      | illustrata              | `?stanza=osservatorio` |
+| 8   | La Camera del Tempo          | Fuori dal tempo  | illustrata              | `?stanza=camera`       |
+| —   | La sala dei quaranta ladroni | Stanza bonus     | illustrata              | `?stanza=tesoro`       |
+| —   | La Madrasa delle Geometrie   | Stanza bonus     | illustrata              | `?stanza=madrasa`      |
 
 La sala del tesoro è una **stanza segreta** (`"secret": true`): fuori dalla sequenza, dalla mappa e dallo sblocco dei capitoli, raggiungibile solo dall'indirizzo e dall'anteprima finché il pannello docente non deciderà come aprirla.
 

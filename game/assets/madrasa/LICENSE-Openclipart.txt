@@ -1,0 +1,7 @@
+File di Openclipart (https://openclipart.org) da cui derivano gli asset della Madrasa
+delle Geometrie. Tutto il contenuto di Openclipart e' dedicato al pubblico dominio
+(https://openclipart.org/share; CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/);
+la licenza e' stata letta sulla pagina di ogni file il 2026-12-11.
+
+- calotta.svg: 223468 «Rainbow Half Dome», GDJ (https://openclipart.org/detail/223468)
+- campanello.svg: 22885 «Yellow Bell Icon», chovynz (https://openclipart.org/detail/22885)

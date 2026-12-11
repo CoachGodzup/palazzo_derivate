@@ -35,7 +35,7 @@ Avvertenza didattica: le proprietà dei logaritmi sono uno strumento di riconosc
 
 ## 2. La Madrasa delle Geometrie (stanza extra)
 
-**Cosa è:** stanza extra, fuori dalla sequenza principale (come le stanze segrete). Ospita **seno e coseno**.
+**Cosa è:** stanza extra, fuori dalla sequenza principale (come le stanze segrete). Dal 10 dicembre 2026 seno e coseno sono nella torre: la Madrasa ospita **tangente e funzioni goniometriche inverse** (`s2`, esercizi in `campaign.md`, sezione 4).
 
 **Problema da risolvere:** la Camera del Tempo (`c7`) è già nei colori veri della madrasa Tilya-Kori (Registan, blu cobalto e oro), con il portale di San Esteban e le nicchie lobate. La Madrasa extra **non deve ripetere quell'immagine**, altrimenti la rivelazione cromatica del finale ne esce indebolita.
 

@@ -10,19 +10,19 @@ Stato (6 dicembre 2026): **il piano è completo** (sezione 6). Tutte le sale son
 
 Le derivate si riordinano per temi e **la catena va alla fine**. L'ordine delle sale non cambia: lo decidono il percorso nel palazzo e la storia, non la matematica. Si spostano gli esercizi, e con loro indizi e battute; meccanismi (`kind`) e disegni restano. Si lavora **una sala alla volta**, mostrando il risultato prima della successiva; man mano, questa tabella sostituisce la colonna «Matematica» della sezione 1 e le tabelle della sezione 4.
 
-| #     | Sala                | Tema                                        | Legame con la sala                                                               |
-| ----- | ------------------- | ------------------------------------------- | -------------------------------------------------------------------------------- |
-| 0     | Corte               | idea di derivata, potenze intere e somme    | invariata                                                                        |
-| 1     | Fontane             | radicali e potenze frazionarie              | la velocità del getto cresce come la radice dell'altezza (Torricelli)            |
-| 2     | Cucina (nuova)      | frazioni e potenze negative                 | le dosi si dividono fra i commensali; per gradi: 1/x → 4/x → 3/x² → somme miste  |
-| 3     | Bazar               | prodotto e quoziente                        | invariata                                                                        |
-| 4     | Torre               | seno e coseno                               | il punto sul bordo di una ruota che gira sale e scende come un seno              |
-| 5     | Specchi             | esponenziali e logaritmi                    | il grafico di ln x è il riflesso di quello di eˣ                                 |
-| 6     | Hammam              | catena                                      | una conduttura che ne alimenta un'altra; il Custode ricorda le ruote della torre |
-| 7     | Osservatorio        | catena su più livelli                       | orbite dentro orbite (epicicli)                                                  |
-| 8     | Camera del Tempo    | tutte le regole                             | invariata                                                                        |
-| extra | Tesoro              | quoziente                                   | si apre dal bazar                                                                |
-| extra | Madrasa (da creare) | tangente e funzioni trigonometriche inverse | si apre dalla torre                                                              |
+| #     | Sala             | Tema                                        | Legame con la sala                                                               |
+| ----- | ---------------- | ------------------------------------------- | -------------------------------------------------------------------------------- |
+| 0     | Corte            | idea di derivata, potenze intere e somme    | invariata                                                                        |
+| 1     | Fontane          | radicali e potenze frazionarie              | la velocità del getto cresce come la radice dell'altezza (Torricelli)            |
+| 2     | Cucina (nuova)   | frazioni e potenze negative                 | le dosi si dividono fra i commensali; per gradi: 1/x → 4/x → 3/x² → somme miste  |
+| 3     | Bazar            | prodotto e quoziente                        | invariata                                                                        |
+| 4     | Torre            | seno e coseno                               | il punto sul bordo di una ruota che gira sale e scende come un seno              |
+| 5     | Specchi          | esponenziali e logaritmi                    | il grafico di ln x è il riflesso di quello di eˣ                                 |
+| 6     | Hammam           | catena                                      | una conduttura che ne alimenta un'altra; il Custode ricorda le ruote della torre |
+| 7     | Osservatorio     | catena su più livelli                       | orbite dentro orbite (epicicli)                                                  |
+| 8     | Camera del Tempo | tutte le regole                             | invariata                                                                        |
+| extra | Tesoro           | quoziente                                   | si apre dal bazar                                                                |
+| extra | Madrasa (`s2`)   | tangente e funzioni trigonometriche inverse | si apre dalla torre                                                              |
 
 Fatto il 10 dicembre 2026: torre, specchi, Hammam e osservatorio (esercizi nella sezione 4) e la **Cucina delle Spezie** (`cucina`, capitolo III, tarda mattina), disegnata dall'11 dicembre (`game/rooms/kitchen.ts`). Per scelta dell'utente la cucina sta **fra le fontane e il bazar** (avevo proposto di metterla prima delle fontane). Perché le potenze negative arrivino comunque solo in cucina, le fontane hanno perso le loro: `channels`, `grand` e il segreto usano ora potenze frazionarie e radicali (sezione 4). La derivata di √x resta 1/(2√x), scritta come frazione. Gli id: `c1` fontane, `c2` cucina, `c8` la Camera; la campagna è passata a `gioco-3`: i salvataggi ripartono.
 
@@ -189,6 +189,20 @@ Iscrizione del Visir: delle orbite conta solo la più esterna, (sin²(2x))′ = 
 (x² + 3)/(x + 1), (2x³ − 1)/(3x² + 2), √x/(x² + 1), (x³ − 2x + 1)/(x² + 3x + 2); segreto (x + 1)/(x² + 1) va al bazar e viene sostituito da (x² − 1)/(x² + 1).
 
 Indizi e testi degli esercizi spostati vanno riletti: molti nominano la sala o la metafora di partenza (per esempio «due ruote» nel prodotto del bazar).
+
+### Stanza segreta 2 — Madrasa delle Geometrie (11 dicembre 2026)
+
+Approfondisce la torre (seno e coseno) e si apre dal suo meccanismo segreto, la tangente. Nessuna catena, perché si raggiunge prima dell'Hammam. Le derivate non contengono funzioni inverse, così nessuno deve scrivere arcsin o arctan nella risposta. Backend e verifica di prova accettano comunque `tan`, `arcsin`, `arccos` e `arctan`.
+
+| Meccanismo                        | Funzione            | Regola                        | Diff. |
+| --------------------------------- | ------------------- | ----------------------------- | ----- |
+| `mosaic` Il mosaico incompleto    | tan x + x²          | Tangente                      | 1     |
+| `starwheel` La ruota delle stelle | x² + 3 arctan x     | Arcotangente                  | 2     |
+| `portals` I portali simmetrici    | arcsin x + arccos x | Arcoseno e arcocoseno (fa 0)  | 2     |
+| `harmonic` La cupola armonica     | x tan x − arcsin x  | Prodotto, tangente e arcoseno | 3     |
+| segreto La stella a otto punte    | tan x − x           | Tangente                      | 2     |
+
+Tavola del passaggio: Dulac, tavola 35 (dotti fra libri, una sfera e una carta del cielo).
 
 ## 5. Contenuti: cosa cambia in `campaign.json`
 

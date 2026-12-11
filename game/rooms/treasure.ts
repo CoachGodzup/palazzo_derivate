@@ -1,56 +1,50 @@
 /**
- * La sala del tesoro dei quaranta ladroni (capitolo 3, primo pomeriggio).
+ * La sala dei quaranta ladroni (stanza segreta, sottoterra).
  *
  * Una caverna scavata nella roccia, sottoterra: il cielo comune
  * (`sky("pomeriggio")`) è il buio caldo con lo spiraglio dorato in alto, visibile
- * da una fessura sopra la porta e nelle nicchie ad arco ai lati. I quattro
- * meccanismi sono:
+ * da una fessura sopra la porta e nelle nicchie ad arco ai lati. Il pavimento è
+ * di lastre di arenaria in prospettiva frontale (come la cucina), con un
+ * tappeto che porta alla porta, tappeti sotto i meccanismi e mucchi di monete
+ * fissi; a stanza finita si scalda alla luce delle torce e dello spiraglio e
+ * l'oro riflette. Tutti gli oggetti sono visti di fronte. I quattro meccanismi:
  *
  * - `chest`: il primo forziere (FreeArt Treasure Chest di spriteattack, CC0);
- *   spento è chiuso, acceso si apre e le monete salgono in un flusso continuo e
- *   si dissolvono in alto;
- * - `scale`: la bilancia del cambiavalute, un giogo di legno su un fusto con
- *   due piatti d'ottone; spenta è inclinata e ferma sotto il peso delle monete,
- *   accesa il giogo oscilla smorzandosi verso l'equilibrio (i piatti restano
- *   appesi in verticale) e poi ondeggia appena;
- * - `casket`: lo scrigno delle radici su un piedistallo; spento è chiuso col
- *   lucchetto rosso, acceso il lucchetto salta, il fondo si accende d'oro e le
- *   gemme salgono ruotando, una dopo l'altra, in archi che si abbassano;
+ *   spento è chiuso, acceso il coperchio si apre sull'oro;
+ * - `scale`: la bilancia del cambiavalute, in un posto suo (a destra in
+ *   orizzontale, davanti in verticale); spenta pende sotto il peso delle
+ *   monete, accesa il giogo oscilla smorzandosi e si ferma in equilibrio, con
+ *   l'ago che si allinea al segno;
+ * - `casket`: lo scrigno delle radici (disegnato in codice, col segno di
+ *   radice sul coperchio); spento è chiuso col lucchetto rosso, acceso il
+ *   lucchetto cade a terra, il coperchio si apre e le gemme brillano dentro;
  * - `sesame` (l'uscita): la roccia che chiude il passaggio, in una cornice
  *   scavata. Spenta è intera, scura, con una crepa al centro; accesa le due
  *   metà scivolano di lato con un tremolio, sbuffa la polvere e dietro compare
  *   la scala che risale al bazar, nella luce dorata.
  *
- * Scenario e meccanismi sono immagini pronte (`assets/treasure/`, `assets/sky/`
- * e `assets/tower/`). In codice si disegnano solo raccordi: i piatti della
- * bilancia, le monete, le nicchie e la cornice di roccia, la crepa, i raggi di
- * luce. Il dettaglio che si accende a stanza completata sono le torce (e il
- * raggio dello spiraglio che si allarga, dal cielo comune). Crediti in
+ * Niente decorazioni sparse: il movimento viene solo dai meccanismi. Scenario e
+ * meccanismi sono immagini pronte (`assets/treasure/`, `assets/sky/` e
+ * `assets/tower/`); in codice si disegnano le monete (un solo modulo riusato
+ * con `<use>`), i tappeti, il pavimento, i piatti della bilancia, lo scrigno,
+ * le nicchie, la cornice di roccia, la crepa, i raggi di luce. Crediti in
  * `CREDITS.md`.
  */
 import "./treasure.css";
 import type { SceneDefinition } from "../scene";
 import { sky } from "./sky";
 import beam from "../assets/treasure/beam.svg";
-import boulder from "../assets/treasure/boulder.svg";
 import bricks from "../assets/treasure/bricks.svg";
-import casketClosed from "../assets/treasure/casket_closed.svg";
-import casketOpen from "../assets/treasure/casket_open.svg";
 import chestClosed from "../assets/treasure/chest_closed.svg";
 import chestOpen from "../assets/treasure/chest_open.svg";
-import dust from "../assets/treasure/dust.png";
 import gemBlue from "../assets/treasure/gem_blu.svg";
 import gemGreen from "../assets/treasure/gem_verde.svg";
 import gemRed from "../assets/treasure/gem_rossa.svg";
 import gemYellow from "../assets/treasure/gem_gialla.svg";
 import ladder from "../assets/treasure/ladder_mid.svg";
-import lockRed from "../assets/treasure/lock_red.svg";
 import rock from "../assets/treasure/rock_center.svg";
 import chain from "../assets/tower/kenney/chain.svg";
 import column from "../assets/tower/arch/column.png";
-import floorCenter from "../assets/tower/kenney/terrain_sand_block_center.svg";
-import floorTop from "../assets/tower/kenney/terrain_sand_block_top.svg";
-import star from "../assets/tower/kenney/star.svg";
 import { torch } from "../torch";
 
 /** Quota del pavimento, uguale a quella della torre. */
@@ -67,8 +61,6 @@ const group = (className: string, content: string): string =>
   `<g class="${className}">${content}</g>`;
 const at = (x: number, y: number, content: string): string =>
   `<g transform="translate(${x} ${y})">${content}</g>`;
-const sparkle = (x: number, y: number, size = 40): string =>
-  image(star, x - size / 2, y - size / 2, size);
 
 /** Fascia orizzontale ottenuta ripetendo un'immagine. */
 function tiled(id: string, href: string, y: number, w: number, h: number, height = h): string {
@@ -78,29 +70,182 @@ function tiled(id: string, href: string, y: number, w: number, h: number, height
   );
 }
 
-/** Moneta d'oro vista di tre quarti (ellisse con riflesso), centrata in (0, 0). */
-const coin = (rx = 16, ry = 8.5): string =>
-  `<ellipse cx="0" cy="0" rx="${rx}" ry="${ry}" fill="${GOLD}" stroke="${INK}" stroke-width="3"/>` +
-  `<ellipse cx="0" cy="-0.5" rx="${rx * 0.55}" ry="${ry * 0.5}" fill="${GOLD_LIGHT}" opacity="0.9"/>`;
+/* --- Monete: un solo modulo, riusato con <use> ----------------------------- */
 
-/** Mucchietto di monete appoggiato a terra, con la base in (cx, y). */
-function coinPile(cx: number, y: number, scale = 1): string {
-  const spots: [number, number][] = [
-    [-40, -7],
-    [-14, -9],
-    [14, -7],
-    [40, -6],
-    [-28, -20],
-    [0, -22],
-    [27, -19],
-    [-10, -35],
-    [12, -36],
-  ];
-  return `<g transform="translate(${cx} ${y}) scale(${scale})">${spots.map(([x, yy]) => at(x, yy, coin())).join("")}</g>`;
+/** Moduli delle monete (disco visto di fronte, due tinte); definiti nello sfondo. */
+const COIN_DEFS =
+  `<defs>` +
+  [
+    ["tr-coin-a", GOLD, "#d99a00"],
+    ["tr-coin-b", "#ffb81f", "#c98400"],
+  ]
+    .map(
+      ([id, fill, ring]) =>
+        `<g id="${id}"><circle r="15" fill="${fill}" stroke="${INK}" stroke-width="3.5"/>` +
+        `<circle r="8.5" fill="none" stroke="${ring}" stroke-width="2.5"/>` +
+        `<path d="M -10 -3 A 10.5 10.5 0 0 1 0 -10" fill="none" stroke="${GOLD_LIGHT}" stroke-width="2.5" stroke-linecap="round"/></g>`,
+    )
+    .join("") +
+  `</defs>`;
+
+const coinUse = (x: number, y: number, k: number): string =>
+  `<use href="#tr-coin-${k % 2 ? "b" : "a"}" transform="translate(${x} ${y}) rotate(${((k * 53) % 41) - 20})"/>`;
+
+/**
+ * Mucchio di monete visto di fronte, appoggiato a terra con la base in (cx, y):
+ * file di dischi che si restringono, più qualche moneta caduta di taglio.
+ * Dietro ha un alone dorato che si accende a stanza finita (`when-on`).
+ */
+function coinHeap(cx: number, y: number, scale = 1, rows = 5): string {
+  let coins = "";
+  for (let j = rows - 1; j >= 0; j -= 1) {
+    const n = rows - j + 1;
+    for (let i = 0; i < n; i += 1)
+      coins += coinUse((i - (n - 1) / 2) * 25, -14 - j * 19, i + j * 3);
+  }
+  const fallen =
+    `<g transform="translate(${-(rows + 1) * 12 - 22} -5)">${flatCoin()}</g>` +
+    `<g transform="translate(${(rows + 1) * 12 + 30} -4)">${flatCoin()}</g>`;
+  const glow = group(
+    "when-on",
+    `<ellipse cx="0" cy="-6" rx="${(rows + 2) * 17}" ry="14" fill="#ffe58a" opacity="0.45"/>`,
+  );
+  return `<g transform="translate(${cx} ${y}) scale(${scale})">${glow}${coins}${fallen}</g>`;
+}
+
+/** Moneta caduta, di taglio. */
+const flatCoin = (): string =>
+  `<rect x="-15" y="-4" width="30" height="8" rx="4" fill="${GOLD}" stroke="${INK}" stroke-width="3"/>`;
+
+/** Pila di monete di taglio, con il fondo in (0, 0). */
+const stack = (count: number): string =>
+  Array.from({ length: count }, (_, i) =>
+    at(
+      i % 2 ? 3 : -3,
+      -4 - i * 8,
+      `<rect x="-17" y="-4" width="34" height="8.5" rx="4.2" fill="${i % 2 ? "#ffb81f" : GOLD}" stroke="${INK}" stroke-width="3"/>`,
+    ),
+  ).join("");
+
+/* --- Pavimento: lastre di arenaria in prospettiva frontale ----------------- */
+
+const VANISH = 250;
+const ROWS = [1, 0.86, 0.74, 0.64, 0.55, 0.48, 0.42, 0.36, 0.31, 0.27];
+const rowY = (k: number): number => VANISH + (FLOOR - VANISH) / (ROWS[k] ?? 0.27);
+/** Ingrandimento del pavimento alla quota y (1 sulla soglia). */
+const depth = (y: number): number => (y - VANISH) / (FLOOR - VANISH);
+/** Punto del pavimento: u è l'ascissa rispetto al centro alla quota della soglia. */
+const ground = (u: number, y: number): string =>
+  `${(640 + u * depth(y)).toFixed(1)},${y.toFixed(1)}`;
+/** Ascissa `u` che corrisponde allo schermo x alla quota y. */
+const toU = (x: number, y: number): number => (x - 640) / depth(y);
+
+const SLAB_TONES = ["#c9a874", "#bd9a68", "#d3b585", "#b59363"];
+const SLAB = 130;
+
+function floor(): string {
+  const last = rowY(ROWS.length - 1);
+  const fills: string[] = SLAB_TONES.map(() => "");
+  let bevel = "";
+  for (let k = 0; k < ROWS.length - 1; k += 1) {
+    const y0 = rowY(k);
+    const y1 = rowY(k + 1);
+    for (let i = -14; i <= 14; i += 1) {
+      const u0 = (i + (k % 2) * 0.5) * SLAB;
+      const u1 = u0 + SLAB;
+      const tone = (((i * 7 + k * 3 + ((i * k) % 5)) % 4) + 4) % 4;
+      fills[tone] +=
+        `M${ground(u0, y0)} L${ground(u1, y0)} L${ground(u1, y1)} L${ground(u0, y1)} Z `;
+      bevel += `M${ground(u0, y0 + 2.5)} L${ground(u1, y0 + 2.5)} `;
+    }
+  }
+  const slabs = fills
+    .map(
+      (d, i) =>
+        `<path d="${d}" fill="${SLAB_TONES[i]}" stroke="#6b4a2e" stroke-width="3" stroke-linejoin="round"/>`,
+    )
+    .join("");
+  const shade =
+    `<defs><linearGradient id="tr-floor-shade" gradientUnits="userSpaceOnUse" x1="0" y1="${FLOOR}" x2="0" y2="${FLOOR + 130}"><stop offset="0" stop-color="#2a140c" stop-opacity="0.5"/><stop offset="1" stop-color="#2a140c" stop-opacity="0"/></linearGradient></defs>` +
+    `<rect x="-1300" y="${FLOOR}" width="3900" height="130" fill="url(#tr-floor-shade)"/>`;
+  return (
+    `<rect x="-1300" y="${FLOOR}" width="3900" height="${last - FLOOR + 400}" fill="#bd9a68"/>` +
+    slabs +
+    `<path d="${bevel}" fill="none" stroke="#f7e6c0" stroke-width="2" opacity="0.45" stroke-linecap="round"/>` +
+    shade +
+    `<rect x="-1300" y="${FLOOR - 3}" width="3900" height="7" fill="${INK}"/>`
+  );
+}
+
+/**
+ * Tappeto rettangolare nel pavimento: da `u0` a `u1` (ascisse alla quota della
+ * soglia) e da `yTop` a `yBottom`, con bordo d'oro, un filare di losanghe e le
+ * frange alle due estremità.
+ */
+function rug(u0: number, u1: number, yTop: number, yBottom: number, body: string): string {
+  const quad = (a0: number, a1: number, ya: number, yb: number): string =>
+    `M${ground(a0, ya)} L${ground(a1, ya)} L${ground(a1, yb)} L${ground(a0, yb)} Z`;
+  const edge = 0.16 * (u1 - u0);
+  const inset = (y0: number, y1: number): number => Math.min(0.1 * (y1 - y0), 14);
+  const yi0 = yTop + inset(yTop, yBottom);
+  const yi1 = yBottom - inset(yTop, yBottom);
+  const mid = (u0 + u1) / 2;
+  const rows = Math.max(2, Math.round((yBottom - yTop) / 60));
+  let diamonds = "";
+  for (let r = 0; r < rows; r += 1) {
+    const a = yi0 + ((yi1 - yi0) * r) / rows;
+    const b = yi0 + ((yi1 - yi0) * (r + 1)) / rows;
+    const m = (a + b) / 2;
+    const w = (u1 - u0) * 0.2;
+    diamonds += `<path d="M${ground(mid, a + 3)} L${ground(mid + w, m)} L${ground(mid, b - 3)} L${ground(mid - w, m)} Z" fill="#f2c45a" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>`;
+  }
+  let fringe = "";
+  for (const y of [yTop, yBottom])
+    for (let u = u0 + edge * 0.4; u <= u1 - edge * 0.3; u += (u1 - u0) / 14)
+      fringe += `M${ground(u, y)} L${ground(u, y + (y === yTop ? -9 : 9) * 0.6)} `;
+  return (
+    `<path d="${quad(u0, u1, yTop, yBottom)}" fill="#e0a83c" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>` +
+    `<path d="${quad(u0 + edge * 0.45, u1 - edge * 0.45, yTop + 4, yBottom - 4)}" fill="${body}" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>` +
+    `<path d="${quad(u0 + edge, u1 - edge, yi0, yi1)}" fill="${INK}" opacity="0.16"/>` +
+    diamonds +
+    `<path d="${fringe}" stroke="#e8cf9a" stroke-width="3" stroke-linecap="round" fill="none"/>`
+  );
+}
+
+/** Tappeti e mucchi fissi sul pavimento; alcuni solo in una delle due inquadrature. */
+function floorDecor(): string {
+  const CRIMSON = "#a3302a";
+  const TEAL = "#2d727c";
+  const runner = rug(-72, 72, FLOOR + 14, 1000, CRIMSON);
+  // Orizzontale: un tappeto sotto forziere e scrigno, uno sotto la bilancia.
+  const landscape =
+    rug(toU(96, 600), toU(500, 600), 574, 690, TEAL) +
+    rug(toU(836, 600), toU(1166, 600), 574, 690, TEAL) +
+    coinHeap(1196, 585, 0.7, 4);
+  // Verticale: un tappeto sotto ciascuno dei due meccanismi laterali, mucchi ai lati della bilancia.
+  const portrait =
+    rug(toU(376, 660), toU(544, 660), 630, 716, TEAL) +
+    rug(toU(736, 660), toU(904, 660), 630, 716, TEAL) +
+    coinHeap(430, 800, 0.7, 3) +
+    coinHeap(850, 800, 0.7, 3);
+  return runner + group("tr-land", landscape) + group("tr-port", portrait);
+}
+
+/** A stanza finita: il pavimento si scalda alla luce delle torce e dello spiraglio. */
+function floorWarmth(): string {
+  const warm = (cx: number, id: string): string =>
+    `<ellipse cx="${cx}" cy="${FLOOR + 50}" rx="330" ry="120" fill="url(#${id})"/>`;
+  return group(
+    "when-on sky-fade",
+    `<defs><radialGradient id="tr-warm"><stop offset="0" stop-color="#ff9a2e" stop-opacity="0.5"/><stop offset="1" stop-color="#ff9a2e" stop-opacity="0"/></radialGradient>` +
+      `<linearGradient id="tr-spill" gradientUnits="userSpaceOnUse" x1="0" y1="${FLOOR}" x2="0" y2="900"><stop offset="0" stop-color="#ffe49a" stop-opacity="0.6"/><stop offset="1" stop-color="#ffd060" stop-opacity="0"/></linearGradient></defs>` +
+      warm(452, "tr-warm") +
+      warm(828, "tr-warm") +
+      `<polygon points="502,${FLOOR + 14} 778,${FLOOR + 14} 1010,900 270,900" fill="url(#tr-spill)"/>`,
+  );
 }
 
 /* --- Sfondo: roccia, nicchie, spiraglio, torce, pavimento ------------------ */
-
 /** Il bordo scheggiato della fessura da cui entra la luce dello spiraglio. */
 const CREVICE = [
   [560, -2000],
@@ -158,7 +303,8 @@ function cave(): string {
       (c) =>
         `<path d="${opening(c, WALL_BOTTOM)} Z" fill="#2a1208" opacity="0.55"/>` +
         `<ellipse cx="${c}" cy="${WALL_BOTTOM - 20}" rx="120" ry="90" fill="url(#tr-nook)"/>` +
-        coinPile(c, WALL_BOTTOM, 1.05),
+        // niente mucchio nella nicchia dietro la bilancia (948): il giogo gli passerebbe davanti
+        (c === 948 ? "" : coinHeap(c, WALL_BOTTOM, 0.9, 4)),
     )
     .join("");
   const outlines =
@@ -183,43 +329,21 @@ function cave(): string {
 }
 
 function background(): string {
-  const boulders = [-90, 190, 1090, 1370]
-    .map((x, i) => image(boulder, x - 40, FLOOR - 60 - (i % 2) * 4, 86 - (i % 2) * 14))
-    .join("");
   return [
     sky("pomeriggio"),
+    COIN_DEFS,
     cave(),
     // Zoccolo di muratura sotto la roccia.
     tiled("tr-bricks", bricks, WALL_BOTTOM, 64, 64),
     `<rect x="-1300" y="${WALL_BOTTOM}" width="3900" height="8" fill="${INK}" opacity="0.28"/>`,
-    boulders,
     torch(452, 300),
     torch(828, 300),
-    tiled("tr-floor", floorCenter, FLOOR + 63, 64, 64, 1100),
-    tiled("tr-ledge", floorTop, FLOOR, 64, 64),
+    floor(),
+    floorDecor(),
+    floorWarmth(),
   ].join("");
 }
-
 /* --- chest: il primo forziere ---------------------------------------------- */
-
-/** Monete che escono dal forziere: si alzano, girano su sé stesse e svaniscono. */
-function risingCoins(): string {
-  const coins: [number, number, number][] = [
-    // [x di partenza, deriva laterale, ritardo (s)]
-    [-52, -34, 0],
-    [-18, -8, 0.5],
-    [20, 24, 1.0],
-    [52, 46, 1.5],
-    [-34, 12, 2.0],
-    [6, -26, 2.5],
-  ];
-  return coins
-    .map(
-      ([x, dx, delay], i) =>
-        `<g transform="translate(${x} -176)"><g class="tr-coin" style="--dx: ${dx}px; --dy: ${-50 - i * 26}px; animation-delay: ${delay}s"><g class="tr-coin-spin" style="animation-delay: ${delay}s">${coin(15, 9)}</g></g></g>`,
-    )
-    .join("");
-}
 
 function chest(): string {
   const scale = 1.5;
@@ -231,116 +355,152 @@ function chest(): string {
     group(
       "bounce",
       group("when-off", image(chestClosed, -closed.w / 2, -closed.h + 7, closed.w, closed.h)) +
-        group(
-          "when-on",
-          image(chestOpen, -open.w / 2, -open.h + 7, open.w, open.h) + risingCoins(),
-        ) +
-        // monete cadute sul pavimento, davanti
-        coinPile(112, 8, 0.5) +
-        at(-104, 4, coin(13, 7)),
-    ) +
-    group("when-on sparkles", sparkle(-124, -200, 38) + sparkle(120, -226, 30))
+        group("when-on", image(chestOpen, -open.w / 2, -open.h + 7, open.w, open.h)) +
+        // monete cadute a terra, davanti
+        coinHeap(132, 8, 0.42, 3) +
+        at(-112, 2, flatCoin()),
+    )
   );
 }
 
 /* --- scale: la bilancia del cambiavalute ------------------------------------ */
 
-const BEAM_HALF = 128;
-const PIVOT = -150;
-
-/** Pila di monete sul piatto (con il fondo in (0, 0)). */
-const stack = (count: number, dx = 0): string =>
-  Array.from({ length: count }, (_, i) => at(dx + (i % 2 ? 5 : -4), -i * 7, coin(17, 7.5))).join(
-    "",
-  );
+const BEAM_HALF = 104;
+const PIVOT = -182;
+const PAN_HALF = 56;
 
 /**
  * Un piatto appeso al giogo: l'origine è il punto di aggancio. Il gruppo interno
  * si contro-ruota (`tr-hang`), così il piatto resta in verticale mentre il giogo
- * oscilla.
+ * oscilla. Visto di fronte: la scodella è una mezza luna con l'orlo dritto.
  */
 function pan(side: -1 | 1, coins: number): string {
   const links = [0, 1, 2].map((i) => image(chain, -17, i * 20 - 4, 34)).join("");
-  const rim = 86;
+  const rim = 88;
   const bowl =
-    `<path d="M ${-62} ${rim} Q -52 ${rim + 36} 0 ${rim + 38} Q 52 ${rim + 36} 62 ${rim} Z" fill="#e0a83c" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>` +
-    `<ellipse cx="0" cy="${rim}" rx="62" ry="12" fill="#f2c45a" stroke="${INK}" stroke-width="5"/>` +
-    `<ellipse cx="0" cy="${rim + 1}" rx="50" ry="7.5" fill="#b97f2a"/>`;
+    `<path d="M ${-PAN_HALF} ${rim} Q ${-PAN_HALF + 4} ${rim + 38} 0 ${rim + 40} Q ${PAN_HALF - 4} ${rim + 38} ${PAN_HALF} ${rim} Z" fill="#e0a83c" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>` +
+    `<path d="M ${-PAN_HALF + 12} ${rim + 12} Q ${-PAN_HALF + 16} ${rim + 28} -8 ${rim + 32}" fill="none" stroke="#fff0b0" stroke-width="4" stroke-linecap="round"/>` +
+    `<rect x="${-PAN_HALF - 5}" y="${rim - 6}" width="${2 * PAN_HALF + 10}" height="10" rx="5" fill="#f2c45a" stroke="${INK}" stroke-width="5"/>`;
   const strings = [-1, 1]
     .map(
       (s) =>
-        `<path d="M 0 50 L ${s * 58} ${rim - 2}" stroke="${INK}" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M 0 50 L ${s * 58} ${rim - 2}" stroke="#d7a460" stroke-width="2.5" stroke-linecap="round" fill="none"/>`,
+        `<path d="M 0 50 L ${s * (PAN_HALF - 2)} ${rim - 4}" stroke="${INK}" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M 0 50 L ${s * (PAN_HALF - 2)} ${rim - 4}" stroke="#d7a460" stroke-width="2.5" stroke-linecap="round" fill="none"/>`,
     )
     .join("");
   return at(
     side * BEAM_HALF,
     0,
-    `<g class="tr-hang">${strings}${links}${bowl}${at(0, rim + 2, stack(coins))}</g>`,
+    `<g class="tr-hang">${strings}${links}${bowl}${at(0, rim - 6, stack(coins))}</g>`,
   );
 }
 
 function scale(): string {
-  const heavy = 4;
-  const light = 1;
   const post =
-    `<ellipse cx="0" cy="2" rx="104" ry="10" fill="${INK}" opacity="0.25"/>` +
-    `<rect x="-62" y="-18" width="124" height="20" rx="10" fill="#c99a62" stroke="${INK}" stroke-width="5"/>` +
-    image(column, -24, PIVOT + 6, 48, -PIVOT - 14);
+    `<ellipse cx="0" cy="2" rx="112" ry="10" fill="${INK}" opacity="0.25"/>` +
+    `<rect x="-78" y="-22" width="156" height="24" rx="12" fill="#c99a62" stroke="${INK}" stroke-width="5"/>` +
+    `<rect x="-54" y="-44" width="108" height="26" rx="10" fill="#d9b07a" stroke="${INK}" stroke-width="5"/>` +
+    image(column, -24, PIVOT + 6, 48, -PIVOT - 48);
+  // Il segno fisso dell'equilibrio: l'ago del giogo gli si allinea.
+  const markY = PIVOT + 92;
+  const mark =
+    `<rect x="-34" y="${markY + 2}" width="68" height="12" rx="6" fill="#f2e2bd" stroke="${INK}" stroke-width="4"/>` +
+    `<rect x="-3" y="${markY + 2}" width="6" height="12" fill="#2f9a4f" stroke="${INK}" stroke-width="2"/>`;
+  const needle = `<path d="M -7 4 L 0 ${markY - PIVOT + 2} L 7 4 Z" fill="#c0392b" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>`;
   const yoke =
     `<g transform="translate(0 ${PIVOT})"><g class="tr-beam">` +
     image(beam, -BEAM_HALF - 12, -16, 2 * BEAM_HALF + 24, 36) +
-    group("when-off", pan(-1, heavy) + pan(1, light)) +
+    needle +
+    group("when-off", pan(-1, 5) + pan(1, 1)) +
     group("when-on", pan(-1, 3) + pan(1, 3)) +
     `</g>` +
     `<circle r="15" fill="#f2c45a" stroke="${INK}" stroke-width="5"/><circle r="5" fill="#b97f2a"/></g>`;
-  return (
-    group("bounce", post + yoke) +
-    group("when-on sparkles", sparkle(-150, -90, 38) + sparkle(150, -56, 30) + sparkle(0, -250, 34))
-  );
+  return group("bounce", post + mark + yoke);
 }
 
 /* --- casket: lo scrigno delle radici ----------------------------------------- */
 
+/** Lucchetto rosso visto di fronte, col centro del corpo in (0, 0). */
+const padlock = (): string =>
+  `<path d="M -13 -8 V -22 A 13 13 0 0 1 13 -22 V -8" fill="none" stroke="${INK}" stroke-width="11" stroke-linecap="round"/>` +
+  `<path d="M -13 -8 V -22 A 13 13 0 0 1 13 -22 V -8" fill="none" stroke="#d5dbe2" stroke-width="5" stroke-linecap="round"/>` +
+  `<rect x="-23" y="-10" width="46" height="38" rx="9" fill="#d63c2f" stroke="${INK}" stroke-width="5"/>` +
+  `<path d="M -15 -2 H 8" stroke="#ff8a78" stroke-width="4" stroke-linecap="round"/>` +
+  `<circle cx="0" cy="8" r="5" fill="${INK}"/><path d="M -2.5 10 L -3.5 20 H 3.5 L 2.5 10 Z" fill="${INK}"/>`;
+
+/** Scrigno visto di fronte, disegnato in codice; la base è in (0, 0). */
 function casket(): string {
-  const brick = 72;
-  const body = 132;
-  const top = -brick; // cima del piedistallo
-  const pedestal = [-1.5, -0.5, 0.5]
-    .map((k) => image(bricks, k * brick, -brick, brick + 0.5, brick))
-    .join("");
-  const gems: [string, number, number][] = [
-    // [immagine, deriva laterale, ritardo (s)]
-    [gemRed, -46, 0],
-    [gemBlue, 38, 1.1],
-    [gemGreen, -16, 1.9],
-    [gemYellow, 56, 2.5],
+  const W = 84;
+  const WOOD = "#8a4a26";
+  const BRONZE = "#c99a62";
+  const lidShape = `M -92 -84 L -92 -108 Q -92 -148 0 -148 Q 92 -148 92 -108 L 92 -84 Z`;
+  const rivets = (y: number): string =>
+    [-1, 1].map((s) => `<circle cx="${s * 54}" cy="${y}" r="3" fill="#7a4f22"/>`).join("");
+  const band = (x: number, y: number, h: number): string =>
+    `<rect x="${x}" y="${y}" width="16" height="${h}" fill="${BRONZE}" stroke="${INK}" stroke-width="4"/>`;
+  const body =
+    `<rect x="${-W}" y="-84" width="${2 * W}" height="84" rx="9" fill="${WOOD}" stroke="${INK}" stroke-width="5"/>` +
+    `<path d="M ${-W + 8} -56 H ${W - 8} M ${-W + 8} -28 H ${W - 8}" stroke="#6a3a1c" stroke-width="4" stroke-linecap="round"/>` +
+    band(-62, -84, 84) +
+    band(46, -84, 84) +
+    rivets(-70) +
+    rivets(-14);
+  // Segno di radice sulla placca del coperchio.
+  const plaque =
+    `<rect x="-26" y="-140" width="52" height="32" rx="8" fill="${BRONZE}" stroke="${INK}" stroke-width="4"/>` +
+    `<path d="M -14 -123 L -8 -116 L 0 -133 H 14" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const lidClosed =
+    `<defs><clipPath id="tr-lid"><path d="${lidShape}"/></clipPath></defs>` +
+    `<path d="${lidShape}" fill="#a65f33"/>` +
+    `<g clip-path="url(#tr-lid)">${band(-62, -150, 70)}${band(46, -150, 70)}<path d="M -90 -108 H 90" stroke="#7a4220" stroke-width="4"/></g>` +
+    `<path d="${lidShape}" fill="none" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>` +
+    plaque;
+  const lock = at(0, -66, padlock());
+  // Aperto: il coperchio è ribaltato all'indietro, si vede la fodera; le gemme brillano.
+  const lidBack =
+    `<path d="M -88 -90 L -80 -180 Q 0 -204 80 -180 L 88 -90 Z" fill="#6a3a1c" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>` +
+    `<path d="M -70 -98 L -64 -168 Q 0 -186 64 -168 L 70 -98 Z" fill="#f0b43a" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>` +
+    `<path d="M -50 -108 L -46 -158 Q -30 -166 -20 -164" fill="none" stroke="#fff0a8" stroke-width="5" stroke-linecap="round"/>`;
+  const glow = `<ellipse class="tr-glow" cx="0" cy="-118" rx="92" ry="52" fill="url(#tr-casket-glow)"/>`;
+  const gems: [string, number, number, number][] = [
+    // [immagine, x, y, ritardo]
+    [gemRed, -52, -112, 0],
+    [gemBlue, -18, -126, 0.6],
+    [gemGreen, 18, -118, 1.2],
+    [gemYellow, 52, -110, 1.8],
+    [gemRed, 0, -142, 2.4],
   ];
-  const rising = gems
+  const jewels = gems
     .map(
-      ([href, dx, delay], i) =>
-        `<g transform="translate(0 ${top - body * 0.55})"><g class="tr-gem-x" style="--dx: ${dx}px; --dy: ${-50 - i * 36}px; animation-delay: ${delay}s"><g class="tr-gem-y" style="animation-delay: ${delay}s"><g class="tr-gem-spin" style="animation-delay: ${delay}s">${image(href, -19, -19, 38)}</g></g></g></g>`,
+      ([href, x, y, delay]) =>
+        `<g transform="translate(${x} ${y})"><g class="tr-gem" style="animation-delay: ${delay}s">${image(href, -23, -23, 46)}</g></g>`,
     )
     .join("");
-  const cx = -body / 2;
-  const cy = top - body + 4;
+  const lip = `<rect x="${-W - 5}" y="-92" width="${2 * W + 10}" height="14" rx="7" fill="${BRONZE}" stroke="${INK}" stroke-width="5"/>`;
   return (
-    `<ellipse cx="0" cy="2" rx="124" ry="10" fill="${INK}" opacity="0.25"/>` +
+    `<defs><radialGradient id="tr-casket-glow"><stop offset="0" stop-color="#fff2a0" stop-opacity="0.9"/><stop offset="1" stop-color="#ffd24a" stop-opacity="0"/></radialGradient></defs>` +
+    `<ellipse cx="0" cy="2" rx="118" ry="10" fill="${INK}" opacity="0.25"/>` +
     group(
       "bounce",
-      pedestal +
-        `<rect x="${-1.5 * brick}" y="${-brick}" width="${3 * brick}" height="${brick}" rx="8" fill="none" stroke="${INK}" stroke-width="5"/>` +
-        group(
-          "when-off",
-          image(casketClosed, cx, cy, body) + image(lockRed, -34, cy + body / 2 - 40, 68),
-        ) +
-        group(
-          "when-on",
-          image(casketOpen, cx, cy, body) +
-            `<g transform="translate(0 ${cy + body / 2 - 6})"><g class="tr-lock-pop">${image(lockRed, -34, -34, 68)}</g></g>` +
-            rising,
-        ),
+      group("when-off", body + lidClosed + lock) +
+        group("when-on", lidBack + glow + jewels + body + lip),
     ) +
-    group("when-on sparkles", sparkle(-92, -180, 36) + sparkle(94, -210, 30))
+    // Il lucchetto cade a terra davanti allo scrigno e resta lì.
+    group("when-on", at(0, -66, `<g class="tr-lock-fall">${padlock()}</g>`))
+  );
+}
+
+/** Nuvola di polvere (cerchi sovrapposti con un solo contorno). */
+function puff(): string {
+  const dots: [number, number, number][] = [
+    [-26, 6, 24],
+    [0, -8, 28],
+    [28, 6, 24],
+    [-8, 18, 22],
+    [16, 20, 20],
+  ];
+  return (
+    dots.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r + 3}" fill="${INK}"/>`).join("") +
+    dots.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#e6d2ad"/>`).join("")
   );
 }
 
@@ -427,7 +587,7 @@ function sesame(): string {
   const puffs = [-1, 1]
     .map(
       (s) =>
-        `<g transform="translate(${s * 70} ${FLOOR - 56})"><g class="tr-dust">${image(dust, -64, -64, 128)}</g></g>`,
+        `<g transform="translate(${s * 70} ${FLOOR - 40})"><g class="tr-dust">${puff()}</g></g>`,
     )
     .join("");
   return (
@@ -438,8 +598,7 @@ function sesame(): string {
     frame +
     studs +
     sill +
-    puffs +
-    group("when-on sparkles", sparkle(-170, 190, 40) + sparkle(172, 330, 32) + sparkle(0, 150, 34))
+    puffs
   );
 }
 
@@ -448,21 +607,21 @@ const icon = (href: string): string => `<img src="${href}" alt="" />`;
 export const TREASURE: SceneDefinition = {
   layouts: {
     landscape: {
-      focus: { x: 150, y: 70, width: 980, height: 590 },
+      focus: { x: 90, y: 70, width: 1100, height: 590 },
       places: {
         sesame: { x: 640, y: 0, scale: 1 },
-        chest: { x: 300, y: FLOOR, scale: 1 },
-        scale: { x: 640, y: 600, scale: 0.85 },
-        casket: { x: 988, y: FLOOR, scale: 1 },
+        chest: { x: 192, y: 622, scale: 0.95 },
+        casket: { x: 404, y: 626, scale: 0.93 },
+        scale: { x: 1000, y: 624, scale: 1 },
       },
     },
     portrait: {
-      focus: { x: 370, y: 60, width: 540, height: 760 },
+      focus: { x: 370, y: 120, width: 540, height: 700 },
       places: {
         sesame: { x: 640, y: 0, scale: 1 },
-        chest: { x: 478, y: 752, scale: 0.7 },
-        scale: { x: 640, y: 578, scale: 0.66 },
-        casket: { x: 806, y: 752, scale: 0.7 },
+        chest: { x: 452, y: 680, scale: 0.72 },
+        casket: { x: 826, y: 680, scale: 0.82 },
+        scale: { x: 640, y: 776, scale: 0.8 },
       },
     },
   },

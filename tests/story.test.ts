@@ -140,6 +140,11 @@ const RACCORDI = new Set([
   "Più ospiti ci sono, meno ce n'è per ciascuno. Ecco perché lavoro da solo.",
   "Ciò che si divide fra molti cambia per ciascuno.",
   "E nemmeno un boccone. Questo palazzo è crudele.",
+  // La Madrasa delle Geometrie, stanza segreta aggiunta il 2026-12-11.
+  "Una scuola? Speravo in un'altra cucina.",
+  "Qui il costruttore insegnava. Chi entrava non ne usciva uguale.",
+  "Basta che ne esca con le tasche piene.",
+  "Ogni angolo ha la sua misura. Anche quello che non vedi.",
   // Il Visir nella Camera del Tempo (docs/design/camera-del-tempo-finale.md).
   "Una crepa non è una porta, ladruncolo.",
   "Per un ladro, una crepa è già un ottimo inizio.",
