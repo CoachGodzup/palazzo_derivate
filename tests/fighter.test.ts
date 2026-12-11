@@ -386,9 +386,9 @@ describe("Deriv Fighter: roster della demo", () => {
   });
 
   const roster = (): Exercise[] => POOL.filter((e) => e.demo);
-  const ROSTER = /^(-?(\d+\*)?x(\^\d+)?|-?(\d+\*)?(sin\(x\)|cos\(x\)|exp\(x\)))$/;
+  const ROSTER = /^(-?(\d+\*)?x(\^\d+)?|-?\d+\/x|-?(\d+\*)?(sin\(x\)|cos\(x\)|exp\(x\)|ln\(x\)))$/;
 
-  it("il roster è fatto di monomi, sin x, cos x ed eˣ con un coefficiente", () => {
+  it("il roster è fatto di monomi, 1/x, sin x, cos x, eˣ e ln x con un coefficiente", () => {
     for (const exercise of roster()) {
       expect(exercise.expression, exercise.id).toMatch(ROSTER);
     }
@@ -397,7 +397,14 @@ describe("Deriv Fighter: roster della demo", () => {
     for (const difficulty of ["easy", "medium", "hard"]) {
       expect(roster().filter((e) => e.difficulty === difficulty).length).toBeGreaterThanOrEqual(7);
     }
-    expect(roster().some((e) => e.expression.includes("ln"))).toBe(false);
+    for (const difficulty of ["easy", "medium", "hard"]) {
+      const of = (pattern: RegExp) =>
+        roster().filter((e) => e.difficulty === difficulty && pattern.test(e.expression));
+      expect(of(/\/x$/).length, `1/x ${difficulty}`).toBeGreaterThanOrEqual(2);
+      expect(of(/ln\(x\)$/).length, `ln x ${difficulty}`).toBeGreaterThanOrEqual(2);
+    }
+    // Niente altre potenze negative o frazionarie, niente composte.
+    expect(roster().some((e) => /sqrt|x\^\(|\/x\^|ln\([^x]/.test(e.expression))).toBe(false);
   });
 
   it("per tutta la partita escono solo esercizi del roster, anche con combo alta, senza boss", () => {

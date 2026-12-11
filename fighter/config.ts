@@ -9,8 +9,9 @@ export type Difficulty = "easy" | "medium" | "hard";
 export type AttackLevel = "medium" | "hard" | "boss";
 
 /**
- * Roster della demo (10 dicembre 2026): finché è accesa il mazzo contiene solo
- * monomi (`c·xⁿ`) e le funzioni `sin x`, `cos x`, `eˣ` con un coefficiente;
+ * Roster della demo (10 dicembre 2026, con `1/x` e `ln x` dall'11): finché è
+ * accesa il mazzo contiene solo monomi (`c·xⁿ`) e le funzioni `1/x`, `sin x`,
+ * `cos x`, `eˣ`, `ln x` con un coefficiente;
  * non escono boss né funzioni composte. Gli altri esercizi restano in `content/fighter.json`: per
  * riaccenderli basta mettere `demoOnly` a `false`.
  */

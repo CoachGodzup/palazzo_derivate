@@ -45,7 +45,7 @@ export interface Exercise {
   basePoints: number;
   /** `c·xⁿ` con n intero positivo: gli esercizi della demo «solo monomi». */
   monomial?: boolean;
-  /** Nel roster della demo: monomi, sin x, cos x ed eˣ con un coefficiente. */
+  /** Nel roster della demo: monomi, 1/x, sin x, cos x, eˣ e ln x con un coefficiente. */
   demo?: boolean;
   steps: Partial<Record<StepKey, Step>>;
 }
