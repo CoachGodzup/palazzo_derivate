@@ -1607,13 +1607,13 @@
       "id": "s1",
       "number": 9,
       "slug": "tesoro",
-      "name": "La sala del tesoro dei quaranta ladroni",
-      "hour": "Stanza segreta",
+      "name": "La sala dei quaranta ladroni",
+      "hour": "Stanza bonus",
       "theme": "officina",
       "scene": "treasure",
       "secret": true,
       "intro": "Sotto il palazzo, dietro una porta che non compare su nessuna mappa, il ladro trovò il bottino dei quaranta ladroni, sigillato nella roccia.",
-      "outro": "Apriti sesamo: la roccia si aprì. Il costruttore aveva nascosto qui la prima delle sue stanze segrete, e il ladro, per una volta, uscì a mani vuote. Quasi.",
+      "outro": "Apriti sesamo: la roccia si aprì. Il costruttore aveva nascosto qui la prima delle sue stanze segrete, e il ladro, per una volta, uscì senza contare quello che aveva in tasca. Lo avrebbe contato all'alba.",
       "lines": [
         {
           "who": "ladro",
@@ -1627,7 +1627,7 @@
         }
       ],
       "copy": {
-        "eyebrow": "Stanza segreta · Sottoterra",
+        "eyebrow": "Stanza bonus · Sottoterra",
         "welcomeTitle": "Un bottino,\nquaranta ladroni.",
         "welcomeCopy": "Qui ogni funzione è un quoziente. «Apriti sesamo» si pronuncia per ultimo, dopo gli altri tre forzieri.",
         "enter": "Entra nella sala",
@@ -1743,7 +1743,7 @@
       "number": 10,
       "slug": "madrasa",
       "name": "La Madrasa delle Geometrie",
-      "hour": "Stanza segreta",
+      "hour": "Stanza bonus",
       "theme": "fiaba-solare",
       "scene": "madrasa",
       "secret": true,
@@ -1772,7 +1772,7 @@
         }
       ],
       "copy": {
-        "eyebrow": "Stanza segreta · Pieno giorno",
+        "eyebrow": "Stanza bonus · Pieno giorno",
         "welcomeTitle": "Angoli, ombre\ne una stella.",
         "welcomeCopy": "Qui si studiano la tangente e le funzioni che dagli angoli tornano indietro: arcoseno, arcocoseno, arcotangente. La cupola armonica suona per ultima, dopo gli altri tre.",
         "enter": "Entra nella madrasa",

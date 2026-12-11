@@ -435,7 +435,7 @@ test.describe("campagna", () => {
     await expect(page.locator('.layer[data-kind="hotdoor"]')).toHaveCount(1);
 
     await page.goto("/?stanza=tesoro");
-    await expect(page.locator("#welcome-eyebrow")).toContainText("Stanza segreta");
+    await expect(page.locator("#welcome-eyebrow")).toContainText("Stanza bonus");
   });
 
   test("la mappa mostra i nove capitoli e chiude quelli non ancora raggiunti", async ({ page }) => {

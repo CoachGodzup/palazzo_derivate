@@ -944,10 +944,10 @@
       }
     },
     "s1": {
-      "name": "The Treasure Hall of the Forty Thieves",
-      "hour": "Secret room",
+      "name": "The Hall of the Forty Thieves",
+      "hour": "Bonus room",
       "intro": "Beneath the palace, behind a door that appears on no map, the thief found the loot of the forty thieves, sealed in the rock.",
-      "outro": "Open sesame: the rock opened. The builder had hidden the first of his secret rooms here, and for once the thief left empty-handed. Almost.",
+      "outro": "Open sesame: the rock opened. The builder had hidden the first of his secret rooms here, and for once the thief left without counting what was in his pocket. He would count it at dawn.",
       "lines": [
         {
           "text": "This time I promise I won't touch a thing. Unless it's made of gold."
@@ -957,7 +957,7 @@
         }
       ],
       "copy": {
-        "eyebrow": "Secret room · Underground",
+        "eyebrow": "Bonus room · Underground",
         "welcomeTitle": "One hoard,\nforty thieves.",
         "welcomeCopy": "Here every function is a quotient. “Open sesame” is spoken last, after the other three chests.",
         "enter": "Enter the hall",
@@ -1023,7 +1023,7 @@
     },
     "s2": {
       "name": "The Madrasa of Geometries",
-      "hour": "Secret room",
+      "hour": "Bonus room",
       "intro": "Behind a wheel in the tower the thief found a staircase climbing towards the light: a courtyard of brick and turquoise tiles, where the builder had once taught geometry.",
       "outro": "The great star began to turn again, and its shadows ran across the walls once more. The thief went back down into the tower, with something glittering in his pocket.",
       "lines": [
@@ -1041,7 +1041,7 @@
         }
       ],
       "copy": {
-        "eyebrow": "Secret room · Broad daylight",
+        "eyebrow": "Bonus room · Broad daylight",
         "welcomeTitle": "Angles, shadows\nand a star.",
         "welcomeCopy": "Here you study the tangent and the functions that lead back from angles: arcsine, arccosine, arctangent. The harmonic dome sounds last, after the other three.",
         "enter": "Enter the madrasa",
