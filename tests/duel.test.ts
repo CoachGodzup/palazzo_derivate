@@ -38,14 +38,14 @@ describe("Il duello del bazar", () => {
     expect(events.at(-1)).toEqual({ type: "duel-over", outcome: "perso" });
   });
 
-  it("sei risposte giuste di fila vincono, cinque no", () => {
-    expect(play(6).outcome).toBe("vinto");
-    expect(play(5).outcome).toBe("perso");
+  it("quattro risposte giuste di fila vincono, tre no", () => {
+    expect(play(4).outcome).toBe("vinto");
+    expect(play(3).outcome).toBe("perso");
   });
 
-  it("con un errore prima di ogni risposta ne servono di più", () => {
-    expect(play(7, 1).outcome).toBe("perso");
-    expect(play(8, 1).outcome).toBe("vinto");
+  it("con un errore prima di ogni risposta ne servono cinque", () => {
+    expect(play(4, 1).outcome).toBe("perso");
+    expect(play(5, 1).outcome).toBe("vinto");
   });
 
   it("chi non risponde perde: il Visir tira la borsa fino a −0,9", () => {
@@ -64,7 +64,7 @@ describe("Il duello del bazar", () => {
     }
     expect(duel.outcome).toBe("vinto");
     expect(duel.bag).toBe(1);
-    expect(answers).toBeLessThanOrEqual(6);
+    expect(answers).toBeLessThanOrEqual(4);
     expect(duel.answer(true)).toEqual([]);
   });
 

@@ -186,6 +186,17 @@
   border-radius: 8px;
 }
 
+.duel-form-head,
+.duel-pad,
+.duel-accelerators {
+  flex: 1 1 100%;
+}
+
+.duel-form-head {
+  display: flex;
+  justify-content: flex-end;
+}
+
 .duel-buttons {
   display: flex;
   gap: 10px;

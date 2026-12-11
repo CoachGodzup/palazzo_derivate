@@ -16,6 +16,7 @@ import type { Theme } from "../fighter/config";
 import { gameAudio, musicFile } from "./audio";
 import { PORTRAITS, showDialogue, speakerName, type DialogueLine } from "./dialogue";
 import { catalogValue, t } from "./i18n";
+import { mountKeyboard } from "./keyboard";
 import { verifyDerivative } from "./verify";
 
 /** Sta sotto il prefisso `palazzo-derivate:gioco`: «Ricomincia» lo cancella. */
@@ -125,11 +126,19 @@ function openArena(themes: readonly Theme[], onDone: () => void): void {
       <p class="duel-term"><span class="duel-term-label">${t("duel.derive")}</span> <span class="duel-term-math"></span></p>
       <p class="duel-chain" aria-hidden="true"></p>
       <form class="duel-form">
+        <div class="duel-form-head">
+          <div class="keyboard-switch" role="group" aria-label="${t("puzzle.keyboard")}">
+            <button type="button" data-mode="matematica" aria-pressed="true" title="${t("puzzle.keyboardMathTitle")}">${t("puzzle.keyboardMath")}</button>
+            <button type="button" data-mode="dispositivo" aria-pressed="false" title="${t("puzzle.keyboardSystemTitle")}">${t("puzzle.keyboardSystem")}</button>
+          </div>
+        </div>
         <label class="duel-answer"><span>f′(x) =</span></label>
         <div class="duel-buttons">
           <button class="primary-button" type="submit">${t("duel.check")}</button>
           <button class="text-button duel-pass" type="button">${t("duel.pass")}</button>
         </div>
+        <div class="accelerators duel-accelerators" role="group" aria-label="${t("puzzle.shortcuts")}" hidden></div>
+        <div class="math-pad duel-pad" role="group" aria-label="${t("puzzle.keyboard")}"></div>
       </form>
       <p class="duel-feedback" aria-live="polite"></p>
     </section>
@@ -155,8 +164,14 @@ function openArena(themes: readonly Theme[], onDone: () => void): void {
     dialog.querySelector<T>(selector)!;
   const field = document.createElement("math-field") as MathfieldElement;
   field.setAttribute("aria-label", t("duel.answer"));
-  field.mathVirtualKeyboardPolicy = "auto";
   q(".duel-answer").append(field);
+  // Lo stesso tastierino delle sale, con la stessa scelta fra tastierino e tastiera di sistema.
+  mountKeyboard({
+    field,
+    pad: q(".duel-pad"),
+    accelerators: q(".duel-accelerators"),
+    switches: [...dialog.querySelectorAll<HTMLButtonElement>(".keyboard-switch button")],
+  });
 
   const timer = q(".duel-timer b");
   const rope = q(".duel-rope");

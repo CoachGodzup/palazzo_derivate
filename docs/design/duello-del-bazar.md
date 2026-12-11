@@ -45,16 +45,23 @@ aperto.
 ## Meccanica
 
 - Al centro dello schermo c'è la **borsa contesa** su una barra.
-  - Ogni termine derivato bene la tira verso il ladro, con la combo come nel
-    Fighter.
+  - Ogni termine derivato bene la tira verso il ladro, di più con la combo.
   - Il Visir la tira indietro a ritmo costante.
+  - Errori e termini passati non la fanno scivolare: costano solo tempo.
 - Si vince se allo scadere la borsa sta dalla parte del ladro, o se tocca il
-  bordo prima. Per la taratura si parte da 5–6 risposte giuste in 30 secondi.
+  bordo prima.
+- **Taratura (11 dicembre 2026, meno punitiva della prima):** bastano quattro
+  risposte giuste di fila o cinque sparse; tre di fila o quattro sparse non
+  bastano. Valori in `DUEL` (`fighter/duel.ts`). Avevo provato anche una scala
+  a gradini (vince chi arriva a N risposte giuste): l'utente ha preferito
+  tenere la borsa che scivola, con più spinta alle risposte giuste.
+- **Tastiera:** lo stesso tastierino simbolico delle sale (`game/keyboard.ts`),
+  con la stessa scelta fra «Matematica» e «Sistema».
 - Come nel Fighter:
-  - la derivata accumulata sta dentro il campo di risposta;
+  - i termini già derivati si vedono in fila sopra la risposta;
   - chi sbaglia o passa vede la soluzione in rosso che sfuma.
 - Schermate: intro, conto alla rovescia, duello, vittoria o sconfitta (con
-  «Riprova» e «Continua»), outro. In ogni momento c'è «Salta».
+  «Riprova» e «Continua»), chiusa. In ogni momento c'è «Salta il duello».
 
 ## Esercizi: temi visti ∩ temi del docente
 

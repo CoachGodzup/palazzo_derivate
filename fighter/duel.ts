@@ -15,12 +15,16 @@ import { MODE, comboMultiplier, type Theme } from "./config";
 export const DUEL = {
   durationMs: 30_000,
   countdownMs: 3_000,
-  /** Tirata di una risposta giusta, moltiplicata per la combo (1 = tutta la metà del ladro). */
-  pull: 0.12,
   /**
-   * Tirata del Visir al secondo (0,9 in trenta secondi). Tarata perché bastino
-   * sei risposte giuste di fila (1,14), oppure otto separate da errori (0,96);
-   * cinque di fila (0,90) non bastano.
+   * Tirata di una risposta giusta, moltiplicata per la combo (1 = tutta la metà
+   * del ladro). Alzata l'11 dicembre 2026: il duello era troppo punitivo.
+   */
+  pull: 0.22,
+  /**
+   * Tirata del Visir al secondo (0,9 in trenta secondi). Bastano quattro
+   * risposte giuste di fila (1,21) o cinque sparse (1,10); tre di fila (0,83)
+   * o quattro sparse (0,88) non bastano. Errori e termini passati non fanno
+   * scivolare la borsa: costano solo tempo.
    */
   vizierPerSecond: 0.03,
 } as const;
