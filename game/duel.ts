@@ -296,19 +296,21 @@ function openArena(themes: readonly Theme[], settings: DuelSettings, onDone: () 
   const finish = (outcome: "vinto" | "perso"): void => {
     cancelAnimationFrame(frame);
     render();
-    const best = saveOutcome(outcome);
+    saveOutcome(outcome);
     gameAudio.play(outcome === "vinto" ? "unlock" : "wrong");
     play.hidden = true;
     result.hidden = false;
     result.dataset.outcome = outcome;
     q(".duel-result-title").textContent = t(outcome === "vinto" ? "duel.won" : "duel.lost");
     q(".duel-result-score").textContent = t("duel.correct", { n: duel.thief.stats.correct });
-    q<HTMLButtonElement>(".duel-continue").dataset.best = best;
     q<HTMLButtonElement>(outcome === "vinto" ? ".duel-continue" : ".duel-retry").focus();
   };
 
-  /** Chiude l'arena e racconta l'esito migliore, poi prosegue. */
-  const close = (best: DuelOutcome): void => {
+  /**
+   * Chiude l'arena e racconta l'esito di questo tentativo, poi prosegue. Il
+   * risultato migliore resta salvato a parte e decide il finale.
+   */
+  const close = (outcome: DuelOutcome): void => {
     if (closed) return;
     closed = true;
     cancelAnimationFrame(frame);
@@ -321,7 +323,7 @@ function openArena(themes: readonly Theme[], settings: DuelSettings, onDone: () 
     const story = storyTheme(STORY_FROM);
     story.start();
     showDialogue({
-      lines: lines(LINES_FOR[best], settings.seconds),
+      lines: lines(LINES_FOR[outcome], settings.seconds),
       label: t("duel.title"),
       variant: "book",
       onDone: () => {
@@ -365,7 +367,7 @@ function openArena(themes: readonly Theme[], settings: DuelSettings, onDone: () 
 
   const askSkip = (): void => {
     if (!result.hidden) {
-      close(duelRecord()?.migliore ?? "saltato");
+      close((result.dataset.outcome as DuelOutcome | undefined) ?? "perso");
       return;
     }
     confirm.hidden = false;
@@ -376,10 +378,13 @@ function openArena(themes: readonly Theme[], settings: DuelSettings, onDone: () 
     confirm.hidden = true;
     field.focus();
   });
-  q(".duel-confirm-yes").addEventListener("click", () => close(saveOutcome("saltato")));
+  q(".duel-confirm-yes").addEventListener("click", () => {
+    saveOutcome("saltato");
+    close("saltato");
+  });
   q(".duel-retry").addEventListener("click", start);
   q(".duel-continue").addEventListener("click", () =>
-    close((q<HTMLButtonElement>(".duel-continue").dataset.best as DuelOutcome) ?? "perso"),
+    close((result.dataset.outcome as DuelOutcome | undefined) ?? "perso"),
   );
   dialog.addEventListener("cancel", (event) => {
     event.preventDefault();
