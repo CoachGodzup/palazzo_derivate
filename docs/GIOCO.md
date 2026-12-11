@@ -29,6 +29,7 @@ Flusso di una stanza: benvenuto con il racconto di Sherazade, la battuta del Cus
 | 7   | L'osservatorio celeste                  | Notte fonda      | illustrata              | `?stanza=osservatorio` |
 | 8   | La Camera del Tempo                     | Fuori dal tempo  | illustrata              | `?stanza=camera`       |
 | —   | La sala del tesoro dei quaranta ladroni | Stanza segreta   | illustrata              | `?stanza=tesoro`       |
+| —   | La Madrasa delle Geometrie              | Stanza segreta   | segnaposto              | `?stanza=madrasa`      |
 
 La sala del tesoro è una **stanza segreta** (`"secret": true`): fuori dalla sequenza, dalla mappa e dallo sblocco dei capitoli, raggiungibile solo dall'indirizzo e dall'anteprima finché il pannello docente non deciderà come aprirla.
 
