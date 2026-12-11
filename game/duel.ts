@@ -21,6 +21,7 @@ import { DUEL_AFTER, duelThemes, themesSeen } from "../fighter/themes";
 import type { Theme } from "../fighter/config";
 import { gameAudio, musicFile } from "./audio";
 import { storyTheme } from "./book";
+import { isPreview } from "./preview";
 import { sessionSettings } from "./session";
 import { PORTRAITS, showDialogue, speakerName, type DialogueLine } from "./dialogue";
 import { catalogValue, t } from "./i18n";
@@ -44,6 +45,21 @@ export function duelRecord(): DuelRecord | null {
   } catch {
     return null;
   }
+}
+
+/** Azzera l'esito del duello: dopo il Bazar il Visir sfiderà di nuovo il ladro. */
+export function resetDuel(): void {
+  try {
+    localStorage.removeItem(DUEL_KEY);
+  } catch {
+    // Niente da cancellare.
+  }
+}
+
+/** Scrive un esito senza giocare: serve all'anteprima per provare il finale. */
+export function forceDuelOutcome(outcome: DuelOutcome): void {
+  resetDuel();
+  saveOutcome(outcome);
 }
 
 /** Vero se il ladro ha il sigillo del Visir: decide il bottino nel finale. */
@@ -168,6 +184,16 @@ function openArena(themes: readonly Theme[], settings: DuelSettings, onDone: () 
       <p class="duel-feedback" aria-live="polite"></p>
     </section>
     <p class="duel-countdown" aria-live="assertive"></p>
+    ${
+      isPreview
+        ? `<div class="duel-debug-strip">
+      <code class="duel-debug-live"></code>
+      <button type="button" class="preview-button" data-debug="giusta">✓ Giusta</button>
+      <button type="button" class="preview-button" data-debug="sbagliata">✗ Sbagliata</button>
+      <button type="button" class="preview-button" data-debug="tempo">⏱ Fine tempo</button>
+    </div>`
+        : ""
+    }
     <section class="duel-result" hidden>
       <h3 class="duel-result-title"></h3>
       <p class="duel-result-score"></p>
@@ -228,6 +254,13 @@ function openArena(themes: readonly Theme[], settings: DuelSettings, onDone: () 
     } else {
       countdown.textContent = "";
       timer.textContent = String(Math.ceil(battle.remaining / 1000));
+    }
+    const live = dialog.querySelector(".duel-debug-live");
+    if (live) {
+      live.textContent =
+        `borsa ${duel.bag.toFixed(2)} · combo ${duel.thief.combo} · ` +
+        `tirata ${duel.tuning.pull} · Visir ${duel.tuning.vizierPerSecond}/s · ` +
+        `${settings.level}, ${settings.seconds} s · ${duel.thief.exercise.expression} → ${duel.thief.exercise.derivative}`;
     }
     const thief = duel.thief;
     combo.textContent = thief.combo > 1 ? t("duel.combo", { n: thief.combo }) : "";
@@ -389,6 +422,19 @@ function openArena(themes: readonly Theme[], settings: DuelSettings, onDone: () 
   dialog.addEventListener("cancel", (event) => {
     event.preventDefault();
     askSkip();
+  });
+
+  // Anteprima: risposte e fine del tempo simulate, per provare esiti e tarature.
+  dialog.querySelector(".duel-debug-strip")?.addEventListener("click", (event) => {
+    const action = (event.target as HTMLElement).closest<HTMLElement>("[data-debug]")?.dataset
+      .debug;
+    if (!action || duel.battle.status !== "playing" || duel.over) return;
+    if (action === "tempo") handle(duel.advance(duel.battle.remaining));
+    else {
+      handle(duel.answer(action === "giusta"));
+      if (!duel.over) showExercise();
+    }
+    render();
   });
 
   const duelTrack = musicFile("duello");

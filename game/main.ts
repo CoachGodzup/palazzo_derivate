@@ -36,6 +36,7 @@ import { TREASURE } from "./rooms/treasure";
 import { TOWER } from "./tower";
 import { verifyDerivative, type VerificationStatus } from "./verify";
 import { duelDue, duelRequested, openDuel } from "./duel";
+import { duelDebugTool } from "./duel-debug";
 
 interface Mechanism {
   id: string;
@@ -1440,7 +1441,7 @@ function start(): void {
   if (prologueRequested(roomIndex === 0)) showPrologue(() => showWelcome(true));
   else if (duelRequested()) openDuel({ onDone: () => showWelcome() });
   else showWelcome();
-  initPreview(data.rooms, room.slug, completeRoomForPreview);
+  initPreview(data.rooms, room.slug, completeRoomForPreview, isPreview ? [duelDebugTool()] : []);
   void backendAvailable.then((available) => {
     element("verify-mode").textContent = t(available ? "rules.verifySympy" : "rules.verifyLocal");
     document.documentElement.dataset.verify = available ? "sympy" : "locale";

@@ -101,6 +101,24 @@ arrivano dopo il duello, quindi nel duello non escono mai.
 - Nei risultati: esito (vinto, perso, saltato), tentativi, risposte giuste ed
   errori per tema.
 
+## Debug (anteprima)
+
+Con `?anteprima` la barra dell'anteprima ha il pulsante **Duello**, che apre un
+pannello di debug (`game/duel-debug.ts`):
+
+- esito salvato, sigillo nel finale (col bottino o a mani vuote) e taratura in
+  uso;
+- le impostazioni di sessione come le scriverà il pannello docente (duello
+  acceso, bonus, durata) e «Sessione predefinita»;
+- **↺ Azzera esito**: cancella `palazzo-derivate:gioco-duello`, così dopo il
+  Bazar il Visir sfida di nuovo il ladro;
+- «Forza vittoria», «Forza sconfitta», «Forza salto», per provare il finale;
+- «Apri il duello».
+
+Dentro l'arena, sempre in anteprima, una striscia mostra borsa, combo,
+taratura, esercizio e derivata attesa, con i pulsanti «✓ Giusta»,
+«✗ Sbagliata» e «⏱ Fine tempo».
+
 ## Musica
 
 «Arabian Epic music» di Copyright Free Music, CC BY 3.0, da Wikimedia Commons

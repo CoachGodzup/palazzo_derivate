@@ -73,3 +73,29 @@ export function sessionSettings(): SessionSettings {
   if (isLevel(level)) settings.duel.level = level;
   return settings;
 }
+
+/** Salva le impostazioni come le scriverà il pannello docente (lo usa l'anteprima). */
+export function saveSession(settings: SessionSettings): void {
+  const raw = {
+    duello: {
+      attivo: settings.duel.enabled,
+      livello: settings.duel.level,
+      secondi: settings.duel.seconds,
+    },
+    ...(settings.themes ? { temi: settings.themes } : {}),
+  };
+  try {
+    localStorage.setItem(SESSION_KEY, JSON.stringify(raw));
+  } catch {
+    // Senza localStorage le impostazioni restano quelle predefinite.
+  }
+}
+
+/** Torna alla sessione predefinita (gioco senza docente). */
+export function clearSession(): void {
+  try {
+    localStorage.removeItem(SESSION_KEY);
+  } catch {
+    // Niente da cancellare.
+  }
+}
