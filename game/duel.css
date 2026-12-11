@@ -2,20 +2,78 @@
 
 /* Il duello del bazar (`game/duel.ts`): pergamena del gioco, a tutto schermo su mobile. */
 
+/*
+ * La loggia del Visir: una scena a tutto schermo, come i dialoghi del racconto
+ * (`book.css`), con la tavola del bazar velata sullo sfondo, le figure intere
+ * del Visir e del ladro ai lati e la pergamena dell'arena in mezzo.
+ */
 .duel {
-  width: min(720px, 100vw - 24px);
-  max-height: calc(100dvh - 24px);
-  padding: 18px 22px 22px;
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
   overflow: auto;
   color: var(--theme-ink);
-  background: var(--theme-paper);
-  border: 3px solid var(--theme-ink);
-  border-radius: 14px;
-  box-shadow: 0 18px 50px rgb(0 0 0 / 45%);
+  border: none;
+  background:
+    linear-gradient(rgb(18 12 26 / 78%), rgb(18 12 26 / 92%)),
+    var(--duel-plate) center / cover no-repeat,
+    #120c1a;
 }
 
 .duel::backdrop {
-  background: rgb(30 14 6 / 72%);
+  background: #120c1a;
+}
+
+.duel[open] {
+  display: grid;
+  place-items: center;
+}
+
+.duel-figure {
+  position: fixed;
+  bottom: 0;
+  max-width: 26vw;
+  max-height: min(82dvh, 760px);
+  filter: drop-shadow(0 12px 28px rgb(0 0 0 / 55%)) brightness(0.8);
+  pointer-events: none;
+  transition: filter 0.4s;
+}
+
+.duel-figure.is-vizier {
+  left: 2vw;
+}
+
+.duel-figure.is-thief {
+  right: 2vw;
+  transform: scaleX(-1);
+}
+
+.duel[data-lead="vizier"] .duel-figure.is-vizier,
+.duel[data-lead="thief"] .duel-figure.is-thief {
+  filter: drop-shadow(0 0 22px rgb(232 184 74 / 55%)) brightness(1);
+}
+
+.duel-card {
+  position: relative;
+  z-index: 1;
+  width: min(720px, 100vw - 24px);
+  margin: 12px;
+  padding: 18px 22px 22px;
+  background: var(--theme-paper);
+  border: 3px solid var(--theme-ink);
+  border-radius: 14px;
+  box-shadow: 0 18px 50px rgb(0 0 0 / 55%);
+}
+
+.duel-eyebrow {
+  margin: 0 0 2px;
+  color: var(--theme-accent);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .duel-sr {
@@ -272,12 +330,15 @@
 }
 
 @media (max-width: 520px) {
-  /* In alto, perché la tastiera virtuale non copra la risposta. */
-  .duel {
+  .duel[open] {
+    place-items: start center;
+  }
+
+  /* In alto, perché la tastiera non copra la risposta. */
+  .duel-card {
     width: 100vw;
-    max-width: 100vw;
-    max-height: 100dvh;
-    margin: 0 auto auto;
+    margin: 0;
+    border-width: 0 0 3px;
     border-radius: 0 0 14px 14px;
   }
 
@@ -291,7 +352,15 @@
   }
 }
 
+/* Su schermi stretti le figure intere lascerebbero poco spazio: restano i ritratti. */
+@media (max-width: 1100px) {
+  .duel-figure {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .duel-figure,
   .duel-bag,
   .duel-play {
     transition: none;

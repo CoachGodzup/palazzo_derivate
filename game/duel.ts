@@ -27,6 +27,9 @@ import { PORTRAITS, showDialogue, speakerName, type DialogueLine } from "./dialo
 import { catalogValue, t } from "./i18n";
 import { mountKeyboard } from "./keyboard";
 import { verifyDerivative } from "./verify";
+import bazarPlate from "./assets/tavole/bazar.jpg";
+import ladroFigure from "./assets/personaggi/ladro.webp";
+import visirFigure from "./assets/personaggi/visir.webp";
 
 /** Sta sotto il prefisso `palazzo-derivate:gioco`: «Ricomincia» lo cancella. */
 export const DUEL_KEY = "palazzo-derivate:gioco-duello";
@@ -150,8 +153,14 @@ function openArena(themes: readonly Theme[], settings: DuelSettings, onDone: () 
   const roomTrack = gameAudio.currentTrack();
   const dialog = document.createElement("dialog");
   dialog.className = "duel";
+  // La loggia del Visir: la tavola del bazar, velata, dietro i due contendenti.
+  dialog.style.setProperty("--duel-plate", `url("${bazarPlate}")`);
   dialog.setAttribute("aria-label", t("duel.title"));
   dialog.innerHTML = `
+    <img class="duel-figure is-vizier" alt="" aria-hidden="true" src="${visirFigure}" />
+    <img class="duel-figure is-thief" alt="" aria-hidden="true" src="${ladroFigure}" />
+    <div class="duel-card">
+      <p class="duel-eyebrow">${t("duel.eyebrow")}</p>
     <header class="duel-head">
       <h2 class="duel-title">${t("duel.title")}</h2>
       <p class="duel-timer" aria-live="off"><span class="duel-sr">${t("duel.time")}</span><b>${settings.seconds}</b></p>
@@ -208,7 +217,8 @@ function openArena(themes: readonly Theme[], settings: DuelSettings, onDone: () 
         <button class="text-button duel-confirm-no" type="button">${t("duel.skipNo")}</button>
         <button class="primary-button duel-confirm-yes" type="button">${t("duel.skipYes")}</button>
       </div>
-    </section>`;
+    </section>
+    </div>`;
   document.body.append(dialog);
 
   const q = <T extends Element = HTMLElement>(selector: string): T =>
@@ -247,6 +257,7 @@ function openArena(themes: readonly Theme[], settings: DuelSettings, onDone: () 
     bag.style.left = `${position * 100}%`;
     rope.setAttribute("aria-valuenow", duel.bag.toFixed(2));
     rope.dataset.lead = duel.bag > 0 ? "thief" : "vizier";
+    dialog.dataset.lead = rope.dataset.lead;
     const battle = duel.battle;
     if (battle.status === "countdown") {
       countdown.textContent = String(Math.ceil(battle.countdown / 1000));

@@ -25,24 +25,44 @@ la campagna del Palazzo (`campaign.md`).
 ## Storia
 
 Non è uno scontro fisico, come chiede il documento del ladro (§11): è una
-gara di calcolo.
+gara di calcolo. Il duello riprende due spunti del documento: l'apertura di
+Sherazade (il ladro «cercò una borsa d'oro») e il Bazar, dove il ladro «cerca
+un modo per trovare un vantaggio o un tesoro». Battute approvate l'11 dicembre
+2026 (catalogo, chiave `duel.lines`; l'utente le ha volute più realistiche):
 
+- **Preparazione, nel Bazar** (benvenuto): il Custode avverte che il Visir
+  passa di lì e porta alla cintura il sigillo del suo tesoro.
+- **Intro:** il Visir rivuole il bottino; il ladro propone lo scambio, una gara
+  di derivate (la borsa contro la libertà); il Visir accetta per arroganza,
+  sicuro di vincere. Pulsante «Inizia la gara».
+- **Vittoria:** il Visir, che si crede sfortunato, non si accorge che il ladro
+  gli ha sfilato il sigillo.
+- **Sconfitta** (e duello saltato): il Visir si tiene la borsa, gongolante; il
+  ladro riparte a mani vuote.
+- **Eco negli Specchi** (`progress:2`, campo `duel` delle battute in
+  `campaign.json`): con la vittoria il Visir cerca il suo sigillo, con la
+  sconfitta si vanta della borsa. Senza duello giocato non parlano.
+- **Finale:** l'alba col bottino («le tasche piene d'oro») solo se il ladro ha
+  il sigillo; altrimenti l'alba a mani vuote. Entrambe riprendono la «borsa
+  d'oro» dell'apertura, quindi non servono frasi nuove. Oggi la stanza del
+  tesoro non decide più l'alba: il bottino graduato sulle stanze extra resta
+  da fare.
+- Nel finale «Non ci fu nessun duello, mio Sultano» è diventato «nessuna
+  battaglia», per non contraddire il duello del bazar.
 - **Musica:** intro e chiusa hanno il tema del racconto (_Suspended time_,
   come i passaggi); solo l'arena ha il brano del duello.
-- **Intro** (circa 10 secondi, saltabile): una tavola e tre battute veloci e
-  ironiche. Fra i banchi del bazar il Visir riconosce il ladro e gli sbarra la
-  strada. Il ladro gli ha già visto il sigillo alla cintura. Il Visir lo sfida:
-  chi deriva più in fretta.
-- **Vittoria:** nel trambusto il ladro sfila il sigillo e sparisce fra la folla.
-- **Sconfitta:** il Visir gli toglie la borsa e lo lascia andare, sicuro che
-  senza sigillo non arriverà da nessuna parte.
-- **Outro:** si torna al passaggio verso la Torre.
-- **Finale:** nella tavola del ladro all'alba (`narrative.md`, §6) il sigillo
-  decide se c'è il bottino. Senza sigillo, il ladro esce a mani vuote.
 
-I testi seguono il documento del ladro: passano da `tests/story.test.ts` e
-dall'agente `story-keeper`. La Voce resta segreta; il destino del Visir resta
-aperto.
+Le battute nuove delle sale sono raccordi dichiarati in `tests/story.test.ts`.
+
+## La scena: la loggia del Visir
+
+Non una sala (niente meccanismi, numero di capitolo, mappa né sblocco del
+docente; le sale restano ferme, decisione del 10 dicembre), ma un
+**interludio** fra il Bazar e la Torre: una scena a tutto schermo nel registro
+dei dialoghi del racconto, con la tavola del bazar di Dulac velata sullo
+sfondo, le figure intere del Visir e del ladro ai lati (si illumina chi è in
+vantaggio) e la pergamena dell'arena in mezzo. Su schermi stretti restano solo
+i ritratti nella barra della borsa.
 
 ## Meccanica
 
@@ -144,5 +164,7 @@ resta al finale vero.
    0:50 a 1:50, −18 LUFS) e credito CC BY 3.0 in `game/CREDITS.md`.
 4. Finale: tavola del ladro a mani vuote e scelta della tavola in base al
    sigillo.
-5. Taccuino: rigiocare il duello fino alla Camera.
+   4b. Fatto l'11 dicembre: storia (battute, preparazione, eco, alba secondo il
+   sigillo) e scena della loggia.
+5. Taccuino: rigiocare il duello fino alla Camera, come «Interludio».
 6. Pannello docente: interruttore, temi, risultati (quando ci sarà il pannello).

@@ -544,6 +544,16 @@
           "text": "Questo palazzo ha un pessimo senso dell'umorismo."
         },
         {
+          "who": "custode",
+          "when": "welcome",
+          "text": "Attento: il Visir passa spesso di qui. Porta sempre alla cintura il sigillo del suo tesoro."
+        },
+        {
+          "who": "ladro",
+          "when": "welcome",
+          "text": "Utile saperlo."
+        },
+        {
           "who": "ladro",
           "when": "progress:2",
           "text": "Io mi occupo di cose semplici: borse, gioielli e porte chiuse."
@@ -851,6 +861,30 @@
           "who": "visir",
           "when": "progress:2",
           "text": "Nessuno lascia il mio palazzo senza il mio permesso."
+        },
+        {
+          "who": "visir",
+          "when": "progress:2",
+          "text": "E qualcuno mi trovi il mio sigillo! Dove l'ho messo?",
+          "duel": "vinto"
+        },
+        {
+          "who": "ladro",
+          "when": "progress:2",
+          "text": "Hai provato a guardare negli specchi?",
+          "duel": "vinto"
+        },
+        {
+          "who": "visir",
+          "when": "progress:2",
+          "text": "La tua borsa sta benissimo nelle mie stanze.",
+          "duel": "perso"
+        },
+        {
+          "who": "ladro",
+          "when": "progress:2",
+          "text": "Salutamela.",
+          "duel": "perso"
         },
         {
           "who": "racconto",
