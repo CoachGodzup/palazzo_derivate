@@ -89,6 +89,32 @@ function fade(audio: HTMLAudioElement, to: number, ms: number): Promise<void> {
   });
 }
 
+/**
+ * Il tema del racconto (_Suspended time_) fuori dal libro: lo usano i dialoghi
+ * a tutto schermo che non sono tavole, come intro e chiusa del duello del
+ * bazar. Rispetta la scelta musica sì/no; `from` sceglie il punto di partenza.
+ */
+export function storyTheme(from = 0): { start: () => void; stop: () => Promise<void> } {
+  const music = new Audio(themeUrl);
+  music.preload = "auto";
+  music.loop = true;
+  music.volume = 0;
+  music.currentTime = from;
+  return {
+    start: () => {
+      if (!gameAudio.isOn("master") || !gameAudio.isOn("music")) return;
+      void music.play().then(
+        () => fade(music, MUSIC_VOLUME, FADE_IN_MS),
+        () => undefined,
+      );
+    },
+    stop: async () => {
+      if (!music.paused) await fade(music, 0, FADE_OUT_MS / 2);
+      music.pause();
+    },
+  };
+}
+
 const escapeHtml = (text: string): string =>
   text.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
 

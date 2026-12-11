@@ -87,7 +87,7 @@ termini; su schermi stretti la striscia scorre in orizzontale e resta ancorata
 all'ultimo addendo. Nei risultati compare il numero di termini in catena; il
 recap della derivata completa è il prossimo passo naturale.
 
-## Roster della demo: monomi, sin x, cos x, eˣ (10 dicembre 2026)
+## Roster della demo: monomi, 1/x, sin x, cos x, eˣ, ln x (10–11 dicembre 2026)
 
 Le derivate complete erano troppo complicate per una prima demo. Per ora il
 mazzo contiene solo:
@@ -95,17 +95,20 @@ mazzo contiene solo:
 - **monomi** `c·xⁿ` con `n` intero da 1 a 8 e un coefficiente intero
   (`x⁵`, `3x⁴`, `−2x³`, `7x`);
 - **`sin x`, `cos x`, `eˣ`**, anche con un coefficiente intero (`−sin x`,
-  `3 sin x`, `−6 cos x`, `4 eˣ`).
+  `3 sin x`, `−6 cos x`, `4 eˣ`);
+- **`1/x` e `ln x`** (aggiunti l'11 dicembre), anche loro con al più un
+  coefficiente intero (`−1/x`, `8/x`, `−ln x`, `10 ln x`): restano monomi
+  semplici, con un solo parametro numerico.
 
-Niente somme, prodotti, quozienti, `ln`, funzioni composte, boss, esponenti
-negativi o frazionari.
+Niente somme, prodotti, quozienti, funzioni composte, boss, altri esponenti
+negativi (`4/x²`) o frazionari (`√x`).
 
 - **Interruttore.** `MODE.demoOnly` in `fighter/config.ts`, acceso. Gli altri
-  esercizi restano in `content/fighter.json` (72 in tutto, 37 con `demo: true`,
+  esercizi restano in `content/fighter.json` (81 in tutto, 50 con `demo: true`,
   calcolato da `scripts/fighter_content.py`); per riaccenderli basta metterlo a
   `false`.
-- **Famiglie.** Il mazzo alterna potenze, goniometriche e log/esp (qui solo
-  `eˣ`). Le goniometriche e `eˣ` hanno anche due esercizi difficili (coefficiente
+- **Famiglie.** Il mazzo alterna potenze (con `c/x`), goniometriche e log/esp
+  (`eˣ` e `ln x`). Le goniometriche e `eˣ` hanno anche due esercizi difficili (coefficiente
   grande o negativo), così ogni casella ha un esercizio del suo livello.
 - **Difficoltà.** La difficoltà sale con la combo (media a 3, difficile da 4 in
   su); a combo 5 non arriva più il boss e il termine resta difficile.

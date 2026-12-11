@@ -36,6 +36,9 @@ import { TIME } from "./rooms/time";
 import { TREASURE } from "./rooms/treasure";
 import { TOWER } from "./tower";
 import { verifyDerivative, type VerificationStatus } from "./verify";
+import { duelDue, duelRecord, duelRequested, openDuel, sealWon } from "./duel";
+import { duelDebugTool } from "./duel-debug";
+import { sessionSettings } from "./session";
 
 interface Mechanism {
   id: string;
@@ -84,6 +87,12 @@ interface RoomLine {
   text: string;
   /** Solo per la Voce, dopo la rivelazione del finale (`DialogueLine.revealed`). */
   revealed?: boolean;
+  /**
+   * Battuta legata all'esito del duello del bazar: `vinto` se il ladro ha il
+   * sigillo, `perso` se il Visir tiene la borsa (anche se il duello è stato
+   * saltato). Senza duello giocato non parla.
+   */
+  duel?: "vinto" | "perso";
 }
 
 /** I capitoli con i numeri romani del documento di progetto (I–VIII). */
@@ -753,7 +762,9 @@ function playPassage(): void {
       number: room.number,
       outro: room.outro,
       dialogue: linesFor("complete"),
-      treasure: treasureFound(),
+      // L'alba col bottino solo se il ladro ha vinto il sigillo del Visir nel
+      // duello del bazar; col duello spento dal docente l'alba è a mani vuote.
+      treasure: sealWon(),
       restart: restartGame,
     },
     leavePassage,
@@ -803,12 +814,6 @@ function restartGame(): void {
     // Senza localStorage non c'è niente da cancellare.
   }
   window.location.assign(window.location.pathname);
-}
-
-/** Vero se è completa la stanza segreta del tesoro: cambia l'alba del finale. */
-function treasureFound(): boolean {
-  const treasure = data.rooms.find((candidate) => candidate.slug === "tesoro");
-  return treasure !== undefined && isStoredRoomComplete(treasure);
 }
 
 /**
@@ -869,9 +874,15 @@ function leaveCompletion(): void {
   else if (nextRoom) goToRoom(nextRoom.slug);
 }
 
-/** Finita la tavola che chiude il capitolo, si passa al successivo. */
+/**
+ * Finita la tavola che chiude il capitolo, si passa al successivo. Dopo il
+ * Bazar, la prima volta, il Visir sfida il ladro al duello (`duel.ts`).
+ */
 function leavePassage(): void {
-  if (nextRoom) goToRoom(nextRoom.slug);
+  if (!nextRoom) return;
+  const next = nextRoom.slug;
+  if (duelDue(room.id)) openDuel({ onDone: () => goToRoom(next) });
+  else goToRoom(next);
 }
 
 function showCompletion(showStory?: () => void): void {
@@ -1277,7 +1288,12 @@ function bindHudMenu(): void {
 }
 
 function linesFor(when: string): RoomLine[] {
-  return (room.lines ?? []).filter((line) => line.when === when);
+  // Col duello spento dal docente l'eco non parla, anche se c'è un esito vecchio.
+  const duel = sessionSettings().duel.enabled ? duelRecord()?.migliore : undefined;
+  const outcome = duel === "vinto" ? "vinto" : duel ? "perso" : undefined;
+  return (room.lines ?? []).filter(
+    (line) => line.when === when && (!line.duel || line.duel === outcome),
+  );
 }
 
 /**
@@ -1433,8 +1449,9 @@ function start(): void {
   // Il prologo di Sherazade e l'arrivo precedono il benvenuto alla prima entrata nella corte
   // (o con `?prologo`).
   if (prologueRequested(roomIndex === 0)) showPrologue(() => showWelcome(true));
+  else if (duelRequested()) openDuel({ onDone: () => showWelcome() });
   else showWelcome();
-  initPreview(data.rooms, room.slug, completeRoomForPreview);
+  initPreview(data.rooms, room.slug, completeRoomForPreview, isPreview ? [duelDebugTool()] : []);
   void backendAvailable.then((available) => {
     element("verify-mode").textContent = t(available ? "rules.verifySympy" : "rules.verifyLocal");
     document.documentElement.dataset.verify = available ? "sympy" : "locale";

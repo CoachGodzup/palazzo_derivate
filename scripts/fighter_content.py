@@ -81,8 +81,15 @@ SPECS: list[Spec] = [
     ex("power_h8", "power", "hard", "-5*x^7"),
     ex("power_h9", "power", "hard", "6*x^8"),
     ex("power_h10", "power", "hard", "-10*x^3"),
+    # Iperbole c/x nel roster della demo (11 dicembre 2026): solo 1/x con un
+    # coefficiente, mai altre potenze negative.
+    ex("power_e11", "power", "easy", "1/x"),
+    ex("power_e12", "power", "easy", "-1/x"),
+    ex("power_m2", "power", "medium", "3/x"),
+    ex("power_m11", "power", "medium", "-2/x"),
+    ex("power_h11", "power", "hard", "-6/x"),
+    ex("power_h12", "power", "hard", "8/x"),
     ex("power_m1", "power", "medium", "sqrt(x)"),
-    ex("power_m2", "power", "medium", "1/x"),
     ex("power_m3", "power", "medium", "4/x^2"),
     ex("power_h1", "power", "hard", "1/sqrt(x)"),
     ex("power_h2", "power", "hard", "x^(2/3)"),
@@ -105,6 +112,11 @@ SPECS: list[Spec] = [
     ex("logexp_m1", "logexp", "medium", "4*exp(x)"),
     ex("logexp_m2", "logexp", "medium", "3*ln(x)"),
     ex("logexp_m3", "logexp", "medium", "-2*ln(x)"),
+    # ln x con un coefficiente nel roster della demo (11 dicembre 2026).
+    ex("logexp_e4", "logexp", "easy", "-ln(x)"),
+    ex("logexp_m4", "logexp", "medium", "5*ln(x)"),
+    ex("logexp_h3", "logexp", "hard", "-7*ln(x)"),
+    ex("logexp_h4", "logexp", "hard", "10*ln(x)"),
     # --- Prodotti: una regola del prodotto, fattori elementari ---------------
     ex(
         "product_e1",
@@ -367,15 +379,40 @@ def is_monomial(expression: sp.Expr) -> bool:
 
 
 def is_demo(expression: sp.Expr) -> bool:
-    """Roster della demo: un monomio, oppure sin x, cos x, eˣ con un coefficiente."""
+    """Roster della demo: un monomio, oppure 1/x, sin x, cos x, eˣ, ln x con un coefficiente."""
     if is_monomial(expression):
         return True
     coefficient, factor = expression.as_coeff_Mul()
+    if not coefficient.is_Number:
+        return False
+    if factor == 1 / X:
+        return True
     return bool(
-        coefficient.is_Number
-        and isinstance(factor, (sp.sin, sp.cos, sp.exp))
-        and factor.args[0] == X
+        isinstance(factor, (sp.sin, sp.cos, sp.exp, sp.log)) and factor.args[0] == X
     )
+
+
+def theme(spec: Spec, expression: sp.Expr) -> str:
+    """Tema dell'esercizio, con i nomi del pannello docente e della campagna.
+
+    Serve al duello del bazar (`docs/design/duello-del-bazar.md`): escono solo
+    esercizi dei temi già visti nella campagna e sbloccati dal docente.
+    """
+    if spec.family in ("product", "quotient"):
+        return {"product": "prodotto", "quotient": "quoziente"}[spec.family]
+    if spec.family == "chain":
+        return "catena"
+    if spec.family == "trig":
+        return "goniometriche"
+    if spec.family == "logexp":
+        return "logaritmi" if expression.has(sp.log) else "esponenziali"
+    if len(top_level_terms(spec.expression)) > 1:
+        return "polinomi"
+    _, factor = expression.as_coeff_Mul()
+    power = factor.exp if isinstance(factor, sp.Pow) else sp.Integer(1)
+    if not power.is_Integer:
+        return "radicali"
+    return "potenze-negative" if power < 0 else "monomi"
 
 
 def build(spec: Spec) -> dict[str, object]:
@@ -437,6 +474,7 @@ def build(spec: Spec) -> dict[str, object]:
         "derivative": ascii(derivative),
         "derivativeLatex": solution,
         "primaryFamily": spec.family,
+        "theme": theme(spec, expression),
         "difficulty": spec.difficulty,
         "basePoints": BASE_POINTS[spec.difficulty],
         "monomial": is_monomial(expression),

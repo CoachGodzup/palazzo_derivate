@@ -9,12 +9,34 @@ export type Difficulty = "easy" | "medium" | "hard";
 export type AttackLevel = "medium" | "hard" | "boss";
 
 /**
- * Roster della demo (10 dicembre 2026): finché è accesa il mazzo contiene solo
- * monomi (`c·xⁿ`) e le funzioni `sin x`, `cos x`, `eˣ` con un coefficiente;
+ * Roster della demo (10 dicembre 2026, con `1/x` e `ln x` dall'11): finché è
+ * accesa il mazzo contiene solo monomi (`c·xⁿ`) e le funzioni `1/x`, `sin x`,
+ * `cos x`, `eˣ`, `ln x` con un coefficiente;
  * non escono boss né funzioni composte. Gli altri esercizi restano in `content/fighter.json`: per
  * riaccenderli basta mettere `demoOnly` a `false`.
  */
-export const MODE = { demoOnly: true };
+export const MODE: { demoOnly: boolean; themes: readonly Theme[] | null } = {
+  demoOnly: true,
+  /**
+   * Temi ammessi; null = tutti. Il duello del bazar li restringe a quelli già
+   * visti nella campagna e sbloccati dal docente (`fighter/themes.ts`).
+   */
+  themes: null,
+};
+
+/** Temi delle derivate, con i nomi del pannello docente e della campagna. */
+export type Theme =
+  | "monomi"
+  | "polinomi"
+  | "radicali"
+  | "potenze-negative"
+  | "prodotto"
+  | "quoziente"
+  | "goniometriche"
+  | "goniometriche-avanzate"
+  | "esponenziali"
+  | "logaritmi"
+  | "catena";
 
 export const BALANCE = {
   durationMs: 60_000,

@@ -10,6 +10,7 @@ import {
 import { checkDerivativeAnswer } from "../fighter/check";
 import { BALANCE, MODE, chainEscalation, comboMultiplier } from "../fighter/config";
 import { CpuController } from "../fighter/cpu";
+import { DUEL_AFTER, duelThemes, themesSeen } from "../fighter/themes";
 import {
   BOSS_FAMILY,
   Deck,
@@ -386,9 +387,9 @@ describe("Deriv Fighter: roster della demo", () => {
   });
 
   const roster = (): Exercise[] => POOL.filter((e) => e.demo);
-  const ROSTER = /^(-?(\d+\*)?x(\^\d+)?|-?(\d+\*)?(sin\(x\)|cos\(x\)|exp\(x\)))$/;
+  const ROSTER = /^(-?(\d+\*)?x(\^\d+)?|-?\d+\/x|-?(\d+\*)?(sin\(x\)|cos\(x\)|exp\(x\)|ln\(x\)))$/;
 
-  it("il roster è fatto di monomi, sin x, cos x ed eˣ con un coefficiente", () => {
+  it("il roster è fatto di monomi, 1/x, sin x, cos x, eˣ e ln x con un coefficiente", () => {
     for (const exercise of roster()) {
       expect(exercise.expression, exercise.id).toMatch(ROSTER);
     }
@@ -397,7 +398,14 @@ describe("Deriv Fighter: roster della demo", () => {
     for (const difficulty of ["easy", "medium", "hard"]) {
       expect(roster().filter((e) => e.difficulty === difficulty).length).toBeGreaterThanOrEqual(7);
     }
-    expect(roster().some((e) => e.expression.includes("ln"))).toBe(false);
+    for (const difficulty of ["easy", "medium", "hard"]) {
+      const of = (pattern: RegExp) =>
+        roster().filter((e) => e.difficulty === difficulty && pattern.test(e.expression));
+      expect(of(/\/x$/).length, `1/x ${difficulty}`).toBeGreaterThanOrEqual(2);
+      expect(of(/ln\(x\)$/).length, `ln x ${difficulty}`).toBeGreaterThanOrEqual(2);
+    }
+    // Niente altre potenze negative o frazionarie, niente composte.
+    expect(roster().some((e) => /sqrt|x\^\(|\/x\^|ln\([^x]/.test(e.expression))).toBe(false);
   });
 
   it("per tutta la partita escono solo esercizi del roster, anche con combo alta, senza boss", () => {
@@ -444,5 +452,54 @@ describe("Deriv Fighter: roster di matematici", () => {
     battle.answer(0, true);
     expect(battle.players[0].meter).toBe(0);
     expect(battle.players[0].score).toBe(exercise.basePoints);
+  });
+});
+
+describe("Deriv Fighter: temi del duello del bazar", () => {
+  beforeAll(() => {
+    MODE.demoOnly = true;
+  });
+  afterAll(() => {
+    MODE.demoOnly = false;
+    MODE.themes = null;
+  });
+
+  it("ogni esercizio ha un tema", () => {
+    for (const exercise of POOL) expect(exercise.theme, exercise.id).toBeTruthy();
+    expect(POOL.find((e) => e.expression === "8/x")?.theme).toBe("potenze-negative");
+    expect(POOL.find((e) => e.expression === "-7*ln(x)")?.theme).toBe("logaritmi");
+  });
+
+  it("dopo il bazar escono solo monomi e c/x", () => {
+    const seen = themesSeen(DUEL_AFTER);
+    expect(seen).toEqual(
+      expect.arrayContaining(["monomi", "radicali", "potenze-negative", "prodotto"]),
+    );
+    expect(duelThemes(seen, null).sort()).toEqual(["monomi", "potenze-negative"]);
+    MODE.themes = duelThemes(seen, null);
+    const battle = playing(11);
+    const themes = new Set<string>();
+    for (let turn = 0; turn < 40; turn += 1) {
+      const exercise = battle.players[0].exercise;
+      expect(exercise.demo, exercise.id).toBe(true);
+      themes.add(exercise.theme);
+      battle.answer(0, true);
+    }
+    expect(themes).toEqual(new Set(["monomi", "potenze-negative"]));
+    MODE.themes = null;
+  });
+
+  it("rispetta i temi del docente e ripiega sui monomi", () => {
+    const seen = themesSeen(DUEL_AFTER);
+    expect(duelThemes(seen, ["potenze-negative", "logaritmi"])).toEqual(["potenze-negative"]);
+    expect(duelThemes(seen, ["prodotto"])).toEqual(["monomi"]);
+    expect(duelThemes(seen, [])).toEqual(["monomi"]);
+    MODE.themes = ["potenze-negative"];
+    const battle = playing(3);
+    for (let turn = 0; turn < 20; turn += 1) {
+      expect(battle.players[0].exercise.expression).toMatch(/^-?\d+\/x$/);
+      battle.answer(0, true);
+    }
+    MODE.themes = null;
   });
 });

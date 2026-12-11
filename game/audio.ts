@@ -156,6 +156,11 @@ class GameAudio {
     this.apply();
   }
 
+  /** Il brano impostato in questo momento, per riprenderlo dopo un cambio. */
+  currentTrack(): string | undefined {
+    return this.musicUrl;
+  }
+
   /** Il brano da suonare in questo capitolo; parte al primo gesto. */
   setTrack(url: string | undefined): void {
     this.musicUrl = url;

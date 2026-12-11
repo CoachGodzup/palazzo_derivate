@@ -93,6 +93,41 @@ finale e si misura su quello che la sessione rendeva disponibile
 (`campaign.md`, sezione 0). Senza docente, per ora, le stanze extra sono
 aperte (decisione del 10 dicembre 2026).
 
+## Duello del bazar (bonus stage)
+
+Il docente sceglie per sessione i parametri del duello del bazar
+(`duello-del-bazar.md`), richiesti l'11 dicembre 2026. Nel pannello: una
+scheda «Duello del bazar» con tre controlli.
+
+| Controllo                   | Valori                       | Predefinito |
+| --------------------------- | ---------------------------- | ----------- |
+| Duello                      | acceso / spento              | acceso      |
+| Bonus della risposta giusta | facile / normale / difficile | normale     |
+| Durata                      | 20 / 30 / 45 secondi         | 30 secondi  |
+
+Accanto al bonus la scheda dice in chiaro cosa serve per vincere in trenta
+secondi:
+
+- **facile:** tre risposte giuste, anche sparse;
+- **normale:** quattro di fila o cinque sparse;
+- **difficile:** cinque di fila o sette sparse.
+
+Con il duello spento il finale è quello standard, a mani vuote (decisione
+dell'11 dicembre 2026), e negli Specchi il Visir non fa l'eco del duello. Gli
+esercizi del duello seguono i temi sbloccati nella sessione.
+
+Il pannello non esiste ancora. Il gioco legge già queste impostazioni
+(`game/session.ts`) da `localStorage`, chiave `palazzo-derivate:sessione`:
+
+```json
+{ "duello": { "attivo": true, "livello": "facile", "secondi": 45 }, "temi": ["monomi"] }
+```
+
+Quando ci sarà il pannello, la sessione arriverà dal backend allo stesso
+formato. Ogni valore sconosciuto torna al predefinito. Per provare senza
+pannello: `?duello=facile` (o `normale`, `difficile`). Le tarature stanno in
+`DUEL_LEVELS` (`fighter/duel.ts`).
+
 ## Capitoli aperti
 
 Oggi i capitoli si aprono in sequenza e `?stanza=` apre un capitolo anche se è

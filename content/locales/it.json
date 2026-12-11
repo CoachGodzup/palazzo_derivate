@@ -325,7 +325,7 @@
         },
         {
           "alt": "Un vecchio visir dalla barba bianca, in piedi su un tappeto, davanti a una donna che lo accusa.",
-          "text": "Il Visir perse il controllo del meccanismo. Non ci fu nessun duello, mio Sultano: il Tempo, semplicemente, smise di obbedirgli."
+          "text": "Il Visir perse il controllo del meccanismo. Non ci fu nessuna battaglia, mio Sultano: il Tempo, semplicemente, smise di obbedirgli."
         }
       ],
       "next": "Prosegui",
@@ -347,6 +347,79 @@
       "close": "E così terminò la straordinaria fuga del giovane ladro. Ma questa, mio Sultano, è un'altra storia...",
       "restart": "Ricomincia dalla prima pagina",
       "closeButton": "Chiudi il libro"
+    }
+  },
+  "duel": {
+    "eyebrow": "Interludio · La loggia del Visir",
+    "secondsWords": { "20": "venti", "30": "trenta", "45": "quarantacinque" },
+    "title": "Il duello del bazar",
+    "accept": "Inizia la gara",
+    "skip": "Salta il duello",
+    "skipConfirm": "Se salti il duello, il Visir tiene la borsa: vale come una sconfitta. Vuoi saltarlo?",
+    "skipYes": "Sì, salta",
+    "skipNo": "No, gioco",
+    "ready": "Pronti…",
+    "time": "Tempo",
+    "bag": "La borsa contesa: a sinistra il Visir, a destra il ladro",
+    "derive": "Deriva",
+    "answer": "La derivata",
+    "check": "Verifica",
+    "pass": "Passa",
+    "syntax": "Non riesco a leggere la risposta: riprova.",
+    "combo": "Combo ×{n}",
+    "won": "Hai vinto la gara!",
+    "lost": "Il Visir tiene la borsa",
+    "correct": "{n} risposte giuste",
+    "retry": "Riprova",
+    "continue": "Continua",
+    "lines": {
+      "intro": [
+        {
+          "who": "racconto",
+          "text": "Il ladro stava per lasciare il bazar, quando un'ombra alta gli sbarrò la strada."
+        },
+        {
+          "who": "visir",
+          "text": "Fermo. Quello che hai nella borsa appartiene al mio palazzo. Restituiscilo."
+        },
+        {
+          "who": "ladro",
+          "text": "Restituire? Che parola antipatica. Facciamo uno scambio, piuttosto."
+        },
+        { "who": "visir", "text": "Uno scambio? Con un ladruncolo?" },
+        {
+          "who": "ladro",
+          "text": "{Secondi} secondi di derivate. Se vinci tu, la borsa è tua. Se vinco io, me ne vado in pace."
+        },
+        { "who": "visir", "text": "Accetto. Nessuno nel palazzo calcola più in fretta di me." },
+        { "who": "ladro", "text": "Lo dicono tutti, prima di perdere." }
+      ],
+      "won": [
+        { "who": "visir", "text": "Impossibile... Avrai avuto fortuna." },
+        { "who": "ladro", "text": "Sarà. Un patto è un patto: io vado." },
+        {
+          "who": "racconto",
+          "text": "Il Visir era troppo occupato a ricontare i suoi errori. Non si accorse che alla sua cintura il sigillo d'oro non c'era più."
+        },
+        { "who": "ladro", "text": "Il sigillo del tesoro del Visir. Chissà quale porta apre..." }
+      ],
+      "lost": [
+        { "who": "visir", "text": "Troppo lento, ragazzo. La borsa resta a me." },
+        { "who": "ladro", "text": "Era solo un riscaldamento." },
+        { "who": "visir", "text": "Torna quando saprai derivare. Sempre che tu esca vivo da qui." },
+        {
+          "who": "racconto",
+          "text": "Il Visir si allontanò soppesando la borsa, e rideva. Il ladro, a mani vuote, seguì lo scatto della ruota dentata."
+        }
+      ],
+      "skipped": [
+        { "who": "ladro", "text": "Una gara? Non ho tempo, Visir. Tieniti la borsa." },
+        { "who": "visir", "text": "Saggia decisione. Per una volta." },
+        {
+          "who": "racconto",
+          "text": "Il Visir se ne andò con la borsa sotto il braccio. Il ladro, a mani vuote, seguì lo scatto della ruota dentata."
+        }
+      ]
     }
   }
 }

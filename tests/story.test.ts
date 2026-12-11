@@ -120,6 +120,14 @@ const KEY = [
  */
 const RACCORDI = new Set([
   "Quel sigillo è del Visir. Non fidarti delle sue iscrizioni.",
+  // Il duello del bazar (11 dicembre 2026, `duello-del-bazar.md`): la
+  // preparazione nel Bazar e l'eco negli Specchi, secondo l'esito.
+  "Attento: il Visir passa spesso di qui. Porta sempre alla cintura il sigillo del suo tesoro.",
+  "Utile saperlo.",
+  "E qualcuno mi trovi il mio sigillo! Dove l'ho messo?",
+  "Hai provato a guardare negli specchi?",
+  "La tua borsa sta benissimo nelle mie stanze.",
+  "Salutamela.",
   "Ascolta.",
   "Io conoscevo il costruttore di questo palazzo. Ho provato a fermare il Visir.",
   "E me lo dici adesso?",

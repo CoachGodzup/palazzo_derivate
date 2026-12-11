@@ -66,6 +66,8 @@ export function initPreview(
   rooms: PreviewRoom[],
   currentSlug: string,
   completeRoom: () => void,
+  /** Strumenti in più nella barra (per esempio il debug del duello). */
+  tools: readonly HTMLElement[] = [],
 ): void {
   if (!isPreview) return;
   const index = rooms.findIndex((room) => room.slug === currentSlug);
@@ -118,7 +120,7 @@ export function initPreview(
     go(currentSlug);
   });
 
-  bar.append(title, back, select, forward, toggle, complete, exit);
+  bar.append(title, back, select, forward, toggle, complete, ...tools, exit);
   document.body.append(bar);
 
   document.addEventListener("keydown", (event) => {
