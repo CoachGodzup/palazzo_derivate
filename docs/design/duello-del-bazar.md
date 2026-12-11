@@ -101,9 +101,16 @@ resta al finale vero.
 1. Fatto l'11 dicembre: etichette per tema, filtro `MODE.themes`,
    `fighter/themes.ts` e test. Il Palazzo può importare il motore da `fighter/`,
    come il Fighter già importa la verifica da `game/`.
-2. Scena del duello nel passaggio `c3` → `c4`: intro, duello, esito, outro,
-   «Salta» e «Riprova». Salvataggio dell'esito migliore.
-3. Musica e credito.
+2. Fatto l'11 dicembre: scena del duello nel passaggio `c3` → `c4`
+   (`game/duel.ts`, `game/duel.css`), con intro, duello, esito, chiusa,
+   «Salta il duello» (con conferma, anche con Esc) e «Riprova». L'esito
+   migliore sta in `palazzo-derivate:gioco-duello` (lo cancella «Ricomincia»);
+   `sealWon()` dice se il ladro ha il sigillo. `?duello` apre il duello per
+   provarlo. Il motore è `fighter/duel.ts` (tarature in `DUEL`, test in
+   `tests/duel.test.ts`). Le battute sono in `content/locales/{it,en}.json`,
+   chiave `duel`.
+3. Fatto l'11 dicembre: musica `game/assets/audio/music/duello.mp3` (60 s, da
+   0:50 a 1:50, −18 LUFS) e credito CC BY 3.0 in `game/CREDITS.md`.
 4. Finale: tavola del ladro a mani vuote e scelta della tavola in base al
    sigillo.
 5. Taccuino: rigiocare il duello fino alla Camera.

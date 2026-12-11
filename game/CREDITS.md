@@ -1,7 +1,7 @@
 # Il gioco — Crediti e licenze degli asset
 
 Tutti i file in `game/assets/` sono elencati qui. Sono ammessi solo asset con
-licenza CC0 o OFL verificata, più i brani musicali pubblicati dal progetto stesso su Pixabay (sezione Musica), le opere di pubblico dominio in Italia e negli Stati Uniti, con fonte verificata (sezione Prologo), e l'arancio dello stemma di Vespolate (sezione Illustrazione della corte), **CC BY 4.0**, usato su indicazione dell'autore.
+licenza CC0 o OFL verificata, più i brani musicali pubblicati dal progetto stesso su Pixabay e il brano del duello, **CC BY 3.0** (sezione Musica), le opere di pubblico dominio in Italia e negli Stati Uniti, con fonte verificata (sezione Prologo), e l'arancio dello stemma di Vespolate (sezione Illustrazione della corte), **CC BY 4.0**, usato su indicazione dell'autore.
 
 ## Interfaccia — `assets/ui/`
 
@@ -553,6 +553,14 @@ ID, compreso il brano del prologo. Per ogni file indicare qui titolo, pagina e c
 | `prologo.mp3`  | _Suspended time_, gritz16 (progetto), generato con Suno           | https://pixabay.com/music/suspended-time-647249/             | prologo, passaggi fra i capitoli e finale (185 s, ogni racconto parte da un punto diverso), normalizzato a −18 LUFS      |
 | `camera.mp3`   | _The Shadow of the Caliph_, gritz16 (progetto), generato con Suno | https://suno.com/s/8pRzZ3AjGEO7JEJU (Pixabay: da pubblicare) | Capitolo VIII, La Camera del Tempo: lo scontro finale (212 s), normalizzato a −18 LUFS, 128 kbps                         |
 | `vittoria.mp3` | _The Triumph of Al-Zahra_, gritz16 (progetto), generato con Suno  | https://suno.com/s/iSjpEZ3PzIx7IaCG (Pixabay: da pubblicare) | Epilogo: la liberazione della Camera del Tempo (219 s), normalizzato a −18 LUFS, 128 kbps; ancora non collegato al gioco |
+
+`duello.mp3` non è del progetto: è _Arabian Epic music_ di **Copyright Free
+Music**, licenza **CC BY 3.0** (https://creativecommons.org/licenses/by/3.0/),
+da Wikimedia Commons (https://commons.wikimedia.org/wiki/File:Arabian_Epic_music.opus,
+importato da YouTube, https://www.youtube.com/watch?v=fH9VM75Ls_A). Modifiche:
+estratti 60 s (da 0:50 a 1:50), dissolvenze in entrata e in uscita, normalizzato
+a −18 LUFS, convertito in mp3 a 128 kbps. Suona nel duello del bazar, fra il
+Capitolo IV e il V (`docs/design/duello-del-bazar.md`).
 
 Prima di _Suspended time_ il prologo usava una trascrizione per pianoforte della
 _Shéhérazade_ di Rimsky-Korsakov (CC0, Wikimedia Commons), sostituita perché

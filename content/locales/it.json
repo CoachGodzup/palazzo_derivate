@@ -347,5 +347,79 @@
       "restart": "Ricomincia dalla prima pagina",
       "closeButton": "Chiudi il libro"
     }
+  },
+  "duel": {
+    "title": "Il duello del bazar",
+    "accept": "Accetta la sfida",
+    "skip": "Salta il duello",
+    "skipConfirm": "Se salti il duello, il Visir tiene la borsa: vale come una sconfitta. Vuoi saltarlo?",
+    "skipYes": "Sì, salta",
+    "skipNo": "No, gioco",
+    "ready": "Pronti…",
+    "time": "Tempo",
+    "bag": "La borsa contesa: a sinistra il Visir, a destra il ladro",
+    "derive": "Deriva",
+    "answer": "La derivata",
+    "check": "Verifica",
+    "pass": "Passa",
+    "syntax": "Non riesco a leggere la risposta: riprova.",
+    "combo": "Combo ×{n}",
+    "won": "Il sigillo è tuo!",
+    "lost": "Il Visir tiene la borsa",
+    "correct": "{n} risposte giuste",
+    "retry": "Riprova",
+    "continue": "Continua",
+    "lines": {
+      "intro": [
+        {
+          "who": "racconto",
+          "text": "Fra le ampolle del bazar comparve un'ombra alta, con un sigillo d'oro alla cintura."
+        },
+        {
+          "who": "visir",
+          "text": "Ancora tu. Ti sei riempito le tasche nel mio palazzo, ragazzo."
+        },
+        { "who": "ladro", "text": "Solo di briciole. In cucina non mi hanno dato niente." },
+        {
+          "who": "visir",
+          "text": "Facciamo un gioco. Trenta secondi di derivate: la tua borsa contro il mio sigillo."
+        },
+        {
+          "who": "ladro",
+          "text": "Una scommessa col padrone di casa. Cosa potrebbe andare storto?"
+        }
+      ],
+      "won": [
+        {
+          "who": "racconto",
+          "text": "Mentre il Visir fissava la borsa, il ladro gli aveva già sfilato il sigillo."
+        },
+        { "who": "visir", "text": "Il mio sigillo! Ridammelo subito!" },
+        {
+          "who": "ladro",
+          "text": "Avevi detto trenta secondi. Delle mani non avevi detto niente."
+        },
+        {
+          "who": "racconto",
+          "text": "Prima che il Visir chiamasse le guardie, il ladro era già sparito dietro la ruota dentata."
+        }
+      ],
+      "lost": [
+        { "who": "visir", "text": "Troppo lento. La borsa la tengo io." },
+        { "who": "ladro", "text": "Tienila pure. Le tasche vuote fanno meno rumore." },
+        {
+          "who": "racconto",
+          "text": "Il Visir se ne andò soddisfatto. Senza borsa e senza sigillo, il ladro seguì lo scatto della ruota dentata."
+        }
+      ],
+      "skipped": [
+        { "who": "ladro", "text": "Niente giochi, Visir. Ho un'uscita da trovare." },
+        { "who": "visir", "text": "Allora la borsa la tengo io. Torna quando avrai coraggio." },
+        {
+          "who": "racconto",
+          "text": "Il Visir se ne andò soddisfatto. Senza borsa e senza sigillo, il ladro seguì lo scatto della ruota dentata."
+        }
+      ]
+    }
   }
 }

@@ -347,5 +347,79 @@
       "restart": "Start again from the first page",
       "closeButton": "Close the book"
     }
+  },
+  "duel": {
+    "title": "The bazaar duel",
+    "accept": "Accept the challenge",
+    "skip": "Skip the duel",
+    "skipConfirm": "If you skip the duel, the Vizier keeps the purse: it counts as a defeat. Skip it?",
+    "skipYes": "Yes, skip",
+    "skipNo": "No, I'll play",
+    "ready": "Ready…",
+    "time": "Time",
+    "bag": "The contested purse: the Vizier on the left, the thief on the right",
+    "derive": "Differentiate",
+    "answer": "The derivative",
+    "check": "Check",
+    "pass": "Pass",
+    "syntax": "I can't read that answer: try again.",
+    "combo": "Combo ×{n}",
+    "won": "The seal is yours!",
+    "lost": "The Vizier keeps the purse",
+    "correct": "{n} correct answers",
+    "retry": "Try again",
+    "continue": "Continue",
+    "lines": {
+      "intro": [
+        {
+          "who": "racconto",
+          "text": "Among the bazaar's flasks a tall shadow appeared, a golden seal at its belt."
+        },
+        {
+          "who": "visir",
+          "text": "You again. You've been filling your pockets in my palace, boy."
+        },
+        { "who": "ladro", "text": "Only with crumbs. The kitchen gave me nothing." },
+        {
+          "who": "visir",
+          "text": "Let's play a game. Thirty seconds of derivatives: your purse against my seal."
+        },
+        {
+          "who": "ladro",
+          "text": "A bet with the master of the house. What could possibly go wrong?"
+        }
+      ],
+      "won": [
+        {
+          "who": "racconto",
+          "text": "While the Vizier stared at the purse, the thief had already slipped the seal from his belt."
+        },
+        { "who": "visir", "text": "My seal! Give it back at once!" },
+        { "who": "ladro", "text": "You said thirty seconds. You said nothing about hands." },
+        {
+          "who": "racconto",
+          "text": "Before the Vizier could call the guards, the thief had vanished behind the cogwheel."
+        }
+      ],
+      "lost": [
+        { "who": "visir", "text": "Too slow. I'll keep the purse." },
+        { "who": "ladro", "text": "Keep it. Empty pockets make less noise." },
+        {
+          "who": "racconto",
+          "text": "The Vizier walked off, pleased. With no purse and no seal, the thief followed the click of the cogwheel."
+        }
+      ],
+      "skipped": [
+        { "who": "ladro", "text": "No games, Vizier. I have a way out to find." },
+        {
+          "who": "visir",
+          "text": "Then I'll keep the purse. Come back when you find your courage."
+        },
+        {
+          "who": "racconto",
+          "text": "The Vizier walked off, pleased. With no purse and no seal, the thief followed the click of the cogwheel."
+        }
+      ]
+    }
   }
 }

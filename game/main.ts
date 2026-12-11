@@ -35,6 +35,7 @@ import { TIME } from "./rooms/time";
 import { TREASURE } from "./rooms/treasure";
 import { TOWER } from "./tower";
 import { verifyDerivative, type VerificationStatus } from "./verify";
+import { duelDue, duelRequested, openDuel } from "./duel";
 
 interface Mechanism {
   id: string;
@@ -867,9 +868,15 @@ function leaveCompletion(): void {
   else if (nextRoom) goToRoom(nextRoom.slug);
 }
 
-/** Finita la tavola che chiude il capitolo, si passa al successivo. */
+/**
+ * Finita la tavola che chiude il capitolo, si passa al successivo. Dopo il
+ * Bazar, la prima volta, il Visir sfida il ladro al duello (`duel.ts`).
+ */
 function leavePassage(): void {
-  if (nextRoom) goToRoom(nextRoom.slug);
+  if (!nextRoom) return;
+  const next = nextRoom.slug;
+  if (duelDue(room.id)) openDuel({ onDone: () => goToRoom(next) });
+  else goToRoom(next);
 }
 
 function showCompletion(showStory?: () => void): void {
@@ -1431,6 +1438,7 @@ function start(): void {
   // Il prologo di Sherazade e l'arrivo precedono il benvenuto alla prima entrata nella corte
   // (o con `?prologo`).
   if (prologueRequested(roomIndex === 0)) showPrologue(() => showWelcome(true));
+  else if (duelRequested()) openDuel({ onDone: () => showWelcome() });
   else showWelcome();
   initPreview(data.rooms, room.slug, completeRoomForPreview);
   void backendAvailable.then((available) => {

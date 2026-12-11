@@ -101,16 +101,21 @@ const emptyStats = (): PlayerStats => ({
 export interface BattleOptions {
   /** Attacchi all'avversario; il default è `BALANCE.attacksEnabled`. */
   attacks?: boolean;
+  /** Durata della partita; il default è `BALANCE.durationMs` (il duello del bazar ne usa 30 s). */
+  durationMs?: number;
+  /** Conto alla rovescia; il default è `BALANCE.countdownMs`. */
+  countdownMs?: number;
 }
 
 export class Battle {
   status: Status = "countdown";
   /** Millisecondi di partita giocati (il conto alla rovescia escluso). */
   elapsed = 0;
-  countdown: number = BALANCE.countdownMs;
+  countdown: number;
   readonly players: [PlayerState, PlayerState];
 
   readonly attacksEnabled: boolean;
+  readonly durationMs: number;
 
   private readonly random: Random;
   private readonly deck: Deck;
@@ -123,13 +128,15 @@ export class Battle {
     options: BattleOptions = {},
   ) {
     this.attacksEnabled = options.attacks ?? BALANCE.attacksEnabled;
+    this.durationMs = options.durationMs ?? BALANCE.durationMs;
+    this.countdown = options.countdownMs ?? BALANCE.countdownMs;
     this.random = seededRandom(seed);
     this.deck = new Deck(seededRandom(seed ^ 0x9e3779b9));
     this.players = [this.newPlayer(0, characters[0]), this.newPlayer(1, characters[1])];
   }
 
   get remaining(): number {
-    return Math.max(0, BALANCE.durationMs - this.elapsed);
+    return Math.max(0, this.durationMs - this.elapsed);
   }
 
   winner(): PlayerIndex | null {
@@ -138,7 +145,7 @@ export class Battle {
     return a.score > b.score ? 0 : 1;
   }
 
-  /** Fa avanzare il tempo. La partita finisce esattamente a 60 secondi. */
+  /** Fa avanzare il tempo. La partita finisce esattamente allo scadere della durata. */
   advance(ms: number): BattleEvent[] {
     const events: BattleEvent[] = [];
     let rest = Math.max(0, ms);
@@ -159,8 +166,8 @@ export class Battle {
       }
     }
     if (this.status === "playing") {
-      this.elapsed = Math.min(BALANCE.durationMs, this.elapsed + rest);
-      if (this.elapsed >= BALANCE.durationMs) {
+      this.elapsed = Math.min(this.durationMs, this.elapsed + rest);
+      if (this.elapsed >= this.durationMs) {
         this.status = "finished";
         events.push({ type: "finished", winner: this.winner() });
       }
