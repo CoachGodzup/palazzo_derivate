@@ -349,6 +349,7 @@
     }
   },
   "duel": {
+    "secondsWords": { "20": "twenty", "30": "thirty", "45": "forty-five" },
     "title": "The bazaar duel",
     "accept": "Accept the challenge",
     "skip": "Skip the duel",
@@ -382,7 +383,7 @@
         { "who": "ladro", "text": "Only with crumbs. The kitchen gave me nothing." },
         {
           "who": "visir",
-          "text": "Let's play a game. Thirty seconds of derivatives: your purse against my seal."
+          "text": "Let's play a game. {Secondi} seconds of derivatives: your purse against my seal."
         },
         {
           "who": "ladro",
@@ -395,7 +396,7 @@
           "text": "While the Vizier stared at the purse, the thief had already slipped the seal from his belt."
         },
         { "who": "visir", "text": "My seal! Give it back at once!" },
-        { "who": "ladro", "text": "You said thirty seconds. You said nothing about hands." },
+        { "who": "ladro", "text": "You said {secondi} seconds. You said nothing about hands." },
         {
           "who": "racconto",
           "text": "Before the Vizier could call the guards, the thief had vanished behind the cogwheel."

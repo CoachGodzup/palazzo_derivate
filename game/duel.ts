@@ -10,10 +10,18 @@
  */
 import "./duel.css";
 import { convertLatexToMarkup, type MathfieldElement } from "mathlive";
-import { Duel, DUEL, bestOutcome, type DuelEvent, type DuelOutcome } from "../fighter/duel";
+import {
+  Duel,
+  bestOutcome,
+  type DuelEvent,
+  type DuelOutcome,
+  type DuelSettings,
+} from "../fighter/duel";
 import { DUEL_AFTER, duelThemes, themesSeen } from "../fighter/themes";
 import type { Theme } from "../fighter/config";
 import { gameAudio, musicFile } from "./audio";
+import { storyTheme } from "./book";
+import { sessionSettings } from "./session";
 import { PORTRAITS, showDialogue, speakerName, type DialogueLine } from "./dialogue";
 import { catalogValue, t } from "./i18n";
 import { mountKeyboard } from "./keyboard";
@@ -39,7 +47,8 @@ export function duelRecord(): DuelRecord | null {
 }
 
 /** Vero se il ladro ha il sigillo del Visir: decide il bottino nel finale. */
-export const sealWon = (): boolean => duelRecord()?.migliore === "vinto";
+export const sealWon = (): boolean =>
+  !sessionSettings().duel.enabled || duelRecord()?.migliore === "vinto";
 
 function saveOutcome(outcome: DuelOutcome): DuelOutcome {
   const previous = duelRecord();
@@ -58,14 +67,22 @@ function saveOutcome(outcome: DuelOutcome): DuelOutcome {
 
 /** Il duello parte dopo questo capitolo, se non è già stato giocato. */
 export const duelDue = (chapterId: string): boolean =>
-  chapterId === DUEL_AFTER && duelRecord() === null;
+  sessionSettings().duel.enabled && chapterId === DUEL_AFTER && duelRecord() === null;
 
 /** `?duello` apre il duello subito, per provarlo. */
 export const duelRequested = (): boolean =>
   new URLSearchParams(window.location.search).has("duello");
 
-const lines = (key: "intro" | "won" | "lost" | "skipped"): DialogueLine[] =>
-  catalogValue<DialogueLine[]>(`duel.lines.${key}`);
+/** Le battute, con la durata scelta dal docente scritta in lettere. */
+function lines(key: "intro" | "won" | "lost" | "skipped", seconds: number): DialogueLine[] {
+  const word =
+    catalogValue<Record<string, string>>("duel.secondsWords")[seconds] ?? String(seconds);
+  const capital = word.charAt(0).toUpperCase() + word.slice(1);
+  return catalogValue<DialogueLine[]>(`duel.lines.${key}`).map((line) => ({
+    ...line,
+    text: line.text.replaceAll("{Secondi}", capital).replaceAll("{secondi}", word),
+  }));
+}
 
 const LINES_FOR: Record<DuelOutcome, "won" | "lost" | "skipped"> = {
   vinto: "won",
@@ -73,23 +90,30 @@ const LINES_FOR: Record<DuelOutcome, "won" | "lost" | "skipped"> = {
   saltato: "skipped",
 };
 
+/** Da dove parte il tema del racconto nel duello (i passaggi partono da punti diversi). */
+const STORY_FROM = 95;
+
 export interface DuelOptions {
-  /** Temi sbloccati dal docente; null senza docente. */
-  teacherThemes?: readonly Theme[] | null;
   /** Chiamata alla fine della chiusa, qualunque sia l'esito. */
   onDone: () => void;
 }
 
-export function openDuel({ teacherThemes = null, onDone }: DuelOptions): void {
-  const themes = duelThemes(themesSeen(DUEL_AFTER), teacherThemes);
-  const track = musicFile("duello");
-  if (track) gameAudio.changeTrack(track);
+/** Apre il duello con le impostazioni della sessione (bonus, durata, temi). */
+export function openDuel({ onDone }: DuelOptions): void {
+  const session = sessionSettings();
+  const themes = duelThemes(themesSeen(DUEL_AFTER), session.themes);
+  // Nel racconto suona il tema dei passaggi; nell'arena il brano del duello.
+  const story = storyTheme(STORY_FROM);
+  story.start();
   showDialogue({
-    lines: lines("intro"),
+    lines: lines("intro", session.duel.seconds),
     label: t("duel.title"),
     finalLabel: t("duel.accept"),
     variant: "book",
-    onDone: () => openArena(themes, onDone),
+    onDone: () => {
+      void story.stop();
+      openArena(themes, session.duel, onDone);
+    },
   });
 }
 
@@ -106,14 +130,15 @@ const BAG_SVG = `<svg viewBox="0 0 64 64" width="56" height="56">
 const chainLatex = (latex: string): string =>
   latex.trim().startsWith("-") ? `\\left(${latex}\\right)` : latex;
 
-function openArena(themes: readonly Theme[], onDone: () => void): void {
+function openArena(themes: readonly Theme[], settings: DuelSettings, onDone: () => void): void {
+  const roomTrack = gameAudio.currentTrack();
   const dialog = document.createElement("dialog");
   dialog.className = "duel";
   dialog.setAttribute("aria-label", t("duel.title"));
   dialog.innerHTML = `
     <header class="duel-head">
       <h2 class="duel-title">${t("duel.title")}</h2>
-      <p class="duel-timer" aria-live="off"><span class="duel-sr">${t("duel.time")}</span><b>30</b></p>
+      <p class="duel-timer" aria-live="off"><span class="duel-sr">${t("duel.time")}</span><b>${settings.seconds}</b></p>
       <button class="text-button duel-skip" type="button">${t("duel.skip")}</button>
     </header>
     <div class="duel-rope" role="meter" aria-label="${t("duel.bag")}" aria-valuemin="-1" aria-valuemax="1">
@@ -199,7 +224,7 @@ function openArena(themes: readonly Theme[], onDone: () => void): void {
     const battle = duel.battle;
     if (battle.status === "countdown") {
       countdown.textContent = String(Math.ceil(battle.countdown / 1000));
-      timer.textContent = String(DUEL.durationMs / 1000);
+      timer.textContent = String(settings.seconds);
     } else {
       countdown.textContent = "";
       timer.textContent = String(Math.ceil(battle.remaining / 1000));
@@ -253,7 +278,7 @@ function openArena(themes: readonly Theme[], onDone: () => void): void {
 
   const start = (): void => {
     duel?.dispose();
-    duel = new Duel(themes);
+    duel = new Duel(themes, settings);
     last = 0;
     result.hidden = true;
     confirm.hidden = true;
@@ -291,11 +316,18 @@ function openArena(themes: readonly Theme[], onDone: () => void): void {
     duel.dispose();
     dialog.close();
     dialog.remove();
+    // La chiusa torna al racconto; dopo, la stanza ritrova il suo brano.
+    gameAudio.changeTrack(roomTrack);
+    const story = storyTheme(STORY_FROM);
+    story.start();
     showDialogue({
-      lines: lines(LINES_FOR[best]),
+      lines: lines(LINES_FOR[best], settings.seconds),
       label: t("duel.title"),
       variant: "book",
-      onDone,
+      onDone: () => {
+        void story.stop();
+        onDone();
+      },
     });
   };
 
@@ -354,6 +386,8 @@ function openArena(themes: readonly Theme[], onDone: () => void): void {
     askSkip();
   });
 
+  const duelTrack = musicFile("duello");
+  if (duelTrack) gameAudio.changeTrack(duelTrack);
   dialog.showModal();
   start();
 }

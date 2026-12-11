@@ -349,6 +349,7 @@
     }
   },
   "duel": {
+    "secondsWords": { "20": "venti", "30": "trenta", "45": "quarantacinque" },
     "title": "Il duello del bazar",
     "accept": "Accetta la sfida",
     "skip": "Salta il duello",
@@ -382,7 +383,7 @@
         { "who": "ladro", "text": "Solo di briciole. In cucina non mi hanno dato niente." },
         {
           "who": "visir",
-          "text": "Facciamo un gioco. Trenta secondi di derivate: la tua borsa contro il mio sigillo."
+          "text": "Facciamo un gioco. {Secondi} secondi di derivate: la tua borsa contro il mio sigillo."
         },
         {
           "who": "ladro",
@@ -397,7 +398,7 @@
         { "who": "visir", "text": "Il mio sigillo! Ridammelo subito!" },
         {
           "who": "ladro",
-          "text": "Avevi detto trenta secondi. Delle mani non avevi detto niente."
+          "text": "Avevi detto {secondi} secondi. Delle mani non avevi detto niente."
         },
         {
           "who": "racconto",

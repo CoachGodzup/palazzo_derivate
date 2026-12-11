@@ -27,6 +27,8 @@ la campagna del Palazzo (`campaign.md`).
 Non è uno scontro fisico, come chiede il documento del ladro (§11): è una
 gara di calcolo.
 
+- **Musica:** intro e chiusa hanno il tema del racconto (_Suspended time_,
+  come i passaggi); solo l'arena ha il brano del duello.
 - **Intro** (circa 10 secondi, saltabile): una tavola e tre battute veloci e
   ironiche. Fra i banchi del bazar il Visir riconosce il ladro e gli sbarra la
   strada. Il ladro gli ha già visto il sigillo alla cintura. Il Visir lo sfida:
@@ -50,9 +52,11 @@ aperto.
   - Errori e termini passati non la fanno scivolare: costano solo tempo.
 - Si vince se allo scadere la borsa sta dalla parte del ladro, o se tocca il
   bordo prima.
-- **Taratura (11 dicembre 2026, meno punitiva della prima):** bastano quattro
-  risposte giuste di fila o cinque sparse; tre di fila o quattro sparse non
-  bastano. Valori in `DUEL` (`fighter/duel.ts`). Avevo provato anche una scala
+- **Taratura (11 dicembre 2026, meno punitiva della prima):** con il bonus
+  «normale» bastano quattro risposte giuste di fila o cinque sparse; tre di
+  fila o quattro sparse non bastano. Il docente sceglie bonus (facile, normale,
+  difficile) e durata (20, 30, 45 s) per sessione: `teacher-sessions.md`,
+  sezione «Duello del bazar». Valori in `DUEL_LEVELS` (`fighter/duel.ts`). Avevo provato anche una scala
   a gradini (vince chi arriva a N risposte giuste): l'utente ha preferito
   tenere la borsa che scivola, con più spinta alle risposte giuste.
 - **Tastiera:** lo stesso tastierino simbolico delle sale (`game/keyboard.ts`),
@@ -88,6 +92,8 @@ arrivano dopo il duello, quindi nel duello non escono mai.
 
 ## Pannello docente
 
+- Controlli e formato in `teacher-sessions.md`, sezione «Duello del bazar»;
+  il gioco li legge da `game/session.ts`.
 - Un interruttore per sessione accende o spegne il duello. **Duello spento =
   finale come una vittoria**, così nessuno perde il bottino per una scelta del
   docente.

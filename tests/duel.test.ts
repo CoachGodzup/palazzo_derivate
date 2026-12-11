@@ -1,15 +1,17 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { MODE } from "../fighter/config";
-import { DUEL, Duel, bestOutcome } from "../fighter/duel";
+import { DEFAULT_DUEL, DUEL, Duel, bestOutcome, type DuelSettings } from "../fighter/duel";
 import { DUEL_AFTER, duelThemes, themesSeen } from "../fighter/themes";
 
 const themes = () => duelThemes(themesSeen(DUEL_AFTER), null);
 
+const DURATION = DEFAULT_DUEL.seconds * 1000;
+
 /** Avvia il duello e gioca `correct` risposte giuste, ben distanziate, poi lascia scadere il tempo. */
-function play(correct: number, wrongBetween = 0): Duel {
-  const duel = new Duel(themes(), 5);
+function play(correct: number, wrongBetween = 0, settings: DuelSettings = DEFAULT_DUEL): Duel {
+  const duel = new Duel(themes(), settings, 5);
   duel.advance(DUEL.countdownMs);
-  const step = DUEL.durationMs / (correct * (wrongBetween + 1) + 1);
+  const step = (settings.seconds * 1000) / (correct * (wrongBetween + 1) + 1);
   for (let i = 0; i < correct && !duel.over; i += 1) {
     for (let w = 0; w < wrongBetween; w += 1) {
       duel.advance(step);
@@ -18,7 +20,7 @@ function play(correct: number, wrongBetween = 0): Duel {
     duel.advance(step);
     duel.answer(true);
   }
-  duel.advance(DUEL.durationMs);
+  duel.advance(settings.seconds * 1000);
   return duel;
 }
 
@@ -28,10 +30,10 @@ describe("Il duello del bazar", () => {
   });
 
   it("dura trenta secondi dopo il conto alla rovescia", () => {
-    const duel = new Duel(themes(), 1);
+    const duel = new Duel(themes(), DEFAULT_DUEL, 1);
     duel.advance(DUEL.countdownMs);
     expect(duel.battle.status).toBe("playing");
-    duel.advance(DUEL.durationMs - 1);
+    duel.advance(DURATION - 1);
     expect(duel.over).toBe(false);
     const events = duel.advance(1);
     expect(duel.over).toBe(true);
@@ -55,7 +57,7 @@ describe("Il duello del bazar", () => {
   });
 
   it("portare la borsa al bordo vince prima dello scadere", () => {
-    const duel = new Duel(themes(), 2);
+    const duel = new Duel(themes(), DEFAULT_DUEL, 2);
     duel.advance(DUEL.countdownMs);
     let answers = 0;
     while (!duel.over) {
@@ -69,7 +71,7 @@ describe("Il duello del bazar", () => {
   });
 
   it("escono solo monomi e c/x, e alla fine il mazzo torna libero", () => {
-    const duel = new Duel(themes(), 9);
+    const duel = new Duel(themes(), DEFAULT_DUEL, 9);
     duel.advance(DUEL.countdownMs);
     for (let i = 0; i < 20; i += 1) {
       expect(["monomi", "potenze-negative"]).toContain(duel.thief.exercise.theme);
@@ -77,6 +79,23 @@ describe("Il duello del bazar", () => {
     }
     duel.dispose();
     expect(MODE.themes).toBeNull();
+  });
+
+  it("il docente sceglie il bonus: facile, normale, difficile", () => {
+    const facile: DuelSettings = { level: "facile", seconds: 30 };
+    const difficile: DuelSettings = { level: "difficile", seconds: 30 };
+    expect(play(3, 1, facile).outcome).toBe("vinto");
+    expect(play(2, 0, facile).outcome).toBe("perso");
+    expect(play(4, 0, difficile).outcome).toBe("perso");
+    expect(play(5, 0, difficile).outcome).toBe("vinto");
+    expect(play(6, 1, difficile).outcome).toBe("perso");
+    expect(play(7, 1, difficile).outcome).toBe("vinto");
+  });
+
+  it("il docente sceglie la durata", () => {
+    const duel = new Duel(themes(), { level: "normale", seconds: 45 }, 1);
+    duel.advance(DUEL.countdownMs);
+    expect(duel.battle.remaining).toBe(45_000);
   });
 
   it("conta il risultato migliore; saltare vale meno di perdere", () => {
