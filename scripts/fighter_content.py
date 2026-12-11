@@ -392,6 +392,29 @@ def is_demo(expression: sp.Expr) -> bool:
     )
 
 
+def theme(spec: Spec, expression: sp.Expr) -> str:
+    """Tema dell'esercizio, con i nomi del pannello docente e della campagna.
+
+    Serve al duello del bazar (`docs/design/duello-del-bazar.md`): escono solo
+    esercizi dei temi già visti nella campagna e sbloccati dal docente.
+    """
+    if spec.family in ("product", "quotient"):
+        return {"product": "prodotto", "quotient": "quoziente"}[spec.family]
+    if spec.family == "chain":
+        return "catena"
+    if spec.family == "trig":
+        return "goniometriche"
+    if spec.family == "logexp":
+        return "logaritmi" if expression.has(sp.log) else "esponenziali"
+    if len(top_level_terms(spec.expression)) > 1:
+        return "polinomi"
+    _, factor = expression.as_coeff_Mul()
+    power = factor.exp if isinstance(factor, sp.Pow) else sp.Integer(1)
+    if not power.is_Integer:
+        return "radicali"
+    return "potenze-negative" if power < 0 else "monomi"
+
+
 def build(spec: Spec) -> dict[str, object]:
     expression = parse_expression(spec.expression)
     derivative = expected_derivative(spec.expression)
@@ -451,6 +474,7 @@ def build(spec: Spec) -> dict[str, object]:
         "derivative": ascii(derivative),
         "derivativeLatex": solution,
         "primaryFamily": spec.family,
+        "theme": theme(spec, expression),
         "difficulty": spec.difficulty,
         "basePoints": BASE_POINTS[spec.difficulty],
         "monomial": is_monomial(expression),

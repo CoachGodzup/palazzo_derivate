@@ -10,6 +10,7 @@ import {
 import { checkDerivativeAnswer } from "../fighter/check";
 import { BALANCE, MODE, chainEscalation, comboMultiplier } from "../fighter/config";
 import { CpuController } from "../fighter/cpu";
+import { DUEL_AFTER, duelThemes, themesSeen } from "../fighter/themes";
 import {
   BOSS_FAMILY,
   Deck,
@@ -451,5 +452,54 @@ describe("Deriv Fighter: roster di matematici", () => {
     battle.answer(0, true);
     expect(battle.players[0].meter).toBe(0);
     expect(battle.players[0].score).toBe(exercise.basePoints);
+  });
+});
+
+describe("Deriv Fighter: temi del duello del bazar", () => {
+  beforeAll(() => {
+    MODE.demoOnly = true;
+  });
+  afterAll(() => {
+    MODE.demoOnly = false;
+    MODE.themes = null;
+  });
+
+  it("ogni esercizio ha un tema", () => {
+    for (const exercise of POOL) expect(exercise.theme, exercise.id).toBeTruthy();
+    expect(POOL.find((e) => e.expression === "8/x")?.theme).toBe("potenze-negative");
+    expect(POOL.find((e) => e.expression === "-7*ln(x)")?.theme).toBe("logaritmi");
+  });
+
+  it("dopo il bazar escono solo monomi e c/x", () => {
+    const seen = themesSeen(DUEL_AFTER);
+    expect(seen).toEqual(
+      expect.arrayContaining(["monomi", "radicali", "potenze-negative", "prodotto"]),
+    );
+    expect(duelThemes(seen, null).sort()).toEqual(["monomi", "potenze-negative"]);
+    MODE.themes = duelThemes(seen, null);
+    const battle = playing(11);
+    const themes = new Set<string>();
+    for (let turn = 0; turn < 40; turn += 1) {
+      const exercise = battle.players[0].exercise;
+      expect(exercise.demo, exercise.id).toBe(true);
+      themes.add(exercise.theme);
+      battle.answer(0, true);
+    }
+    expect(themes).toEqual(new Set(["monomi", "potenze-negative"]));
+    MODE.themes = null;
+  });
+
+  it("rispetta i temi del docente e ripiega sui monomi", () => {
+    const seen = themesSeen(DUEL_AFTER);
+    expect(duelThemes(seen, ["potenze-negative", "logaritmi"])).toEqual(["potenze-negative"]);
+    expect(duelThemes(seen, ["prodotto"])).toEqual(["monomi"]);
+    expect(duelThemes(seen, [])).toEqual(["monomi"]);
+    MODE.themes = ["potenze-negative"];
+    const battle = playing(3);
+    for (let turn = 0; turn < 20; turn += 1) {
+      expect(battle.players[0].exercise.expression).toMatch(/^-?\d+\/x$/);
+      battle.answer(0, true);
+    }
+    MODE.themes = null;
   });
 });

@@ -15,7 +15,28 @@ export type AttackLevel = "medium" | "hard" | "boss";
  * non escono boss né funzioni composte. Gli altri esercizi restano in `content/fighter.json`: per
  * riaccenderli basta mettere `demoOnly` a `false`.
  */
-export const MODE = { demoOnly: true };
+export const MODE: { demoOnly: boolean; themes: readonly Theme[] | null } = {
+  demoOnly: true,
+  /**
+   * Temi ammessi; null = tutti. Il duello del bazar li restringe a quelli già
+   * visti nella campagna e sbloccati dal docente (`fighter/themes.ts`).
+   */
+  themes: null,
+};
+
+/** Temi delle derivate, con i nomi del pannello docente e della campagna. */
+export type Theme =
+  | "monomi"
+  | "polinomi"
+  | "radicali"
+  | "potenze-negative"
+  | "prodotto"
+  | "quoziente"
+  | "goniometriche"
+  | "goniometriche-avanzate"
+  | "esponenziali"
+  | "logaritmi"
+  | "catena";
 
 export const BALANCE = {
   durationMs: 60_000,

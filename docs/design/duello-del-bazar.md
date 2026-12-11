@@ -1,0 +1,110 @@
+# Il duello del bazar
+
+Stato: **deciso l'11 dicembre 2026, in corso** (ramo `feat/duello-bazar`).
+Un piccolo bonus stage col motore di Deriv Fighter (`deriv-fighter.md`) dentro
+la campagna del Palazzo (`campaign.md`).
+
+## Decisioni dell'utente
+
+- **Uno solo**, a metà campagna: dopo il Bazar (`c3`, quarta sala ufficiale),
+  nel passaggio verso la Torre. Niente secondo duello prima della Camera.
+- **Trenta secondi**, ladro contro Visir. Il Visir lo guida il computer.
+- **Non bloccante:** qualunque esito, la campagna prosegue.
+- **Riavviabile:** subito dalla schermata dell'esito, e dal taccuino fino
+  all'ingresso nella Camera del Tempo. Conta il risultato migliore.
+- **Skippabile:** in ogni momento, con una conferma. **Saltare vale come
+  sconfitta**, recuperabile dal taccuino.
+- **Oggetto conteso: il sigillo del Visir**, la chiave della sua stanza del
+  tesoro.
+- **Esito sul finale:**
+  - vittoria → il ladro scappa col bottino, graduato come già deciso;
+  - sconfitta → il ladro scappa a mani vuote (serve una tavola in più).
+- **Roster:** solo monomi semplici, con al più un parametro numerico. Niente
+  `c·√x`.
+
+## Storia
+
+Non è uno scontro fisico, come chiede il documento del ladro (§11): è una
+gara di calcolo.
+
+- **Intro** (circa 10 secondi, saltabile): una tavola e tre battute veloci e
+  ironiche. Fra i banchi del bazar il Visir riconosce il ladro e gli sbarra la
+  strada. Il ladro gli ha già visto il sigillo alla cintura. Il Visir lo sfida:
+  chi deriva più in fretta.
+- **Vittoria:** nel trambusto il ladro sfila il sigillo e sparisce fra la folla.
+- **Sconfitta:** il Visir gli toglie la borsa e lo lascia andare, sicuro che
+  senza sigillo non arriverà da nessuna parte.
+- **Outro:** si torna al passaggio verso la Torre.
+- **Finale:** nella tavola del ladro all'alba (`narrative.md`, §6) il sigillo
+  decide se c'è il bottino. Senza sigillo, il ladro esce a mani vuote.
+
+I testi seguono il documento del ladro: passano da `tests/story.test.ts` e
+dall'agente `story-keeper`. La Voce resta segreta; il destino del Visir resta
+aperto.
+
+## Meccanica
+
+- Al centro dello schermo c'è la **borsa contesa** su una barra.
+  - Ogni termine derivato bene la tira verso il ladro, con la combo come nel
+    Fighter.
+  - Il Visir la tira indietro a ritmo costante.
+- Si vince se allo scadere la borsa sta dalla parte del ladro, o se tocca il
+  bordo prima. Per la taratura si parte da 5–6 risposte giuste in 30 secondi.
+- Come nel Fighter:
+  - la derivata accumulata sta dentro il campo di risposta;
+  - chi sbaglia o passa vede la soluzione in rosso che sfuma.
+- Schermate: intro, conto alla rovescia, duello, vittoria o sconfitta (con
+  «Riprova» e «Continua»), outro. In ogni momento c'è «Salta».
+
+## Esercizi: temi visti ∩ temi del docente
+
+Ogni esercizio di `content/fighter.json` ha un `theme`, calcolato da
+`scripts/fighter_content.py` con i nomi del pannello docente: `monomi`,
+`polinomi`, `radicali`, `potenze-negative`, `prodotto`, `quoziente`,
+`goniometriche`, `goniometriche-avanzate`, `esponenziali`, `logaritmi`,
+`catena`.
+
+`fighter/themes.ts` contiene:
+
+- `CHAPTER_THEMES`: i temi introdotti da ogni sala ufficiale;
+- `themesSeen(capitolo)`: i temi visti fino a quel capitolo;
+- `duelThemes(visti, docente)`: i temi visti, sbloccati dal docente e con
+  esercizi nel roster. Se il risultato è vuoto, ripiega sui monomi.
+
+Il risultato va in `MODE.themes` (`fighter/config.ts`): mazzo ed esercizi
+escono solo da quei temi.
+
+Dopo il Bazar escono **monomi `c·xⁿ` e `c/x`**. I polinomi si formano da soli,
+perché i termini si sommano nel campo di risposta. Prodotto, quoziente e
+radicali non hanno esercizi nel roster. Logaritmi, esponenziali e goniometriche
+arrivano dopo il duello, quindi nel duello non escono mai.
+
+## Pannello docente
+
+- Un interruttore per sessione accende o spegne il duello. **Duello spento =
+  finale come una vittoria**, così nessuno perde il bottino per una scelta del
+  docente.
+- I temi sbloccati dal docente restringono gli esercizi, come sopra.
+- Nei risultati: esito (vinto, perso, saltato), tentativi, risposte giuste ed
+  errori per tema.
+
+## Musica
+
+«Arabian Epic music» di Copyright Free Music, CC BY 3.0, da Wikimedia Commons
+(https://commons.wikimedia.org/wiki/File:Arabian_Epic_music.opus). La si taglia
+a circa 35 secondi in loop e la si converte in mp3, con il credito in
+`game/CREDITS.md`. Vittoria e sconfitta hanno effetti brevi: `vittoria.mp3`
+resta al finale vero.
+
+## Piano di lavoro
+
+1. Fatto l'11 dicembre: etichette per tema, filtro `MODE.themes`,
+   `fighter/themes.ts` e test. Il Palazzo può importare il motore da `fighter/`,
+   come il Fighter già importa la verifica da `game/`.
+2. Scena del duello nel passaggio `c3` → `c4`: intro, duello, esito, outro,
+   «Salta» e «Riprova». Salvataggio dell'esito migliore.
+3. Musica e credito.
+4. Finale: tavola del ladro a mani vuote e scelta della tavola in base al
+   sigillo.
+5. Taccuino: rigiocare il duello fino alla Camera.
+6. Pannello docente: interruttore, temi, risultati (quando ci sarà il pannello).

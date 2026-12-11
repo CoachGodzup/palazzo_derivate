@@ -1,5 +1,12 @@
 import content from "../content/fighter.json";
-import { BALANCE, DIFFICULTY_RANK, MODE, type AttackLevel, type Difficulty } from "./config";
+import {
+  BALANCE,
+  DIFFICULTY_RANK,
+  MODE,
+  type AttackLevel,
+  type Difficulty,
+  type Theme,
+} from "./config";
 
 export type Family = "power" | "product" | "quotient" | "trig" | "logexp" | "chain";
 export type StepKey = "product" | "quotient" | "trig" | "logexp" | "inner";
@@ -11,9 +18,20 @@ export type StepKey = "product" | "quotient" | "trig" | "logexp" | "inner";
 export const FAMILIES: readonly Family[] = ["power", "product", "quotient", "trig", "logexp"];
 export const BOSS_FAMILY: Family = "chain";
 
-/** Famiglie in gioco: con la demo «solo monomi» restano le potenze. */
-export const activeFamilies = (): readonly Family[] =>
-  MODE.demoOnly ? ["power", "trig", "logexp"] : FAMILIES;
+/** L'esercizio è ammesso dall'interruttore della demo e dai temi scelti. */
+export const allowed = (exercise: Exercise): boolean =>
+  (!MODE.demoOnly || exercise.demo === true) &&
+  (!MODE.themes || MODE.themes.includes(exercise.theme));
+
+/**
+ * Famiglie in gioco: con la demo potenze, goniometriche e log/esp; con i temi
+ * ristretti solo quelle che hanno ancora esercizi ammessi.
+ */
+export const activeFamilies = (): readonly Family[] => {
+  const base: readonly Family[] = MODE.demoOnly ? ["power", "trig", "logexp"] : FAMILIES;
+  if (!MODE.themes) return base;
+  return base.filter((family) => POOL.some((e) => e.primaryFamily === family && allowed(e)));
+};
 
 export const FAMILY_NAMES: Record<Family, string> = {
   power: "Potenza",
@@ -47,6 +65,7 @@ export interface Exercise {
   monomial?: boolean;
   /** Nel roster della demo: monomi, 1/x, sin x, cos x, eˣ e ln x con un coefficiente. */
   demo?: boolean;
+  theme: Theme;
   steps: Partial<Record<StepKey, Step>>;
 }
 
@@ -147,7 +166,7 @@ export function pickExercise(options: {
   ];
   const usable = (exercise: Exercise): boolean =>
     exercise.id !== exclude &&
-    (!MODE.demoOnly || exercise.demo === true) &&
+    allowed(exercise) &&
     exercise.difficulty === slot.difficulty &&
     (!needs || needs.some((key) => exercise.steps[key] !== undefined));
   for (const fresh of [true, false]) {
@@ -158,5 +177,5 @@ export function pickExercise(options: {
       if (candidates.length) return candidates[Math.floor(random() * candidates.length)];
     }
   }
-  return POOL.find((exercise) => !MODE.demoOnly || exercise.demo) ?? POOL[0];
+  return POOL.find(allowed) ?? POOL.find((exercise) => !MODE.demoOnly || exercise.demo) ?? POOL[0];
 }
