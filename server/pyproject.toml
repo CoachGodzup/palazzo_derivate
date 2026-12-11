@@ -1,6 +1,6 @@
 [project]
 name = "mille-e-una-derivata-server"
-version = "0.7.0"
+version = "0.8.0"
 description = "Backend FastAPI/SymPy per Le Mille e Una Derivata"
 requires-python = ">=3.12,<3.13"
 dependencies = [
