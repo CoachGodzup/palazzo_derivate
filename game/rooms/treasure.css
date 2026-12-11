@@ -1,43 +1,14 @@
 /*
- * La sala del tesoro: monete che salgono, bilancia che si smorza, gemme che
- * escono dallo scrigno, roccia che scivola. Solo `transform` e `opacity`; tutto
- * fermo (o già a riposo) con `prefers-reduced-motion`. Le classi hanno il
+ * La sala del tesoro: bilancia che si smorza, lucchetto che cade e gemme che
+ * brillano nello scrigno, roccia che scivola. Solo `transform` e `opacity`;
+ * tutto fermo (o già a riposo) con `prefers-reduced-motion`. Le classi hanno il
  * prefisso `tr-`.
  */
 
-/* --- Forziere: le monete salgono girando e si dissolvono ------------------- */
-
-.layer.is-on .tr-coin {
-  animation: tr-coin 3.2s ease-out infinite both;
-}
-
-@keyframes tr-coin {
-  0% {
-    transform: translate(0, 0);
-    opacity: 0;
-  }
-  10% {
-    opacity: 1;
-  }
-  65% {
-    opacity: 1;
-  }
-  100% {
-    transform: translate(var(--dx), -250px);
-    opacity: 0;
-  }
-}
-
-.layer.is-on .tr-coin-spin {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: tr-flip 0.9s ease-in-out infinite;
-}
-
-@keyframes tr-flip {
-  50% {
-    transform: scaleX(0.18);
-  }
+/* Elementi fissi del pavimento che valgono solo per una delle due inquadrature. */
+[data-layout="portrait"] .tr-land,
+[data-layout="landscape"] .tr-port {
+  display: none;
 }
 
 /* --- Bilancia: il giogo si smorza verso l'equilibrio ------------------------ */
@@ -134,67 +105,49 @@
   }
 }
 
-/* --- Scrigno: il lucchetto salta, le gemme salgono in arco ------------------ */
+/* --- Scrigno: il lucchetto cade a terra, le gemme brillano ------------------ */
 
-.layer.is-on .tr-lock-pop {
-  animation: tr-lock 1.3s cubic-bezier(0.3, 0.7, 0.5, 1) both;
+.layer.is-on .tr-lock-fall {
+  animation: tr-lock 1.1s cubic-bezier(0.4, 0.1, 0.6, 1) both;
 }
 
 @keyframes tr-lock {
   0% {
     transform: translate(0, 0) rotate(0);
-    opacity: 1;
   }
-  40% {
-    transform: translate(10px, -96px) rotate(150deg);
-    opacity: 1;
+  30% {
+    transform: translate(14px, -20px) rotate(20deg);
+  }
+  70% {
+    transform: translate(30px, 70px) rotate(80deg);
+  }
+  82% {
+    transform: translate(36px, 62px) rotate(96deg);
   }
   100% {
-    transform: translate(46px, 70px) rotate(320deg);
-    opacity: 0;
+    transform: translate(36px, 72px) rotate(100deg);
   }
 }
 
-.layer.is-on .tr-gem-x {
-  animation: tr-gem-x 5s linear infinite both;
-}
-
-.layer.is-on .tr-gem-y {
-  animation: tr-gem-y 5s ease-out infinite both;
-}
-
-.layer.is-on .tr-gem-spin {
+.layer.is-on .tr-gem {
   transform-box: fill-box;
   transform-origin: center;
-  animation: tr-gem-spin 5s linear infinite both;
+  animation: tr-gem 3.2s ease-in-out infinite;
 }
 
-@keyframes tr-gem-x {
-  to {
-    transform: translateX(var(--dx));
-  }
-}
-
-@keyframes tr-gem-y {
-  0% {
-    transform: translateY(0);
-    opacity: 0;
-  }
-  8% {
-    opacity: 1;
-  }
-  72% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(-210px);
-    opacity: 0;
+@keyframes tr-gem {
+  50% {
+    transform: translateY(-5px) rotate(7deg) scale(1.06);
   }
 }
 
-@keyframes tr-gem-spin {
-  to {
-    transform: rotate(260deg);
+.layer.is-on .tr-glow {
+  animation: tr-glow 3.2s ease-in-out infinite;
+}
+
+@keyframes tr-glow {
+  50% {
+    opacity: 0.55;
   }
 }
 
@@ -289,30 +242,15 @@
     transform: none;
   }
 
-  .layer.is-on .tr-coin {
-    animation: none;
-    transform: translate(calc(var(--dx) * 0.5), var(--dy));
-  }
-
-  .layer.is-on .tr-coin-spin,
-  .layer.is-on .tr-gem-spin,
+  .layer.is-on .tr-gem,
+  .layer.is-on .tr-glow,
   .layer.is-on .tr-dust {
     animation: none;
   }
 
-  .layer.is-on .tr-lock-pop {
+  .layer.is-on .tr-lock-fall {
     animation: none;
-    opacity: 0;
-  }
-
-  .layer.is-on .tr-gem-x {
-    animation: none;
-    transform: translateX(var(--dx));
-  }
-
-  .layer.is-on .tr-gem-y {
-    animation: none;
-    transform: translateY(var(--dy));
+    transform: translate(36px, 72px) rotate(100deg);
   }
 
   .layer.is-on .tr-half-l {
