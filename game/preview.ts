@@ -2,8 +2,8 @@
  * Modalità anteprima: serve a rivedere le sale una dopo l'altra mentre si
  * disegnano, finché non c'è il pannello docente.
  *
- * Si accende con `?anteprima` nell'indirizzo e resta accesa per la scheda
- * (sessionStorage) finché non si preme «Esci» o si apre `?anteprima=0`. Mostra
+ * È accesa solo finché `?anteprima` è nell'indirizzo: la barra lo conserva
+ * passando da un capitolo all'altro, «Esci» lo toglie. Mostra
  * una barra con capitolo precedente e successivo, l'elenco dei capitoli e un
  * interruttore che accende o spegne tutta la scena. L'interruttore non salva
  * progressi: la scena accesa è solo un'anteprima visiva. Il pulsante
@@ -15,30 +15,24 @@
  */
 import "./preview.css";
 
-const KEY = "palazzo-derivate:anteprima";
-
 interface PreviewRoom {
   slug: string;
   number: number;
   name: string;
 }
 
-function readFlag(): boolean {
-  const param = new URLSearchParams(window.location.search).get("anteprima");
-  try {
-    if (param === "0") window.sessionStorage.removeItem(KEY);
-    else if (param !== null) window.sessionStorage.setItem(KEY, "1");
-    return window.sessionStorage.getItem(KEY) === "1";
-  } catch {
-    return param !== null && param !== "0";
-  }
+const param = new URLSearchParams(window.location.search).get("anteprima");
+
+/** Vero se l'indirizzo chiede l'anteprima (`?anteprima`, non `?anteprima=0`). */
+export const isPreview = param !== null && param !== "0";
+
+/** L'indirizzo di un capitolo, con l'anteprima se è accesa. */
+export function roomSearch(slug: string, preview = isPreview): string {
+  return `?stanza=${encodeURIComponent(slug)}${preview ? "&anteprima" : ""}`;
 }
 
-/** Vero se la scheda è in modalità anteprima. */
-export const isPreview = readFlag();
-
-function go(slug: string): void {
-  window.location.search = `?stanza=${encodeURIComponent(slug)}`;
+function go(slug: string, preview = isPreview): void {
+  window.location.search = roomSearch(slug, preview);
 }
 
 function button(label: string, text: string, onClick: () => void): HTMLButtonElement {
@@ -111,14 +105,7 @@ export function initPreview(
     completeRoom();
     setLit(true, toggle);
   });
-  const exit = button("Esci dall'anteprima", "✕", () => {
-    try {
-      window.sessionStorage.removeItem(KEY);
-    } catch {
-      // Senza sessionStorage basta togliere il parametro dall'indirizzo.
-    }
-    go(currentSlug);
-  });
+  const exit = button("Esci dall'anteprima", "✕", () => go(currentSlug, false));
 
   bar.append(title, back, select, forward, toggle, complete, ...tools, exit);
   document.body.append(bar);
