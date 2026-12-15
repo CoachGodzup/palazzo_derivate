@@ -1,4 +1,4 @@
-# Deriv Fighter — crediti
+# Derivator — crediti
 
 Effetti sonori, font e tastierino vengono dal gioco: licenze in `game/CREDITS.md`.
 

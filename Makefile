@@ -37,7 +37,7 @@ gioco: node_modules .venv ## Avvia gioco e backend SymPy e apre il browser (defa
 statico: node_modules ## Avvia solo il gioco, senza backend, come online
 	npx vite --open
 
-fighter: node_modules ## Avvia la demo di Deriv Fighter (picchiaduro delle derivate)
+fighter: node_modules ## Avvia la demo di Derivator (picchiaduro delle derivate)
 	npm run fighter -- --open
 
 # Le parentesi quadre evitano che pkill trovi la shell che lo sta eseguendo.
