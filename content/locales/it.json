@@ -213,7 +213,8 @@
   },
   "keyboard": {
     "power": "Esponente",
-    "sqrt": "Radice quadrata",
+    "root": "Radice",
+    "square": "x al quadrato",
     "fraction": "Frazione",
     "right": "Sposta a destra",
     "left": "Sposta a sinistra",
@@ -222,7 +223,6 @@
     "tan": "Tangente",
     "ln": "Logaritmo naturale",
     "exp": "e alla x",
-    "square": "x al quadrato",
     "open": "Parentesi aperta",
     "close": "Parentesi chiusa",
     "plus": "Più",

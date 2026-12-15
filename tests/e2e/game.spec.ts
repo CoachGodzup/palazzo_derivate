@@ -184,21 +184,21 @@ test.describe("sala degli ingranaggi", () => {
     await expect(page.locator("#welcome-dialog")).not.toBeVisible();
   }
 
-  test("seno e coseno rimettono in moto la torre @smoke", async ({ page }) => {
+  test("seno, coseno e tangente rimettono in moto la torre @smoke", async ({ page }) => {
     // Qui il dialogo finale si legge: niente salto automatico.
     await page.removeLocatorHandler(page.locator("dialog.dialogue-scene"));
     await enterTower(page);
     const great = page.locator("#device-row").getByRole("button", { name: /grande meccanismo/ });
     await expect(great).toBeDisabled();
 
-    await solve(page, /prima coppia/, "3\\cos(x)-2\\sin(x)");
+    await solve(page, /prima coppia/, "\\sin(x)+x\\cos(x)");
     await expect(litLayer(page, "pair")).toHaveCount(1);
-    await solve(page, /ruota eccentrica/, "3x^{2}+4\\sin(x)");
+    await solve(page, /ruota eccentrica/, "3x^{2}-\\frac{4}{\\cos^{2}(x)}");
     await expect(litLayer(page, "eccentric")).toHaveCount(1);
-    await solve(page, /ruota e la leva/, "\\sin(x)+x\\cos(x)");
+    await solve(page, /ruota e la leva/, "3\\cos(x)-2\\sin(x)");
     await expect(litLayer(page, "root")).toHaveCount(1);
     await expect(great).toBeEnabled();
-    await solve(page, /grande meccanismo/, "2x\\cos(x)-x^{2}\\sin(x)-2\\cos(x)");
+    await solve(page, /grande meccanismo/, "\\frac{1}{1+\\cos(x)}");
     await expect(litLayer(page, "great")).toHaveCount(1);
 
     await expect(page.locator(".room-stage")).toHaveClass(/is-complete/);
@@ -221,7 +221,7 @@ test.describe("sala degli ingranaggi", () => {
 
   test("ha progressi separati dalla corte", async ({ page }) => {
     await enterTower(page);
-    await solve(page, /prima coppia/, "3\\cos(x)-2\\sin(x)");
+    await solve(page, /prima coppia/, "\\sin(x)+x\\cos(x)");
 
     await page.goto("/");
     await expect(page.locator("#hud-score")).toHaveText("0");
@@ -327,6 +327,32 @@ test.describe("sala degli ingranaggi", () => {
     await expect(page.locator("#verification-feedback")).toContainText(
       "Hai moltiplicato le derivate dei due fattori",
     );
+  });
+});
+
+test.describe("galleria degli specchi", () => {
+  test("lo specchio infranto accetta la radice quarta scritta col tastierino", async ({ page }) => {
+    await page.goto("/?stanza=specchi");
+    await page.getByRole("button", { name: /Entra fra gli specchi/ }).click();
+    await expect(page.locator("#welcome-dialog")).not.toBeVisible();
+    await openPuzzle(page, /specchio infranto/);
+    await page.locator('.keyboard-switch [data-mode="matematica"]').click();
+    const pad = page.locator("#math-pad");
+    for (const name of ["Radice", "4", "Sposta a destra", "x"]) {
+      await pad.getByRole("button", { name, exact: true }).click();
+    }
+    await expect
+      .poll(() =>
+        page
+          .locator("#answer-field")
+          .evaluate((field) =>
+            (field as HTMLElement & { getValue(format: string): string }).getValue("ascii-math"),
+          ),
+      )
+      .toBe("root(4)(x)");
+    await answer(page, "\\frac{1}{x}+\\frac{5}{4}\\sqrt[4]{x}");
+    await expect(page.locator("#verification-feedback")).toContainText("Ben fatto");
+    await expect(page.locator(`.layer.is-on[data-kind="shattered"]`)).toHaveCount(1);
   });
 });
 

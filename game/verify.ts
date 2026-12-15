@@ -67,8 +67,69 @@ const SUPERSCRIPTS: Record<string, string> = {
   "⁹": "^9",
 };
 
+/**
+ * MathLive scrive la radice con indice come `root(n)(radicando)`: diventa la
+ * potenza `((radicando)^(1/(n)))`, che la verifica sa già valutare; con
+ * l'indice vuoto è la radice quadrata.
+ */
+export function expandRoots(source: string): string {
+  const group = (text: string, open: number): number => {
+    if (text[open] !== "(") return -1;
+    let depth = 0;
+    for (let index = open; index < text.length; index += 1) {
+      if (text[index] === "(") depth += 1;
+      else if (text[index] === ")" && (depth -= 1) === 0) return index;
+    }
+    return -1;
+  };
+  let text = source;
+  for (let start = text.lastIndexOf("root("); start >= 0; start = text.lastIndexOf("root(")) {
+    const indexEnd = group(text, start + 4);
+    const radicandEnd = indexEnd < 0 ? -1 : group(text, indexEnd + 1);
+    if (radicandEnd < 0) return text;
+    const index = text.slice(start + 5, indexEnd);
+    const radicand = text.slice(indexEnd + 2, radicandEnd);
+    // Indice lasciato vuoto (MathLive scrive `root(())(x)`): radice quadrata.
+    const power = index.replace(/[()\s]/g, "") ? `1/(${index})` : "1/2";
+    text = `${text.slice(0, start)}((${radicand})^(${power}))${text.slice(radicandEnd + 1)}`;
+  }
+  return text;
+}
+
+/**
+ * MathLive scrive cos²x come `cos^2(x)` (o `cos^2x`): l'esponente passa dopo
+ * l'argomento, `cos(x)^2`, come lo legge la verifica.
+ */
+export function moveFunctionPowers(source: string): string {
+  const head = /(arcsin|arccos|arctan|sin|sen|cos|tan|ln)\^(\d+|\([^()]*\))/g;
+  let text = source;
+  let match: RegExpExecArray | null;
+  while ((match = head.exec(text))) {
+    const [whole, name, power] = match;
+    const argStart = match.index + whole.length;
+    let argEnd = -1;
+    if (text[argStart] === "(") {
+      let depth = 0;
+      for (let index = argStart; index < text.length; index += 1) {
+        if (text[index] === "(") depth += 1;
+        else if (text[index] === ")" && (depth -= 1) === 0) {
+          argEnd = index + 1;
+          break;
+        }
+      }
+    } else if (text[argStart] === "x") argEnd = argStart + 1;
+    if (argEnd < 0) continue;
+    const argument = text.slice(argStart, argEnd);
+    const wrapped = argument.startsWith("(") ? argument : `(${argument})`;
+    const replacement = `${name}${wrapped}^${power}`;
+    text = text.slice(0, match.index) + replacement + text.slice(argEnd);
+    head.lastIndex = match.index + name.length;
+  }
+  return text;
+}
+
 export function normalizeExpression(input: string): string {
-  return input
+  const normalized = input
     .trim()
     .toLowerCase()
     .replace(/\s+/g, "")
@@ -79,6 +140,7 @@ export function normalizeExpression(input: string): string {
     .replace(/√/g, "sqrt")
     .replace(/π/g, "pi")
     .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, (digit) => SUPERSCRIPTS[digit] ?? digit);
+  return moveFunctionPowers(expandRoots(normalized));
 }
 
 /**

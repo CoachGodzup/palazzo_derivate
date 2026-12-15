@@ -87,8 +87,73 @@ def _unsupported(key: str) -> ExpressionError:
     return ExpressionError("unsupported_expression", key)
 
 
+def _group_end(text: str, open_at: int) -> int:
+    """Indice della parentesi che chiude quella in `open_at`, oppure -1."""
+    if open_at >= len(text) or text[open_at] != "(":
+        return -1
+    depth = 0
+    for index in range(open_at, len(text)):
+        depth += (text[index] == "(") - (text[index] == ")")
+        if depth == 0:
+            return index
+    return -1
+
+
+def _expand_roots(source: str) -> str:
+    """MathLive scrive la radice con indice come `root(n)(radicando)`.
+
+    Diventa la potenza `((radicando)^(1/(n)))`; se le parentesi non tornano il
+    testo resta com'è e la whitelist lo respinge.
+    """
+    text = source
+    start = text.rfind("root(")
+    while start >= 0:
+        index_end = _group_end(text, start + 4)
+        radicand_end = -1 if index_end < 0 else _group_end(text, index_end + 1)
+        if radicand_end < 0:
+            return text
+        index = text[start + 5 : index_end]
+        radicand = text[index_end + 2 : radicand_end]
+        # Indice lasciato vuoto («root(())(x)»): radice quadrata.
+        power = f"1/({index})" if index.strip("() ") else "1/2"
+        text = f"{text[:start]}(({radicand})^({power})){text[radicand_end + 1 :]}"
+        start = text.rfind("root(")
+    return text
+
+
+# MathLive scrive cos²x come «cos ^2(x)» o «cos ^2x».
+_FUNCTION_POWER = re.compile(
+    r"(arcsin|arccos|arctan|sin|sen|cos|tan|ln)\s*\^\s*(\d+|\([^()]*\))\s*"
+)
+
+
+def _move_function_powers(source: str) -> str:
+    """Sposta l'esponente dopo l'argomento: «cos^2(x)» diventa «cos(x)^2»."""
+    text = source
+    position = 0
+    while match := _FUNCTION_POWER.search(text, position):
+        name, power = match.group(1), match.group(2)
+        start = match.end()
+        if start < len(text) and text[start] == "(":
+            end = _group_end(text, start) + 1
+        elif start < len(text) and text[start] == "x":
+            end = start + 1
+        else:
+            end = 0
+        if end <= 0:
+            position = match.end()
+            continue
+        argument = text[start:end]
+        if not argument.startswith("("):
+            argument = f"({argument})"
+        text = f"{text[: match.start()]}{name}{argument}^{power}{text[end:]}"
+        position = match.start() + len(name)
+    return text
+
+
 def _normalize_source(source: str) -> str:
-    return _SEN_LETTERS.sub("sen", _EMPTY_EXPONENT.sub("", source))
+    source = _SEN_LETTERS.sub("sen", _EMPTY_EXPONENT.sub("", source))
+    return _move_function_powers(_expand_roots(source))
 
 
 def _check_source(source: str) -> None:

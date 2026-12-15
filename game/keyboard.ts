@@ -46,7 +46,11 @@ const action = (label: string, name: string, command: PadKey["command"]): PadKey
 const digit = (value: string): PadKey => key(value, value, "digit", value);
 
 const POWER = action("□ⁿ", t("keyboard.power"), "moveToSuperscript");
-const SQRT = key("√", t("keyboard.sqrt"), "operator", "\\sqrt{#0}");
+/**
+ * Una sola radice, con indice: il cursore parte dall'indice (lo specchio
+ * infranto ha ⁴√x); lasciato vuoto, è la radice quadrata.
+ */
+const ROOT = key("ⁿ√", t("keyboard.root"), "operator", "\\sqrt[#?]{#0}");
 const FRACTION = key("a/b", t("keyboard.fraction"), "operator", "\\frac{#@}{#?}");
 const RIGHT = action("→", t("keyboard.right"), "moveToNextChar");
 
@@ -73,7 +77,7 @@ export const PAD_ROWS: readonly (readonly PadKey[])[] = [
   ],
   [
     key("eˣ", t("keyboard.exp"), "function", "e^{x}"),
-    SQRT,
+    ROOT,
     FRACTION,
     POWER,
     digit("4"),
@@ -101,7 +105,7 @@ export const PAD_ROWS: readonly (readonly PadKey[])[] = [
 ];
 
 /** Tasti sotto la risposta quando si usa la tastiera del dispositivo. */
-export const ACCELERATORS: readonly PadKey[] = [POWER, SQRT, FRACTION, RIGHT];
+export const ACCELERATORS: readonly PadKey[] = [POWER, ROOT, FRACTION, RIGHT];
 
 const STORAGE_KEY = "palazzo-tastiera";
 

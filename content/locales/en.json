@@ -213,7 +213,8 @@
   },
   "keyboard": {
     "power": "Exponent",
-    "sqrt": "Square root",
+    "root": "Root",
+    "square": "x squared",
     "fraction": "Fraction",
     "right": "Move right",
     "left": "Move left",
@@ -222,7 +223,6 @@
     "tan": "Tangent",
     "ln": "Natural logarithm",
     "exp": "e to the x",
-    "square": "x squared",
     "open": "Open bracket",
     "close": "Close bracket",
     "plus": "Plus",

@@ -212,6 +212,21 @@ describe("verifica di prova", () => {
     expect(equivalentExpressions("(x^2+2*x-3)/(x+1)^2", "(2*x*(x+1)-(x^2+3))/(x+1)^2")).toBe(true);
   });
 
+  it("accetta la radice con indice come la scrive MathLive", () => {
+    const expected = "1/x+5/4*x^(1/4)";
+    expect(verifyDerivative("(5)/(4)root(4)(x)+1/x", expected).status).toBe("correct");
+    expect(verifyDerivative("root(3)(x^2+1)", "(x^2+1)^(1/3)").status).toBe("correct");
+    // Indice lasciato vuoto: radice quadrata.
+    expect(verifyDerivative("(1)/(2root(())(x))", "1/(2*sqrt(x))").status).toBe("correct");
+    expect(verifyDerivative("(5)/(4)root(3)(x)+1/x", expected).status).toBe("incorrect");
+  });
+
+  it("accetta le potenze di funzioni come cos²x scritte da MathLive", () => {
+    expect(verifyDerivative("3x^2-(4)/(cos ^2(x))", "3*x^2-4/cos(x)^2").status).toBe("correct");
+    expect(verifyDerivative("s e n ^2(x)+cos ^2x", "1").status).toBe("correct");
+    expect(verifyDerivative("(1)/(cos ^2(x))", "1+tan(x)^2").status).toBe("correct");
+  });
+
   it("rifiuta una risposta errata", () => {
     expect(verifyDerivative("6*x", "6*x-5").status).toBe("incorrect");
     expect(verifyDerivative("9*x^2+6*x", "9*x^2+6*x-2").status).toBe("incorrect");

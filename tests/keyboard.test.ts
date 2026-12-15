@@ -17,7 +17,8 @@ describe("tastiera del gioco", () => {
         "\\tan(#?)",
         "\\ln(#?)",
         "e^{x}",
-        "\\sqrt{#0}",
+        "\\sqrt[#?]{#0}",
+        "x^2",
         "\\frac{#@}{#?}",
         "moveToSuperscript",
         "deleteBackward",
@@ -31,7 +32,7 @@ describe("tastiera del gioco", () => {
   it("offre pochi acceleratori per la tastiera del dispositivo", () => {
     expect(ACCELERATORS.map((key) => key.insert ?? key.command)).toEqual([
       "moveToSuperscript",
-      "\\sqrt{#0}",
+      "\\sqrt[#?]{#0}",
       "\\frac{#@}{#?}",
       "moveToNextChar",
     ]);
