@@ -122,7 +122,8 @@ turchese per il ladro, oro solo per i filetti.
   dentro `.duel`.
 - **L'esito** è una seconda tavoletta al posto della risposta, con la barra
   ferma sopra, il tempo in grigio e senza «Salta». Vinto: fascia turchese,
-  ritratto del ladro, borsa e sigillo in ceralacca. Perso: fascia terracotta,
+  ritratto del ladro, borsa e sigillo in ceralacca (`assets/ui/wax_seal.webp`,
+  OpenGameArt, CC0, con la stella d'oro a otto punte disegnata in codice). Perso: fascia terracotta,
   ritratto del Visir, posto vuoto del sigillo e quante risposte giuste
   mancavano. Tre tessere (giuste, miglior serie, tempo per vincere o tempo
   scaduto) con «nuovo» sui record battuti (`meglio` nel record salvato, che non

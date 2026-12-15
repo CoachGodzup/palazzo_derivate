@@ -27,6 +27,12 @@ corners»** di ornamentsart, Openclipart 205664
 **CC0 1.0**. Ritocco: tenuto un solo angolo dei quattro (gli altri si ottengono
 ruotandolo) e ricolorato in oro `#b8862e`.
 
+`wax_seal.webp` (il sigillo del Visir nell'esito del duello): `WaxStamp2.png` da
+**«Medieval wax stamp, letters»** di nia-mi su OpenGameArt
+(https://opengameart.org/content/medieval-wax-stamp-letters), licenza **CC0**.
+Ritocco: ritagliato al quadrato e ridotto a 192 px (WebP con trasparenza); la
+stella d'oro a otto punte sopra è disegnata in codice.
+
 ## Font — `assets/fonts/`
 
 **Atkinson Hyperlegible Next** (interfaccia), © The Atkinson Hyperlegible Next

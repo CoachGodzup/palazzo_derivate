@@ -29,6 +29,7 @@ import { mountKeyboard } from "./keyboard";
 import { verifyDerivative } from "./verify";
 import bazarPlate from "./assets/tavole/bazar.jpg";
 import ladroFigure from "./assets/personaggi/ladro.webp";
+import waxSeal from "./assets/ui/wax_seal.webp";
 /** Il volto del ladro al centro: il ritratto dei dialoghi lo tiene di lato. */
 import ladroAvatar from "./assets/personaggi/ritratto-ladro-duello.webp";
 import visirFigure from "./assets/personaggi/visir.webp";
@@ -210,21 +211,29 @@ const TORANJ_SVG = `<svg class="duel-toranj" viewBox="0 0 220 52" preserveAspect
     fill="none" stroke="#e8b84a" stroke-width="1.5"/>
 </svg>`;
 
-/** Il sigillo del Visir: ceralacca con la stella a otto punte. */
-const SEAL_SVG = `<svg viewBox="0 0 80 80" aria-hidden="true">
-  <path d="M40 4 Q48 8 54 6 Q60 12 68 14 Q70 22 76 28 Q74 36 78 42 Q72 50 72 58 Q64 62 60 70 Q52 70 44 76 Q36 72 28 74 Q22 66 14 64 Q12 56 6 50 Q8 42 4 36 Q10 28 10 20 Q18 16 22 8 Q30 8 40 4 Z"
-    fill="#8f2a1c" stroke="#3a2418" stroke-width="2.5" stroke-linejoin="round"/>
-  <circle cx="40" cy="40" r="25" fill="#a8372a" stroke="#6e1f14" stroke-width="2"/>
-  <path d="M40 22 L45 33 L57 28 L52 40 L57 52 L45 47 L40 58 L35 47 L23 52 L28 40 L23 28 L35 33 Z"
-    fill="#e8b84a" stroke="#6e1f14" stroke-width="1.5" stroke-linejoin="round"/>
-  <circle cx="40" cy="40" r="5" fill="#a8372a" stroke="#6e1f14" stroke-width="1.5"/>
-</svg>`;
+/** La stella a otto punte (khatam) del sigillo del Visir. */
+const STAR_8 = (radius: number): string => {
+  const inner = (radius * Math.cos(Math.PI / 4)) / Math.cos(Math.PI / 8);
+  const points = Array.from({ length: 16 }, (_, index) => {
+    const angle = -Math.PI / 2 + (index * Math.PI) / 8;
+    const r = index % 2 === 0 ? radius : inner;
+    return `${(40 + r * Math.cos(angle)).toFixed(1)} ${(40 + r * Math.sin(angle)).toFixed(1)}`;
+  });
+  return `M${points.join(" L")} Z`;
+};
+
+/**
+ * Il sigillo del Visir: la ceralacca dipinta (`assets/ui/wax_seal.webp`) con
+ * la stella d'oro a otto punte impressa sopra.
+ */
+const SEAL_HTML = `<span class="duel-wax" aria-hidden="true"><img alt="" src="${waxSeal}" />
+  <svg viewBox="0 0 80 80"><path d="${STAR_8(30)}" fill="#e8b84a" stroke="#5a1a10" stroke-width="1.6" stroke-linejoin="round"/>
+  <circle cx="40" cy="40" r="6" fill="#a8372a" stroke="#5a1a10" stroke-width="1.4"/></svg></span>`;
 
 /** Il posto vuoto del sigillo, quando il Visir lo tiene. */
-const SEAL_EMPTY_SVG = `<svg viewBox="0 0 80 80" aria-hidden="true">
+const SEAL_EMPTY_HTML = `<svg viewBox="0 0 80 80" aria-hidden="true">
   <circle cx="40" cy="40" r="32" fill="none" stroke="#6b4a33" stroke-width="2.5" stroke-dasharray="6 5"/>
-  <path d="M40 22 L45 33 L57 28 L52 40 L57 52 L45 47 L40 58 L35 47 L23 52 L28 40 L23 28 L35 33 Z"
-    fill="none" stroke="#6b4a33" stroke-width="1.5" stroke-linejoin="round" opacity=".55"/>
+  <path d="${STAR_8(18)}" fill="none" stroke="#6b4a33" stroke-width="1.5" stroke-linejoin="round" opacity=".55"/>
 </svg>`;
 
 /** I quattro angoli girih della tavoletta (`assets/ui/corner_girih.svg`). */
@@ -517,7 +526,7 @@ function openArena(themes: readonly Theme[], settings: DuelSettings, onDone: () 
 
     q(".duel-result-banner span").textContent = t(won ? "duel.wonBanner" : "duel.lostBanner");
     q<HTMLImageElement>(".duel-face").src = won ? ladroAvatar : (PORTRAITS.visir ?? "");
-    q(".duel-seal").innerHTML = won || sealKept ? SEAL_SVG : SEAL_EMPTY_SVG;
+    q(".duel-seal").innerHTML = won || sealKept ? SEAL_HTML : SEAL_EMPTY_HTML;
     q(".duel-result-title").textContent = t(won ? "duel.won" : "duel.lost");
     const seconds = Math.max(1, Math.round((winMs ?? 0) / 1000));
     // Le risposte giuste che mancavano per portare la borsa oltre la metà.
