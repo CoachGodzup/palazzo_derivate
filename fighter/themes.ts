@@ -1,9 +1,12 @@
 import type { Theme } from "./config";
 import { POOL } from "./exercises";
 
-/** Temi con esercizi del roster della demo: solo monomi semplici con un parametro. */
+/**
+ * Temi con esercizi giocabili nel duello: il roster della demo (monomi semplici
+ * con un parametro) più gli esercizi riservati al duello.
+ */
 export const PLAYABLE_THEMES: ReadonlySet<Theme> = new Set(
-  POOL.filter((exercise) => exercise.demo).map((exercise) => exercise.theme),
+  POOL.filter((exercise) => exercise.demo || exercise.duel).map((exercise) => exercise.theme),
 );
 
 /**
@@ -43,5 +46,8 @@ export function duelThemes(seen: readonly Theme[], teacher: readonly Theme[] | n
   return themes.length ? themes : ["monomi"];
 }
 
-/** Il duello del bazar arriva dopo questa sala, la quarta ufficiale. */
-export const DUEL_AFTER = "c3";
+/**
+ * Il duello col Visir arriva dopo questa sala, la Sala degli Ingranaggi (dal
+ * 15 dicembre 2026; prima veniva dopo il Bazar).
+ */
+export const DUEL_AFTER = "c4";

@@ -1,4 +1,4 @@
-"""Deriv Fighter: gli esercizi passano dal motore simbolico del Palazzo.
+"""Derivator: gli esercizi passano dal motore simbolico del Palazzo.
 
 `content/fighter.json` è generato da `scripts/fighter_content.py`; qui si
 controlla che ogni derivata e ogni passaggio delle tecniche speciali sia
@@ -36,10 +36,21 @@ def is_elementary(expression: sp.Expr) -> bool:
     return False
 
 
+def is_duel_trig(expression: sp.Expr) -> bool:
+    """Solo nel duello col Visir: c·tan x, oppure 1/sin x, 1/cos x, cos x/sin x."""
+    _, factor = expression.as_coeff_Mul()
+    if isinstance(factor, sp.tan):
+        return factor.args[0] == X
+    numerator, denominator = sp.fraction(factor)
+    trig = (sp.sin(X), sp.cos(X))
+    return denominator in trig and (numerator == 1 or numerator in trig)
+
+
 def is_simple(expression: sp.Expr) -> bool:
     """Ogni funzione trascendente ha per argomento x stesso."""
     return all(
-        function.args[0] == X for function in expression.atoms(sp.sin, sp.cos, sp.exp, sp.log)
+        function.args[0] == X
+        for function in expression.atoms(sp.sin, sp.cos, sp.tan, sp.exp, sp.log)
     )
 
 
@@ -67,7 +78,10 @@ def test_derivative_and_steps(exercise: dict) -> None:
     assert is_simple(expression), "fuori dai boss niente funzioni composte"
     if family in SINGLE_TERM:
         # Un termine solo, al massimo con un coefficiente: la regola è una.
-        assert is_elementary(expression)
+        # Il duello col Visir ammette anche tangente e goniometriche fratte.
+        assert is_elementary(expression) or (
+            exercise.get("duel") and family == "trig" and is_duel_trig(expression)
+        )
         assert not exercise["steps"], "su un termine solo il passaggio sarebbe la soluzione"
     if family == "product":
         factors = sp.Mul.make_args(expression)

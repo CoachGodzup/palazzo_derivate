@@ -20,7 +20,7 @@ export const BOSS_FAMILY: Family = "chain";
 
 /** L'esercizio è ammesso dall'interruttore della demo e dai temi scelti. */
 export const allowed = (exercise: Exercise): boolean =>
-  (!MODE.demoOnly || exercise.demo === true) &&
+  (!MODE.demoOnly || exercise.demo === true || (MODE.duel && exercise.duel === true)) &&
   (!MODE.themes || MODE.themes.includes(exercise.theme));
 
 /**
@@ -65,6 +65,8 @@ export interface Exercise {
   monomial?: boolean;
   /** Nel roster della demo: monomi, 1/x, sin x, cos x, eˣ e ln x con un coefficiente. */
   demo?: boolean;
+  /** Solo nel duello col Visir: tangente e goniometriche fratte, fuori da Derivator. */
+  duel?: boolean;
   theme: Theme;
   steps: Partial<Record<StepKey, Step>>;
 }

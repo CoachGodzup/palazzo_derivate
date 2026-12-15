@@ -185,10 +185,10 @@ function selectRoom(): Room {
 }
 
 /**
- * La loggia del Visir (`?stanza=loggia`): la stanza del duello, fra il Bazar e
- * il capitolo successivo. Il Bazar si chiude col suo passaggio come le altre
- * sale e porta qui; la loggia apre il duello e, finito, prosegue. Usa la scena
- * del Bazar (già accesa) dietro l'arena a tutto schermo.
+ * La loggia del Visir (`?stanza=loggia`): la stanza del duello, fra la Sala
+ * degli Ingranaggi (`DUEL_AFTER`) e il capitolo successivo. La sala si chiude
+ * col suo passaggio come le altre e porta qui; la loggia apre il duello e,
+ * finito, prosegue. Usa la scena della sala (già accesa) dietro l'arena.
  */
 const LOGGIA = "loggia";
 const duelRoom = data.rooms.find((candidate) => candidate.id === DUEL_AFTER);
@@ -902,7 +902,7 @@ function leaveCompletion(): void {
 
 /**
  * Finita la tavola che chiude il capitolo, si passa al successivo. Dopo il
- * Bazar, la prima volta, si passa dalla loggia del Visir, la stanza del duello.
+ * capitolo del duello (`DUEL_AFTER`), la prima volta, si passa dalla loggia del Visir, la stanza del duello.
  */
 function leavePassage(): void {
   if (!nextRoom) return;
@@ -921,7 +921,7 @@ function enterLoggia(): void {
   openDuel({ onDone: leaveLoggia });
 }
 
-/** Esce dalla loggia verso il capitolo successivo al Bazar. */
+/** Esce dalla loggia verso il capitolo successivo a quello del duello. */
 function leaveLoggia(): void {
   if (nextRoom) goToRoom(nextRoom.slug);
 }
@@ -1473,7 +1473,7 @@ function applyRoomCopy(): void {
 
 /**
  * Senza `?stanza=` il gioco riprende dal primo capitolo da completare: se è
- * quello dopo il Bazar e il duello non è ancora stato giocato, si riprende
+ * quello dopo la sala del duello e il duello non è ancora stato giocato, si riprende
  * dalla loggia.
  */
 function resumeInLoggia(): boolean {
@@ -1482,7 +1482,7 @@ function resumeInLoggia(): boolean {
   return !chosen && previous !== undefined && duelDue(previous.id);
 }
 
-/** I capitoli della barra di anteprima, con la loggia dopo il Bazar. */
+/** I capitoli della barra di anteprima, con la loggia dopo la sala del duello. */
 function previewRooms(): { slug: string; number: number; name: string }[] {
   return data.rooms.flatMap((candidate) =>
     candidate.id === DUEL_AFTER

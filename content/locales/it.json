@@ -246,15 +246,15 @@
         },
         {
           "alt": "Un orologio ad acqua a forma di elefante, con una torre, figure meccaniche, un serpente e un uccello sulla cupola.",
-          "text": "Tanti secoli fa, il grande matematico e astronomo Temp Deri aveva costruito un palazzo che aveva al suo interno una macchina meravigliosa: il Meccanismo che regolava il ritmo del Tempo."
+          "text": "Tanti secoli fa, il grande matematico e astronomo Al-Derivazmi aveva costruito un palazzo che aveva al suo interno una macchina meravigliosa: il Meccanismo che regolava il ritmo del Tempo."
         },
         {
           "alt": "Un uomo potente avvolto in un mantello scuro, sotto un cielo immobile.",
-          "text": "Ma il Grande Visir Primit ne alterò il Meccanismo, e il Tempo nel palazzo si fermò. Nulla era riuscito a risvegliarlo."
+          "text": "Ma il Grande Visir Ibn Primit ne alterò il Meccanismo, e il Tempo nel palazzo si fermò. Nulla era riuscito a risvegliarlo."
         },
         {
           "alt": "Una loggia moresca sotto la luna: il giovane ladro irrompe di corsa con il vassoio sotto il braccio.",
-          "text": "Ma una notte un giovane ladro stava correndo sui tetti della città con le guardie alle calcagna. E quel palazzo gli sembrò il nascondiglio perfetto."
+          "text": "Ma una notte un giovane ladro, Ibn al-Dariwa, stava correndo sui tetti della città con le guardie alle calcagna. E quel palazzo gli sembrò il nascondiglio perfetto."
         }
       ]
     },
@@ -353,7 +353,7 @@
   "duel": {
     "eyebrow": "Interludio · La loggia del Visir",
     "secondsWords": { "20": "venti", "30": "trenta", "45": "quarantacinque" },
-    "title": "Il duello del bazar",
+    "title": "La sfida del Visir",
     "accept": "Inizia la gara",
     "skip": "Salta il duello",
     "skipConfirm": "Se salti il duello, il Visir tiene la borsa: vale come una sconfitta. Vuoi saltarlo?",
@@ -377,7 +377,7 @@
       "intro": [
         {
           "who": "racconto",
-          "text": "Il ladro stava per lasciare il bazar, quando un'ombra alta gli sbarrò la strada."
+          "text": "Il ladro stava per lasciare la Sala degli Ingranaggi, quando un'ombra alta gli sbarrò la strada."
         },
         {
           "who": "visir",
@@ -410,7 +410,7 @@
         { "who": "visir", "text": "Torna quando saprai derivare. Sempre che tu esca vivo da qui." },
         {
           "who": "racconto",
-          "text": "Il Visir si allontanò soppesando la borsa, e rideva. Il ladro, a mani vuote, seguì la ruota dentata."
+          "text": "Il Visir si allontanò soppesando la borsa, e rideva. Il ladro, a mani vuote, salì la scala verso la Galleria degli Specchi."
         }
       ],
       "skipped": [
@@ -418,7 +418,7 @@
         { "who": "visir", "text": "Saggia decisione. Per una volta." },
         {
           "who": "racconto",
-          "text": "Il Visir se ne andò con la borsa sotto il braccio. Il ladro, a mani vuote, seguì la ruota dentata."
+          "text": "Il Visir se ne andò con la borsa sotto il braccio. Il ladro, a mani vuote, salì la scala verso la Galleria degli Specchi."
         }
       ]
     }

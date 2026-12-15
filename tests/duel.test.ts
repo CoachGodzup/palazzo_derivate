@@ -70,15 +70,22 @@ describe("Il duello del bazar", () => {
     expect(duel.answer(true)).toEqual([]);
   });
 
-  it("escono solo monomi e c/x, e alla fine il mazzo torna libero", () => {
+  it("dopo gli Ingranaggi escono monomi, c/x e goniometriche, poi il mazzo torna libero", () => {
     const duel = new Duel(themes(), DEFAULT_DUEL, 9);
     duel.advance(DUEL.countdownMs);
-    for (let i = 0; i < 20; i += 1) {
-      expect(["monomi", "potenze-negative"]).toContain(duel.thief.exercise.theme);
+    const seen = new Set<string>();
+    for (let i = 0; i < 60; i += 1) {
+      const exercise = duel.thief.exercise;
+      expect(["monomi", "potenze-negative", "goniometriche"]).toContain(exercise.theme);
+      expect(exercise.demo || exercise.duel, exercise.id).toBe(true);
+      seen.add(exercise.expression);
       duel.skip();
     }
+    // Tangente e goniometriche fratte: solo nel duello.
+    expect([...seen].some((expression) => /tan|\/(sin|cos)/.test(expression))).toBe(true);
     duel.dispose();
     expect(MODE.themes).toBeNull();
+    expect(MODE.duel).toBe(false);
   });
 
   it("il docente sceglie il bonus: facile, normale, difficile", () => {

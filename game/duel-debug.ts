@@ -26,7 +26,7 @@ function render(panel: HTMLElement): void {
     </header>
     <dl class="duel-debug-state">
       <dt>Esito salvato</dt>
-      <dd>${record ? `${record.migliore} · ${record.tentativi} tentativi` : "nessuno (il duello partirà dopo il Bazar)"}</dd>
+      <dd>${record ? `${record.migliore} · ${record.tentativi} tentativi` : "nessuno (il duello partirà dopo la Sala degli Ingranaggi)"}</dd>
       <dt>Sigillo nel finale</dt>
       <dd>${sealWon() ? "sì, col bottino" : "no, a mani vuote"}</dd>
       <dt>Taratura</dt>

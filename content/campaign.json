@@ -535,16 +535,6 @@
           "text": "Questo palazzo ha un pessimo senso dell'umorismo."
         },
         {
-          "who": "custode",
-          "when": "welcome",
-          "text": "Attento: il Visir passa spesso di qui. Porta sempre alla cintura il sigillo del suo tesoro."
-        },
-        {
-          "who": "ladro",
-          "when": "welcome",
-          "text": "Buono a saperlo!"
-        },
-        {
           "who": "ladro",
           "when": "progress:2",
           "text": "Io mi occupo di cose semplici: borse, gioielli e porte chiuse."
@@ -696,6 +686,16 @@
           "text": "Me ne sono accorto!"
         },
         {
+          "who": "custode",
+          "when": "welcome",
+          "text": "Attento: il Visir passa spesso di qui. Porta sempre alla cintura il sigillo del suo tesoro."
+        },
+        {
+          "who": "ladro",
+          "when": "welcome",
+          "text": "Buono a saperlo!"
+        },
+        {
           "who": "voce",
           "when": "complete",
           "text": "Nessuna ruota gira da sola."
@@ -720,49 +720,11 @@
           "name": "La prima coppia",
           "kind": "pair",
           "icon": "⚙",
-          "functionDisplay": "3 sin x + 2 cos x",
-          "functionSympy": "3*sin(x)+2*cos(x)",
-          "functionLatex": "3\\sin(x)+2\\cos(x)",
-          "derivativeSympy": "3*cos(x)-2*sin(x)",
-          "prompt": "Nella prima coppia due ruote girano insieme: un punto sul bordo della prima segue il seno, uno sulla seconda il coseno. Deriva la somma un termine alla volta.",
-          "rule": "Seno e coseno",
-          "difficulty": 1,
-          "targetSeconds": 120,
-          "hints": [
-            "Deriva un termine alla volta: i coefficienti 3 e 2 restano.",
-            "La derivata di sin x è cos x.",
-            "La derivata di cos x è −sin x: attento al segno."
-          ]
-        },
-        {
-          "id": "c4-r2",
-          "name": "La ruota eccentrica",
-          "kind": "eccentric",
-          "icon": "⚙",
-          "functionDisplay": "x³ − 4 cos x",
-          "functionSympy": "x^3-4*cos(x)",
-          "functionLatex": "x^{3}-4\\cos(x)",
-          "derivativeSympy": "3*x^2+4*sin(x)",
-          "prompt": "La ruota eccentrica non gira in tondo: una potenza la spinge, un coseno la fa oscillare. Deriva i due termini.",
-          "rule": "Seno, coseno e potenze",
-          "difficulty": 1,
-          "targetSeconds": 120,
-          "hints": [
-            "La derivata di x³ è 3x².",
-            "La derivata di cos x è −sin x.",
-            "Il −4 davanti al coseno incontra il segno meno: −4 · (−sin x) = 4 sin x."
-          ]
-        },
-        {
-          "id": "c4-r3",
-          "name": "La ruota e la leva",
-          "kind": "root",
-          "icon": "⚙",
           "functionDisplay": "x sin x",
           "functionSympy": "x*sin(x)",
           "functionLatex": "x\\sin(x)",
           "derivativeSympy": "sin(x)+x*cos(x)",
-          "prompt": "Una leva lunga x tiene la ruota per il bordo: la sua spinta è x per il seno dell'angolo. È un prodotto, come al bazar.",
+          "prompt": "Nella prima coppia due ruote girano agganciate: una cresce come x, l'altra segue il seno. Si moltiplicano, come al bazar.",
           "rule": "Prodotto e seno",
           "difficulty": 2,
           "targetSeconds": 150,
@@ -773,22 +735,60 @@
           ]
         },
         {
+          "id": "c4-r2",
+          "name": "La ruota eccentrica",
+          "kind": "eccentric",
+          "icon": "⚙",
+          "functionDisplay": "x³ − 4 tan x",
+          "functionSympy": "x^3-4*tan(x)",
+          "functionLatex": "x^{3}-4\\tan(x)",
+          "derivativeSympy": "3*x^2-4/cos(x)^2",
+          "prompt": "La ruota eccentrica non gira in tondo: una potenza la spinge, una tangente la lancia verso l'alto senza fermarsi. Deriva i due termini.",
+          "rule": "Tangente e potenze",
+          "difficulty": 2,
+          "targetSeconds": 150,
+          "hints": [
+            "La derivata di x³ è 3x².",
+            "La derivata di tan x è 1/cos²x, cioè 1 + tan²x.",
+            "Il −4 resta davanti alla tangente: −4/cos²x."
+          ]
+        },
+        {
+          "id": "c4-r3",
+          "name": "La ruota e la leva",
+          "kind": "root",
+          "icon": "⚙",
+          "functionDisplay": "3 sin x + 2 cos x",
+          "functionSympy": "3*sin(x)+2*cos(x)",
+          "functionLatex": "3\\sin(x)+2\\cos(x)",
+          "derivativeSympy": "3*cos(x)-2*sin(x)",
+          "prompt": "La leva collega due ruote: un punto sul bordo della prima segue il seno, uno sulla seconda il coseno. Deriva la somma un termine alla volta.",
+          "rule": "Seno e coseno",
+          "difficulty": 1,
+          "targetSeconds": 120,
+          "hints": [
+            "Deriva un termine alla volta: i coefficienti 3 e 2 restano.",
+            "La derivata di sin x è cos x.",
+            "La derivata di cos x è −sin x: attento al segno."
+          ]
+        },
+        {
           "id": "c4-r4",
           "name": "Il grande meccanismo",
           "kind": "great",
           "icon": "⚙",
-          "functionDisplay": "x² cos x − 2 sin x",
-          "functionSympy": "x^2*cos(x)-2*sin(x)",
-          "functionLatex": "x^{2}\\cos(x)-2\\sin(x)",
-          "derivativeSympy": "2*x*cos(x)-x^2*sin(x)-2*cos(x)",
-          "prompt": "Il grande meccanismo muove insieme una ruota spinta da una leva e una che gira da sola. Il primo termine è un prodotto, il secondo un seno.",
-          "rule": "Prodotto, seno e coseno",
+          "functionDisplay": "sin x / (1 + cos x)",
+          "functionSympy": "sin(x)/(1+cos(x))",
+          "functionLatex": "\\frac{\\sin(x)}{1+\\cos(x)}",
+          "derivativeSympy": "1/(1+cos(x))",
+          "prompt": "Il grande meccanismo divide il moto di una ruota per quello di un'altra: sopra un seno, sotto uno più il coseno. È un quoziente: deriva e poi semplifica.",
+          "rule": "Quoziente, seno e coseno",
           "difficulty": 3,
           "targetSeconds": 210,
           "hints": [
-            "Deriva x² cos x con la regola del prodotto: f = x², g = cos x.",
-            "f′ = 2x e g′ = −sin x, quindi 2x cos x − x² sin x.",
-            "Poi sottrai la derivata di 2 sin x, cioè 2 cos x."
+            "Poni f = sin x e g = 1 + cos x: f′ = cos x e g′ = −sin x.",
+            "Il numeratore è cos x · (1 + cos x) − sin x · (−sin x) = cos x + cos²x + sin²x.",
+            "cos²x + sin²x = 1: il numeratore diventa 1 + cos x e si semplifica col denominatore."
           ],
           "exit": true
         },
@@ -924,18 +924,18 @@
           "name": "Lo specchio infranto",
           "kind": "shattered",
           "icon": "◫",
-          "functionDisplay": "ln(x⁴√x)",
-          "functionSympy": "ln(x^4*sqrt(x))",
-          "functionLatex": "\\ln\\!\\left(x^{4}\\sqrt{x}\\right)",
-          "derivativeSympy": "9/(2*x)",
-          "prompt": "Lo specchio infranto ha diviso l'immagine in pezzi: anche il logaritmo di un prodotto si spezza. Riscrivilo con le proprietà e deriva.",
-          "rule": "Proprietà dei logaritmi",
+          "functionDisplay": "ln x + x ⁴√x",
+          "functionSympy": "ln(x)+x*x^(1/4)",
+          "functionLatex": "\\ln(x)+x\\sqrt[4]{x}",
+          "derivativeSympy": "1/x+5/4*x^(1/4)",
+          "prompt": "Lo specchio infranto ha spezzato l'immagine in due: da una parte un logaritmo, dall'altra una x che si porta dietro una radice quarta. Riscrivi la radice come potenza e deriva.",
+          "rule": "Logaritmi e radicali",
           "difficulty": 2,
           "targetSeconds": 180,
           "hints": [
-            "Il logaritmo di un prodotto è la somma dei logaritmi: ln(x⁴) + ln(√x).",
-            "Gli esponenti escono: 4 ln x + (1/2) ln x = (9/2) ln x.",
-            "La derivata di ln x è 1/x."
+            "Deriva un termine alla volta: la derivata di ln x è 1/x.",
+            "x · ⁴√x = x · x^{1/4} = x^{5/4}.",
+            "La derivata di x^{5/4} è (5/4) x^{1/4}, cioè (5/4) ⁴√x."
           ]
         },
         {
@@ -943,18 +943,18 @@
           "name": "Il riflesso doppio",
           "kind": "twin",
           "icon": "◫",
-          "functionDisplay": "eˣ ln x",
-          "functionSympy": "exp(x)*ln(x)",
-          "functionLatex": "e^{x}\\ln(x)",
-          "derivativeSympy": "exp(x)*ln(x)+exp(x)/x",
-          "prompt": "Due specchi affacciati: in uno c'è eˣ, nell'altro il suo riflesso ln x. Si moltiplicano, come al bazar.",
-          "rule": "Prodotto, esponenziali e logaritmi",
+          "functionDisplay": "eˣ / ln x",
+          "functionSympy": "exp(x)/ln(x)",
+          "functionLatex": "\\frac{e^{x}}{\\ln(x)}",
+          "derivativeSympy": "(exp(x)*ln(x)-exp(x)/x)/ln(x)^2",
+          "prompt": "Due specchi, uno sopra l'altro: in alto eˣ, in basso il suo riflesso, ln x. Si dividono, come al bazar.",
+          "rule": "Quoziente, esponenziali e logaritmi",
           "difficulty": 2,
-          "targetSeconds": 150,
+          "targetSeconds": 180,
           "hints": [
             "Poni f = eˣ e g = ln x.",
             "f′ = eˣ e g′ = 1/x.",
-            "Somma f′g e fg′; puoi raccogliere eˣ."
+            "Calcola (f′g − fg′)/g²: (eˣ ln x − eˣ/x)/ln²x."
           ]
         },
         {

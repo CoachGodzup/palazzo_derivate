@@ -1,5 +1,5 @@
 /**
- * Parametri di bilanciamento di Deriv Fighter. Sono valori di prova, non
+ * Parametri di bilanciamento di Derivator. Sono valori di prova, non
  * vincoli: la specifica (`docs/design/deriv-fighter.md`) li lascia aperti.
  */
 
@@ -15,8 +15,13 @@ export type AttackLevel = "medium" | "hard" | "boss";
  * non escono boss né funzioni composte. Gli altri esercizi restano in `content/fighter.json`: per
  * riaccenderli basta mettere `demoOnly` a `false`.
  */
-export const MODE: { demoOnly: boolean; themes: readonly Theme[] | null } = {
+export const MODE: { demoOnly: boolean; duel: boolean; themes: readonly Theme[] | null } = {
   demoOnly: true,
+  /**
+   * Duello col Visir in corso: oltre al roster della demo ammette gli esercizi
+   * marcati `duel` (tangente e goniometriche fratte, 15 dicembre 2026).
+   */
+  duel: false,
   /**
    * Temi ammessi; null = tutti. Il duello del bazar li restringe a quelli già
    * visti nella campagna e sbloccati dal docente (`fighter/themes.ts`).

@@ -246,15 +246,15 @@
         },
         {
           "alt": "An elephant-shaped water clock, with a tower, mechanical figures, a serpent and a bird on the dome.",
-          "text": "Many centuries ago, the great mathematician and astronomer Temp Deri had built a palace that held a marvellous machine: the Mechanism that kept the rhythm of Time."
+          "text": "Many centuries ago, the great mathematician and astronomer Al-Derivazmi had built a palace that held a marvellous machine: the Mechanism that kept the rhythm of Time."
         },
         {
           "alt": "A powerful man wrapped in a dark cloak, under a motionless sky.",
-          "text": "But the Grand Vizier Primit tampered with the Mechanism, and Time in the palace stopped. Nothing had been able to wake it."
+          "text": "But the Grand Vizier Ibn Primit tampered with the Mechanism, and Time in the palace stopped. Nothing had been able to wake it."
         },
         {
           "alt": "A Moorish loggia under the moon: the young thief bursts in at a run, a tray under his arm.",
-          "text": "But one night a young thief was running across the rooftops of the city with the guards at his heels. And that palace looked like the perfect hiding place."
+          "text": "But one night a young thief, Ibn al-Dariwa, was running across the rooftops of the city with the guards at his heels. And that palace looked like the perfect hiding place."
         }
       ]
     },
@@ -353,7 +353,7 @@
   "duel": {
     "eyebrow": "Interlude · The Vizier's loggia",
     "secondsWords": { "20": "twenty", "30": "thirty", "45": "forty-five" },
-    "title": "The bazaar duel",
+    "title": "The Vizier's challenge",
     "accept": "Start the contest",
     "skip": "Skip the duel",
     "skipConfirm": "If you skip the duel, the Vizier keeps the purse: it counts as a defeat. Skip it?",
@@ -377,7 +377,7 @@
       "intro": [
         {
           "who": "racconto",
-          "text": "The thief was about to leave the bazaar when a tall shadow blocked his way."
+          "text": "The thief was about to leave the Hall of Gears when a tall shadow blocked his way."
         },
         {
           "who": "visir",
@@ -416,7 +416,7 @@
         },
         {
           "who": "racconto",
-          "text": "The Vizier walked away weighing the purse in his hand, laughing. The thief, empty-handed, followed the cogwheel."
+          "text": "The Vizier walked away weighing the purse in his hand, laughing. The thief, empty-handed, climbed the stairs to the Gallery of Mirrors."
         }
       ],
       "skipped": [
@@ -424,7 +424,7 @@
         { "who": "visir", "text": "A wise decision. For once." },
         {
           "who": "racconto",
-          "text": "The Vizier left with the purse under his arm. The thief, empty-handed, followed the cogwheel."
+          "text": "The Vizier left with the purse under his arm. The thief, empty-handed, climbed the stairs to the Gallery of Mirrors."
         }
       ]
     }

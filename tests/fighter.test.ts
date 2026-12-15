@@ -63,7 +63,7 @@ const find = (predicate: (exercise: Exercise) => boolean): Exercise => {
 const easyPoly = find((e) => e.primaryFamily === "power" && e.difficulty === "easy");
 const easyProduct = find((e) => e.primaryFamily === "product" && e.difficulty === "easy");
 
-describe("Deriv Fighter: contenuti e verifica", () => {
+describe("Derivator: contenuti e verifica", () => {
   it("la verifica del Palazzo accetta ogni derivata attesa e rifiuta i passaggi parziali", () => {
     for (const exercise of POOL) {
       expect(checkDerivativeAnswer(exercise.derivative, exercise), exercise.id).toBe("correct");
@@ -107,7 +107,7 @@ describe("Deriv Fighter: contenuti e verifica", () => {
   });
 });
 
-describe("Deriv Fighter: motore di battaglia", () => {
+describe("Derivator: motore di battaglia", () => {
   it("dura esattamente 60 secondi dopo il conto alla rovescia", () => {
     const battle = playing();
     battle.advance(59_999);
@@ -256,7 +256,7 @@ describe("Deriv Fighter: motore di battaglia", () => {
   });
 });
 
-describe("Deriv Fighter: catena", () => {
+describe("Derivator: catena", () => {
   it("ogni termine risolto allunga la derivata accumulata", () => {
     const battle = playing();
     setExercise(battle, 0, easyPoly);
@@ -330,7 +330,7 @@ describe("Deriv Fighter: catena", () => {
   });
 });
 
-describe("Deriv Fighter: boss", () => {
+describe("Derivator: boss", () => {
   it("una combo 5 manda un boss: il prossimo esercizio è una funzione composta", () => {
     const battle = playing(12, { attacks: true });
     battle.players[1].incoming.push("boss");
@@ -356,7 +356,7 @@ describe("Deriv Fighter: boss", () => {
   });
 });
 
-describe("Deriv Fighter: CPU", () => {
+describe("Derivator: CPU", () => {
   it("gioca con lo stesso motore, risponde nei tempi del livello e non bara", () => {
     const battle = new Battle([leibniz, quotient], 5);
     const cpu = new CpuController(1, "difficile", seededRandom(11));
@@ -378,7 +378,7 @@ describe("Deriv Fighter: CPU", () => {
   });
 });
 
-describe("Deriv Fighter: roster della demo", () => {
+describe("Derivator: roster della demo", () => {
   beforeAll(() => {
     MODE.demoOnly = true;
   });
@@ -426,7 +426,7 @@ describe("Deriv Fighter: roster della demo", () => {
   });
 });
 
-describe("Deriv Fighter: roster di matematici", () => {
+describe("Derivator: roster di matematici", () => {
   it("ha ventiquattro personaggi con ritratto e descrizione, senza poteri", () => {
     expect(CHARACTERS).toHaveLength(24);
     expect(new Set(CHARACTERS.map((c) => c.id)).size).toBe(24);
@@ -455,7 +455,7 @@ describe("Deriv Fighter: roster di matematici", () => {
   });
 });
 
-describe("Deriv Fighter: temi del duello del bazar", () => {
+describe("Derivator: temi del duello del bazar", () => {
   beforeAll(() => {
     MODE.demoOnly = true;
   });
@@ -470,12 +470,18 @@ describe("Deriv Fighter: temi del duello del bazar", () => {
     expect(POOL.find((e) => e.expression === "-7*ln(x)")?.theme).toBe("logaritmi");
   });
 
-  it("dopo il bazar escono solo monomi e c/x", () => {
+  it("dopo gli Ingranaggi escono monomi, c/x e goniometriche", () => {
     const seen = themesSeen(DUEL_AFTER);
     expect(seen).toEqual(
-      expect.arrayContaining(["monomi", "radicali", "potenze-negative", "prodotto"]),
+      expect.arrayContaining([
+        "monomi",
+        "radicali",
+        "potenze-negative",
+        "prodotto",
+        "goniometriche",
+      ]),
     );
-    expect(duelThemes(seen, null).sort()).toEqual(["monomi", "potenze-negative"]);
+    expect(duelThemes(seen, null).sort()).toEqual(["goniometriche", "monomi", "potenze-negative"]);
     MODE.themes = duelThemes(seen, null);
     const battle = playing(11);
     const themes = new Set<string>();
@@ -485,7 +491,7 @@ describe("Deriv Fighter: temi del duello del bazar", () => {
       themes.add(exercise.theme);
       battle.answer(0, true);
     }
-    expect(themes).toEqual(new Set(["monomi", "potenze-negative"]));
+    expect(themes).toEqual(new Set(["monomi", "potenze-negative", "goniometriche"]));
     MODE.themes = null;
   });
 

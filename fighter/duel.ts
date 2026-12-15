@@ -4,7 +4,7 @@ import { MODE, comboMultiplier, type Theme } from "./config";
 
 /**
  * Il duello del bazar (`docs/design/duello-del-bazar.md`): il ladro contro il
- * Visir, trenta secondi, con il motore di Deriv Fighter. Al centro c'è la
+ * Visir, trenta secondi, con il motore di Derivator. Al centro c'è la
  * borsa contesa: ogni termine derivato bene la tira verso il ladro (di più con
  * la combo), il Visir la tira indietro a ritmo costante. Vince il ladro se allo
  * scadere la borsa sta dalla sua parte, o se la porta fino al bordo prima.
@@ -88,6 +88,7 @@ export class Duel {
   constructor(themes: readonly Theme[], settings: DuelSettings = DEFAULT_DUEL, seed = Date.now()) {
     // Il mazzo pesca solo dai temi del duello; `dispose` toglie la restrizione.
     MODE.themes = themes;
+    MODE.duel = true;
     this.tuning = DUEL_LEVELS[settings.level];
     this.battle = new Battle([THIEF, VIZIER], seed, {
       attacks: false,
@@ -133,6 +134,7 @@ export class Duel {
   /** Toglie la restrizione dei temi: il mazzo del Fighter torna com'era. */
   dispose(): void {
     MODE.themes = null;
+    MODE.duel = false;
   }
 
   private end(): DuelEvent {

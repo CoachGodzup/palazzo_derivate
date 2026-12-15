@@ -1,4 +1,4 @@
-"""Genera `content/fighter.json`, gli esercizi di Deriv Fighter.
+"""Genera `content/fighter.json`, gli esercizi di Derivator.
 
 Una regola secca per esercizio (decisione dell'8 dicembre 2026): una potenza,
 una funzione goniometrica, un ln o un'esponenziale con al massimo un
@@ -47,6 +47,11 @@ class Spec:
     logexp: str | None = None
     # Solo per i boss: funzione interna u della composizione.
     inner: str | None = None
+    # Solo per il duello col Visir (15 dicembre 2026), non per la demo di Derivator.
+    duel: bool = False
+    # LaTeX della soluzione scritto a mano, quando quello di SymPy è scomodo
+    # (tan²x + 1 al posto di 1/cos²x).
+    solution: str | None = None
 
 
 def ex(id: str, family: str, difficulty: str, expression: str, **kw: object) -> Spec:
@@ -103,6 +108,58 @@ SPECS: list[Spec] = [
     ex("trig_m1", "trig", "medium", "3*sin(x)"),
     ex("trig_m2", "trig", "medium", "-2*cos(x)"),
     ex("trig_m3", "trig", "medium", "5*cos(x)"),
+    # Tangente e goniometriche fratte, solo nel duello col Visir, che dal
+    # 15 dicembre 2026 viene dopo la Sala degli Ingranaggi.
+    ex(
+        "trig_e4",
+        "trig",
+        "easy",
+        "tan(x)",
+        duel=True,
+        solution=r"\frac{1}{\cos^{2}(x)}",
+    ),
+    ex(
+        "trig_e5",
+        "trig",
+        "easy",
+        "-tan(x)",
+        duel=True,
+        solution=r"-\frac{1}{\cos^{2}(x)}",
+    ),
+    ex(
+        "trig_m4",
+        "trig",
+        "medium",
+        "3*tan(x)",
+        duel=True,
+        solution=r"\frac{3}{\cos^{2}(x)}",
+    ),
+    ex("trig_m5", "trig", "medium", "1/cos(x)", duel=True),
+    ex(
+        "trig_m6",
+        "trig",
+        "medium",
+        "-2*tan(x)",
+        duel=True,
+        solution=r"-\frac{2}{\cos^{2}(x)}",
+    ),
+    ex("trig_h3", "trig", "hard", "1/sin(x)", duel=True),
+    ex(
+        "trig_h4",
+        "trig",
+        "hard",
+        "cos(x)/sin(x)",
+        duel=True,
+        solution=r"-\frac{1}{\sin^{2}(x)}",
+    ),
+    ex(
+        "trig_h5",
+        "trig",
+        "hard",
+        "5*tan(x)",
+        duel=True,
+        solution=r"\frac{5}{\cos^{2}(x)}",
+    ),
     # --- Logaritmi ed esponenziali secchi ------------------------------------
     ex("logexp_h1", "logexp", "hard", "9*exp(x)"),
     ex("logexp_h2", "logexp", "hard", "-5*exp(x)"),
@@ -270,6 +327,7 @@ def authored(source: str) -> sp.Expr:
         "exp": sp.exp,
         "sin": sp.sin,
         "cos": sp.cos,
+        "tan": sp.tan,
         "sqrt": sp.sqrt,
     }
     return sp.parse_expr(source.replace("^", "**"), local_dict=names, evaluate=False)
@@ -423,6 +481,8 @@ def build(spec: Spec) -> dict[str, object]:
         if spec.family == "chain"
         else term_by_term(spec.expression) or latex(derivative)
     )
+    if spec.solution:
+        solution = italian(spec.solution)
     steps: dict[str, object] = {}
 
     if spec.product:
@@ -479,6 +539,7 @@ def build(spec: Spec) -> dict[str, object]:
         "basePoints": BASE_POINTS[spec.difficulty],
         "monomial": is_monomial(expression),
         "demo": is_demo(expression),
+        "duel": spec.duel,
         "steps": steps,
     }
 

@@ -120,7 +120,7 @@ const KEY = [
  */
 const RACCORDI = new Set([
   // Il duello del bazar (11 dicembre 2026, `duello-del-bazar.md`): la
-  // preparazione nel Bazar e l'eco negli Specchi, secondo l'esito.
+  // preparazione agli Ingranaggi (dal 15 dicembre 2026) e l'eco negli Specchi.
   "Attento: il Visir passa spesso di qui. Porta sempre alla cintura il sigillo del suo tesoro.",
   "E qualcuno mi trovi il mio sigillo! Dove l'ho messo?",
   "Hai provato a guardare negli specchi?",

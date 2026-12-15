@@ -1,7 +1,7 @@
 /**
- * Il duello del bazar (`docs/design/duello-del-bazar.md`): dopo il Bazar il
- * Visir sfida il ladro a trenta secondi di derivate, col motore di Deriv
- * Fighter. In palio la borsa del ladro e il sigillo del Visir; l'esito migliore
+ * Il duello del bazar (`docs/design/duello-del-bazar.md`): dopo la Sala degli
+ * Ingranaggi il Visir sfida il ladro a trenta secondi di derivate, col motore
+ * di Derivator. In palio la borsa del ladro e il sigillo del Visir; l'esito migliore
  * decide il finale (col bottino o a mani vuote).
  *
  * Intro e chiusa sono dialoghi a tutto schermo (`showDialogue`); in mezzo
@@ -27,7 +27,7 @@ import { PORTRAITS, showDialogue, speakerName, type DialogueLine } from "./dialo
 import { catalogValue, t } from "./i18n";
 import { mountKeyboard } from "./keyboard";
 import { verifyDerivative } from "./verify";
-import bazarPlate from "./assets/tavole/bazar.jpg";
+import loggiaPlate from "./assets/tavole/torre.jpg";
 import ladroFigure from "./assets/personaggi/ladro.webp";
 import visirFigure from "./assets/personaggi/visir.webp";
 
@@ -50,7 +50,7 @@ export function duelRecord(): DuelRecord | null {
   }
 }
 
-/** Azzera l'esito del duello: dopo il Bazar il Visir sfiderà di nuovo il ladro. */
+/** Azzera l'esito del duello: dopo la Sala degli Ingranaggi il Visir sfiderà di nuovo il ladro. */
 export function resetDuel(): void {
   try {
     localStorage.removeItem(DUEL_KEY);
@@ -153,8 +153,8 @@ function openArena(themes: readonly Theme[], settings: DuelSettings, onDone: () 
   const roomTrack = gameAudio.currentTrack();
   const dialog = document.createElement("dialog");
   dialog.className = "duel";
-  // La loggia del Visir: la tavola del bazar, velata, dietro i due contendenti.
-  dialog.style.setProperty("--duel-plate", `url("${bazarPlate}")`);
+  // La loggia del Visir: la tavola degli Ingranaggi, velata, dietro i due contendenti.
+  dialog.style.setProperty("--duel-plate", `url("${loggiaPlate}")`);
   dialog.setAttribute("aria-label", t("duel.title"));
   dialog.innerHTML = `
     <img class="duel-figure is-vizier" alt="" aria-hidden="true" src="${visirFigure}" />
