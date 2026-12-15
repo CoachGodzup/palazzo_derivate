@@ -21,7 +21,7 @@ import {
 } from "./i18n";
 import { mountKeyboard } from "./keyboard";
 import { plainScene } from "./plain";
-import { initPreview, isPreview } from "./preview";
+import { initPreview, isPreview, roomSearch } from "./preview";
 import { prologueRequested, showPassage, showPassageStory, showPrologue } from "./prologue";
 import { showTangentLesson, tangentLessonSeen } from "./tangent";
 import { COURT, frameScene, mountScene, type MechanismKind, type SceneDefinition } from "./scene";
@@ -36,7 +36,7 @@ import { TIME } from "./rooms/time";
 import { TREASURE } from "./rooms/treasure";
 import { TOWER } from "./tower";
 import { verifyDerivative, type VerificationStatus } from "./verify";
-import { duelDue, duelRecord, duelRequested, openDuel, sealWon } from "./duel";
+import { duelDue, duelRecord, duelRequested, openDuel, resetDuel, sealWon } from "./duel";
 import { duelDebugTool } from "./duel-debug";
 import { DUEL_AFTER } from "../fighter/themes";
 import { sessionSettings } from "./session";
@@ -835,13 +835,15 @@ function restartGame(): void {
 
 /**
  * Solo per l'anteprima (da togliere nella versione finale): risolve tutti i
- * meccanismi come al primo tentativo e fa partire il finale della stanza.
+ * meccanismi come al primo tentativo e fa partire il finale della stanza. Nel
+ * Bazar azzera anche l'esito del duello, così il passaggio porta alla loggia.
  */
 function completeRoomForPreview(): void {
   if (inLoggia) {
     leaveLoggia();
     return;
   }
+  if (room.id === DUEL_AFTER) resetDuel();
   // Già completa (anche da una partita precedente): si rivede il passaggio,
   // con riepilogo e tavola, fino al capitolo successivo.
   if (isRoomComplete()) {
@@ -1359,8 +1361,9 @@ function speakAfterSolve(mechanism: Mechanism): void {
   window.setTimeout(speak, 2000);
 }
 
+/** Va a un capitolo; in anteprima l'indirizzo conserva `?anteprima`. */
 function goToRoom(slug: string): void {
-  window.location.search = `?stanza=${encodeURIComponent(slug)}`;
+  window.location.search = roomSearch(slug);
 }
 
 /** Mappa del palazzo: i nove capitoli, con quelli completati, aperti e chiusi. */

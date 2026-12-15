@@ -93,8 +93,51 @@ e «Completa» la lascia verso la Torre senza scrivere un esito.
 - Come nel Fighter:
   - i termini già derivati si vedono in fila sopra la risposta;
   - chi sbaglia o passa vede la soluzione in rosso che sfuma.
-- Schermate: intro, conto alla rovescia, duello, vittoria o sconfitta (con
-  «Riprova» e «Continua»), chiusa. In ogni momento c'è «Salta il duello».
+- Schermate: intro, conto alla rovescia, duello, vittoria o sconfitta, chiusa.
+  Finché si gioca c'è «Salta il duello».
+
+## L'interfaccia dell'arena (12 dicembre 2026)
+
+Dal brief dello scout, approvato dall'utente con il sacchetto attuale
+ingrandito. Colori della piastrella del bazar: terracotta per il Visir,
+turchese per il ladro, oro solo per i filetti.
+
+- **Il campo conquistato.** La barra ha le due metà appena tinte e una fascia
+  piena dal centro alla borsa, nel colore di chi conduce (`--pos` da 0 a 1,
+  impostata in `render`). Una fune di canapa in CSS passa sotto i medaglioni
+  d'oro; due punte d'ottone segnano il centro, le estremità tratteggiate sono le
+  zone di vittoria, una tacca ogni quarto. La borsa (74 px) si inclina verso chi
+  tira e dà uno strattone a ogni risposta giusta. Sotto, «◂ tira il Visir /
+  tira il ladro ▸».
+- **La tavoletta della derivata.** Cornice miniata in CSS (doppio filetto d'oro,
+  fascia terracotta), quattro angoli girih (`assets/ui/corner_girih.svg`,
+  Openclipart 205664, CC0) e il cartiglio (toranj) disegnato in codice con
+  «Deriva». Dentro: il termine grande, il conto alla rovescia, la catena dei
+  termini fatti, la combo in alto a destra e il riscontro come bollino sul bordo
+  basso.
+- **La risposta.** Campo con `f′(x) =` come prefisso e «Verifica» sulla stessa
+  riga; sotto, i tasti rapidi (in «Sistema»), lo switch «∑ Matematica / Aa
+  Sistema» e «Passa»; in «Matematica» il tastierino in un vassoio con filetto
+  d'oro. Il set dei tasti è quello di `keyboard.ts`; lo stile più fine vale solo
+  dentro `.duel`.
+- **L'esito** è una seconda tavoletta al posto della risposta, con la barra
+  ferma sopra, il tempo in grigio e senza «Salta». Vinto: fascia turchese,
+  ritratto del ladro, borsa e sigillo in ceralacca (`assets/ui/wax_seal.webp`,
+  OpenGameArt, CC0, con la stella d'oro a otto punte disegnata in codice). Perso: fascia terracotta,
+  ritratto del Visir, posto vuoto del sigillo e quante risposte giuste
+  mancavano. Tre tessere (giuste, miglior serie, tempo per vincere o tempo
+  scaduto) con «nuovo» sui record battuti (`meglio` nel record salvato, che non
+  cambia il finale) e una riga sul tentativo.
+- **Pulsanti dell'esito:** vinto → «Continua» e «Gioca ancora»; perso con una
+  vittoria già salvata → «Continua» (il sigillo resta) e «Riprova»; perso senza
+  vittorie → «Riprova» e «Prosegui a mani vuote». Il focus va sempre sul
+  principale.
+- **Telefono (≤ 520 px).** La carta sta in alto e si compatta: testata su una
+  riga, barra da 48 px senza nomi né tacche, tavoletta senza angoli. Con il
+  tastierino aperto tutto sta in 390×844 senza scorrere. In «Sistema» restano i
+  quattro tasti rapidi accanto allo switch ridotto alle icone; quando la
+  tastiera del telefono è aperta (`visualViewport`) la tavoletta scende al
+  minimo. I pulsanti dell'esito si impilano, il principale sopra.
 
 ## Esercizi: temi visti ∩ temi del docente
 
@@ -145,11 +188,16 @@ pannello di debug (`game/duel-debug.ts`):
 - «Apri il duello».
 
 «✓ Completa» in una sala già completa (anche da una partita precedente)
-rilancia il passaggio: dialogo, riepilogo, tavola e capitolo successivo.
+rilancia il passaggio: dialogo, riepilogo, tavola e capitolo successivo. Nel
+Bazar azzera anche l'esito del duello, così il passaggio porta alla loggia.
 
-Dentro l'arena, sempre in anteprima, una striscia mostra borsa, combo,
+Nell'arena, sempre in anteprima, una striscia «Debug» fuori dalla carta (in
+basso a sinistra, sul telefono in basso a destra; parte chiusa) mostra borsa, combo,
 taratura, esercizio e derivata attesa, con i pulsanti «✓ Giusta»,
 «✗ Sbagliata» e «⏱ Fine tempo».
+
+Tutto il debug compare solo con `?anteprima` nell'indirizzo: non resta acceso
+nella scheda, e senza il parametro l'arena non ha la striscia.
 
 ## Musica
 

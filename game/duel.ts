@@ -29,16 +29,42 @@ import { mountKeyboard } from "./keyboard";
 import { verifyDerivative } from "./verify";
 import loggiaPlate from "./assets/tavole/torre.jpg";
 import ladroFigure from "./assets/personaggi/ladro.webp";
+import waxSeal from "./assets/ui/wax_seal.webp";
+/** Il volto del ladro al centro: il ritratto dei dialoghi lo tiene di lato. */
+import ladroAvatar from "./assets/personaggi/ritratto-ladro-duello.webp";
 import visirFigure from "./assets/personaggi/visir.webp";
 
 /** Sta sotto il prefisso `palazzo-derivate:gioco`: «Ricomincia» lo cancella. */
 export const DUEL_KEY = "palazzo-derivate:gioco-duello";
+
+/** I record personali fra i tentativi giocati: non decidono il finale. */
+export interface DuelBest {
+  giuste: number;
+  serie: number;
+  /** Il tempo della vittoria più rapida, se c'è stata. */
+  vintoInMs?: number;
+}
 
 export interface DuelRecord {
   /** Il risultato migliore fra i tentativi. */
   migliore: DuelOutcome;
   tentativi: number;
   ultimo: string;
+  meglio?: DuelBest;
+}
+
+/** Com'è andato un tentativo giocato fino in fondo. */
+interface AttemptStats {
+  correct: number;
+  maxCombo: number;
+  winMs?: number;
+}
+
+/** Quali record personali ha battuto il tentativo (mai al primo). */
+interface Improved {
+  correct: boolean;
+  streak: boolean;
+  time: boolean;
 }
 
 export function duelRecord(): DuelRecord | null {
@@ -69,19 +95,47 @@ export function forceDuelOutcome(outcome: DuelOutcome): void {
 export const sealWon = (): boolean =>
   sessionSettings().duel.enabled && duelRecord()?.migliore === "vinto";
 
-function saveOutcome(outcome: DuelOutcome): DuelOutcome {
+function mergeBest(previous: DuelBest | undefined, stats: AttemptStats): DuelBest {
+  const times = [previous?.vintoInMs, stats.winMs].filter((ms) => ms !== undefined);
+  return {
+    giuste: Math.max(previous?.giuste ?? 0, stats.correct),
+    serie: Math.max(previous?.serie ?? 0, stats.maxCombo),
+    ...(times.length ? { vintoInMs: Math.min(...times) } : {}),
+  };
+}
+
+function improvedOver(previous: DuelBest | undefined, stats: AttemptStats): Improved {
+  if (!previous) return { correct: false, streak: false, time: false };
+  return {
+    correct: stats.correct > previous.giuste,
+    streak: stats.maxCombo > previous.serie,
+    time:
+      stats.winMs !== undefined &&
+      (previous.vintoInMs === undefined || stats.winMs < previous.vintoInMs),
+  };
+}
+
+function saveOutcome(
+  outcome: DuelOutcome,
+  stats?: AttemptStats,
+): { record: DuelRecord; improved: Improved } {
   const previous = duelRecord();
+  const best = stats ? mergeBest(previous?.meglio, stats) : previous?.meglio;
   const record: DuelRecord = {
     migliore: bestOutcome(previous?.migliore ?? null, outcome),
     tentativi: (previous?.tentativi ?? 0) + (outcome === "saltato" ? 0 : 1),
     ultimo: new Date().toISOString(),
+    ...(best ? { meglio: best } : {}),
   };
   try {
     localStorage.setItem(DUEL_KEY, JSON.stringify(record));
   } catch {
     // Senza localStorage l'esito vale solo per questa partita.
   }
-  return record.migliore;
+  const improved = stats
+    ? improvedOver(previous?.meglio, stats)
+    : { correct: false, streak: false, time: false };
+  return { record, improved };
 }
 
 /** Il duello parte dopo questo capitolo, se non è già stato giocato. */
@@ -137,13 +191,59 @@ export function openDuel({ onDone }: DuelOptions): void {
 }
 
 /** La borsa contesa: un sacchetto di cuoio chiuso da un cordino, visto di fronte. */
-const BAG_SVG = `<svg viewBox="0 0 64 64" width="56" height="56">
+const BAG_SVG = `<svg viewBox="0 0 64 64">
   <path d="M22 18 Q32 24 42 18 L40 26 Q56 34 54 50 Q52 60 32 60 Q12 60 10 50 Q8 34 24 26 Z"
-    fill="#b0703a" stroke="#4a2a14" stroke-width="2.5" stroke-linejoin="round"/>
+    fill="#b0703a" stroke="#3a2418" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M18 44 Q24 52 30 54" fill="none" stroke="#8a5428" stroke-width="2" stroke-linecap="round"/>
   <path d="M24 26 Q32 30 40 26" fill="none" stroke="#e8b84a" stroke-width="3" stroke-linecap="round"/>
-  <path d="M22 18 Q26 10 32 14 Q38 10 42 18" fill="#c98547" stroke="#4a2a14" stroke-width="2.5"/>
-  <circle cx="32" cy="44" r="5" fill="#e8b84a" stroke="#4a2a14" stroke-width="2"/>
+  <path d="M22 18 Q26 10 32 14 Q38 10 42 18" fill="#c98547" stroke="#3a2418" stroke-width="2.5"/>
+  <circle cx="32" cy="44" r="5" fill="#e8b84a" stroke="#3a2418" stroke-width="2"/>
 </svg>`;
+
+/**
+ * Il cartiglio polilobato (toranj) che porta il titolo delle tavolette, come
+ * nelle testate miniate persiane: il colore viene da `currentColor`.
+ */
+const TORANJ_SVG = `<svg class="duel-toranj" viewBox="0 0 220 52" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M8 26 Q20 6 40 12 Q52 2 70 8 Q90 0 110 6 Q130 0 150 8 Q168 2 180 12 Q200 6 212 26 Q200 46 180 40 Q168 50 150 44 Q130 52 110 46 Q90 52 70 44 Q52 50 40 40 Q20 46 8 26 Z"
+    fill="currentColor" stroke="#3a2418" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M22 26 Q32 14 46 18 Q58 10 74 15 Q92 9 110 13 Q128 9 146 15 Q162 10 174 18 Q188 14 198 26 Q188 38 174 34 Q162 42 146 37 Q128 43 110 39 Q92 43 74 37 Q58 42 46 34 Q32 38 22 26 Z"
+    fill="none" stroke="#e8b84a" stroke-width="1.5"/>
+</svg>`;
+
+/** La stella a otto punte (khatam) del sigillo del Visir. */
+const STAR_8 = (radius: number): string => {
+  const inner = (radius * Math.cos(Math.PI / 4)) / Math.cos(Math.PI / 8);
+  const points = Array.from({ length: 16 }, (_, index) => {
+    const angle = -Math.PI / 2 + (index * Math.PI) / 8;
+    const r = index % 2 === 0 ? radius : inner;
+    return `${(40 + r * Math.cos(angle)).toFixed(1)} ${(40 + r * Math.sin(angle)).toFixed(1)}`;
+  });
+  return `M${points.join(" L")} Z`;
+};
+
+/**
+ * Il sigillo del Visir: la ceralacca dipinta (`assets/ui/wax_seal.webp`) con
+ * la stella d'oro a otto punte impressa sopra.
+ */
+const SEAL_HTML = `<span class="duel-wax" aria-hidden="true"><img alt="" src="${waxSeal}" />
+  <svg viewBox="0 0 80 80"><path d="${STAR_8(30)}" fill="#e8b84a" stroke="#5a1a10" stroke-width="1.6" stroke-linejoin="round"/>
+  <circle cx="40" cy="40" r="6" fill="#a8372a" stroke="#5a1a10" stroke-width="1.4"/></svg></span>`;
+
+/** Il posto vuoto del sigillo, quando il Visir lo tiene. */
+const SEAL_EMPTY_HTML = `<svg viewBox="0 0 80 80" aria-hidden="true">
+  <circle cx="40" cy="40" r="32" fill="none" stroke="#6b4a33" stroke-width="2.5" stroke-dasharray="6 5"/>
+  <path d="${STAR_8(18)}" fill="none" stroke="#6b4a33" stroke-width="1.5" stroke-linejoin="round" opacity=".55"/>
+</svg>`;
+
+/** I quattro angoli girih della tavoletta (`assets/ui/corner_girih.svg`). */
+const CORNERS = ["tl", "tr", "bl", "br"]
+  .map((corner) => `<span class="duel-corner is-${corner}" aria-hidden="true"></span>`)
+  .join("");
+
+/** La cornice della tavoletta: cartiglio con il titolo, poi il contenuto. */
+const banner = (text: string, extra = ""): string =>
+  `<p class="duel-banner ${extra}">${TORANJ_SVG}<span>${text}</span></p>`;
 
 /** Un termine con segno meno va fra parentesi dopo un «+». */
 const chainLatex = (latex: string): string =>
@@ -156,69 +256,99 @@ function openArena(themes: readonly Theme[], settings: DuelSettings, onDone: () 
   // La loggia del Visir: la tavola degli Ingranaggi, velata, dietro i due contendenti.
   dialog.style.setProperty("--duel-plate", `url("${loggiaPlate}")`);
   dialog.setAttribute("aria-label", t("duel.title"));
+  const switchButton = (mode: "matematica" | "dispositivo"): string => {
+    const math = mode === "matematica";
+    const label = t(math ? "puzzle.keyboardMath" : "puzzle.keyboardSystem");
+    const title = t(math ? "puzzle.keyboardMathTitle" : "puzzle.keyboardSystemTitle");
+    return `<button type="button" data-mode="${mode}" aria-pressed="${math}" aria-label="${label}" title="${title}"><span class="duel-switch-icon" aria-hidden="true">${math ? "∑" : "Aa"}</span><span class="duel-switch-label" aria-hidden="true">${label}</span></button>`;
+  };
   dialog.innerHTML = `
     <img class="duel-figure is-vizier" alt="" aria-hidden="true" src="${visirFigure}" />
     <img class="duel-figure is-thief" alt="" aria-hidden="true" src="${ladroFigure}" />
     <div class="duel-card">
       <p class="duel-eyebrow">${t("duel.eyebrow")}</p>
-    <header class="duel-head">
-      <h2 class="duel-title">${t("duel.title")}</h2>
-      <p class="duel-timer" aria-live="off"><span class="duel-sr">${t("duel.time")}</span><b>${settings.seconds}</b></p>
-      <button class="text-button duel-skip" type="button">${t("duel.skip")}</button>
-    </header>
-    <div class="duel-rope" role="meter" aria-label="${t("duel.bag")}" aria-valuemin="-1" aria-valuemax="1">
-      <figure class="duel-side is-vizier"><img alt="" src="${PORTRAITS.visir ?? ""}" /><figcaption>${speakerName("visir")}</figcaption></figure>
-      <div class="duel-track"><span class="duel-mid" aria-hidden="true"></span><span class="duel-bag" aria-hidden="true">${BAG_SVG}</span></div>
-      <figure class="duel-side is-thief"><img alt="" src="${PORTRAITS.ladro ?? ""}" /><figcaption>${speakerName("ladro")}</figcaption></figure>
-    </div>
-    <section class="duel-play">
-      <p class="duel-combo" aria-live="polite"></p>
-      <p class="duel-term"><span class="duel-term-label">${t("duel.derive")}</span> <span class="duel-term-math"></span></p>
-      <p class="duel-chain" aria-hidden="true"></p>
-      <form class="duel-form">
-        <div class="duel-form-head">
-          <div class="keyboard-switch" role="group" aria-label="${t("puzzle.keyboard")}">
-            <button type="button" data-mode="matematica" aria-pressed="true" title="${t("puzzle.keyboardMathTitle")}">${t("puzzle.keyboardMath")}</button>
-            <button type="button" data-mode="dispositivo" aria-pressed="false" title="${t("puzzle.keyboardSystemTitle")}">${t("puzzle.keyboardSystem")}</button>
+      <header class="duel-head">
+        <h2 class="duel-title">${t("duel.title")}</h2>
+        <p class="duel-timer" aria-live="off"><span class="duel-sr">${t("duel.time")}</span><b>${settings.seconds}</b></p>
+        <button class="text-button duel-skip" type="button">${t("duel.skip")}</button>
+      </header>
+      <div class="duel-rope" role="meter" aria-label="${t("duel.bag")}" aria-valuemin="-1" aria-valuemax="1">
+        <figure class="duel-side is-vizier"><img alt="" src="${PORTRAITS.visir ?? ""}" /><figcaption>${speakerName("visir")}</figcaption></figure>
+        <div class="duel-track" aria-hidden="true">
+          <span class="duel-cord"></span>
+          <span class="duel-ticks"></span>
+          <span class="duel-peg is-top"></span><span class="duel-peg is-bottom"></span>
+          <span class="duel-knot"></span>
+          <span class="duel-bag">${BAG_SVG}</span>
+        </div>
+        <figure class="duel-side is-thief"><img alt="" src="${ladroAvatar}" /><figcaption>${speakerName("ladro")}</figcaption></figure>
+      </div>
+      <p class="duel-pulls" aria-hidden="true"><span>${t("duel.pullVizier")}</span><span>${t("duel.pullThief")}</span></p>
+      <section class="duel-play">
+        <div class="duel-tablet">
+          ${CORNERS}
+          ${banner(t("duel.derive"))}
+          <p class="duel-combo" aria-live="polite"></p>
+          <p class="duel-countdown" aria-live="assertive"></p>
+          <p class="duel-term"><span class="duel-sr">${t("duel.derive")}</span><span class="duel-term-math"></span></p>
+          <p class="duel-chain" aria-hidden="true"></p>
+          <p class="duel-feedback" aria-live="polite"></p>
+        </div>
+        <form class="duel-form">
+          <div class="duel-answer-row">
+            <label class="duel-answer"><span class="duel-answer-pre">f′(x) =</span></label>
+            <button class="primary-button duel-check" type="submit">${t("duel.check")}</button>
           </div>
+          <div class="duel-controls">
+            <div class="accelerators duel-accelerators" role="group" aria-label="${t("puzzle.shortcuts")}" hidden>
+            </div>
+            <div class="keyboard-switch duel-switch" role="group" aria-label="${t("puzzle.keyboard")}">
+              ${switchButton("matematica")}${switchButton("dispositivo")}
+            </div>
+            <button class="text-button duel-pass" type="button">${t("duel.pass")}</button>
+          </div>
+          <div class="math-pad duel-pad" role="group" aria-label="${t("puzzle.keyboard")}"></div>
+        </form>
+      </section>
+      <section class="duel-result" hidden>
+        ${banner("", "duel-result-banner")}
+        <div class="duel-verdict" aria-hidden="true">
+          <img class="duel-face" alt="" src="" />
+          <span class="duel-verdict-bag">${BAG_SVG}</span>
+          <span class="duel-seal"></span>
         </div>
-        <label class="duel-answer"><span>f′(x) =</span></label>
+        <h3 class="duel-result-title" aria-live="polite"></h3>
+        <p class="duel-result-line"></p>
+        <div class="duel-stats">
+          <p class="duel-stat" data-stat="correct"><b></b><small></small></p>
+          <p class="duel-stat" data-stat="streak"><b></b><small></small></p>
+          <p class="duel-stat" data-stat="time"><b></b><small></small></p>
+        </div>
+        <p class="duel-record"></p>
+        <div class="duel-buttons duel-result-buttons">
+          <button class="text-button duel-secondary" type="button"></button>
+          <button class="primary-button duel-primary" type="button"></button>
+        </div>
+      </section>
+      <section class="duel-confirm" hidden>
+        <p>${t("duel.skipConfirm")}</p>
         <div class="duel-buttons">
-          <button class="primary-button" type="submit">${t("duel.check")}</button>
-          <button class="text-button duel-pass" type="button">${t("duel.pass")}</button>
+          <button class="text-button duel-confirm-no" type="button">${t("duel.skipNo")}</button>
+          <button class="primary-button duel-confirm-yes" type="button">${t("duel.skipYes")}</button>
         </div>
-        <div class="accelerators duel-accelerators" role="group" aria-label="${t("puzzle.shortcuts")}" hidden></div>
-        <div class="math-pad duel-pad" role="group" aria-label="${t("puzzle.keyboard")}"></div>
-      </form>
-      <p class="duel-feedback" aria-live="polite"></p>
-    </section>
-    <p class="duel-countdown" aria-live="assertive"></p>
+      </section>
+    </div>
     ${
       isPreview
-        ? `<div class="duel-debug-strip">
+        ? `<details class="duel-debug-strip">
+      <summary>${t("duel.debug")}</summary>
       <code class="duel-debug-live"></code>
       <button type="button" class="preview-button" data-debug="giusta">✓ Giusta</button>
       <button type="button" class="preview-button" data-debug="sbagliata">✗ Sbagliata</button>
       <button type="button" class="preview-button" data-debug="tempo">⏱ Fine tempo</button>
-    </div>`
+    </details>`
         : ""
-    }
-    <section class="duel-result" hidden>
-      <h3 class="duel-result-title"></h3>
-      <p class="duel-result-score"></p>
-      <div class="duel-buttons">
-        <button class="text-button duel-retry" type="button">${t("duel.retry")}</button>
-        <button class="primary-button duel-continue" type="button">${t("duel.continue")}</button>
-      </div>
-    </section>
-    <section class="duel-confirm" hidden>
-      <p>${t("duel.skipConfirm")}</p>
-      <div class="duel-buttons">
-        <button class="text-button duel-confirm-no" type="button">${t("duel.skipNo")}</button>
-        <button class="primary-button duel-confirm-yes" type="button">${t("duel.skipYes")}</button>
-      </div>
-    </section>
-    </div>`;
+    }`;
   document.body.append(dialog);
 
   const q = <T extends Element = HTMLElement>(selector: string): T =>
@@ -234,6 +364,7 @@ function openArena(themes: readonly Theme[], settings: DuelSettings, onDone: () 
     switches: [...dialog.querySelectorAll<HTMLButtonElement>(".keyboard-switch button")],
   });
 
+  const card = q(".duel-card");
   const timer = q(".duel-timer b");
   const rope = q(".duel-rope");
   const bag = q(".duel-bag");
@@ -246,6 +377,14 @@ function openArena(themes: readonly Theme[], settings: DuelSettings, onDone: () 
   const result = q(".duel-result");
   const confirm = q(".duel-confirm");
 
+  /** L'altezza visibile e la tastiera di sistema aperta (`visualViewport`). */
+  function syncViewport(): void {
+    const viewport = window.visualViewport;
+    if (!viewport) return;
+    dialog.style.setProperty("--vvh", `${viewport.height}px`);
+    dialog.classList.toggle("is-keyboard-open", viewport.height < window.innerHeight * 0.75);
+  }
+
   let duel: Duel;
   let frame = 0;
   let last = 0;
@@ -253,10 +392,10 @@ function openArena(themes: readonly Theme[], settings: DuelSettings, onDone: () 
   let feedbackTimer: number | undefined;
 
   const render = (): void => {
-    const position = (duel.bag + 1) / 2;
-    bag.style.left = `${position * 100}%`;
+    // 0 = la borsa in mano al Visir, 1 = in mano al ladro: muove borsa e fascia del vantaggio.
+    rope.style.setProperty("--pos", String((duel.bag + 1) / 2));
     rope.setAttribute("aria-valuenow", duel.bag.toFixed(2));
-    rope.dataset.lead = duel.bag > 0 ? "thief" : "vizier";
+    rope.dataset.lead = duel.bag > 0 ? "thief" : duel.bag < 0 ? "vizier" : "even";
     dialog.dataset.lead = rope.dataset.lead;
     const battle = duel.battle;
     if (battle.status === "countdown") {
@@ -290,7 +429,7 @@ function openArena(themes: readonly Theme[], settings: DuelSettings, onDone: () 
     field.focus();
   };
 
-  const flash = (text: string, kind: "wrong" | "info", latex?: string): void => {
+  const flash = (text: string, kind: "right" | "wrong" | "info", latex?: string): void => {
     window.clearTimeout(feedbackTimer);
     feedback.className = `duel-feedback is-${kind}`;
     feedback.innerHTML = latex ? `${text} ${convertLatexToMarkup(latex)}` : text;
@@ -298,6 +437,13 @@ function openArena(themes: readonly Theme[], settings: DuelSettings, onDone: () 
       feedback.textContent = "";
       feedback.className = "duel-feedback";
     }, 1800);
+  };
+
+  /** Lo strattone della borsa a ogni risposta giusta. */
+  const tug = (): void => {
+    bag.classList.remove("is-tugged");
+    void bag.offsetWidth;
+    bag.classList.add("is-tugged");
   };
 
   const handle = (events: DuelEvent[]): void => {
@@ -324,6 +470,7 @@ function openArena(themes: readonly Theme[], settings: DuelSettings, onDone: () 
     duel?.dispose();
     duel = new Duel(themes, settings);
     last = 0;
+    delete card.dataset.state;
     result.hidden = true;
     confirm.hidden = true;
     play.hidden = false;
@@ -337,17 +484,86 @@ function openArena(themes: readonly Theme[], settings: DuelSettings, onDone: () 
     frame = requestAnimationFrame(tick);
   };
 
+  /** Le azioni dei due pulsanti dell'esito: cambiano con l'esito e col migliore salvato. */
+  let primaryAction = (): void => undefined;
+  let secondaryAction = (): void => undefined;
+
+  const setButtons = (primary: [string, () => void], secondary: [string, () => void]): void => {
+    q(".duel-primary").textContent = primary[0];
+    q(".duel-secondary").textContent = secondary[0];
+    primaryAction = primary[1];
+    secondaryAction = secondary[1];
+  };
+
+  const setStat = (name: string, value: string, label: string, isNew: boolean): void => {
+    const stat = q(`.duel-stat[data-stat="${name}"]`);
+    stat.classList.toggle("is-new", isNew);
+    stat.querySelector("b")!.textContent = value;
+    stat.querySelector("small")!.innerHTML = isNew
+      ? `${label} <span class="duel-new">${t("duel.new")}</span>`
+      : label;
+  };
+
   const finish = (outcome: "vinto" | "perso"): void => {
     cancelAnimationFrame(frame);
     render();
-    saveOutcome(outcome);
-    gameAudio.play(outcome === "vinto" ? "unlock" : "wrong");
+    const previous = duelRecord();
+    const stats = duel.thief.stats;
+    const won = outcome === "vinto";
+    const winMs = won ? duel.battle.elapsed : undefined;
+    const { record, improved } = saveOutcome(outcome, {
+      correct: stats.correct,
+      maxCombo: stats.maxCombo,
+      ...(winMs === undefined ? {} : { winMs }),
+    });
+    // Il finale guarda il tentativo migliore: una vittoria già salvata resta.
+    const sealKept = !won && previous?.migliore === "vinto";
+    gameAudio.play(won ? "unlock" : "wrong");
+    card.dataset.state = "result";
     play.hidden = true;
     result.hidden = false;
     result.dataset.outcome = outcome;
-    q(".duel-result-title").textContent = t(outcome === "vinto" ? "duel.won" : "duel.lost");
-    q(".duel-result-score").textContent = t("duel.correct", { n: duel.thief.stats.correct });
-    q<HTMLButtonElement>(outcome === "vinto" ? ".duel-continue" : ".duel-retry").focus();
+
+    q(".duel-result-banner span").textContent = t(won ? "duel.wonBanner" : "duel.lostBanner");
+    q<HTMLImageElement>(".duel-face").src = won ? ladroAvatar : (PORTRAITS.visir ?? "");
+    q(".duel-seal").innerHTML = won || sealKept ? SEAL_HTML : SEAL_EMPTY_HTML;
+    q(".duel-result-title").textContent = t(won ? "duel.won" : "duel.lost");
+    const seconds = Math.max(1, Math.round((winMs ?? 0) / 1000));
+    // Le risposte giuste che mancavano per portare la borsa oltre la metà.
+    const missing = Math.floor(-duel.bag / duel.tuning.pull) + 1;
+    q(".duel-result-line").textContent = won
+      ? t("duel.wonLine", { n: seconds })
+      : missing === 1
+        ? t("duel.lostLineOne")
+        : t("duel.lostLineMany", { n: missing });
+
+    setStat("correct", String(stats.correct), t("duel.statCorrect"), improved.correct);
+    setStat("streak", `×${stats.maxCombo}`, t("duel.statStreak"), improved.streak);
+    setStat(
+      "time",
+      t("duel.seconds", { n: won ? seconds : settings.seconds }),
+      t(won ? "duel.statWin" : "duel.statTimeUp"),
+      improved.time,
+    );
+
+    const attempt = t("duel.attempt", { n: record.tentativi });
+    const recordLine = q(".duel-record");
+    if (won) {
+      const best = improved.correct || improved.streak || improved.time;
+      recordLine.innerHTML = best
+        ? `${attempt} · <strong>${t("duel.personalBest")}</strong>`
+        : attempt;
+    } else if (sealKept) {
+      recordLine.textContent = t("duel.sealKept");
+    } else {
+      recordLine.textContent = `${attempt} · ${t("duel.emptyHanded")}`;
+    }
+
+    const leave = (): void => close(outcome);
+    if (won) setButtons([t("duel.continue"), leave], [t("duel.playAgain"), start]);
+    else if (sealKept) setButtons([t("duel.continue"), leave], [t("duel.retry"), start]);
+    else setButtons([t("duel.retry"), start], [t("duel.leaveEmpty"), leave]);
+    q<HTMLButtonElement>(".duel-primary").focus();
   };
 
   /**
@@ -357,6 +573,7 @@ function openArena(themes: readonly Theme[], settings: DuelSettings, onDone: () 
   const close = (outcome: DuelOutcome): void => {
     if (closed) return;
     closed = true;
+    window.visualViewport?.removeEventListener("resize", syncViewport);
     cancelAnimationFrame(frame);
     window.clearTimeout(feedbackTimer);
     duel.dispose();
@@ -390,7 +607,8 @@ function openArena(themes: readonly Theme[], settings: DuelSettings, onDone: () 
     }
     const correct = status === "correct";
     gameAudio.play(correct ? "solved" : "wrong");
-    if (!correct) flash("✗", "wrong", exercise.derivativeLatex);
+    if (correct) tug();
+    else flash("✗", "wrong", exercise.derivativeLatex);
     handle(duel.answer(correct));
     if (!duel.over) showExercise();
     render();
@@ -426,10 +644,8 @@ function openArena(themes: readonly Theme[], settings: DuelSettings, onDone: () 
     saveOutcome("saltato");
     close("saltato");
   });
-  q(".duel-retry").addEventListener("click", start);
-  q(".duel-continue").addEventListener("click", () =>
-    close((result.dataset.outcome as DuelOutcome | undefined) ?? "perso"),
-  );
+  q(".duel-primary").addEventListener("click", () => primaryAction());
+  q(".duel-secondary").addEventListener("click", () => secondaryAction());
   dialog.addEventListener("cancel", (event) => {
     event.preventDefault();
     askSkip();
@@ -442,11 +658,16 @@ function openArena(themes: readonly Theme[], settings: DuelSettings, onDone: () 
     if (!action || duel.battle.status !== "playing" || duel.over) return;
     if (action === "tempo") handle(duel.advance(duel.battle.remaining));
     else {
+      if (action === "giusta") tug();
       handle(duel.answer(action === "giusta"));
       if (!duel.over) showExercise();
     }
     render();
   });
+
+  // Sui telefoni la tastiera di sistema accorcia la parte visibile: la carta resta sopra.
+  window.visualViewport?.addEventListener("resize", syncViewport);
+  syncViewport();
 
   const duelTrack = musicFile("duello");
   if (duelTrack) gameAudio.changeTrack(duelTrack);

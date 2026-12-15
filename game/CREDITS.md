@@ -21,6 +21,18 @@ licenza in `assets/ui/LICENSE-Kenney.txt`.
 | `banner_hanging_dark.png`      | `banner_hanging.png`      | scurito (×0,80) per contrasto |
 | `button_grey_light.png`        | `button_grey.png`         | schiarito (30 % verso bianco) |
 
+`corner_girih.svg` (gli angoli della tavoletta del duello): **«Islamic
+corners»** di ornamentsart, Openclipart 205664
+(https://openclipart.org/detail/205664/islamic-corners-ornamentsart), licenza
+**CC0 1.0**. Ritocco: tenuto un solo angolo dei quattro (gli altri si ottengono
+ruotandolo) e ricolorato in oro `#b8862e`.
+
+`wax_seal.webp` (il sigillo del Visir nell'esito del duello): `WaxStamp2.png` da
+**«Medieval wax stamp, letters»** di nia-mi su OpenGameArt
+(https://opengameart.org/content/medieval-wax-stamp-letters), licenza **CC0**.
+Ritocco: ritagliato al quadrato e ridotto a 192 px (WebP con trasparenza); la
+stella d'oro a otto punte sopra è disegnata in codice.
+
 ## Font — `assets/fonts/`
 
 **Atkinson Hyperlegible Next** (interfaccia), © The Atkinson Hyperlegible Next
@@ -531,7 +543,7 @@ Nights_ (1907), stessa licenza delle tavole del prologo: **pubblico dominio**.
 Originali a piena risoluzione da Wikimedia Commons. Ritaglio: fondo tolto con
 BiRefNet (`rembg`, `birefnet-general`, in locale) e, dove il fondo chiaro lo
 confondeva, contorno tracciato a mano; ridimensionate a 900 px di altezza al
-massimo, rese un po' più nitide e sature (maschera di contrasto, saturazione ×1,3, contrasto ×1,08), WebP qualità 86 con trasparenza. I `ritratto-*.webp` sono il volto della stessa figura, 240×240 px su fondo pergamena, per i quadretti dei dialoghi. Servono come figure da visual novel
+massimo, rese un po' più nitide e sature (maschera di contrasto, saturazione ×1,3, contrasto ×1,08), WebP qualità 86 con trasparenza. I `ritratto-*.webp` sono il volto della stessa figura, 240×240 px su fondo pergamena, per i quadretti dei dialoghi; `ritratto-ladro-duello.webp` è un ritaglio della stessa figura con il volto al centro, per il medaglione del duello. Servono come figure da visual novel
 nei dialoghi (documento di progetto, §8).
 
 | File             | Originale su Wikimedia Commons                                      | Chi                                                               |
