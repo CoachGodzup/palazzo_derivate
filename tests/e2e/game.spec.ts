@@ -351,19 +351,21 @@ test.describe("campagna", () => {
     await expect(page.locator("#room-title")).toHaveText("Il Cortile delle Fontane");
   });
 
-  test("il riepilogo mostra l'iscrizione corretta prima della tavola", async ({ page }) => {
+  test("il riepilogo mostra l'iscrizione del Visir prima della tavola", async ({ page }) => {
     await enterCourt(page);
     await solve(page, /Lo gnomone/, "2x");
     await solve(page, /passo dell'ombra/, "4");
     await solve(page, /sigillo solare/, "2x+2");
     await solve(page, /porta delle meridiane/, "6x-5");
 
-    // Il riepilogo arriva prima della tavola e mostra l'iscrizione cancellata e corretta.
+    // Il riepilogo arriva prima della tavola e mostra l'iscrizione: nella corte
+    // il Visir scrive il vero, quindi niente barrato né correzione.
     const completion = page.locator("#completion-dialog");
     await expect(completion).toBeVisible({ timeout: 8_000 });
     const completionPage = page.locator("#completion-page");
-    await expect(completionPage.locator("s")).toContainText("la derivata di 5 è 5");
-    await expect(completionPage.locator(".notebook-fix")).toContainText("(5)′ = 0");
+    await expect(completionPage.locator(".notebook-wrong")).toContainText("(5)′ = 0");
+    await expect(completionPage.locator("s")).toHaveCount(0);
+    await expect(completionPage.locator(".notebook-fix")).toBeHidden();
     await openPassage(page);
     await closePassage(page);
     await expect(page).toHaveURL(/stanza=fontane/);
@@ -407,17 +409,17 @@ test.describe("campagna", () => {
   }) => {
     await page.goto("/?stanza=fontane");
     await expect(page.locator("#room-title")).toHaveText("Il Cortile delle Fontane");
-    // Il ladro e il Custode parlano nel benvenuto; l'iscrizione è un oggetto nella scena.
+    // Il ladro parla nel benvenuto; l'iscrizione è un oggetto nella scena.
     await expect(page.locator("#welcome-lines")).toContainText("Il ladro");
-    await expect(page.locator("#welcome-lines")).toContainText("Quel sigillo è del Visir");
+    await expect(page.locator("#welcome-lines")).toContainText("Quasi quasi faccio un tuffo");
     await page.getByRole("button", { name: /Entra nel cortile/ }).click();
     const sheet = page.getByRole("button", { name: "Un'iscrizione con il sigillo del Visir" });
     await expect(sheet).not.toHaveClass(/is-found/);
     await sheet.click();
     const dialog = page.locator("#page-dialog");
-    await expect(dialog).toContainText("abbassare l'esponente");
+    await expect(dialog).toContainText("moltiplica il coefficiente");
     await expect(dialog).toContainText("il sigillo del Visir");
-    // Finché la sala è spenta l'iscrizione non è corretta.
+    // Qui il Visir scrive il vero: nessuna correzione.
     await expect(dialog.locator(".notebook-fix")).toBeHidden();
     await dialog.getByRole("button", { name: "Chiudi la pagina" }).click();
     await expect(sheet).toHaveClass(/is-found/);
@@ -476,7 +478,9 @@ test.describe("cornice", () => {
     const book = page.locator("dialog.book");
     await expect(book).toBeVisible();
     await page.getByRole("button", { name: /Ascolta il racconto/ }).click();
-    await expect(book.locator(".book-text")).toContainText("ladri astuti e tesori nascosti");
+    await expect(book.locator(".book-text")).toContainText(
+      "ladri astuti in cerca di tesori nascosti",
+    );
     await book.getByRole("button", { name: "Salta" }).click();
     await expect(book).toHaveCount(0);
     await expect(page.locator("#welcome-dialog")).toBeVisible();
@@ -500,11 +504,9 @@ test.describe("cornice", () => {
 
     const arrival = page.locator("dialog.arrival");
     await expect(arrival).toBeVisible({ timeout: 8_000 });
-    await expect(arrival.locator(".dialogue-who")).toHaveText("Racconta Sherazade");
-    await arrival.getByRole("button", { name: /Avanti/ }).click();
     await expect(arrival.locator(".dialogue-who")).toHaveText("Il ladro");
     await expect(arrival.locator(".dialogue-text")).toHaveText(
-      "Per tutti i geni della lampada! Dovevo proprio scegliere la casa del capitano delle guardie?",
+      "Tra tutte le case, dovevo proprio scegliere la casa del capitano delle guardie?",
     );
     for (let i = 0; i < 4; i += 1) await arrival.getByRole("button", { name: /Avanti/ }).click();
     await expect(arrival.locator(".dialogue-who")).toHaveText("Il Custode");

@@ -388,13 +388,18 @@ function renderPageObject(): void {
   button.classList.toggle("is-found", foundPages().has(room.slug));
 }
 
-/** Scrive una pagina, cancellata e corretta se la sua sala è completa. */
+/**
+ * Scrive una pagina, cancellata e corretta se la sua sala è completa. Una
+ * pagina senza correzione dice già il vero (revisione del 15 dicembre 2026):
+ * resta com'è anche a sala completata.
+ */
 function fillPage(
   sheet: HTMLElement,
   text: string,
   fix: string | undefined,
-  corrected: boolean,
+  complete: boolean,
 ): void {
+  const corrected = complete && Boolean(fix);
   sheet.classList.toggle("is-corrected", corrected);
   const wrong = sheet.querySelector<HTMLElement>(".notebook-wrong")!;
   wrong.replaceChildren(document.createElement(corrected ? "s" : "span"));
@@ -408,8 +413,9 @@ function showPage(): void {
   if (!room.page) return;
   const complete = isRoomComplete();
   fillPage(element("page-sheet"), room.page, room.pageFix, complete);
-  element("page-title").textContent = t(complete ? "page.titleFixed" : "page.title");
-  element("page-note").textContent = t(complete ? "page.noteFixed" : "page.note");
+  const state = !complete ? "" : room.pageFix ? "Fixed" : "True";
+  element("page-title").textContent = t(`page.title${state}`);
+  element("page-note").textContent = t(`page.note${state}`);
   markPageFound();
   renderPageObject();
   gameAudio.play("page");
@@ -1425,7 +1431,7 @@ function applyRoomCopy(): void {
     welcomeLines.append(figure);
   }
   welcomeLines.hidden = welcomeLines.childElementCount === 0;
-  // L'iscrizione del Visir, cancellata e corretta, chiude il riepilogo.
+  // L'iscrizione del Visir (cancellata e corretta, se era falsa) chiude il riepilogo.
   element("completion-page").hidden = !room.page;
 
   const nextButton = element<HTMLButtonElement>("next-room");

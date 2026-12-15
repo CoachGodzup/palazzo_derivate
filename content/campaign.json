@@ -10,10 +10,9 @@
       "hour": "Alba",
       "theme": "fiaba-solare",
       "scene": "court",
-      "intro": "Il giovane ladro osservò il misterioso congegno. Aveva affrontato serrature complicate, guardie sospettose e cani affamati. Ma mai una serratura che chiedesse di calcolare una derivata.",
-      "outro": "E così il giovane ladro lasciò la Corte delle Meridiane. Credeva di aver superato la parte più difficile. Non sapeva ancora quante porte e spiacevoli sorprese lo attendessero...",
-      "page": "Ciò che è fermo resta com'è, per mio volere: la derivata di 5 è 5.",
-      "pageFix": "Ciò che sta fermo non cambia: la derivata di una costante è 0, quindi (5)′ = 0.",
+      "intro": "Il giovane ladro osservò il misterioso congegno. Nella sua carriera aveva affrontato serrature complicate, guardie sospettose e cani affamati. Ma mai una serratura che chiedesse di calcolare una derivata.",
+      "outro": "E così il giovane ladro lasciò la Corte delle Meridiane. Credeva di aver superato la parte più difficile. Non sapeva ancora quali avventure lo attendessero...",
+      "page": "Ciò che sta fermo non cambia: la derivata di una costante è 0, quindi (5)′ = 0.",
       "pageAt": "complete",
       "lines": [
         {
@@ -24,7 +23,7 @@
         {
           "who": "custode",
           "when": "progress:1",
-          "text": "Hai capito come varia il movimento."
+          "text": "Hai capito ciò che regola il movimento."
         },
         {
           "who": "ladro",
@@ -39,7 +38,7 @@
         {
           "who": "voce",
           "when": "solved:c0-r1",
-          "text": "Non hai restituito al mondo il tempo. Hai soltanto compreso come stava cambiando."
+          "text": "Non hai ancora liberato il Tempo."
         },
         {
           "who": "racconto",
@@ -59,7 +58,7 @@
         {
           "who": "visir",
           "when": "progress:2",
-          "text": "Sciocco! Presto il Tempo sarà mio. Tutto obbedirà alla mia volontà!"
+          "text": "Sciocco! Il Tempo mi appartiene. Tutto obbedisce alla mia volontà!"
         },
         {
           "who": "ladro",
@@ -219,30 +218,24 @@
       "hour": "Mattina",
       "theme": "fiaba-solare",
       "scene": "fountains",
-      "intro": "Oltre la porta, il giovane ladro trovò il Cortile delle Fontane. L'acqua era bloccata in forme innaturali: getti sospesi, rivoli immobili, ruote idrauliche ferme.",
+      "intro": "Oltre la porta, il giovane ladro trovò il Cortile delle Fontane. L'acqua era bloccata in forme innaturali: getti sospesi, corsi d'acqua fermi, ruote idrauliche immobili.",
       "outro": "Il cortile tornò a colori e la fontana riprese a scorrere. Il ladro seguì un profumo di pane e di spezie fino alle cucine del palazzo.",
-      "page": "Il Visir decreta: per derivare 3x⁴ basta abbassare l'esponente, 3x³.",
-      "pageFix": "L'esponente scende e moltiplica il coefficiente: (3x⁴)′ = 12x³.",
+      "page": "L'esponente scende e moltiplica il coefficiente: (3x⁴)′ = 12x³.",
       "lines": [
         {
           "who": "ladro",
           "when": "welcome",
-          "text": "Se qualcuno mi avesse detto che un giorno avrei camminato sull'acqua, avrei chiesto un compenso!"
-        },
-        {
-          "who": "custode",
-          "when": "welcome",
-          "text": "Quel sigillo è del Visir. Non fidarti delle sue iscrizioni."
+          "text": "Quasi quasi faccio un tuffo..."
         },
         {
           "who": "ladro",
           "when": "progress:2",
-          "text": "Un problema? Nessun problema. Basta trovare qualcun altro che lo risolva!"
+          "text": "Un problema? Basta trovare qualcuno che lo risolva!"
         },
         {
           "who": "voce",
           "when": "complete",
-          "text": "L'acqua non è mai la stessa, eppure la fontana resta."
+          "text": "L'acqua non è mai la stessa, solo la fontana resta."
         }
       ],
       "copy": {
@@ -366,25 +359,24 @@
       "hour": "Tarda mattina",
       "theme": "fiaba-solare",
       "scene": "kitchen",
-      "intro": "Il profumo veniva dalle cucine del palazzo. I fuochi erano accesi, ma le fiamme non si muovevano, e il pane restava a metà nel forno.",
-      "outro": "Il forno riprese a cuocere, ma il ladro non fece in tempo ad assaggiare nulla: una porta di servizio si aprì sul Bazar degli Alchimisti, e lui ci entrò convinto che l'uscita fosse lì dietro.",
-      "page": "Per gli esponenti negativi decido io: si sale, (x⁻²)′ = −2x⁻¹.",
-      "pageFix": "Anche sotto lo zero l'esponente cala di uno: (x⁻²)′ = −2x⁻³.",
+      "intro": "Il profumo veniva dalle cucine del palazzo. I fuochi erano accesi, ma le fiamme non si muovevano, e il pane restava crudo nel forno.",
+      "outro": "Il forno riprese a cuocere, ma il ladro non fece in tempo ad assaggiare nulla: una porta di servizio si aprì sul Bazar degli Alchimisti, e il ladro ci entrò convinto che l'uscita fosse lì dietro.",
+      "page": "Anche sotto lo zero l'esponente cala di uno: (x⁻²)′ = −2x⁻³.",
       "lines": [
         {
           "who": "ladro",
           "when": "welcome",
-          "text": "Una cucina! Allora in questo palazzo qualcuno mi ascolta."
+          "text": "Una cucina! Allora in questo palazzo qualcuno mi ascolta!"
         },
         {
           "who": "custode",
           "when": "welcome",
-          "text": "Non toccare niente. Qui ogni dose è misurata."
+          "text": "Non toccare niente. Qui ogni dose è contata."
         },
         {
           "who": "ladro",
           "when": "welcome",
-          "text": "Misurare è il mio forte. Soprattutto le borse degli altri."
+          "text": "Contare è il mio forte. Soprattutto i denari nelle borse altrui!"
         },
         {
           "who": "ladro",
@@ -394,12 +386,12 @@
         {
           "who": "voce",
           "when": "complete",
-          "text": "Ciò che si divide fra molti cambia per ciascuno."
+          "text": "Qui tutto si divide fra molti."
         },
         {
           "who": "ladro",
           "when": "complete",
-          "text": "E nemmeno un boccone. Questo palazzo è crudele."
+          "text": "Nemmeno un assaggio. Questo palazzo è crudele."
         }
       ],
       "copy": {
@@ -523,10 +515,9 @@
       "hour": "Mezzogiorno",
       "theme": "officina",
       "scene": "bazaar",
-      "intro": "Nel Bazar degli Alchimisti il ladro sperava di trovare un tesoro, o almeno un vantaggio. Trovò ampolle, bilance e fornaci, tutte immobili.",
-      "outro": "Le ampolle ripresero a ribollire, e nessuna conteneva oro. Dal fondo del bazar arrivò lo scatto di una ruota dentata.",
-      "page": "Le essenze obbediscono al Visir: se ne mescoli due, il loro cambiamento è il prodotto dei cambiamenti, (fg)′ = f′g′.",
-      "pageFix": "Un fattore alla volta, poi somma: (fg)′ = f′g + fg′.",
+      "intro": "Nel Bazar degli Alchimisti il ladro sperava di trovare un tesoro. E invece vide ampolle, bilance e fornaci, tutte immobili.",
+      "outro": "Le ampolle ripresero a ribollire, e nessuna conteneva oro. Dal fondo del bazar apparve una ruota dentata.",
+      "page": "Le essenze obbediscono al Visir: se ne mescoli due, il loro cambiamento avviene un fattore alla volta, poi somma: (fg)′ = f′g + fg′.",
       "lines": [
         {
           "who": "ladro",
@@ -551,7 +542,7 @@
         {
           "who": "ladro",
           "when": "welcome",
-          "text": "Utile saperlo."
+          "text": "Buono a saperlo!"
         },
         {
           "who": "ladro",
@@ -561,7 +552,7 @@
         {
           "who": "voce",
           "when": "complete",
-          "text": "Ciò che si mescola cambia insieme."
+          "text": "Ciò che si mescola non si modifica insieme."
         }
       ],
       "copy": {
@@ -685,10 +676,9 @@
       "hour": "Primo pomeriggio",
       "theme": "officina",
       "scene": "tower",
-      "intro": "Nella Sala degli Ingranaggi ruote dentate, leve, contrappesi e automi erano fermi. Ogni movimento ne provocava un altro: bisognava capire da dove cominciare.",
+      "intro": "Nella Sala degli Ingranaggi ruote dentate, leve, contrappesi erano fermi. Ogni movimento ne provocava un altro: bisognava capire da dove cominciare.",
       "outro": "Le ruote tornarono a trascinarsi a vicenda, e una scala portò il ladro nella Galleria degli Specchi.",
-      "page": "Le mie ruote girano in un verso solo: (cos x)′ = sin x.",
-      "pageFix": "Il coseno cala quando il seno è positivo: (cos x)′ = −sin x.",
+      "page": "Il coseno muta quando viene derivato: (cos x)′ = −sin x.",
       "lines": [
         {
           "who": "ladro",
@@ -833,9 +823,8 @@
       "theme": "tramonto",
       "scene": "mirrors",
       "intro": "Nella Galleria degli Specchi il Visir aveva alterato i riflessi: immagini deformate, simmetrie spezzate, passaggi che non portavano dove sembravano.",
-      "outro": "Gli specchi si allinearono, e oltre l'ultimo il ladro sentì salire dal fondo di una scala un filo di vapore caldo.",
-      "page": "Allo specchio eˣ è una potenza come le altre, l'ho deciso io: (eˣ)′ = x·eˣ⁻¹.",
-      "pageFix": "eˣ non è una potenza di x: (eˣ)′ = eˣ, è la sua stessa derivata.",
+      "outro": "Gli specchi si allinearono, e il ladro vide salire dei vapori caldi dal fondo della scala.",
+      "page": "Allo specchio eˣ è la sua stessa derivata: (eˣ)′ = eˣ.",
       "lines": [
         {
           "who": "ladro",

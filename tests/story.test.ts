@@ -119,11 +119,9 @@ const KEY = [
  * di proposito.
  */
 const RACCORDI = new Set([
-  "Quel sigillo è del Visir. Non fidarti delle sue iscrizioni.",
   // Il duello del bazar (11 dicembre 2026, `duello-del-bazar.md`): la
   // preparazione nel Bazar e l'eco negli Specchi, secondo l'esito.
   "Attento: il Visir passa spesso di qui. Porta sempre alla cintura il sigillo del suo tesoro.",
-  "Utile saperlo.",
   "E qualcuno mi trovi il mio sigillo! Dove l'ho messo?",
   "Hai provato a guardare negli specchi?",
   "La tua borsa sta benissimo nelle mie stanze.",
@@ -132,8 +130,6 @@ const RACCORDI = new Set([
   "Io conoscevo il costruttore di questo palazzo. Ho provato a fermare il Visir.",
   "E me lo dici adesso?",
   "Qui il costruttore guardava il cielo. Dal moto degli astri copiò il ritmo del Meccanismo del Tempo.",
-  "L'acqua non è mai la stessa, eppure la fontana resta.",
-  "Ciò che si mescola cambia insieme.",
   "Nessuna ruota gira da sola.",
   "Ciò che appare non è ciò che è. Guarda dentro.",
   "Anche ciò che non vedi sta cambiando.",
@@ -142,12 +138,7 @@ const RACCORDI = new Set([
   // ricorda le ruote della torre (campaign.md, sezione 0).
   "Come le ruote della torre: ogni condotto spinge quello che lo contiene.",
   // La Cucina delle Spezie, capitolo aggiunto il 2026-12-10 (campaign.md, sezione 0).
-  "Una cucina! Allora in questo palazzo qualcuno mi ascolta.",
-  "Non toccare niente. Qui ogni dose è misurata.",
-  "Misurare è il mio forte. Soprattutto le borse degli altri.",
   "Più ospiti ci sono, meno ce n'è per ciascuno. Ecco perché lavoro da solo.",
-  "Ciò che si divide fra molti cambia per ciascuno.",
-  "E nemmeno un boccone. Questo palazzo è crudele.",
   // La Madrasa delle Geometrie, stanza segreta aggiunta il 2026-12-11.
   "Una scuola? Speravo in un'altra cucina.",
   "Qui il costruttore insegnava. Chi entrava non ne usciva uguale.",
@@ -182,15 +173,77 @@ const RACCORDI = new Set([
  * variante tiene il posto della battuta chiave che sostituisce.
  */
 const VARIANTI = new Map<string, string | null>([
-  [
-    "Per tutti i geni della lampada! Dovevo proprio scegliere la casa del capitano delle guardie?",
-    "Per tutti i geni della lampada! Dovevo proprio scegliere quella casa?",
-  ],
   ["Ah. Padroni di casa poco socievoli.", "Ah. Ospiti poco socievoli."],
   ["Capisco. E chi è il responsabile?", "Capisco. E dov'è il responsabile?"],
-  ["Poche ciance. Vuoi uscire di qui?", null],
   ["Naturalmente!", null],
   ["Bene, hai quattro meccanismi. Devi riattivarli.", "Quattro meccanismi. Devi riattivarli."],
+  // Revisione dei dialoghi dei capitoli 0–5 del 15 dicembre 2026
+  // (`Dialoghi_corretti_cap1_5.docx`): la battuta corretta e quella che sostituisce.
+  [
+    "Tra tutte le case, dovevo proprio scegliere la casa del capitano delle guardie?",
+    "Per tutti i geni della lampada! Dovevo proprio scegliere quella casa?",
+  ],
+  [
+    "Per tutti i geni della lampada! Un palazzo deserto. Mi nasconderò qui.",
+    "Magnifico! Un palazzo deserto. Mi nascondo qui.",
+  ],
+  ["Poche storie. Vuoi uscire di qui?", null],
+  ["Hai capito ciò che regola il movimento.", "Hai capito come varia il movimento."],
+  [
+    "Non hai ancora liberato il Tempo.",
+    "Non hai restituito al mondo il tempo. Hai soltanto compreso come stava cambiando.",
+  ],
+  [
+    "Sciocco! Il Tempo mi appartiene. Tutto obbedisce alla mia volontà!",
+    "Sciocco! Presto il Tempo sarà mio. Tutto obbedirà alla mia volontà!",
+  ],
+  [
+    "Quasi quasi faccio un tuffo...",
+    "Se qualcuno mi avesse detto che un giorno avrei camminato sull'acqua, avrei chiesto un compenso!",
+  ],
+  [
+    "Un problema? Basta trovare qualcuno che lo risolva!",
+    "Un problema? Nessun problema. Basta trovare qualcun altro che lo risolva!",
+  ],
+  [
+    "L'acqua non è mai la stessa, solo la fontana resta.",
+    "L'acqua non è mai la stessa, eppure la fontana resta.",
+  ],
+  [
+    "Una cucina! Allora in questo palazzo qualcuno mi ascolta!",
+    "Una cucina! Allora in questo palazzo qualcuno mi ascolta.",
+  ],
+  ["Non toccare niente. Qui ogni dose è contata.", "Non toccare niente. Qui ogni dose è misurata."],
+  [
+    "Contare è il mio forte. Soprattutto i denari nelle borse altrui!",
+    "Misurare è il mio forte. Soprattutto le borse degli altri.",
+  ],
+  ["Qui tutto si divide fra molti.", "Ciò che si divide fra molti cambia per ciascuno."],
+  [
+    "Nemmeno un assaggio. Questo palazzo è crudele.",
+    "E nemmeno un boccone. Questo palazzo è crudele.",
+  ],
+  ["Buono a saperlo!", "Utile saperlo."],
+  ["Ciò che si mescola non si modifica insieme.", "Ciò che si mescola cambia insieme."],
+]);
+
+/**
+ * Le frasi di Sherazade riscritte dall'autore nella stessa revisione: la
+ * citazione della fonte e il testo che ora la sostituisce nel gioco.
+ */
+const RACCONTO_RIVISTO = new Map<string, string>([
+  [
+    "Molte sono le storie di ladri astuti e tesori nascosti. Poche, però, raccontano di un ladro che cercò una borsa d'oro e finì per perdere persino la strada di casa...",
+    "Ci sono tante storie che hanno come protagonisti ladri astuti in cerca di tesori nascosti. Questa però vi stupirà.",
+  ],
+  [
+    "Il giovane ladro osservò il misterioso congegno. Aveva affrontato serrature complicate, guardie sospettose e cani affamati. Ma mai una serratura che chiedesse di calcolare una derivata.",
+    "Il giovane ladro osservò il misterioso congegno. Nella sua carriera aveva affrontato serrature complicate, guardie sospettose e cani affamati. Ma mai una serratura che chiedesse di calcolare una derivata.",
+  ],
+  [
+    "E così il giovane ladro lasciò la Corte delle Meridiane. Credeva di aver superato la parte più difficile. Non sapeva ancora quante porte e spiacevoli sorprese lo attendessero...",
+    "E così il giovane ladro lasciò la Corte delle Meridiane. Credeva di aver superato la parte più difficile. Non sapeva ancora quali avventure lo attendessero...",
+  ],
 ]);
 
 describe("gate di coerenza con il documento di progetto", () => {
@@ -235,7 +288,7 @@ describe("gate di coerenza con il documento di progetto", () => {
   });
 
   it.each(quotes.map((text) => [text]))("racconta alla lettera: «%s»", (text) => {
-    expect(told).toContain(text);
+    expect(told).toContain(RACCONTO_RIVISTO.get(text) ?? text);
   });
 
   it("chiama i luoghi come la fonte (§10)", () => {

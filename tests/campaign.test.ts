@@ -158,7 +158,10 @@ describe("contenuti della campagna", () => {
     expect(secretRooms.map((room) => room.slug)).toEqual(["tesoro", "madrasa"]);
   });
 
-  it("dà un'iscrizione falsa del Visir, con la sua correzione, a ogni capitolo tranne la Camera", () => {
+  it("dà un'iscrizione del Visir a ogni capitolo tranne la Camera: vera fino agli specchi, poi falsa e corretta", () => {
+    // Revisione dei dialoghi del 15 dicembre 2026: nei capitoli 0–5 il Visir
+    // scrive la regola giusta; dall'Hammam in poi l'iscrizione inganna.
+    const truthful = new Set(["corte", "fontane", "cucina", "bazar", "torre", "specchi"]);
     for (const chapter of chapters) {
       if (chapter.slug === "camera") {
         // La pagina della Camera è bianca: la scrive chi gioca.
@@ -166,6 +169,10 @@ describe("contenuti della campagna", () => {
         continue;
       }
       expect(chapter.page, chapter.slug).toBeTruthy();
+      if (truthful.has(chapter.slug)) {
+        expect(chapter.pageFix, chapter.slug).toBeUndefined();
+        continue;
+      }
       expect(chapter.pageFix, chapter.slug).toBeTruthy();
       expect(chapter.pageFix).not.toBe(chapter.page);
     }

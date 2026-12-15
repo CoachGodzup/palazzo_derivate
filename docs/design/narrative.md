@@ -95,6 +95,8 @@ Nella scena ogni pagina è un oggetto da cliccare, una delle «pergamene» della
 
 **Lo smascheramento.** Finché la sala è spenta la pagina si legge com'è, con l'invito a tenerla («quando la sala si riaccende saprai se aveva ragione»). A sala completata la regola sbagliata compare barrata in rosso, con sotto la correzione a penna (campo `pageFix`), sia nel riepilogo sia riaprendo il foglio. È il momento che mancava: il giocatore vede che aveva ragione a non fidarsi.
 
+**Revisione del 15 dicembre 2026.** Con la correzione dei dialoghi dei capitoli 0–5 (`Dialoghi_corretti_cap1_5.docx`, v0.8.2) le iscrizioni della Corte, delle Fontane, della Cucina, del Bazar, degli Ingranaggi e degli Specchi riportano la regola giusta, senza `pageFix`: a sala completata restano come sono, con il titolo «L'iscrizione, verificata». Solo l'Hammam e l'Osservatorio tengono la regola falsa da smascherare. Il Custode non mette più in guardia dalle iscrizioni nel Cortile delle Fontane. La tabella qui sopra resta come memoria del progetto iniziale.
+
 **Il filo fra le sale.** Le pagine trovate restano nel taccuino («Le pagine dell'apprendista», con il conto: 3 pagine su 7), cancellate e corrette se la sala è completa. Nella Camera il giocatore riconosce la grafia: il quaderno che ha raccolto pagina per pagina è quello del Visir.
 
 ## 5. Prologo

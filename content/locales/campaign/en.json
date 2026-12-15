@@ -4,16 +4,15 @@
     "c0": {
       "name": "The Court of Sundials",
       "hour": "Dawn",
-      "intro": "The young thief studied the mysterious device. He had faced tricky locks, suspicious guards and hungry dogs. But never a lock that asked him to work out a derivative.",
-      "outro": "And so the young thief left the Court of Sundials. He believed the hardest part was behind him. He did not yet know how many doors, and how many nasty surprises, were waiting for him...",
-      "page": "What stands still stays as it is, by my will: the derivative of 5 is 5.",
-      "pageFix": "What stands still does not change: the derivative of a constant is 0, so (5)′ = 0.",
+      "intro": "The young thief studied the mysterious device. In his career he had faced tricky locks, suspicious guards and hungry dogs. But never a lock that asked him to work out a derivative.",
+      "outro": "And so the young thief left the Court of Sundials. He believed the hardest part was behind him. He did not yet know what adventures were waiting for him...",
+      "page": "What stands still does not change: the derivative of a constant is 0, so (5)′ = 0.",
       "lines": [
         {
           "text": "It worked! And without a lockpick!"
         },
         {
-          "text": "You have understood how the movement changes."
+          "text": "You have understood what governs the movement."
         },
         {
           "text": "Yes. But has a door opened?"
@@ -22,7 +21,7 @@
           "text": "Not yet. Three are left."
         },
         {
-          "text": "You have not given the world back its time. You have only understood how it was changing."
+          "text": "You have not set Time free yet."
         },
         {
           "text": "On the polished slab of the sundial a stern face appeared."
@@ -34,7 +33,7 @@
           "text": "Nobody! I was just leaving."
         },
         {
-          "text": "Fool! Soon Time will be mine. Everything will obey my will!"
+          "text": "Fool! Time belongs to me. Everything obeys my will!"
         },
         {
           "text": "I'd settle for the front door obeying me..."
@@ -127,22 +126,18 @@
     "c1": {
       "name": "The Courtyard of Fountains",
       "hour": "Morning",
-      "intro": "Beyond the door, the young thief found the Courtyard of Fountains. The water was frozen in unnatural shapes: jets hanging in the air, motionless streams, still water wheels.",
+      "intro": "Beyond the door, the young thief found the Courtyard of Fountains. The water was locked in unnatural shapes: hanging jets, streams standing still, motionless water wheels.",
       "outro": "The courtyard regained its colours and the fountain flowed again. The thief followed a smell of bread and spices to the palace kitchens.",
-      "page": "The Vizier decrees: to differentiate 3x⁴ just lower the exponent, 3x³.",
-      "pageFix": "The exponent comes down and multiplies the coefficient: (3x⁴)′ = 12x³.",
+      "page": "The exponent comes down and multiplies the coefficient: (3x⁴)′ = 12x³.",
       "lines": [
         {
-          "text": "If someone had told me I'd walk on water one day, I'd have asked for a fee!"
+          "text": "I'm half tempted to take a dip..."
         },
         {
-          "text": "That seal belongs to the Vizier. Do not trust his inscriptions."
+          "text": "A problem? Just find someone to solve it!"
         },
         {
-          "text": "A problem? No problem. Just find someone else to solve it!"
-        },
-        {
-          "text": "The water is never the same, and yet the fountain remains."
+          "text": "The water is never the same; only the fountain stays."
         }
       ],
       "copy": {
@@ -214,28 +209,27 @@
     "c2": {
       "name": "The Spice Kitchen",
       "hour": "Late morning",
-      "intro": "The smell came from the palace kitchens. The fires were lit, but the flames did not move, and the bread sat half-baked in the oven.",
-      "outro": "The oven began to bake again, but the thief had no time to taste anything: a service door opened onto the Alchemists' Bazaar, and he went in, sure the way out lay just beyond.",
-      "page": "With negative exponents I decide: they go up, (x⁻²)′ = −2x⁻¹.",
-      "pageFix": "Below zero too the exponent drops by one: (x⁻²)′ = −2x⁻³.",
+      "intro": "The smell came from the palace kitchens. The fires were lit, but the flames did not move, and the bread sat raw in the oven.",
+      "outro": "The oven started baking again, but the thief had no time to taste anything: a service door opened onto the Alchemists' Bazaar, and the thief went in, sure that the way out lay just beyond.",
+      "page": "Below zero too the exponent drops by one: (x⁻²)′ = −2x⁻³.",
       "lines": [
         {
-          "text": "A kitchen! So someone in this palace does listen to me."
+          "text": "A kitchen! So somebody in this palace does listen to me!"
         },
         {
-          "text": "Don't touch anything. Every measure here is weighed."
+          "text": "Don't touch anything. Every measure here is counted."
         },
         {
-          "text": "Measuring is my strong point. Especially other people's purses."
+          "text": "Counting is my strong point. Especially the coins in other people's purses!"
         },
         {
           "text": "The more guests there are, the less there is for each. That's why I work alone."
         },
         {
-          "text": "What is shared among many changes for each one."
+          "text": "Here everything is shared among many."
         },
         {
-          "text": "And not even a bite. This palace is cruel."
+          "text": "Not even a taste. This palace is cruel."
         }
       ],
       "copy": {
@@ -307,10 +301,9 @@
     "c3": {
       "name": "The Alchemists' Bazaar",
       "hour": "Noon",
-      "intro": "In the Alchemists' Bazaar the thief hoped to find a treasure, or at least an advantage. He found flasks, scales and furnaces, all motionless.",
-      "outro": "The flasks began to bubble again, and none of them held gold. From the back of the bazaar came the click of a cogwheel.",
-      "page": "The essences obey the Vizier: mix two of them and their change is the product of their changes, (fg)′ = f′g′.",
-      "pageFix": "One factor at a time, then add: (fg)′ = f′g + fg′.",
+      "intro": "In the Alchemists' Bazaar the thief hoped to find a treasure. Instead he saw flasks, scales and furnaces, all standing still.",
+      "outro": "The flasks began to bubble again, and none of them held gold. From the far end of the bazaar a cogwheel appeared.",
+      "page": "Essences obey the Vizier: mix two of them and their change happens one factor at a time, then add: (fg)′ = f′g + fg′.",
       "lines": [
         {
           "text": "A laboratory! Maybe they turn lead into gold here."
@@ -325,13 +318,13 @@
           "text": "Careful: the Vizier often comes this way. He always wears the seal of his treasure at his belt."
         },
         {
-          "text": "Good to know."
+          "text": "Good to know!"
         },
         {
           "text": "I deal in simple things: purses, jewels and locked doors."
         },
         {
-          "text": "What is mixed changes together."
+          "text": "What is mixed does not change all together."
         }
       ],
       "copy": {
@@ -403,10 +396,9 @@
     "c4": {
       "name": "The Hall of Gears",
       "hour": "Early afternoon",
-      "intro": "In the Hall of Gears, cogwheels, levers, counterweights and automatons stood still. Every movement set off another: he had to work out where to begin.",
+      "intro": "In the Hall of Gears, cogwheels, levers and counterweights stood still. Every movement set off another: the trick was knowing where to start.",
       "outro": "The wheels began to drive one another again, and a staircase led the thief to the Gallery of Mirrors.",
-      "page": "My wheels turn one way only: (cos x)′ = sin x.",
-      "pageFix": "The cosine falls while the sine is positive: (cos x)′ = −sin x.",
+      "page": "The cosine changes when it is differentiated: (cos x)′ = −sin x.",
       "lines": [
         {
           "text": "Couldn't they just build a plain corridor?"
@@ -491,9 +483,8 @@
       "name": "The Gallery of Mirrors",
       "hour": "Sunset",
       "intro": "In the Gallery of Mirrors the Vizier had tampered with the reflections: warped images, broken symmetries, passages that did not lead where they seemed to.",
-      "outro": "The mirrors lined up, and beyond the last one the thief felt a thread of warm steam rising from the foot of a staircase.",
-      "page": "In the mirror eˣ is a power like any other, I have decided so: (eˣ)′ = x·eˣ⁻¹.",
-      "pageFix": "eˣ is not a power of x: (eˣ)′ = eˣ, it is its own derivative.",
+      "outro": "The mirrors lined up, and the thief saw hot vapours rising from the bottom of the stairs.",
+      "page": "In the mirror eˣ is its own derivative: (eˣ)′ = eˣ.",
       "lines": [
         {
           "text": "At last, a mirror that does me justice!"

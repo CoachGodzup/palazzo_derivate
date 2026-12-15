@@ -144,6 +144,8 @@
     "titleFixed": "L'iscrizione, corretta",
     "note": "Porta il sigillo del Visir. Copiala nel taccuino: quando la sala si riaccende saprai se diceva il vero.",
     "noteFixed": "Il Visir aveva alterato la formula. Nel taccuino ora c'è quella giusta.",
+    "titleTrue": "L'iscrizione, verificata",
+    "noteTrue": "Questa volta il Visir aveva scritto il vero. Nel taccuino resta così com'è.",
     "seal": "il sigillo del Visir"
   },
   "map": {
@@ -240,19 +242,19 @@
       "plates": [
         {
           "alt": "Sherazade, avvolta in uno scialle rosso, fra gli aranci e un pavone bianco.",
-          "text": "Molte sono le storie di ladri astuti e tesori nascosti. Poche, però, raccontano di un ladro che cercò una borsa d'oro e finì per perdere persino la strada di casa..."
+          "text": "Ci sono tante storie che hanno come protagonisti ladri astuti in cerca di tesori nascosti. Questa però vi stupirà."
         },
         {
           "alt": "Un orologio ad acqua a forma di elefante, con una torre, figure meccaniche, un serpente e un uccello sulla cupola.",
-          "text": "Secoli prima, un grande matematico e astronomo aveva costruito un palazzo che era una macchina meravigliosa. Al centro batteva il Meccanismo del Tempo: non creava il tempo, ne mostrava il ritmo."
+          "text": "Tanti secoli fa, il grande matematico e astronomo Temp Deri aveva costruito un palazzo che aveva al suo interno una macchina meravigliosa: il Meccanismo che regolava il ritmo del Tempo."
         },
         {
           "alt": "Un uomo potente avvolto in un mantello scuro, sotto un cielo immobile.",
-          "text": "Ma il Visir voleva il potere e il controllo del Tempo. Alterò il Meccanismo, e il palazzo si fermò in un istante impossibile: una goccia sopra la vasca, un ingranaggio fra due denti, le stelle ferme nel cielo."
+          "text": "Ma il Grande Visir Primit ne alterò il Meccanismo, e il Tempo nel palazzo si fermò. Nulla era riuscito a risvegliarlo."
         },
         {
           "alt": "Una loggia moresca sotto la luna: il giovane ladro irrompe di corsa con il vassoio sotto il braccio.",
-          "text": "Una notte, mio Sultano, un giovane ladro correva sui tetti della città con le guardie alle calcagna. E quel palazzo gli sembrò il nascondiglio perfetto."
+          "text": "Ma una notte un giovane ladro stava correndo sui tetti della città con le guardie alle calcagna. E quel palazzo gli sembrò il nascondiglio perfetto."
         }
       ]
     },
@@ -261,14 +263,13 @@
       "finalLabel": "Riattiva i meccanismi",
       "lines": [
         {
-          "who": "racconto",
-          "text": "Il ladro aveva appena commesso un furto, e le guardie lo inseguivano sui tetti della città."
+          "who": "ladro",
+          "text": "Tra tutte le case, dovevo proprio scegliere la casa del capitano delle guardie?"
         },
         {
           "who": "ladro",
-          "text": "Per tutti i geni della lampada! Dovevo proprio scegliere la casa del capitano delle guardie?"
+          "text": "Per tutti i geni della lampada! Un palazzo deserto. Mi nasconderò qui."
         },
-        { "who": "ladro", "text": "Magnifico! Un palazzo deserto. Mi nascondo qui." },
         {
           "who": "racconto",
           "text": "Entrò. La porta sbatté con violenza alle sue spalle, e non si riaprì più."
@@ -280,7 +281,7 @@
         { "who": "ladro", "text": "Capisco. E chi è il responsabile?" },
         { "who": "custode", "text": "Il Visir." },
         { "who": "ladro", "text": "Naturalmente. Mai una volta che sia colpa del portiere!" },
-        { "who": "custode", "text": "Poche ciance. Vuoi uscire di qui?" },
+        { "who": "custode", "text": "Poche storie. Vuoi uscire di qui?" },
         { "who": "ladro", "text": "Naturalmente!" },
         { "who": "custode", "text": "Bene, hai quattro meccanismi. Devi riattivarli." },
         { "who": "voce", "text": "Non tutte le porte si aprono con una chiave." }
@@ -389,7 +390,7 @@
         { "who": "visir", "text": "Uno scambio? Con un ladruncolo?" },
         {
           "who": "ladro",
-          "text": "{Secondi} secondi di derivate. Se vinci tu, la borsa è tua. Se vinco io, me ne vado in pace."
+          "text": "Ti propongo una sfida di derivate. Se vinci tu, la borsa è tua. Se vinco io, me ne vado in pace."
         },
         { "who": "visir", "text": "Accetto. Nessuno nel palazzo calcola più in fretta di me." },
         { "who": "ladro", "text": "Lo dicono tutti, prima di perdere." }
@@ -409,7 +410,7 @@
         { "who": "visir", "text": "Torna quando saprai derivare. Sempre che tu esca vivo da qui." },
         {
           "who": "racconto",
-          "text": "Il Visir si allontanò soppesando la borsa, e rideva. Il ladro, a mani vuote, seguì lo scatto della ruota dentata."
+          "text": "Il Visir si allontanò soppesando la borsa, e rideva. Il ladro, a mani vuote, seguì la ruota dentata."
         }
       ],
       "skipped": [
@@ -417,7 +418,7 @@
         { "who": "visir", "text": "Saggia decisione. Per una volta." },
         {
           "who": "racconto",
-          "text": "Il Visir se ne andò con la borsa sotto il braccio. Il ladro, a mani vuote, seguì lo scatto della ruota dentata."
+          "text": "Il Visir se ne andò con la borsa sotto il braccio. Il ladro, a mani vuote, seguì la ruota dentata."
         }
       ]
     }
