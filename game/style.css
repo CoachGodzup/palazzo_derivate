@@ -811,8 +811,21 @@ body:has(dialog[open]) .room-stage.is-admiring .room-next {
 }
 
 .formula-row {
-  justify-content: center;
   min-height: 52px;
+  /* Una funzione lunga scorre di lato invece di uscire dal riquadro. */
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+}
+
+/* Centrata finché ci sta; i margini automatici, a differenza di
+   justify-content: center, non tagliano l'inizio quando sborda. */
+.formula-row > .formula-prefix {
+  margin-left: auto;
+}
+
+.formula-row > math-field {
+  margin-right: auto;
 }
 
 .formula-prefix,
@@ -854,7 +867,7 @@ math-field::part(virtual-keyboard-toggle) {
 }
 
 #function-field {
-  max-width: 100%;
+  flex-shrink: 0;
 }
 
 /* Il focus del campo risposta è mostrato dal contenitore `.answer-row`. */
@@ -862,6 +875,10 @@ math-field::part(virtual-keyboard-toggle) {
 #answer-field:focus,
 #answer-field:focus-visible,
 #answer-field:focus-within {
+  flex: 1 1 0;
+  /* Senza questo il campo si allarga col contenuto e sborda: così resta nel
+     riquadro e MathLive lo fa scorrere seguendo il cursore. */
+  min-width: 0;
   width: 100%;
   min-height: 48px;
   outline: none;
