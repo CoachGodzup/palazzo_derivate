@@ -5,7 +5,7 @@ import "./style.css";
 import "mathlive";
 import type { MathfieldElement } from "mathlive";
 import campaign from "../content/campaign.json";
-import { ambientFor, gameAudio, musicFor } from "./audio";
+import { ambientTracks, gameAudio, musicFor } from "./audio";
 import { PORTRAITS, portrait, showDialogue, speakerName, type Speaker } from "./dialogue";
 import {
   LANGS,
@@ -66,7 +66,6 @@ interface Mechanism {
 interface RoomCopy {
   eyebrow: string;
   welcomeTitle: string;
-  welcomeCopy: string;
   enter: string;
   completeState: string;
   completionEyebrow: string;
@@ -110,6 +109,8 @@ interface Room {
   theme: string;
   /** Chiave di `SCENES` (`court`, `tower`, …) oppure `plain` per la schermata semplice. */
   scene: string;
+  /** Fondo d'ambiente condiviso (`chiusa` per le sale al chiuso), vedi `ambientFor`. */
+  ambient?: string;
   /** Stanza segreta: fuori dalla sequenza dei capitoli e dalla mappa. */
   secret?: boolean;
   intro: string;
@@ -1221,15 +1222,15 @@ function bind(): void {
 /**
  * Suoni: il pulsante ♪ dell'HUD spegne e riaccende tutto; nel taccuino musica,
  * ambiente ed effetti si scelgono separatamente. L'audio si sblocca al primo
- * gesto. L'ambiente segue la stanza: un loop finché è spenta, un altro quando
- * è riaccesa.
+ * gesto. L'ambiente segue la stanza: un fondo (più l'eventuale strato tematico)
+ * finché è spenta, un altro quando è riaccesa.
  */
 function bindAudio(): void {
   const victory = isRoomComplete() ? scene.finale?.music : undefined;
   gameAudio.setTrack(victory ?? musicFor(room.slug, room.theme));
   gameAudio.setAmbientTracks({
-    spento: ambientFor(room.slug, room.theme, "spento"),
-    acceso: ambientFor(room.slug, room.theme, "acceso"),
+    spento: ambientTracks(room, "spento"),
+    acceso: ambientTracks(room, "acceso"),
   });
   gameAudio.setAmbient(isRoomComplete() ? "acceso" : "spento");
   const unlock = (): void => {
@@ -1408,7 +1409,6 @@ function applyRoomCopy(): void {
   const texts: Record<string, string> = {
     "welcome-eyebrow": copy.eyebrow,
     "welcome-title": copy.welcomeTitle,
-    "welcome-copy": copy.welcomeCopy,
     "enter-label": copy.enter,
     "completion-eyebrow": copy.completionEyebrow,
     "completion-title": copy.completionTitle,
@@ -1416,6 +1416,10 @@ function applyRoomCopy(): void {
     "admire-label": copy.admire,
   };
   for (const [id, text] of Object.entries(texts)) element(id).textContent = text;
+
+  // I tre passi e la nota «nessun game over» servono solo alla prima sala.
+  element("tutorial-steps").hidden = roomIndex > 0;
+  element("welcome-footnote").hidden = roomIndex > 0;
 
   element<HTMLImageElement>("tale-portrait").src = PORTRAITS.racconto ?? "";
   // Le battute del benvenuto, un fumetto per battuta. La chiusa sta nel

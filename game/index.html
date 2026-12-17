@@ -153,15 +153,6 @@
 
     <dialog id="welcome-dialog" class="modal welcome-modal" aria-labelledby="welcome-title">
       <div class="modal-ornament" aria-hidden="true">✦</div>
-      <div
-        class="lang-switch"
-        role="group"
-        aria-label="Lingua del gioco"
-        data-i18n-aria-label="languageSwitch.switch"
-      >
-        <button type="button" data-lang="it" lang="it" aria-pressed="true">IT</button>
-        <button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>
-      </div>
       <span id="welcome-eyebrow" class="eyebrow"></span>
       <h2 id="welcome-title"></h2>
       <figure class="tale">
@@ -169,19 +160,25 @@
           ><img id="tale-portrait" alt=""
         /></span>
         <blockquote id="room-intro"></blockquote>
-        <figcaption data-i18n="welcome.tale">Racconta Sherazade</figcaption>
+        <figcaption data-i18n="welcome.tale">Sherazade</figcaption>
       </figure>
+      <hr class="welcome-rule" />
       <div id="welcome-lines" class="welcome-lines" hidden></div>
-      <ol class="tutorial-steps" aria-label="Come si gioca" data-i18n-aria-label="welcome.howTo">
+      <hr class="welcome-rule" />
+      <ol
+        id="tutorial-steps"
+        class="tutorial-steps"
+        aria-label="Come si gioca"
+        data-i18n-aria-label="welcome.howTo"
+      >
         <li><span>01</span> <span data-i18n="welcome.stepChoose">Scegli</span></li>
         <li><span>02</span> <span data-i18n="welcome.stepDerive">Deriva</span></li>
         <li><span>03</span> <span data-i18n="welcome.stepAwaken">Risveglia</span></li>
       </ol>
-      <p id="welcome-copy"></p>
       <button id="enter-button" class="primary-button" type="button">
         <span id="enter-label"></span><span aria-hidden="true">→</span>
       </button>
-      <p class="modal-footnote" data-i18n="welcome.footnote">
+      <p id="welcome-footnote" class="modal-footnote" data-i18n="welcome.footnote">
         Nessun game over · Indizi sempre disponibili
       </p>
     </dialog>

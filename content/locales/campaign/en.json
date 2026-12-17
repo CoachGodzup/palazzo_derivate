@@ -60,7 +60,6 @@
       "copy": {
         "eyebrow": "Chapter I · Dawn",
         "welcomeTitle": "Reawaken the four mechanisms\nof the Court of Sundials.",
-        "welcomeCopy": "The first three mechanisms wake in any order; the door opens last.",
         "enter": "Enter the court",
         "completeState": "The court has found its time again",
         "completionEyebrow": "The court breathes again",
@@ -143,7 +142,6 @@
       "copy": {
         "eyebrow": "Chapter II · Morning",
         "welcomeTitle": "Four jets,\none courtyard.",
-        "welcomeCopy": "The first three mechanisms wake in any order; the great fountain opens last.",
         "enter": "Enter the courtyard",
         "completeState": "The fountains have found their rhythm again",
         "completionEyebrow": "The water sings again",
@@ -235,7 +233,6 @@
       "copy": {
         "eyebrow": "Chapter III · Late morning",
         "welcomeTitle": "One pot,\ntoo many guests.",
-        "welcomeCopy": "Here every function is a shared-out measure: fractions and negative powers. The great oven is lit last, after the other three.",
         "enter": "Enter the kitchen",
         "completeState": "The kitchen is at work again",
         "completionEyebrow": "The oven is lit",
@@ -324,7 +321,6 @@
       "copy": {
         "eyebrow": "Chapter IV · Noon",
         "welcomeTitle": "Mix,\nseparate.",
-        "welcomeCopy": "Here every function is a product or a quotient. The forbidden compound is prepared last, after the other three instruments.",
         "enter": "Enter the bazaar",
         "completeState": "The instruments have come back to life",
         "completionEyebrow": "The bazaar bubbles",
@@ -416,7 +412,6 @@
       "copy": {
         "eyebrow": "Chapter V · Early afternoon",
         "welcomeTitle": "Every wheel\nrises and falls.",
-        "welcomeCopy": "A point on the rim of a wheel rises and falls like a sine. The great mechanism starts last, after the other three.",
         "enter": "Enter the hall",
         "completeState": "The hall is moving again",
         "completionEyebrow": "The hall trembles",
@@ -523,7 +518,6 @@
       "copy": {
         "eyebrow": "Chapter VI · Sunset",
         "welcomeTitle": "A curve\nand its reflection.",
-        "welcomeCopy": "Here eˣ and its reflection, ln x, hold sway. The first three mirrors line up in any order; the hall of echoes answers last.",
         "enter": "Step among the mirrors",
         "completeState": "The mirrors are aligned again",
         "completionEyebrow": "The reflections move",
@@ -613,7 +607,6 @@
       "copy": {
         "eyebrow": "Chapter VII · Night",
         "welcomeTitle": "A still steam,\na closed threshold.",
-        "welcomeCopy": "Here every function holds another one, like a pipe inside a pipe. The first three trials wake in any order; the door of the hot room opens last.",
         "enter": "Enter the hammam",
         "completeState": "The steam flows again",
         "completionEyebrow": "The hot room opens",
@@ -700,7 +693,6 @@
       "copy": {
         "eyebrow": "Chapter VIII · Deep night",
         "welcomeTitle": "Frozen stars,\na sky to restart.",
-        "welcomeCopy": "Here every function is an orbit inside another orbit: differentiate from the outermost level to the innermost. The first three instruments wake in any order; the quadrant is aimed last.",
         "enter": "Enter the observatory",
         "completeState": "The stars have resumed their course",
         "completionEyebrow": "The sky is moving",
@@ -860,7 +852,6 @@
       "copy": {
         "eyebrow": "Chapter IX · Outside time",
         "welcomeTitle": "The heart\nof the palace is burning.",
-        "welcomeCopy": "Six seals hold time prisoner. Break them, in any order. Then the hourglass remains, and the Vizier will not let you pass without a fight.",
         "enter": "Face the Vizier",
         "completeState": "Time flows again",
         "completionEyebrow": "The Mechanism of Time starts again",
@@ -968,7 +959,6 @@
       "copy": {
         "eyebrow": "Bonus room · Underground",
         "welcomeTitle": "One hoard,\nforty thieves.",
-        "welcomeCopy": "Here every function is a quotient. “Open sesame” is spoken last, after the other three chests.",
         "enter": "Enter the hall",
         "completeState": "The treasure is divided again",
         "completionEyebrow": "The rock is moving",
@@ -1052,7 +1042,6 @@
       "copy": {
         "eyebrow": "Bonus room · Broad daylight",
         "welcomeTitle": "Angles, shadows\nand a star.",
-        "welcomeCopy": "Here you study the tangent and the functions that lead back from angles: arcsine, arccosine, arctangent. The harmonic dome sounds last, after the other three.",
         "enter": "Enter the madrasa",
         "completeState": "The madrasa is moving again",
         "completionEyebrow": "The star turns",

@@ -302,7 +302,10 @@ math-field:focus-visible {
 
 .primary-button,
 .danger-button {
-  border-image-source: var(--theme-button-primary);
+  /* Cornice a gradini con filo d'ottone: 9-slice da 30 px su 104, bordo 15 px. */
+  padding: 0 6px;
+  border-width: 15px;
+  border-image: var(--theme-button-primary) 30 fill stretch;
   color: var(--theme-cream);
   text-shadow: 0 2px 0 rgba(58, 36, 24, 0.6);
 }
@@ -769,6 +772,11 @@ body:has(dialog[open]) .room-stage.is-admiring .room-next {
   margin: 0 auto 10px;
 }
 
+/* Nelle sale dopo la prima la nota sotto il pulsante sparisce: serve più aria. */
+.welcome-modal > .primary-button {
+  margin-bottom: 22px;
+}
+
 /* --- Dialogo dell'enigma ------------------------------------------------- */
 
 .puzzle-topline {
@@ -1194,22 +1202,10 @@ kbd {
   margin: 0;
 }
 
-/* --- Lingua (`i18n.ts`): IT / EN nel benvenuto e nel taccuino ------------ */
+/* --- Lingua (`i18n.ts`): IT / EN nel taccuino ------------ */
 
 .language-settings .lang-switch {
   margin: 4px 0;
-}
-
-/* Nel benvenuto la scelta sta nell'angolo, lontana dal pulsante per entrare. */
-.welcome-modal > .lang-switch {
-  position: absolute;
-  top: 10px;
-  left: 10px;
-}
-
-.welcome-modal > .lang-switch button {
-  padding: 0 10px;
-  font-size: 13px;
 }
 
 .rule-card > span {
@@ -1873,6 +1869,21 @@ kbd {
 }
 
 .welcome-lines[hidden] {
+  display: none;
+}
+
+/* Righe sottili fra il racconto, le battute e il pulsante; senza battute ne
+   resta una sola. */
+.welcome-rule {
+  width: 70%;
+  height: 1px;
+  margin: 12px auto;
+  border: 0;
+  background: linear-gradient(90deg, transparent, var(--theme-ink-soft), transparent);
+  opacity: 0.45;
+}
+
+.welcome-lines[hidden] + .welcome-rule {
   display: none;
 }
 

@@ -71,7 +71,7 @@
     "off": "spento · {rule}"
   },
   "welcome": {
-    "tale": "Racconta Sherazade",
+    "tale": "Sherazade",
     "howTo": "Come si gioca",
     "stepChoose": "Scegli",
     "stepDerive": "Deriva",
@@ -182,7 +182,7 @@
     "complete": "Dialogo a sala completata"
   },
   "speakers": {
-    "racconto": "Racconta Sherazade",
+    "racconto": "Sherazade",
     "ladro": "Il ladro",
     "custode": "Il Custode",
     "visir": "Il Visir",
