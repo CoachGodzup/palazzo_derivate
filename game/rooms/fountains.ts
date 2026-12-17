@@ -5,7 +5,7 @@
  * maniera dell'Alhambra di Granada (portico in `arcade()`). In fondo
  * il portico ad archi sta in ombra fresca (più scuro, freddo e poco saturo, come
  * la torre); davanti il cortile è in pieno sole: lastricato di pietra chiara a
- * lastre grandi con una fascia di zellige, fontanelle a calice e giare d'acqua ai lati
+ * lastre grandi con una fascia di zellige, fontanelle a calice e anfore ai lati
  * perché gli schermi larghi non restino vuoti. I meccanismi sono chiari e
  * colorati e si staccano dal portico anche da spenti.
  *
@@ -30,22 +30,34 @@
  *
  * Il portale e le ante sono quelli comuni a tutte le sale (`assets/portale/`),
  * il muro basso e il cielo della porta immagini già usate dalla torre; l'acqua è
- * fatta di tessere Kenney (CC0). Si disegnano in codice (raccordi: nessun pack li
- * ha) il portico e la galleria in ombra, le fontanelle a calice, il lastricato e lo zellige, le vasche
- * di marmo, la lastra, le condotte e i volantini, la noria e l'acquedotto, i
- * vasi e le giare, la canaletta. Il tratto d'acqua della canaletta segue
- * l'inquadratura con `data-layout`, come il gradino della torre. Niente stelline
- * di completamento: a stanza completata si accende il sole nel cielo, i pesci
- * tornano nella vasca e la canaletta luccica. Crediti in `CREDITS.md`.
+ * fatta di tessere Kenney (CC0). Le fontanelle a calice, le due anfore dei lati
+ * e la noria (ruota, luce del cerchione, mozzo, secchi) sono clipart Openclipart
+ * CC0, ombreggiate a fasce come il forno della cucina; il cavalletto della noria
+ * è un raccordo SVG. Si disegnano in codice (raccordi: nessun pack li ha) il
+ * portico e la galleria in ombra, l'acqua nelle coppe e nei secchi, il
+ * lastricato e lo zellige, le vasche di marmo, la lastra, le condotte e i
+ * volantini, l'acquedotto (pilone di conci con arco a ghiera, acequia di pietra,
+ * trave e puntone di legno), la canaletta. Il tratto d'acqua della canaletta
+ * segue l'inquadratura con `data-layout`, come il gradino della torre. Niente
+ * stelline di completamento: a stanza completata si accende il sole nel cielo, i
+ * pesci tornano nella vasca e la canaletta luccica. Crediti in `CREDITS.md`.
  */
 import "./fountains.css";
 import type { SceneDefinition } from "../scene";
 import { sky } from "./sky";
 import { waterSurface } from "../water";
+import anforaTerracotta from "../assets/fountains/anfora-terracotta.svg";
+import anforaTurchese from "../assets/fountains/anfora-turchese.svg";
+import calice from "../assets/fountains/calice.svg";
+import cavalletto from "../assets/fountains/cavalletto.svg";
 import bubbleDot from "../assets/fountains/bubble_dot.svg";
 import bubbleRing from "../assets/fountains/bubble_ring.svg";
 import fishOrange from "../assets/fountains/fish_orange.svg";
+import noriaMozzo from "../assets/fountains/noria-mozzo.svg";
+import noriaRuota from "../assets/fountains/noria-ruota.svg";
+import noriaRuotaLuce from "../assets/fountains/noria-ruota-luce.svg";
 import plank from "../assets/fountains/plank.svg";
+import secchio from "../assets/fountains/secchio.svg";
 import valveHub from "../assets/fountains/valve_hub.png";
 import water from "../assets/fountains/water.svg";
 import waterTop from "../assets/fountains/water_top.svg";
@@ -72,7 +84,6 @@ const BRASS = "#e0a444";
 const BRASS_LIGHT = "#f8d98a";
 const BRASS_DARK = "#b87a26";
 const RED = "#e2573a";
-const TERRA = "#c8693c";
 
 type Place = { x: number; y: number; scale: number };
 type Layout = "landscape" | "portrait";
@@ -565,63 +576,49 @@ function pavement(): string {
 }
 
 /**
- * Fontanella a calice, come quelle del patio: base a gradini, stelo a balaustro,
- * coppa larga con il bordo scanalato e un filo d'acqua che sgorga al centro
- * (da spenta ferma, come tutta l'acqua della sala: gocce sospese; a stanza
- * completata schizza con le particelle `spray` e `ripples`).
+ * Fontanella a calice (Openclipart «Birdbath»): il marmo è l'asset, l'acqua
+ * nella coppa e lo zampillo sono in codice (da spenta vetro azzurro e gocce
+ * sospese, come tutta l'acqua della sala; a stanza completata l'acqua si
+ * muove con le particelle `spray` e `ripples`).
  */
 function chalice(x: number, scale = 1): string {
-  const flutes = [-34, -17, 0, 17, 34]
-    .map((dx) => line(`M ${dx} -112 L ${dx * 0.8} -98`, MARBLE_DEEP, 3))
-    .join("");
+  // L'asset ha viewBox -8 -8 394 571: la base sta a y = 563, il centro della coppa a (189, 47).
+  const k = (130 / 394) * scale;
+  const rimY = (47 - 563) * k;
   return (
-    `<g transform="translate(${x} ${FLOOR + 62}) scale(${scale})">` +
-    shadow(0, 4, 64, 9) +
-    // Base a due gradini.
-    rect(-56, -22, 112, 22, MARBLE, 5) +
-    rect(-42, -40, 84, 20, MARBLE_LIGHT, 5) +
-    // Stelo a balaustro: collo, rigonfiamento, collo.
-    path("M -12 -40 L 12 -40 L 8 -58 L -8 -58 Z", MARBLE_SHADE) +
-    path("M -8 -58 C -30 -68 -30 -92 -8 -98 L 8 -98 C 30 -92 30 -68 8 -58 Z", MARBLE) +
-    line("M -16 -76 Q -12 -86 -8 -90", MARBLE_LIGHT, 4) +
-    rect(-14, -104, 28, 10, MARBLE_SHADE, 3) +
-    // Coppa: scodella ampia con il bordo.
-    path("M -56 -122 C -56 -100 -30 -92 0 -92 C 30 -92 56 -100 56 -122 Z", MARBLE) +
-    flutes +
-    rect(-62, -132, 124, 14, MARBLE_LIGHT, 7) +
-    `<ellipse cx="0" cy="-124" rx="48" ry="5" fill="${GLASS}" stroke="${INK}" stroke-width="3"/>` +
+    shadow(x, FLOOR + 66, 64 * scale, 9) +
+    `<g transform="translate(${x} ${FLOOR + 62}) scale(${k}) translate(-189 -563)">` +
+    image(calice, -8, -8, 394, 571) +
+    `<ellipse class="when-off" cx="189" cy="47" rx="160" ry="38" fill="${GLASS}"/>` +
+    `<ellipse class="when-on" cx="189" cy="47" rx="160" ry="38" fill="${WATER}"/>` +
+    `</g>` +
+    `<g transform="translate(${x} ${FLOOR + 62 + rimY}) scale(${scale})">` +
     // Zampillo centrale: da spenta stelo e gocce sospese, a stanza completa
     // getto, gocce che ricadono e anelli sulla coppa (particelle, niente colonna solida).
     group(
       "when-off",
-      line("M 0 -126 L 0 -150", GLASS, 7) +
-        circle(0, -156, 6, GLASS, O3) +
-        circle(-16, -140, 4, GLASS, O3) +
-        circle(16, -140, 4, GLASS, O3),
+      line("M 0 -2 L 0 -26", GLASS, 7) +
+        circle(0, -32, 6, GLASS, O3) +
+        circle(-16, -16, 4, GLASS, O3) +
+        circle(16, -16, 4, GLASS, O3),
     ) +
     group(
       "when-on",
-      ripples(0, -124, 40, 4) +
-        spray(0, -126, { count: 9, spread: 30, rise: 38, fall: 4, period: 1.3, r: 3.2 }) +
-        spray(0, -126, { count: 6, spread: 9, rise: 58, fall: 4, period: 1.1, r: 2.8 }),
+      ripples(0, 0, 40, 4) +
+        spray(0, -2, { count: 9, spread: 30, rise: 38, fall: 4, period: 1.3, r: 3.2 }) +
+        spray(0, -2, { count: 6, spread: 9, rise: 58, fall: 4, period: 1.1, r: 2.8 }),
     ) +
     `</g>`
   );
 }
 
-function waterJar(x: number, scale = 1): string {
+/** Anfora ai lati (Openclipart «Greek Amphora 2 Remix»): oggetto fermo. */
+function waterJar(x: number, scale: number, turquoise: boolean): string {
+  const w = 75 * scale;
+  const h = (w * 319) / 204;
   return (
-    `<g transform="translate(${x} ${FLOOR + 66}) scale(${scale})">` +
-    shadow(0, 4, 42, 8) +
-    path(
-      "M -14 -96 L 14 -96 L 14 -80 C 44 -70 46 -26 30 -8 C 22 2 -22 2 -30 -8 C -46 -26 -44 -70 -14 -80 Z",
-      TERRA,
-    ) +
-    rect(-22, -104, 44, 12, "#d98050", 5) +
-    line("M -37 -52 Q 0 -40 37 -52", "#f2cf72", 6) +
-    line("M -33 -30 Q 0 -18 33 -30", "#8a4526", 4) +
-    `<path d="M -34 -66 Q -40 -42 -28 -22" fill="none" stroke="#f0a070" stroke-width="5" stroke-linecap="round" opacity="0.8"/>` +
-    `</g>`
+    shadow(x, FLOOR + 70, 42 * scale, 8) +
+    image(turquoise ? anforaTurchese : anforaTerracotta, x - w / 2, FLOOR + 66 - h, w, h)
   );
 }
 
@@ -631,7 +628,10 @@ function sideGarden(): string {
   for (let k = 0; k < 6; k += 1) {
     const d = 600 + k * 300;
     parts.push(chalice(640 - d, k % 2 ? 0.9 : 1), chalice(640 + d, k % 2 ? 1 : 0.9));
-    parts.push(waterJar(640 - d - 150, 0.95), waterJar(640 + d + 150, 0.95));
+    parts.push(
+      waterJar(640 - d - 150, 0.95, k % 2 === 0),
+      waterJar(640 + d + 150, 0.95, k % 2 === 1),
+    );
   }
   return parts.join("");
 }
@@ -917,14 +917,15 @@ function channels(): string {
 
 /* --- Well: la noria ------------------------------------------------------ */
 
-/** Secchio di legno appeso al bordo della ruota. */
+/** Secchio di legno appeso al bordo della ruota (Openclipart «Wooden bucket»), con l'acqua nella bocca da acceso. */
 function bucket(full: boolean): string {
+  const w = 40;
+  const h = (w * 163) / 147;
+  // La bocca del secchio sta a circa un terzo dall'alto del disegno ritagliato.
+  const mouth = -h / 2 + h * 0.4;
   return (
-    path("M -13 -12 L 13 -12 L 10 10 L -10 10 Z", "#b97a43") +
-    `<line x1="-11" y1="-3" x2="11" y2="-3" stroke="${INK}" stroke-width="3"/>` +
-    (full
-      ? `<ellipse cx="0" cy="-12" rx="13" ry="4" fill="${WATER}" ${O3}/>`
-      : `<ellipse cx="0" cy="-12" rx="13" ry="4" fill="#6d4429" ${O3}/>`)
+    image(secchio, -w / 2, -h / 2, w, h) +
+    `<ellipse cx="0" cy="${mouth}" rx="${w * 0.3}" ry="3.5" fill="${full ? WATER : "#6d4429"}" ${O3}/>`
   );
 }
 
@@ -952,38 +953,71 @@ function well(): string {
       return at(x, y, top);
     })
     .join("");
-  const spokes = range(0, 3, 1)
-    .map((i) => `<g transform="rotate(${i * 45})">${line(`M ${-R} 0 L ${R} 0`, INK, 14)}</g>`)
-    .join("");
-  const spokesFill = range(0, 3, 1)
-    .map((i) => `<g transform="rotate(${i * 45})">${line(`M ${-R} 0 L ${R} 0`, "#c98a4a", 6)}</g>`)
-    .join("");
+  // La ruota (asset, 8 raggi) gira; la luce del cerchione e il mozzo restano fermi sopra.
+  const ws = R / 147;
+  const wheelBox = (href: string): string => image(href, -156 * ws, -155 * ws, 312 * ws, 310 * ws);
   const wheel = at(
     0,
     cy,
-    group(
-      "fo-noria",
-      circle(0, 0, R, "none", `stroke="${INK}" stroke-width="20"`) +
-        spokes +
-        circle(0, 0, R, "none", `stroke="#c98a4a" stroke-width="12"`) +
-        spokesFill +
-        buckets +
-        circle(0, 0, 15, BRASS) +
-        circle(0, 0, 5, BRASS_DARK, O3),
-    ),
+    group("fo-noria", wheelBox(noriaRuota) + buckets) +
+      wheelBox(noriaRuotaLuce) +
+      wheelBox(noriaMozzo),
   );
-  // Il cavalletto: due assi dal perno alla vasca.
-  const stand =
-    line(`M 0 ${cy} L -78 8`, INK, 17) +
-    line(`M 0 ${cy} L 78 8`, INK, 17) +
-    line(`M 0 ${cy} L -78 8`, "#c46a3a", 9) +
-    line(`M 0 ${cy} L 78 8`, "#c46a3a", 9);
-  // L'acquedotto: canale in cima, sostegno ad arco, bocca in fondo.
-  const TROUGH = { x0: 10, x1: 196, top: -232, bottom: -212 };
+  // Il cavalletto ad A (raccordo disegnato per il gioco): il perno sta a (130, 30).
+  const ks = 0.5;
+  const stand = image(cavalletto, -130 * ks, cy - 30 * ks, 260 * ks, 280 * ks);
+  // L'acquedotto: un pilone di conci con un arco vero (ghiera di mattoni e pietra
+  // alternati), l'acequia di pietra in cima e, sulla sinistra, una trave di legno con
+  // una puntone che la regge sopra la ruota. Raccordo disegnato per il gioco.
+  const TROUGH = { x0: 10, x1: 208, top: -232, bottom: -212 };
   const tw = TROUGH.x1 - TROUGH.x0;
+  const PIER = { x0: 108, x1: 192, cx: 150, r: 22, spring: -100 };
+  const pierShape = `M ${PIER.x0} 0 L ${PIER.x0} -212 L ${PIER.x1} -212 L ${PIER.x1} 0 L ${PIER.cx + PIER.r} 0 L ${PIER.cx + PIER.r} ${PIER.spring} A ${PIER.r} ${PIER.r} 0 0 0 ${PIER.cx - PIER.r} ${PIER.spring} L ${PIER.cx - PIER.r} 0 Z`;
+  const courses = range(0, 9, 1)
+    .map((i) => {
+      const y = -212 + i * 22;
+      const joints = range(0, 3, 1)
+        .map((j) => {
+          const x = PIER.x0 + 14 + j * 28 + (i % 2 ? 14 : 0);
+          return `M ${x} ${y} L ${x} ${y + 22}`;
+        })
+        .join(" ");
+      return `M ${PIER.x0} ${y} L ${PIER.x1} ${y} ${joints}`;
+    })
+    .join(" ");
+  const ringR = PIER.r + 11;
+  const VOUSSOIRS = 9;
+  const ring = range(0, VOUSSOIRS - 1, 1)
+    .map((i) => {
+      const a0 = Math.PI - (i / VOUSSOIRS) * Math.PI;
+      const a1 = Math.PI - ((i + 1) / VOUSSOIRS) * Math.PI;
+      const pt = (r: number, a: number): string =>
+        `${(PIER.cx + Math.cos(a) * r).toFixed(1)} ${(PIER.spring - Math.sin(a) * r).toFixed(1)}`;
+      return (
+        `<path d="M ${pt(PIER.r, a0)} L ${pt(ringR, a0)} L ${pt(ringR, a1)} L ${pt(PIER.r, a1)} Z" ` +
+        `fill="${i % 2 ? MARBLE : "#d0794a"}" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>`
+      );
+    })
+    .join("");
+  const pierId = "fo-pier";
   const aqueduct =
-    `<path d="M 128 -212 L 196 -212 L 196 0 L 172 0 L 172 -62 A 22 22 0 0 0 128 -62 L 128 0 L 128 0 Z" fill="${MARBLE_SHADE}" ${O}/>` +
+    // Trave e puntone di legno sotto la parte sinistra dell'acequia.
+    rect(TROUGH.x0, -212, PIER.x0 - TROUGH.x0 + 4, 9, "#c46a3a", 3) +
+    line("M 106 -164 L 66 -204", INK, 12) +
+    line("M 106 -164 L 66 -204", "#c46a3a", 6) +
+    `<path d="${pierShape}" fill="${MARBLE_SHADE}" ${O}/>` +
+    `<clipPath id="${pierId}"><path d="${pierShape}"/></clipPath>` +
+    `<g clip-path="url(#${pierId})">` +
+    `<path d="${courses}" fill="none" stroke="${MARBLE_DEEP}" stroke-width="1.8" opacity="0.8"/>` +
+    `<rect x="${PIER.x0}" y="-212" width="7" height="212" fill="${MARBLE}" opacity="0.7"/>` +
+    `<rect x="${PIER.x1 - 9}" y="-212" width="9" height="212" fill="${MARBLE_DEEP}" opacity="0.6"/>` +
+    `</g>` +
+    ring +
+    // Cornice sotto l'acequia e blocco dello sbocco.
+    rect(PIER.x0 - 4, -218, PIER.x1 - PIER.x0 + 8, 8, MARBLE, 3) +
     rect(TROUGH.x0, TROUGH.top, tw, TROUGH.bottom - TROUGH.top, MARBLE, 8) +
+    rect(TROUGH.x0 + 6, TROUGH.bottom - 5, tw - 12, 3, MARBLE_SHADE, 1) +
+    rect(TROUGH.x1 - 14, TROUGH.bottom - 4, 18, 10, MARBLE, 3) +
     clip(
       TROUGH.x0 + 8,
       TROUGH.top + 5,
