@@ -12,13 +12,13 @@
  *
  * - `flask`: un calderone fra due ampolle su casse, due sostanze e la loro
  *   miscela (il prodotto); spento il liquido è spento e fermo, acceso ribolle;
- * - `still`: un alambicco (caldaia di rame, cappello, tubo) sul braciere; spento
+ * - `still`: un alambicco (caldaia di rame a zucca, cappello col becco) sul braciere; spento
  *   il braciere è freddo, acceso il fuoco scalda la caldaia e le gocce scendono nel recipiente
  *   (il prodotto con la radice);
  * - `essence`: un'ampolla tappata e piena; accesa il tappo salta, il liquido
  *   scende e il fumo sale, si allarga e svanisce (il quoziente);
- * - `compound` (l'uscita): sopra il portale un calderone fra due ampolle del
- *   composto proibito; accesi, ognuno ha la sua fiamma colorata, le ante si aprono e dietro gira la
+ * - `compound` (l'uscita): il mortaio del composto proibito; acceso, ne sale
+ *   un fumo di tre colori, le ante si aprono e dietro gira la
  *   prima ruota dentata.
  *
  * Scenario e immagini di riserva delle fiamme vengono da `assets/bazaar/` e
@@ -30,20 +30,19 @@
 import "./bazaar.css";
 import type { SceneDefinition } from "../scene";
 import { SCALES_ICON, scales } from "./balance-art";
+import { steamSurface } from "../steam";
 import { FLASK_CORK, FLASK_OUTER } from "./bazaar-paths";
 import booksRed from "../assets/bazaar/books_red.svg";
 import booksTeal from "../assets/bazaar/books_teal.svg";
 import cabinet from "../assets/bazaar/cabinet.svg";
 import cauldron from "../assets/bazaar/cauldron.svg";
 import cauldronCopper from "../assets/bazaar/cauldron_copper.svg";
-import cauldronCopperBig from "../assets/bazaar/cauldron_copper_big.svg";
 import floorTile from "../assets/bazaar/floor_tile.svg";
 import drop from "../assets/bazaar/drop.svg";
 import sailRed from "../assets/bazaar/sail_red.png";
 import sailSaffron from "../assets/bazaar/sail_saffron.png";
 import sailTeal from "../assets/bazaar/sail_teal.png";
 import pestleSvg from "../assets/kitchen/pestello-legno.svg";
-import tripod from "../assets/bazaar/tripod.png";
 import column from "../assets/tower/arch/column.png";
 import dado from "../assets/tower/arch/dado.png";
 import doorLeft from "../assets/portale/door-left.svg";
@@ -441,7 +440,23 @@ function cauldronArt(): string {
             bubble(44, -12, 10, 1.3, -8, -80) +
             bubble(-8, -16, 6, 1.8, 6, -70),
         ),
-    ) + group("when-on sparkles", sparkle(-150, -70) + sparkle(160, -40, 30))
+    ) +
+    // Un filo di vapore viola sopra la miscela che ribolle (shader di `steam.ts`).
+    group(
+      "when-on",
+      at(
+        -130,
+        -250,
+        steamSurface(260, 250, {
+          seed: 1.1,
+          density: 0.4,
+          color: "#ecdcf8",
+          shade: "#9a5bd0",
+          speed: 0.7,
+        }),
+      ),
+    ) +
+    group("when-on sparkles", sparkle(-150, -70) + sparkle(160, -40, 30))
   );
 }
 
@@ -471,59 +486,125 @@ function sack(x: number, base: number, powder: string): string {
   );
 }
 
+/** Tinte delle fasce: piena, chiara dal lato della luce, scura dall'altro. */
+interface Tones {
+  base: string;
+  light: string;
+  shade: string;
+}
+
+let bandId = 0;
+
 /**
- * Il distillatore: un alambicco. Caldaia di rame sul braciere, cappello a
- * cupola, tubo di ottone che scende nel recipiente a destra.
+ * Forma ombreggiata a fasce, come il forno della cucina e la bilancia
+ * (`scripts/ombreggia-fasce.py`): tinta piena, una fascia chiara dal lato della
+ * luce (a sinistra con `x`, in alto con `y`) e una scura dall'altro, staccate
+ * dal bordo di `gap` e larghe `band`, con il contorno solo all'esterno.
  */
-function alembicArt(): string {
-  const path = "M -40 -170 L -40 -222 Q -40 -236 -26 -236 L 98 -236 Q 112 -236 112 -222 L 112 -76";
-  const tube =
-    `<path d="${path}" fill="none" stroke="${INK}" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>` +
-    `<path d="${path}" fill="none" stroke="#d9a441" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>` +
-    `<path d="M -40 -194 L -40 -224 Q -40 -230 -34 -230 L 20 -230" fill="none" stroke="#fff4c8" stroke-width="3" stroke-linecap="round" opacity="0.8"/>`;
-  // Cappello dell'alambicco: cupola di rame con un pomolo, sopra la bocca della caldaia.
+function banded(
+  d: string,
+  { base, light, shade }: Tones,
+  axis: "x" | "y" = "x",
+  gap = 8,
+  band = 12,
+  stroke = 7,
+): string {
+  const id = `bz-band-${bandId++}`;
+  const move = (v: number): string => (axis === "x" ? `translate(${v} 0)` : `translate(0 ${v})`);
+  const big = 'maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="4000" height="4000"';
+  const strip = (name: string, sign: number): string =>
+    `<mask id="${id}-${name}" ${big}><use href="#${id}" fill="#fff" transform="${move(sign * gap)}"/>` +
+    `<use href="#${id}" fill="#000" transform="${move(sign * (gap + band))}"/></mask>`;
+  return (
+    `<defs><path id="${id}" d="${d}"/><clipPath id="${id}-c"><use href="#${id}"/></clipPath>` +
+    strip("l", 1) +
+    strip("s", -1) +
+    `</defs>` +
+    `<use href="#${id}" fill="${base}"/>` +
+    `<g clip-path="url(#${id}-c)"><use href="#${id}" fill="${light}" mask="url(#${id}-l)"/>` +
+    `<use href="#${id}" fill="${shade}" mask="url(#${id}-s)"/></g>` +
+    `<use href="#${id}" fill="none" stroke="${INK}" stroke-width="${stroke}" stroke-linejoin="round" stroke-linecap="round"/>`
+  );
+}
+
+const COPPER: Tones = { base: "#d27a44", light: "#f4b27a", shade: "#a0522a" };
+const COPPER_DARK: Tones = { base: "#b8632f", light: "#d98a52", shade: "#8c4a24" };
+const BRONZE: Tones = { base: "#8a6a4a", light: "#b39168", shade: "#5e4530" };
+const WOOD: Tones = { base: "#b06a35", light: "#cf8a50", shade: "#8a5028" };
+
+/**
+ * Il distillatore: un alambicco disegnato in codice e ombreggiato a fasce.
+ * Caldaia di rame a zucca sul braciere di bronzo, cappello a cupola con il
+ * becco che scende nel recipiente, appoggiato su una cassetta a destra.
+ */
+function alembicArt(still = false): string {
+  // Braciere: una coppa bassa su tre gambe arcuate, i piedi sul tavolo (y = 146).
+  const legs =
+    banded("M -96 44 C -112 80 -116 118 -124 140 L -104 146 C -98 120 -90 84 -78 48 Z", BRONZE) +
+    banded("M 0 48 C 12 84 20 120 26 146 L 46 140 C 38 118 34 80 18 44 Z", BRONZE) +
+    banded("M -50 50 L -48 146 L -32 146 L -30 50 Z", BRONZE, "x", 3, 5);
+  const dish = banded(
+    "M -118 22 L 38 22 Q 40 22 38 26 C 30 48 4 58 -40 58 C -84 58 -110 48 -118 26 Q -120 22 -118 22 Z",
+    BRONZE,
+    "y",
+  );
+  // Caldaia a zucca: pancia larga, collo stretto con un anello.
+  const boiler =
+    banded(
+      "M -64 -102 C -64 -80 -112 -74 -112 -34 C -112 2 -82 20 -40 20 C 2 20 32 2 32 -34 C 32 -74 -16 -80 -16 -102 Z",
+      COPPER,
+    ) + banded("M -70 -114 L -10 -114 L -10 -98 L -70 -98 Z", COPPER_DARK, "y", 3, 4, 6);
+  // Cappello: cupola con pomolo e becco affusolato fino al collo del recipiente.
   const head =
-    `<path d="M -98 -112 C -98 -186 18 -186 18 -112 Z" fill="#e0954f" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/>` +
-    `<path d="M -78 -124 C -76 -160 -50 -170 -30 -170" fill="none" stroke="#ffd9a8" stroke-width="5" stroke-linecap="round" opacity="0.8"/>` +
-    `<rect x="-108" y="-118" width="136" height="14" rx="7" fill="#c4733a" stroke="${INK}" stroke-width="7"/>`;
-  const boiler = pot(cauldronCopperBig, -40, 20, 156);
+    banded("M 2 -156 L 110 -80 Q 118 -72 110 -64 L 10 -124 Z", COPPER, "y", 3, 5, 6) +
+    banded("M -96 -114 C -96 -186 16 -186 16 -114 Z", COPPER) +
+    banded(
+      "M -104 -122 L 24 -122 Q 30 -116 24 -110 L -104 -110 Q -110 -116 -104 -122 Z",
+      COPPER_DARK,
+      "y",
+      3,
+      3,
+      6,
+    ) +
+    `<circle cx="-40" cy="-176" r="9" fill="${COPPER_DARK.base}" stroke="${INK}" stroke-width="6"/>`;
   const coals =
-    `<circle cx="-74" cy="18" r="9" fill="#5b4a42" stroke="${INK}" stroke-width="5"/>` +
-    `<circle cx="-52" cy="22" r="8" fill="#6b5a50" stroke="${INK}" stroke-width="5"/>` +
-    `<circle cx="-30" cy="20" r="9" fill="#5b4a42" stroke="${INK}" stroke-width="5"/>` +
-    `<circle cx="-8" cy="18" r="8" fill="#6b5a50" stroke="${INK}" stroke-width="5"/>`;
+    `<circle cx="-104" cy="20" r="9" fill="#5b4a42" stroke="${INK}" stroke-width="5"/>` +
+    `<circle cx="-86" cy="22" r="8" fill="#6b5a50" stroke="${INK}" stroke-width="5"/>` +
+    `<circle cx="8" cy="22" r="8" fill="#6b5a50" stroke="${INK}" stroke-width="5"/>` +
+    `<circle cx="26" cy="20" r="9" fill="#5b4a42" stroke="${INK}" stroke-width="5"/>`;
   const fire = group(
     "bz-flame",
-    // Ombra morbida sulle punte del tricorno, sotto le fiamme.
-    `<ellipse cx="-102" cy="27" rx="17" ry="5" fill="${INK}" opacity="0.3"/>` +
-      `<ellipse cx="-43" cy="17" rx="13" ry="4" fill="${INK}" opacity="0.3"/>` +
-      `<ellipse cx="17" cy="27" rx="17" ry="5" fill="${INK}" opacity="0.3"/>` +
-      flame(-102, 26, 58, "#ff9900", "#ffd21f", 0.2) +
-      flame(17, 26, 54, "#ff9900", "#ffd21f", 1.3) +
-      flame(-43, 16, 46, "#f2792b", "#ffb340", 0.7),
+    flame(-98, 24, 54, "#ff9900", "#ffd21f", 0.2) +
+      flame(18, 24, 50, "#ff9900", "#ffd21f", 1.3) +
+      flame(-40, 26, 40, "#f2792b", "#ffb340", 0.7),
   );
   const drips = [0, 0.5, 1].map(
     (d) =>
       `<g class="bz-drip bz-center" style="--d:${d}s;--fall:90px">${image(drop, 104, -66, 16, 22)}</g>`,
   );
+  const crate =
+    banded("M 70 58 L 154 58 L 154 146 L 70 146 Z", WOOD) +
+    `<path d="M 70 102 L 154 102" stroke="${INK}" stroke-width="5"/>`;
+  const receiver = flask({
+    x: 112,
+    y: 58,
+    s: 0.5,
+    id: "still-rec",
+    liquid: "#f2a63a",
+    surface: "#ffd36a",
+    level: 0.3,
+  });
+  // Per l'icona: l'alambicco fermo, senza fuoco né gocce.
+  if (still) return legs + dish + boiler + coals + head + crate + receiver;
   return (
-    `<rect x="70" y="58" width="84" height="88" rx="8" fill="#b06a35" stroke="${INK}" stroke-width="7"/>` +
-    `<path d="M 84 74 L 140 74" stroke="#e0a066" stroke-width="5" stroke-linecap="round"/>` +
-    image(tripod, -134, -27, 187) +
+    legs +
+    dish +
     boiler +
     group("when-off", coals) +
     group("when-on", fire) +
     head +
-    tube +
-    flask({
-      x: 112,
-      y: 58,
-      s: 0.5,
-      id: "still-rec",
-      liquid: "#f2a63a",
-      surface: "#ffd36a",
-      level: 0.3,
-    }) +
+    crate +
+    receiver +
     group(
       "when-on",
       drips.join("") + group("sparkles", sparkle(-150, -160) + sparkle(150, -20, 30)),
@@ -654,22 +735,13 @@ function compoundMechanism(): string {
   const pestle = (className: string): string =>
     `<g class="${className}">${image(pestleSvg, -17, MORTAR_RIM.cy + 12 - 45.61 * ps, 43.34 * ps, 45.61 * ps)}</g>`;
   const base = MORTAR_RIM.cy - 4;
-  const { cy, rx, ry } = MORTAR_RIM;
   return (
     table(170, 56) +
     group(
       "bounce",
-      group(
-        "when-on",
-        flame(-30, base, 58, "#2fa56c", "#5fdf9e", 0.4) +
-          flame(30, base, 54, "#f2792b", "#ffcc00", 1.1) +
-          flame(0, base, 76, "#7a3fb0", "#b07ee8", 2),
-      ) +
+      group("when-on", smoke(base)) +
         mortarBack() +
-        group(
-          "when-on",
-          `<ellipse cx="0" cy="${cy + 1.5}" rx="${rx - 11}" ry="${ry - 3.5}" fill="#c79bea" stroke="${INK}" stroke-width="3"/>`,
-        ) +
+        group("when-on", sand()) +
         pestleClip() +
         `<g clip-path="url(#bz-pestle-clip)">` +
         group("when-off", pestle("")) +
@@ -678,6 +750,67 @@ function compoundMechanism(): string {
         mortarFront(),
     ) +
     group("when-on sparkles", sparkle(-80, -146, 34) + sparkle(84, -116, 28))
+  );
+}
+
+/** Tinte del fumo del composto: nucleo chiaro e ombra, come le tre sostanze. */
+const SMOKES = [
+  { x: -36, color: "#6fe0a4", shade: "#1f8a56", seed: 0.7 },
+  { x: 36, color: "#ffc25a", shade: "#e0621f", seed: 2.3 },
+  { x: 0, color: "#c79bf0", shade: "#6a2fa8", seed: 3.9 },
+];
+
+/**
+ * Il fumo colorato che sale dal mortaio acceso: tre pennacchi dello shader del
+ * vapore dell'Hammam (`steam.ts`), uno per colore; sotto, tre sbuffi di
+ * riserva per quando WebGL manca.
+ */
+function smoke(base: number): string {
+  const w = 190;
+  const h = 160;
+  const plumes = SMOKES.map(({ x, color, shade, seed }) =>
+    at(
+      x - w / 2,
+      base + 14 - h,
+      steamSurface(w, h, { seed, density: 0.5, color, shade, speed: 0.8 }),
+    ),
+  ).join("");
+  const puffs = SMOKES.map(({ x, shade }, i) =>
+    group(
+      `bz-puff p${i}`,
+      at(x, base - 10, `<circle r="${14 + i * 3}" fill="${shade}" opacity="0.7"/>`),
+    ),
+  ).join("");
+  return puffs + plumes;
+}
+
+/**
+ * La sabbia del composto nel mortaio acceso: un mucchietto chiaro che il
+ * pestello smuove, con granelli (anche dei tre colori del fumo) che saltano
+ * fuori dalla bocca e ricadono, sfasati (`bz-grain`).
+ */
+function sand(): string {
+  const { cy, rx, ry } = MORTAR_RIM;
+  const ix = rx - 11;
+  const iy = ry - 3.5;
+  const grains: [number, number, string, number, number][] = [
+    [-30, 2.6, "#e8cf96", 0, -5],
+    [-18, 2.2, "#1f8a56", 0.3, -3],
+    [-6, 2.8, "#e8cf96", 0.55, 2],
+    [8, 2.2, "#6a2fa8", 0.15, 4],
+    [20, 2.6, "#e8cf96", 0.45, 5],
+    [32, 2.2, "#e0621f", 0.7, 6],
+  ];
+  return (
+    `<ellipse cx="0" cy="${cy + 1.5}" rx="${ix}" ry="${iy}" fill="#d9b874" stroke="${INK}" stroke-width="3"/>` +
+    `<path class="bz-sand bz-center" d="M ${-ix + 6} ${cy + 2} Q -14 ${cy - 7} 0 ${cy - 5} Q 16 ${cy - 8} ${ix - 6} ${cy + 2} Q 0 ${cy + 5} ${-ix + 6} ${cy + 2} Z" fill="#ecd39c"/>` +
+    `<path d="M -22 ${cy} Q -10 ${cy - 4} 2 ${cy - 2}" fill="none" stroke="#c49a5a" stroke-width="2" stroke-linecap="round"/>` +
+    grains
+      .map(
+        ([x, r, fill, d, dx]) =>
+          `<circle class="bz-grain" cx="${x}" cy="${cy - 1}" r="${r}" fill="${fill}" stroke="${INK}" stroke-width="1.2" style="--d:${d}s;--dx:${dx}px"/>`,
+      )
+      .join("")
   );
 }
 
@@ -738,6 +871,11 @@ const essenceMechanism = (): string => onTable(190, 70, 0.56, 0, 0, balanceArt()
 
 const icon = (href: string): string => `<img src="${href}" alt="" />`;
 
+/** Icona del distillatore: l'alambicco fermo. */
+const alembicIcon = `data:image/svg+xml,${encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-136 -196 300 352">${alembicArt(true)}</svg>`,
+)}`;
+
 export const BAZAAR: SceneDefinition = {
   layouts: {
     // Da sinistra a destra, come si lavora: l'ultimo tavolo è l'uscita.
@@ -771,7 +909,7 @@ export const BAZAAR: SceneDefinition = {
   layers: ["flask", "still", "essence", "compound"],
   icons: {
     flask: icon(cauldron),
-    still: icon(cauldronCopper),
+    still: icon(alembicIcon),
     essence: icon(SCALES_ICON),
     compound: icon(mortarIcon),
   },

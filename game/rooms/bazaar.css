@@ -157,7 +157,52 @@
   }
 }
 
+/* Sabbia nel mortaio: il mucchietto si smuove col pestello, i granelli saltano e ricadono. */
+.layer.is-on .bz-sand {
+  animation: bz-shift 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes bz-shift {
+  0% {
+    transform: translateX(-2px) scaleY(0.9);
+  }
+  100% {
+    transform: translateX(2px) scaleY(1.15);
+  }
+}
+
+.bz-grain {
+  opacity: 0;
+}
+
+.layer.is-on .bz-grain {
+  animation: bz-hop 0.9s ease-out infinite;
+  animation-delay: var(--d, 0s);
+}
+
+@keyframes bz-hop {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  45% {
+    transform: translate(calc(var(--dx) * 0.6), -14px);
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--dx), 0);
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .layer.is-on .bz-sand,
+  .layer.is-on .bz-grain,
   .layer.is-on .bz-bubble,
   .layer.is-on .bz-flicker,
   .layer.is-on .bz-surface,
@@ -166,6 +211,47 @@
   .layer.is-on .bz-pan,
   .layer.is-on .bz-pestle,
   .room-stage.is-complete .bz-wheel {
+    animation: none;
+  }
+}
+
+/* Fumo del composto: sbuffi di riserva, nascosti quando lo shader del vapore funziona. */
+.bz-puff {
+  opacity: 0;
+}
+
+.steam-live .bz-puff {
+  display: none;
+}
+
+.layer.is-on .bz-puff {
+  animation: bz-puff-rise 3.6s ease-out infinite;
+}
+
+.layer.is-on .bz-puff.p1 {
+  animation-delay: -1.2s;
+}
+
+.layer.is-on .bz-puff.p2 {
+  animation-delay: -2.4s;
+}
+
+@keyframes bz-puff-rise {
+  0% {
+    transform: translate(0, 0) scale(0.5);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate(10px, -90px) scale(1.4);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .layer.is-on .bz-puff {
     animation: none;
   }
 }
