@@ -71,7 +71,7 @@
     "off": "off · {rule}"
   },
   "welcome": {
-    "tale": "Scheherazade tells",
+    "tale": "Scheherazade",
     "howTo": "How to play",
     "stepChoose": "Choose",
     "stepDerive": "Differentiate",
@@ -182,7 +182,7 @@
     "complete": "Dialogue in the completed room"
   },
   "speakers": {
-    "racconto": "Scheherazade tells",
+    "racconto": "Scheherazade",
     "ladro": "The thief",
     "custode": "The Keeper",
     "visir": "The Vizier",

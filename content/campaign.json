@@ -99,7 +99,6 @@
       "copy": {
         "eyebrow": "Capitolo I · Alba",
         "welcomeTitle": "Riattiva i quattro meccanismi\ndella Corte delle Meridiane.",
-        "welcomeCopy": "I primi tre meccanismi si risvegliano in qualunque ordine; la porta si apre per ultima.",
         "enter": "Entra nella corte",
         "completeState": "La corte ha ritrovato il suo tempo",
         "completionEyebrow": "La corte torna a respirare",
@@ -241,7 +240,6 @@
       "copy": {
         "eyebrow": "Capitolo II · Mattina",
         "welcomeTitle": "Quattro getti,\nun solo cortile.",
-        "welcomeCopy": "I primi tre meccanismi si risvegliano in qualunque ordine; la grande fontana si riapre per ultima.",
         "enter": "Entra nel cortile",
         "completeState": "Le fontane hanno ritrovato il loro ritmo",
         "completionEyebrow": "L'acqua torna a cantare",
@@ -358,6 +356,7 @@
       "name": "La Cucina delle Spezie",
       "hour": "Tarda mattina",
       "theme": "fiaba-solare",
+      "ambient": "chiusa",
       "scene": "kitchen",
       "intro": "Il profumo veniva dalle cucine del palazzo. I fuochi erano accesi, ma le fiamme non si muovevano, e il pane restava crudo nel forno.",
       "outro": "Il forno riprese a cuocere, ma il ladro non fece in tempo ad assaggiare nulla: una porta di servizio si aprì sul Bazar degli Alchimisti, e il ladro ci entrò convinto che l'uscita fosse lì dietro.",
@@ -397,7 +396,6 @@
       "copy": {
         "eyebrow": "Capitolo III · Tarda mattina",
         "welcomeTitle": "Una pentola,\ntroppi commensali.",
-        "welcomeCopy": "Qui ogni funzione è una dose divisa: frazioni e potenze negative. Il grande forno si accende per ultimo, dopo gli altri tre.",
         "enter": "Entra nella cucina",
         "completeState": "La cucina è di nuovo al lavoro",
         "completionEyebrow": "Il forno si accende",
@@ -514,6 +512,7 @@
       "name": "Il Bazar degli Alchimisti",
       "hour": "Mezzogiorno",
       "theme": "officina",
+      "ambient": "chiusa",
       "scene": "bazaar",
       "intro": "Nel Bazar degli Alchimisti il ladro sperava di trovare un tesoro. E invece vide ampolle, bilance e fornaci, tutte immobili.",
       "outro": "Le ampolle ripresero a ribollire, e nessuna conteneva oro. Dal fondo del bazar apparve una ruota dentata.",
@@ -548,7 +547,6 @@
       "copy": {
         "eyebrow": "Capitolo IV · Mezzogiorno",
         "welcomeTitle": "Mescolare,\nseparare.",
-        "welcomeCopy": "Qui ogni funzione è un prodotto o un quoziente. Il composto proibito si prepara per ultimo, dopo gli altri tre strumenti.",
         "enter": "Entra nel bazar",
         "completeState": "Gli strumenti sono tornati vivi",
         "completionEyebrow": "Il bazar ribolle",
@@ -665,6 +663,7 @@
       "name": "La Sala degli Ingranaggi",
       "hour": "Primo pomeriggio",
       "theme": "officina",
+      "ambient": "chiusa",
       "scene": "tower",
       "intro": "Nella Sala degli Ingranaggi ruote dentate, leve, contrappesi erano fermi. Ogni movimento ne provocava un altro: bisognava capire da dove cominciare.",
       "outro": "Le ruote tornarono a trascinarsi a vicenda, e una scala portò il ladro nella Galleria degli Specchi.",
@@ -704,7 +703,6 @@
       "copy": {
         "eyebrow": "Capitolo V · Primo pomeriggio",
         "welcomeTitle": "Ogni ruota\nsale e scende.",
-        "welcomeCopy": "Un punto sul bordo di una ruota sale e scende come un seno. Il grande meccanismo si avvia per ultimo, dopo gli altri tre.",
         "enter": "Entra nella sala",
         "completeState": "La sala è di nuovo in moto",
         "completionEyebrow": "La sala trema",
@@ -821,6 +819,7 @@
       "name": "La Galleria degli Specchi",
       "hour": "Tramonto",
       "theme": "tramonto",
+      "ambient": "chiusa",
       "scene": "mirrors",
       "intro": "Nella Galleria degli Specchi il Visir aveva alterato i riflessi: immagini deformate, simmetrie spezzate, passaggi che non portavano dove sembravano.",
       "outro": "Gli specchi si allinearono, e il ladro vide salire dei vapori caldi dal fondo della scala.",
@@ -889,7 +888,6 @@
       "copy": {
         "eyebrow": "Capitolo VI · Tramonto",
         "welcomeTitle": "Una curva\ne il suo riflesso.",
-        "welcomeCopy": "Qui regnano eˣ e il suo riflesso, ln x. I primi tre specchi si allineano in qualunque ordine; la sala degli echi risponde per ultima.",
         "enter": "Entra fra gli specchi",
         "completeState": "Gli specchi sono di nuovo allineati",
         "completionEyebrow": "I riflessi si muovono",
@@ -1006,6 +1004,7 @@
       "name": "L'Hammam delle Soglie",
       "hour": "Notte",
       "theme": "notte",
+      "ambient": "chiusa",
       "scene": "hammam",
       "intro": "Nelle profondità del palazzo il ladro trovò un antico hammam. Le vasche erano asciutte, le condutture mute, e il vapore si raccoglieva nelle sale senza mai disperdersi.",
       "outro": "La porta della camera calda si aprì, e il Custode guidò il ladro su per una lunga scala, fino all'Osservatorio delle Stelle.",
@@ -1041,7 +1040,6 @@
       "copy": {
         "eyebrow": "Capitolo VII · Notte",
         "welcomeTitle": "Un vapore fermo,\nuna soglia chiusa.",
-        "welcomeCopy": "Qui ogni funzione ne contiene un'altra, come un condotto dentro un condotto. Le prime tre prove si risvegliano in qualunque ordine; la porta della camera calda si apre per ultima.",
         "enter": "Entra nell'hammam",
         "completeState": "Il vapore scorre di nuovo",
         "completionEyebrow": "La camera calda si apre",
@@ -1188,7 +1186,6 @@
       "copy": {
         "eyebrow": "Capitolo VIII · Notte fonda",
         "welcomeTitle": "Astri fermi,\nun cielo da riavviare.",
-        "welcomeCopy": "Qui ogni funzione è un'orbita dentro un'altra orbita: deriva dal livello più esterno al più interno. I primi tre strumenti si risvegliano in qualunque ordine; il quadrante si punta per ultimo.",
         "enter": "Entra nell'osservatorio",
         "completeState": "Gli astri hanno ripreso il loro giro",
         "completionEyebrow": "Il cielo si muove",
@@ -1305,6 +1302,7 @@
       "name": "La Camera del Tempo",
       "hour": "Fuori dal tempo",
       "theme": "notte",
+      "ambient": "chiusa",
       "scene": "time",
       "intro": "Nel cuore del palazzo il Meccanismo del Tempo era fermo, e la sala ardeva di un rosso senza fiamma. Accanto alla grande clessidra, ad aspettare il ladro, c'era il Visir.",
       "outro": "Il ladro riuscì a ripristinare il Meccanismo del Tempo. Nel cuore del palazzo il grande congegno riprese a battere, e il suo ritmo corse di sala in sala.",
@@ -1460,7 +1458,6 @@
       "copy": {
         "eyebrow": "Capitolo IX · Fuori dal tempo",
         "welcomeTitle": "Il cuore\ndel palazzo brucia.",
-        "welcomeCopy": "Sei sigilli tengono prigioniero il tempo. Spezzali, in qualunque ordine. Poi resta la clessidra, e il Visir non ti lascerà passare senza lottare.",
         "enter": "Affronta il Visir",
         "completeState": "Il tempo scorre di nuovo",
         "completionEyebrow": "Il Meccanismo del Tempo riparte",
@@ -1633,6 +1630,7 @@
       "name": "La sala dei quaranta ladroni",
       "hour": "Stanza bonus",
       "theme": "officina",
+      "ambient": "chiusa",
       "scene": "treasure",
       "secret": true,
       "intro": "Sotto il palazzo, dietro una porta che non compare su nessuna mappa, il ladro trovò il bottino dei quaranta ladroni, sigillato nella roccia.",
@@ -1652,7 +1650,6 @@
       "copy": {
         "eyebrow": "Stanza bonus · Sottoterra",
         "welcomeTitle": "Un bottino,\nquaranta ladroni.",
-        "welcomeCopy": "Qui ogni funzione è un quoziente. «Apriti sesamo» si pronuncia per ultimo, dopo gli altri tre forzieri.",
         "enter": "Entra nella sala",
         "completeState": "Il tesoro è di nuovo diviso",
         "completionEyebrow": "La roccia si muove",
@@ -1797,7 +1794,6 @@
       "copy": {
         "eyebrow": "Stanza bonus · Pieno giorno",
         "welcomeTitle": "Angoli, ombre\ne una stella.",
-        "welcomeCopy": "Qui si studiano la tangente e le funzioni che dagli angoli tornano indietro: arcoseno, arcocoseno, arcotangente. La cupola armonica suona per ultima, dopo gli altri tre.",
         "enter": "Entra nella madrasa",
         "completeState": "La madrasa è di nuovo in moto",
         "completionEyebrow": "La stella gira",

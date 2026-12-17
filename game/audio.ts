@@ -81,17 +81,43 @@ const AMBIENT_FILES = byName(
   }),
 );
 
+/** Quel che serve di una stanza per sceglierne i suoni d'ambiente. */
+export interface AmbientRoom {
+  slug: string;
+  theme: string;
+  /** Fondo condiviso da più stanze, per esempio `chiusa` per le sale al chiuso. */
+  ambient?: string;
+}
+
 /**
- * Suono d'ambiente di un capitolo in uno stato: `ambient/<slug>-<stato>.mp3`,
- * altrimenti `ambient/<tema>-<stato>.mp3`, altrimenti `ambient/<stato>.mp3`.
+ * Fondo d'ambiente di un capitolo in uno stato: `ambient/<slug>-<stato>.mp3`,
+ * altrimenti il fondo condiviso `ambient/<fondo>-<stato>.mp3`, altrimenti
+ * `ambient/<tema>-<stato>.mp3`, altrimenti `ambient/<stato>.mp3`.
  */
 export function ambientFor(
-  slug: string,
-  theme: string,
+  room: AmbientRoom,
   state: AmbientState,
   files = AMBIENT_FILES,
 ): string | undefined {
-  return files.get(`${slug}-${state}`) ?? files.get(`${theme}-${state}`) ?? files.get(state);
+  return (
+    files.get(`${room.slug}-${state}`) ??
+    (room.ambient ? files.get(`${room.ambient}-${state}`) : undefined) ??
+    files.get(`${room.theme}-${state}`) ??
+    files.get(state)
+  );
+}
+
+/**
+ * I loop d'ambiente di un capitolo in uno stato: il fondo e, se c'è, lo strato
+ * tematico `ambient/<slug>-<stato>-strato.mp3` che suona sopra.
+ */
+export function ambientTracks(
+  room: AmbientRoom,
+  state: AmbientState,
+  files = AMBIENT_FILES,
+): string[] {
+  const layer = files.get(`${room.slug}-${state}-strato`);
+  return [ambientFor(room, state, files), layer].filter((url): url is string => !!url);
 }
 
 /**
@@ -132,10 +158,15 @@ class GameAudio {
   private music?: HTMLAudioElement;
   private musicUrl?: string;
   private ambientGain?: GainNode;
-  private ambientUrls: Partial<Record<AmbientState, string>> = {};
+  private ambientUrls: Partial<Record<AmbientState, readonly string[]>> = {};
   private ambientState: AmbientState = "spento";
-  /** Il loop d'ambiente che suona, con il suo guadagno per la dissolvenza incrociata. */
-  private ambientVoice?: { url: string; source: AudioBufferSourceNode; gain: GainNode };
+  /** I loop d'ambiente che suonano (fondo e strato), ognuno col suo guadagno per le dissolvenze. */
+  private readonly ambientVoices = new Map<
+    string,
+    { source: AudioBufferSourceNode; gain: GainNode }
+  >();
+  /** I loop che si stanno caricando, perché non partano due volte. */
+  private readonly ambientPending = new Set<string>();
   private readonly buffers = new Map<string, Promise<AudioBuffer | null>>();
   private readonly flags: Record<Channel, boolean> = {
     master: readFlag(AUDIO_KEYS.master),
@@ -198,8 +229,8 @@ class GameAudio {
     return this.music?.currentTime ?? 0;
   }
 
-  /** I due loop d'ambiente del capitolo. */
-  setAmbientTracks(urls: Partial<Record<AmbientState, string>>): void {
+  /** I loop d'ambiente del capitolo per ciascuno stato: il fondo e l'eventuale strato. */
+  setAmbientTracks(urls: Partial<Record<AmbientState, readonly string[]>>): void {
     this.ambientUrls = urls;
   }
 
@@ -287,7 +318,7 @@ class GameAudio {
   /** Carica in anticipo gli effetti, perché il primo non arrivi in ritardo. */
   preload(): void {
     for (const name of Object.keys(SFX_GAIN) as Sfx[]) void this.buffer(SFX_FILES.get(name));
-    void this.buffer(this.ambientUrls.acceso);
+    for (const url of this.ambientUrls.acceso ?? []) void this.buffer(url);
   }
 
   private buffer(url: string | undefined): Promise<AudioBuffer | null> {
@@ -309,54 +340,58 @@ class GameAudio {
     this.applyAmbient();
   }
 
+  /** I loop d'ambiente che dovrebbero suonare adesso. */
+  private wantedAmbient(): readonly string[] {
+    const wanted = !this.held && this.flags.master && this.flags.ambient;
+    return wanted ? (this.ambientUrls[this.ambientState] ?? []) : [];
+  }
+
   /**
-   * Suona il loop d'ambiente dello stato corrente e sfuma quello precedente.
-   * Il loop usa un buffer Web Audio, senza lo stacco che `<audio loop>` lascia
-   * fra la fine e l'inizio di un mp3; salta i pochi millesimi di silenzio che
-   * l'encoder aggiunge ai due capi.
+   * Suona i loop d'ambiente dello stato corrente (fondo e strato) e sfuma
+   * quelli che non servono più; un loop presente in entrambi gli stati
+   * continua senza interruzioni. I loop usano un buffer Web Audio, senza lo
+   * stacco che `<audio loop>` lascia fra la fine e l'inizio di un mp3, e
+   * saltano i pochi millesimi di silenzio che l'encoder aggiunge ai due capi.
    */
   private applyAmbient(): void {
     const { context, ambientGain } = this;
     if (!context || !ambientGain) return;
-    const wanted = !this.held && this.flags.master && this.flags.ambient;
-    const url = wanted ? this.ambientUrls[this.ambientState] : undefined;
-    if (this.ambientVoice?.url === url) return;
-    const old = this.ambientVoice;
+    const urls = this.wantedAmbient();
     // Dissolvenza lenta fra i due stati, più breve all'ingresso e allo spegnimento.
-    const fade = !url ? 0.6 : old ? AMBIENT_FADE_SECONDS : 2;
-    this.ambientVoice = undefined;
-    if (old) {
-      const now = context.currentTime;
-      old.gain.gain.cancelScheduledValues(now);
-      old.gain.gain.setValueAtTime(old.gain.gain.value, now);
-      old.gain.gain.linearRampToValueAtTime(0, now + fade);
-      old.source.stop(now + fade + 0.1);
+    const crossfade = this.ambientVoices.size > 0;
+    const fadeOut = urls.length ? AMBIENT_FADE_SECONDS : 0.6;
+    const fadeIn = crossfade ? AMBIENT_FADE_SECONDS : 2;
+    const now = context.currentTime;
+    for (const [url, voice] of this.ambientVoices) {
+      if (urls.includes(url)) continue;
+      voice.gain.gain.cancelScheduledValues(now);
+      voice.gain.gain.setValueAtTime(voice.gain.gain.value, now);
+      voice.gain.gain.linearRampToValueAtTime(0, now + fadeOut);
+      voice.source.stop(now + fadeOut + 0.1);
+      this.ambientVoices.delete(url);
     }
-    if (!url) return;
-    void this.buffer(url).then((buffer) => {
-      // Nel frattempo lo stato può essere cambiato: suona solo l'ultimo richiesto.
-      if (!buffer || this.ambientVoice) return;
-      if (
-        this.held ||
-        !(this.flags.master && this.flags.ambient) ||
-        this.ambientUrls[this.ambientState] !== url
-      ) {
-        return;
-      }
-      const source = context.createBufferSource();
-      source.buffer = buffer;
-      source.loop = true;
-      const trim = Math.min(0.03, buffer.duration / 10);
-      source.loopStart = trim;
-      source.loopEnd = buffer.duration - trim;
-      const gain = context.createGain();
-      const now = context.currentTime;
-      gain.gain.setValueAtTime(0, now);
-      gain.gain.linearRampToValueAtTime(1, now + fade);
-      source.connect(gain).connect(ambientGain);
-      source.start(now, trim);
-      this.ambientVoice = { url, source, gain };
-    });
+    for (const url of urls) {
+      if (this.ambientVoices.has(url) || this.ambientPending.has(url)) continue;
+      this.ambientPending.add(url);
+      void this.buffer(url).then((buffer) => {
+        this.ambientPending.delete(url);
+        // Nel frattempo lo stato può essere cambiato: suona solo se serve ancora.
+        if (!buffer || this.ambientVoices.has(url) || !this.wantedAmbient().includes(url)) return;
+        const source = context.createBufferSource();
+        source.buffer = buffer;
+        source.loop = true;
+        const trim = Math.min(0.03, buffer.duration / 10);
+        source.loopStart = trim;
+        source.loopEnd = buffer.duration - trim;
+        const gain = context.createGain();
+        const start = context.currentTime;
+        gain.gain.setValueAtTime(0, start);
+        gain.gain.linearRampToValueAtTime(1, start + fadeIn);
+        source.connect(gain).connect(ambientGain);
+        source.start(start, trim);
+        this.ambientVoices.set(url, { source, gain });
+      });
+    }
   }
 
   /** Accende o spegne la musica secondo le scelte del giocatore, con dissolvenza. */

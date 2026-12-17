@@ -1,0 +1,24 @@
+<svg version="1.1" id="scale" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="171.82 165.06 480.71 456" xml:space="preserve">
+
+<defs>
+<path id="p0" fill-rule="evenodd" d="scale"/>
+<clipPath id="c0"><use href="#p0" clip-rule="evenodd"/></clipPath>
+<mask id="l0" maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="5000" height="5000"><use href="#p0" fill="#fff" transform="translate(9 0)"/><use href="#p0" fill="#000" transform="translate(20 0)"/></mask>
+<mask id="s0" maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="5000" height="5000"><use href="#p0" fill="#fff" transform="translate(-9 0)"/><use href="#p0" fill="#000" transform="translate(-20 0)"/></mask>
+<path id="p1" fill-rule="evenodd" d="parts"/>
+<clipPath id="c1"><use href="#p1" clip-rule="evenodd"/></clipPath>
+<mask id="l1" maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="5000" height="5000"><use href="#p1" fill="#fff" transform="translate(9 0)"/><use href="#p1" fill="#000" transform="translate(20 0)"/></mask>
+<mask id="s1" maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="5000" height="5000"><use href="#p1" fill="#fff" transform="translate(-9 0)"/><use href="#p1" fill="#000" transform="translate(-20 0)"/></mask>
+<path id="p2" fill-rule="evenodd" d="M646.539,615.053c-0.987-17.815-13.153-29.961-28.673-37.547&#10;&#9;&#9;c-14.997-7.329-37.794-3.333-53.572-3.333c-10.499,0-20.999,0-31.5,0c-7.341,0-0.058-14.975-3.487-14.983&#10;&#9;&#9;c-19.423-0.047-38.847-0.094-58.27-0.141c0.084-6.063,0.166-12.128,0.25-18.191c-10.629,0-21.26,0-31.89,0&#10;&#9;&#9;c29.616-18.276,27.605-54.403-2.605-70.559c15.143-23.002,25.701-48.91,24.348-76.93c-1.397-28.899-11.936-55.632-21.15-82.821&#10;&#9;&#9;c-5.293-15.622-9.128-28.692-11.108-45.01c-0.709-5.841-0.185-11.959-0.185-17.829c0-5.822-2.613-18.914,0-24.182&#10;&#9;&#9;c1.202-2.424,5.947-3.381,7.741-5.642c2.406-3.029,4.659-5.47,5.965-9.088c2.445-6.779,3.654-15.102,0.526-22.011&#10;&#9;&#9;c-7.058-15.586-21.825-15.73-36.444-15.73c-13.013,0-24.054,10.184-25.16,23.293c-0.562,6.661,1.177,13.951,5.274,19.223&#10;&#9;&#9;c3.499,4.504,10.602,6.98,10.602,12.583c0,15.058,0.818,30.256-0.873,45.231c-1.818,16.098-7.4,30.244-12.65,45.607&#10;&#9;&#9;c-8.795,25.741-17.852,50.819-19.01,78.156c-1.101,25.947,9.143,53.963,24.576,74.577c-30.072,16.296-32.676,52.646-2.567,70.736&#10;&#9;&#9;c-5.077,0-10.154,0-15.229,0c-2.835,0-15.738-1.933-17.837,0c-1.79,1.648,0,14.352,0,17.093c0,1.084-9.361,0.493-10.538,0.493&#10;&#9;&#9;c-14.535,0-29.07,0-43.606,0c-9.577,0,2.171,14.655-6.474,14.717c-14.009,0.101-28.018,0.203-42.026,0.305&#10;&#9;&#9;c-9.023,0.064-20.938-1.955-29.729,0.361c-11.763,3.098-21.017,6.638-30.603,14.227c-9.993,7.912-11.103,15.138-12.811,27.394&#10;&#9;&#9;c133.639,0,267.277,0,400.915,0C601.337,615.053,623.937,615.053,646.539,615.053z"/>
+<clipPath id="c2"><use href="#p2" clip-rule="evenodd"/></clipPath>
+<mask id="l2" maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="5000" height="5000"><use href="#p2" fill="#fff" transform="translate(9 0)"/><use href="#p2" fill="#000" transform="translate(20 0)"/></mask>
+<mask id="s2" maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="5000" height="5000"><use href="#p2" fill="#fff" transform="translate(-9 0)"/><use href="#p2" fill="#000" transform="translate(-20 0)"/></mask>
+</defs><g id="parts">
+<use href="#p0" fill="#e0b04a"/><g clip-path="url(#c0)"><use href="#p0" fill="#f4d98e" mask="url(#l0)"/><use href="#p0" fill="#c4923c" mask="url(#s0)"/></g>
+<use href="#p1" fill="#e0b04a"/><g clip-path="url(#c1)"><use href="#p1" fill="#f4d98e" mask="url(#l1)"/><use href="#p1" fill="#c4923c" mask="url(#s1)"/></g>
+<use href="#p2" fill="#e0b04a"/><g clip-path="url(#c2)"><use href="#p2" fill="#f4d98e" mask="url(#l2)"/><use href="#p2" fill="#c4923c" mask="url(#s2)"/></g>
+<use href="#p0" fill="none" stroke="#3a2418" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+<use href="#p1" fill="none" stroke="#3a2418" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+<use href="#p2" fill="none" stroke="#3a2418" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+</svg>
