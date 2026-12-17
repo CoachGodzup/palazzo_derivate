@@ -30,6 +30,21 @@ Ogni archivio va in una **cartella nuova e vuota** dentro la cartella temporanea
 - Preferisci SVG (`Vector/`) o PNG ad alta risoluzione (`Retina`, `Double`, `2x`). Annota se il contorno va riportato a `#3a2418` e come scaldare i colori.
 - Se nessun asset va bene per un oggetto, dillo chiaramente e proponi il ripiego più semplice (un asset simile ricolorato, oppure un raccordo SVG minimo).
 
+## Asset piatti: ombreggiarli come la sala
+
+Se un asset scelto è **completamente piatto** (un solo colore per forma) e la sala ha oggetti ombreggiati, rendilo coerente con **lo stile della sala**, non con uno stile nuovo. Prima guarda come sono ombreggiati gli oggetti già presenti (gli SVG della cartella e il codice della sala). Lo stile delle sale, deciso il 2026-12-17 sulla bilancia della cucina, è quello del forno (`game/assets/kitchen/forno.svg`):
+
+- tinta piena di base, più **una fascia chiara** dal lato della luce e **una fascia scura** dal lato opposto, tinte piene, senza gradienti;
+- le fasce sono **staccate dal bordo** e ne seguono il profilo; niente contorno sulle fasce, il contorno `#3a2418` resta solo all'esterno;
+- pezzi verticali: luce a sinistra, ombra a destra; pezzi orizzontali: luce in alto, ombra in basso;
+- tre toni in tutto (ombra, base, luce) presi dalla palette della sala; per l'ottone `#c4923c`, `#e0b04a`, `#f4d98e`.
+
+Lo fa lo script `scripts/ombreggia-fasce.py` (istruzioni nell'intestazione): parte dall'originale piatto e prende asse, distacco e larghezza della fascia in unità del viewBox. Valori di partenza: distacco ≈ 2 % e fascia ≈ 2,5 % del lato maggiore per i pezzi grandi (fusto della bilancia: 9 e 11 su 480), metà per quelli sottili. Ricontrolla sempre in scena accanto agli altri oggetti.
+
+L'ombreggiatura «sodacan» a livelli concentrici (https://commons.wikimedia.org/wiki/User:Ashoppio/sodacan) **non** si abbina alle sale: provata sulla bilancia e scartata. Usala solo se una sala futura la adotta per tutti i suoi oggetti.
+
+Annota nel brief quali asset hai ombreggiato e con quali parametri.
+
 ## Consegna
 
 Nella cartella temporanea della sala crea:
