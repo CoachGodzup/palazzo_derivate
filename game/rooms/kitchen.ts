@@ -13,10 +13,12 @@
  *   ferma, la zuppa immobile e le ciotole vuote; acceso la fiamma guizza, la
  *   zuppa fa bolle e vapore e le ciotole si riempiono una dopo l'altra, ognuna
  *   con meno zuppa della precedente (1/x);
- * - `balance`: la bilancia a giogo su un piedistallo di legno; spenta è bloccata
- *   storta (la farina pesa); accesa oscilla e si equilibra, mentre il sale cade
+ * - `balance`: la bilancia a giogo di ottone (bracci a ricciolo, fusto a
+ *   balaustro) su un piedistallo di legno; spenta è bloccata storta (la farina
+ *   pesa); accesa oscilla e si equilibra, mentre il sale cade
  *   a pizzichi e la farina si divide in porzioni (4/x contro 3x);
- * - `mortar`: il mortaio su un ceppo; spento il pestello è fermo e i grani
+ * - `mortar`: il mortaio su un ceppo; il pestello di legno intero esce dalla
+ *   ciotola grazie a un clip sulla bocca; spento è fermo nella ciotola e i grani
  *   interi; acceso pesta, a ogni colpo una nuvoletta di spezie, e i grani
  *   diventano polvere;
  * - `oven` (l'uscita): il grande forno a cupola al centro, sulla scena; spento
@@ -25,18 +27,16 @@
  *
  * A stanza completata i camini delle cupolette oltre le finestre cominciano a
  * fumare. Asset in `assets/kitchen/` (forno, pani, mortaio, aglio,
- * peperoncino, melograno, legna, e i pezzi di pentola, bilancia e pestello già
- * del bazar) e `assets/tower/arch/` (maiolica). Fiamme a goccia disegnate in
+ * peperoncino, melograno, legna, pentola, bilancia a giogo e pestello) e `assets/tower/arch/` (maiolica). Fiamme a goccia disegnate in
  * codice, senza shader; pavimento, nicchia, fornello, mensole, giare, ciotole,
  * ceppo, piedistallo e cupolette sono raccordi SVG. Crediti in `CREDITS.md`.
  */
 import "./kitchen.css";
 import type { SceneDefinition } from "../scene";
+import { SCALES_ICON, scales } from "./balance-art";
 import { sky } from "./sky";
+import { steamSurface } from "../steam";
 import aglio from "../assets/kitchen/aglio.svg";
-import balBeam from "../assets/kitchen/bilancia-giogo.svg";
-import balHanger from "../assets/kitchen/bilancia-gancio.svg";
-import balPan from "../assets/kitchen/bilancia-piatto.svg";
 import oven from "../assets/kitchen/forno.svg";
 import legna from "../assets/kitchen/legna.svg";
 import melograno from "../assets/kitchen/melograno.svg";
@@ -45,7 +45,7 @@ import paneCotto from "../assets/kitchen/pane-cotto.svg";
 import paneCrudo from "../assets/kitchen/pane-crudo.svg";
 import peperoncino from "../assets/kitchen/peperoncino.svg";
 import pentola from "../assets/kitchen/pentola.svg";
-import pestello from "../assets/kitchen/pestello.svg";
+import pestello from "../assets/kitchen/pestello-legno.svg";
 import cloud from "../assets/sky/cloud2.png";
 import dado from "../assets/tower/arch/dado.png";
 
@@ -129,6 +129,9 @@ const WINDOWS = [
 /** Nicchia ad arco acuto dietro il forno. */
 const NICHE = { cx: 640, half: 222, spring: 200, apex: -20, bottom: FLOOR - 64 };
 
+/** Fumo di legna: lo stesso vapore dell'hammam, più grigio e più lento. */
+const SMOKE = { color: "#e6dfd4", shade: "#857b70", speed: 0.7, res: 1.4 } as const;
+
 /** Cupoletta con il suo camino, vista di fronte; `base` è la quota del davanzale. */
 function skyline(cx: number, base: number, chimneyAt: number[], small: boolean): string {
   const s = small ? 0.62 : 1;
@@ -149,15 +152,17 @@ function skyline(cx: number, base: number, chimneyAt: number[], small: boolean):
       ) +
       group(
         "when-on sky-fade",
-        [0, 1, 2]
-          .map((p) =>
-            group(
-              "kt-smoke kt-center",
-              image(cloud, x - 15 * s, top - 62 * s, 30 * s, 24 * s),
-              `--d:${(p * 1.3 + i * 0.4).toFixed(1)}s`,
-            ),
-          )
-          .join(""),
+        // Fumo dello shader del vapore; le nuvolette sono la riserva senza WebGL.
+        `<g transform="translate(${x - 32 * s} ${top - 152 * s})">${steamSurface(64 * s, 118 * s, { ...SMOKE, seed: 0.7 + i * 1.3, density: 1 })}</g>` +
+          [0, 1, 2]
+            .map((p) =>
+              group(
+                "kt-smoke kt-center",
+                image(cloud, x - 15 * s, top - 62 * s, 30 * s, 24 * s),
+                `--d:${(p * 1.3 + i * 0.4).toFixed(1)}s`,
+              ),
+            )
+            .join(""),
       )
     );
   };
@@ -427,17 +432,19 @@ function potMechanism(): string {
         bubble(40, my - 5, 8, 1.1) +
         bubble(-4, my - 6, 5, 1.6),
     );
+  // Vapore dello shader dell'hammam; le nuvolette sono la riserva senza WebGL.
   const steam = group(
     "when-on",
-    [-30, 4, 36]
-      .map((x, i) =>
-        group(
-          "kt-steam kt-center",
-          image(cloud, x - 22, my - 36, 44, 35),
-          `--d:${(i * 0.9).toFixed(1)}s`,
-        ),
-      )
-      .join(""),
+    `<g transform="translate(-80 ${my - 176})">${steamSurface(160, 180, { seed: 4.1, density: 1, shade: "#b8a283", res: 1.4 })}</g>` +
+      [-30, 4, 36]
+        .map((x, i) =>
+          group(
+            "kt-steam kt-center",
+            image(cloud, x - 22, my - 36, 44, 35),
+            `--d:${(i * 0.9).toFixed(1)}s`,
+          ),
+        )
+        .join(""),
   );
   const bowls = [-84, -28, 28, 84]
     .map((x, i) => at(x, 36, bowl(0, [0.95, 0.78, 0.62, 0.5][i] ?? 0.5, 0.5 + i * 0.9)))
@@ -448,51 +455,32 @@ function potMechanism(): string {
 /* --- La bilancia delle dosi ---------------------------------------------- */
 
 /*
- * La bilancia: pezzi dal bazar (riquadro 389 × 400, scala `BAL_K`); `bx`/`by`
- * portano le coordinate originali nel meccanismo. Il piedistallo è di legno.
+ * La bilancia: la «scale» di cactus_cowboy rimontata da `balance-art.ts`, su
+ * un piedistallo di legno. Spenta il giogo è bloccato storto, con la farina
+ * che pesa a sinistra; accesa oscilla e si equilibra.
  */
-const BAL_K = 0.62;
-const BAL_S = 1.05;
-const bx = (sx: number): number => (sx - 192.5) * BAL_K;
-const by = (sy: number): number => -250 + sy * BAL_K;
-const PIVOT = { x: bx(193.5), y: by(150) };
+const BAL_K = 0.32;
 const PED = 58;
+const TILT = 9;
+const SC = scales(BAL_K);
 
-/** Mucchietto di polvere con contorno, per i piatti. */
-const heap = (x0: number, y: number, w: number, h: number, fill: string): string =>
-  path(`M ${x0} ${y} Q ${x0 + w / 2} ${y - h * 2} ${x0 + w} ${y} Z`, fill, 4);
-
-/** Piatto: `dx` lo sposta a destra, `heaps` sono i mucchietti di polvere. */
-function pan(dx: number, heaps: string, className: string, dy: number): string {
-  return (
-    `<g transform="translate(0 ${dy})"><g class="${className}">` +
-    heaps +
-    image(balPan, bx(-10 + dx), by(151), 154 * BAL_K, 254 * BAL_K) +
-    `</g></g>`
-  );
-}
+/** Mucchietto di polvere con contorno, sul piatto. */
+const heap = (side: "l" | "r", dx: number, w: number, h: number, fill: string): string =>
+  SC.heap(side, dx, w, h, fill, INK, 3);
 
 function balanceMechanism(): string {
-  const beam = (attrs: string): string =>
-    `<g ${attrs}>${image(balBeam, bx(38), by(126), 310 * BAL_K, 44 * BAL_K)}</g>`;
-  const tilt = 9;
-  const drop = Math.sin((tilt * Math.PI) / 180) * (PIVOT.x - bx(69));
-  const top = by(-40);
-  const post =
-    rect(-168, top, 22, 74 - top, "#a0602e", 4, 6) +
-    rect(-168, top, PIVOT.x + 180, 18, "#a0602e", 4, 6) +
-    `<path d="M ${PIVOT.x} ${top + 18} L ${PIVOT.x} ${by(-6)}" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>`;
+  const drop = SC.drop(TILT);
   // Farina a sinistra (un mucchio grande, poi tre porzioni), sale a destra.
-  const flourBig = heap(bx(36), by(345), 66, 30, "#f6efdc");
+  const flourBig = heap("l", 0, 66, 17, "#f6efdc");
   const flourParts =
-    heap(bx(24), by(345), 38, 15, "#f6efdc") +
-    heap(bx(60), by(345), 38, 15, "#f6efdc") +
-    heap(bx(96), by(345), 38, 15, "#f6efdc");
-  const saltBig = (dx: number): string => heap(bx(40 + dx), by(345), 56, 22, "#dcecf4");
+    heap("l", -26, 28, 10, "#f6efdc") +
+    heap("l", 0, 28, 10, "#f6efdc") +
+    heap("l", 26, 28, 10, "#f6efdc");
+  const salt = heap("r", 0, 52, 13, "#dcecf4");
   const grains = [0, 1, 2]
     .map(
       (i) =>
-        `<circle class="kt-grain" cx="${bx(251 + 68) + (i - 1) * 12}" cy="${by(190)}" r="4.5" fill="#dcecf4" stroke="${INK}" stroke-width="2" style="--d:${(i * 0.55).toFixed(2)}s"/>`,
+        `<circle class="kt-grain" cx="${(SC.ax(657) + (i - 1) * 12).toFixed(1)}" cy="${SC.ay(330) - 14}" r="4.5" fill="#dcecf4" stroke="${INK}" stroke-width="2" style="--d:${(i * 0.55).toFixed(2)}s"/>`,
     )
     .join("");
   const pedestal =
@@ -501,22 +489,21 @@ function balanceMechanism(): string {
     rect(-132, -PED - 12, 200, 16, WOOD, 4, 5) +
     `<path d="M -90 ${-PED + 10} V -8 M -30 ${-PED + 10} V -8 M 30 ${-PED + 10} V -8" stroke="${INK}" stroke-width="3" opacity="0.45"/>`;
   const art =
-    rect(-196, 58, 78, 22, "#8a4f26", 5, 6) +
-    post +
+    SC.stand +
     group(
       "when-off",
-      pan(0, flourBig, "", drop) +
-        pan(251, saltBig(0), "", -drop) +
-        beam(`transform="rotate(${-tilt} ${PIVOT.x} ${PIVOT.y})"`),
+      SC.pan("l", flourBig, "", drop) +
+        SC.pan("r", salt, "", -drop) +
+        SC.beam(`transform="rotate(${-TILT} ${SC.ax(412.5)} ${SC.ay(98)})"`),
     ) +
     group(
       "when-on",
-      pan(0, flourParts, "kt-pan kt-pan-l", 0) +
-        pan(251, saltBig(0), "kt-pan kt-pan-r", 0) +
-        beam(`class="kt-beam"`) +
+      SC.pan("l", flourParts, "kt-pan kt-pan-l", 0) +
+        SC.pan("r", salt, "kt-pan kt-pan-r", 0) +
+        SC.beam(`class="kt-beam"`) +
         grains,
     ) +
-    image(balHanger, bx(163), by(-10), 60 * BAL_K, 272 * BAL_K);
+    SC.knob;
   // Il sacco di farina a terra, accanto al piedistallo.
   const sack =
     shadow(110, 6, 44, 8, 0.3) +
@@ -524,10 +511,9 @@ function balanceMechanism(): string {
     path("M 82 -52 Q 111 -68 140 -52 Q 111 -46 82 -52 Z", "#f6efdc", 4) +
     `<path d="M 90 -8 Q 86 -26 92 -42" fill="none" stroke="#f6efdc" stroke-width="5" stroke-linecap="round"/>` +
     `<path d="M 96 -30 Q 111 -24 126 -30" fill="none" stroke="#a87d44" stroke-width="3" stroke-linecap="round" opacity="0.7"/>`;
-  const s = BAL_S;
   return (
     pedestal +
-    `<g transform="translate(${(38 * s).toFixed(1)} ${(-PED - 12 - 80 * s).toFixed(1)}) scale(${s})">${art}</g>` +
+    `<g transform="translate(-32 ${-PED - 9})">${art}</g>` +
     `<g transform="translate(40 0)">${sack}</g>`
   );
 }
@@ -575,10 +561,17 @@ function mortarMechanism(): string {
   const onPowder =
     `<path d="M -42 ${rimY + 3} Q -20 ${rimY - 14} 0 ${rimY - 15} Q 24 ${rimY - 14} 42 ${rimY + 3} Z" fill="#d9622b" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>` +
     `<path d="M -26 ${rimY - 1} Q -6 ${rimY - 10} 16 ${rimY - 5}" fill="none" stroke="#f0904a" stroke-width="3" stroke-linecap="round"/>`;
-  // Pestello (riquadro 505 × 426): la testa va in alto a destra, la punta nel mortaio.
-  const ps = 0.3;
+  // Pestello (riquadro 43,34 × 45,61, scala 3): la testa tonda è in basso a
+  // sinistra, l'impugnatura in alto a destra. Il clip sta su un gruppo esterno
+  // all'animazione: giù la testa non sporge dalla parete della ciotola (resta
+  // sopra la bocca o dentro l'ellisse interna), su si vede intero.
+  const ps = 3;
+  const clipId = "kt-pestle-clip";
+  const pestleClip =
+    `<defs><clipPath id="${clipId}"><rect x="-200" y="-1000" width="400" height="${(1000 + rimY + 1).toFixed(1)}"/>` +
+    `<ellipse cx="0" cy="${rimY + 1}" rx="${rx - 9}" ry="${ry - 3.5}"/></clipPath></defs>`;
   const pestle = (className: string): string =>
-    `<g class="${className}">${image(pestello, -34, rimY + 6 - 426 * ps, 505 * ps, 426 * ps)}</g>`;
+    `<g class="${className}">${image(pestello, -40, rimY + 22 - 45.61 * ps, 43.34 * ps, 45.61 * ps)}</g>`;
   const dust = [0, 1, 2]
     .map(
       (i) =>
@@ -599,8 +592,11 @@ function mortarMechanism(): string {
     back +
     group("when-off", offGrains) +
     group("when-on", onPowder) +
+    pestleClip +
+    `<g clip-path="url(#${clipId})">` +
     group("when-off", pestle("")) +
     group("when-on", pestle("kt-pestle")) +
+    `</g>` +
     front +
     group("when-on", dust + flecks)
   );
@@ -666,17 +662,19 @@ function ovenMechanism(): string {
       )
     );
   });
+  // Fumo dello shader del vapore; le nuvolette sono la riserva senza WebGL.
   const smoke = group(
     "when-on",
-    [0, 1, 2]
-      .map((i) =>
-        group(
-          "kt-smoke kt-center",
-          image(cloud, -22, top - 30, 44, 35),
-          `--d:${(i * 1.3).toFixed(1)}s`,
-        ),
-      )
-      .join(""),
+    `<g transform="translate(-75 ${top - 163})">${steamSurface(150, 180, { ...SMOKE, seed: 2.4, density: 1 })}</g>` +
+      [0, 1, 2]
+        .map((i) =>
+          group(
+            "kt-smoke kt-center",
+            image(cloud, -22, top - 30, 44, 35),
+            `--d:${(i * 1.3).toFixed(1)}s`,
+          ),
+        )
+        .join(""),
   );
   return (
     shadow(0, FLOOR + 30, 190, 12, 0.28) +
@@ -707,7 +705,7 @@ export const KITCHEN: SceneDefinition = {
         oven: { x: 640, y: -50, scale: 0.92 },
         pot: { x: 490, y: 640, scale: 0.66 },
         mortar: { x: 810, y: 640, scale: 0.72 },
-        balance: { x: 720, y: 880, scale: 0.6 },
+        balance: { x: 700, y: 752, scale: 0.58 },
       },
     },
   },
@@ -721,7 +719,7 @@ export const KITCHEN: SceneDefinition = {
   layers: ["oven", "pot", "balance", "mortar"],
   icons: {
     pot: icon(pentola),
-    balance: icon(balPan),
+    balance: icon(SCALES_ICON),
     mortar: icon(mortaio),
     oven: icon(oven),
   },

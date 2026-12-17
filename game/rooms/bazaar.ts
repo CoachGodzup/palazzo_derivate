@@ -29,12 +29,10 @@
  */
 import "./bazaar.css";
 import type { SceneDefinition } from "../scene";
+import { SCALES_ICON, scales } from "./balance-art";
 import { FLASK_CORK, FLASK_OUTER } from "./bazaar-paths";
 import booksRed from "../assets/bazaar/books_red.svg";
 import booksTeal from "../assets/bazaar/books_teal.svg";
-import balBeam from "../assets/bazaar/bal_beam.svg";
-import balHanger from "../assets/bazaar/bal_hanger.svg";
-import balPan from "../assets/bazaar/bal_pan.svg";
 import cabinet from "../assets/bazaar/cabinet.svg";
 import cauldron from "../assets/bazaar/cauldron.svg";
 import cauldronCopper from "../assets/bazaar/cauldron_copper.svg";
@@ -44,7 +42,7 @@ import drop from "../assets/bazaar/drop.svg";
 import sailRed from "../assets/bazaar/sail_red.png";
 import sailSaffron from "../assets/bazaar/sail_saffron.png";
 import sailTeal from "../assets/bazaar/sail_teal.png";
-import pestleSvg from "../assets/bazaar/pestle.svg";
+import pestleSvg from "../assets/kitchen/pestello-legno.svg";
 import tripod from "../assets/bazaar/tripod.png";
 import column from "../assets/tower/arch/column.png";
 import dado from "../assets/tower/arch/dado.png";
@@ -534,28 +532,16 @@ function alembicArt(): string {
 }
 
 /*
- * Il bilancino: un bilancino d'ottone appeso a un sostegno di legno. I pezzi
- * vengono da un unico disegno (riquadro 389 × 400) e qui si rimettono insieme
- * con la scala `BAL_K`; `bx`/`by` portano le coordinate originali nella sala.
+ * Il bilancino: la bilancia a giogo di ottone (`balance-art.ts`, «scale» di
+ * cactus_cowboy) appoggiata sul tavolo; origine al centro del fulcro, base del
+ * fusto a y = 0.
  */
-const BAL_K = 0.62;
-const bx = (sx: number): number => (sx - 192.5) * BAL_K;
-const by = (sy: number): number => -250 + sy * BAL_K;
-/** Perno del giogo, nelle coordinate della sala. */
-const PIVOT = { x: bx(193.5), y: by(150) };
+const SC = scales(0.42);
+const TILT = 8;
 
-/** Piatto con il suo mucchietto di polvere; `dx` sposta il piatto destro. */
-function pan(dx: number, powder: string, className: string, dy: number): string {
-  const heap =
-    `<path d="M ${bx(30 + dx)} ${by(345)} Q ${bx(69 + dx)} ${by(270)} ${bx(108 + dx)} ${by(345)} Z" ` +
-    `fill="${powder}" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>`;
-  return (
-    `<g transform="translate(0 ${dy})"><g class="${className}">` +
-    heap +
-    image(balPan, bx(-10 + dx), by(151), 154 * BAL_K, 254 * BAL_K) +
-    `</g></g>`
-  );
-}
+/** Piatto con il suo mucchietto di polvere. */
+const powderHeap = (side: "l" | "r", fill: string): string =>
+  SC.heap(side, 0, 74, 20, fill, INK, 3.5);
 
 /**
  * Il bilancino: su un piatto il numeratore, sull'altro il denominatore. Spento
@@ -563,31 +549,22 @@ function pan(dx: number, powder: string, className: string, dy: number): string 
  * con lui: il quoziente si confronta, non si divide pezzo per pezzo.
  */
 function balanceArt(): string {
-  const beam = (attrs: string): string =>
-    `<g ${attrs}>${image(balBeam, bx(38), by(126), 310 * BAL_K, 44 * BAL_K)}</g>`;
-  const tilt = 9;
-  const drop = Math.sin((tilt * Math.PI) / 180) * (PIVOT.x - bx(69));
-  const top = by(-40);
-  const post =
-    `<rect x="-168" y="${top}" width="22" height="${74 - top}" rx="4" fill="#a0602e" stroke="${INK}" stroke-width="7"/>` +
-    `<rect x="-168" y="${top}" width="${PIVOT.x + 180}" height="18" rx="4" fill="#a0602e" stroke="${INK}" stroke-width="7"/>` +
-    `<rect x="-196" y="58" width="78" height="22" rx="5" fill="#8a4f26" stroke="${INK}" stroke-width="7"/>` +
-    `<path d="M ${PIVOT.x} ${top + 18} L ${PIVOT.x} ${by(-6)}" stroke="${INK}" stroke-width="7" stroke-linecap="round"/>`;
+  const drop = SC.drop(TILT);
   return (
-    post +
+    SC.stand +
     group(
       "when-off",
-      pan(0, "#a35a52", "", drop) +
-        pan(251, "#5a8a84", "", -drop) +
-        beam(`transform="rotate(${-tilt} ${PIVOT.x} ${PIVOT.y})"`),
+      SC.pan("l", powderHeap("l", "#a35a52"), "", drop) +
+        SC.pan("r", powderHeap("r", "#5a8a84"), "", -drop) +
+        SC.beam(`transform="rotate(${-TILT} ${SC.ax(412.5)} ${SC.ay(98)})"`),
     ) +
     group(
       "when-on",
-      pan(0, "#d94f4f", "bz-pan bz-pan-l", 0) +
-        pan(251, "#3fb6a8", "bz-pan bz-pan-r", 0) +
-        beam(`class="bz-beam"`),
+      SC.pan("l", powderHeap("l", "#d94f4f"), "bz-pan bz-pan-l", 0) +
+        SC.pan("r", powderHeap("r", "#3fb6a8"), "bz-pan bz-pan-r", 0) +
+        SC.beam(`class="bz-beam"`),
     ) +
-    image(balHanger, bx(163), by(-10), 60 * BAL_K, 272 * BAL_K) +
+    SC.knob +
     group("when-on sparkles", sparkle(-150, -150, 34) + sparkle(150, -170))
   );
 }
@@ -670,9 +647,12 @@ function portalBackground(): string {
  * Riquadri 765 × 535 (ciotola) e 505 × 426 (pestello), stessa scala `mk`.
  */
 function compoundMechanism(): string {
-  // Pestello (riquadro 505 × 426, scala 0.15): la testa entra nella bocca.
+  // Pestello (riquadro 43,34 × 45,61, scala 1,6): la testa tonda in basso a
+  // sinistra entra nella bocca. Il clip sta su un gruppo esterno all'animazione:
+  // giù la testa non sporge dalla parete, su si vede intero.
+  const ps = 1.6;
   const pestle = (className: string): string =>
-    `<g class="${className}">${image(pestleSvg, 8.6, -141, 75.75, 63.9)}</g>`;
+    `<g class="${className}">${image(pestleSvg, -17, MORTAR_RIM.cy + 12 - 45.61 * ps, 43.34 * ps, 45.61 * ps)}</g>`;
   const base = MORTAR_RIM.cy - 4;
   const { cy, rx, ry } = MORTAR_RIM;
   return (
@@ -690,11 +670,23 @@ function compoundMechanism(): string {
           "when-on",
           `<ellipse cx="0" cy="${cy + 1.5}" rx="${rx - 11}" ry="${ry - 3.5}" fill="#c79bea" stroke="${INK}" stroke-width="3"/>`,
         ) +
+        pestleClip() +
+        `<g clip-path="url(#bz-pestle-clip)">` +
         group("when-off", pestle("")) +
         group("when-on", pestle("bz-pestle")) +
+        `</g>` +
         mortarFront(),
     ) +
     group("when-on sparkles", sparkle(-80, -146, 34) + sparkle(84, -116, 28))
+  );
+}
+
+/** Clip del pestello: tutto sopra l'orlo, più l'ellisse interna della bocca. */
+function pestleClip(): string {
+  const { cy, rx, ry } = MORTAR_RIM;
+  return (
+    `<defs><clipPath id="bz-pestle-clip"><rect x="-200" y="-1000" width="400" height="${1000 + cy + 1}"/>` +
+    `<ellipse cx="0" cy="${cy + 1}" rx="${rx - 9}" ry="${ry - 3}"/></clipPath></defs>`
   );
 }
 
@@ -742,7 +734,7 @@ const flaskMechanism = (): string =>
   group("when-off", sack(-96, TABLE_H + 22, "#a35a52") + sack(96, TABLE_H + 22, "#5a8a84")) +
   group("when-on", sack(-96, TABLE_H + 22, "#d94f4f") + sack(96, TABLE_H + 22, "#3fb6a8"));
 const stillMechanism = (): string => onTable(190, 74, 0.56, 10, 146, alembicArt());
-const essenceMechanism = (): string => onTable(190, 70, 0.58, -38, 80, balanceArt());
+const essenceMechanism = (): string => onTable(190, 70, 0.56, 0, 0, balanceArt());
 
 const icon = (href: string): string => `<img src="${href}" alt="" />`;
 
@@ -780,7 +772,7 @@ export const BAZAAR: SceneDefinition = {
   icons: {
     flask: icon(cauldron),
     still: icon(cauldronCopper),
-    essence: icon(balPan),
+    essence: icon(SCALES_ICON),
     compound: icon(mortarIcon),
   },
 };

@@ -1,0 +1,24 @@
+<svg version="1.1" id="scale" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="356.38 1.11 112.63 175.95" xml:space="preserve">
+
+<defs>
+<path id="p0" fill-rule="evenodd" d="scale"/>
+<clipPath id="c0"><use href="#p0" clip-rule="evenodd"/></clipPath>
+<mask id="l0" maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="5000" height="5000"><use href="#p0" fill="#fff" transform="translate(9 0)"/><use href="#p0" fill="#000" transform="translate(20 0)"/></mask>
+<mask id="s0" maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="5000" height="5000"><use href="#p0" fill="#fff" transform="translate(-9 0)"/><use href="#p0" fill="#000" transform="translate(-20 0)"/></mask>
+<path id="p1" fill-rule="evenodd" d="parts"/>
+<clipPath id="c1"><use href="#p1" clip-rule="evenodd"/></clipPath>
+<mask id="l1" maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="5000" height="5000"><use href="#p1" fill="#fff" transform="translate(9 0)"/><use href="#p1" fill="#000" transform="translate(20 0)"/></mask>
+<mask id="s1" maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="5000" height="5000"><use href="#p1" fill="#fff" transform="translate(-9 0)"/><use href="#p1" fill="#000" transform="translate(-20 0)"/></mask>
+<path id="p2" fill-rule="evenodd" d="M422.346,171.056c18.2-8.004,39.663-21.738,40.585-44.182&#10;&#9;&#9;c0.515-12.535-1.611-24.43-3.318-36.874c-1.523-11.118-4.174-20.317-17.506-21.57c5.411-17.227-3.563-29.9-19.404-35.528&#10;&#9;&#9;c11.896-8.341,5.352-25.789-8.9-25.789c-13.538,0-21.836,15.394-10.754,25.397c-16.726,6.11-23.614,17.832-19.121,35.528&#10;&#9;&#9;c-14.725,1.281-16.249,12.684-18.188,24.647c-2.303,14.211-5.509,26.7-1.339,40.791c3.316,11.208,12.324,21.628,21.296,28.912&#10;&#9;&#9;C397.13,171.673,408.159,171.056,422.346,171.056z"/>
+<clipPath id="c2"><use href="#p2" clip-rule="evenodd"/></clipPath>
+<mask id="l2" maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="5000" height="5000"><use href="#p2" fill="#fff" transform="translate(9 0)"/><use href="#p2" fill="#000" transform="translate(20 0)"/></mask>
+<mask id="s2" maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="5000" height="5000"><use href="#p2" fill="#fff" transform="translate(-9 0)"/><use href="#p2" fill="#000" transform="translate(-20 0)"/></mask>
+</defs><g id="parts">
+<use href="#p0" fill="#e0b04a"/><g clip-path="url(#c0)"><use href="#p0" fill="#f4d98e" mask="url(#l0)"/><use href="#p0" fill="#c4923c" mask="url(#s0)"/></g>
+<use href="#p1" fill="#e0b04a"/><g clip-path="url(#c1)"><use href="#p1" fill="#f4d98e" mask="url(#l1)"/><use href="#p1" fill="#c4923c" mask="url(#s1)"/></g>
+<use href="#p2" fill="#e0b04a"/><g clip-path="url(#c2)"><use href="#p2" fill="#f4d98e" mask="url(#l2)"/><use href="#p2" fill="#c4923c" mask="url(#s2)"/></g>
+<use href="#p0" fill="none" stroke="#3a2418" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+<use href="#p1" fill="none" stroke="#3a2418" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+<use href="#p2" fill="none" stroke="#3a2418" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+</svg>

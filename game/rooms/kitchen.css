@@ -114,11 +114,11 @@
 
 /*
  * Bilancia: il giogo parte storto (come da spento), oscilla smorzandosi e si
- * ferma in equilibrio. I piatti seguono (9° di giogo = circa 15 px).
+ * ferma in equilibrio. I piatti seguono (9° di giogo = circa 12 px).
  */
 .layer.is-on .kt-beam {
   transform-box: fill-box;
-  transform-origin: 50.3% 54.5%;
+  transform-origin: 49.8% 67.8%;
   animation: kt-swing 3.6s ease-in-out both;
 }
 
@@ -153,19 +153,19 @@
 
 @keyframes kt-pan-l {
   0% {
-    transform: translateY(15px);
+    transform: translateY(12.4px);
   }
   20% {
-    transform: translateY(-10px);
+    transform: translateY(-8.3px);
   }
   40% {
-    transform: translateY(6px);
+    transform: translateY(4.8px);
   }
   60% {
-    transform: translateY(-3px);
+    transform: translateY(-2.2px);
   }
   80% {
-    transform: translateY(1px);
+    transform: translateY(0.7px);
   }
   100% {
     transform: translateY(0);
@@ -174,19 +174,19 @@
 
 @keyframes kt-pan-r {
   0% {
-    transform: translateY(-15px);
+    transform: translateY(-12.4px);
   }
   20% {
-    transform: translateY(10px);
+    transform: translateY(8.3px);
   }
   40% {
-    transform: translateY(-6px);
+    transform: translateY(-4.8px);
   }
   60% {
-    transform: translateY(3px);
+    transform: translateY(2.2px);
   }
   80% {
-    transform: translateY(-1px);
+    transform: translateY(-0.7px);
   }
   100% {
     transform: translateY(0);
@@ -222,7 +222,7 @@
 
 @keyframes kt-pound {
   0% {
-    transform: translate(2px, -30px) rotate(-12deg);
+    transform: translate(2px, -48px) rotate(-12deg);
   }
   42% {
     transform: translate(0, 2px) rotate(2deg);
@@ -231,7 +231,7 @@
     transform: translate(0, 2px) rotate(2deg);
   }
   100% {
-    transform: translate(2px, -30px) rotate(-12deg);
+    transform: translate(2px, -48px) rotate(-12deg);
   }
 }
 
@@ -291,6 +291,12 @@
   to {
     opacity: 1;
   }
+}
+
+/* Con lo shader del vapore le nuvolette di riserva (fumo e vapore) spariscono. */
+.steam-live .kt-smoke,
+.steam-live .kt-steam {
+  display: none;
 }
 
 /* Fumo dai camini (forno acceso; camini dello sfondo a stanza completata). */

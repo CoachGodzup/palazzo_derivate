@@ -85,11 +85,11 @@
 
 /*
  * Bilancino: il giogo oscilla attorno al perno e i piatti salgono e scendono
- * con lui, con lo stesso ritmo (8° di giogo = 12 px di piatto).
+ * con lui, con lo stesso ritmo (8° di giogo = 14 px di piatto).
  */
 .layer.is-on .bz-beam {
   transform-box: fill-box;
-  transform-origin: 50.3% 54.5%;
+  transform-origin: 49.8% 67.8%;
   animation: bz-swing 1.8s ease-in-out infinite alternate;
 }
 
@@ -112,10 +112,10 @@
 
 @keyframes bz-pan {
   from {
-    transform: translateY(12px);
+    transform: translateY(14px);
   }
   to {
-    transform: translateY(-12px);
+    transform: translateY(-14px);
   }
 }
 

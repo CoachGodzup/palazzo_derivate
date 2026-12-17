@@ -17,9 +17,16 @@ licenza in `assets/ui/LICENSE-Kenney.txt`.
 | `round_brown.png`              | stesso nome               | nessuno                       |
 | `minimap_icon_star_yellow.png` | stesso nome               | nessuno                       |
 | `minimap_icon_star_white.png`  | stesso nome               | nessuno                       |
-| `button_red_dark.png`          | `button_red.png`          | scurito (×0,82) per contrasto |
 | `banner_hanging_dark.png`      | `banner_hanging.png`      | scurito (×0,80) per contrasto |
 | `button_grey_light.png`        | `button_grey.png`         | schiarito (30 % verso bianco) |
+
+`button_brass.png` (il pulsante principale): **Fantasy UI Borders (1.0)** di
+Kenney, licenza **CC0 1.0**. Pagina:
+https://opengameart.org/content/fantasy-ui-borders. Originale
+`PNG/Double/Panel/panel-022.png` più `PNG/Double/Border/panel-border-022.png`.
+Ritocco: fusi in una forma rossa `#9c3a28` con filo d'ottone `#e2b04e`, luce in
+alto, ombra in basso e contorno `#3a2418`. Licenza in
+`assets/ui/LICENSE-Kenney-fantasy-ui-borders.txt`.
 
 `corner_girih.svg` (gli angoli della tavoletta del duello): **«Islamic
 corners»** di ornamentsart, Openclipart 205664
@@ -253,30 +260,28 @@ sulla pagina; testo in `assets/bazaar/LICENSE-OCAL.txt`): di quel set restano
 solo i tracciati del vetro e del tappo (`rooms/bazaar-paths.ts`), con gradienti
 e contorno sottile sostituiti da tinte piene e contorno `#3a2418`. La sala usa
 anche asset già presenti: `assets/tower/arch/` (colonne, maiolica, portale e
-ante), `assets/tower/kenney/` (`gear_brass.svg` dietro le ante, `star.svg`). Scaffali, libri, calderoni, bilancino, pestello
-e piastrelle del pavimento vengono da **Openclipart** (https://openclipart.org), dove tutto è dichiarato di
+ante), `assets/tower/kenney/` (`gear_brass.svg` dietro le ante, `star.svg`). Scaffali, libri, calderoni e piastrelle del pavimento vengono da **Openclipart** (https://openclipart.org), dove tutto è dichiarato di
 pubblico dominio (CC0 1.0; testo in `assets/bazaar/LICENSE-OCAL.txt`). Il cielo non c'è: la sala è coperta. Disegnati in codice, perché
 nessun pack li ha: liquidi e riflessi delle ampolle, bolle, tubo di ottone del
 distillatore, cappello a cupola dell'alambicco, carboni, liquido nei calderoni,
-sostegno di legno del bilancino, mucchietti di polvere, battiscopa e ombra del
+piano d'appoggio del bilancino, mucchietti di polvere, battiscopa e ombra del
 pavimento, i quattro tavoli da lavoro (nessun pack ha un tavolo visto di fronte
 con il contorno), i sacchi di iuta a terra, i due fermi del calderone, il mortaio (con la bocca ellittica come i calderoni), il ceppo sotto il recipiente
 dell'alambicco,
 soffitto e spiraglio di luce con il suo raggio (`bazaar.ts`).
 
-| File                                                | Originale                                                                       | Ritocco                                                                       |
-| --------------------------------------------------- | ------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| `sail_red.png`, `sail_saffron.png`, `sail_teal.png` | Pirate Pack, `shipsMiscellaneous_vector.svg` (vela crema)                       | ricolorata in tre tinte, contorno; usata come tenda                           |
-| `tripod.png`                                        | Platformer Pack Medieval, `Vector/medieval_vector.svg` (braciere spento)        | contorno `#3a2418`                                                            |
-| `cabinet.svg`                                       | Openclipart 289376 "Bookshelf Empty" (Mahua_Sarkar)                             | contorno `#3a2418` di 4, riquadro ritagliato                                  |
-| `books_red.svg`, `books_teal.svg`                   | Openclipart 289377 "Bookshelf with Blue Books" (Mahua_Sarkar)                   | contorno di 3, libri ricolorati (rosso, turchese)                             |
-| `cauldron.svg`                                      | Openclipart 245369 "Bubbling Potion" (Astro): manici, corpo, piede, bordo       | solo la sagoma: tinte piene, contorno di 24, niente bolle                     |
-| `cauldron_copper.svg`                               | lo stesso calderone                                                             | tinte rame; caldaia dell'alambicco e calderoni sui ripiani                    |
-| `cauldron_copper_big.svg`                           | lo stesso calderone                                                             | come `cauldron_copper.svg`, contorno più spesso per la caldaia dell'alambicco |
-| `bal_hanger.svg`, `bal_beam.svg`, `bal_pan.svg`     | Openclipart 249202 "Scales 2" (Firkin): gancio con ago, giogo, piatto           | pezzi separati per animarli, ottone, contorno `#3a2418`                       |
-| `pestle.svg`                                        | Openclipart 17714 "Mortar and Pestle" (johnpwarren)                             | solo il pestello, legno, contorno `#3a2418`                                   |
-| `floor_tile.svg`                                    | Openclipart 169860 "Moorish glazed earthenware tile pattern 2" (Craftsmanspace) | solo la prima piastrella, fondo crema, terracotta e turchese, contorno        |
-| `drop.svg`                                          | disegnato in codice (un percorso, contorno `#3a2418`)                           | nessun pack ha una goccia con contorno                                        |
+| File                                                | Originale                                                                                                                      | Ritocco                                                                                                              |
+| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------- |
+| `sail_red.png`, `sail_saffron.png`, `sail_teal.png` | Pirate Pack, `shipsMiscellaneous_vector.svg` (vela crema)                                                                      | ricolorata in tre tinte, contorno; usata come tenda                                                                  |
+| `tripod.png`                                        | Platformer Pack Medieval, `Vector/medieval_vector.svg` (braciere spento)                                                       | contorno `#3a2418`                                                                                                   |
+| `cabinet.svg`                                       | Openclipart 289376 "Bookshelf Empty" (Mahua_Sarkar)                                                                            | contorno `#3a2418` di 4, riquadro ritagliato                                                                         |
+| `books_red.svg`, `books_teal.svg`                   | Openclipart 289377 "Bookshelf with Blue Books" (Mahua_Sarkar)                                                                  | contorno di 3, libri ricolorati (rosso, turchese)                                                                    |
+| `cauldron.svg`                                      | Openclipart 245369 "Bubbling Potion" (Astro): manici, corpo, piede, bordo                                                      | solo la sagoma: tinte piene, contorno di 24, niente bolle                                                            |
+| `cauldron_copper.svg`                               | lo stesso calderone                                                                                                            | tinte rame; caldaia dell'alambicco e calderoni sui ripiani                                                           |
+| `cauldron_copper_big.svg`                           | lo stesso calderone                                                                                                            | come `cauldron_copper.svg`, contorno più spesso per la caldaia dell'alambicco                                        |
+| `bilancia-*.svg`, `pestello-legno.svg`              | come nella Cucina delle Spezie (`assets/kitchen/`), ora condivisi con il bazar: bilancia di cactus_cowboy e pestello di glitch | vedi la tabella della Cucina; sostituiscono `bal_*.svg` (Openclipart 249202, Firkin) e `pestle.svg` (17714), rimossi |
+| `floor_tile.svg`                                    | Openclipart 169860 "Moorish glazed earthenware tile pattern 2" (Craftsmanspace)                                                | solo la prima piastrella, fondo crema, terracotta e turchese, contorno                                               |
+| `drop.svg`                                          | disegnato in codice (un percorso, contorno `#3a2418`)                                                                          | nessun pack ha una goccia con contorno                                                                               |
 
 Le fiamme del braciere e del mortaio sono **disegnate in codice** (`flame` in
 `bazaar.ts`): una goccia con contorno `#3a2418` e cuore chiaro, come i bracieri
@@ -304,24 +309,25 @@ tinta con un filtro) già presenti, più il cielo comune `sky("mattina")`. Rifer
 visivo: la tavola di Dulac `assets/tavole/cucina.jpg` (pavimento a scacchi, fornello
 tondo, nicchia ad arco acuto con le trecce d'aglio).
 
-| File                                                               | Originale                                                                                                                                              | Ritocco                                                                           |
-| ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------- |
-| `forno.svg`                                                        | disegnato per il gioco (raccordo SVG): forno a cupola visto di fronte, con comignolo e basamento, al posto di Openclipart 151315 che era di tre quarti | —                                                                                 |
-| `pane-crudo.svg`, `pane-cotto.svg`                                 | Openclipart 16974 «bread» (jean_victor_balin), https://openclipart.org/detail/16974                                                                    | due ricolorazioni: pasta pallida e crosta dorata; contorno `#3a2418`              |
-| `mortaio.svg`                                                      | Openclipart 17714 «Mortar and Pestle» (johnpwarren), https://openclipart.org/detail/17714                                                              | senza pestello, riquadro ritagliato, riempimento pietra, contorno `#3a2418` di 16 |
-| `aglio.svg`                                                        | Openclipart 296638 «Garlic (#2)» (oksmith), https://openclipart.org/detail/296638                                                                      | gradiente → crema, contorno `#3a2418`                                             |
-| `peperoncino.svg`                                                  | Openclipart 341805 «Red hot chili pepper» (LarryBuster), https://openclipart.org/detail/341805                                                         | contorno `#3a2418`, rosso più caldo                                               |
-| `melograno.svg`                                                    | Openclipart 178986 «Pomegranate» (darkness3560), https://openclipart.org/detail/178986                                                                 | rosso → granata `#b8323a`, contorno `#3a2418`                                     |
-| `legna.svg`                                                        | Openclipart 8744 «Campfires and cooking cranes» (Gerald_G), https://openclipart.org/detail/8744                                                        | contorno `#3a2418`                                                                |
-| `pentola.svg`                                                      | Openclipart 245369 «Bubbling Potion» (Astro), già `bazaar/cauldron_copper.svg`                                                                         | nessuno (copia)                                                                   |
-| `bilancia-giogo.svg`, `bilancia-gancio.svg`, `bilancia-piatto.svg` | Openclipart 249202 «Scales 2» (Firkin), già `bazaar/bal_*.svg`                                                                                         | nessuno (copie)                                                                   |
-| `pestello.svg`                                                     | Openclipart 17714 (johnpwarren), già `bazaar/pestle.svg`                                                                                               | nessuno (copia)                                                                   |
+| File                                                                                                          | Originale                                                                                                                                              | Ritocco                                                                                                                                                                           |
+| ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `forno.svg`                                                                                                   | disegnato per il gioco (raccordo SVG): forno a cupola visto di fronte, con comignolo e basamento, al posto di Openclipart 151315 che era di tre quarti | —                                                                                                                                                                                 |
+| `pane-crudo.svg`, `pane-cotto.svg`                                                                            | Openclipart 16974 «bread» (jean_victor_balin), https://openclipart.org/detail/16974                                                                    | due ricolorazioni: pasta pallida e crosta dorata; contorno `#3a2418`                                                                                                              |
+| `mortaio.svg`                                                                                                 | Openclipart 17714 «Mortar and Pestle» (johnpwarren), https://openclipart.org/detail/17714                                                              | senza pestello, riquadro ritagliato, riempimento pietra, contorno `#3a2418` di 16                                                                                                 |
+| `aglio.svg`                                                                                                   | Openclipart 296638 «Garlic (#2)» (oksmith), https://openclipart.org/detail/296638                                                                      | gradiente → crema, contorno `#3a2418`                                                                                                                                             |
+| `peperoncino.svg`                                                                                             | Openclipart 341805 «Red hot chili pepper» (LarryBuster), https://openclipart.org/detail/341805                                                         | contorno `#3a2418`, rosso più caldo                                                                                                                                               |
+| `melograno.svg`                                                                                               | Openclipart 178986 «Pomegranate» (darkness3560), https://openclipart.org/detail/178986                                                                 | rosso → granata `#b8323a`, contorno `#3a2418`                                                                                                                                     |
+| `legna.svg`                                                                                                   | Openclipart 8744 «Campfires and cooking cranes» (Gerald_G), https://openclipart.org/detail/8744                                                        | contorno `#3a2418`                                                                                                                                                                |
+| `pentola.svg`                                                                                                 | Openclipart 245369 «Bubbling Potion» (Astro), già `bazaar/cauldron_copper.svg`                                                                         | nessuno (copia)                                                                                                                                                                   |
+| `bilancia-fusto.svg`, `bilancia-giogo.svg`, `bilancia-testa.svg`, `bilancia-corde.svg`, `bilancia-piatto.svg` | Openclipart 286612 «scale» (cactus_cowboy, CC0), https://openclipart.org/detail/286612; licenza in `License-Openclipart-286612.txt`                    | scomposta in cinque pezzi (fusto, giogo, pomo, corde, piatto), ottone `#e0b04a`, contorno `#3a2418`, corde a 9 unità; rimontata da `rooms/balance-art.ts` (usata anche dal bazar) |
+| `bilancia-icona.svg`                                                                                          | gli stessi cinque pezzi                                                                                                                                | composizione disegnata per il gioco (bilancia intera per l'icona dei pulsanti)                                                                                                    |
+| `pestello-legno.svg`                                                                                          | Openclipart 210665 «Tools Mortar And Pestle» (glitch, CC0), https://openclipart.org/detail/210665; licenza in `License-Openclipart-210665.txt`         | solo il pestello e la sua ombra, legno `#c98a4b`, contorno `#3a2418`; il clip sulla bocca del mortaio è nel codice (`kitchen.ts`, `bazaar.ts`)                                    |
 
 Disegnati in codice (`rooms/kitchen.ts`), perché nessun asset li ha: pavimento a
 scacchi in prospettiva, muro con le finestre ad arco acuto e la grata, nicchia ad
 arco acuto, fornello tondo di terracotta con la bocchetta e la lastra, cupolette
 con i camini oltre le finestre, mensole, sbarre e ganci, giare panciute, ciotole
-di maiolica, ceppo del mortaio, piedistallo e sostegno della bilancia, sacco di
+di maiolica, ceppo del mortaio, piedistallo della bilancia, sacco di
 farina, mucchietti di spezie e di polvere, pala del forno, bocca del forno (arco di
 mattoni, interno buio e fuoco). Le fiamme sono a goccia (`flame` in `kitchen.ts`),
 senza shader. Animazioni in `rooms/kitchen.css`.
@@ -574,13 +580,39 @@ kbps con volume uniformato (ffmpeg `loudnorm`), senza altri ritocchi.
 
 ## Ambiente — `assets/audio/ambient/`
 
-Registrazioni **CC0 1.0** da OpenGameArt, convertite in mp3 mono 64 kbps con
-volume alzato in modo uniforme.
+Registrazioni da OpenGameArt (e una da Pixabay), **CC0 1.0** salvo dove
+indicato **CC-BY** (autore da citare), convertite in mp3 mono 64 kbps con volume alzato in modo
+uniforme.
 
 | File                 | Originale               | Autore e pagina                                                         | Ritocco                                                 |
 | -------------------- | ----------------------- | ----------------------------------------------------------------------- | ------------------------------------------------------- |
 | `ambient/spento.mp3` | `dungeon_ambient_1.ogg` | JaggedStone — https://opengameart.org/content/loopable-dungeon-ambience | nessuno (già in loop)                                   |
 | `ambient/acceso.mp3` | `birds-isaiah658.ogg`   | isaiah658 — https://opengameart.org/content/ambient-bird-sounds         | loop con dissolvenza incrociata di 3 s fra coda e testa |
+
+`ambient/cucina-acceso.mp3` è un montaggio di 58 s (dissolvenza incrociata di 3 s
+fra coda e testa): fuoco e pentola fanno da base, coltello e stoviglie entrano
+ogni 5 s circa, con una leggera eco, 5–7 dB sopra la base.
+
+| Parte     | Originale                         | Autore e pagina                                                  | Licenza   |
+| --------- | --------------------------------- | ---------------------------------------------------------------- | --------- |
+| fuoco     | `fire.wav`                        | PagDev — https://opengameart.org/content/fireplace-sound-loop    | CC0 1.0   |
+| pentola   | `cooking_without_cover_01.ogg`    | TinyWorlds — https://opengameart.org/content/boiling-water-loops | CC0 1.0   |
+| coltello  | `slow_chops_on_cutting_board.wav` | DavidW — https://opengameart.org/content/kitchen-ambience-sfx    | CC-BY 4.0 |
+| stoviglie | `cookware_clatter.wav`            | DavidW — https://opengameart.org/content/kitchen-ambience-sfx    | CC-BY 4.0 |
+
+`ambient/chiusa-spento.mp3` è il fondo comune delle sale al chiuso (campo
+`"ambient": "chiusa"` in `campaign.json`): il tratto quieto (24–50,5 s, senza le
+ondate e i colpi horror) di un'ambienza Pixabay, ripetuto tre volte con
+dissolvenze (70,5 s), alleggerito dei bassi; sopra, quattro cigolii di porta
+lontani e due camminate di pantofole, filtrati e con una leggera eco.
+
+| Parte | Originale                                          | Autore e pagina                                                                          | Licenza                 |
+| ----- | -------------------------------------------------- | ---------------------------------------------------------------------------------------- | ----------------------- |
+| fondo | `soundreality-horror-basement-ambience-615155.mp3` | soundreality — https://pixabay.com/sound-effects/horror-horror-basement-ambience-615155/ | Pixabay Content License |
+| porte | `creaky_door_hinge.wav`                            | w.forster — https://opengameart.org/content/creaky-door-hinge-spooky                     | CC0 1.0                 |
+| porte | `door_open_01.ogg`                                 | rubberduck — https://opengameart.org/content/100-cc0-metal-and-wood-sfx                  | CC0 1.0                 |
+| porte | `sfx100v2_door_03.ogg`                             | rubberduck — https://opengameart.org/content/100-cc0-sfx-2                               | CC0 1.0                 |
+| passi | `step_cloth1–4.ogg`                                | HaelDB — https://opengameart.org/content/footsteps-leather-cloth-armor                   | CC0 1.0                 |
 
 ## Musica — `assets/audio/music/`
 
