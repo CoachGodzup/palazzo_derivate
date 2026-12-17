@@ -7,7 +7,7 @@ Decisioni su musica, suoni d'ambiente ed effetti sonori del gioco (`game/`). Cod
 ## Fonti e licenze (decise il 2 dicembre 2026)
 
 - **Effetti sonori**: pacchetti CC0 di Kenney presi da OpenGameArt (Interface Sounds, RPG Sound Pack, Music Jingles).
-- **Ambiente**: registrazioni da OpenGameArt, CC0 (JaggedStone, isaiah658, PagDev, TinyWorlds, rubberduck, HaelDB, w.forster) e CC-BY con autore citato (DavidW); il fondo delle sale chiuse viene da Pixabay (soundreality).
+- **Ambiente**: registrazioni da OpenGameArt, CC0 (JaggedStone, isaiah658, PagDev, TinyWorlds, rubberduck, HaelDB, w.forster, bmaczero, sinny) e CC-BY con autore citato (DavidW, spookymodem, lamoot); il fondo delle sale chiuse viene da Pixabay (soundreality).
 - **Musica**: brani pubblicati su Pixabay dall'account del progetto (gritz16), senza Content ID, così un docente che registra la lezione non riceve reclami.
 - Formato **mp3** (lo leggono tutti i browser); `.ogg` è accettato in alternativa, ma a parità di nome vince l'mp3.
 - Ogni file va elencato in `game/CREDITS.md`: un test lo controlla per gli effetti.
@@ -47,12 +47,13 @@ Ogni stanza ha un loop d'ambiente che segue il suo stato:
 
 Il passaggio è una dissolvenza incrociata di 4 s, che parte quando la scena si riaccende (1,5 s dopo la risposta giusta). Ricominciare la stanza torna allo spento; una stanza già completata riparte dall'acceso. I loop suonano da un buffer Web Audio, senza lo stacco che `<audio loop>` lascia negli mp3, e saltano i 30 ms di silenzio che l'encoder aggiunge ai due capi.
 
-I file si cercano in `game/assets/audio/ambient/` come la musica: `<slug>-<stato>.mp3`, poi il fondo condiviso della stanza `<fondo>-<stato>.mp3` (campo `ambient` in `campaign.json`), poi `<tema>-<stato>.mp3`, poi `<stato>.mp3` (`spento.mp3`, `acceso.mp3`). Sopra il fondo può suonare uno **strato tematico** della stanza, `<slug>-<stato>-strato.mp3`, un secondo loop con le stesse dissolvenze; un loop che resta uguale nei due stati continua senza interruzioni. Così si possono dare in seguito suoni propri a una stanza (ingranaggi nella torre) o a un tema (grilli per la notte). Volume in `AMBIENT_VOLUME`, sotto la musica.
+I file si cercano in `game/assets/audio/ambient/` come la musica: `<slug>-<stato>.mp3`, poi il fondo condiviso della stanza `<fondo>-<stato>.mp3` (campo `ambient` in `campaign.json`; se manca quello dello stato vale `<fondo>-spento.mp3`), poi `<tema>-<stato>.mp3`, poi `<stato>.mp3` (`spento.mp3`, `acceso.mp3`). Sopra il fondo può suonare uno **strato tematico** della stanza, `<slug>-<stato>-strato.mp3`, un secondo loop con le stesse dissolvenze; un loop che resta uguale nei due stati continua senza interruzioni. Così si possono dare in seguito suoni propri a una stanza (ingranaggi nella torre) o a un tema (grilli per la notte). Volume in `AMBIENT_VOLUME`, sotto la musica.
 
 Suoni propri già dati (dal 17 dicembre 2026, gli uccelli non stanno bene in una stanza chiusa):
 
-- **fondo `chiusa`, spento** (`chiusa-spento.mp3`), per le sale al chiuso (cucina, bazar, torre, specchi, hammam, camera, tesoro): una stanza solitaria, non un sotterraneo; tono di stanza quieto (da un'ambienza Pixabay, tolte le parti horror e i bassi cupi), quattro cigolii di porta lontani e due camminate di pantofole in distanza; niente vento né gocce; loop di 70,5 s. Corte, fontane, osservatorio e madrasa sono all'aperto e restano sul fondo comune.
+- **fondo `chiusa`, spento** (`chiusa-spento.mp3`), per le sale al chiuso (cucina, bazar, torre, specchi, hammam, camera, tesoro): una stanza solitaria, non un sotterraneo; tono di stanza quieto (da un'ambienza Pixabay, tolte le parti horror e i bassi cupi), quattro cigolii di porta lontani e due camminate di pantofole in distanza; niente vento né gocce; loop di 70,5 s. Vale anche da acceso finché la sala non ha un loop suo (dal 18 dicembre 2026): lo stesso loop continua senza stacco quando la stanza si riaccende, al posto degli uccelli. Corte, fontane, osservatorio e madrasa sono all'aperto e restano sul fondo comune.
 - **cucina, acceso** (`cucina-acceso.mp3`): fuoco del forno e pentola che bolle, con coltello sul tagliere e stoviglie ogni 5 s circa per rompere la monotonia; loop di 58 s. Lo spento è il fondo `chiusa`.
+- **bazar, acceso** (`bazar-acceso-strato.mp3`, dal 18 dicembre 2026): uno strato sopra il fondo `chiusa`, che continua dallo spento senza stacco, così la stanza vuota si sente ancora; dentro, il calderone che ribolle e il braciere basso dell'alambicco, con gocce, tintinnii di vetro, bolle singole e due volte il tappo che salta ogni 4–6 s, e dalla libreria qualche pagina voltata; loop di 58 s, 3 dB sotto la cucina perché sotto resti la stanza.
 
 ## Controlli e accessibilità
 

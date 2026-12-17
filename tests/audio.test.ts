@@ -28,6 +28,8 @@ describe("audio", () => {
     const torre = { slug: "torre", theme: "officina", ambient: "chiusa" };
     expect(ambientFor(torre, "acceso", files)).toBe("ingranaggi.mp3");
     expect(ambientFor(torre, "spento", files)).toBe("vento-oltre-i-muri.mp3");
+    const bazar = { slug: "bazar", theme: "officina", ambient: "chiusa" };
+    expect(ambientFor(bazar, "acceso", files)).toBe("vento-oltre-i-muri.mp3");
     expect(ambientFor({ slug: "specchi", theme: "notte" }, "acceso", files)).toBe("grilli.mp3");
     expect(ambientFor({ slug: "corte", theme: "fiaba-solare" }, "acceso", files)).toBe(
       "uccelli.mp3",
@@ -42,7 +44,7 @@ describe("audio", () => {
     ]);
     const cucina = { slug: "cucina", theme: "fiaba-solare", ambient: "chiusa" };
     expect(ambientTracks(cucina, "spento", files)).toEqual(["fondo.mp3", "pentole.mp3"]);
-    expect(ambientTracks(cucina, "acceso", files)).toEqual([]);
+    expect(ambientTracks(cucina, "acceso", files)).toEqual(["fondo.mp3"]);
     expect(
       ambientTracks({ slug: "torre", theme: "officina", ambient: "chiusa" }, "spento", files),
     ).toEqual(["fondo.mp3"]);

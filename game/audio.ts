@@ -91,7 +91,9 @@ export interface AmbientRoom {
 
 /**
  * Fondo d'ambiente di un capitolo in uno stato: `ambient/<slug>-<stato>.mp3`,
- * altrimenti il fondo condiviso `ambient/<fondo>-<stato>.mp3`, altrimenti
+ * altrimenti il fondo condiviso `ambient/<fondo>-<stato>.mp3` (o, se manca
+ * quello dello stato, `ambient/<fondo>-spento.mp3`: una sala chiusa riaccesa
+ * resta una stanza vuota, non si riempie di uccelli), altrimenti
  * `ambient/<tema>-<stato>.mp3`, altrimenti `ambient/<stato>.mp3`.
  */
 export function ambientFor(
@@ -101,7 +103,9 @@ export function ambientFor(
 ): string | undefined {
   return (
     files.get(`${room.slug}-${state}`) ??
-    (room.ambient ? files.get(`${room.ambient}-${state}`) : undefined) ??
+    (room.ambient
+      ? (files.get(`${room.ambient}-${state}`) ?? files.get(`${room.ambient}-spento`))
+      : undefined) ??
     files.get(`${room.theme}-${state}`) ??
     files.get(state)
   );
