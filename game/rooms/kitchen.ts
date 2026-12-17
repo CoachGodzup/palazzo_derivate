@@ -33,6 +33,7 @@
 import "./kitchen.css";
 import type { SceneDefinition } from "../scene";
 import { sky } from "./sky";
+import { steamSurface } from "../steam";
 import aglio from "../assets/kitchen/aglio.svg";
 import balBeam from "../assets/kitchen/bilancia-giogo.svg";
 import balHanger from "../assets/kitchen/bilancia-gancio.svg";
@@ -129,6 +130,9 @@ const WINDOWS = [
 /** Nicchia ad arco acuto dietro il forno. */
 const NICHE = { cx: 640, half: 222, spring: 200, apex: -20, bottom: FLOOR - 64 };
 
+/** Fumo di legna: lo stesso vapore dell'hammam, più grigio e più lento. */
+const SMOKE = { color: "#e6dfd4", shade: "#857b70", speed: 0.7, res: 1.4 } as const;
+
 /** Cupoletta con il suo camino, vista di fronte; `base` è la quota del davanzale. */
 function skyline(cx: number, base: number, chimneyAt: number[], small: boolean): string {
   const s = small ? 0.62 : 1;
@@ -149,15 +153,17 @@ function skyline(cx: number, base: number, chimneyAt: number[], small: boolean):
       ) +
       group(
         "when-on sky-fade",
-        [0, 1, 2]
-          .map((p) =>
-            group(
-              "kt-smoke kt-center",
-              image(cloud, x - 15 * s, top - 62 * s, 30 * s, 24 * s),
-              `--d:${(p * 1.3 + i * 0.4).toFixed(1)}s`,
-            ),
-          )
-          .join(""),
+        // Fumo dello shader del vapore; le nuvolette sono la riserva senza WebGL.
+        `<g transform="translate(${x - 32 * s} ${top - 152 * s})">${steamSurface(64 * s, 118 * s, { ...SMOKE, seed: 0.7 + i * 1.3, density: 1 })}</g>` +
+          [0, 1, 2]
+            .map((p) =>
+              group(
+                "kt-smoke kt-center",
+                image(cloud, x - 15 * s, top - 62 * s, 30 * s, 24 * s),
+                `--d:${(p * 1.3 + i * 0.4).toFixed(1)}s`,
+              ),
+            )
+            .join(""),
       )
     );
   };
@@ -427,17 +433,19 @@ function potMechanism(): string {
         bubble(40, my - 5, 8, 1.1) +
         bubble(-4, my - 6, 5, 1.6),
     );
+  // Vapore dello shader dell'hammam; le nuvolette sono la riserva senza WebGL.
   const steam = group(
     "when-on",
-    [-30, 4, 36]
-      .map((x, i) =>
-        group(
-          "kt-steam kt-center",
-          image(cloud, x - 22, my - 36, 44, 35),
-          `--d:${(i * 0.9).toFixed(1)}s`,
-        ),
-      )
-      .join(""),
+    `<g transform="translate(-80 ${my - 176})">${steamSurface(160, 180, { seed: 4.1, density: 1, shade: "#b8a283", res: 1.4 })}</g>` +
+      [-30, 4, 36]
+        .map((x, i) =>
+          group(
+            "kt-steam kt-center",
+            image(cloud, x - 22, my - 36, 44, 35),
+            `--d:${(i * 0.9).toFixed(1)}s`,
+          ),
+        )
+        .join(""),
   );
   const bowls = [-84, -28, 28, 84]
     .map((x, i) => at(x, 36, bowl(0, [0.95, 0.78, 0.62, 0.5][i] ?? 0.5, 0.5 + i * 0.9)))
@@ -666,17 +674,19 @@ function ovenMechanism(): string {
       )
     );
   });
+  // Fumo dello shader del vapore; le nuvolette sono la riserva senza WebGL.
   const smoke = group(
     "when-on",
-    [0, 1, 2]
-      .map((i) =>
-        group(
-          "kt-smoke kt-center",
-          image(cloud, -22, top - 30, 44, 35),
-          `--d:${(i * 1.3).toFixed(1)}s`,
-        ),
-      )
-      .join(""),
+    `<g transform="translate(-75 ${top - 163})">${steamSurface(150, 180, { ...SMOKE, seed: 2.4, density: 1 })}</g>` +
+      [0, 1, 2]
+        .map((i) =>
+          group(
+            "kt-smoke kt-center",
+            image(cloud, -22, top - 30, 44, 35),
+            `--d:${(i * 1.3).toFixed(1)}s`,
+          ),
+        )
+        .join(""),
   );
   return (
     shadow(0, FLOOR + 30, 190, 12, 0.28) +

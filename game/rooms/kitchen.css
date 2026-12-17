@@ -293,6 +293,12 @@
   }
 }
 
+/* Con lo shader del vapore le nuvolette di riserva (fumo e vapore) spariscono. */
+.steam-live .kt-smoke,
+.steam-live .kt-steam {
+  display: none;
+}
+
 /* Fumo dai camini (forno acceso; camini dello sfondo a stanza completata). */
 .layer.is-on .kt-smoke,
 .room-stage.is-complete .layer-background .kt-smoke {
