@@ -188,10 +188,31 @@
   animation: fo-noria 26s linear infinite;
 }
 
-.layer.is-on .fo-bucket-up {
-  transform-box: fill-box;
-  transform-origin: 50% 50%;
-  animation: fo-noria 26s linear infinite reverse;
+/* Ogni secchio si contro-ruota e resta dritto, e a 45° dalla cima si rovescia
+   nella canaletta e si rialza. `--fo-delay` sfasa i secchi, `--fo-k` annulla
+   lo sfasamento dell'angolo iniziale. */
+.layer.is-on .fo-bucket-pour {
+  animation: fo-bucket-pour 26s linear infinite;
+  animation-delay: var(--fo-delay);
+}
+
+.layer.is-on .fo-bucket-pour > g {
+  transform: rotate(var(--fo-k));
+}
+
+@keyframes fo-bucket-pour {
+  0% {
+    transform: rotate(118deg);
+  }
+  5% {
+    transform: rotate(-18deg);
+  }
+  95% {
+    transform: rotate(-342deg);
+  }
+  100% {
+    transform: rotate(-242deg);
+  }
 }
 
 @keyframes fo-noria {
@@ -225,8 +246,12 @@
   .layer.is-on .fo-fish,
   .layer.is-on .fo-bubble,
   .layer.is-on .fo-noria,
-  .layer.is-on .fo-bucket-up {
+  .layer.is-on .fo-bucket-pour {
     animation: none;
+  }
+
+  .layer.is-on .fo-bucket-pour > g {
+    transform: none;
   }
 
   .fo-valve {

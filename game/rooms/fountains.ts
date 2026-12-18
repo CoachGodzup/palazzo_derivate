@@ -931,26 +931,36 @@ function bucket(): string {
 }
 
 /**
- * La noria, mezza immersa in una vasca di marmo, e un piccolo acquedotto a un
- * arco: i secchi versano in cima nel canale, che porta l'acqua sopra la vasca.
- * La ruota è disegnata attorno al suo perno, nell'origine del suo gruppo.
+ * La noria, per un quarto immersa in una vasca di marmo, e un acquedotto a un
+ * arco. La ruota gira in senso orario: il secchio che dalla cima scende verso
+ * destra si rovescia nella canaletta (l'acequia), che gli passa appena sotto e
+ * accanto, lato pilone; la canaletta sfocia in una cascata nella vasca. La ruota
+ * è disegnata attorno al suo perno, nell'origine del suo gruppo.
  */
 function well(): string {
   const R = 90;
-  const cy = -96;
+  const cy = -51;
   const N = 8;
+  const STEP = 26 / N; // secondi fra due secchi successivi, come in CSS
+  // Il secchio dell'indice 1 (a 45° dalla cima) è quello che versa.
+  const POUR = 1;
   const buckets = range(0, N - 1, 1)
     .map((i) => {
       const a = (i / N) * Math.PI * 2;
       const x = Math.sin(a) * (R - 4);
       const y = -Math.cos(a) * (R - 4);
-      // Il secchio in cima, da spenta, è rovesciato e versa: l'acqua resta in aria.
-      const top =
-        i === 0
+      // Da accesa ogni secchio, passando a 45°, si rovescia e torna dritto (CSS);
+      // da spenta quello a 45° è rovesciato e l'acqua resta in aria.
+      const k = (i - POUR + N) % N;
+      const pouring =
+        `<g class="fo-bucket-pour" style="--fo-delay:${(-k * STEP).toFixed(2)}s;--fo-k:${k * 45}deg">` +
+        `<g>${bucket()}</g></g>`;
+      const inner =
+        i === POUR
           ? group("when-off", `<g transform="rotate(118)">${bucket()}</g>`) +
-            group("when-on", group("fo-bucket-up", bucket()))
-          : group("fo-bucket-up", bucket());
-      return at(x, y, top);
+            group("when-on", pouring)
+          : pouring;
+      return at(x, y, inner);
     })
     .join("");
   // La ruota (asset) gira dietro ai secchi; il mozzo resta fermo sopra.
@@ -958,29 +968,30 @@ function well(): string {
   const wheelBox = (href: string): string => image(href, -156 * ws, -155 * ws, 312 * ws, 310 * ws);
   const wheel = at(0, cy, group("fo-noria", wheelBox(noriaRuota) + buckets) + wheelBox(noriaMozzo));
   // Il cavalletto ad A (raccordo disegnato per il gioco): il perno sta a (130, 30).
-  const ks = 0.5;
-  const stand = image(cavalletto, -130 * ks, cy - 30 * ks, 260 * ks, 280 * ks);
-  // L'acquedotto: un pilone di conci con un arco vero (ghiera di mattoni e pietra
-  // alternati), l'acequia di pietra in cima e, sulla sinistra, una trave di legno con
-  // una puntone che la regge sopra la ruota. Raccordo disegnato per il gioco.
-  const TROUGH = { x0: 10, x1: 208, top: -232, bottom: -212 };
+  const kx = 0.5;
+  const ky = 0.34;
+  const stand = image(cavalletto, -130 * kx, cy - 30 * ky, 260 * kx, 280 * ky);
+  // L'acquedotto: un pilone di conci con un arco largo (ghiera di mattoni e pietra
+  // alternati) e l'acequia di pietra in cima, sotto al secchio che versa; a
+  // sinistra una trave con un puntone la regge. Dietro la ruota. Raccordo disegnato.
+  const TROUGH = { x0: 64, x1: 200, top: -90, bottom: -72 };
   const tw = TROUGH.x1 - TROUGH.x0;
-  const PIER = { x0: 108, x1: 192, cx: 150, r: 22, spring: -100 };
-  const pierShape = `M ${PIER.x0} 0 L ${PIER.x0} -212 L ${PIER.x1} -212 L ${PIER.x1} 0 L ${PIER.cx + PIER.r} 0 L ${PIER.cx + PIER.r} ${PIER.spring} A ${PIER.r} ${PIER.r} 0 0 0 ${PIER.cx - PIER.r} ${PIER.spring} L ${PIER.cx - PIER.r} 0 Z`;
-  const courses = range(0, 9, 1)
+  const PIER = { x0: 96, x1: 184, cx: 140, r: 32, spring: -26, top: -72 };
+  const pierShape = `M ${PIER.x0} 0 L ${PIER.x0} ${PIER.top} L ${PIER.x1} ${PIER.top} L ${PIER.x1} 0 L ${PIER.cx + PIER.r} 0 L ${PIER.cx + PIER.r} ${PIER.spring} A ${PIER.r} ${PIER.r} 0 0 0 ${PIER.cx - PIER.r} ${PIER.spring} L ${PIER.cx - PIER.r} 0 Z`;
+  const courses = range(0, 3, 1)
     .map((i) => {
-      const y = -212 + i * 22;
+      const y = PIER.top + i * 18;
       const joints = range(0, 3, 1)
         .map((j) => {
           const x = PIER.x0 + 14 + j * 28 + (i % 2 ? 14 : 0);
-          return `M ${x} ${y} L ${x} ${y + 22}`;
+          return `M ${x} ${y} L ${x} ${y + 18}`;
         })
         .join(" ");
       return `M ${PIER.x0} ${y} L ${PIER.x1} ${y} ${joints}`;
     })
     .join(" ");
-  const ringR = PIER.r + 11;
-  const VOUSSOIRS = 9;
+  const ringR = PIER.r + 9;
+  const VOUSSOIRS = 11;
   const ring = range(0, VOUSSOIRS - 1, 1)
     .map((i) => {
       const a0 = Math.PI - (i / VOUSSOIRS) * Math.PI;
@@ -996,19 +1007,18 @@ function well(): string {
   const pierId = "fo-pier";
   const aqueduct =
     // Trave e puntone di legno sotto la parte sinistra dell'acequia.
-    rect(TROUGH.x0, -212, PIER.x0 - TROUGH.x0 + 4, 9, "#c46a3a", 3) +
-    line("M 106 -164 L 66 -204", INK, 12) +
-    line("M 106 -164 L 66 -204", "#c46a3a", 6) +
+    rect(TROUGH.x0 + 2, TROUGH.bottom, PIER.x0 - TROUGH.x0 + 4, 8, "#c46a3a", 3) +
+    line("M 98 -30 L 70 -62", INK, 12) +
+    line("M 98 -30 L 70 -62", "#c46a3a", 6) +
     `<path d="${pierShape}" fill="${MARBLE_SHADE}" ${O}/>` +
     `<clipPath id="${pierId}"><path d="${pierShape}"/></clipPath>` +
     `<g clip-path="url(#${pierId})">` +
     `<path d="${courses}" fill="none" stroke="${MARBLE_DEEP}" stroke-width="1.8" opacity="0.8"/>` +
-    `<rect x="${PIER.x0}" y="-212" width="7" height="212" fill="${MARBLE}" opacity="0.7"/>` +
-    `<rect x="${PIER.x1 - 9}" y="-212" width="9" height="212" fill="${MARBLE_DEEP}" opacity="0.6"/>` +
+    `<rect x="${PIER.x0}" y="${PIER.top}" width="7" height="${-PIER.top}" fill="${MARBLE}" opacity="0.7"/>` +
+    `<rect x="${PIER.x1 - 9}" y="${PIER.top}" width="9" height="${-PIER.top}" fill="${MARBLE_DEEP}" opacity="0.6"/>` +
     `</g>` +
     ring +
-    // Cornice sotto l'acequia e blocco dello sbocco.
-    rect(PIER.x0 - 4, -218, PIER.x1 - PIER.x0 + 8, 8, MARBLE, 3) +
+    // L'acequia e il blocco dello sbocco.
     rect(TROUGH.x0, TROUGH.top, tw, TROUGH.bottom - TROUGH.top, MARBLE, 8) +
     rect(TROUGH.x0 + 6, TROUGH.bottom - 5, tw - 12, 3, MARBLE_SHADE, 1) +
     rect(TROUGH.x1 - 14, TROUGH.bottom - 4, 18, 10, MARBLE, 3) +
@@ -1023,24 +1033,29 @@ function well(): string {
           waterSurface(tw, 8, { fall: { top: 4.5, bottom: 4.5, foam: false, turn: true } }),
         ),
     ) +
-    // da spenta: un getto sospeso a mezz'aria sotto la bocca, in goccioline
+    // Dallo sbocco: da spenta gocce sospese, da accesa una cascata corta nella vasca.
+    group("when-off", drop(196, -56, 0.85) + drop(196, -30, 0.8) + drop(197, -6, 0.75)) +
+    group(
+      "when-on",
+      streamWater(189, -66, 14, 74) +
+        spray(196, 8, { count: 5, spread: 14, rise: 10, period: 1.1, r: 2 }),
+    );
+  // Il getto del secchio che versa (sopra la ruota), a 45° dalla cima.
+  const pour =
     group(
       "when-off",
-      drop(204, -196, 0.85) +
-        drop(204, -150, 0.8) +
-        drop(203, -100, 0.8) +
-        drop(205, -52, 0.75) +
-        // il getto bloccato dal secchio rovesciato
-        `<path d="M 14 -190 Q 28 -196 34 -212" fill="none" stroke="${INK}" stroke-width="13" stroke-linecap="round"/><path d="M 14 -190 Q 28 -196 34 -212" fill="none" stroke="${GLASS}" stroke-width="6" stroke-linecap="round"/>` +
-        drop(24, -176, 0.7),
+      `<path d="M 73 -106 Q 83 -105 83 -93" fill="none" stroke="${INK}" stroke-width="10" stroke-linecap="round"/>` +
+        `<path d="M 73 -106 Q 83 -105 83 -93" fill="none" stroke="${GLASS}" stroke-width="5" stroke-linecap="round"/>` +
+        drop(84, -84, 0.6),
     ) +
     group(
       "when-on",
-      streamWater(199, -214, 10, 230) +
-        spray(204, 14, { count: 4, spread: 14, rise: 10, period: 1.1, r: 1.8 }),
+      `<rect x="78" y="-108" width="8" height="19" rx="4" fill="${WATER}" stroke="${INK}" stroke-width="2"/>` +
+        spray(82, -90, { count: 3, spread: 8, rise: 6, period: 1.2, r: 1.6 }),
     );
-  // La parte bassa della noria e dei piloni è sommersa: una fascia d'acqua
-  // semitrasparente col pelo dell'acqua. Spenta è vetro fermo, accesa si muove.
+  // La parte bassa della noria e del pilone è sommersa: una fascia d'acqua
+  // semitrasparente col pelo dell'acqua. Spenta è vetro fermo; accesa ha anelli e
+  // spruzzi dove i secchi entrano ed escono.
   const sub = { x: -104, y: 8, w: 308, h: 32 };
   const submerged =
     group(
@@ -1052,9 +1067,11 @@ function well(): string {
       "when-on",
       `<rect x="${sub.x}" y="${sub.y}" width="${sub.w}" height="${sub.h}" fill="${WATER}" opacity="0.5"/>` +
         `<rect x="${sub.x}" y="${sub.y}" width="${sub.w}" height="3" fill="${MARBLE_LIGHT}" opacity="0.8"/>` +
-        ripples(0, sub.y + 6, 46, 4) +
-        spray(-10, sub.y + 2, { count: 4, spread: 14, rise: 12, fall: 2, period: 1.3, r: 2 }) +
-        spray(12, sub.y + 2, { count: 4, spread: 14, rise: 12, fall: 2, period: 1.1, r: 2 }),
+        ripples(0, sub.y + 8, 50, 4) +
+        spray(-62, sub.y + 2, { count: 5, spread: 16, rise: 14, fall: 2, period: 1.3, r: 2.2 }) +
+        spray(62, sub.y + 2, { count: 5, spread: 16, rise: 14, fall: 2, period: 1.1, r: 2.2 }) +
+        // dal lato che sale i secchi sono pieni: gocce che gocciolano
+        spray(-78, cy + 18, { count: 3, spread: 6, rise: 2, fall: 26, period: 1.5, r: 1.8 }),
     );
   const inside = (w: number, h: number): string =>
     group("when-off", stoneBed(w, h)) + group("when-on", waterRows(w, h));
@@ -1065,7 +1082,7 @@ function well(): string {
     inner: 36,
     face: 28,
     inside,
-    between: stand + wheel + aqueduct + submerged,
+    between: stand + aqueduct + wheel + pour + submerged,
     onFace: (faceTop) => spout(50, faceTop + 10),
   });
   return b.svg;
