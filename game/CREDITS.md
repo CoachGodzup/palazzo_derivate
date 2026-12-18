@@ -175,7 +175,7 @@ di luce e gli aloni sono disegnati in codice (`rooms/sky.ts`), come raccordi.
 
 ### Cortile delle fontane — `assets/fountains/`
 
-**New Platformer Pack**, **Fish Pack**, **Background Elements Redux** e
+**New Platformer Pack**, **Fish Pack** (solo le bolle), **Background Elements Redux** e
 **Pirate Pack** di Kenney (https://www.kenney.nl), licenza **CC0 1.0**,
 scaricati da OpenGameArt. Testo delle licenze (identiche) in
 `assets/fountains/LICENSE-Kenney.txt`. Negli SVG il contorno scuro (`#353541`, o
@@ -185,14 +185,30 @@ presenti: `assets/tower/arch/` (muro, maiolica, colonne, portale e ante),
 Disegnati in codice, perché nessun pack li ha: il lastricato di pietra chiara e
 la fascia di zellige, le vasche e le cornici di marmo, la lastra inclinata del
 salsabil con il velo d'acqua (spento: vetro azzurro opaco, fermo a metà), le
-condotte d'ottone con il collettore e i tre volantini, la ruota di legno della
-noria con i secchi e l'acquedotto a un arco, la canaletta incassata nel
-pavimento, la galleria in ombra dietro gli archi (cassettoni, stucco, alicatado,
-porte e lampade), le palme dietro il tetto del portico (`palm()`), le fontanelle a calice e le giare d'acqua, le gocce sospese, il riflesso
-del portale (lo stesso portale rovesciato e accorciato) e le aperture ad arco a
-ferro di cavallo nel muro (`fountains.ts`). Niente più stelline di completamento.
+condotte d'ottone con il collettore e i tre volantini, l'acquedotto della noria
+(pilone di conci con arco a ghiera di mattoni e pietra, acequia di pietra, trave
+di legno), la canaletta incassata nel pavimento, la galleria in ombra
+dietro gli archi (cassettoni, stucco, alicatado, porte e lampade), le palme
+dietro il tetto del portico (`palm()`), l'acqua nelle coppe, i secchi della noria (cilindri a fasce) e la fascia d'acqua che la sommerge, le
+gocce sospese, il riflesso del portale (lo stesso portale rovesciato e accorciato)
+e le aperture ad arco a ferro di cavallo nel muro (`fountains.ts`). Niente più
+stelline di completamento.
 `bucket.svg` e `terrain_sand_horizontal_middle.svg` restano qui perché li usano
 anche la torre e altre sale.
+
+Fontanelle, anfore e noria sono clipart **Openclipart**, CC0 1.0 (nessuna
+attribuzione richiesta; autori citati per cortesia). Testi delle licenze in
+`assets/fountains/License-Openclipart-<id>.txt`. Appiattiti in tinte piene e
+ombreggiati a fasce come il forno della Cucina (fascia chiara a sinistra, scura a
+destra, staccate dal bordo); contorno `#3a2418`.
+
+| File                                           | Originale                                                                                     | Ritocco                                                                                            |
+| ---------------------------------------------- | --------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `calice.svg`                                   | Openclipart 252169 «Birdbath», Technopeasant, https://openclipart.org/detail/252169           | 8 forme su 20, gradienti in marmo pieno, contorno, fasce; l'acqua nella coppa è in codice          |
+| `anfora-terracotta.svg`, `anfora-turchese.svg` | Openclipart 170781 «Greek Amphora 2 Remix», Merlin2525, https://openclipart.org/detail/170781 | gradienti in tinte piene (terracotta; invetriata turchese con collarino d'ottone), contorno, fasce |
+| `noria-ruota.svg`, `noria-mozzo.svg`           | Openclipart 286911 «Cart or Wagon Wheels», ksrujana96, https://openclipart.org/detail/286911  | una ruota del foglio, legno e ottone, contorno; il mozzo è un livello a parte                      |
+| `secchio.svg`                                  | Openclipart 169797 «Wooden bucket», hansendo, https://openclipart.org/detail/169797           | ritagliato sotto la staffa, legno e ferro caldi, tratto `#3a2418`, fasce                           |
+| `cavalletto.svg`                               | disegnato per il gioco (raccordo SVG)                                                         | cavalletto ad A di due assi con traversa e blocco del perno                                        |
 
 | File                                 | Originale                                                              | Ritocco                                                                  |
 | ------------------------------------ | ---------------------------------------------------------------------- | ------------------------------------------------------------------------ |
@@ -201,7 +217,6 @@ anche la torre e altre sale.
 | `bucket.svg`                         | New Platformer Pack, `Vector/Tiles/weight.svg`                         | contorno; grigi → legno (icona e argano della torre)                     |
 | `plank.svg`                          | New Platformer Pack, `Vector/Tiles/terrain_sand_horizontal_middle.svg` | contorno; sabbia → legno (icona del pulsante della noria)                |
 | `valve_hub.png`                      | Pirate Pack, `PNG/Retina/Tiles/tile_14.png`                            | grigi → ottone con mappa dei toni dalla luminanza (icona delle condotte) |
-| `fish_orange.svg`                    | Fish Pack, `Vector/fish_orange_outline.svg`                            | contorno scuro del pesce → `#3a2418`                                     |
 | `bubble_ring.svg`, `bubble_dot.svg`  | Fish Pack, `Vector/bubble_c.svg`, `bubble_b.svg`                       | nessuno                                                                  |
 
 Tolti dalla cartella in questa riscrittura (la sala non li usa più):

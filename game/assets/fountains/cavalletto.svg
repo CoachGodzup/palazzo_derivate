@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 280">
+<defs>
+<path id="p0" fill-rule="evenodd" d="M 118 30 L 142 30 L 70 266 L 40 266 Z"/>
+<clipPath id="c0"><use href="#p0" clip-rule="evenodd"/></clipPath>
+<mask id="l0" maskUnits="userSpaceOnUse" x="-5000" y="-5000" width="15000" height="15000"><use href="#p0" fill="#fff" transform="translate(4 0)"/><use href="#p0" fill="#000" transform="translate(10 0)"/></mask>
+<mask id="s0" maskUnits="userSpaceOnUse" x="-5000" y="-5000" width="15000" height="15000"><use href="#p0" fill="#fff" transform="translate(-4 0)"/><use href="#p0" fill="#000" transform="translate(-10 0)"/></mask>
+<path id="p1" fill-rule="evenodd" d="M 118 30 L 142 30 L 220 266 L 190 266 Z"/>
+<clipPath id="c1"><use href="#p1" clip-rule="evenodd"/></clipPath>
+<mask id="l1" maskUnits="userSpaceOnUse" x="-5000" y="-5000" width="15000" height="15000"><use href="#p1" fill="#fff" transform="translate(4 0)"/><use href="#p1" fill="#000" transform="translate(10 0)"/></mask>
+<mask id="s1" maskUnits="userSpaceOnUse" x="-5000" y="-5000" width="15000" height="15000"><use href="#p1" fill="#fff" transform="translate(-4 0)"/><use href="#p1" fill="#000" transform="translate(-10 0)"/></mask>
+<path id="p2" fill-rule="evenodd" d="M 60 176 L 200 176 L 204 196 L 56 196 Z"/>
+<clipPath id="c2"><use href="#p2" clip-rule="evenodd"/></clipPath>
+<mask id="l2" maskUnits="userSpaceOnUse" x="-5000" y="-5000" width="15000" height="15000"><use href="#p2" fill="#fff" transform="translate(0 3)"/><use href="#p2" fill="#000" transform="translate(0 7)"/></mask>
+<mask id="s2" maskUnits="userSpaceOnUse" x="-5000" y="-5000" width="15000" height="15000"><use href="#p2" fill="#fff" transform="translate(0 -3)"/><use href="#p2" fill="#000" transform="translate(0 -7)"/></mask>
+<path id="p3" fill-rule="evenodd" d="M 30 258 L 230 258 L 230 274 L 30 274 Z"/>
+<path id="p4" fill-rule="evenodd" d="M 106 14 L 154 14 L 154 46 L 106 46 Z"/>
+<clipPath id="c4"><use href="#p4" clip-rule="evenodd"/></clipPath>
+<mask id="l4" maskUnits="userSpaceOnUse" x="-5000" y="-5000" width="15000" height="15000"><use href="#p4" fill="#fff" transform="translate(3 0)"/><use href="#p4" fill="#000" transform="translate(8 0)"/></mask>
+<mask id="s4" maskUnits="userSpaceOnUse" x="-5000" y="-5000" width="15000" height="15000"><use href="#p4" fill="#fff" transform="translate(-3 0)"/><use href="#p4" fill="#000" transform="translate(-8 0)"/></mask>
+</defs>
+<use href="#p0" fill="#c46a3a"/>
+<g clip-path="url(#c0)"><use href="#p0" fill="#dd8a58" mask="url(#l0)"/><use href="#p0" fill="#9c5430" mask="url(#s0)"/></g>
+<use href="#p0" fill="none" stroke="#3a2418" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+<use href="#p1" fill="#c46a3a"/>
+<g clip-path="url(#c1)"><use href="#p1" fill="#dd8a58" mask="url(#l1)"/><use href="#p1" fill="#9c5430" mask="url(#s1)"/></g>
+<use href="#p1" fill="none" stroke="#3a2418" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+<use href="#p2" fill="#b05e32"/>
+<g clip-path="url(#c2)"><use href="#p2" fill="#cf7c4c" mask="url(#l2)"/><use href="#p2" fill="#8a4526" mask="url(#s2)"/></g>
+<use href="#p2" fill="none" stroke="#3a2418" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<use href="#p3" fill="#8a4526"/>
+<use href="#p3" fill="none" stroke="#3a2418" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<use href="#p4" fill="#7d6a58"/>
+<g clip-path="url(#c4)"><use href="#p4" fill="#a8927a" mask="url(#l4)"/><use href="#p4" fill="#5a4a3e" mask="url(#s4)"/></g>
+<use href="#p4" fill="none" stroke="#3a2418" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>
