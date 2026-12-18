@@ -37,7 +37,7 @@
  * portico e la galleria in ombra, l'acqua nelle coppe, i secchi (cilindri a fasce), la fascia d'acqua che sommerge la noria, il
  * lastricato e lo zellige, le vasche di marmo, la lastra, le condotte e i
  * volantini, l'acquedotto (pilone di conci con arco a ghiera, acequia di pietra,
- * trave e puntone di legno), la canaletta. Il tratto d'acqua della canaletta
+ * trave di legno), la canaletta. Il tratto d'acqua della canaletta
  * segue l'inquadratura con `data-layout`, come il gradino della torre. Niente
  * stelline di completamento: a stanza completata si accende il sole nel cielo, i
  * pesci tornano nella vasca e la canaletta luccica. Crediti in `CREDITS.md`.
@@ -978,7 +978,7 @@ function well(): string {
   const stand = image(cavalletto, -130 * kx, cy - 30 * ky, 260 * kx, 280 * ky);
   // L'acquedotto: un pilone di conci con un arco largo (ghiera di mattoni e pietra
   // alternati) e l'acequia di pietra in cima, sotto al secchio che versa; a
-  // sinistra una trave con un puntone la regge. Dietro la ruota. Raccordo disegnato.
+  // sinistra una trave la regge. Davanti alla ruota. Raccordo disegnato.
   const TROUGH = { x0: 64, x1: 176, top: -90, bottom: -72 };
   const tw = TROUGH.x1 - TROUGH.x0;
   const PIER = { x0: 96, x1: 184, cx: 140, r: 32, spring: -26, top: -72 };
@@ -1036,10 +1036,8 @@ function well(): string {
     );
   const pierId = "fo-pier";
   const aqueduct =
-    // Trave e puntone di legno sotto la parte sinistra dell'acequia.
+    // Trave di legno sotto la parte sinistra dell'acequia (senza puntone: non copre la ruota).
     rect(TROUGH.x0 + 2, TROUGH.bottom, PIER.x0 - TROUGH.x0 + 4, 8, "#c46a3a", 3) +
-    line("M 98 -30 L 70 -62", INK, 12) +
-    line("M 98 -30 L 70 -62", "#c46a3a", 6) +
     `<path d="${pierShape}" fill="${MARBLE_SHADE}" ${O}/>` +
     `<clipPath id="${pierId}"><path d="${pierShape}"/></clipPath>` +
     `<g clip-path="url(#${pierId})">` +
@@ -1160,7 +1158,7 @@ function grand(): string {
         `<g opacity="0.16">${waterRows(w + 20, h, true)}</g>` +
         group(
           "fo-fish fo-koi",
-          at(w * 0.3, h * 0.4, `<g class="fo-fish-body">${image(fishKoi, 0, 0, 44, 28)}</g>`),
+          at(w * 0.14, h * 0.32, `<g class="fo-fish-body">${image(fishKoi, 0, 0, 44, 28)}</g>`),
         ) +
         `<g transform="translate(${w / 2} 0)">${glints([-130, -70, 56, 110], 8, 36, "fo-streak")}</g>`,
     );

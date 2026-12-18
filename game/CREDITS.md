@@ -186,8 +186,8 @@ Disegnati in codice, perché nessun pack li ha: il lastricato di pietra chiara e
 la fascia di zellige, le vasche e le cornici di marmo, la lastra inclinata del
 salsabil con il velo d'acqua (spento: vetro azzurro opaco, fermo a metà), le
 condotte d'ottone con il collettore e i tre volantini, l'acquedotto della noria
-(pilone di conci con arco a ghiera di mattoni e pietra, acequia di pietra, trave e
-puntone di legno), la canaletta incassata nel pavimento, la galleria in ombra
+(pilone di conci con arco a ghiera di mattoni e pietra, acequia di pietra, trave
+di legno), la canaletta incassata nel pavimento, la galleria in ombra
 dietro gli archi (cassettoni, stucco, alicatado, porte e lampade), le palme
 dietro il tetto del portico (`palm()`), l'acqua nelle coppe, i secchi della noria (cilindri a fasce) e la fascia d'acqua che la sommerge, le
 gocce sospese, il riflesso del portale (lo stesso portale rovesciato e accorciato)

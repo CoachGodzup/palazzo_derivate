@@ -49,7 +49,7 @@
 }
 
 .layer.is-on .fo-fish.fo-koi {
-  --fo-range: 26px;
+  --fo-range: 20px;
   animation-duration: 11s;
   animation-delay: -4s;
 }
