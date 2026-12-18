@@ -934,7 +934,7 @@ function bucket(): string {
  * La noria, per un quarto immersa in una vasca di marmo, e un acquedotto a un
  * arco. La ruota gira in senso orario: il secchio che dalla cima scende verso
  * destra si rovescia nella canaletta (l'acequia), che gli passa appena sotto e
- * accanto, lato pilone; la testata la chiude sul pilone. La ruota
+ * accanto, lato pilone; la canaletta sfocia in una cascata nella vasca. La ruota
  * è disegnata attorno al suo perno, nell'origine del suo gruppo.
  */
 function well(): string {
@@ -974,7 +974,7 @@ function well(): string {
   // L'acquedotto: un pilone di conci con un arco largo (ghiera di mattoni e pietra
   // alternati) e l'acequia di pietra in cima, sotto al secchio che versa; a
   // sinistra una trave con un puntone la regge. Dietro la ruota. Raccordo disegnato.
-  const TROUGH = { x0: 64, x1: 190, top: -90, bottom: -72 };
+  const TROUGH = { x0: 64, x1: 176, top: -90, bottom: -72 };
   const tw = TROUGH.x1 - TROUGH.x0;
   const PIER = { x0: 96, x1: 184, cx: 140, r: 32, spring: -26, top: -72 };
   const pierShape = `M ${PIER.x0} 0 L ${PIER.x0} ${PIER.top} L ${PIER.x1} ${PIER.top} L ${PIER.x1} 0 L ${PIER.cx + PIER.r} 0 L ${PIER.cx + PIER.r} ${PIER.spring} A ${PIER.r} ${PIER.r} 0 0 0 ${PIER.cx - PIER.r} ${PIER.spring} L ${PIER.cx - PIER.r} 0 Z`;
@@ -1004,6 +1004,35 @@ function well(): string {
       );
     })
     .join("");
+  // Lama d'acqua dallo sbocco: esce dalla bocca di pietra con una curva e si
+  // allarga cadendo, con bordi irregolari, un filetto e gocce staccati, e schiuma
+  // e anelli dove tocca il pelo dell'acqua. Da spenta è vetro con la stessa sagoma.
+  const sheet =
+    "M 180 -73 C 192 -75 199 -64 198 -42 C 197 -30 200 -20 199 -10 C 199 -4 201 2 203 8 " +
+    "L 188 8 C 190 0 188 -8 189 -18 C 190 -32 188 -44 186 -52 C 184 -58 182 -60 180 -61 Z";
+  const lamaId = "fo-lama";
+  const lamaGlass =
+    `<path d="${sheet}" fill="${GLASS}" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>` +
+    `<path d="M 184 -66 C 192 -66 194 -56 194 -40" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity="0.6"/>`;
+  const lama =
+    group(
+      "when-off",
+      lamaGlass +
+        `<path d="M 205 -48 C 206 -36 205 -28 206 -20" fill="none" stroke="${GLASS}" stroke-width="2.5" stroke-linecap="round"/>` +
+        drop(207, -12, 0.55) +
+        drop(204, -58, 0.5),
+    ) +
+    group(
+      "when-on",
+      `<clipPath id="${lamaId}"><path d="${sheet}"/></clipPath>` +
+        `<path d="${sheet}" fill="${WATER}"/>` +
+        `<g clip-path="url(#${lamaId})"><g transform="translate(178 -76)">${waterSurface(28, 86, { fall: { top: 6, bottom: 6 } })}</g></g>` +
+        `<path d="${sheet}" fill="none" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>` +
+        `<path d="M 205 -48 C 206 -36 205 -28 206 -20" fill="none" stroke="${WATER}" stroke-width="2.5" stroke-linecap="round"/>` +
+        `<ellipse cx="195" cy="8" rx="13" ry="3" fill="#fff" opacity="0.85"/>` +
+        ripples(195, 10, 20, 3.5) +
+        spray(197, 6, { count: 5, spread: 14, rise: 9, fall: 2, period: 1.1, r: 1.8 }),
+    );
   const pierId = "fo-pier";
   const aqueduct =
     // Trave e puntone di legno sotto la parte sinistra dell'acequia.
@@ -1021,6 +1050,7 @@ function well(): string {
     // L'acequia e il blocco dello sbocco.
     rect(TROUGH.x0, TROUGH.top, tw, TROUGH.bottom - TROUGH.top, MARBLE, 8) +
     rect(TROUGH.x0 + 6, TROUGH.bottom - 5, tw - 12, 3, MARBLE_SHADE, 1) +
+    rect(TROUGH.x1 - 14, TROUGH.bottom - 4, 18, 10, MARBLE, 3) +
     clip(
       TROUGH.x0 + 8,
       TROUGH.top + 5,
@@ -1032,8 +1062,7 @@ function well(): string {
           waterSurface(tw, 8, { fall: { top: 4.5, bottom: 4.5, foam: false, turn: true } }),
         ),
     ) +
-    // testata di pietra a chiudere l'acequia
-    rect(TROUGH.x1 - 6, TROUGH.top - 2, 8, TROUGH.bottom - TROUGH.top + 4, MARBLE_SHADE, 3);
+    lama;
   // Il getto del secchio che versa (sopra la ruota), a 45° dalla cima.
   const pour =
     group(
