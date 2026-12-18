@@ -407,7 +407,9 @@ function background(): string {
     group("tw-frames", windowFrames()),
     farWorks(),
     timber(),
-    // Ai lati, oltre le bifore: il pendolo e i contrappesi dell'orologio.
+    tiled("tower-dado", dado, FLOOR - 64, 178, 64),
+    // Ai lati, oltre le bifore: il pendolo e i contrappesi dell'orologio,
+    // davanti alla fascia di maioliche dello zoccolo.
     group(
       "tw-works",
       pendulum(10, 2, 380) +
@@ -417,7 +419,6 @@ function background(): string {
         counterweight(1215, 330, 16, 8) +
         counterweight(1300, 440, 16, 0),
     ),
-    tiled("tower-dado", dado, FLOOR - 64, 178, 64),
     // Le torce sono appese ai montanti del castello di legno.
     torch(144, 300),
     torch(1138, 300),
