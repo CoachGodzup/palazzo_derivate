@@ -632,6 +632,25 @@ di fila e una volta un libro posato.
 | tappo     | `cork.flac`                                                               | lamoot — https://opengameart.org/content/cork                                  | CC-BY 3.0 |
 | pagine    | `bookFlip1–3.ogg`, `bookPlace1.ogg`                                       | Kenney (RPG Sound Pack) — https://opengameart.org/content/50-rpg-sound-effects | CC0 1.0   |
 
+`ambient/torre-acceso-strato.mp3` è lo strato della torre degli ingranaggi
+accesa, sopra il fondo `chiusa`: un montaggio di 58 s (dissolvenza incrociata
+di 3 s fra coda e testa). La base è la grande ruota di legno che gira, scurita,
+con sotto lo scappamento di un orologio abbassato di tono (orologio di torre);
+ogni 4–6,5 s entra un accento: assi e travi in tensione, corde tirate, un
+cigolio di legno abbassato di tono, una ruota dentata che scatta di qualche
+dente, una carica a molla; due volte il contrappeso che scende. Leggera eco.
+
+| Parte       | Originale                                                                                | Autore e pagina                                                               | Licenza   |
+| ----------- | ---------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | --------- |
+| ruota       | `Loop_…_Large Wooden Device Turning.wav`                                                 | JC Sounds — https://opengameart.org/content/jc-sounds-mechanical-pack-vol-1   | CC-BY 4.0 |
+| scatti      | `Single_…_Clockwork Gear_Small_01–04.wav`, `Single_…_Clockwork Wind Up_Engage_01–05.wav` | JC Sounds — https://opengameart.org/content/jc-sounds-mechanical-pack-vol-1   | CC-BY 4.0 |
+| contrappeso | `Single_…_Large Mechanism Retract_02.wav`                                                | JC Sounds — https://opengameart.org/content/jc-sounds-mechanical-pack-vol-1   | CC-BY 4.0 |
+| travi       | `amb_deck_creaks.wav`                                                                    | JC Sounds — https://opengameart.org/content/jc-sounds-pirate-pack-vol-1       | CC-BY 4.0 |
+| corde       | `sfx_rope_pull_01–03.wav`                                                                | JC Sounds — https://opengameart.org/content/jc-sounds-pirate-pack-vol-1       | CC-BY 4.0 |
+| legno       | `tree_creak.flac`                                                                        | AntumDeluge (da Department64) — https://opengameart.org/content/tree-creaking | CC0 1.0   |
+| legno       | `wood_squeak_01–02.ogg`                                                                  | rubberduck — https://opengameart.org/content/100-cc0-metal-and-wood-sfx       | CC0 1.0   |
+| orologio    | `ticking_clock.wav`                                                                      | bart — https://opengameart.org/content/ticking-clock                          | CC0 1.0   |
+
 `ambient/chiusa-spento.mp3` è il fondo comune delle sale al chiuso (campo
 `"ambient": "chiusa"` in `campaign.json`): il tratto quieto (24–50,5 s, senza le
 ondate e i colpi horror) di un'ambienza Pixabay, ripetuto tre volte con
