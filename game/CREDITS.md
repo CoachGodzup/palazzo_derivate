@@ -175,7 +175,7 @@ di luce e gli aloni sono disegnati in codice (`rooms/sky.ts`), come raccordi.
 
 ### Cortile delle fontane — `assets/fountains/`
 
-**New Platformer Pack**, **Fish Pack**, **Background Elements Redux** e
+**New Platformer Pack**, **Fish Pack** (solo le bolle), **Background Elements Redux** e
 **Pirate Pack** di Kenney (https://www.kenney.nl), licenza **CC0 1.0**,
 scaricati da OpenGameArt. Testo delle licenze (identiche) in
 `assets/fountains/LICENSE-Kenney.txt`. Negli SVG il contorno scuro (`#353541`, o
@@ -217,7 +217,6 @@ destra, staccate dal bordo); contorno `#3a2418`.
 | `bucket.svg`                         | New Platformer Pack, `Vector/Tiles/weight.svg`                         | contorno; grigi → legno (icona e argano della torre)                     |
 | `plank.svg`                          | New Platformer Pack, `Vector/Tiles/terrain_sand_horizontal_middle.svg` | contorno; sabbia → legno (icona del pulsante della noria)                |
 | `valve_hub.png`                      | Pirate Pack, `PNG/Retina/Tiles/tile_14.png`                            | grigi → ottone con mappa dei toni dalla luminanza (icona delle condotte) |
-| `fish_orange.svg`                    | Fish Pack, `Vector/fish_orange_outline.svg`                            | contorno scuro del pesce → `#3a2418`                                     |
 | `bubble_ring.svg`, `bubble_dot.svg`  | Fish Pack, `Vector/bubble_c.svg`, `bubble_b.svg`                       | nessuno                                                                  |
 
 Tolti dalla cartella in questa riscrittura (la sala non li usa più):

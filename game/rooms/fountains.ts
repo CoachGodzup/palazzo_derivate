@@ -53,7 +53,8 @@ import calice from "../assets/fountains/calice.svg";
 import cavalletto from "../assets/fountains/cavalletto.svg";
 import bubbleDot from "../assets/fountains/bubble_dot.svg";
 import bubbleRing from "../assets/fountains/bubble_ring.svg";
-import fishOrange from "../assets/fountains/fish_orange.svg";
+import fishOrange from "../assets/fountains/pesce-arancio.svg";
+import fishKoi from "../assets/fountains/pesce-koi.svg";
 import noriaMozzo from "../assets/fountains/noria-mozzo.svg";
 import noriaRuota from "../assets/fountains/noria-ruota.svg";
 import plank from "../assets/fountains/plank.svg";
@@ -823,7 +824,10 @@ function dry(): string {
     group(
       "when-on",
       waterRows(w, h) +
-        group("fo-fish", at(w * 0.3, h * 0.2, image(fishOrange, 0, 0, 44))) +
+        group(
+          "fo-fish",
+          at(w * 0.3, 2, `<g class="fo-fish-body">${image(fishOrange, 0, 0, 50, 32)}</g>`),
+        ) +
         bubble(w * 0.2, h * 0.5, 10, 1, true) +
         bubble(w * 0.72, h * 0.55, 9, 2),
     );
@@ -1016,20 +1020,13 @@ function well(): string {
     `<path d="${sheet}" fill="${GLASS}" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>` +
     `<path d="M 184 -66 C 192 -66 194 -56 194 -40" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity="0.6"/>`;
   const lama =
-    group(
-      "when-off",
-      lamaGlass +
-        `<path d="M 205 -48 C 206 -36 205 -28 206 -20" fill="none" stroke="${GLASS}" stroke-width="2.5" stroke-linecap="round"/>` +
-        drop(207, -12, 0.55) +
-        drop(204, -58, 0.5),
-    ) +
+    group("when-off", lamaGlass) +
     group(
       "when-on",
       `<clipPath id="${lamaId}"><path d="${sheet}"/></clipPath>` +
         `<path d="${sheet}" fill="${WATER}"/>` +
         `<g clip-path="url(#${lamaId})"><g transform="translate(178 -76)">${waterSurface(28, 86, { fall: { top: 6, bottom: 6 } })}</g></g>` +
         `<path d="${sheet}" fill="none" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>` +
-        `<path d="M 205 -48 C 206 -36 205 -28 206 -20" fill="none" stroke="${WATER}" stroke-width="2.5" stroke-linecap="round"/>` +
         `<ellipse cx="195" cy="8" rx="13" ry="3" fill="#fff" opacity="0.85"/>` +
         ripples(195, 10, 20, 3.5) +
         spray(197, 6, { count: 5, spread: 14, rise: 9, fall: 2, period: 1.1, r: 1.8 }) +
@@ -1086,7 +1083,7 @@ function well(): string {
     inner: 36,
     face: 28,
     inside,
-    between: stand + aqueduct + wheel + submerged,
+    between: stand + wheel + aqueduct + submerged,
     onFace: (faceTop) => spout(50, faceTop + 10),
   });
   return b.svg;
@@ -1161,7 +1158,10 @@ function grand(): string {
       waterRows(w, h) +
         `<g transform="translate(${w / 2} ${-win.y})">${mirrored}</g>` +
         `<g opacity="0.16">${waterRows(w + 20, h, true)}</g>` +
-        group("fo-fish", at(w * 0.16, h * 0.4, image(fishOrange, 0, 0, 34))) +
+        group(
+          "fo-fish fo-koi",
+          at(w * 0.3, h * 0.4, `<g class="fo-fish-body">${image(fishKoi, 0, 0, 44, 28)}</g>`),
+        ) +
         `<g transform="translate(${w / 2} 0)">${glints([-130, -70, 56, 110], 8, 36, "fo-streak")}</g>`,
     );
   const quatrefoil = (): string => {
