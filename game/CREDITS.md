@@ -1,7 +1,8 @@
 # Il gioco — Crediti e licenze degli asset
 
-Tutti i file in `game/assets/` sono elencati qui. Sono ammessi solo asset con
-licenza CC0 o OFL verificata, più i brani musicali pubblicati dal progetto stesso su Pixabay e il brano del duello, **CC BY 3.0** (sezione Musica), le opere di pubblico dominio in Italia e negli Stati Uniti, con fonte verificata (sezione Prologo), e l'arancio dello stemma di Vespolate (sezione Illustrazione della corte), **CC BY 4.0**, usato su indicazione dell'autore.
+Tutti i file in `game/assets/` sono elencati qui. Sono ammessi asset con
+licenza CC0, OFL, CC-BY, CC-BY-SA o GPL verificata (dal 7 dicembre 2026; a
+qualità pari si preferisce CC0), più i brani musicali pubblicati dal progetto stesso su Pixabay e il brano del duello, **CC BY 3.0** (sezione Musica), le opere di pubblico dominio in Italia e negli Stati Uniti, con fonte verificata (sezione Prologo), e l'arancio dello stemma di Vespolate (sezione Illustrazione della corte), **CC BY 4.0**, usato su indicazione dell'autore.
 
 ## Interfaccia — `assets/ui/`
 
@@ -106,14 +107,40 @@ in `assets/tower/clock/LICENSE-OCAL.txt`).
 | `clock/clock_back.svg`    | 337142 «Clock Face Graz Clocktower» | ritagliato, colori scaldati (contorno `#3a2418`, vetro crema, anelli in rame)                    |
 | `floor/floor_lattice.svg` | 173207 «Moroccan Lattice»           | fondo in cotto, fughe `#5a3422`, bordo chiaro delle piastrelle; nel gioco schiacciato in altezza |
 
+### Ruote dell'orologio sullo sfondo — `assets/tower/gears/`
+
+Le ruote in penombra dietro i meccanismi (`tw-works`, filtrate in codice).
+
+**Cog Sprites** e **Cog Sprites 2** di **Bluce**
+(https://opengameart.org/content/cog-sheet,
+https://opengameart.org/content/cog-sheet-2;
+https://opengameart.org/users/bluce), licenza **CC BY-SA 3.0**
+(https://creativecommons.org/licenses/by-sa/3.0/legalcode; nota in
+`assets/tower/gears/LICENSE-Bluce.txt`). Le ruote qui sotto sono opere
+derivate e restano **CC BY-SA 3.0**, con citazione dell'autore.
+
+| File                        | Originale                                   | Ritocco                                                                                                                                                                    |
+| --------------------------- | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ruota_raggi4_ottone.png`   | Cog Sprites 2, ruota grande a 4 razze       | ritagliata dal foglio (PNG 512 px, 64 colori), tolta l'ombra proiettata, gradienti a tinta piena con fasce di luce e ombra, contorno `#3a2418`, tinte d'ottone della torre |
+| `pignone_raggi4_rame.png`   | Cog Sprites 2, pignone piccolo a 4 razze    | come sopra, tinte di rame                                                                                                                                                  |
+| `ruota_finestre_ottone.png` | Cog Sprites, disco con 8 finestre           | come sopra, tinte d'ottone                                                                                                                                                 |
+| `ruota_raggi8_rame.png`     | Cog Sprites, ruota a 8 razze                | come sopra, tinte di rame                                                                                                                                                  |
+| `ruota_traversa_ferro.png`  | Cog Sprites 2, ruota a traversa con rivetti | come sopra, tinte di ferro                                                                                                                                                 |
+
+**Raccordi disegnati da zero** (nessun asset libero adatto: ruota di
+scappamento, rocchetto a lanterna, ruota a caviglie), CC0 come il resto del
+progetto, contorno `#3a2418` e ombreggiatura a fasce con
+`scripts/ombreggia-fasce.py`: `ruota_scappamento.svg`, `rocchetto_lanterna.svg`,
+`ruota_caviglie_legno.svg`.
+
 Riusati da altre sale: la scala dietro le ante
 (`assets/treasure/ladder_mid.svg`) e il secchio dell'argano
 (`assets/fountains/bucket.svg`), Kenney. Disegnati in codice, come raccordi:
 le travi squadrate del castello di legno e dei meccanismi, i bordi di pietra e
-le ombre dei gradini, il pendolo, l'albero di trasmissione e le cinghie, le
+la carpenteria dei meccanismi (montanti con piede e capitello, basamenti, saette, fasce e chiavarde di ferro, puleggia), l'ombra di contatto dei basamenti, il pendolo, l'albero di trasmissione e le cinghie, le
 aperture ad arco delle bifore (maschera nel muro, cornice e davanzale), l'alone
 di luce attorno al quadrante, le lancette, le manovelle, i mozzi, il
-contagiri, le funi, l'asta del maglio, gli assi di ferro, la penombra del muro
+contagiri, le funi, le staffe e la traversa del maglio, gli assi di ferro, la penombra del muro
 e l'ombra del pavimento.
 
 ## Portale delle sale — `assets/portale/`

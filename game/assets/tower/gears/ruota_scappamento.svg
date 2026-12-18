@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+<defs>
+<path id="p0" fill-rule="evenodd" d="M178.00 100.00L193.32 111.25L175.68 125.92L171.26 131.73L171.26 131.73L180.68 148.24L158.60 154.47L152.19 157.97L152.19 157.97L154.08 176.88L131.38 173.59L124.10 174.18L124.10 174.18L118.14 192.23L98.73 179.99L91.85 177.57L91.85 177.57L79.05 191.64L66.31 172.56L61.00 167.55L61.00 167.55L43.59 175.19L39.71 152.58L36.90 145.85L36.90 145.85L17.88 145.75L23.53 123.51L23.70 116.22L23.70 116.22L6.38 108.40L20.58 90.38L23.70 83.78L23.70 83.78L11.05 69.59L31.36 58.91L36.90 54.15L36.90 54.15L31.11 36.04L54.01 34.54L61.00 32.45L61.00 32.45L63.08 13.55L84.61 21.49L91.85 22.43L91.85 22.43L101.44 6.01L117.87 22.02L124.10 25.82L124.10 25.82L139.54 14.72L148.04 36.03L152.19 42.03L152.19 42.03L170.81 38.18L169.91 61.10L171.26 68.27L171.26 68.27L189.83 72.32L179.68 92.90L178.00 100.00ZM121.47 104.80L160.51 113.53A62 62 0 0 1 131.57 153.36L111.20 118.94A22 22 0 0 0 121.47 104.80ZM102.07 121.90L105.83 161.73A62 62 0 0 1 59.00 146.51L85.45 116.50A22 22 0 0 0 102.07 121.90ZM79.81 108.74L43.10 124.62A62 62 0 0 1 43.10 75.38L79.81 91.26A22 22 0 0 0 79.81 108.74ZM85.45 83.50L59.00 53.49A62 62 0 0 1 105.83 38.27L102.07 78.10A22 22 0 0 0 85.45 83.50ZM111.20 81.06L131.57 46.64A62 62 0 0 1 160.51 86.47L121.47 95.20A22 22 0 0 0 111.20 81.06Z"/>
+<clipPath id="c0"><use href="#p0" clip-rule="evenodd"/></clipPath>
+<mask id="l0" maskUnits="userSpaceOnUse" x="-5000" y="-5000" width="15000" height="15000"><use href="#p0" fill="#fff" transform="translate(0 4.0)"/><use href="#p0" fill="#000" transform="translate(0 9.0)"/></mask>
+<mask id="s0" maskUnits="userSpaceOnUse" x="-5000" y="-5000" width="15000" height="15000"><use href="#p0" fill="#fff" transform="translate(0 -4.0)"/><use href="#p0" fill="#000" transform="translate(0 -9.0)"/></mask>
+<path id="p1" fill-rule="evenodd" d="M88.00 100.00a12 12 0 1 0 24 0a12 12 0 1 0 -24 0Z"/>
+<clipPath id="c1"><use href="#p1" clip-rule="evenodd"/></clipPath>
+<mask id="l1" maskUnits="userSpaceOnUse" x="-5000" y="-5000" width="15000" height="15000"><use href="#p1" fill="#fff" transform="translate(0 4.0)"/><use href="#p1" fill="#000" transform="translate(0 9.0)"/></mask>
+<mask id="s1" maskUnits="userSpaceOnUse" x="-5000" y="-5000" width="15000" height="15000"><use href="#p1" fill="#fff" transform="translate(0 -4.0)"/><use href="#p1" fill="#000" transform="translate(0 -9.0)"/></mask>
+</defs><g>
+<use href="#p0" fill="#d9703a"/>
+<g clip-path="url(#c0)"><use href="#p0" fill="#e49b75" mask="url(#l0)"/><use href="#p0" fill="#a3542c" mask="url(#s0)"/></g>
+<use href="#p0" fill="none" stroke="#3a2418" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<use href="#p1" fill="#b0552b"/>
+<g clip-path="url(#c1)"><use href="#p1" fill="#c8886b" mask="url(#l1)"/><use href="#p1" fill="#844020" mask="url(#s1)"/></g>
+<use href="#p1" fill="none" stroke="#3a2418" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+</svg>
