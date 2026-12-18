@@ -255,8 +255,8 @@
 .book-music:focus-visible,
 .book-skip:focus-visible,
 .book-start:focus-visible {
-  outline: 3px solid #fff;
-  outline-offset: 3px;
+  outline: none;
+  opacity: 0.82;
 }
 
 .book-side {
