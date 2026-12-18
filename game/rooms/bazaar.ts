@@ -148,11 +148,52 @@ function flask({ x, y, s, id, liquid, surface, level, cork = false, wave = false
   );
 }
 
+/** Mescola una tinta `#rrggbb` verso il bianco (255) o il nero (0). */
+function mixHex(color: string, target: number, t: number): string {
+  const c = color.replace("#", "");
+  return (
+    "#" +
+    [0, 2, 4]
+      .map((i) => {
+        const v = parseInt(c.slice(i, i + 2), 16);
+        return Math.round(v + (target - v) * t)
+          .toString(16)
+          .padStart(2, "0");
+      })
+      .join("")
+  );
+}
+
+/** Fasce delle ampolle sugli scaffali, nelle coordinate del tracciato: distacco e larghezza. */
+const JAR_GAP = 16;
+const JAR_BAND = 20;
+
+/**
+ * Maschere condivise per ombreggiare a fasce le ampolle degli scaffali, come il
+ * forno della cucina: fascia chiara a sinistra, scura a destra, staccate dal
+ * bordo. Stanno nelle coordinate del tracciato, quindi servono a ogni ampolla.
+ */
+function jarDefs(): string {
+  const big = 'maskUnits="userSpaceOnUse" x="0" y="0" width="5000" height="2000"';
+  const strip = (id: string, sign: number): string =>
+    `<mask id="${id}" ${big}><path d="${FLASK_OUTER}" fill="#fff" transform="translate(${sign * JAR_GAP} 0)"/>` +
+    `<path d="${FLASK_OUTER}" fill="#000" transform="translate(${sign * (JAR_GAP + JAR_BAND)} 0)"/></mask>`;
+  return (
+    `<clipPath id="bz-jar-clip"><path d="${FLASK_OUTER}"/></clipPath>` +
+    strip("bz-jar-light", 1) +
+    strip("bz-jar-shade", -1)
+  );
+}
+
 /** Ampolla piccola sullo scaffale: vuota e opaca finché la stanza non è completa. */
 function jar(x: number, y: number, s: number, color: string): string {
   const body = (fill: string, cork: string): string =>
     `<g transform="translate(${x} ${y}) scale(${s}) translate(${-CX} ${-BASE})">` +
-    `<path d="${FLASK_OUTER}" fill="${fill}" stroke="${INK}" stroke-width="${3 / s}" stroke-linejoin="round"/>` +
+    `<path d="${FLASK_OUTER}" fill="${fill}"/>` +
+    `<g clip-path="url(#bz-jar-clip)">` +
+    `<path d="${FLASK_OUTER}" fill="${mixHex(fill, 255, 0.3)}" mask="url(#bz-jar-light)"/>` +
+    `<path d="${FLASK_OUTER}" fill="${mixHex(fill, 0, 0.22)}" mask="url(#bz-jar-shade)"/></g>` +
+    `<path d="${FLASK_OUTER}" fill="none" stroke="${INK}" stroke-width="${3 / s}" stroke-linejoin="round"/>` +
     `<path d="${FLASK_CORK}" fill="${cork}" stroke="${INK}" stroke-width="${2.5 / s}" stroke-linejoin="round"/></g>`;
   return (
     group("when-off", body("#dccfb4", "#b98a58")) +
@@ -318,6 +359,7 @@ function background(): string {
       `<linearGradient id="bz-light" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="${FLOOR}"><stop offset="0" stop-color="#fff6c2" stop-opacity="0.5"/><stop offset="1" stop-color="#fff6c2" stop-opacity="0.04"/></linearGradient>` +
       `<linearGradient id="bz-floor-shade" gradientUnits="userSpaceOnUse" x1="0" y1="${FLOOR}" x2="0" y2="${FLOOR + 400}"><stop offset="0" stop-color="#2a140c" stop-opacity="0.55"/><stop offset="0.35" stop-color="#2a140c" stop-opacity="0.3"/><stop offset="1" stop-color="#2a140c" stop-opacity="0.4"/></linearGradient>` +
       `<radialGradient id="bz-halo"><stop offset="0" stop-color="#fff2a8" stop-opacity="0.85"/><stop offset="1" stop-color="#fff2a8" stop-opacity="0"/></radialGradient>` +
+      jarDefs() +
       `</defs>`,
     tiled("bz-dado", dado, FLOOR - 64, 178, 64),
     // Scaffali contro il muro: libri ai lati, giare e calderoni vicino al centro.
