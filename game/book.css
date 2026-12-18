@@ -329,9 +329,11 @@
 }
 
 @media (max-width: 420px) {
-  /* Non c'è spazio per tre colonne uguali: si centra il gruppo dei bottoni. */
+  /* Non c'è spazio per tre colonne uguali: si centra il gruppo dei bottoni, che
+     va a capo se è troppo largo (l'ultima tavola del finale e della demo). */
   .book-controls {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
     gap: 0.5rem;
   }

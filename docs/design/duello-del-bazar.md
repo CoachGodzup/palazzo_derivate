@@ -73,6 +73,15 @@ riprende dalla loggia se il Bazar è fatto e il duello no; col duello spento
 la loggia si attraversa. In anteprima la loggia è nella tendina dopo il Bazar
 e «Completa» la lascia verso la Torre senza scrivere un esito.
 
+**Il sigillo apre subito il tesoro (18 dicembre 2026).** Se il ladro ha vinto
+il sigillo, uscendo dalla loggia si va dritti alla sala dei quaranta ladroni
+(`?stanza=tesoro`), la porta che il sigillo apre; finito il tesoro si prosegue
+col capitolo dopo il duello. A mani vuote (sconfitta, salto o duello spento)
+si prosegue subito. Senza `?stanza=` il gioco riprende dal tesoro finché il
+sigillo è vinto e il tesoro ancora chiuso. Nella demo (`game/demo.ts`) dopo
+duello e tesoro non c'è un capitolo successivo: chiude l'ultima tavola di
+Sherazade, «La storia proseguirà alla prossima derivata».
+
 ## Meccanica
 
 - Al centro dello schermo c'è la **borsa contesa** su una barra.

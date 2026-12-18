@@ -303,6 +303,11 @@
         "madrasa": "Some scholars argue among open books, a globe and a chart of the sky."
       }
     },
+    "demoEnd": {
+      "label": "End of the demo: Scheherazade tells",
+      "alt": "Scheherazade, wrapped in a red shawl, among orange trees and a white peacock.",
+      "text": "The story will continue at the next derivative."
+    },
     "finale": {
       "label": "Finale: the Mechanism of Time starts again",
       "credit": "Plates by Edmund Dulac (1907) and by al-Jazari, Book of Ingenious Mechanical Devices (1315)",

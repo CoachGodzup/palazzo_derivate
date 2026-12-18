@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { DEMO_ENDS_AFTER_DUEL } from "../../game/demo";
 
 // Il gioco gira con il backend (`npm run dev`): le risposte passano dalla
 // verifica SymPy vera, non da quella di prova.
@@ -452,7 +453,9 @@ test.describe("campagna", () => {
     // Resta nel taccuino.
     await page.getByRole("button", { name: "Consulta le regole" }).click();
     await expect(page.locator("#collection-list li")).toHaveCount(1);
-    await expect(page.locator("#collection-count")).toContainText("1 iscrizione su 8");
+    await expect(page.locator("#collection-count")).toContainText(
+      `1 iscrizione su ${DEMO_ENDS_AFTER_DUEL ? 5 : 8}`,
+    );
   });
 
   test("l'hammam è illustrato e il tesoro resta segreto", async ({ page }) => {
@@ -466,15 +469,60 @@ test.describe("campagna", () => {
     await expect(page.locator("#welcome-eyebrow")).toContainText("Stanza bonus");
   });
 
-  test("la mappa mostra i nove capitoli e chiude quelli non ancora raggiunti", async ({ page }) => {
+  test("la mappa mostra i capitoli e chiude quelli non ancora raggiunti", async ({ page }) => {
     await enterCourt(page);
     await page.getByRole("button", { name: "Mappa del palazzo" }).click();
     const map = page.locator("#map-dialog");
     await expect(map).toBeVisible();
-    await expect(map.locator(".map-item")).toHaveCount(9);
+    // Nella demo i capitoli finiscono con la Sala degli Ingranaggi, dove c'è il duello.
+    await expect(map.locator(".map-item")).toHaveCount(DEMO_ENDS_AFTER_DUEL ? 5 : 9);
     await expect(map.locator('[aria-current="page"]')).toContainText("La Corte delle Meridiane");
     await expect(map.locator("a")).toHaveCount(0);
     await expect(map.locator(".map-item").nth(1)).toContainText("chiuso");
+  });
+
+  /** Scrive l'esito del duello come se fosse stato giocato. */
+  const duelOutcome = async (page: Page, outcome: "vinto" | "perso"): Promise<void> => {
+    await page.addInitScript((migliore) => {
+      localStorage.setItem(
+        "palazzo-derivate:gioco-duello",
+        JSON.stringify({ migliore, tentativi: 1, ultimo: new Date().toISOString() }),
+      );
+    }, outcome);
+  };
+
+  /** Nella loggia salta il duello: l'esito migliore già scritto non cambia. */
+  const leaveDuel = async (page: Page): Promise<void> => {
+    // Prima la tavola di Sherazade che presenta la sfida.
+    await page.getByRole("button", { name: "Salta", exact: true }).click();
+    await page.getByRole("button", { name: "Salta il duello" }).click();
+    await page.getByRole("button", { name: "Sì, salta" }).click();
+    // Poi la chiusa del duello, anche questa nel libro.
+    await page.getByRole("button", { name: "Salta", exact: true }).click();
+  };
+
+  test("col sigillo vinto la loggia apre subito la sala del tesoro", async ({ page }) => {
+    await duelOutcome(page, "vinto");
+    await page.goto("/?stanza=loggia");
+    await leaveDuel(page);
+    await expect(page).toHaveURL(/stanza=tesoro/);
+    await expect(page.locator("#welcome-eyebrow")).toContainText("Stanza bonus");
+  });
+
+  test("a mani vuote la loggia prosegue oltre il tesoro", async ({ page }) => {
+    await duelOutcome(page, "perso");
+    await page.goto("/?stanza=loggia");
+    await leaveDuel(page);
+    if (DEMO_ENDS_AFTER_DUEL) {
+      await expect(page.locator("body")).toContainText(
+        "La storia proseguirà alla prossima derivata.",
+      );
+      await expect(
+        page.getByRole("button", { name: "Ricomincia dalla prima pagina" }),
+      ).toBeVisible();
+    } else {
+      await expect(page).toHaveURL(/stanza=specchi/);
+    }
   });
 });
 

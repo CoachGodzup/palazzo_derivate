@@ -235,6 +235,25 @@ function finaleStory(onDone: () => void, treasure = false, restart?: () => void)
 }
 
 /**
+ * L'ultima tavola della demo (`demo.ts`): Sherazade annuncia al Sultano che la
+ * storia proseguirà. Come il finale, si può ricominciare dalla prima pagina;
+ * «Chiudi il libro» lascia il giocatore nella stanza.
+ */
+export function showDemoEnd(restart: () => void): void {
+  showTale({
+    label: t("story.demoEnd.label"),
+    variant: "is-finale",
+    plates: [{ image: plate1, alt: t("story.demoEnd.alt"), text: t("story.demoEnd.text") }],
+    finalLabel: t("story.finale.restart"),
+    finalSkipLabel: t("story.finale.closeButton"),
+    musicFrom: 150,
+    onDone: (skipped) => {
+      if (!skipped) restart();
+    },
+  });
+}
+
+/**
  * Il finale: il palazzo riparte in sei tavole, poi il dialogo a tutto schermo
  * (come l'arrivo) con il brano che continua, il riepilogo e le ultime tavole.
  * «Salta» nelle tavole porta al dialogo, che non si perde mai.
