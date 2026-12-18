@@ -189,7 +189,7 @@ condotte d'ottone con il collettore e i tre volantini, l'acquedotto della noria
 (pilone di conci con arco a ghiera di mattoni e pietra, acequia di pietra, trave e
 puntone di legno), la canaletta incassata nel pavimento, la galleria in ombra
 dietro gli archi (cassettoni, stucco, alicatado, porte e lampade), le palme
-dietro il tetto del portico (`palm()`), l'acqua nelle coppe e nei secchi, le
+dietro il tetto del portico (`palm()`), l'acqua nelle coppe, i secchi della noria (cilindri a fasce) e la fascia d'acqua che la sommerge, le
 gocce sospese, il riflesso del portale (lo stesso portale rovesciato e accorciato)
 e le aperture ad arco a ferro di cavallo nel muro (`fountains.ts`). Niente più
 stelline di completamento.
@@ -202,13 +202,13 @@ attribuzione richiesta; autori citati per cortesia). Testi delle licenze in
 ombreggiati a fasce come il forno della Cucina (fascia chiara a sinistra, scura a
 destra, staccate dal bordo); contorno `#3a2418`.
 
-| File                                                         | Originale                                                                                     | Ritocco                                                                                                                        |
-| ------------------------------------------------------------ | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| `calice.svg`                                                 | Openclipart 252169 «Birdbath», Technopeasant, https://openclipart.org/detail/252169           | 8 forme su 20, gradienti in marmo pieno, contorno, fasce; l'acqua nella coppa è in codice                                      |
-| `anfora-terracotta.svg`, `anfora-turchese.svg`               | Openclipart 170781 «Greek Amphora 2 Remix», Merlin2525, https://openclipart.org/detail/170781 | gradienti in tinte piene (terracotta; invetriata turchese con collarino d'ottone), contorno, fasce                             |
-| `noria-ruota.svg`, `noria-ruota-luce.svg`, `noria-mozzo.svg` | Openclipart 286911 «Cart or Wagon Wheels», ksrujana96, https://openclipart.org/detail/286911  | una ruota del foglio, legno e ottone, contorno; le fasce del cerchione sono in un livello fermo separato, il mozzo in un altro |
-| `secchio.svg`                                                | Openclipart 169797 «Wooden bucket», hansendo, https://openclipart.org/detail/169797           | ritagliato sotto la staffa, legno e ferro caldi, tratto `#3a2418`, fasce                                                       |
-| `cavalletto.svg`                                             | disegnato per il gioco (raccordo SVG)                                                         | cavalletto ad A di due assi con traversa e blocco del perno                                                                    |
+| File                                           | Originale                                                                                     | Ritocco                                                                                            |
+| ---------------------------------------------- | --------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `calice.svg`                                   | Openclipart 252169 «Birdbath», Technopeasant, https://openclipart.org/detail/252169           | 8 forme su 20, gradienti in marmo pieno, contorno, fasce; l'acqua nella coppa è in codice          |
+| `anfora-terracotta.svg`, `anfora-turchese.svg` | Openclipart 170781 «Greek Amphora 2 Remix», Merlin2525, https://openclipart.org/detail/170781 | gradienti in tinte piene (terracotta; invetriata turchese con collarino d'ottone), contorno, fasce |
+| `noria-ruota.svg`, `noria-mozzo.svg`           | Openclipart 286911 «Cart or Wagon Wheels», ksrujana96, https://openclipart.org/detail/286911  | una ruota del foglio, legno e ottone, contorno; il mozzo è un livello a parte                      |
+| `secchio.svg`                                  | Openclipart 169797 «Wooden bucket», hansendo, https://openclipart.org/detail/169797           | ritagliato sotto la staffa, legno e ferro caldi, tratto `#3a2418`, fasce                           |
+| `cavalletto.svg`                               | disegnato per il gioco (raccordo SVG)                                                         | cavalletto ad A di due assi con traversa e blocco del perno                                        |
 
 | File                                 | Originale                                                              | Ritocco                                                                  |
 | ------------------------------------ | ---------------------------------------------------------------------- | ------------------------------------------------------------------------ |

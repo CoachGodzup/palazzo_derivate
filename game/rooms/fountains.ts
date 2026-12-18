@@ -31,10 +31,10 @@
  * Il portale e le ante sono quelli comuni a tutte le sale (`assets/portale/`),
  * il muro basso e il cielo della porta immagini già usate dalla torre; l'acqua è
  * fatta di tessere Kenney (CC0). Le fontanelle a calice, le due anfore dei lati
- * e la noria (ruota, luce del cerchione, mozzo, secchi) sono clipart Openclipart
+ * e la noria (ruota e mozzo) sono clipart Openclipart
  * CC0, ombreggiate a fasce come il forno della cucina; il cavalletto della noria
  * è un raccordo SVG. Si disegnano in codice (raccordi: nessun pack li ha) il
- * portico e la galleria in ombra, l'acqua nelle coppe e nei secchi, il
+ * portico e la galleria in ombra, l'acqua nelle coppe, i secchi (cilindri a fasce), la fascia d'acqua che sommerge la noria, il
  * lastricato e lo zellige, le vasche di marmo, la lastra, le condotte e i
  * volantini, l'acquedotto (pilone di conci con arco a ghiera, acequia di pietra,
  * trave e puntone di legno), la canaletta. Il tratto d'acqua della canaletta
@@ -55,9 +55,7 @@ import bubbleRing from "../assets/fountains/bubble_ring.svg";
 import fishOrange from "../assets/fountains/fish_orange.svg";
 import noriaMozzo from "../assets/fountains/noria-mozzo.svg";
 import noriaRuota from "../assets/fountains/noria-ruota.svg";
-import noriaRuotaLuce from "../assets/fountains/noria-ruota-luce.svg";
 import plank from "../assets/fountains/plank.svg";
-import secchio from "../assets/fountains/secchio.svg";
 import valveHub from "../assets/fountains/valve_hub.png";
 import water from "../assets/fountains/water.svg";
 import waterTop from "../assets/fountains/water_top.svg";
@@ -917,15 +915,18 @@ function channels(): string {
 
 /* --- Well: la noria ------------------------------------------------------ */
 
-/** Secchio di legno appeso al bordo della ruota (Openclipart «Wooden bucket»), con l'acqua nella bocca da acceso. */
-function bucket(full: boolean): string {
-  const w = 40;
-  const h = (w * 163) / 147;
-  // La bocca del secchio sta a circa un terzo dall'alto del disegno ritagliato.
-  const mouth = -h / 2 + h * 0.4;
+/**
+ * Secchio di legno: un cilindro visto di fronte, con fasce chiara a sinistra e
+ * scura a destra (staccate dal bordo, come il forno) e il bordo della bocca
+ * pieno: di fronte l'acqua dentro non si vede, né da spento né da acceso.
+ */
+function bucket(): string {
   return (
-    image(secchio, -w / 2, -h / 2, w, h) +
-    `<ellipse cx="0" cy="${mouth}" rx="${w * 0.3}" ry="3.5" fill="${full ? WATER : "#6d4429"}" ${O3}/>`
+    path("M -14 -12 L 14 -12 L 11 11 L -11 11 Z", "#b97a43") +
+    `<path d="M -10 -8 L -7 -8 L -6 8 L -8 8 Z" fill="#d9a066"/>` +
+    `<path d="M 6 -8 L 10 -8 L 8 8 L 6 8 Z" fill="#8e5a2e"/>` +
+    `<line x1="-12" y1="-2" x2="12" y2="-2" stroke="${INK}" stroke-width="3"/>` +
+    `<ellipse cx="0" cy="-12" rx="14" ry="4" fill="#d9a066" ${O3}/>`
   );
 }
 
@@ -941,28 +942,21 @@ function well(): string {
   const buckets = range(0, N - 1, 1)
     .map((i) => {
       const a = (i / N) * Math.PI * 2;
-      const x = Math.sin(a) * (R + 2);
-      const y = -Math.cos(a) * (R + 2);
+      const x = Math.sin(a) * (R - 4);
+      const y = -Math.cos(a) * (R - 4);
       // Il secchio in cima, da spenta, è rovesciato e versa: l'acqua resta in aria.
       const top =
         i === 0
-          ? group("when-off", `<g transform="rotate(118)">${bucket(false)}</g>`) +
-            group("when-on", group("fo-bucket-up", bucket(true)))
-          : group("when-off", bucket(false)) +
-            group("when-on", group("fo-bucket-up", bucket(true)));
+          ? group("when-off", `<g transform="rotate(118)">${bucket()}</g>`) +
+            group("when-on", group("fo-bucket-up", bucket()))
+          : group("fo-bucket-up", bucket());
       return at(x, y, top);
     })
     .join("");
-  // La ruota (asset, 8 raggi) gira; la luce del cerchione e il mozzo restano fermi sopra.
+  // La ruota (asset) gira dietro ai secchi; il mozzo resta fermo sopra.
   const ws = R / 147;
   const wheelBox = (href: string): string => image(href, -156 * ws, -155 * ws, 312 * ws, 310 * ws);
-  const wheel = at(
-    0,
-    cy,
-    group("fo-noria", wheelBox(noriaRuota) + buckets) +
-      wheelBox(noriaRuotaLuce) +
-      wheelBox(noriaMozzo),
-  );
+  const wheel = at(0, cy, group("fo-noria", wheelBox(noriaRuota) + buckets) + wheelBox(noriaMozzo));
   // Il cavalletto ad A (raccordo disegnato per il gioco): il perno sta a (130, 30).
   const ks = 0.5;
   const stand = image(cavalletto, -130 * ks, cy - 30 * ks, 260 * ks, 280 * ks);
@@ -1045,6 +1039,23 @@ function well(): string {
       streamWater(199, -214, 10, 230) +
         spray(204, 14, { count: 4, spread: 14, rise: 10, period: 1.1, r: 1.8 }),
     );
+  // La parte bassa della noria e dei piloni è sommersa: una fascia d'acqua
+  // semitrasparente col pelo dell'acqua. Spenta è vetro fermo, accesa si muove.
+  const sub = { x: -104, y: 8, w: 308, h: 32 };
+  const submerged =
+    group(
+      "when-off",
+      `<rect x="${sub.x}" y="${sub.y}" width="${sub.w}" height="${sub.h}" fill="${GLASS}" opacity="0.5"/>` +
+        `<rect x="${sub.x}" y="${sub.y}" width="${sub.w}" height="3" fill="${MARBLE_LIGHT}" opacity="0.7"/>`,
+    ) +
+    group(
+      "when-on",
+      `<rect x="${sub.x}" y="${sub.y}" width="${sub.w}" height="${sub.h}" fill="${WATER}" opacity="0.5"/>` +
+        `<rect x="${sub.x}" y="${sub.y}" width="${sub.w}" height="3" fill="${MARBLE_LIGHT}" opacity="0.8"/>` +
+        ripples(0, sub.y + 6, 46, 4) +
+        spray(-10, sub.y + 2, { count: 4, spread: 14, rise: 12, fall: 2, period: 1.3, r: 2 }) +
+        spray(12, sub.y + 2, { count: 4, spread: 14, rise: 12, fall: 2, period: 1.1, r: 2 }),
+    );
   const inside = (w: number, h: number): string =>
     group("when-off", stoneBed(w, h)) + group("when-on", waterRows(w, h));
   const b = basin({
@@ -1054,7 +1065,7 @@ function well(): string {
     inner: 36,
     face: 28,
     inside,
-    between: stand + wheel + aqueduct,
+    between: stand + wheel + aqueduct + submerged,
     onFace: (faceTop) => spout(50, faceTop + 10),
   });
   return b.svg;
