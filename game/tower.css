@@ -29,12 +29,13 @@
   transform-origin: center;
 }
 
+/* Un giro dura `--spin` (impostata sulla ruota); di norma 40 s e 28 s. */
 .room-stage.is-complete .tw-far-cw {
-  animation: spin 40s linear infinite;
+  animation: spin var(--spin, 40s) linear infinite;
 }
 
 .room-stage.is-complete .tw-far-ccw {
-  animation: spin 28s linear infinite reverse;
+  animation: spin var(--spin, 28s) linear infinite reverse;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -75,18 +76,82 @@
   animation: spin 4.6s linear infinite reverse;
 }
 
-/* La camma fa un giro in 3 s; il maglio la segue: alzata 24 (1 − cos θ). */
+/*
+ * La camma fa un giro in 3 s. Il maglio poggia sul basamento finché la camma
+ * non raggiunge la sua traversa (14 px sopra): sosta a terra per circa un
+ * terzo di giro, poi sale di 38 px e ricade: alzata = max(0, 14 − 24 cos θ).
+ */
 .layer.is-on .tw-cam {
   animation: spin 3s linear infinite;
 }
 
 .layer.is-on .tw-ram {
-  animation: tw-ram 3s ease-in-out infinite;
+  animation: tw-ram 3s linear infinite;
 }
 
 @keyframes tw-ram {
+  0% {
+    transform: translateY(0px);
+  }
+  5% {
+    transform: translateY(0px);
+  }
+  10% {
+    transform: translateY(0px);
+  }
+  15% {
+    transform: translateY(0px);
+  }
+  20% {
+    transform: translateY(-6.6px);
+  }
+  25% {
+    transform: translateY(-14px);
+  }
+  30% {
+    transform: translateY(-21.4px);
+  }
+  35% {
+    transform: translateY(-28.1px);
+  }
+  40% {
+    transform: translateY(-33.4px);
+  }
+  45% {
+    transform: translateY(-36.8px);
+  }
   50% {
-    transform: translateY(-48px);
+    transform: translateY(-38px);
+  }
+  55% {
+    transform: translateY(-36.8px);
+  }
+  60% {
+    transform: translateY(-33.4px);
+  }
+  65% {
+    transform: translateY(-28.1px);
+  }
+  70% {
+    transform: translateY(-21.4px);
+  }
+  75% {
+    transform: translateY(-14px);
+  }
+  80% {
+    transform: translateY(-6.6px);
+  }
+  85% {
+    transform: translateY(0px);
+  }
+  90% {
+    transform: translateY(0px);
+  }
+  95% {
+    transform: translateY(0px);
+  }
+  100% {
+    transform: translateY(0px);
   }
 }
 
@@ -136,7 +201,7 @@
   }
 }
 
-/* La fune è lunga 340: a secchio alzato ne restano 90. */
+/* La fune è lunga 310: a secchio alzato ne restano 60. */
 @keyframes tw-rope {
   0%,
   8% {
@@ -144,7 +209,7 @@
   }
   55%,
   70% {
-    transform: scaleY(0.265);
+    transform: scaleY(0.194);
   }
   100% {
     transform: scaleY(1);
@@ -184,13 +249,34 @@
   }
 }
 
-/* Pedana e trasmissione cambiano posto con l'inquadratura (`frameScene`). */
+/* La trasmissione cambia posto con l'inquadratura (`frameScene`). */
 [data-layout="portrait"] .tw-only-landscape,
 [data-layout="landscape"] .tw-only-portrait {
   display: none;
 }
 
 /* Il pendolo dell'orologio oscilla attorno al suo perno a torre completata. */
+/* I contrappesi del movimento salgono e scendono piano a torre completata. */
+.room-stage.is-complete .tw-counterweight {
+  animation: tw-drop var(--drop, 16s) ease-in-out var(--drop-delay, 0s) infinite;
+}
+
+@keyframes tw-drop {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-120px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .room-stage.is-complete .tw-counterweight {
+    animation: none;
+  }
+}
+
 .tw-pendulum {
   transform-box: view-box;
   transform-origin: 0 0;

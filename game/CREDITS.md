@@ -1,7 +1,8 @@
 # Il gioco — Crediti e licenze degli asset
 
-Tutti i file in `game/assets/` sono elencati qui. Sono ammessi solo asset con
-licenza CC0 o OFL verificata, più i brani musicali pubblicati dal progetto stesso su Pixabay e il brano del duello, **CC BY 3.0** (sezione Musica), le opere di pubblico dominio in Italia e negli Stati Uniti, con fonte verificata (sezione Prologo), e l'arancio dello stemma di Vespolate (sezione Illustrazione della corte), **CC BY 4.0**, usato su indicazione dell'autore.
+Tutti i file in `game/assets/` sono elencati qui. Sono ammessi asset con
+licenza CC0, OFL, CC-BY, CC-BY-SA o GPL verificata (dal 7 dicembre 2026; a
+qualità pari si preferisce CC0), più i brani musicali pubblicati dal progetto stesso su Pixabay e il brano del duello, **CC BY 3.0** (sezione Musica), le opere di pubblico dominio in Italia e negli Stati Uniti, con fonte verificata (sezione Prologo), e l'arancio dello stemma di Vespolate (sezione Illustrazione della corte), **CC BY 4.0**, usato su indicazione dell'autore.
 
 ## Interfaccia — `assets/ui/`
 
@@ -106,14 +107,40 @@ in `assets/tower/clock/LICENSE-OCAL.txt`).
 | `clock/clock_back.svg`    | 337142 «Clock Face Graz Clocktower» | ritagliato, colori scaldati (contorno `#3a2418`, vetro crema, anelli in rame)                    |
 | `floor/floor_lattice.svg` | 173207 «Moroccan Lattice»           | fondo in cotto, fughe `#5a3422`, bordo chiaro delle piastrelle; nel gioco schiacciato in altezza |
 
+### Ruote dell'orologio sullo sfondo — `assets/tower/gears/`
+
+Le ruote in penombra dietro i meccanismi (`tw-works`, filtrate in codice).
+
+**Cog Sprites** e **Cog Sprites 2** di **Bluce**
+(https://opengameart.org/content/cog-sheet,
+https://opengameart.org/content/cog-sheet-2;
+https://opengameart.org/users/bluce), licenza **CC BY-SA 3.0**
+(https://creativecommons.org/licenses/by-sa/3.0/legalcode; nota in
+`assets/tower/gears/LICENSE-Bluce.txt`). Le ruote qui sotto sono opere
+derivate e restano **CC BY-SA 3.0**, con citazione dell'autore.
+
+| File                        | Originale                                   | Ritocco                                                                                                                                                                    |
+| --------------------------- | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ruota_raggi4_ottone.png`   | Cog Sprites 2, ruota grande a 4 razze       | ritagliata dal foglio (PNG 512 px, 64 colori), tolta l'ombra proiettata, gradienti a tinta piena con fasce di luce e ombra, contorno `#3a2418`, tinte d'ottone della torre |
+| `pignone_raggi4_rame.png`   | Cog Sprites 2, pignone piccolo a 4 razze    | come sopra, tinte di rame                                                                                                                                                  |
+| `ruota_finestre_ottone.png` | Cog Sprites, disco con 8 finestre           | come sopra, tinte d'ottone                                                                                                                                                 |
+| `ruota_raggi8_rame.png`     | Cog Sprites, ruota a 8 razze                | come sopra, tinte di rame                                                                                                                                                  |
+| `ruota_traversa_ferro.png`  | Cog Sprites 2, ruota a traversa con rivetti | come sopra, tinte di ferro                                                                                                                                                 |
+
+**Raccordi disegnati da zero** (nessun asset libero adatto: ruota di
+scappamento, rocchetto a lanterna, ruota a caviglie), CC0 come il resto del
+progetto, contorno `#3a2418` e ombreggiatura a fasce con
+`scripts/ombreggia-fasce.py`: `ruota_scappamento.svg`, `rocchetto_lanterna.svg`,
+`ruota_caviglie_legno.svg`.
+
 Riusati da altre sale: la scala dietro le ante
 (`assets/treasure/ladder_mid.svg`) e il secchio dell'argano
 (`assets/fountains/bucket.svg`), Kenney. Disegnati in codice, come raccordi:
 le travi squadrate del castello di legno e dei meccanismi, i bordi di pietra e
-le ombre dei gradini, il pendolo, l'albero di trasmissione e le cinghie, le
+la carpenteria dei meccanismi (montanti con piede e capitello, basamenti, saette, fasce e chiavarde di ferro, puleggia), l'ombra di contatto dei basamenti, il pendolo, l'albero di trasmissione e le cinghie, le
 aperture ad arco delle bifore (maschera nel muro, cornice e davanzale), l'alone
 di luce attorno al quadrante, le lancette, le manovelle, i mozzi, il
-contagiri, le funi, l'asta del maglio, gli assi di ferro, la penombra del muro
+contagiri, le funi, le staffe e la traversa del maglio, gli assi di ferro, la penombra del muro
 e l'ombra del pavimento.
 
 ## Portale delle sale — `assets/portale/`
@@ -631,6 +658,25 @@ di fila e una volta un libro posato.
 | vetro     | `glass_bottle_open.mp3`, `glass_bottle_close.mp3`                         | sinny — https://opengameart.org/content/glass-bottle-open-close                | CC0 1.0   |
 | tappo     | `cork.flac`                                                               | lamoot — https://opengameart.org/content/cork                                  | CC-BY 3.0 |
 | pagine    | `bookFlip1–3.ogg`, `bookPlace1.ogg`                                       | Kenney (RPG Sound Pack) — https://opengameart.org/content/50-rpg-sound-effects | CC0 1.0   |
+
+`ambient/torre-acceso-strato.mp3` è lo strato della torre degli ingranaggi
+accesa, sopra il fondo `chiusa`: un montaggio di 58 s (dissolvenza incrociata
+di 3 s fra coda e testa). La base è la grande ruota di legno che gira, scurita,
+con sotto lo scappamento di un orologio abbassato di tono (orologio di torre);
+ogni 4–6,5 s entra un accento: assi e travi in tensione, corde tirate, un
+cigolio di legno abbassato di tono, una ruota dentata che scatta di qualche
+dente, una carica a molla; due volte il contrappeso che scende. Leggera eco.
+
+| Parte       | Originale                                                                                | Autore e pagina                                                               | Licenza   |
+| ----------- | ---------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | --------- |
+| ruota       | `Loop_…_Large Wooden Device Turning.wav`                                                 | JC Sounds — https://opengameart.org/content/jc-sounds-mechanical-pack-vol-1   | CC-BY 4.0 |
+| scatti      | `Single_…_Clockwork Gear_Small_01–04.wav`, `Single_…_Clockwork Wind Up_Engage_01–05.wav` | JC Sounds — https://opengameart.org/content/jc-sounds-mechanical-pack-vol-1   | CC-BY 4.0 |
+| contrappeso | `Single_…_Large Mechanism Retract_02.wav`                                                | JC Sounds — https://opengameart.org/content/jc-sounds-mechanical-pack-vol-1   | CC-BY 4.0 |
+| travi       | `amb_deck_creaks.wav`                                                                    | JC Sounds — https://opengameart.org/content/jc-sounds-pirate-pack-vol-1       | CC-BY 4.0 |
+| corde       | `sfx_rope_pull_01–03.wav`                                                                | JC Sounds — https://opengameart.org/content/jc-sounds-pirate-pack-vol-1       | CC-BY 4.0 |
+| legno       | `tree_creak.flac`                                                                        | AntumDeluge (da Department64) — https://opengameart.org/content/tree-creaking | CC0 1.0   |
+| legno       | `wood_squeak_01–02.ogg`                                                                  | rubberduck — https://opengameart.org/content/100-cc0-metal-and-wood-sfx       | CC0 1.0   |
+| orologio    | `ticking_clock.wav`                                                                      | bart — https://opengameart.org/content/ticking-clock                          | CC0 1.0   |
 
 `ambient/chiusa-spento.mp3` è il fondo comune delle sale al chiuso (campo
 `"ambient": "chiusa"` in `campaign.json`): il tratto quieto (24–50,5 s, senza le
