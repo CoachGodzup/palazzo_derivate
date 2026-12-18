@@ -22,7 +22,14 @@ import {
 import { mountKeyboard } from "./keyboard";
 import { plainScene } from "./plain";
 import { initPreview, isPreview, roomSearch } from "./preview";
-import { prologueRequested, showPassage, showPassageStory, showPrologue } from "./prologue";
+import {
+  prologueRequested,
+  showDemoEnd,
+  showPassage,
+  showPassageStory,
+  showPrologue,
+} from "./prologue";
+import { DEMO_ENDS_AFTER_DUEL } from "./demo";
 import { showTangentLesson, tangentLessonSeen } from "./tangent";
 import { COURT, frameScene, mountScene, type MechanismKind, type SceneDefinition } from "./scene";
 import { BAZAAR } from "./rooms/bazaar";
@@ -164,8 +171,15 @@ const SCENES: Record<string, SceneDefinition> = {
 
 /** I contenuti nella lingua del gioco (`i18n.ts`): l'italiano resta di riserva. */
 const data = localizeCampaign(campaign as Campaign);
-/** I capitoli in ordine di gioco; le stanze segrete ne restano fuori. */
-const sequence = data.rooms.filter((candidate) => !candidate.secret);
+/** Tutti i capitoli in ordine di gioco; le stanze segrete ne restano fuori. */
+const chapters = data.rooms.filter((candidate) => !candidate.secret);
+const duelIndex = chapters.findIndex((candidate) => candidate.id === DUEL_AFTER);
+/** I capitoli giocabili: nella demo finiscono con la sala del duello (`demo.ts`). */
+const sequence = DEMO_ENDS_AFTER_DUEL ? chapters.slice(0, duelIndex + 1) : chapters;
+/** Il capitolo dopo il duello (e dopo il tesoro); nella demo non c'è. */
+const afterDuelRoom = DEMO_ENDS_AFTER_DUEL ? undefined : chapters[duelIndex + 1];
+/** La sala del tesoro: si apre subito dopo la loggia se il ladro ha vinto il sigillo. */
+const treasureRoom = data.rooms.find((candidate) => candidate.scene === "treasure");
 
 const mainMechanisms = (target: Room): Mechanism[] => target.mechanisms.filter((m) => !m.secret);
 const storageKey = (target: Room): string => `palazzo-derivate:gioco:${target.slug}`;
@@ -179,10 +193,28 @@ function selectRoom(): Room {
   const slug = new URLSearchParams(window.location.search).get("stanza");
   const found =
     data.rooms.find((candidate) => candidate.slug === (slug === LOGGIA ? duelRoom?.slug : slug)) ??
-    sequence.find((candidate) => !isStoredRoomComplete(candidate)) ??
+    resumeRoom() ??
     sequence[0];
   if (!found) throw new Error("Nessun capitolo configurato.");
   return found;
+}
+
+/**
+ * Dove si riprende senza `?stanza=`: il primo capitolo da completare. Se è
+ * quello dopo il duello (o nella demo non ce n'è più) e il ladro ha il sigillo
+ * ma non ha ancora aperto il tesoro, si riprende dal tesoro; nella demo finita
+ * si torna alla sala del duello.
+ */
+function resumeRoom(): Room | undefined {
+  const pending = sequence.find((candidate) => !isStoredRoomComplete(candidate));
+  const afterDuel = pending === undefined || pending === chapters[duelIndex + 1];
+  if (afterDuel && treasureDue()) return treasureRoom;
+  return pending ?? (DEMO_ENDS_AFTER_DUEL ? sequence.at(-1) : undefined);
+}
+
+/** Vero se il ladro ha vinto il sigillo e la sala del tesoro è ancora chiusa. */
+function treasureDue(): boolean {
+  return treasureRoom !== undefined && sealWon() && !isStoredRoomComplete(treasureRoom);
 }
 
 /**
@@ -197,8 +229,12 @@ const inLoggia = new URLSearchParams(window.location.search).get("stanza") === L
 
 const room = selectRoom();
 const roomIndex = sequence.indexOf(room);
-/** Il capitolo successivo; una stanza segreta non ne ha. */
-const nextRoom = roomIndex < 0 ? undefined : sequence[roomIndex + 1];
+/**
+ * Il capitolo successivo. Il tesoro porta al capitolo dopo il duello; le altre
+ * stanze segrete, e nella demo la sala del duello, non ne hanno.
+ */
+const nextRoom =
+  roomIndex >= 0 ? sequence[roomIndex + 1] : room === treasureRoom ? afterDuelRoom : undefined;
 const mechanisms = mainMechanisms(room);
 const scene = SCENES[room.scene] ?? plainScene(mechanisms.map((mechanism) => mechanism.icon));
 const STORAGE_KEY = storageKey(room);
@@ -908,8 +944,10 @@ function leaveCompletion(): void {
  * capitolo del duello (`DUEL_AFTER`), la prima volta, si passa dalla loggia del Visir, la stanza del duello.
  */
 function leavePassage(): void {
-  if (!nextRoom) return;
-  goToRoom(duelDue(room.id) ? LOGGIA : nextRoom.slug);
+  if (duelDue(room.id)) goToRoom(LOGGIA);
+  else if (room.id === DUEL_AFTER) leaveLoggia();
+  else if (room === treasureRoom) afterDuel();
+  else if (nextRoom) goToRoom(nextRoom.slug);
 }
 
 /**
@@ -924,9 +962,19 @@ function enterLoggia(): void {
   openDuel({ onDone: leaveLoggia });
 }
 
-/** Esce dalla loggia verso il capitolo successivo a quello del duello. */
+/**
+ * Esce dalla loggia: col sigillo vinto si apre subito la sala del tesoro,
+ * altrimenti si prosegue.
+ */
 function leaveLoggia(): void {
-  if (nextRoom) goToRoom(nextRoom.slug);
+  if (treasureDue() && treasureRoom) goToRoom(treasureRoom.slug);
+  else afterDuel();
+}
+
+/** Dopo duello e tesoro: il capitolo successivo o, nella demo, l'ultima tavola. */
+function afterDuel(): void {
+  if (afterDuelRoom) goToRoom(afterDuelRoom.slug);
+  else if (DEMO_ENDS_AFTER_DUEL) showDemoEnd(restartGame);
 }
 
 function showCompletion(showStory?: () => void): void {
@@ -1486,7 +1534,12 @@ function applyRoomCopy(): void {
 function resumeInLoggia(): boolean {
   const chosen = new URLSearchParams(window.location.search).has("stanza");
   const previous = sequence[roomIndex - 1];
-  return !chosen && previous !== undefined && duelDue(previous.id);
+  if (chosen) return false;
+  // Nella demo finita si riprende dalla sala del duello: se il duello manca, si va alla loggia.
+  if (DEMO_ENDS_AFTER_DUEL && room.id === DUEL_AFTER && isStoredRoomComplete(room)) {
+    return duelDue(room.id);
+  }
+  return previous !== undefined && duelDue(previous.id);
 }
 
 /** I capitoli della barra di anteprima, con la loggia dopo la sala del duello. */

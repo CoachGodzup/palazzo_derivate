@@ -303,6 +303,11 @@
         "madrasa": "Alcuni dotti discutono fra libri aperti, una sfera e una carta del cielo."
       }
     },
+    "demoEnd": {
+      "label": "Fine della demo: racconta Sherazade",
+      "alt": "Sherazade, avvolta in uno scialle rosso, fra gli aranci e un pavone bianco.",
+      "text": "La storia proseguirà alla prossima derivata."
+    },
     "finale": {
       "label": "Finale: il Meccanismo del Tempo riparte",
       "credit": "Tavole di Edmund Dulac (1907) e di al-Jazari, Libro dei congegni meccanici (1315)",
