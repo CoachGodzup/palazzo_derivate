@@ -263,3 +263,35 @@
     display: none;
   }
 }
+
+/* Sbuffi di riserva della nebbiolina alla base della lama: nascosti quando lo shader del vapore funziona. */
+.fo-puff {
+  opacity: 0;
+}
+
+.steam-live .fo-puff {
+  display: none;
+}
+
+.layer.is-on .fo-puff {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: fo-puff 3s ease-out infinite;
+}
+
+@keyframes fo-puff {
+  0% {
+    opacity: 0.55;
+    transform: translateY(0) scale(0.8);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-14px) scale(1.5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .layer.is-on .fo-puff {
+    animation: none;
+  }
+}

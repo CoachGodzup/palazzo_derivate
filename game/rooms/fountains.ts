@@ -45,6 +45,7 @@
 import "./fountains.css";
 import type { SceneDefinition } from "../scene";
 import { sky } from "./sky";
+import { steamSurface } from "../steam";
 import { waterSurface } from "../water";
 import anforaTerracotta from "../assets/fountains/anfora-terracotta.svg";
 import anforaTurchese from "../assets/fountains/anfora-turchese.svg";
@@ -1031,7 +1032,10 @@ function well(): string {
         `<path d="M 205 -48 C 206 -36 205 -28 206 -20" fill="none" stroke="${WATER}" stroke-width="2.5" stroke-linecap="round"/>` +
         `<ellipse cx="195" cy="8" rx="13" ry="3" fill="#fff" opacity="0.85"/>` +
         ripples(195, 10, 20, 3.5) +
-        spray(197, 6, { count: 5, spread: 14, rise: 9, fall: 2, period: 1.1, r: 1.8 }),
+        spray(197, 6, { count: 5, spread: 14, rise: 9, fall: 2, period: 1.1, r: 1.8 }) +
+        // nebbiolina alla base della lama (shader di `steam.ts`) e sbuffi di riserva
+        `<g class="fo-puff"><circle cx="190" cy="-6" r="7" fill="#f2fbff"/><circle cx="202" cy="-12" r="6" fill="#f2fbff"/></g>` +
+        `<g transform="translate(165 -42)">${steamSurface(64, 50, { shape: "plume", seed: 2.3, density: 0.4, speed: 0.8, color: "#f2fbff", shade: "#9fd3ee" })}</g>`,
     );
   const pierId = "fo-pier";
   const aqueduct =
@@ -1049,33 +1053,10 @@ function well(): string {
     ring +
     // L'acequia e il blocco dello sbocco.
     rect(TROUGH.x0, TROUGH.top, tw, TROUGH.bottom - TROUGH.top, MARBLE, 8) +
+    `<rect x="${TROUGH.x0 + 6}" y="${TROUGH.top + 3}" width="${tw - 12}" height="3" rx="1.5" fill="${MARBLE_LIGHT}"/>` +
     rect(TROUGH.x0 + 6, TROUGH.bottom - 5, tw - 12, 3, MARBLE_SHADE, 1) +
     rect(TROUGH.x1 - 14, TROUGH.bottom - 4, 18, 10, MARBLE, 3) +
-    clip(
-      TROUGH.x0 + 8,
-      TROUGH.top + 5,
-      tw - 14,
-      8,
-      group("when-off", `<rect width="${tw}" height="8" fill="${GLASS}"/>`) +
-        group(
-          "when-on",
-          waterSurface(tw, 8, { fall: { top: 4.5, bottom: 4.5, foam: false, turn: true } }),
-        ),
-    ) +
     lama;
-  // Il getto del secchio che versa (sopra la ruota), a 45° dalla cima.
-  const pour =
-    group(
-      "when-off",
-      `<path d="M 73 -106 Q 83 -105 83 -93" fill="none" stroke="${INK}" stroke-width="10" stroke-linecap="round"/>` +
-        `<path d="M 73 -106 Q 83 -105 83 -93" fill="none" stroke="${GLASS}" stroke-width="5" stroke-linecap="round"/>` +
-        drop(84, -84, 0.6),
-    ) +
-    group(
-      "when-on",
-      `<rect x="78" y="-108" width="8" height="19" rx="4" fill="${WATER}" stroke="${INK}" stroke-width="2"/>` +
-        spray(82, -90, { count: 3, spread: 8, rise: 6, period: 1.2, r: 1.6 }),
-    );
   // La parte bassa della noria e del pilone è sommersa: una fascia d'acqua
   // semitrasparente col pelo dell'acqua. Spenta è vetro fermo; accesa ha anelli e
   // spruzzi dove i secchi entrano ed escono.
@@ -1105,7 +1086,7 @@ function well(): string {
     inner: 36,
     face: 28,
     inside,
-    between: stand + aqueduct + wheel + pour + submerged,
+    between: stand + aqueduct + wheel + submerged,
     onFace: (faceTop) => spout(50, faceTop + 10),
   });
   return b.svg;
