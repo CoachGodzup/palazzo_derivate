@@ -45,12 +45,11 @@ import sailTeal from "../assets/bazaar/sail_teal.png";
 import pestleSvg from "../assets/kitchen/pestello-legno.svg";
 import column from "../assets/tower/arch/column.png";
 import dado from "../assets/tower/arch/dado.png";
-import doorLeft from "../assets/portale/door-left.svg";
-import doorRight from "../assets/portale/door-right.svg";
 import mihrab from "../assets/bazaar/mihrab.svg";
 import gearBrass from "../assets/tower/kenney/gear_brass.svg";
 import star from "../assets/tower/kenney/star.svg";
 import { INK, at, group, image, tiled } from "../svg";
+import { portalFrame } from "./portal";
 
 /** Quota del pavimento, uguale a quella della torre. */
 const FLOOR = 522;
@@ -61,9 +60,9 @@ const FLOOR = 522;
  */
 const PORTAL = (() => {
   const height = 404;
-  const k = height / 856;
-  const width = 616 * k;
-  return { height, k, width, cx: 640, left: 640 - width / 2, right: 640 + width / 2 };
+  const cx = 640;
+  const frame = portalFrame(height, FLOOR, cx, "bz-door");
+  return { ...frame, height, cx, left: cx - frame.width / 2, right: cx + frame.width / 2 };
 })();
 
 const sparkle = (x: number, y: number, size = 40): string =>
@@ -722,32 +721,14 @@ const onTable = (
  * completa, cioè quando il mortaio (l'uscita) ha preparato il composto.
  */
 function portalBackground(): string {
-  const { height, k, width, cx } = PORTAL;
-  const top = FLOOR - height;
-  const door = { x: cx - 104 * k, y: top + 440 * k, half: 104 * k, height: 408 * k };
-  const leaf = (side: -1 | 1): string =>
-    at(
-      cx + side * door.half,
-      0,
-      group(
-        "bz-door",
-        image(
-          side < 0 ? doorLeft : doorRight,
-          side < 0 ? 0 : -door.half,
-          door.y,
-          door.half,
-          door.height,
-        ),
-      ),
-    );
+  const { height, width, top, door, cx, leaves } = PORTAL;
   return (
     image(mihrab, cx - width / 2, top, width, height) +
     `<svg x="${door.x}" y="${door.y}" width="${door.half * 2}" height="${door.height}" viewBox="0 0 160 256" preserveAspectRatio="xMidYMid slice">` +
     `<rect width="160" height="256" fill="#3a2418"/><circle cx="80" cy="128" r="84" fill="#ffc83d" opacity="0.5"/>` +
     group("bz-wheel bz-center", image(gearBrass, 16, 64, 128)) +
     `</svg>` +
-    leaf(-1) +
-    leaf(1)
+    leaves
   );
 }
 

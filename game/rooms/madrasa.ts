@@ -40,7 +40,8 @@ import campanello from "../assets/madrasa/campanello.svg";
 import girihRaw from "../assets/madrasa/girih-pannello.svg?raw";
 import dado from "../assets/tower/arch/dado.png";
 import wall from "../assets/tower/arch/wall.png";
-import { INK, at, ell, group, imageRounded as image, path } from "../svg";
+import { INK, at, ell, group, imageRounded as image, path, pointed } from "../svg";
+import { checkerFloor, ROWS, rowY, VANISH } from "./checker-floor";
 
 const FLOOR = 522;
 const TURQ = "#2fa3a0";
@@ -58,15 +59,6 @@ const rect = (x: number, y: number, w: number, h: number, fill: string, r = 3, s
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${INK}" stroke-width="${sw}" stroke-linejoin="round"/>`;
 const shadow = (x: number, y: number, rx: number, ry: number, o = 0.26): string =>
   `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${INK}" opacity="${o}"/>`;
-
-/** Arco acuto (a sesto acuto): due archi di cerchio che si incontrano in chiave. */
-function pointed(cx: number, half: number, spring: number, apex: number, bottom: number): string {
-  const R = 1.25 * Math.hypot(half, spring - apex);
-  return (
-    `M ${cx - half} ${bottom} V ${spring} A ${R.toFixed(1)} ${R.toFixed(1)} 0 0 1 ${cx} ${apex} ` +
-    `A ${R.toFixed(1)} ${R.toFixed(1)} 0 0 1 ${cx + half} ${spring} V ${bottom} Z`
-  );
-}
 
 /* --- Moduli ripetuti ------------------------------------------------------ */
 
@@ -269,42 +261,16 @@ function minaret(cx: number): string {
 }
 
 /** Pavimento a maioliche avorio e verde acqua, in prospettiva (punto di fuga al centro). */
-const VANISH = 250;
-const ROWS = [1, 0.86, 0.74, 0.64, 0.55, 0.48, 0.42, 0.36, 0.31, 0.27];
-const rowY = (k: number): number => VANISH + (FLOOR - VANISH) / (ROWS[k] ?? 0.27);
-
-function floor(): string {
-  const cx = 640;
-  const tiles: string[] = [];
-  for (let k = 0; k < ROWS.length - 1; k += 1) {
-    const s0 = 1 / (ROWS[k] ?? 1);
-    const s1 = 1 / (ROWS[k + 1] ?? 1);
-    const y0 = rowY(k);
-    const y1 = rowY(k + 1);
-    for (let i = -22; i <= 22; i += 1) {
-      const x = i * 100;
-      const pts = [
-        [cx + x * s0, y0],
-        [cx + (x + 100) * s0, y0],
-        [cx + (x + 100) * s1, y1],
-        [cx + x * s1, y1],
-      ]
-        .map(([px, py]) => `${(px ?? 0).toFixed(1)},${(py ?? 0).toFixed(1)}`)
-        .join(" ");
-      tiles.push(
-        `<polygon points="${pts}" fill="${(i + k) % 2 ? IVORY : MINT}" stroke="${SHADE}" stroke-width="2"/>`,
-      );
-    }
-  }
-  const last = rowY(ROWS.length - 1);
-  return (
-    `<rect x="-1300" y="${FLOOR}" width="3900" height="${last - FLOOR + 400}" fill="${MINT}"/>` +
-    tiles.join("") +
-    `<defs><linearGradient id="md-floor-shade" gradientUnits="userSpaceOnUse" x1="0" y1="${FLOOR}" x2="0" y2="${FLOOR + 200}"><stop offset="0" stop-color="#2a140c" stop-opacity="0.32"/><stop offset="1" stop-color="#2a140c" stop-opacity="0"/></linearGradient></defs>` +
-    `<rect x="-1300" y="${FLOOR}" width="3900" height="200" fill="url(#md-floor-shade)"/>` +
-    `<rect x="-1300" y="${FLOOR - 6}" width="3900" height="12" fill="${OCHRE}" stroke="${INK}" stroke-width="4"/>`
-  );
-}
+const floor = (): string =>
+  checkerFloor({
+    floor: FLOOR,
+    light: IVORY,
+    dark: MINT,
+    joint: SHADE,
+    skirting: OCHRE,
+    shadeId: "md-floor-shade",
+    shade: 0.32,
+  });
 
 /* --- Il mosaico del pavimento (a sala completata) ------------------------- */
 
@@ -407,7 +373,7 @@ function floorMosaic(): string {
       }
     }
   }
-  const last = rowY(ROWS.length - 1);
+  const last = rowY(FLOOR, ROWS.length - 1);
   out.push(`<rect x="-1300" y="${last.toFixed(1)}" width="3900" height="1800" fill="${MINT}"/>`);
   return group("when-on", out.join("") + frames.join(""));
 }

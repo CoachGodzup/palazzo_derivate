@@ -43,8 +43,6 @@ import windowsBrass from "./assets/tower/gears/ruota_finestre_ottone.png";
 import crossIron from "./assets/tower/gears/ruota_traversa_ferro.png";
 import column from "./assets/tower/arch/column.png";
 import dado from "./assets/tower/arch/dado.png";
-import doorLeft from "./assets/portale/door-left.svg";
-import doorRight from "./assets/portale/door-right.svg";
 import portal from "./assets/portale/portal.svg";
 import wall from "./assets/tower/arch/wall.png";
 import chain from "./assets/tower/kenney/chain.svg";
@@ -54,6 +52,7 @@ import gearTeal from "./assets/tower/kenney/gear_teal.svg";
 import weight from "./assets/tower/kenney/weight.svg";
 import { torch } from "./torch";
 import { at, group, image, tiled } from "./svg";
+import { portalFrame } from "./rooms/portal";
 
 /** Quota del pavimento, uguale a quella della corte. */
 const FLOOR = 522;
@@ -598,26 +597,8 @@ function root(): string {
  */
 function great(): string {
   const height = 404;
-  const k = height / 856;
-  const width = 616 * k;
-  const top = FLOOR - height;
-  const door = { x: -104 * k, y: top + 440 * k, half: 104 * k, height: 408 * k };
+  const { width, top, door, leaves } = portalFrame(height, FLOOR);
   const dial = { y: 222, r: 96 };
-  const leaf = (side: -1 | 1): string =>
-    at(
-      side * door.half,
-      0,
-      group(
-        "door-panel",
-        image(
-          side < 0 ? doorLeft : doorRight,
-          side < 0 ? 0 : -door.half,
-          door.y,
-          door.half,
-          door.height,
-        ),
-      ),
-    );
   // La scala sta tutta nel vano della porta: quattro pioli alti un quarto del vano.
   const rung = door.height / 4;
   const steps = Array.from({ length: 4 }, (_, i) =>
@@ -639,8 +620,7 @@ function great(): string {
     image(portal, -width / 2, top, width, height) +
     `<rect x="${door.x}" y="${door.y}" width="${door.half * 2}" height="${door.height}" fill="#f3d9a0"/>` +
     steps +
-    leaf(-1) +
-    leaf(1) +
+    leaves +
     group(
       "bounce",
       pivot(-122, 300, "tw-side-a", image(gearBrass, -36, -36, 72)) +

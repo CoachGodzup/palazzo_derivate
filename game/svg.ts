@@ -55,3 +55,18 @@ export const tiled = (
 /** Da `from` a `to` compreso, a passi di `step`. */
 export const range = (from: number, to: number, step: number): number[] =>
   Array.from({ length: Math.floor((to - from) / step) + 1 }, (_, i) => from + i * step);
+
+/** Arco acuto sopra un vano: mezza larghezza, imposta, cima e base. */
+export function pointed(
+  cx: number,
+  half: number,
+  spring: number,
+  apex: number,
+  bottom: number,
+): string {
+  const R = 1.25 * Math.hypot(half, spring - apex);
+  return (
+    `M ${cx - half} ${bottom} V ${spring} A ${R.toFixed(1)} ${R.toFixed(1)} 0 0 1 ${cx} ${apex} ` +
+    `A ${R.toFixed(1)} ${R.toFixed(1)} 0 0 1 ${cx + half} ${spring} V ${bottom} Z`
+  );
+}

@@ -48,7 +48,8 @@ import pentola from "../assets/kitchen/pentola.svg";
 import pestello from "../assets/kitchen/pestello-legno.svg";
 import cloud from "../assets/sky/cloud2.png";
 import dado from "../assets/tower/arch/dado.png";
-import { INK, at, ell, group, imageRounded as image, path } from "../svg";
+import { INK, at, ell, group, imageRounded as image, path, pointed } from "../svg";
+import { checkerFloor } from "./checker-floor";
 
 /** Quota del pavimento, uguale a quella della torre. */
 const FLOOR = 522;
@@ -88,15 +89,6 @@ function flame(
     `<path d="M0 -92 C 20 -60, 30 -40, 16 -18 C 9 -8, -9 -8, -16 -18 C -30 -40, -20 -60, 0 -92 Z" fill="${outer}" stroke="${INK}" stroke-width="${(sw / k).toFixed(1)}" stroke-linejoin="round"/>` +
     `<path d="M0 -60 C 10 -44, 14 -32, 7 -20 C 3 -15, -3 -15, -7 -20 C -14 -32, -10 -44, 0 -60 Z" fill="${inner}"/>` +
     `</g></g>`
-  );
-}
-
-/** Arco ogivale (a sesto acuto): due archi di cerchio che si incontrano in chiave. */
-function pointed(cx: number, half: number, spring: number, apex: number, bottom: number): string {
-  const R = 1.25 * Math.hypot(half, spring - apex);
-  return (
-    `M ${cx - half} ${bottom} V ${spring} A ${R.toFixed(1)} ${R.toFixed(1)} 0 0 1 ${cx} ${apex} ` +
-    `A ${R.toFixed(1)} ${R.toFixed(1)} 0 0 1 ${cx + half} ${spring} V ${bottom} Z`
   );
 }
 
@@ -309,42 +301,16 @@ function furnishings(): string {
 }
 
 /** Pavimento a scacchi crema e terracotta, in prospettiva (punto di fuga al centro). */
-const VANISH = 250;
-const ROWS = [1, 0.86, 0.74, 0.64, 0.55, 0.48, 0.42, 0.36, 0.31, 0.27];
-const rowY = (k: number): number => VANISH + (FLOOR - VANISH) / (ROWS[k] ?? 0.27);
-
-function floor(): string {
-  const cx = 640;
-  const tiles: string[] = [];
-  for (let k = 0; k < ROWS.length - 1; k += 1) {
-    const s0 = 1 / (ROWS[k] ?? 1);
-    const s1 = 1 / (ROWS[k + 1] ?? 1);
-    const y0 = rowY(k);
-    const y1 = rowY(k + 1);
-    for (let i = -22; i <= 22; i += 1) {
-      const x = i * 100;
-      const pts = [
-        [cx + x * s0, y0],
-        [cx + (x + 100) * s0, y0],
-        [cx + (x + 100) * s1, y1],
-        [cx + x * s1, y1],
-      ]
-        .map(([px, py]) => `${(px ?? 0).toFixed(1)},${(py ?? 0).toFixed(1)}`)
-        .join(" ");
-      tiles.push(
-        `<polygon points="${pts}" fill="${(i + k) % 2 ? "#f3e6c8" : "#bd6a3a"}" stroke="#7a3f20" stroke-width="2"/>`,
-      );
-    }
-  }
-  const last = rowY(ROWS.length - 1);
-  return (
-    `<rect x="-1300" y="${FLOOR}" width="3900" height="${last - FLOOR + 400}" fill="#bd6a3a"/>` +
-    tiles.join("") +
-    `<defs><linearGradient id="kt-floor-shade" gradientUnits="userSpaceOnUse" x1="0" y1="${FLOOR}" x2="0" y2="${FLOOR + 200}"><stop offset="0" stop-color="#2a140c" stop-opacity="0.4"/><stop offset="1" stop-color="#2a140c" stop-opacity="0"/></linearGradient></defs>` +
-    `<rect x="-1300" y="${FLOOR}" width="3900" height="200" fill="url(#kt-floor-shade)"/>` +
-    `<rect x="-1300" y="${FLOOR - 6}" width="3900" height="12" fill="${WOOD}" stroke="${INK}" stroke-width="4"/>`
-  );
-}
+const floor = (): string =>
+  checkerFloor({
+    floor: FLOOR,
+    light: "#f3e6c8",
+    dark: "#bd6a3a",
+    joint: "#7a3f20",
+    skirting: WOOD,
+    shadeId: "kt-floor-shade",
+    shade: 0.4,
+  });
 
 function background(): string {
   return [

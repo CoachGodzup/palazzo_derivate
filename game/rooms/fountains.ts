@@ -62,12 +62,11 @@ import valveHub from "../assets/fountains/valve_hub.png";
 import water from "../assets/fountains/water.svg";
 import waterTop from "../assets/fountains/water_top.svg";
 import dado from "../assets/tower/arch/dado.png";
-import doorLeft from "../assets/portale/door-left.svg";
-import doorRight from "../assets/portale/door-right.svg";
 import portal from "../assets/portale/portal.svg";
 import wall from "../assets/tower/arch/wall.png";
 import doorSky from "../assets/tower/kenney/sky_clouds.svg";
 import { INK, at, group, image, line, range, tiled } from "../svg";
+import { portalFrame } from "./portal";
 
 /** Quota del pavimento, uguale a quella della torre. */
 const FLOOR = 522;
@@ -1065,25 +1064,7 @@ function well(): string {
  */
 function grand(): string {
   const height = 440;
-  const k = height / 856;
-  const width = 616 * k;
-  const top = FLOOR - height;
-  const door = { x: -104 * k, y: top + 440 * k, half: 104 * k, height: 408 * k };
-  const leaf = (side: -1 | 1): string =>
-    at(
-      side * door.half,
-      0,
-      group(
-        "door-panel",
-        image(
-          side < 0 ? doorLeft : doorRight,
-          side < 0 ? 0 : -door.half,
-          door.y,
-          door.half,
-          door.height,
-        ),
-      ),
-    );
+  const { width, top, door, leaves } = portalFrame(height, FLOOR);
   const doorSkyView = `<svg x="${door.x}" y="${door.y}" width="${door.half * 2}" height="${door.height}" viewBox="0 0 160 256" preserveAspectRatio="xMidYMid slice">${image(doorSky, -48, 0, 256)}</svg>`;
   // La piscina a quadrilobo (come quella del Partal all'Alhambra), incassata nel
   // lastricato e vista di sbieco: una croce dalle estremità tonde. Piccola: sta fra i
@@ -1169,8 +1150,7 @@ function grand(): string {
   return (
     image(portal, -width / 2, top, width, height) +
     doorSkyView +
-    leaf(-1) +
-    leaf(1) +
+    leaves +
     quatrefoil() +
     canalFor("grand")
   );

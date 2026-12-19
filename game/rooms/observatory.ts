@@ -50,10 +50,9 @@ import star from "../assets/observatory/star.svg";
 import tessera from "../assets/observatory/tessera.svg";
 import lanternsOn from "../assets/mirrors/lanterne_on.svg";
 import glow from "../assets/sky/glow.png";
-import doorLeft from "../assets/portale/door-left.svg";
-import doorRight from "../assets/portale/door-right.svg";
 import portal from "../assets/portale/portal.svg";
 import { INK, at, group, image, range } from "../svg";
+import { portalFrame } from "./portal";
 
 /** Quota del pavimento, uguale a quella delle altre sale. */
 const FLOOR = 522;
@@ -635,25 +634,7 @@ function quadrant(): string {
  */
 function quadrantExit(): string {
   const height = 440;
-  const k = height / 856;
-  const width = 616 * k;
-  const top = FLOOR - height;
-  const door = { x: -104 * k, y: top + 440 * k, half: 104 * k, height: 408 * k };
-  const leaf = (side: -1 | 1): string =>
-    at(
-      side * door.half,
-      0,
-      group(
-        "door-panel",
-        image(
-          side < 0 ? doorLeft : doorRight,
-          side < 0 ? 0 : -door.half,
-          door.y,
-          door.half,
-          door.height,
-        ),
-      ),
-    );
+  const { width, top, door, leaves } = portalFrame(height, FLOOR);
   // Dietro le ante il cielo della notte: un rettangolo blu con qualche stella.
   const nightView =
     rect(door.x, door.y, door.half * 2, door.height, NIGHT) +
@@ -670,8 +651,7 @@ function quadrantExit(): string {
   return (
     group("os-portal", image(portal, -width / 2, top, width, height)) +
     nightView +
-    leaf(-1) +
-    leaf(1) +
+    leaves +
     // In verticale il quadrante sta a sinistra del portale, più piccolo e non specchiato,
     // perché a destra c'è la sfera armillare.
     group(
