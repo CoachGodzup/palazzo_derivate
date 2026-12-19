@@ -59,6 +59,7 @@ import shardB from "../assets/mirrors/shattered_shard_b.svg";
 import shardC from "../assets/mirrors/shattered_shard_c.svg";
 import tessera from "../assets/mirrors/tessera.svg";
 import twinChain from "../assets/mirrors/twin_chain.svg";
+import sun from "../assets/sky/sun.png";
 import sunOrange from "../assets/sky/sun-orange.png";
 import doorLeft from "../assets/portale/door-left.svg";
 import doorRight from "../assets/portale/door-right.svg";
@@ -137,6 +138,47 @@ const MIRROR_H = NICHE_H - 26;
 const PITCH = 100;
 const CEILING = -64;
 const DADO_TOP = 458;
+/**
+ * L'unico sole delle nicchie, in coordinate della sala: le nicchie sono
+ * finestre sullo stesso tramonto, così il sole sta in una sola (la prima a
+ * destra del portale, visibile anche in verticale) e nelle vicine arrivano
+ * solo l'alone e i raggi. È il sole della corte all'alba (alone chiaro e
+ * ventaglio di raggi), più piccolo.
+ */
+const NICHE_SUN = { x: AXIS + 250, y: NICHE_BASE - 86, size: 50, halo: 120, rays: 300 };
+
+/** Sfumature condivise da tutte le nicchie (una volta sola, per gli id). */
+function nicheSunDefs(): string {
+  const { x, y, halo, rays } = NICHE_SUN;
+  return (
+    `<defs>` +
+    `<radialGradient id="mi-sun-halo" gradientUnits="userSpaceOnUse" cx="${x}" cy="${y}" r="${halo}"><stop offset="0" stop-color="#fff1b8" stop-opacity="0.9"/><stop offset="1" stop-color="#fff1b8" stop-opacity="0"/></radialGradient>` +
+    `<radialGradient id="mi-sun-rays" gradientUnits="userSpaceOnUse" cx="${x}" cy="${y}" r="${rays}"><stop offset="0" stop-color="#fff4c2" stop-opacity="0.6"/><stop offset="1" stop-color="#fff4c2" stop-opacity="0"/></radialGradient>` +
+    `</defs>`
+  );
+}
+
+/** Il pezzo di sole che si vede dalla nicchia centrata in `cx` (origine alla base dello specchio). */
+function nicheSunlight(cx: number): string {
+  const { x, y, size, halo, rays } = NICHE_SUN;
+  const fan = [-62, -38, -14, 10, 34, 58]
+    .map((angle) => {
+      const a = ((angle - 90) * Math.PI) / 180;
+      const w = 0.07;
+      const pt = (t: number): string =>
+        `${(x + rays * Math.cos(t)).toFixed(1)},${(y + rays * Math.sin(t)).toFixed(1)}`;
+      return `<polygon points="${x},${y} ${pt(a - w)} ${pt(a + w)}" fill="url(#mi-sun-rays)"/>`;
+    })
+    .join("");
+  const near = Math.abs(cx - x) < PITCH / 2;
+  return at(
+    -cx,
+    -(NICHE_BASE - 10),
+    `<g class="mi-sunlight">${fan}<circle cx="${x}" cy="${y}" r="${halo}" fill="url(#mi-sun-halo)"/>` +
+      (near ? image(sun, x - size / 2, y - size / 2, size) : "") +
+      `</g>`,
+  );
+}
 
 /** Un specchio nella nicchia: storto e deformato da spento, dritto e brillante da acceso. */
 function nicheMirror(cx: number, index: number): string {
@@ -159,7 +201,7 @@ function nicheMirror(cx: number, index: number): string {
   const straight =
     `<g clip-path="url(#mi-glass-clip)">` +
     glowBands(-MIRROR_W / 2, -MIRROR_H, MIRROR_W, MIRROR_H) +
-    image(sunOrange, -22, -66 - (index % 4) * 4, 44) +
+    nicheSunlight(cx) +
     `</g>` +
     `<path d="${arch(MIRROR_W, MIRROR_H)}" fill="none" stroke="#f6f1e8" stroke-width="3" opacity="0.7"/>` +
     sparkle(MIRROR_W / 4, -MIRROR_H + 44, 20, ` class="mi-glint" style="--d:${delay + 0.8}s"`);
@@ -245,6 +287,7 @@ function hall(): string {
     rect(-1300, CEILING, 3900, 56, "url(#mi-muq)") +
     rect(-1300, CEILING - 6, 3900, 8, BRASS, ` ${stroked(3.5)}`) +
     rect(-1300, CEILING + 52, 3900, 8, BRASS, ` ${stroked(3.5)}`) +
+    nicheSunDefs() +
     // ripiano sotto le nicchie
     rect(-1300, NICHE_BASE, 3900, 14, BRASS, ` ${stroked(3.5)}`) +
     niches.map(niche).join("") +
