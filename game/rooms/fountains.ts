@@ -67,12 +67,12 @@ import doorRight from "../assets/portale/door-right.svg";
 import portal from "../assets/portale/portal.svg";
 import wall from "../assets/tower/arch/wall.png";
 import doorSky from "../assets/tower/kenney/sky_clouds.svg";
+import { INK, at, group, image, line, range, tiled } from "../svg";
 
 /** Quota del pavimento, uguale a quella della torre. */
 const FLOOR = 522;
 /** Cima del muro basso: da qui in su la loggia è aperta sul cielo. */
 const WALL_TOP = 412;
-const INK = "#3a2418";
 const WATER = "#7ccbff";
 /** Acqua bloccata: vetro azzurro opaco. */
 const GLASS = "#5db4ee";
@@ -127,17 +127,9 @@ const SEGMENTS: Record<Layout, Record<string, [number, number]>> = {
   },
 };
 
-const image = (href: string, x: number, y: number, width: number, height = width): string =>
-  `<image href="${href}" x="${x}" y="${y}" width="${width}" height="${height}" preserveAspectRatio="none"/>`;
-const group = (className: string, content: string): string =>
-  `<g class="${className}">${content}</g>`;
-const at = (x: number, y: number, content: string): string =>
-  `<g transform="translate(${x} ${y})">${content}</g>`;
 /** Finestra che ritaglia il contenuto (le coordinate interne ripartono da 0). */
 const clip = (x: number, y: number, w: number, h: number, content: string): string =>
   `<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${content}</svg>`;
-const range = (from: number, to: number, step: number): number[] =>
-  Array.from({ length: Math.floor((to - from) / step) + 1 }, (_, i) => from + i * step);
 
 /** Contorno uniforme di tutte le forme (circa 4 a schermo). */
 const O = `stroke="${INK}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"`;
@@ -156,18 +148,8 @@ const circle = (x: number, y: number, r: number, fill: string, outline = O): str
   `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" ${outline}/>`;
 const path = (d: string, fill: string, outline = O): string =>
   `<path d="${d}" fill="${fill}" ${outline}/>`;
-const line = (d: string, color: string, width: number): string =>
-  `<path d="${d}" fill="none" stroke="${color}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"/>`;
 const shadow = (cx: number, cy: number, rx: number, ry = 9): string =>
   `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${INK}" opacity="0.24"/>`;
-
-/** Fascia orizzontale ottenuta ripetendo un'immagine. */
-function tiled(id: string, href: string, y: number, w: number, h: number, height = h): string {
-  return (
-    `<defs><pattern id="${id}" x="0" y="${y}" width="${w}" height="${h}" patternUnits="userSpaceOnUse">${image(href, 0, 0, w + 0.5, h + 0.5)}</pattern></defs>` +
-    `<rect x="-1300" y="${y}" width="3900" height="${height}" fill="url(#${id})"/>`
-  );
-}
 
 /** Il disegno di un livello in coordinate di scena, per l'inquadratura data. */
 function inScene(layout: Layout, kind: string, content: string): string {

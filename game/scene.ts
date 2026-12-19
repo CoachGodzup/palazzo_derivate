@@ -11,6 +11,7 @@
 import arancioVespolate from "./assets/meridiane/arancio-vespolate.svg";
 import { sky } from "./rooms/sky";
 import { waterSurface } from "./water";
+import { INK, group, line, range } from "./svg";
 
 /** Tipo di meccanismo: la chiave del suo disegno dentro la scena. */
 export type MechanismKind = string;
@@ -66,7 +67,6 @@ const PORTRAIT: Layout = {
   },
 };
 
-const INK = "#3a2418";
 const GOLD = "#ffc83d";
 const LIGHT = "#ffe680";
 const ORANGE = "#f2792b";
@@ -81,14 +81,10 @@ const stroke = (width = 5): string =>
   `stroke="${INK}" stroke-width="${width}" stroke-linejoin="round" stroke-linecap="round"`;
 const shape = (d: string, fill: string, width = 5): string =>
   `<path d="${d}" fill="${fill}" ${stroke(width)}/>`;
-const line = (d: string, color: string, width: number): string =>
-  `<path d="${d}" fill="none" stroke="${color}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"/>`;
 const circle = (x: number, y: number, r: number, fill: string, width = 5): string =>
   `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" ${stroke(width)}/>`;
 const ellipse = (x: number, y: number, rx: number, ry: number, fill: string, width = 5): string =>
   `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${fill}" ${stroke(width)}/>`;
-const group = (className: string, content: string): string =>
-  `<g class="${className}">${content}</g>`;
 
 function sparkle(x: number, y: number, size = 1): string {
   const a = 18 * size;
@@ -276,9 +272,6 @@ function orangeTree(x: number, y: number, seed = 0, size = treeSize(y)): string 
 }
 
 const PHI = (1 + Math.sqrt(5)) / 2;
-
-const range = (from: number, to: number, step: number): number[] =>
-  Array.from({ length: Math.floor((to - from) / step) + 1 }, (_, i) => from + i * step);
 
 /** Dove il pavimento della corte (y = 522) incontra una retta verso il fondo. */
 const toward = (x: number, y: number): number =>

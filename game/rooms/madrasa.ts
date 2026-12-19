@@ -40,9 +40,9 @@ import campanello from "../assets/madrasa/campanello.svg";
 import girihRaw from "../assets/madrasa/girih-pannello.svg?raw";
 import dado from "../assets/tower/arch/dado.png";
 import wall from "../assets/tower/arch/wall.png";
+import { INK, at, ell, group, imageRounded as image, path } from "../svg";
 
 const FLOOR = 522;
-const INK = "#3a2418";
 const TURQ = "#2fa3a0";
 const AQUA = "#4cc3b8";
 const MINT = "#7fd0b5";
@@ -54,18 +54,8 @@ const DEEP = "#5a3a28";
 const GOLD = "#e0b04a";
 const BRASS = "#c9953f";
 
-const image = (href: string, x: number, y: number, w: number, h = w): string =>
-  `<image href="${href}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" preserveAspectRatio="none"/>`;
-const group = (cls: string, content: string, style = ""): string =>
-  `<g class="${cls}"${style ? ` style="${style}"` : ""}>${content}</g>`;
-const at = (x: number, y: number, content: string, extra = ""): string =>
-  `<g transform="translate(${x} ${y})${extra}">${content}</g>`;
 const rect = (x: number, y: number, w: number, h: number, fill: string, r = 3, sw = 4): string =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${INK}" stroke-width="${sw}" stroke-linejoin="round"/>`;
-const path = (d: string, fill: string, w = 4): string =>
-  `<path d="${d}" fill="${fill}" stroke="${INK}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`;
-const ell = (cx: number, cy: number, rx: number, ry: number, fill: string, w = 4): string =>
-  `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${fill}" stroke="${INK}" stroke-width="${w}"/>`;
 const shadow = (x: number, y: number, rx: number, ry: number, o = 0.26): string =>
   `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${INK}" opacity="${o}"/>`;
 

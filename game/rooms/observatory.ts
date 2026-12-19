@@ -53,6 +53,7 @@ import glow from "../assets/sky/glow.png";
 import doorLeft from "../assets/portale/door-left.svg";
 import doorRight from "../assets/portale/door-right.svg";
 import portal from "../assets/portale/portal.svg";
+import { INK, at, group, image, range } from "../svg";
 
 /** Quota del pavimento, uguale a quella delle altre sale. */
 const FLOOR = 522;
@@ -74,7 +75,6 @@ const QUAD = { x: 166, y: FLOOR + 56, r: 136 };
 const POLESTAR = { x: 960, y: 206 };
 const POLESTAR_PORTRAIT = { x: 424, y: 315 };
 
-const INK = "#3a2418";
 const BRASS = "#d6a64f";
 const BRASS_LIGHT = "#f2d48a";
 const BRASS_DARK = "#a8772f";
@@ -87,21 +87,13 @@ const IVORY = "#efe4c8";
 const WOOD = "#5e3a24";
 const STONE = "#a9a5c2";
 
-const image = (href: string, x: number, y: number, width: number, height = width): string =>
-  `<image href="${href}" x="${x}" y="${y}" width="${width}" height="${height}" preserveAspectRatio="none"/>`;
 /** Immagine centrata nell'origine. */
 const centered = (href: string, width: number, height = width): string =>
   image(href, -width / 2, -height / 2, width, height);
-const group = (className: string, content: string, style = ""): string =>
-  `<g class="${className}"${style ? ` style="${style}"` : ""}>${content}</g>`;
-const at = (x: number, y: number, content: string): string =>
-  `<g transform="translate(${x} ${y})">${content}</g>`;
 const rect = (x: number, y: number, w: number, h: number, fill: string, extra = ""): string =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}"${extra}/>`;
 const stroked = (width: number): string =>
   `stroke="${INK}" stroke-width="${width}" stroke-linejoin="round"`;
-const range = (from: number, to: number, step: number): number[] =>
-  Array.from({ length: Math.floor((to - from) / step) + 1 }, (_, i) => from + i * step);
 const sparkle = (x: number, y: number, size = 40): string =>
   image(star, x - size / 2, y - size / 2, size);
 /** Punto sul cerchio di raggio r, angolo in gradi da destra in senso orario. */

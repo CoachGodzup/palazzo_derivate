@@ -30,16 +30,6 @@
 }
 
 .room-stage:is(
-    [data-phase="1"],
-    [data-phase="2"],
-    [data-phase="3"],
-    [data-phase="4"],
-    [data-phase="5"],
-    [data-phase="6"],
-    .is-complete
-  )
-  .tm-from-1,
-.room-stage:is(
     [data-phase="2"],
     [data-phase="3"],
     [data-phase="4"],
@@ -64,8 +54,6 @@
     .is-complete
   )
   .tm-until-2,
-.room-stage:is([data-phase="3"], [data-phase="4"], [data-phase="5"], [data-phase="6"], .is-complete)
-  .tm-until-3,
 .room-stage:is([data-phase="4"], [data-phase="5"], [data-phase="6"], .is-complete) .tm-until-4,
 .room-stage:is([data-phase="5"], [data-phase="6"], .is-complete) .tm-until-5 {
   opacity: 0;

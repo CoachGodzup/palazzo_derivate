@@ -48,10 +48,10 @@ import pentola from "../assets/kitchen/pentola.svg";
 import pestello from "../assets/kitchen/pestello-legno.svg";
 import cloud from "../assets/sky/cloud2.png";
 import dado from "../assets/tower/arch/dado.png";
+import { INK, at, ell, group, imageRounded as image, path } from "../svg";
 
 /** Quota del pavimento, uguale a quella della torre. */
 const FLOOR = 522;
-const INK = "#3a2418";
 const PLASTER = "#f1e0bb";
 const PLASTER_DEEP = "#e3c993";
 const CREAM = "#f6ecd2";
@@ -63,18 +63,8 @@ const TEAL = "#2d7b81";
 const BRASS = "#e0b04a";
 const STONE = "#cdb994";
 
-const image = (href: string, x: number, y: number, width: number, height = width): string =>
-  `<image href="${href}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${width.toFixed(1)}" height="${height.toFixed(1)}" preserveAspectRatio="none"/>`;
-const group = (className: string, content: string, style = ""): string =>
-  `<g class="${className}"${style ? ` style="${style}"` : ""}>${content}</g>`;
-const at = (x: number, y: number, content: string, extra = ""): string =>
-  `<g transform="translate(${x} ${y})${extra}">${content}</g>`;
-const ell = (cx: number, cy: number, rx: number, ry: number, fill: string, w = 4): string =>
-  `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${fill}" stroke="${INK}" stroke-width="${w}"/>`;
 const rect = (x: number, y: number, w: number, h: number, fill: string, r = 4, sw = 4): string =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${INK}" stroke-width="${sw}" stroke-linejoin="round"/>`;
-const path = (d: string, fill: string, w = 4): string =>
-  `<path d="${d}" fill="${fill}" stroke="${INK}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`;
 const shadow = (x: number, y: number, rx: number, ry: number, o = 0.26): string =>
   `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${INK}" opacity="${o}"/>`;
 

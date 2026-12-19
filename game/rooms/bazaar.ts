@@ -50,10 +50,10 @@ import doorRight from "../assets/portale/door-right.svg";
 import mihrab from "../assets/bazaar/mihrab.svg";
 import gearBrass from "../assets/tower/kenney/gear_brass.svg";
 import star from "../assets/tower/kenney/star.svg";
+import { INK, at, group, image, tiled } from "../svg";
 
 /** Quota del pavimento, uguale a quella della torre. */
 const FLOOR = 522;
-const INK = "#3a2418";
 
 /**
  * Misure del portale nello sfondo: altezza, scala, larghezza e bordi esterni.
@@ -66,12 +66,6 @@ const PORTAL = (() => {
   return { height, k, width, cx: 640, left: 640 - width / 2, right: 640 + width / 2 };
 })();
 
-const image = (href: string, x: number, y: number, width: number, height = width): string =>
-  `<image href="${href}" x="${x}" y="${y}" width="${width}" height="${height}" preserveAspectRatio="none"/>`;
-const group = (className: string, content: string): string =>
-  `<g class="${className}">${content}</g>`;
-const at = (x: number, y: number, content: string): string =>
-  `<g transform="translate(${x} ${y})">${content}</g>`;
 const sparkle = (x: number, y: number, size = 40): string =>
   image(star, x - size / 2, y - size / 2, size);
 
@@ -97,14 +91,6 @@ const flame = (
     `</g></g>`
   );
 };
-
-/** Fascia orizzontale ottenuta ripetendo un'immagine. */
-function tiled(id: string, href: string, y: number, w: number, h: number, height = h): string {
-  return (
-    `<defs><pattern id="${id}" x="0" y="${y}" width="${w}" height="${h}" patternUnits="userSpaceOnUse">${image(href, 0, 0, w + 0.5, h + 0.5)}</pattern></defs>` +
-    `<rect x="-1300" y="${y}" width="3900" height="${height}" fill="url(#${id})"/>`
-  );
-}
 
 /* --- Ampolle ------------------------------------------------------------- */
 

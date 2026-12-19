@@ -34,10 +34,10 @@ import doorRight from "../assets/portale/door-right.svg";
 import portal from "../assets/portale/portal.svg";
 import { steamSurface } from "../steam";
 import { waterSurface } from "../water";
+import { INK, at, group, image } from "../svg";
 
 /** Quota del pavimento, uguale a quella della torre. */
 const FLOOR = 522;
-const INK = "#3a2418";
 const BRONZE = "#b9772f";
 const BRONZE_LIGHT = "#e3ad62";
 const IVORY = "#f3e3bf";
@@ -47,12 +47,6 @@ const PETROL_DEEP = "#12383e";
 const GOLD = "#ffd77a";
 const AMBER = "#f2a948";
 
-const image = (href: string, x: number, y: number, width: number, height = width): string =>
-  `<image href="${href}" x="${x}" y="${y}" width="${width}" height="${height}" preserveAspectRatio="none"/>`;
-const group = (className: string, content: string, style = ""): string =>
-  `<g class="${className}"${style ? ` style="${style}"` : ""}>${content}</g>`;
-const at = (x: number, y: number, content: string): string =>
-  `<g transform="translate(${x} ${y})">${content}</g>`;
 const rect = (x: number, y: number, w: number, h: number, fill: string, r = 4): string =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${INK}" stroke-width="4"/>`;
 const circle = (x: number, y: number, r: number, fill: string, width = 4): string =>

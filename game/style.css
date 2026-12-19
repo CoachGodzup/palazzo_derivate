@@ -161,12 +161,6 @@ math-field:focus-visible {
   }
 }
 
-@keyframes spin-up {
-  from {
-    transform: rotate(-120deg);
-  }
-}
-
 @keyframes spin {
   to {
     transform: rotate(360deg);
@@ -247,34 +241,6 @@ math-field:focus-visible {
 @keyframes torch-flicker {
   to {
     transform: scale(0.92, 1.08);
-  }
-}
-
-.layer.is-on .wheel-cw {
-  animation:
-    spin-up 0.9s cubic-bezier(0.3, 1.5, 0.5, 1),
-    spin 8s linear 0.9s infinite;
-}
-
-/* La ruota piccola gira al contrario, più in fretta. */
-.layer.is-on .wheel-ccw {
-  animation:
-    spin-up 0.9s cubic-bezier(0.3, 1.5, 0.5, 1) reverse,
-    spin 5.2s linear 0.9s infinite reverse;
-}
-
-.layer.is-on .wheel-eccentric {
-  transform-origin: 14px 10px;
-  animation: spin 4s linear infinite;
-}
-
-.layer.is-on .lift {
-  animation: lift 4s ease-in-out infinite;
-}
-
-@keyframes lift {
-  50% {
-    transform: translateY(-46px);
   }
 }
 
@@ -1226,14 +1192,6 @@ kbd {
 .rule-card p {
   margin: 4px 0 0;
   font-size: 14px;
-}
-
-.demo-link a {
-  display: inline-block;
-  min-height: 44px;
-  padding: 10px;
-  color: var(--theme-accent);
-  font-weight: 700;
 }
 
 .final-score {

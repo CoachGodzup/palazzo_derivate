@@ -49,6 +49,7 @@ import skylineDusk from "../assets/sky/skyline-dusk.png";
 import skylineNight from "../assets/sky/skyline-night.png";
 import sun from "../assets/sky/sun.png";
 import sunOrange from "../assets/sky/sun-orange.png";
+import { group, image } from "../svg";
 
 export type SkyHour =
   "alba" | "mattina" | "pomeriggio" | "tramonto" | "notte" | "notte-fonda" | "fuori-dal-tempo";
@@ -58,10 +59,6 @@ const WIDTH = 3900;
 const TOP = -2000;
 const HORIZON = 540;
 
-const image = (href: string, x: number, y: number, width: number, height = width): string =>
-  `<image href="${href}" x="${x}" y="${y}" width="${width}" height="${height}" preserveAspectRatio="none"/>`;
-const group = (className: string, content: string): string =>
-  `<g class="${className}">${content}</g>`;
 /** Immagine con l'altezza che segue le proporzioni dell'originale. */
 const picture = (href: string, x: number, y: number, width: number, ratio: number): string =>
   image(href, x, y, width, width * ratio);
