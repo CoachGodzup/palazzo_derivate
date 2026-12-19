@@ -13,25 +13,21 @@
  * al punto del piano (più lontano in alto): le celle in alto sono più piccole e
  * strette, quelle in basso più grandi, e tutto è schiacciato in verticale.
  *
- * Un solo contesto WebGL fuori schermo serve tutte le superfici d'acqua: per
- * ognuna disegna e copia il risultato sul suo `<canvas>` (dentro un
- * `<foreignObject>`, vedi `waterSurface`). Le superfici nascoste (altro
- * layout, scena spenta) si saltano. Con `prefers-reduced-motion` ogni
- * superficie si disegna una volta sola, ferma. Senza WebGL resta il colore piatto
- * di sotto.
+ * Ciclo, contesto WebGL e superfici da saltare: `surface.ts`. Con
+ * `prefers-reduced-motion` ogni superficie si disegna una volta sola, ferma.
+ * Senza WebGL resta il colore piatto di sotto.
  */
+
+import { startSurfaces, type Uniforms } from "./surface";
 
 /** Pixel del canvas per unità di scena. */
 const RES = 1.5;
-const FPS = 30;
 /** Schiacciamento verticale predefinito del piano d'acqua visto di sbieco. */
 const SQUASH = 0.36;
 /** Istante del fotogramma fermo, in secondi. */
 const STILL_TIME = 4;
 /** Classe dei canvas d'acqua. */
 const CLASS = "fo-water";
-
-const VERT = `attribute vec2 a; void main() { gl_Position = vec4(a, 0.0, 1.0); }`;
 
 const FRAG = `
 precision highp float;
@@ -221,127 +217,42 @@ void main() {
 }
 `;
 
-interface Renderer {
-  gl: WebGLRenderingContext;
-  canvas: HTMLCanvasElement;
-  uRes: WebGLUniformLocation | null;
-  uSize: WebGLUniformLocation | null;
-  uTime: WebGLUniformLocation | null;
-  uSeed: WebGLUniformLocation | null;
-  uSpeed: WebGLUniformLocation | null;
-  uMode: WebGLUniformLocation | null;
-  uEdge: WebGLUniformLocation | null;
-  uShift: WebGLUniformLocation | null;
-  uCell: WebGLUniformLocation | null;
-  uSquash: WebGLUniformLocation | null;
-  uG0: WebGLUniformLocation | null;
-  uG1: WebGLUniformLocation | null;
-  uSprayA: WebGLUniformLocation | null;
-  uSprayB: WebGLUniformLocation | null;
-  uSprayT: WebGLUniformLocation | null;
-  uSprayO: WebGLUniformLocation | null;
-}
+/** Numeri separati da virgole in un `data-*`. */
+const list = (text?: string): number[] => (text ? text.split(",").map(Number) : []);
 
-function createRenderer(): Renderer | null {
-  const canvas = document.createElement("canvas");
-  canvas.width = 64;
-  canvas.height = 64;
-  const gl = canvas.getContext("webgl", {
-    alpha: true,
-    premultipliedAlpha: true,
-    antialias: false,
-  });
-  if (!gl) return null;
-  const compile = (type: number, source: string): WebGLShader | null => {
-    const shader = gl.createShader(type);
-    if (!shader) return null;
-    gl.shaderSource(shader, source);
-    gl.compileShader(shader);
-    return gl.getShaderParameter(shader, gl.COMPILE_STATUS) ? shader : null;
-  };
-  const vs = compile(gl.VERTEX_SHADER, VERT);
-  const fs = compile(gl.FRAGMENT_SHADER, FRAG);
-  const program = gl.createProgram();
-  if (!vs || !fs) return null;
-  gl.attachShader(program, vs);
-  gl.attachShader(program, fs);
-  gl.linkProgram(program);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null;
-  gl.useProgram(program);
-  const buffer = gl.createBuffer();
-  gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-  const attribute = gl.getAttribLocation(program, "a");
-  gl.enableVertexAttribArray(attribute);
-  gl.vertexAttribPointer(attribute, 2, gl.FLOAT, false, 0, 0);
-  const at = (name: string): WebGLUniformLocation | null => gl.getUniformLocation(program, name);
+function waterUniforms({ dataset: d }: HTMLCanvasElement, time: number, still: boolean): Uniforms {
+  const [edgeTop = 0, edgeBottom = 0, foam = 0] = list(d.edge);
+  const [gx = 0, gy = 0, gcx = 0, gk0 = 1, gy0 = 0, gslope = 0, gdepth = 1] = list(d.ground);
+  const spray = list(d.spray);
   return {
-    gl,
-    canvas,
-    uRes: at("uRes"),
-    uSize: at("uSize"),
-    uTime: at("uTime"),
-    uSeed: at("uSeed"),
-    uSpeed: at("uSpeed"),
-    uMode: at("uMode"),
-    uEdge: at("uEdge"),
-    uShift: at("uShift"),
-    uCell: at("uCell"),
-    uSquash: at("uSquash"),
-    uG0: at("uG0"),
-    uG1: at("uG1"),
-    uSprayA: at("uSprayA"),
-    uSprayB: at("uSprayB"),
-    uSprayT: at("uSprayT"),
-    uSprayO: at("uSprayO"),
+    uTime: still ? STILL_TIME : time,
+    uSize: [Number(d.w), Number(d.h)],
+    uSeed: Number(d.seed),
+    uSpeed: Number(d.speed),
+    uMode: Number(d.mode),
+    uEdge: [edgeTop, edgeBottom, foam],
+    uShift: Number(d.shift ?? 0),
+    uCell: Number(d.cell ?? 1),
+    uSquash: Number(d.squash ?? SQUASH),
+    uG0: [gx, gy, gcx, gk0],
+    uG1: [gy0, gslope, gdepth],
+    ...(spray.length > 0 && {
+      uSprayA: spray.slice(0, 4),
+      uSprayB: spray.slice(4, 8),
+      uSprayT: spray.slice(8, 12),
+      uSprayO: spray.slice(12, 14),
+    }),
   };
 }
 
-/** Disegna una superficie: shader sul contesto condiviso, poi copia sul suo canvas. */
-function paint(r: Renderer, target: HTMLCanvasElement, time: number): void {
-  const w = target.width;
-  const h = target.height;
-  if (r.canvas.width < w || r.canvas.height < h) {
-    r.canvas.width = Math.max(r.canvas.width, w);
-    r.canvas.height = Math.max(r.canvas.height, h);
-  }
-  const { gl } = r;
-  gl.viewport(0, 0, w, h);
-  gl.uniform2f(r.uRes, w, h);
-  gl.uniform2f(r.uSize, Number(target.dataset.w), Number(target.dataset.h));
-  gl.uniform1f(r.uTime, time);
-  gl.uniform1f(r.uSeed, Number(target.dataset.seed));
-  gl.uniform1f(r.uSpeed, Number(target.dataset.speed));
-  gl.uniform1f(r.uMode, Number(target.dataset.mode));
-  const [edgeTop = 0, edgeBottom = 0, foam = 0] = (target.dataset.edge ?? "")
-    .split(",")
-    .map(Number);
-  gl.uniform3f(r.uEdge, edgeTop, edgeBottom, foam);
-  gl.uniform1f(r.uShift, Number(target.dataset.shift ?? 0));
-  gl.uniform1f(r.uCell, Number(target.dataset.cell ?? 1));
-  gl.uniform1f(r.uSquash, Number(target.dataset.squash ?? SQUASH));
-  const [gx = 0, gy = 0, gcx = 0, gk0 = 1, gy0 = 0, gslope = 0, gdepth = 1] = (
-    target.dataset.ground ?? ""
-  )
-    .split(",")
-    .map(Number);
-  gl.uniform4f(r.uG0, gx, gy, gcx, gk0);
-  gl.uniform3f(r.uG1, gy0, gslope, gdepth);
-  if (target.dataset.spray) {
-    const n = target.dataset.spray.split(",").map(Number);
-    gl.uniform4fv(r.uSprayA, n.slice(0, 4));
-    gl.uniform4fv(r.uSprayB, n.slice(4, 8));
-    gl.uniform4fv(r.uSprayT, n.slice(8, 12));
-    gl.uniform2fv(r.uSprayO, n.slice(12, 14));
-  }
-  gl.clearColor(0, 0, 0, 0);
-  gl.clear(gl.COLOR_BUFFER_BIT);
-  gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-  const ctx = target.getContext("2d");
-  // Il viewport parte in basso a sinistra: la nostra area è nell'angolo in basso.
-  ctx?.clearRect(0, 0, w, h);
-  ctx?.drawImage(r.canvas, 0, r.canvas.height - h, w, h, 0, 0, w, h);
-}
+/** Accende l'acqua: conta solo la prima chiamata. */
+const startWater = (): void =>
+  startSurfaces({
+    className: CLASS,
+    fragment: FRAG,
+    key: (_surface, time, still) => (still ? "still" : String(time)),
+    uniforms: waterUniforms,
+  });
 
 let seedCounter = 0;
 
@@ -462,51 +373,4 @@ export function spraySurface(x: number, y: number, first: SprayJet, second?: Spr
     `data-w="${width}" data-h="${height}" data-seed="0" data-speed="1" data-mode="4" data-spray="${data.join(",")}" ` +
     `style="display:block;width:100%;height:100%"></canvas></foreignObject></g>`
   );
-}
-
-let started = false;
-
-/** Accende il ciclo: va chiamata una volta; le chiamate successive non fanno nulla. */
-export function startWater(): void {
-  if (started || typeof window === "undefined") return;
-  started = true;
-  // Dopo il primo disegno della scena: il contesto WebGL non deve ritardarla.
-  window.setTimeout(() => {
-    const renderer = createRenderer();
-    if (!renderer) return;
-    const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
-    const surfaces = document.getElementsByClassName(CLASS) as HTMLCollectionOf<HTMLCanvasElement>;
-    const start = performance.now();
-    let last = 0;
-    const tick = (now: number): void => {
-      window.requestAnimationFrame(tick);
-      if (now - last < 1000 / FPS) return;
-      last = now;
-      const time = (now - start) / 1000;
-      const stage = document.getElementById("room-stage");
-      for (const surface of Array.from(surfaces)) {
-        // Immobile (un solo fotogramma) con `prefers-reduced-motion` e, per l'acqua
-        // dello sfondo, finché la sala è spenta: parte quando la sala si accende.
-        const still =
-          reduced ||
-          (surface.closest(".layer-background") !== null &&
-            !(stage?.classList.contains("is-complete") ?? false));
-        const mode = still ? "still" : "live";
-        if (still && surface.dataset.drawn === mode) continue;
-        // Nascosta (altro layout, scena spenta): niente da disegnare.
-        if (surface.getClientRects().length === 0) continue;
-        const box = surface.getBoundingClientRect();
-        if (
-          box.bottom < 0 ||
-          box.top > window.innerHeight ||
-          box.right < 0 ||
-          box.left > window.innerWidth
-        )
-          continue;
-        paint(renderer, surface, still ? STILL_TIME : time);
-        surface.dataset.drawn = mode;
-      }
-    };
-    window.requestAnimationFrame(tick);
-  }, 0);
 }

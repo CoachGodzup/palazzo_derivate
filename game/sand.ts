@@ -20,18 +20,17 @@
  * non c'è, restano le sagome di riserva sotto il canvas (classe `sand-live`).
  */
 
+import { startSurfaces } from "./surface";
+
 /** Dimensioni della tavola dell'SVG, e origine nelle sue coordinate. */
 export const SAND_BOX = { x: 990, y: 700, width: 930, height: 1430 };
 
 const RES = 0.6;
-const FPS = 30;
 const CLASS = "fo-sand";
 
 /** Livelli: quota della superficie della sabbia alta, vertice del cumulo, in unità della tavola. */
 const STOPPED = { top: 770, apex: 940, flow: 0 };
 const RUNNING = { top: 400, apex: 1010, flow: 1 };
-
-const VERT = `attribute vec2 a; void main() { gl_Position = vec4(a, 0.0, 1.0); }`;
 
 const FRAG = `
 precision highp float;
@@ -178,67 +177,6 @@ void main() {
 }
 `;
 
-interface Renderer {
-  gl: WebGLRenderingContext;
-  canvas: HTMLCanvasElement;
-  uRes: WebGLUniformLocation | null;
-  uTime: WebGLUniformLocation | null;
-  uTop: WebGLUniformLocation | null;
-  uApex: WebGLUniformLocation | null;
-  uFlow: WebGLUniformLocation | null;
-  uSand: WebGLUniformLocation | null;
-  uInk: WebGLUniformLocation | null;
-}
-
-function createRenderer(): Renderer | null {
-  const canvas = document.createElement("canvas");
-  canvas.width = 64;
-  canvas.height = 64;
-  const gl = canvas.getContext("webgl", {
-    alpha: true,
-    premultipliedAlpha: true,
-    antialias: false,
-    preserveDrawingBuffer: true,
-  });
-  if (!gl) return null;
-  const compile = (type: number, source: string): WebGLShader | null => {
-    const shader = gl.createShader(type);
-    if (!shader) return null;
-    gl.shaderSource(shader, source);
-    gl.compileShader(shader);
-    if (gl.getShaderParameter(shader, gl.COMPILE_STATUS)) return shader;
-    console.error("sand shader:", gl.getShaderInfoLog(shader));
-    return null;
-  };
-  const vs = compile(gl.VERTEX_SHADER, VERT);
-  const fs = compile(gl.FRAGMENT_SHADER, FRAG);
-  const program = gl.createProgram();
-  if (!vs || !fs) return null;
-  gl.attachShader(program, vs);
-  gl.attachShader(program, fs);
-  gl.linkProgram(program);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null;
-  gl.useProgram(program);
-  const buffer = gl.createBuffer();
-  gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-  const attribute = gl.getAttribLocation(program, "a");
-  gl.enableVertexAttribArray(attribute);
-  gl.vertexAttribPointer(attribute, 2, gl.FLOAT, false, 0, 0);
-  const at = (name: string): WebGLUniformLocation | null => gl.getUniformLocation(program, name);
-  return {
-    gl,
-    canvas,
-    uRes: at("uRes"),
-    uTime: at("uTime"),
-    uTop: at("uTop"),
-    uApex: at("uApex"),
-    uFlow: at("uFlow"),
-    uSand: at("uSand"),
-    uInk: at("uInk"),
-  };
-}
-
 /** Da `rgb(r, g, b)` (o `rgba(...)`) ai tre canali normalizzati. */
 function parseColor(css: string): [number, number, number] {
   const m = /rgba?\(\s*([\d.]+)[ ,]+([\d.]+)[ ,]+([\d.]+)/.exec(css);
@@ -247,6 +185,43 @@ function parseColor(css: string): [number, number, number] {
 }
 
 const INK: [number, number, number] = [0x3a / 255, 0x24 / 255, 0x18 / 255];
+
+/** Livelli correnti e orologio della sabbia, che scorre solo quando è in moto. */
+const level = { ...STOPPED };
+let clock = 3;
+
+/** Dissolvenza morbida verso i livelli della fase (subito, a movimento ridotto). */
+function step(dt: number, reduced: boolean): void {
+  const stage = document.getElementById("room-stage");
+  const phase = Number(stage?.dataset.phase ?? 0);
+  const running = phase >= 3 || (stage?.classList.contains("is-complete") ?? false);
+  const goal = running ? RUNNING : STOPPED;
+  const k = reduced ? 1 : 1 - Math.exp(-dt / 1.1);
+  level.top += (goal.top - level.top) * k;
+  level.apex += (goal.apex - level.apex) * k;
+  level.flow += (goal.flow - level.flow) * (reduced ? 1 : 1 - Math.exp(-dt / 0.6));
+  if (!reduced) clock += dt * level.flow;
+}
+
+/** Accende la sabbia: conta solo la prima chiamata. */
+const startSand = (): void =>
+  startSurfaces({
+    className: CLASS,
+    fragment: FRAG,
+    liveClass: "sand-live",
+    step,
+    // Sabbia ferma (sala corrotta o movimento ridotto): il fotogramma non cambia.
+    key: (surface) =>
+      `${level.top.toFixed(1)}|${level.apex.toFixed(1)}|${clock.toFixed(3)}|${getComputedStyle(surface).color}`,
+    uniforms: (surface) => ({
+      uTime: clock,
+      uTop: level.top,
+      uApex: level.apex,
+      uFlow: level.flow,
+      uSand: parseColor(getComputedStyle(surface).color),
+      uInk: INK,
+    }),
+  });
 
 /**
  * Il canvas della sabbia, in un `<foreignObject>` grande come la tavola
@@ -261,87 +236,4 @@ export function sandSurface(clip: string): string {
     `width="${Math.round(width * RES)}" height="${Math.round(height * RES)}" ` +
     `style="display:block;width:100%;height:100%;pointer-events:none"></canvas></foreignObject>`
   );
-}
-
-let started = false;
-
-/** Accende il ciclo: va chiamata una volta; le chiamate successive non fanno nulla. */
-export function startSand(): void {
-  if (started || typeof window === "undefined") return;
-  started = true;
-  window.setTimeout(() => {
-    const renderer = createRenderer();
-    if (!renderer) return;
-    document.documentElement.classList.add("sand-live");
-    const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
-    const surfaces = document.getElementsByClassName(CLASS) as HTMLCollectionOf<HTMLCanvasElement>;
-    const level = { ...STOPPED };
-    let clock = 3;
-    let last = performance.now();
-    let lastDrawn = "";
-    const tick = (now: number): void => {
-      window.requestAnimationFrame(tick);
-      if (now - last < 1000 / FPS) return;
-      const dt = Math.min(0.25, (now - last) / 1000);
-      last = now;
-      const stage = document.getElementById("room-stage");
-      const phase = Number(stage?.dataset.phase ?? 0);
-      const running = phase >= 3 || (stage?.classList.contains("is-complete") ?? false);
-      const goal = running ? RUNNING : STOPPED;
-      // Dissolvenza morbida verso i livelli della fase (subito, a movimento ridotto).
-      const k = reduced ? 1 : 1 - Math.exp(-dt / 1.1);
-      level.top += (goal.top - level.top) * k;
-      level.apex += (goal.apex - level.apex) * k;
-      level.flow += (goal.flow - level.flow) * (reduced ? 1 : 1 - Math.exp(-dt / 0.6));
-      if (!reduced) clock += dt * level.flow;
-      for (const surface of Array.from(surfaces)) {
-        if (surface.getClientRects().length === 0) continue;
-        const box = surface.getBoundingClientRect();
-        if (
-          box.bottom < 0 ||
-          box.top > window.innerHeight ||
-          box.right < 0 ||
-          box.left > window.innerWidth
-        )
-          continue;
-        const sand = parseColor(getComputedStyle(surface).color);
-        // Sabbia ferma (sala corrotta o movimento ridotto): il fotogramma sarebbe identico.
-        const key = `${level.top.toFixed(1)}|${level.apex.toFixed(1)}|${clock.toFixed(3)}|${sand.join(",")}`;
-        if (key === lastDrawn) continue;
-        lastDrawn = key;
-        paint(renderer, surface, clock, level, sand);
-      }
-    };
-    window.requestAnimationFrame(tick);
-  }, 0);
-}
-
-function paint(
-  r: Renderer,
-  target: HTMLCanvasElement,
-  time: number,
-  level: { top: number; apex: number; flow: number },
-  sand: [number, number, number],
-): void {
-  const w = target.width;
-  const h = target.height;
-  if (r.canvas.width < w || r.canvas.height < h) {
-    r.canvas.width = Math.max(r.canvas.width, w);
-    r.canvas.height = Math.max(r.canvas.height, h);
-  }
-  const { gl } = r;
-  gl.viewport(0, 0, w, h);
-  gl.uniform2f(r.uRes, w, h);
-  gl.uniform1f(r.uTime, time);
-  gl.uniform1f(r.uTop, level.top);
-  gl.uniform1f(r.uApex, level.apex);
-  gl.uniform1f(r.uFlow, level.flow);
-  gl.uniform3f(r.uSand, ...sand);
-  gl.uniform3f(r.uInk, ...INK);
-  gl.clearColor(0, 0, 0, 0);
-  gl.clear(gl.COLOR_BUFFER_BIT);
-  gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-  const ctx = target.getContext("2d");
-  ctx?.clearRect(0, 0, w, h);
-  ctx?.drawImage(r.canvas, 0, r.canvas.height - h, w, h, 0, 0, w, h);
 }

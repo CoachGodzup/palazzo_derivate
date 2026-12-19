@@ -20,23 +20,20 @@
  * - `haze`: una foschia più fitta in basso, che ristagna sul pavimento e si
  *   dirada verso l'alto, per tutta la larghezza.
  *
- * Un solo contesto WebGL fuori schermo serve tutte le superfici: per ognuna
- * disegna e copia il risultato sul suo `<canvas>` (dentro un `<foreignObject>`,
- * vedi `steamSurface`). Le superfici nascoste si saltano. Con
+ * Ciclo, contesto WebGL e superfici da saltare: `surface.ts`. Con
  * `prefers-reduced-motion` ogni superficie si disegna una volta sola, ferma.
  * Senza WebGL restano le nuvolette di riserva sotto il canvas (la classe
  * `steam-live` sull'elemento radice dice che lo shader funziona).
  */
 
+import { startSurfaces } from "./surface";
+
 /** Pixel del canvas per unità di scena. */
 const RES = 0.7;
-const FPS = 30;
 /** Istante del fotogramma fermo, in secondi. */
 const STILL_TIME = 5;
 /** Classe dei canvas del vapore. */
 const CLASS = "fo-steam";
-
-const VERT = `attribute vec2 a; void main() { gl_Position = vec4(a, 0.0, 1.0); }`;
 
 const FRAG = `
 precision highp float;
@@ -115,66 +112,6 @@ void main() {
 }
 `;
 
-interface Renderer {
-  gl: WebGLRenderingContext;
-  canvas: HTMLCanvasElement;
-  u: Record<string, WebGLUniformLocation | null>;
-}
-
-const UNIFORMS = [
-  "uRes",
-  "uTime",
-  "uSeed",
-  "uSpeed",
-  "uDensity",
-  "uMode",
-  "uFps",
-  "uColor",
-  "uShade",
-] as const;
-
-function createRenderer(): Renderer | null {
-  const canvas = document.createElement("canvas");
-  canvas.width = 64;
-  canvas.height = 64;
-  const gl = canvas.getContext("webgl", {
-    alpha: true,
-    premultipliedAlpha: true,
-    antialias: false,
-    // Il buffer resta leggibile finché lo copiamo sul canvas visibile.
-    preserveDrawingBuffer: true,
-  });
-  if (!gl) return null;
-  const compile = (type: number, source: string): WebGLShader | null => {
-    const shader = gl.createShader(type);
-    if (!shader) return null;
-    gl.shaderSource(shader, source);
-    gl.compileShader(shader);
-    if (gl.getShaderParameter(shader, gl.COMPILE_STATUS)) return shader;
-    console.warn("steam: shader non compilato", gl.getShaderInfoLog(shader));
-    return null;
-  };
-  const vs = compile(gl.VERTEX_SHADER, VERT);
-  const fs = compile(gl.FRAGMENT_SHADER, FRAG);
-  const program = gl.createProgram();
-  if (!vs || !fs) return null;
-  gl.attachShader(program, vs);
-  gl.attachShader(program, fs);
-  gl.linkProgram(program);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null;
-  gl.useProgram(program);
-  const buffer = gl.createBuffer();
-  gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-  const attribute = gl.getAttribLocation(program, "a");
-  gl.enableVertexAttribArray(attribute);
-  gl.vertexAttribPointer(attribute, 2, gl.FLOAT, false, 0, 0);
-  gl.enable(gl.BLEND);
-  const u: Record<string, WebGLUniformLocation | null> = {};
-  for (const name of UNIFORMS) u[name] = gl.getUniformLocation(program, name);
-  return { gl, canvas, u };
-}
-
 /** Da `#rrggbb` ai tre canali normalizzati; bianco se il colore non è valido. */
 export function rgb(hex: string): [number, number, number] {
   const match = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(hex.trim());
@@ -186,34 +123,27 @@ export function rgb(hex: string): [number, number, number] {
   ];
 }
 
-/** Disegna una superficie: shader sul contesto condiviso, poi copia sul suo canvas. */
-function paint(r: Renderer, target: HTMLCanvasElement, time: number): void {
-  const w = target.width;
-  const h = target.height;
-  if (r.canvas.width < w || r.canvas.height < h) {
-    r.canvas.width = Math.max(r.canvas.width, w);
-    r.canvas.height = Math.max(r.canvas.height, h);
-  }
-  const { gl, u } = r;
-  const d = target.dataset;
-  gl.viewport(0, 0, w, h);
-  gl.uniform2f(u.uRes ?? null, w, h);
-  gl.uniform1f(u.uTime ?? null, time);
-  gl.uniform1f(u.uSeed ?? null, Number(d.seed));
-  gl.uniform1f(u.uSpeed ?? null, Number(d.speed));
-  gl.uniform1f(u.uDensity ?? null, Number(d.density));
-  gl.uniform1f(u.uMode ?? null, d.shape === "haze" ? 1 : 0);
-  gl.uniform1f(u.uFps ?? null, Number(d.fps));
-  gl.uniform3f(u.uColor ?? null, ...rgb(d.color ?? ""));
-  gl.uniform3f(u.uShade ?? null, ...rgb(d.shade ?? ""));
-  gl.clearColor(0, 0, 0, 0);
-  gl.clear(gl.COLOR_BUFFER_BIT);
-  gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-  const ctx = target.getContext("2d");
-  // Il viewport parte in basso a sinistra: la nostra area è nell'angolo in basso.
-  ctx?.clearRect(0, 0, w, h);
-  ctx?.drawImage(r.canvas, 0, r.canvas.height - h, w, h, 0, 0, w, h);
-}
+/** Accende il vapore: conta solo la prima chiamata. */
+const startSteam = (): void =>
+  startSurfaces({
+    className: CLASS,
+    fragment: FRAG,
+    // Le nuvolette di riserva servono solo a chi non ha WebGL.
+    liveClass: "steam-live",
+    // Lo shader campiona il tempo a `fps`: fra un passo e l'altro il disegno è identico.
+    key: ({ dataset }, time, still) =>
+      still ? "still" : String(Math.floor(time * Number(dataset.fps))),
+    uniforms: ({ dataset: d }, time, still) => ({
+      uTime: still ? STILL_TIME : time,
+      uSeed: Number(d.seed),
+      uSpeed: Number(d.speed),
+      uDensity: Number(d.density),
+      uMode: d.shape === "haze" ? 1 : 0,
+      uFps: Number(d.fps),
+      uColor: rgb(d.color ?? ""),
+      uShade: rgb(d.shade ?? ""),
+    }),
+  });
 
 let seedCounter = 0;
 
@@ -262,52 +192,4 @@ export function steamSurface(width: number, height: number, options: SteamOption
     `data-fps="${fps}" data-color="${color}" data-shade="${shade}" ` +
     `style="display:block;width:100%;height:100%;pointer-events:none"></canvas></foreignObject>`
   );
-}
-
-let started = false;
-
-/** Accende il ciclo: va chiamata una volta; le chiamate successive non fanno nulla. */
-export function startSteam(): void {
-  if (started || typeof window === "undefined") return;
-  started = true;
-  // Dopo il primo disegno della scena: il contesto WebGL non deve ritardarla.
-  window.setTimeout(() => {
-    const renderer = createRenderer();
-    if (!renderer) return;
-    // Le nuvolette di riserva servono solo a chi non ha WebGL.
-    document.documentElement.classList.add("steam-live");
-    const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
-    const surfaces = document.getElementsByClassName(CLASS) as HTMLCollectionOf<HTMLCanvasElement>;
-    const start = performance.now();
-    let last = 0;
-    const tick = (now: number): void => {
-      window.requestAnimationFrame(tick);
-      if (now - last < 1000 / FPS) return;
-      last = now;
-      const time = (now - start) / 1000;
-      const stage = document.getElementById("room-stage");
-      for (const surface of Array.from(surfaces)) {
-        // Fermo con `prefers-reduced-motion` e, nello sfondo, finché la sala è spenta.
-        const still =
-          reduced ||
-          (surface.closest(".layer-background") !== null &&
-            !(stage?.classList.contains("is-complete") ?? false));
-        const mode = still ? "still" : "live";
-        if (still && surface.dataset.drawn === mode) continue;
-        // Nascosta (altro layout, meccanismo spento): niente da disegnare.
-        if (surface.getClientRects().length === 0) continue;
-        const box = surface.getBoundingClientRect();
-        if (
-          box.bottom < 0 ||
-          box.top > window.innerHeight ||
-          box.right < 0 ||
-          box.left > window.innerWidth
-        )
-          continue;
-        paint(renderer, surface, still ? STILL_TIME : time);
-        surface.dataset.drawn = mode;
-      }
-    };
-    window.requestAnimationFrame(tick);
-  }, 0);
 }
