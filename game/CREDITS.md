@@ -678,6 +678,20 @@ dente, una carica a molla; due volte il contrappeso che scende. Leggera eco.
 | legno       | `wood_squeak_01–02.ogg`                                                                  | rubberduck — https://opengameart.org/content/100-cc0-metal-and-wood-sfx       | CC0 1.0   |
 | orologio    | `ticking_clock.wav`                                                                      | bart — https://opengameart.org/content/ticking-clock                          | CC0 1.0   |
 
+`ambient/specchi-spento-strato.mp3` è lo strato della galleria degli specchi
+spenta, sopra il fondo `chiusa`: un montaggio di 58 s, con gli eventi disposti
+in cerchio perché il loop si chiuda senza stacco. Quattro camminate caute di
+5–7 passi, che si avvicinano e si allontanano, su ghiaia e ghiaccio (filtrati
+fra 180 Hz e 7 kHz); su quasi ogni passo lo scricchiolio di cocci di vetro
+(pezzi di 0,2–0,3 s presi dopo l'urto, alzati di tono e filtrati sopra 2,2 kHz);
+fra una camminata e l'altra quattro cocci che si assestano. Leggera eco,
+filtrato sotto 6,5 kHz per la distanza, −31 LUFS. Da acceso tace.
+
+| Parte | Originale                                                                                         | Autore e pagina                                                                                | Licenza |
+| ----- | ------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ------- |
+| passi | `Corsica_S-Walking_on_snow_covered_gravel_and_ice_01–24.flac`                                     | Corsica_S (estratti da qubodup) — https://opengameart.org/content/42-snow-and-gravel-footsteps | CC0 1.0 |
+| cocci | `bfh1_glass_falling_01–04.ogg`, `bfh1_glass_breaking_01/03/05/06.ogg`, `bfh1_glass_hit_01–02.ogg` | rubberduck — https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx                   | CC0 1.0 |
+
 `ambient/chiusa-spento.mp3` è il fondo comune delle sale al chiuso (campo
 `"ambient": "chiusa"` in `campaign.json`): il tratto quieto (24–50,5 s, senza le
 ondate e i colpi horror) di un'ambienza Pixabay, ripetuto tre volte con
