@@ -1,0 +1,49 @@
+/*
+ * Ciò che le sale hanno in comune: animazioni, classi per l'inquadratura e per
+ * il perno delle trasformazioni, ante del portale. Ogni sala aggiunge il suo
+ * nel proprio foglio e riusa da qui, senza ridefinire.
+ */
+
+/* Un giro completo: ruote, ingranaggi, stelle. */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Il guizzo delle fiamme a goccia. */
+@keyframes flicker {
+  to {
+    transform: scale(0.92, 1.08);
+  }
+}
+
+@keyframes twinkle {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+/* Parti che valgono per una sola inquadratura (`frameScene` scrive `data-layout`). */
+[data-layout="portrait"] .only-landscape,
+[data-layout="landscape"] .only-portrait {
+  display: none;
+}
+
+/* Trasformazioni attorno al centro del disegno. */
+.fill-center {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+
+/* Le ante del portale si aprono restringendosi verso il cardine. Nel Bazar il
+   portale sta nello sfondo e si apre a sala completa. */
+.door-panel,
+.bz-door {
+  transition: transform 1s cubic-bezier(0.3, 1.45, 0.5, 1) 0.15s;
+}
+
+.layer.is-on .door-panel,
+.room-stage.is-complete .bz-door {
+  transform: scaleX(0.18);
+}

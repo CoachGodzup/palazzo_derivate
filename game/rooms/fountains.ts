@@ -154,7 +154,7 @@ const shadow = (cx: number, cy: number, rx: number, ry = 9): string =>
 function inScene(layout: Layout, kind: string, content: string): string {
   const { x, y, scale } = PLACES[layout][kind] ?? { x: 0, y: 0, scale: 1 };
   return group(
-    `fo-only-${layout}`,
+    `only-${layout}`,
     `<g transform="scale(${1 / scale}) translate(${-x} ${-y})">${content}</g>`,
   );
 }
@@ -309,7 +309,7 @@ function spout(x: number, y: number): string {
     rect(x - 9, y - 5, 18, 12, BRASS, 4, O3) +
     rect(x - 5, y + 5, 10, 8, BRASS_DARK, 3, O3) +
     group(
-      "fo-only-landscape",
+      "only-landscape",
       group("when-off", drop(x, y + 24, 0.7)) +
         group(
           "when-on",

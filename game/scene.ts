@@ -404,7 +404,7 @@ function background(): string {
     canalWater,
     farTrees,
     nearTrees,
-    group("co-only-portrait", portraitTrees),
+    group("only-portrait", portraitTrees),
   ].join("");
 }
 

@@ -393,7 +393,10 @@ function renderScene(): void {
   }
   const stage = element("room-stage");
   // Le fasi di una sala che cambia per gradi (la Camera): prove risolte prima dell'uscita.
-  stage.dataset.phase = String(mechanisms.filter((m) => !m.exit && progressOf(m.id).solved).length);
+  const phase = mechanisms.filter((m) => !m.exit && progressOf(m.id).solved).length;
+  stage.dataset.phase = String(phase);
+  // Le fasi raggiunte, per i selettori «dalla fase N in poi» di `time.css`.
+  stage.dataset.phases = Array.from({ length: phase }, (_, i) => i + 1).join(" ");
   stage.classList.toggle("is-complete", isRoomComplete());
   renderPageObject();
 }

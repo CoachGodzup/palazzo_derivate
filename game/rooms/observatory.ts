@@ -318,8 +318,8 @@ function background(): string {
     // La posizione cambia con l'inquadratura (vedi `POLESTAR`).
     group(
       "when-on sky-fade",
-      group("os-only-landscape", polestarAt(POLESTAR)) +
-        group("os-only-portrait", polestarAt(POLESTAR_PORTRAIT)),
+      group("only-landscape", polestarAt(POLESTAR)) +
+        group("only-portrait", polestarAt(POLESTAR_PORTRAIT)),
     ),
   ].join("");
 }
@@ -429,7 +429,7 @@ function hangingAstrolabe(): string {
   return (
     `<path d="M 0 -172 V -160" stroke="${INK}" stroke-width="4"/>` +
     // in verticale pende dal fregio, con una corda più lunga
-    group("os-only-portrait", `<path d="M 0 -560 V -172" stroke="${INK}" stroke-width="4"/>`) +
+    group("only-portrait", `<path d="M 0 -560 V -172" stroke="${INK}" stroke-width="4"/>`) +
     group("bounce", astrolabe())
   );
 }
@@ -655,11 +655,11 @@ function quadrantExit(): string {
     // In verticale il quadrante sta a sinistra del portale, più piccolo e non specchiato,
     // perché a destra c'è la sfera armillare.
     group(
-      "os-only-landscape",
+      "only-landscape",
       `<g transform="translate(${QUAD.x} ${QUAD.y}) scale(-1 1)">${quadrant()}</g>`,
     ) +
     group(
-      "os-only-portrait",
+      "only-portrait",
       `<g transform="translate(${-QUAD.x + 36} ${QUAD.y - 50}) scale(0.7)">${quadrant()}</g>`,
     )
   );

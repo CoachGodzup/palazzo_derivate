@@ -411,7 +411,7 @@ function completion(): string {
     group(
       "when-on sky-fade",
       chain +
-        at(PISHTAQ.cx, STAR_Y, `<g class="md-center md-turn" style="--t:30s">${star(26)}</g>`),
+        at(PISHTAQ.cx, STAR_Y, `<g class="fill-center md-turn" style="--t:30s">${star(26)}</g>`),
     )
   );
 }
@@ -525,7 +525,7 @@ function starwheelMechanism(): string {
   const niche = pointed(0, 124, -190, -322, -34);
   const astro =
     `<circle r="86" fill="${IVORY}" stroke="${INK}" stroke-width="3"/>` +
-    `<g class="md-center md-wheel" style="transform:rotate(14deg)">${rosette(72)}</g>` +
+    `<g class="fill-center md-wheel" style="transform:rotate(14deg)">${rosette(72)}</g>` +
     degreeScale(81) +
     image(rete, -256 * k, -274 * k, 512 * k) +
     `<line x1="-84" y1="0" x2="84" y2="0" stroke="${INK}" stroke-width="2.5" stroke-dasharray="6 5"/>` +
@@ -554,7 +554,7 @@ function portalsMechanism(): string {
   const BASE = 24;
   const halfBase = gx + W / 2 + 16;
   const halo = (cx: number, id: string): string =>
-    `<ellipse class="md-glow md-center" cx="${cx}" cy="${-BASE - H / 2}" rx="${W * 0.9}" ry="${H * 0.62}" fill="url(#${id})"/>`;
+    `<ellipse class="md-glow fill-center" cx="${cx}" cy="${-BASE - H / 2}" rx="${W * 0.9}" ry="${H * 0.62}" fill="url(#${id})"/>`;
   const gradient = (id: string, c: string): string =>
     `<defs><radialGradient id="${id}"><stop offset="0" stop-color="${c}" stop-opacity="0.85"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient></defs>`;
   const portal = (cx: number, field: string, id: string): string =>
@@ -685,7 +685,7 @@ function harmonicMechanism(): string {
   const rings = [0, 1, 2]
     .map((i) =>
       group(
-        "md-ring md-center",
+        "md-ring fill-center",
         `<ellipse cx="0" cy="${DOME_TOP + 95}" rx="160" ry="150" fill="none" stroke="${MINT}" stroke-width="5"/>`,
         `--d:${(i * 1.2).toFixed(1)}s`,
       ),
@@ -694,12 +694,12 @@ function harmonicMechanism(): string {
   const finial =
     `<line x1="0" y1="${DOME_TOP + 2}" x2="0" y2="${DOME_TOP - 26}" stroke="${INK}" stroke-width="7" stroke-linecap="round"/>` +
     `<line x1="0" y1="${DOME_TOP + 2}" x2="0" y2="${DOME_TOP - 26}" stroke="${GOLD}" stroke-width="3" stroke-linecap="round"/>` +
-    `<g class="md-tip md-center">${ell(0, DOME_TOP - 8, 7, 7, GOLD, 3)}${ell(0, DOME_TOP - 28, 4, 4, GOLD, 2.5)}</g>`;
+    `<g class="md-tip fill-center">${ell(0, DOME_TOP - 8, 7, 7, GOLD, 3)}${ell(0, DOME_TOP - 28, 4, 4, GOLD, 2.5)}</g>`;
   return (
     group(
       "when-on",
       `<defs><radialGradient id="md-dome-glow"><stop offset="0" stop-color="${MINT}" stop-opacity="0.8"/><stop offset="1" stop-color="${MINT}" stop-opacity="0"/></radialGradient></defs>` +
-        `<ellipse class="md-glow md-center" cx="0" cy="${DOME_TOP + 150}" rx="230" ry="230" fill="url(#md-dome-glow)"/>` +
+        `<ellipse class="md-glow fill-center" cx="0" cy="${DOME_TOP + 150}" rx="230" ry="230" fill="url(#md-dome-glow)"/>` +
         rings,
     ) +
     stairs() +

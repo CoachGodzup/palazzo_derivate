@@ -1,5 +1,7 @@
 @import "mathlive/fonts.css";
 @import "./theme.css";
+@import "./base.css";
+@import "./scene.css";
 
 /* ---------------------------------------------------------------------------
  * Demo 3 — La Corte delle Meridiane, interfaccia da gioco.
@@ -30,18 +32,6 @@ body {
 
 [hidden] {
   display: none !important;
-}
-
-button {
-  font: inherit;
-  color: inherit;
-  cursor: pointer;
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-}
-
-button:disabled {
-  cursor: not-allowed;
 }
 
 /* Bottoni e link col focus non hanno bordo: si «illuminano», un poco più trasparenti. */
@@ -111,11 +101,6 @@ math-field:focus-visible {
   }
 }
 
-/* Corte: parti dello sfondo che si vedono solo in un'inquadratura. */
-[data-layout="landscape"] .co-only-portrait {
-  display: none;
-}
-
 /* --- Meccanismi nella scena ---------------------------------------------- */
 
 .layer .when-on {
@@ -161,12 +146,6 @@ math-field:focus-visible {
   }
 }
 
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
 /* Passo dell'ombra: corta da spenta, poi avanza di tratti uguali. */
 .layer .shadow-step {
   transform: scaleX(0.27);
@@ -204,22 +183,8 @@ math-field:focus-visible {
   }
 }
 
-.door-panel {
-  transition: transform 1s cubic-bezier(0.3, 1.45, 0.5, 1) 0.15s;
-}
-
-.layer.is-on .door-panel {
-  transform: scaleX(0.18);
-}
-
 .layer.is-on .sparkles {
   animation: twinkle 1.8s ease-in-out infinite;
-}
-
-@keyframes twinkle {
-  50% {
-    opacity: 0.25;
-  }
 }
 
 /* --- Torre degli ingranaggi ---------------------------------------------- */
@@ -235,13 +200,7 @@ math-field:focus-visible {
 .torch-flicker {
   transform-box: fill-box;
   transform-origin: 50% 100%;
-  animation: torch-flicker 0.9s ease-in-out infinite alternate;
-}
-
-@keyframes torch-flicker {
-  to {
-    transform: scale(0.92, 1.08);
-  }
+  animation: flicker 0.9s ease-in-out infinite alternate;
 }
 
 /* --- Cornici e pulsanti -------------------------------------------------- */

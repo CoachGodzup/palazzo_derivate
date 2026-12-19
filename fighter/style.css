@@ -1,5 +1,6 @@
 @import "mathlive/fonts.css";
 @import "mathlive/static.css";
+@import "../game/base.css";
 
 /* ---------------------------------------------------------------------------
  * Derivator — estetica da versus arcade, scura e contrastata.
@@ -71,18 +72,6 @@ body {
 
 body {
   min-height: 100vh;
-}
-
-button {
-  font: inherit;
-  color: inherit;
-  cursor: pointer;
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-}
-
-button:disabled {
-  cursor: not-allowed;
 }
 
 :focus-visible {

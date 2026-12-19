@@ -10,12 +10,6 @@
   filter: brightness(0.78) saturate(0.55);
 }
 
-/* I tratti della canaletta e le vasche seguono l'inquadratura (`frameScene`). */
-[data-layout="portrait"] .fo-only-landscape,
-[data-layout="landscape"] .fo-only-portrait {
-  display: none;
-}
-
 .layer.is-on .fo-streak {
   animation: fo-streak 2.6s ease-in infinite;
 }
@@ -176,7 +170,7 @@
 
 /* La noria gira lenta; i secchi si contro-ruotano e restano dritti. */
 .layer.is-on .fo-noria {
-  animation: fo-noria 26s linear infinite;
+  animation: spin 26s linear infinite;
 }
 
 /* Ogni secchio si contro-ruota e resta dritto, e a 45° dalla cima si rovescia
@@ -203,12 +197,6 @@
   }
   100% {
     transform: rotate(-242deg);
-  }
-}
-
-@keyframes fo-noria {
-  to {
-    transform: rotate(360deg);
   }
 }
 

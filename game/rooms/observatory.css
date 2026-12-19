@@ -6,12 +6,6 @@
  * (`transform-origin: 0 0`): la posizione sta sempre in un `<g>` esterno.
  */
 
-/* Il quadrante: una versione per layout. */
-[data-layout="portrait"] .os-only-landscape,
-[data-layout="landscape"] .os-only-portrait {
-  display: none;
-}
-
 /* Il portale comune, raffreddato dalla luce della luna. */
 .os-portal {
   filter: brightness(0.82) saturate(0.85) hue-rotate(-8deg);

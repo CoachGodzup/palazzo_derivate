@@ -334,7 +334,7 @@ function drive(layout: "landscape" | "portrait"): string {
     })
     .join("");
   return group(
-    `tw-drive tw-only-${layout}`,
+    `tw-drive only-${layout}`,
     `<line x1="${x1}" y1="${axle}" x2="${x2}" y2="${axle}" stroke="#3a2418" stroke-width="11" stroke-linecap="round"/>` +
       `<line x1="${x1}" y1="${axle}" x2="${x2}" y2="${axle}" stroke="#9fa6ad" stroke-width="4" stroke-linecap="round"/>` +
       belts,

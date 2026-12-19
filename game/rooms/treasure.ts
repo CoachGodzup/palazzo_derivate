@@ -213,7 +213,7 @@ function floorDecor(): string {
     rug(toU(736, 660), toU(904, 660), 630, 716, TEAL) +
     coinHeap(430, 800, 0.7, 3) +
     coinHeap(850, 800, 0.7, 3);
-  return runner + group("tr-land", landscape) + group("tr-port", portrait);
+  return runner + group("only-landscape", landscape) + group("only-portrait", portrait);
 }
 
 /** A stanza finita: il pavimento si scalda alla luce delle torce e dello spiraglio. */

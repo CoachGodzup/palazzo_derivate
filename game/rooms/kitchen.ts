@@ -139,7 +139,7 @@ function skyline(cx: number, base: number, chimneyAt: number[], small: boolean):
           [0, 1, 2]
             .map((p) =>
               group(
-                "kt-smoke kt-center",
+                "kt-smoke fill-center",
                 image(cloud, x - 15 * s, top - 62 * s, 30 * s, 24 * s),
                 `--d:${(p * 1.3 + i * 0.4).toFixed(1)}s`,
               ),
@@ -330,7 +330,7 @@ function background(): string {
 /* --- La pentola della zuppa ---------------------------------------------- */
 
 const bubble = (x: number, y: number, r: number, d: number): string =>
-  `<circle class="kt-bubble kt-center" cx="${x}" cy="${y}" r="${r}" fill="#ffe9a8" stroke="${INK}" stroke-width="2.5" style="--d:${d}s"/>`;
+  `<circle class="kt-bubble fill-center" cx="${x}" cy="${y}" r="${r}" fill="#ffe9a8" stroke="${INK}" stroke-width="2.5" style="--d:${d}s"/>`;
 
 /** Ciotola di maiolica sul pavimento; `level` è la zuppa (raggio relativo), `d` il ritardo. */
 function bowl(x: number, level: number, d: number): string {
@@ -347,7 +347,7 @@ function bowl(x: number, level: number, d: number): string {
       `<ellipse cx="0" cy="-26" rx="21" ry="4.5" fill="#6b3d22"/>` +
       group(
         "when-on",
-        `<g class="kt-fill kt-center" style="--d:${d}s">${soup("#f0a93f", 21 * level)}${soup("#ffd36a", 12 * level)}</g>`,
+        `<g class="kt-fill fill-center" style="--d:${d}s">${soup("#f0a93f", 21 * level)}${soup("#ffd36a", 12 * level)}</g>`,
       ),
   );
 }
@@ -376,7 +376,7 @@ function potMechanism(): string {
   const my = topY + 110 * k;
   const soupAt = (on: boolean): string =>
     `<ellipse cx="${mx}" cy="${my}" rx="${380 * k}" ry="${52 * k}" fill="${on ? "#e8932f" : "#7d5a3a"}"/>` +
-    `<ellipse class="${on ? "kt-surface kt-center" : ""}" cx="${mx}" cy="${my - 3}" rx="${300 * k}" ry="${34 * k}" fill="${on ? "#ffc861" : "#947050"}"/>`;
+    `<ellipse class="${on ? "kt-surface fill-center" : ""}" cx="${mx}" cy="${my - 3}" rx="${300 * k}" ry="${34 * k}" fill="${on ? "#ffc861" : "#947050"}"/>`;
   const pot =
     image(pentola, -width / 2, topY, width, 944 * k) +
     group("when-off", soupAt(false)) +
@@ -395,7 +395,7 @@ function potMechanism(): string {
       [-30, 4, 36]
         .map((x, i) =>
           group(
-            "kt-steam kt-center",
+            "kt-steam fill-center",
             image(cloud, x - 22, my - 36, 44, 35),
             `--d:${(i * 0.9).toFixed(1)}s`,
           ),
@@ -531,7 +531,7 @@ function mortarMechanism(): string {
   const dust = [0, 1, 2]
     .map(
       (i) =>
-        `<g class="kt-dust kt-center" style="--d:${(i * 0.08).toFixed(2)}s;--dx:${(i - 1) * 26}px">${image(cloud, -6 + (i - 1) * 16, rimY - 22, 34, 27)}</g>`,
+        `<g class="kt-dust fill-center" style="--d:${(i * 0.08).toFixed(2)}s;--dx:${(i - 1) * 26}px">${image(cloud, -6 + (i - 1) * 16, rimY - 22, 34, 27)}</g>`,
     )
     .join("");
   const flecks = [0, 1, 2, 3]
@@ -625,7 +625,7 @@ function ovenMechanism(): string {
       [0, 1, 2]
         .map((i) =>
           group(
-            "kt-smoke kt-center",
+            "kt-smoke fill-center",
             image(cloud, -22, top - 30, 44, 35),
             `--d:${(i * 1.3).toFixed(1)}s`,
           ),
