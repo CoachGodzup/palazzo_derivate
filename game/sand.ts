@@ -305,8 +305,9 @@ export function startSand(): void {
         )
           continue;
         const sand = parseColor(getComputedStyle(surface).color);
-        const key = `${level.top.toFixed(1)}|${level.apex.toFixed(1)}|${sand.join(",")}`;
-        if (reduced && key === lastDrawn) continue;
+        // Sabbia ferma (sala corrotta o movimento ridotto): il fotogramma sarebbe identico.
+        const key = `${level.top.toFixed(1)}|${level.apex.toFixed(1)}|${clock.toFixed(3)}|${sand.join(",")}`;
+        if (key === lastDrawn) continue;
         lastDrawn = key;
         paint(renderer, surface, clock, level, sand);
       }

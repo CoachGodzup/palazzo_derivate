@@ -46,7 +46,7 @@ import "./fountains.css";
 import type { SceneDefinition } from "../scene";
 import { sky } from "./sky";
 import { steamSurface } from "../steam";
-import { waterSurface } from "../water";
+import { spraySurface, waterSurface } from "../water";
 import anforaTerracotta from "../assets/fountains/anfora-terracotta.svg";
 import anforaTurchese from "../assets/fountains/anfora-turchese.svg";
 import calice from "../assets/fountains/calice.svg";
@@ -197,44 +197,6 @@ function streamWater(x: number, y: number, w: number, h: number): string {
   );
 }
 
-/**
- * Particelle: gocce che partono da (x, y), salgono di `rise`, vanno di lato
- * fino a `spread` e ricadono di `fall` (0 = alla quota di partenza). Poche e
- * piccole; le traiettorie sono in CSS (vedi `.fo-spray`). `period` in secondi.
- */
-function spray(
-  x: number,
-  y: number,
-  {
-    count,
-    spread,
-    rise,
-    fall = 0,
-    period = 1.6,
-    r = 2,
-  }: {
-    count: number;
-    spread: number;
-    rise: number;
-    fall?: number;
-    period?: number;
-    r?: number;
-  },
-): string {
-  const frac = (i: number, k: number): number => (i * k) % 1;
-  return Array.from({ length: count }, (_, i) => {
-    const side = i % 2 ? 1 : -1;
-    const dx = side * spread * (0.35 + 0.65 * frac(i + 1, 0.618));
-    const h = rise * (0.6 + 0.4 * frac(i + 1, 0.414));
-    const dur = period * (0.85 + 0.3 * frac(i + 1, 0.731));
-    const delay = -(i / count) * dur;
-    return (
-      `<g transform="translate(${x} ${y})"><g class="fo-spray" style="--dx:${dx.toFixed(1)}px;--dur:${dur.toFixed(2)}s;--delay:${delay.toFixed(2)}s">` +
-      `<circle class="fo-drop" r="${(r * (0.75 + 0.5 * frac(i + 1, 0.277))).toFixed(1)}" fill="#a8dcff" stroke="#4aa3e0" stroke-width="0.8" style="--rise:${h.toFixed(1)}px;--fall:${fall}px"/></g></g>`
-    );
-  }).join("");
-}
-
 /** Anelli che si allargano sull'acqua attorno a (x, y); `rx` e `ry` sono quelli finali. */
 const ripples = (x: number, y: number, rx: number, ry: number): string =>
   [0, -1.1]
@@ -353,7 +315,7 @@ function spout(x: number, y: number): string {
         group(
           "when-on",
           streamWater(x - 4, y + 12, 8, fall) +
-            spray(x, y + 12 + fall, { count: 3, spread: 9, rise: 7, period: 0.9, r: 1.5 }),
+            spraySurface(x, y + 12 + fall, { count: 3, spread: 9, rise: 7, period: 0.9, r: 1.5 }),
         ),
     )
   );
@@ -561,7 +523,7 @@ function pavement(): string {
  * Fontanella a calice (Openclipart «Birdbath»): il marmo è l'asset, l'acqua
  * nella coppa e lo zampillo sono in codice (da spenta vetro azzurro e gocce
  * sospese, come tutta l'acqua della sala; a stanza completata l'acqua si
- * muove con le particelle `spray` e `ripples`).
+ * muove con le gocce di `spraySurface` e gli anelli di `ripples`).
  */
 function chalice(x: number, scale = 1): string {
   // L'asset ha viewBox -8 -8 394 571: la base sta a y = 563, il centro della coppa a (189, 47).
@@ -587,8 +549,12 @@ function chalice(x: number, scale = 1): string {
     group(
       "when-on",
       ripples(0, 0, 40, 4) +
-        spray(0, -2, { count: 9, spread: 30, rise: 38, fall: 4, period: 1.3, r: 3.2 }) +
-        spray(0, -2, { count: 6, spread: 9, rise: 58, fall: 4, period: 1.1, r: 2.8 }),
+        spraySurface(
+          0,
+          -2,
+          { count: 9, spread: 30, rise: 38, fall: 4, period: 1.3, r: 3.2 },
+          { count: 6, spread: 9, rise: 58, fall: 4, period: 1.1, r: 2.8 },
+        ),
     ) +
     `</g>`
   );
@@ -892,7 +858,13 @@ function channels(): string {
       group(
         "when-on",
         streamWater(x - 4, NOZZLE + 10, 8, CANAL.waterTop - NOZZLE - 8) +
-          spray(x, CANAL.waterTop + 2, { count: 3, spread: 9, rise: 7, period: 0.9, r: 1.5 }),
+          spraySurface(x, CANAL.waterTop + 2, {
+            count: 3,
+            spread: 9,
+            rise: 7,
+            period: 0.9,
+            r: 1.5,
+          }),
       )
     );
   }).join("");
@@ -1011,7 +983,7 @@ function well(): string {
         `<path d="${sheet}" fill="none" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>` +
         `<ellipse cx="195" cy="8" rx="13" ry="3" fill="#fff" opacity="0.85"/>` +
         ripples(195, 10, 20, 3.5) +
-        spray(197, 6, { count: 5, spread: 14, rise: 9, fall: 2, period: 1.1, r: 1.8 }) +
+        spraySurface(197, 6, { count: 5, spread: 14, rise: 9, fall: 2, period: 1.1, r: 1.8 }) +
         // nebbiolina alla base della lama (shader di `steam.ts`) e sbuffi di riserva
         `<g class="fo-puff"><circle cx="190" cy="-6" r="7" fill="#f2fbff"/><circle cx="202" cy="-12" r="6" fill="#f2fbff"/></g>` +
         `<g transform="translate(165 -42)">${steamSurface(64, 50, { shape: "plume", seed: 2.3, density: 0.4, speed: 0.8, color: "#f2fbff", shade: "#9fd3ee" })}</g>`,
@@ -1049,10 +1021,24 @@ function well(): string {
       `<rect x="${sub.x}" y="${sub.y}" width="${sub.w}" height="${sub.h}" fill="${WATER}" opacity="0.5"/>` +
         `<rect x="${sub.x}" y="${sub.y}" width="${sub.w}" height="3" fill="${MARBLE_LIGHT}" opacity="0.8"/>` +
         ripples(0, sub.y + 8, 50, 4) +
-        spray(-62, sub.y + 2, { count: 5, spread: 16, rise: 14, fall: 2, period: 1.3, r: 2.2 }) +
-        spray(62, sub.y + 2, { count: 5, spread: 16, rise: 14, fall: 2, period: 1.1, r: 2.2 }) +
+        spraySurface(-62, sub.y + 2, {
+          count: 5,
+          spread: 16,
+          rise: 14,
+          fall: 2,
+          period: 1.3,
+          r: 2.2,
+        }) +
+        spraySurface(62, sub.y + 2, {
+          count: 5,
+          spread: 16,
+          rise: 14,
+          fall: 2,
+          period: 1.1,
+          r: 2.2,
+        }) +
         // dal lato che sale i secchi sono pieni: gocce che gocciolano
-        spray(-78, cy + 18, { count: 3, spread: 6, rise: 2, fall: 26, period: 1.5, r: 1.8 }),
+        spraySurface(-78, cy + 18, { count: 3, spread: 6, rise: 2, fall: 26, period: 1.5, r: 1.8 }),
     );
   const inside = (w: number, h: number): string =>
     group("when-off", stoneBed(w, h)) + group("when-on", waterRows(w, h));
@@ -1170,9 +1156,12 @@ function grand(): string {
       group("when-off", drop(0, -22, 0.8)) +
       group(
         "when-on",
-        spray(0, -6, { count: 14, spread: 38, rise: 46, fall: 12, period: 1.7, r: 2.8 }) +
-          spray(0, -6, { count: 8, spread: 12, rise: 62, fall: 12, period: 1.5, r: 2.4 }) +
-          ripples(0, 4, 34, 7),
+        spraySurface(
+          0,
+          -6,
+          { count: 14, spread: 38, rise: 46, fall: 12, period: 1.7, r: 2.8 },
+          { count: 8, spread: 12, rise: 62, fall: 12, period: 1.5, r: 2.4 },
+        ) + ripples(0, 4, 34, 7),
       ) +
       `</g>`
     );

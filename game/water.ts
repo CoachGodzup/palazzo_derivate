@@ -45,7 +45,11 @@ uniform vec4 uG0;       // suolo: origine del canvas (x, y) in scena, centro di 
 uniform vec3 uG1;       // suolo: quota y0 di k0, pendenza di k su y, profondità F
 uniform float uCell;    // vasca: moltiplicatore della grandezza delle celle
 uniform float uSquash;  // vasca: schiacciamento verticale (1 = visto di fronte)
-uniform float uMode;    // 0 vasca (piano di sbieco), 1 cascata verso il basso, 2 cascata verso destra, 3 suolo
+uniform float uMode;    // 0 vasca (piano di sbieco), 1 cascata verso il basso, 2 cascata verso destra, 3 suolo, 4 zampillo
+uniform vec4 uSprayA;   // zampillo: numero di gocce, apertura, salita, ricaduta
+uniform vec4 uSprayB;   // secondo getto dello stesso zampillo (0 gocce = non c'è)
+uniform vec4 uSprayT;   // periodo e raggio del primo getto, poi del secondo
+uniform vec2 uSprayO;   // sorgente dello zampillo, dall'angolo in alto a sinistra
 uniform vec3 uEdge;     // cascata: semilarghezza alla sorgente e alla foce (unità di scena), schiuma di labbro e base (0/1)
 
 const float CELL = 62.0;   // lato di una cella al bordo vicino, in unità di scena
@@ -122,11 +126,47 @@ vec4 waterfall(float along, float x, float t, float across, float len, float gra
   return vec4(col * alpha, alpha);
 }
 
+// Zampillo: ogni goccia percorre una parabola calcolata dal suo numero, quindi
+// non serve nessun elemento nella pagina. «p» è il punto rispetto alla sorgente
+// (y verso il basso), «jet» = gocce, apertura, salita, ricaduta.
+const int MAX_DROPS = 16;
+vec4 spray(vec4 under, vec2 p, vec4 jet, float period, float radius, float t) {
+  vec4 col = under;
+  float px = uSize.x / uRes.x;                         // un pixel, in unità di scena
+  for (int i = 0; i < MAX_DROPS; i++) {
+    float n = float(i);
+    if (n >= jet.x) break;
+    float side = mod(n, 2.0) < 0.5 ? -1.0 : 1.0;
+    float dx = side * jet.y * (0.35 + 0.65 * fract((n + 1.0) * 0.618));
+    float rise = jet.z * (0.6 + 0.4 * fract((n + 1.0) * 0.414));
+    float dur = period * (0.85 + 0.3 * fract((n + 1.0) * 0.731));
+    float r = radius * (0.75 + 0.5 * fract((n + 1.0) * 0.277));
+    float u = fract(t / dur + n / jet.x);
+    // Sale rallentando fino al 38% della corsa, poi ricade accelerando.
+    float up = 1.0 - u / 0.38;
+    float down = (u - 0.38) / 0.62;
+    float y = u < 0.38 ? -rise * (1.0 - up * up) : mix(-rise, jet.w, down * down);
+    float d = length(p - vec2(dx * u, y));
+    float a = (1.0 - smoothstep(r + 0.4 - px * 0.5, r + 0.4 + px * 0.5, d)) *
+              smoothstep(0.0, 0.1, u) * (1.0 - smoothstep(0.88, 1.0, u));
+    vec3 c = mix(vec3(0.659, 0.863, 1.0), vec3(0.290, 0.639, 0.878),
+                 smoothstep(r - 0.4 - px * 0.5, r - 0.4 + px * 0.5, d));
+    col = vec4(c * a, a) + col * (1.0 - a);
+  }
+  return col;
+}
+
 void main() {
   float v = 1.0 - gl_FragCoord.y / uRes.y;           // 0 in alto (lontano), 1 in basso
   float x = gl_FragCoord.x / uRes.x * uSize.x;
   float t = uTime * uSpeed;
   vec2 o = vec2(uSeed * 7.31, uSeed * 3.17);
+  if (uMode > 3.5) {
+    vec2 p = vec2(x, v * uSize.y) - uSprayO;
+    vec4 first = spray(vec4(0.0), p, uSprayA, uSprayT.x, uSprayT.y, t);
+    gl_FragColor = spray(first, p, uSprayB, uSprayT.z, uSprayT.w, t);
+    return;
+  }
   if (uMode > 0.5 && uMode < 2.5) {
     bool turn = uMode > 1.5;                           // 2: il flusso va verso destra
     float across = turn ? uSize.y : uSize.x;
@@ -196,6 +236,10 @@ interface Renderer {
   uSquash: WebGLUniformLocation | null;
   uG0: WebGLUniformLocation | null;
   uG1: WebGLUniformLocation | null;
+  uSprayA: WebGLUniformLocation | null;
+  uSprayB: WebGLUniformLocation | null;
+  uSprayT: WebGLUniformLocation | null;
+  uSprayO: WebGLUniformLocation | null;
 }
 
 function createRenderer(): Renderer | null {
@@ -246,6 +290,10 @@ function createRenderer(): Renderer | null {
     uSquash: at("uSquash"),
     uG0: at("uG0"),
     uG1: at("uG1"),
+    uSprayA: at("uSprayA"),
+    uSprayB: at("uSprayB"),
+    uSprayT: at("uSprayT"),
+    uSprayO: at("uSprayO"),
   };
 }
 
@@ -279,6 +327,13 @@ function paint(r: Renderer, target: HTMLCanvasElement, time: number): void {
     .map(Number);
   gl.uniform4f(r.uG0, gx, gy, gcx, gk0);
   gl.uniform3f(r.uG1, gy0, gslope, gdepth);
+  if (target.dataset.spray) {
+    const n = target.dataset.spray.split(",").map(Number);
+    gl.uniform4fv(r.uSprayA, n.slice(0, 4));
+    gl.uniform4fv(r.uSprayB, n.slice(4, 8));
+    gl.uniform4fv(r.uSprayT, n.slice(8, 12));
+    gl.uniform2fv(r.uSprayO, n.slice(12, 14));
+  }
   gl.clearColor(0, 0, 0, 0);
   gl.clear(gl.COLOR_BUFFER_BIT);
   gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
@@ -364,6 +419,48 @@ export function waterSurface(
     `data-w="${width}" data-h="${height}" data-seed="${seed.toFixed(2)}" data-speed="${fast ? 1.6 : 1}" data-mode="${mode}" data-edge="${edge}" data-shift="${shift}" data-cell="${cell}" data-squash="${squash}" ` +
     `data-ground="${ground ? [ground.x, ground.y, ground.cx, ground.k0, ground.y0, ground.slope, ground.depth].join(",") : ""}" ` +
     `style="display:block;width:100%;height:100%"></canvas></foreignObject>`
+  );
+}
+
+/** Un getto di gocce: quante, quanto si aprono, salgono e ricadono (unità di scena). */
+export interface SprayJet {
+  /** Al massimo 16 (`MAX_DROPS` nello shader). */
+  count: number;
+  spread: number;
+  rise: number;
+  /** Quanto scendono sotto la sorgente (predefinito 0). */
+  fall?: number;
+  /** Durata media di un salto, in secondi (predefinito 1,6). */
+  period?: number;
+  /** Raggio medio di una goccia (predefinito 2). */
+  r?: number;
+}
+
+/** Pixel per unità di scena degli zampilli: le gocce sono piccole. */
+const SPRAY_RES = 2.5;
+
+/**
+ * Uno zampillo con la sorgente in (x, y): uno o due getti di gocce, in un solo
+ * canvas. Senza WebGL non si vede; con `prefers-reduced-motion` lo nasconde il CSS.
+ */
+export function spraySurface(x: number, y: number, first: SprayJet, second?: SprayJet): string {
+  startWater();
+  const jets = second ? [first, second] : [first];
+  const margin = Math.max(...jets.map((jet) => (jet.r ?? 2) * 1.25)) + 1;
+  const left = Math.max(...jets.map((jet) => jet.spread)) + margin;
+  const up = Math.max(...jets.map((jet) => jet.rise)) + margin;
+  const width = 2 * left;
+  const height = up + Math.max(...jets.map((jet) => jet.fall ?? 0)) + margin;
+  const shape = (jet?: SprayJet): number[] =>
+    jet ? [jet.count, jet.spread, jet.rise, jet.fall ?? 0] : [0, 0, 0, 0];
+  const timing = (jet?: SprayJet): number[] => [jet?.period ?? 1.6, jet?.r ?? 2];
+  const data = [...shape(first), ...shape(second), ...timing(first), ...timing(second), left, up];
+  return (
+    `<g class="fo-spray" transform="translate(${x - left} ${y - up})">` +
+    `<foreignObject width="${width}" height="${height}">` +
+    `<canvas xmlns="http://www.w3.org/1999/xhtml" class="${CLASS}" width="${Math.round(width * SPRAY_RES)}" height="${Math.round(height * SPRAY_RES)}" ` +
+    `data-w="${width}" data-h="${height}" data-seed="0" data-speed="1" data-mode="4" data-spray="${data.join(",")}" ` +
+    `style="display:block;width:100%;height:100%"></canvas></foreignObject></g>`
   );
 }
 

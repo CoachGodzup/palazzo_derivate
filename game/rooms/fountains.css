@@ -131,48 +131,7 @@
   transform: rotate(90deg);
 }
 
-/* Particelle della fontana: gocce che schizzano e anelli sull'acqua.
-   Ogni goccia è due animazioni su due elementi: il guscio va in orizzontale (lineare),
-   la goccia sale e ricade (ease-out poi ease-in), così la traiettoria è una parabola.
-   Parametri per goccia: --dx, --rise, --fall, --dur, --delay. Solo transform e opacity. */
-.layer.is-on .fo-spray,
-.room-stage.is-complete .fo-spray {
-  animation: fo-spray-x var(--dur) var(--delay) linear infinite;
-}
-
-.layer.is-on .fo-drop,
-.room-stage.is-complete .fo-drop {
-  animation: fo-spray-y var(--dur) var(--delay) infinite;
-}
-
-@keyframes fo-spray-x {
-  to {
-    transform: translateX(var(--dx));
-  }
-}
-
-@keyframes fo-spray-y {
-  0% {
-    transform: translateY(0);
-    opacity: 0;
-    animation-timing-function: ease-out;
-  }
-  10% {
-    opacity: 1;
-  }
-  38% {
-    transform: translateY(calc(var(--rise) * -1));
-    animation-timing-function: ease-in;
-  }
-  88% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(var(--fall));
-    opacity: 0;
-  }
-}
-
+/* Anelli sull'acqua attorno agli zampilli (le gocce sono in `water.ts`, `spraySurface`). */
 .layer.is-on .fo-ripple,
 .room-stage.is-complete .fo-ripple {
   transform-box: fill-box;
