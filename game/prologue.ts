@@ -123,11 +123,16 @@ export function prologueRequested(firstChapter: boolean): boolean {
  * alla fine. «Salta» nel prologo salta anche l'arrivo.
  */
 export function showPrologue(onDone: () => void): void {
-  try {
-    localStorage.setItem(SEEN_KEY, "1");
-  } catch {
-    // Senza localStorage il prologo si ripresenta alla prossima visita.
-  }
+  // Visto solo quando finisce o si salta: chi ricarica a metà (o sulla
+  // copertina) lo ritrova alla visita successiva.
+  const done = (): void => {
+    try {
+      localStorage.setItem(SEEN_KEY, "1");
+    } catch {
+      // Senza localStorage il prologo si ripresenta alla prossima visita.
+    }
+    onDone();
+  };
   showTale({
     label: t("story.prologue.label"),
     plates: prologuePlates(),
@@ -144,10 +149,10 @@ export function showPrologue(onDone: () => void): void {
     keepMusic: true,
     onDone: (skipped, release) =>
       skipped
-        ? onDone()
+        ? done()
         : showArrival(() => {
             release();
-            onDone();
+            done();
           }),
   });
 }

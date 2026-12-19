@@ -590,6 +590,33 @@ test.describe("cornice", () => {
     await expect(page.locator("#welcome-dialog")).toBeVisible();
   });
 
+  test("il prologo lasciato a metà si riapre da solo", async ({ page }) => {
+    await page.goto("/");
+    const book = page.locator("dialog.book");
+    await expect(book).toBeVisible();
+    await page.reload();
+    await expect(book).toBeVisible();
+    await page.getByRole("button", { name: /Ascolta il racconto/ }).click();
+    await page.reload();
+    await expect(book).toBeVisible();
+  });
+
+  test("nell'arrivo dopo il prologo «Avanti» e «Salta» non si sovrappongono", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("button", { name: /Ascolta il racconto/ }).click();
+    const tale = page.locator("dialog.book:not(.arrival)");
+    for (let i = 0; i < 4; i += 1) await tale.locator(".book-next").click();
+    const arrival = page.locator("dialog.arrival");
+    await expect(arrival).toBeVisible();
+    for (const width of [360, 430, 480, 560, 621, 700]) {
+      await page.setViewportSize({ width, height: 900 });
+      const next = (await arrival.locator(".book-next").boundingBox())!;
+      const skip = (await arrival.locator(".book-skip").boundingBox())!;
+      const apart = next.x + next.width <= skip.x || next.y + next.height <= skip.y;
+      expect(apart, `larghezza ${width}`).toBe(true);
+    }
+  });
+
   test("il prologo non si apre da solo negli altri capitoli", async ({ page }) => {
     await page.goto("/?stanza=fontane");
     await expect(page.locator("#welcome-dialog")).toBeVisible();
