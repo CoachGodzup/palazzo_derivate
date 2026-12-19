@@ -1,6 +1,6 @@
 /**
- * Il duello del bazar (`docs/design/duello-del-bazar.md`): dopo la Sala degli
- * Ingranaggi il Visir sfida il ladro a trenta secondi di derivate, col motore
+ * Il duello del bazar (`docs/design/duello-del-bazar.md`): dopo la Galleria
+ * degli Specchi il Visir sfida il ladro a una gara di derivate a tempo, col motore
  * di Derivator. In palio la borsa del ladro e il sigillo del Visir; l'esito migliore
  * decide il finale (col bottino o a mani vuote).
  *
@@ -34,8 +34,11 @@ import waxSeal from "./assets/ui/wax_seal.webp";
 import ladroAvatar from "./assets/personaggi/ritratto-ladro-duello.webp";
 import visirFigure from "./assets/personaggi/visir.webp";
 
-/** Sta sotto il prefisso `palazzo-derivate:gioco`: «Ricomincia» lo cancella. */
-export const DUEL_KEY = "palazzo-derivate:gioco-duello";
+/**
+ * Sta sotto il prefisso `palazzo-derivate:gioco`: «Ricomincia» lo cancella. Porta
+ * la sala del duello: se il duello si sposta, un esito vecchio non lo fa saltare.
+ */
+export const DUEL_KEY = `palazzo-derivate:gioco-duello:${DUEL_AFTER}`;
 
 /** I record personali fra i tentativi giocati: non decidono il finale. */
 export interface DuelBest {
@@ -76,7 +79,7 @@ export function duelRecord(): DuelRecord | null {
   }
 }
 
-/** Azzera l'esito del duello: dopo la Sala degli Ingranaggi il Visir sfiderà di nuovo il ladro. */
+/** Azzera l'esito del duello: dopo la Galleria degli Specchi il Visir sfiderà di nuovo il ladro. */
 export function resetDuel(): void {
   try {
     localStorage.removeItem(DUEL_KEY);
@@ -409,7 +412,7 @@ function openArena(themes: readonly Theme[], settings: DuelSettings, onDone: () 
     if (live) {
       live.textContent =
         `borsa ${duel.bag.toFixed(2)} · combo ${duel.thief.combo} · ` +
-        `tirata ${duel.tuning.pull} · Visir ${duel.tuning.vizierPerSecond}/s · ` +
+        `tirata ${duel.tuning.pull} · Visir ${duel.vizierPerSecond.toFixed(3)}/s · ` +
         `${settings.level}, ${settings.seconds} s · ${duel.thief.exercise.expression} → ${duel.thief.exercise.derivative}`;
     }
     const thief = duel.thief;

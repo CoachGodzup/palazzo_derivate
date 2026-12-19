@@ -59,7 +59,6 @@ import shardB from "../assets/mirrors/shattered_shard_b.svg";
 import shardC from "../assets/mirrors/shattered_shard_c.svg";
 import tessera from "../assets/mirrors/tessera.svg";
 import twinChain from "../assets/mirrors/twin_chain.svg";
-import sun from "../assets/sky/sun.png";
 import sunOrange from "../assets/sky/sun-orange.png";
 import doorLeft from "../assets/portale/door-left.svg";
 import doorRight from "../assets/portale/door-right.svg";
@@ -140,42 +139,65 @@ const CEILING = -64;
 const DADO_TOP = 458;
 /**
  * L'unico sole delle nicchie, in coordinate della sala: le nicchie sono
- * finestre sullo stesso tramonto, così il sole sta in una sola (la prima a
- * destra del portale, visibile anche in verticale) e nelle vicine arrivano
- * solo l'alone e i raggi. È il sole della corte all'alba (alone chiaro e
- * ventaglio di raggi), più piccolo.
+ * finestre sullo stesso tramonto, così il disco sta in una sola (la prima a
+ * destra del portale, visibile anche in verticale), basso sull'orizzonte, e il
+ * suo ventaglio di raggi arancio continua in tutte le altre.
  */
-const NICHE_SUN = { x: AXIS + 250, y: NICHE_BASE - 86, size: 50, halo: 120, rays: 300 };
+const NICHE_SUN = { x: AXIS + 250, y: NICHE_BASE - 40, size: 50, halo: 130 };
 
-/** Sfumature condivise da tutte le nicchie (una volta sola, per gli id). */
-function nicheSunDefs(): string {
-  const { x, y, halo, rays } = NICHE_SUN;
+/** Sfumature del sole, centrate sull'origine: si usano dentro `at(x, y, …)`. */
+function sunDefs(): string {
   return (
     `<defs>` +
-    `<radialGradient id="mi-sun-halo" gradientUnits="userSpaceOnUse" cx="${x}" cy="${y}" r="${halo}"><stop offset="0" stop-color="#fff1b8" stop-opacity="0.9"/><stop offset="1" stop-color="#fff1b8" stop-opacity="0"/></radialGradient>` +
-    `<radialGradient id="mi-sun-rays" gradientUnits="userSpaceOnUse" cx="${x}" cy="${y}" r="${rays}"><stop offset="0" stop-color="#fff4c2" stop-opacity="0.6"/><stop offset="1" stop-color="#fff4c2" stop-opacity="0"/></radialGradient>` +
+    `<radialGradient id="mi-sun-halo" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="${NICHE_SUN.halo}"><stop offset="0" stop-color="#ffa53d" stop-opacity="0.95"/><stop offset="1" stop-color="#ff8a3a" stop-opacity="0"/></radialGradient>` +
+    `<radialGradient id="mi-sun-rays" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1700"><stop offset="0" stop-color="#ffc561" stop-opacity="0.75"/><stop offset="0.2" stop-color="#ffab4a" stop-opacity="0.6"/><stop offset="1" stop-color="#ff9a45" stop-opacity="0.45"/></radialGradient>` +
+    `<g id="mi-sun-fan">${SUNSET_FAN}</g>` +
     `</defs>`
   );
 }
 
-/** Il pezzo di sole che si vede dalla nicchia centrata in `cx` (origine alla base dello specchio). */
+/** Un raggio dal sole (nell'origine), largo `half` gradi per lato. */
+function sunRay(angle: number, length: number, half: number): string {
+  const pt = (degrees: number): string => {
+    const a = (degrees * Math.PI) / 180;
+    return `${(length * Math.cos(a)).toFixed(1)},${(length * Math.sin(a)).toFixed(1)}`;
+  };
+  return `<polygon points="0,0 ${pt(angle - half)} ${pt(angle + half)}" fill="url(#mi-sun-rays)"/>`;
+}
+
+/** Il sole riflesso negli specchi dei meccanismi: solo il disco, senza raggi. */
+const reflectedSun = (x: number, y: number, size: number): string =>
+  image(sunOrange, x - size / 2, y - size / 2, size);
+
+/**
+ * I raggi del tramonto, uguali sui due lati: gradi sopra l'orizzonte. Fitti in
+ * basso, così ne arriva qualcuno anche nelle nicchie lontane; nessuno è
+ * orizzontale.
+ */
+const SUNSET_RAYS = [9, 13, 18, 25, 35, 50, 70];
+
+/** Il ventaglio intero, centrato sul sole: ogni nicchia ne ritaglia il suo pezzo. */
+const SUNSET_FAN = [...SUNSET_RAYS.flatMap((angle) => [-angle, angle - 180]), -90]
+  .map((angle) => {
+    const elevation = Math.min(-angle, 180 + angle);
+    return sunRay(angle, 1700, 0.35 + elevation * 0.045);
+  })
+  .join("");
+
+/**
+ * Il pezzo di tramonto che si vede dalla nicchia centrata in `cx` (origine alla
+ * base dello specchio): stesso sole e stessi raggi per tutte, così le linee
+ * continuano da una finestra all'altra.
+ */
 function nicheSunlight(cx: number): string {
-  const { x, y, size, halo, rays } = NICHE_SUN;
-  const fan = [-62, -38, -14, 10, 34, 58]
-    .map((angle) => {
-      const a = ((angle - 90) * Math.PI) / 180;
-      const w = 0.07;
-      const pt = (t: number): string =>
-        `${(x + rays * Math.cos(t)).toFixed(1)},${(y + rays * Math.sin(t)).toFixed(1)}`;
-      return `<polygon points="${x},${y} ${pt(a - w)} ${pt(a + w)}" fill="url(#mi-sun-rays)"/>`;
-    })
-    .join("");
-  const near = Math.abs(cx - x) < PITCH / 2;
+  const { x, y, size, halo } = NICHE_SUN;
+  const distance = Math.abs(cx - x);
   return at(
-    -cx,
-    -(NICHE_BASE - 10),
-    `<g class="mi-sunlight">${fan}<circle cx="${x}" cy="${y}" r="${halo}" fill="url(#mi-sun-halo)"/>` +
-      (near ? image(sun, x - size / 2, y - size / 2, size) : "") +
+    x - cx,
+    y - (NICHE_BASE - 10),
+    `<g class="mi-sunlight"><use href="#mi-sun-fan"/>` +
+      (distance < halo + MIRROR_W / 2 ? `<circle r="${halo}" fill="url(#mi-sun-halo)"/>` : "") +
+      (distance < PITCH / 2 ? image(sunOrange, -size / 2, -size / 2, size) : "") +
       `</g>`,
   );
 }
@@ -231,14 +253,36 @@ function niche(cx: number, index: number): string {
   );
 }
 
+/**
+ * Ombreggiatura a fasce (come il forno della cucina): una fascia chiara a
+ * sinistra e una scura a destra, staccate dal contorno. Dà volume ai fusti.
+ */
+function shaftShade(x: number, y: number, w: number, h: number): string {
+  const gap = w * 0.12;
+  return (
+    rect(x + gap, y, w * 0.2, h, "#fff3d6", ' opacity="0.42"') +
+    rect(x + w - gap - w * 0.3, y, w * 0.3, h, DEEP, ' opacity="0.42"')
+  );
+}
+
+/** Fascia chiara in alto e scura in basso su un capitello o una base d'ottone. */
+function brassBlock(x: number, y: number, w: number, h: number): string {
+  return (
+    rect(x, y, w, h, BRASS, ` ${stroked(3.5)}`) +
+    rect(x + 3, y + 2.5, w - 6, h * 0.2, BRASS_LIGHT) +
+    rect(x + 3, y + h - 2.5 - h * 0.22, w - 6, h * 0.22, "#a87a34")
+  );
+}
+
 /** Pilastro rivestito di tessere, con capitello e base d'ottone. */
 function pilaster(cx: number): string {
   const w = 30;
   return (
     rect(cx - w / 2, CEILING, w, FLOOR - CEILING, "url(#mi-tile)", ` ${stroked(4)}`) +
     rect(cx - w / 2, CEILING, w, FLOOR - CEILING, "#4a2a68", ' opacity="0.28"') +
-    rect(cx - w / 2 - 5, NICHE_BASE - 4, w + 10, 12, BRASS, ` ${stroked(3.5)}`) +
-    rect(cx - w / 2 - 5, DADO_TOP - 12, w + 10, 14, BRASS, ` ${stroked(3.5)}`)
+    shaftShade(cx - w / 2, CEILING, w, FLOOR - CEILING) +
+    brassBlock(cx - w / 2 - 5, NICHE_BASE - 4, w + 10, 12) +
+    brassBlock(cx - w / 2 - 5, DADO_TOP - 12, w + 10, 14)
   );
 }
 
@@ -287,7 +331,7 @@ function hall(): string {
     rect(-1300, CEILING, 3900, 56, "url(#mi-muq)") +
     rect(-1300, CEILING - 6, 3900, 8, BRASS, ` ${stroked(3.5)}`) +
     rect(-1300, CEILING + 52, 3900, 8, BRASS, ` ${stroked(3.5)}`) +
-    nicheSunDefs() +
+    sunDefs() +
     // ripiano sotto le nicchie
     rect(-1300, NICHE_BASE, 3900, 14, BRASS, ` ${stroked(3.5)}`) +
     niches.map(niche).join("") +
@@ -483,11 +527,11 @@ function facets(): string {
       const delay = (rank[i] ?? 0) * 0.28;
       const mid = (xl + xr) / 2;
       const top = -Math.max(hl, hr);
-      let reflection = image(sunOrange, mid - 22, -76, 44);
+      let reflection = reflectedSun(mid, -54, 44);
       if (i === 2) {
         // Riflesso nel riflesso: una lastrina con il suo sole, dentro il sole.
         reflection =
-          image(sunOrange, mid - 22, -170, 44) +
+          reflectedSun(mid, -148, 44) +
           rect(mid - 14, -112, 28, 52, "#e0668a", ` ${stroked(3)}`) +
           image(sunOrange, mid - 9, -86, 18) +
           rect(mid - 6, -130, 12, 22, "#ff9a52", ` ${stroked(2.5)}`) +
@@ -573,7 +617,9 @@ function shattered(): string {
           ) +
           group(
             "when-on mi-whole",
-            glowBands(-rx, -ry, rx * 2, ry * 2) + image(sunOrange, sunX, 8, 64) + crack(paneWhole),
+            glowBands(-rx, -ry, rx * 2, ry * 2) +
+              reflectedSun(sunX + 32, 40, 64) +
+              crack(paneWhole),
           ) +
           `</g>` +
           `<ellipse cx="0" cy="0" rx="${rx}" ry="${ry}" fill="none" ${stroked(3.5)}/>`,
@@ -603,7 +649,7 @@ function twin(): string {
   const reflection = (): string =>
     group(
       "mi-sway",
-      image(sunOrange, -20, -2, 40) +
+      reflectedSun(0, 18, 40) +
         `<circle cx="0" cy="-16" r="15" fill="#e0668a" ${stroked(3)}/>` +
         image(sunOrange, -8, -22, 16),
     );
@@ -713,11 +759,16 @@ function echoes(): string {
     ) +
     image(crest, -22, SEAL.y - 22, 44) +
     `<path d="M -22 ${SEAL.y} h 44" stroke="${INK}" stroke-width="0"/>`;
+  // Le colonnine binate del portale (coordinate di `portale/portal.svg`).
+  const columns = [148, 172, 428, 452]
+    .map((x) => shaftShade((x + 1.5 - 308) * K, PORTAL_TOP + 425 * K, 13 * K, 425 * K))
+    .join("");
   const rw = 30;
   const ray = `<polygon points="${-rw},${ROSETTE.y + ROSETTE.r - 6} ${rw},${ROSETTE.y + ROSETTE.r - 6} 175,${FLOOR + 130} -175,${FLOOR + 130}" fill="url(#mi-ray)" class="mi-ray"/>`;
   return (
     dusk +
     image(portal, -width / 2, PORTAL_TOP, width, PORTAL_H, ' filter="url(#mi-dusk-x)"') +
+    columns +
     tunnelView +
     leaf(-1) +
     leaf(1) +

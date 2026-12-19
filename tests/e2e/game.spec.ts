@@ -454,7 +454,7 @@ test.describe("campagna", () => {
     await page.getByRole("button", { name: "Consulta le regole" }).click();
     await expect(page.locator("#collection-list li")).toHaveCount(1);
     await expect(page.locator("#collection-count")).toContainText(
-      `1 iscrizione su ${DEMO_ENDS_AFTER_DUEL ? 5 : 8}`,
+      `1 iscrizione su ${DEMO_ENDS_AFTER_DUEL ? 6 : 8}`,
     );
   });
 
@@ -474,8 +474,8 @@ test.describe("campagna", () => {
     await page.getByRole("button", { name: "Mappa del palazzo" }).click();
     const map = page.locator("#map-dialog");
     await expect(map).toBeVisible();
-    // Nella demo i capitoli finiscono con la Sala degli Ingranaggi, dove c'è il duello.
-    await expect(map.locator(".map-item")).toHaveCount(DEMO_ENDS_AFTER_DUEL ? 5 : 9);
+    // Nella demo i capitoli finiscono con la Galleria degli Specchi, dove c'è il duello.
+    await expect(map.locator(".map-item")).toHaveCount(DEMO_ENDS_AFTER_DUEL ? 6 : 9);
     await expect(map.locator('[aria-current="page"]')).toContainText("La Corte delle Meridiane");
     await expect(map.locator("a")).toHaveCount(0);
     await expect(map.locator(".map-item").nth(1)).toContainText("chiuso");
@@ -485,7 +485,7 @@ test.describe("campagna", () => {
   const duelOutcome = async (page: Page, outcome: "vinto" | "perso"): Promise<void> => {
     await page.addInitScript((migliore) => {
       localStorage.setItem(
-        "palazzo-derivate:gioco-duello",
+        "palazzo-derivate:gioco-duello:c5",
         JSON.stringify({ migliore, tentativi: 1, ultimo: new Date().toISOString() }),
       );
     }, outcome);
@@ -501,28 +501,35 @@ test.describe("campagna", () => {
     await page.getByRole("button", { name: "Salta", exact: true }).click();
   };
 
-  test("col sigillo vinto la loggia apre subito la sala del tesoro", async ({ page }) => {
+  /** L'ultima tavola della demo, che offre di ricominciare. */
+  const expectDemoEnd = async (page: Page): Promise<void> => {
+    await expect(page.locator("body")).toContainText(
+      "La storia proseguirà alla prossima derivata.",
+    );
+    await expect(page.getByRole("button", { name: "Ricomincia dalla prima pagina" })).toBeVisible();
+  };
+
+  test("col sigillo vinto la loggia apre il tesoro, ma nella demo il libro si chiude", async ({
+    page,
+  }) => {
     await duelOutcome(page, "vinto");
     await page.goto("/?stanza=loggia");
     await leaveDuel(page);
-    await expect(page).toHaveURL(/stanza=tesoro/);
-    await expect(page.locator("#welcome-eyebrow")).toContainText("Stanza bonus");
+    if (DEMO_ENDS_AFTER_DUEL) {
+      await expectDemoEnd(page);
+      await expect(page).toHaveURL(/stanza=loggia/);
+    } else {
+      await expect(page).toHaveURL(/stanza=tesoro/);
+      await expect(page.locator("#welcome-eyebrow")).toContainText("Stanza bonus");
+    }
   });
 
   test("a mani vuote la loggia prosegue oltre il tesoro", async ({ page }) => {
     await duelOutcome(page, "perso");
     await page.goto("/?stanza=loggia");
     await leaveDuel(page);
-    if (DEMO_ENDS_AFTER_DUEL) {
-      await expect(page.locator("body")).toContainText(
-        "La storia proseguirà alla prossima derivata.",
-      );
-      await expect(
-        page.getByRole("button", { name: "Ricomincia dalla prima pagina" }),
-      ).toBeVisible();
-    } else {
-      await expect(page).toHaveURL(/stanza=specchi/);
-    }
+    if (DEMO_ENDS_AFTER_DUEL) await expectDemoEnd(page);
+    else await expect(page).toHaveURL(/stanza=hammam/);
   });
 });
 

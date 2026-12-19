@@ -470,7 +470,7 @@ describe("Derivator: temi del duello del bazar", () => {
     expect(POOL.find((e) => e.expression === "-7*ln(x)")?.theme).toBe("logaritmi");
   });
 
-  it("dopo gli Ingranaggi escono monomi, c/x e goniometriche", () => {
+  it("dopo gli Specchi escono monomi, c/x, goniometriche, eˣ e ln x", () => {
     const seen = themesSeen(DUEL_AFTER);
     expect(seen).toEqual(
       expect.arrayContaining([
@@ -481,7 +481,8 @@ describe("Derivator: temi del duello del bazar", () => {
         "goniometriche",
       ]),
     );
-    expect(duelThemes(seen, null).sort()).toEqual(["goniometriche", "monomi", "potenze-negative"]);
+    const expected = ["esponenziali", "goniometriche", "logaritmi", "monomi", "potenze-negative"];
+    expect(duelThemes(seen, null).sort()).toEqual(expected);
     MODE.themes = duelThemes(seen, null);
     const battle = playing(11);
     const themes = new Set<string>();
@@ -491,13 +492,13 @@ describe("Derivator: temi del duello del bazar", () => {
       themes.add(exercise.theme);
       battle.answer(0, true);
     }
-    expect(themes).toEqual(new Set(["monomi", "potenze-negative", "goniometriche"]));
+    expect(themes).toEqual(new Set(expected));
     MODE.themes = null;
   });
 
   it("rispetta i temi del docente e ripiega sui monomi", () => {
     const seen = themesSeen(DUEL_AFTER);
-    expect(duelThemes(seen, ["potenze-negative", "logaritmi"])).toEqual(["potenze-negative"]);
+    expect(duelThemes(seen, ["potenze-negative", "catena"])).toEqual(["potenze-negative"]);
     expect(duelThemes(seen, ["prodotto"])).toEqual(["monomi"]);
     expect(duelThemes(seen, [])).toEqual(["monomi"]);
     MODE.themes = ["potenze-negative"];

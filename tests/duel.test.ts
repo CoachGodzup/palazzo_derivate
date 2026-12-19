@@ -29,7 +29,7 @@ describe("Il duello del bazar", () => {
     MODE.themes = null;
   });
 
-  it("dura trenta secondi dopo il conto alla rovescia", () => {
+  it("dura quarantacinque secondi dopo il conto alla rovescia", () => {
     const duel = new Duel(themes(), DEFAULT_DUEL, 1);
     duel.advance(DUEL.countdownMs);
     expect(duel.battle.status).toBe("playing");
@@ -70,19 +70,32 @@ describe("Il duello del bazar", () => {
     expect(duel.answer(true)).toEqual([]);
   });
 
-  it("dopo gli Ingranaggi escono monomi, c/x e goniometriche, poi il mazzo torna libero", () => {
+  it("dopo gli Specchi escono anche eˣ e ln x semplici, mai composte, poi il mazzo torna libero", () => {
     const duel = new Duel(themes(), DEFAULT_DUEL, 9);
     duel.advance(DUEL.countdownMs);
     const seen = new Set<string>();
     for (let i = 0; i < 60; i += 1) {
       const exercise = duel.thief.exercise;
-      expect(["monomi", "potenze-negative", "goniometriche"]).toContain(exercise.theme);
+      expect([
+        "monomi",
+        "potenze-negative",
+        "goniometriche",
+        "esponenziali",
+        "logaritmi",
+      ]).toContain(exercise.theme);
+      expect(exercise.primaryFamily).not.toBe("chain");
+      // Esponenziali e logaritmi: solo un coefficiente davanti a eˣ o ln x.
+      if (exercise.primaryFamily === "logexp") {
+        expect(exercise.expression).toMatch(/^-?(\d+\*)?(exp|ln)\(x\)$/);
+      }
       expect(exercise.demo || exercise.duel, exercise.id).toBe(true);
       seen.add(exercise.expression);
       duel.skip();
     }
     // Tangente e goniometriche fratte: solo nel duello.
     expect([...seen].some((expression) => /tan|\/(sin|cos)/.test(expression))).toBe(true);
+    expect([...seen].some((expression) => expression.includes("exp(x)"))).toBe(true);
+    expect([...seen].some((expression) => expression.includes("ln(x)"))).toBe(true);
     duel.dispose();
     expect(MODE.themes).toBeNull();
     expect(MODE.duel).toBe(false);
@@ -99,10 +112,16 @@ describe("Il duello del bazar", () => {
     expect(play(7, 1, difficile).outcome).toBe("vinto");
   });
 
-  it("il docente sceglie la durata", () => {
-    const duel = new Duel(themes(), { level: "normale", seconds: 45 }, 1);
-    duel.advance(DUEL.countdownMs);
-    expect(duel.battle.remaining).toBe(45_000);
+  it("il docente sceglie la durata: cambia il tempo, non le risposte che servono", () => {
+    for (const seconds of [20, 30, 45]) {
+      const settings: DuelSettings = { level: "normale", seconds };
+      const duel = new Duel(themes(), settings, 1);
+      duel.advance(DUEL.countdownMs);
+      expect(duel.battle.remaining).toBe(seconds * 1000);
+      expect(play(0, 0, settings).bag).toBeCloseTo(-0.9, 5);
+      expect(play(3, 0, settings).outcome).toBe("perso");
+      expect(play(4, 0, settings).outcome).toBe("vinto");
+    }
   });
 
   it("conta il risultato migliore; saltare vale meno di perdere", () => {

@@ -103,10 +103,10 @@ scheda «Duello del bazar» con tre controlli.
 | --------------------------- | ---------------------------- | ----------- |
 | Duello                      | acceso / spento              | acceso      |
 | Bonus della risposta giusta | facile / normale / difficile | normale     |
-| Durata                      | 20 / 30 / 45 secondi         | 30 secondi  |
+| Durata                      | 20 / 30 / 45 secondi         | 45 secondi  |
 
-Accanto al bonus la scheda dice in chiaro cosa serve per vincere in trenta
-secondi:
+Accanto al bonus la scheda dice in chiaro cosa serve per vincere,
+qualunque sia la durata (più secondi danno solo più tempo per pensare):
 
 - **facile:** tre risposte giuste, anche sparse;
 - **normale:** quattro di fila o cinque sparse;

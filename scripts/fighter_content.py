@@ -109,7 +109,7 @@ SPECS: list[Spec] = [
     ex("trig_m2", "trig", "medium", "-2*cos(x)"),
     ex("trig_m3", "trig", "medium", "5*cos(x)"),
     # Tangente e goniometriche fratte, solo nel duello col Visir, che dal
-    # 15 dicembre 2026 viene dopo la Sala degli Ingranaggi.
+    # 19 dicembre 2026 viene dopo la Galleria degli Specchi.
     ex(
         "trig_e4",
         "trig",

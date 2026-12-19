@@ -47,7 +47,8 @@ export function duelThemes(seen: readonly Theme[], teacher: readonly Theme[] | n
 }
 
 /**
- * Il duello col Visir arriva dopo questa sala, la Sala degli Ingranaggi (dal
- * 15 dicembre 2026; prima veniva dopo il Bazar).
+ * Il duello col Visir arriva dopo questa sala, la Galleria degli Specchi (dal
+ * 19 dicembre 2026; prima veniva dopo il Bazar e poi dopo gli Ingranaggi). Così
+ * nel mazzo entrano anche k·eˣ e k·ln x, senza funzioni composte.
  */
-export const DUEL_AFTER = "c4";
+export const DUEL_AFTER = "c5";

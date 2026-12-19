@@ -4,6 +4,24 @@ Stato: **deciso l'11 dicembre 2026, in corso** (ramo `feat/duello-bazar`).
 Un piccolo bonus stage col motore di Deriv Fighter (`deriv-fighter.md`) dentro
 la campagna del Palazzo (`campaign.md`).
 
+## Aggiornamento del 19 dicembre 2026
+
+Queste decisioni prevalgono sul resto del documento:
+
+- **Dopo la Galleria degli Specchi** (`DUEL_AFTER = "c5"`; era dopo il Bazar, poi
+  dal 15 dicembre dopo gli Ingranaggi). La demo comprende quindi sei capitoli.
+- **Quarantacinque secondi** di base: trenta erano pochi su mobile. La tirata del
+  Visir è un totale spalmato sulla durata (`vizierTotal`), quindi servono le
+  stesse risposte di prima (quattro di fila o cinque sparse) con più tempo.
+- **Esponenziali e logaritmi nel mazzo**, molto semplici: solo `k·eˣ` e `k·ln x`,
+  mai funzioni composte.
+- **La demo finisce col duello, comunque vada:** anche col sigillo vinto si va
+  all'ultima tavola di Sherazade. La sala del tesoro si apre solo nella campagna
+  completa.
+- L'eco negli Specchi parla solo se si rigioca la sala dopo il duello.
+- L'esito sta in `palazzo-derivate:gioco-duello:c5`: la chiave porta la sala, così
+  chi aveva giocato il duello nella posizione vecchia lo ritrova in quella nuova.
+
 ## Decisioni dell'utente
 
 - **Uno solo**, a metà campagna: dopo il Bazar (`c3`, quarta sala ufficiale),

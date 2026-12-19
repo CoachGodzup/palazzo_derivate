@@ -26,11 +26,11 @@ function render(panel: HTMLElement): void {
     </header>
     <dl class="duel-debug-state">
       <dt>Esito salvato</dt>
-      <dd>${record ? `${record.migliore} · ${record.tentativi} tentativi` : "nessuno (il duello partirà dopo la Sala degli Ingranaggi)"}</dd>
+      <dd>${record ? `${record.migliore} · ${record.tentativi} tentativi` : "nessuno (il duello partirà dopo la Galleria degli Specchi)"}</dd>
       <dt>Sigillo nel finale</dt>
       <dd>${sealWon() ? "sì, col bottino" : "no, a mani vuote"}</dd>
       <dt>Taratura</dt>
-      <dd>tirata ${tuning.pull} × combo · Visir ${tuning.vizierPerSecond}/s (${LEVEL_HINT[session.duel.level]})</dd>
+      <dd>tirata ${tuning.pull} × combo · Visir ${tuning.vizierTotal} in tutto (${LEVEL_HINT[session.duel.level]})</dd>
     </dl>
     <fieldset class="duel-debug-session">
       <legend>Sessione (come dal pannello docente)</legend>

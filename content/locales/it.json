@@ -401,7 +401,7 @@
       "intro": [
         {
           "who": "racconto",
-          "text": "Il ladro stava per lasciare la Sala degli Ingranaggi, quando un'ombra alta gli sbarrò la strada."
+          "text": "Il ladro stava per lasciare la Galleria degli Specchi, quando un'ombra alta gli sbarrò la strada."
         },
         {
           "who": "visir",
@@ -434,7 +434,7 @@
         { "who": "visir", "text": "Torna quando saprai derivare. Sempre che tu esca vivo da qui." },
         {
           "who": "racconto",
-          "text": "Il Visir si allontanò soppesando la borsa, e rideva. Il ladro, a mani vuote, salì la scala verso la Galleria degli Specchi."
+          "text": "Il Visir si allontanò soppesando la borsa, e rideva. Il ladro, a mani vuote, scese la scala verso i vapori caldi."
         }
       ],
       "skipped": [
@@ -442,7 +442,7 @@
         { "who": "visir", "text": "Saggia decisione. Per una volta." },
         {
           "who": "racconto",
-          "text": "Il Visir se ne andò con la borsa sotto il braccio. Il ladro, a mani vuote, salì la scala verso la Galleria degli Specchi."
+          "text": "Il Visir se ne andò con la borsa sotto il braccio. Il ladro, a mani vuote, scese la scala verso i vapori caldi."
         }
       ]
     }

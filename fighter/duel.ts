@@ -4,7 +4,7 @@ import { MODE, comboMultiplier, type Theme } from "./config";
 
 /**
  * Il duello del bazar (`docs/design/duello-del-bazar.md`): il ladro contro il
- * Visir, trenta secondi, con il motore di Derivator. Al centro c'è la
+ * Visir, quarantacinque secondi, con il motore di Derivator. Al centro c'è la
  * borsa contesa: ogni termine derivato bene la tira verso il ladro (di più con
  * la combo), il Visir la tira indietro a ritmo costante. Vince il ladro se allo
  * scadere la borsa sta dalla sua parte, o se la porta fino al bordo prima.
@@ -21,20 +21,24 @@ export interface DuelTuning {
    * del ladro): è il bonus della risposta giusta.
    */
   pull: number;
-  /** Tirata del Visir al secondo. Errori e termini passati non fanno scivolare la borsa. */
-  vizierPerSecond: number;
+  /**
+   * Tirata del Visir in tutto il duello, spalmata sulla durata: più secondi
+   * danno più tempo per pensare, non più risposte da dare. Errori e termini
+   * passati non fanno scivolare la borsa.
+   */
+  vizierTotal: number;
 }
 
 /**
- * Le tre tarature del duello, con trenta secondi (11 dicembre 2026):
+ * Le tre tarature del duello, qualunque sia la durata:
  * - facile: bastano tre risposte giuste, anche sparse (0,90 contro 0,75);
  * - normale: quattro di fila (1,21) o cinque sparse (1,10) contro 0,90;
  * - difficile: cinque di fila (1,20) o sette sparse (1,12) contro 1,05.
  */
 export const DUEL_LEVELS: Record<DuelLevel, DuelTuning> = {
-  facile: { pull: 0.3, vizierPerSecond: 0.025 },
-  normale: { pull: 0.22, vizierPerSecond: 0.03 },
-  difficile: { pull: 0.16, vizierPerSecond: 0.035 },
+  facile: { pull: 0.3, vizierTotal: 0.75 },
+  normale: { pull: 0.22, vizierTotal: 0.9 },
+  difficile: { pull: 0.16, vizierTotal: 1.05 },
 };
 
 /** Durate che il docente può scegliere, in secondi. */
@@ -45,7 +49,7 @@ export interface DuelSettings {
   seconds: number;
 }
 
-export const DEFAULT_DUEL: DuelSettings = { level: "normale", seconds: 30 };
+export const DEFAULT_DUEL: DuelSettings = { level: "normale", seconds: 45 };
 
 export const DUEL = {
   countdownMs: 3_000,
@@ -84,12 +88,15 @@ export class Duel {
   over = false;
 
   readonly tuning: DuelTuning;
+  /** Tirata del Visir al secondo, secondo la durata scelta. */
+  readonly vizierPerSecond: number;
 
   constructor(themes: readonly Theme[], settings: DuelSettings = DEFAULT_DUEL, seed = Date.now()) {
     // Il mazzo pesca solo dai temi del duello; `dispose` toglie la restrizione.
     MODE.themes = themes;
     MODE.duel = true;
     this.tuning = DUEL_LEVELS[settings.level];
+    this.vizierPerSecond = this.tuning.vizierTotal / settings.seconds;
     this.battle = new Battle([THIEF, VIZIER], seed, {
       attacks: false,
       durationMs: settings.seconds * 1000,
@@ -111,7 +118,7 @@ export class Duel {
     const before = this.battle.elapsed;
     const events: DuelEvent[] = this.battle.advance(ms);
     const played = this.battle.elapsed - before;
-    this.bag = Math.max(-1, this.bag - (this.tuning.vizierPerSecond * played) / 1000);
+    this.bag = Math.max(-1, this.bag - (this.vizierPerSecond * played) / 1000);
     if (this.battle.status === "finished") events.push(this.end());
     return events;
   }

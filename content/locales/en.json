@@ -401,7 +401,7 @@
       "intro": [
         {
           "who": "racconto",
-          "text": "The thief was about to leave the Hall of Gears when a tall shadow blocked his way."
+          "text": "The thief was about to leave the Gallery of Mirrors when a tall shadow blocked his way."
         },
         {
           "who": "visir",
@@ -440,7 +440,7 @@
         },
         {
           "who": "racconto",
-          "text": "The Vizier walked away weighing the purse in his hand, laughing. The thief, empty-handed, climbed the stairs to the Gallery of Mirrors."
+          "text": "The Vizier walked away weighing the purse in his hand, laughing. The thief, empty-handed, went down the stairs towards the hot vapours."
         }
       ],
       "skipped": [
@@ -448,7 +448,7 @@
         { "who": "visir", "text": "A wise decision. For once." },
         {
           "who": "racconto",
-          "text": "The Vizier left with the purse under his arm. The thief, empty-handed, climbed the stairs to the Gallery of Mirrors."
+          "text": "The Vizier left with the purse under his arm. The thief, empty-handed, went down the stairs towards the hot vapours."
         }
       ]
     }

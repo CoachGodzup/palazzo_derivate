@@ -201,8 +201,8 @@ function selectRoom(): Room {
 
 /**
  * Dove si riprende senza `?stanza=`: il primo capitolo da completare. Se è
- * quello dopo il duello (o nella demo non ce n'è più) e il ladro ha il sigillo
- * ma non ha ancora aperto il tesoro, si riprende dal tesoro; nella demo finita
+ * quello dopo il duello e il ladro ha il sigillo ma non ha ancora aperto il
+ * tesoro, si riprende dal tesoro; nella demo finita
  * si torna alla sala del duello.
  */
 function resumeRoom(): Room | undefined {
@@ -212,14 +212,22 @@ function resumeRoom(): Room | undefined {
   return pending ?? (DEMO_ENDS_AFTER_DUEL ? sequence.at(-1) : undefined);
 }
 
-/** Vero se il ladro ha vinto il sigillo e la sala del tesoro è ancora chiusa. */
+/**
+ * Vero se il ladro ha vinto il sigillo e la sala del tesoro è ancora chiusa.
+ * Mai nella demo, che finisce col duello anche per chi vince.
+ */
 function treasureDue(): boolean {
-  return treasureRoom !== undefined && sealWon() && !isStoredRoomComplete(treasureRoom);
+  return (
+    !DEMO_ENDS_AFTER_DUEL &&
+    treasureRoom !== undefined &&
+    sealWon() &&
+    !isStoredRoomComplete(treasureRoom)
+  );
 }
 
 /**
- * La loggia del Visir (`?stanza=loggia`): la stanza del duello, fra la Sala
- * degli Ingranaggi (`DUEL_AFTER`) e il capitolo successivo. La sala si chiude
+ * La loggia del Visir (`?stanza=loggia`): la stanza del duello, fra la Galleria
+ * degli Specchi (`DUEL_AFTER`) e il capitolo successivo. La sala si chiude
  * col suo passaggio come le altre e porta qui; la loggia apre il duello e,
  * finito, prosegue. Usa la scena della sala (già accesa) dietro l'arena.
  */
@@ -873,7 +881,7 @@ function restartGame(): void {
 /**
  * Solo per l'anteprima (da togliere nella versione finale): risolve tutti i
  * meccanismi come al primo tentativo e fa partire il finale della stanza. Nel
- * Bazar azzera anche l'esito del duello, così il passaggio porta alla loggia.
+ * capitolo del duello azzera anche l'esito del duello, così il passaggio porta alla loggia.
  */
 function completeRoomForPreview(): void {
   if (inLoggia) {
@@ -963,8 +971,8 @@ function enterLoggia(): void {
 }
 
 /**
- * Esce dalla loggia: col sigillo vinto si apre subito la sala del tesoro,
- * altrimenti si prosegue.
+ * Esce dalla loggia: nella campagna completa il sigillo vinto apre subito la
+ * sala del tesoro, altrimenti si prosegue; la demo finisce qui.
  */
 function leaveLoggia(): void {
   if (treasureDue() && treasureRoom) goToRoom(treasureRoom.slug);
