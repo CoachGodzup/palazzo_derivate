@@ -113,7 +113,7 @@
   }
 }
 
-/* --- Specchio ovale: l'ovale ruota verso il raggio ------------------------- */
+/* --- Specchio ovale: l'ovale si inclina sui perni verso il raggio ------------------------- */
 
 .mi-oval {
   transform-box: fill-box;
@@ -126,12 +126,8 @@
 
 @keyframes mi-swivel {
   to {
-    transform: scaleX(0.74) rotate(-9deg);
+    transform: scaleY(0.93) rotate(-4deg);
   }
-}
-
-.layer.is-on .mi-glint {
-  animation: twinkle 1.8s ease-in-out 2s infinite;
 }
 
 /* Le schegge risalgono verso la lastra, ruotano e svaniscono. */
@@ -221,7 +217,6 @@
   .layer.is-on .mi-sway,
   .layer.is-on .mi-link,
   .layer.is-on .mi-echo,
-  .layer.is-on .mi-glint,
   .layer.is-on[data-kind="facets"] .mi-sun,
   .layer.is-on .mi-shard,
   .layer.is-on .mi-oval {
@@ -237,6 +232,6 @@
   }
 
   .layer.is-on .mi-oval {
-    transform: scaleX(0.74) rotate(-9deg);
+    transform: scaleY(0.93) rotate(-4deg);
   }
 }

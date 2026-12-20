@@ -22,29 +22,29 @@
  * `data-layout`.
  *
  * - `facets`: paravento a cinque ante. Spento è chiuso a zig-zag e buio;
- *   acceso si apre, il sole compare di anta in anta e nell'anta centrale c'è
- *   un riflesso più piccolo dentro il riflesso (`((x - 1)/(x + 1))⁵`);
- * - `shattered`: specchio ovale su cavalletto girevole. Spento è incrinato,
+ *   acceso si apre e il sole compare di anta in anta;
+ * - `shattered`: specchio ovale fra due montanti torniti. Spento è incrinato,
  *   con le schegge a terra; acceso le schegge risalgono, la lastra è intera e
- *   l'ovale ruota verso il raggio;
- * - `twin`: dittico di due specchi tondi incernierati su un leggio, con una
- *   catenella. Spento è chiuso e la catena floscia; acceso si apre, i due
- *   riflessi (ognuno con un riflesso dentro) oscillano insieme e la catena
- *   pulsa;
+ *   l'ovale si inclina verso il raggio;
+ * - `twin`: due specchi tondi uniti da una catenella, su un tavolino da
+ *   toeletta. Spento sono sovrapposti e bui; acceso si aprono, i due riflessi
+ *   oscillano insieme e la catena pulsa;
  * - `echoes` (l'uscita): il portale con le ante. Spento ha un solo specchio
  *   buio; acceso compaiono cornici sempre più piccole (il corridoio infinito)
  *   e le ante si aprono sul blu notte, verso le campane.
  *
- * Asset: rosone, tessera di specchio e lanterne da Openclipart (pubblico
- * dominio), vetri e cornici di Kenney, portale e ante dalla torre. Si
- * disegnano in codice nicchie, pavimento, paravento, cavalletto, leggio, fasci
- * e raccordi. Crediti in `CREDITS.md`.
+ * Asset: rosone, tessera di specchio, lanterne e montanti da Openclipart
+ * (pubblico dominio), anta del paravento e tavolino dal pack Glitch (CC0),
+ * vetri e catenella di Kenney, portale e ante dalla torre. Si disegnano in
+ * codice nicchie, pavimento, cornici d'ottone lisce, fasci e raccordi. Crediti
+ * in `CREDITS.md`.
  */
 import "./mirrors.css";
 import type { SceneDefinition } from "../scene";
 import { sky } from "./sky";
 import crest from "../assets/mirrors/crest.png";
 import echoFrame from "../assets/mirrors/echoes_frame_tall.svg";
+import facetsLeaf from "../assets/mirrors/facets_anta.svg";
 import glintStar from "../assets/mirrors/glint_star8.png";
 import iconEchoes from "../assets/mirrors/icon_echoes.svg";
 import iconFacets from "../assets/mirrors/icon_facets.svg";
@@ -57,8 +57,11 @@ import rosette from "../assets/mirrors/rosone.svg";
 import shardA from "../assets/mirrors/shattered_shard_a.svg";
 import shardB from "../assets/mirrors/shattered_shard_b.svg";
 import shardC from "../assets/mirrors/shattered_shard_c.svg";
+import shatteredPost from "../assets/mirrors/shattered_montante.webp";
+import shatteredRail from "../assets/mirrors/shattered_traversa.webp";
 import tessera from "../assets/mirrors/tessera.svg";
 import twinChain from "../assets/mirrors/twin_chain.svg";
+import twinTable from "../assets/mirrors/twin_tavolino.webp";
 import sunOrange from "../assets/sky/sun-orange.png";
 import doorLeft from "../assets/portale/door-left.svg";
 import doorRight from "../assets/portale/door-right.svg";
@@ -69,8 +72,6 @@ const FLOOR = 522;
 const INK = "#3a2418";
 const BRASS = "#d6a64f";
 const BRASS_LIGHT = "#f2d48a";
-const BRASS_DARK = "#c99a4a";
-const WOOD = "#8a5634";
 const PLUM = "#4a2a68";
 const DEEP = "#2f1a4a";
 /** Asse del salone, rosone e sigillo. */
@@ -309,20 +310,6 @@ function hall(): string {
     .map((d) => AXIS + d)
     .filter((x) => Math.abs(x - AXIS) > 150);
   const lanterns = pilasters.filter((x) => Math.abs(x - AXIS) <= 600);
-  const stars = niches
-    .filter((_, i) => i % 2 === 0)
-    .map((x, i) =>
-      group(
-        "when-on",
-        sparkle(
-          x + ((i * 17) % 40) - 20,
-          300 + ((i * 53) % 130),
-          22,
-          ` class="mi-glint" style="--d:${(i % 7) * 0.35}s"`,
-        ),
-      ),
-    )
-    .join("");
   return (
     // soffitto, parete di tessere, fascia di archetti sfalsati
     rect(-1300, -2000, 3900, 2000 + CEILING, "#3a2352") +
@@ -337,7 +324,6 @@ function hall(): string {
     niches.map(niche).join("") +
     pilasters.map(pilaster).join("") +
     lanterns.map(lantern).join("") +
-    stars +
     // zoccolo di marmo prugna
     rect(-1300, DADO_TOP, 3900, FLOOR - DADO_TOP, "#6b4585", ` ${stroked(4)}`) +
     range(-1300, 2600, 120)
@@ -487,87 +473,64 @@ function beam(kind: string, from: { x: number; y: number }, delay = 0): string {
 const shadow = (rx: number): string =>
   `<ellipse cx="0" cy="-1" rx="${rx}" ry="9" fill="${INK}" opacity="0.25"/>`;
 
-/** Altezza interpolata del bordo fra due vertici di un paravento. */
-function quad(xl: number, hl: number, xr: number, hr: number, inset = 0): string {
-  const h = (x: number): number => hl + ((hr - hl) * (x - xl)) / (xr - xl);
-  const a = xl + inset;
-  const b = xr - inset;
-  return `${a},${-inset} ${a},${-h(a) + inset} ${b},${-h(b) + inset} ${b},${-inset}`;
-}
+/** Il vetro dell'anta, nelle coordinate di `facets_anta.svg` (viewBox 50 11 55 158). */
+const LEAF_GLASS =
+  "M60.15 26.25C68.65 23.78 77.2 22.7 85.8 23 88.8 23.07 91.82 23.3 94.85 23.7L94.4 24.4 93.6 151.95 60.15 148.7Z";
 
 /**
- * Il paravento a cinque ante. Origine al centro del piede. Chiuso: ante strette
- * a zig-zag, vetri scuri. Aperto: ante larghe, il sole di anta in anta, e
- * nell'anta centrale un riflesso più piccolo dentro il riflesso.
+ * Il paravento a cinque ante di legno e ottone, la stessa anta ripetuta e
+ * specchiata. Origine al centro del piede. Chiuso: ante strette a zig-zag,
+ * vetri scuri. Aperto: ante larghe, il sole di anta in anta.
  */
 function facets(): string {
-  const step = 56;
-  const closed = (): string => {
-    const xs = range(0, 5, 1).map((i) => (i - 2.5) * 26);
-    const hs = range(0, 5, 1).map((i) => (i % 2 === 0 ? 172 : 152));
-    return range(0, 4, 1)
-      .map((i) => {
-        const [xl = 0, xr = 0] = [xs[i], xs[i + 1]];
-        const [hl = 0, hr = 0] = [hs[i], hs[i + 1]];
-        return (
-          `<polygon points="${quad(xl, hl, xr, hr)}" fill="${WOOD}" ${stroked(5)}/>` +
-          `<polygon points="${quad(xl, hl, xr, hr, 6)}" fill="${i % 2 === 0 ? "#4a3468" : "#3a2658"}"/>`
-        );
-      })
-      .join("");
+  const leaf = (i: number, pitch: number, w: number, h: number, skew: number, glass: string) => {
+    const side = i % 2 === 0 ? 1 : -1;
+    return (
+      `<g transform="translate(${(i - 2) * pitch} 0) skewY(${side * skew}) scale(${(side * w) / 55} ${h / 158}) translate(-77.5 -169)">` +
+      `<g clip-path="url(#mi-leaf-clip)">${glass}</g>${image(facetsLeaf, 50, 11, 55, 158)}</g>`
+    );
   };
-  const open = (): string => {
-    const xs = range(0, 5, 1).map((i) => (i - 2.5) * step);
-    const hs = range(0, 5, 1).map((i) => (i % 2 === 0 ? 190 : 182));
-    const order = [0, 4, 1, 3, 2];
-    const rank = [0, 2, 3, 4, 1];
-    const pane = (i: number): string => {
-      const [xl = 0, xr = 0] = [xs[i], xs[i + 1]];
-      const [hl = 0, hr = 0] = [hs[i], hs[i + 1]];
+  const closed = range(0, 4, 1)
+    .map((i) => leaf(i, 27, 30, 178, 12, rect(58, 20, 40, 134, i % 2 ? "#3a2658" : "#4a3468")))
+    .join("");
+  const rank = [0, 2, 4, 3, 1];
+  const open = [0, 4, 1, 3, 2]
+    .map((i) => {
       const delay = (rank[i] ?? 0) * 0.28;
-      const mid = (xl + xr) / 2;
-      const top = -Math.max(hl, hr);
-      let reflection = reflectedSun(mid, -54, 44);
-      if (i === 2) {
-        // Riflesso nel riflesso: una lastrina con il suo sole, dentro il sole.
-        reflection =
-          reflectedSun(mid, -148, 44) +
-          rect(mid - 14, -112, 28, 52, "#e0668a", ` ${stroked(3)}`) +
-          image(sunOrange, mid - 9, -86, 18) +
-          rect(mid - 6, -130, 12, 22, "#ff9a52", ` ${stroked(2.5)}`) +
-          image(sunOrange, mid - 4, -125, 8);
-      }
+      // Il disco compensa la scala dell'anta, così resta tondo.
+      const sunW = (32 * 55) / 58;
+      const sunH = (32 * 158) / 190;
+      const glass =
+        glowBands(58, 20, 40, 134) +
+        group(
+          "mi-sun",
+          image(sunOrange, 77.4 - sunW / 2, 114 - sunH / 2, sunW, sunH),
+          ` style="--d:${delay + 0.35}s"`,
+        );
       return group(
         "mi-pane bounce",
-        `<polygon points="${quad(xl, hl, xr, hr)}" fill="${WOOD}" ${stroked(5)}/>` +
-          `<clipPath id="mi-fclip-${i}"><polygon points="${quad(xl, hl, xr, hr, 6)}"/></clipPath>` +
-          `<g clip-path="url(#mi-fclip-${i})">${glowBands(xl, top, xr - xl, -top)}${group("mi-sun", reflection, ` style="--d:${delay + 0.35}s"`)}</g>` +
-          `<polygon points="${quad(xl, hl, xr, hr, 6)}" fill="none" stroke="#f6f1e8" stroke-width="2.5" opacity="0.8"/>`,
+        leaf(i, 55, 58, 190, 0, glass),
         ` style="animation-delay:${delay}s"`,
       );
-    };
-    return order.map(pane).join("");
-  };
+    })
+    .join("");
   return (
+    `<defs><clipPath id="mi-leaf-clip"><path d="${LEAF_GLASS}"/></clipPath></defs>` +
     shadow(160) +
-    group("when-off", closed()) +
-    group("when-on", open()) +
-    group(
-      "when-on",
-      sparkle(-130, -200, 30, ' class="sparkles"') + sparkle(138, -150, 24, ' class="sparkles"'),
-    ) +
+    group("when-off", closed) +
+    group("when-on", open) +
     beam("facets", { x: 0, y: -105 }, 0.2)
   );
 }
 
 /**
- * Lo specchio ovale su cavalletto girevole. Origine al centro del piede; il
- * perno è a metà dei montanti. Spento è incrinato, con le schegge a terra;
- * acceso le schegge risalgono, la lastra è intera e l'ovale ruota verso il
- * raggio.
+ * Lo specchio ovale fra due montanti torniti. Origine al centro del piede; i
+ * perni sono a metà dell'ovale. Spento è incrinato, con le schegge a terra;
+ * acceso le schegge risalgono, la lastra è intera e l'ovale si inclina sui
+ * perni verso il raggio.
  */
 function shattered(): string {
-  const cy = -132;
+  const cy = -126;
   const rx = 38;
   const ry = 64;
   const sunX = -rx + 6;
@@ -586,17 +549,14 @@ function shattered(): string {
     )
     .join("");
   const stand =
-    // piedi, montanti, traversa e perni
+    image(shatteredRail, -54, -42, 108, 17) +
     [-1, 1]
       .map(
-        (s) =>
-          `<rect x="${s * 44 - 5}" y="${cy}" width="10" height="${-cy - 8}" fill="${WOOD}" ${stroked(4.5)}/>` +
-          `<rect x="${s * 44 - 30}" y="-14" width="60" height="14" rx="5" fill="${BRASS}" ${stroked(4.5)}/>`,
+        (side) =>
+          `<g transform="translate(${side * 60} 0) scale(${side} 1)">${image(shatteredPost, -27, -153, 54, 153)}</g>` +
+          rect(Math.min(side * 44, side * 57), cy - 3, 13, 6, BRASS, ` ${stroked(2.5)}`) +
+          `<circle cx="${side * 57}" cy="${cy}" r="5.5" fill="${BRASS}" ${stroked(3)}/>`,
       )
-      .join("") +
-    `<rect x="-44" y="-52" width="88" height="9" fill="${WOOD}" ${stroked(4)}/>` +
-    [-1, 1]
-      .map((s) => `<circle cx="${s * 44}" cy="${cy}" r="7" fill="${BRASS}" ${stroked(4)}/>`)
       .join("");
   const glassClip = `<defs><clipPath id="mi-oval-clip"><ellipse cx="0" cy="0" rx="${rx}" ry="${ry}"/></clipPath></defs>`;
   const crack = (href: string): string => image(href, -52, -82, 104, 164);
@@ -623,43 +583,28 @@ function shattered(): string {
           ) +
           `</g>` +
           `<ellipse cx="0" cy="0" rx="${rx}" ry="${ry}" fill="none" ${stroked(3.5)}/>`,
-      ) +
-      group("when-on mi-glint", sparkle(22, cy - 40, 24)),
+      ),
   );
   return shadow(96) + stand + oval + shardMarkup + beam("shattered", { x: 0, y: cy }, 0.5);
 }
 
 /**
- * Il dittico di specchi tondi sul leggio. Origine al centro del piede. Chiuso:
- * i due tondi sovrapposti e la catena floscia. Aperto: i due riflessi (ognuno
- * con un riflesso più piccolo dentro) oscillano insieme, la catena pulsa.
+ * Il dittico di specchi tondi sul tavolino da toeletta. Origine al centro del
+ * piede. Chiuso: i due tondi sovrapposti. Aperto: i due riflessi oscillano
+ * insieme e la catenella fra i due pulsa.
  */
 function twin(): string {
-  const cy = -118;
+  const cy = -134;
   const r = 44;
-  const stand =
-    `<rect x="-78" y="-12" width="156" height="12" rx="5" fill="${BRASS}" ${stroked(4.5)}/>` +
-    [-1, 1]
-      .map(
-        (s) =>
-          `<polygon points="${s * 62 - 7},-12 ${s * 62 + 7},-12 ${-s * 62 + 7},-76 ${-s * 62 - 7},-76" fill="${WOOD}" ${stroked(4.5)}/>`,
-      )
-      .join("") +
-    `<rect x="-104" y="-86" width="208" height="12" rx="5" fill="${WOOD}" ${stroked(4.5)}/>`;
-  const reflection = (): string =>
-    group(
-      "mi-sway",
-      reflectedSun(0, 18, 40) +
-        `<circle cx="0" cy="-16" r="15" fill="#e0668a" ${stroked(3)}/>` +
-        image(sunOrange, -8, -22, 16),
-    );
+  const stand = image(twinTable, -92, -88, 184, 88);
+  const reflection = group("mi-sway", reflectedSun(0, 12, 40));
   const mirror = (side: -1 | 1): string =>
     at(
-      side * 54,
+      side * 56,
       cy,
-      `<g transform="rotate(${side * 9})">` +
+      `<g transform="rotate(${side * 7})">` +
         `<circle r="${r + 6}" fill="${BRASS}" ${stroked(5)}/>` +
-        `<g clip-path="url(#mi-twin-clip)">${glowBands(-r, -r, r * 2, r * 2)}${reflection()}</g>` +
+        `<g clip-path="url(#mi-twin-clip)">${glowBands(-r, -r, r * 2, r * 2)}${reflection}</g>` +
         `<circle r="${r - 3}" fill="none" stroke="#f6f1e8" stroke-width="2.5" opacity="0.8"/>` +
         `</g>`,
     );
@@ -670,11 +615,7 @@ function twin(): string {
       cy,
       `<circle r="${r + 6}" fill="${BRASS}" ${stroked(5)}/><circle r="${r - 3}" fill="${fill}" ${stroked(3.5)}/>`,
     );
-  const closed =
-    closedMirror(8, "#3a2658") +
-    closedMirror(-6, "#4a3468") +
-    `<path d="M -56 -80 Q 0 -44 56 -80" fill="none" stroke="${INK}" stroke-width="9" stroke-linecap="round" stroke-dasharray="1 9"/>` +
-    `<path d="M -56 -80 Q 0 -44 56 -80" fill="none" stroke="${BRASS_DARK}" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 9"/>`;
+  const closed = closedMirror(9, "#3a2658") + closedMirror(-7, "#4a3468");
   const chain = at(
     0,
     cy,
@@ -686,10 +627,6 @@ function twin(): string {
     clip +
     group("when-off", closed) +
     group("when-on bounce", mirror(-1) + mirror(1) + chain) +
-    group(
-      "when-on",
-      sparkle(-110, -190, 28, ' class="sparkles"') + sparkle(112, -170, 22, ' class="sparkles"'),
-    ) +
     beam("twin", { x: 0, y: cy }, 0.1)
   );
 }
@@ -774,8 +711,7 @@ function echoes(): string {
     leaf(1) +
     darkMirror +
     seal +
-    ray +
-    group("when-on sparkles", sparkle(-70, 218, 22) + sparkle(76, 290, 20))
+    ray
   );
 }
 

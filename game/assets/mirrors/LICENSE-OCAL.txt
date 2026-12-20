@@ -8,3 +8,7 @@ File derivati (Openclipart, pubblico dominio):
 - tessera.svg: 223357 «tile pattern 2», Lazur (https://openclipart.org/detail/223357);
 - lanterne_on.svg, lanterne_off.svg: 280752 «Lantern Islamic», nugroho
   (https://openclipart.org/detail/280752).
+- shattered_montante.webp: 261050 «Candelabrum 2», Firkin (https://openclipart.org/detail/261050)
+  e 303150 «Gong - Colour», j4p4n (https://openclipart.org/detail/303150), verificati il 2026-12-19;
+- shattered_traversa.webp: 294463 «Scales 5», Firkin (https://openclipart.org/detail/294463),
+  verificato il 2026-12-19.
