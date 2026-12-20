@@ -18,9 +18,15 @@ test.beforeEach(async ({ page }, testInfo) => {
   // I dialoghi dopo un meccanismo coprono la sala: se bloccano un'azione, si
   // saltano, tranne nei test che li provano.
   if (!title.includes("dialog")) {
-    await page.addLocatorHandler(page.locator("dialog.dialogue-scene"), async (dialogue) => {
-      await dialogue.getByRole("button", { name: "Salta" }).click();
-    });
+    // `noWaitAfter`: chiuso un dialogo se ne può aprire subito un altro, e allora
+    // il gestore riparte invece di aspettare che non ce ne siano più.
+    await page.addLocatorHandler(
+      page.locator("dialog.dialogue-scene"),
+      async (dialogue) => {
+        await dialogue.getByRole("button", { name: "Salta" }).click();
+      },
+      { noWaitAfter: true },
+    );
   }
 });
 
@@ -629,6 +635,44 @@ test.describe("cornice", () => {
     await expect(page.locator("#welcome-dialog")).toBeVisible();
     await expect(page.locator("dialog.book")).toHaveCount(0);
   });
+});
+
+test.describe("effetti", () => {
+  // Il resto della suite gira con le animazioni ridotte (`playwright.config.ts`).
+  test.use({ contextOptions: { reducedMotion: "no-preference" } });
+
+  for (const [slug, effect] of [
+    ["fontane", "acqua"],
+    ["hammam", "vapore"],
+  ]) {
+    test(`con le animazioni accese ${effect} si disegna senza errori`, async ({ page }) => {
+      const errors: string[] = [];
+      page.on("pageerror", (error) => errors.push(error.message));
+      page.on("console", (message) => {
+        if (message.type() === "error") errors.push(message.text());
+      });
+      await page.goto(`/?stanza=${slug}&anteprima`);
+      expect(
+        await page.evaluate(() => matchMedia("(prefers-reduced-motion: reduce)").matches),
+      ).toBe(false);
+      await page.getByRole("button", { name: /Accendi o spegni/ }).click();
+      // Almeno una superficie visibile ha pixel non trasparenti.
+      await expect
+        .poll(() =>
+          page.evaluate(() =>
+            [...document.querySelectorAll<HTMLCanvasElement>("#scene canvas")].some((canvas) => {
+              const ctx = canvas.getContext("2d");
+              if (!ctx || !canvas.width || !canvas.height) return false;
+              return ctx
+                .getImageData(0, 0, canvas.width, canvas.height)
+                .data.some((value, i) => i % 4 === 3 && value > 0);
+            }),
+          ),
+        )
+        .toBe(true);
+      expect(errors).toEqual([]);
+    });
+  }
 });
 
 test.describe("lezione della tangente", () => {
