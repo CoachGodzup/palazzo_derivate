@@ -26,7 +26,7 @@
  * `steam-live` sull'elemento radice dice che lo shader funziona).
  */
 
-import { startSurfaces } from "./surface";
+import { canvasSize, startSurfaces } from "./surface";
 
 /** Pixel del canvas per unità di scena. */
 const RES = 0.7;
@@ -132,9 +132,9 @@ const startSteam = (): void =>
     liveClass: "steam-live",
     // Lo shader campiona il tempo a `fps`: fra un passo e l'altro il disegno è identico.
     key: ({ dataset }, time, still) =>
-      still ? "still" : String(Math.floor(time * Number(dataset.fps))),
+      still || dataset.frozen ? "still" : String(Math.floor(time * Number(dataset.fps))),
     uniforms: ({ dataset: d }, time, still) => ({
-      uTime: still ? STILL_TIME : time,
+      uTime: still || d.frozen ? STILL_TIME : time,
       uSeed: Number(d.seed),
       uSpeed: Number(d.speed),
       uDensity: Number(d.density),
@@ -161,6 +161,8 @@ export interface SteamOptions {
   shade?: string;
   /** Fotogrammi al secondo (predefinito 15). */
   fps?: number;
+  /** Un solo fotogramma, fermo: per i vapori piccoli, dove il moto non si nota. */
+  frozen?: boolean;
   /** Pixel per unità di scena (predefinito `RES`). */
   res?: number;
 }
@@ -180,16 +182,15 @@ export function steamSurface(width: number, height: number, options: SteamOption
     color = "#fff6e2",
     shade = "#d9c4a0",
     fps = 15,
+    frozen = false,
     res = RES,
   } = options;
   const seed = fixedSeed ?? (seedCounter++ * 0.41) % 5;
-  const pw = Math.max(1, Math.round(width * res));
-  const ph = Math.max(1, Math.round(height * res));
   return (
     `<foreignObject width="${width}" height="${height}">` +
-    `<canvas xmlns="http://www.w3.org/1999/xhtml" class="${CLASS}" width="${pw}" height="${ph}" ` +
+    `<canvas xmlns="http://www.w3.org/1999/xhtml" class="${CLASS}" ${canvasSize(width, height, res)} ` +
     `data-seed="${seed.toFixed(2)}" data-speed="${speed}" data-density="${density}" data-shape="${shape}" ` +
-    `data-fps="${fps}" data-color="${color}" data-shade="${shade}" ` +
+    `data-fps="${fps}" ${frozen ? 'data-frozen="1" ' : ""}data-color="${color}" data-shade="${shade}" ` +
     `style="display:block;width:100%;height:100%;pointer-events:none"></canvas></foreignObject>`
   );
 }

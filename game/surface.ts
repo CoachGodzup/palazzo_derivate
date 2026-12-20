@@ -9,10 +9,25 @@
  *
  * - le superfici nascoste (altro layout, scena spenta) o fuori dallo schermo;
  * - i fotogrammi uguali a quello già sul canvas (`key`);
+ * - le superfici gemelle (stesse misure e stessi `data-*`): si calcola la prima
+ *   e si copia sulle altre;
+ * - gli effetti periodici (`loop`) dopo il primo giro: lo shader li calcola una
+ *   volta, poi si ripassano i fotogrammi registrati;
  * - niente del tutto finché il libro o il duello coprono la sala.
  */
 
 const FPS = 30;
+/**
+ * Tolleranza sul passo, in ms: a 60 Hz due fotogrammi durano 33,3 ms e senza
+ * margine il ciclo ne aspetterebbe a volte tre, a scatti.
+ */
+const SLACK = 4;
+
+/**
+ * Sotto circa 128 × 129 pixel Chrome tiene il canvas 2D in memoria CPU: copiarci
+ * il disegno WebGL può obbligare a rileggerlo dalla GPU. Meglio restare sopra.
+ */
+const MIN_PIXELS = 17000;
 
 /** Schermate opache a tutto schermo: sotto non si vede la sala. */
 const COVERS = ".book[open]:not(.is-leaving), .duel[open]";
@@ -20,6 +35,12 @@ const COVERS = ".book[open]:not(.is-leaving), .duel[open]";
 const VERT = `attribute vec2 a; void main() { gl_Position = vec4(a, 0.0, 1.0); }`;
 
 export type Uniforms = Record<string, number | readonly number[]>;
+
+/** Gli attributi `width` e `height` del canvas di una superficie di `width` × `height` unità. */
+export function canvasSize(width: number, height: number, res: number): string {
+  const k = Math.max(res, Math.sqrt(MIN_PIXELS / (width * height)));
+  return `width="${Math.ceil(width * k)}" height="${Math.ceil(height * k)}"`;
+}
 
 export interface SurfaceEffect {
   /** Classe dei canvas dell'effetto. */
@@ -31,6 +52,11 @@ export interface SurfaceEffect {
   step?: (dt: number, reduced: boolean) => void;
   /** Identifica il fotogramma: se è quello già sul canvas, non si ridisegna. */
   key: (surface: HTMLCanvasElement, time: number, still: boolean) => string;
+  /**
+   * Durata in secondi di un effetto periodico, se lo è: il primo giro si registra
+   * e lo shader non serve più. A `time` + durata il disegno dev'essere identico.
+   */
+  loop?: (surface: HTMLCanvasElement) => number | undefined;
   /** Valori delle uniform, oltre a `uRes`; il numero di componenti ne dà il tipo. */
   uniforms: (surface: HTMLCanvasElement, time: number, still: boolean) => Uniforms;
 }
@@ -110,15 +136,45 @@ function paint({ gl, canvas, set }: Renderer, target: HTMLCanvasElement, uniform
   ctx?.drawImage(canvas, 0, canvas.height - h, w, h, 0, 0, w, h);
 }
 
-function isOnScreen(surface: HTMLCanvasElement): boolean {
-  if (surface.getClientRects().length === 0) return false;
-  const box = surface.getBoundingClientRect();
-  return (
-    box.bottom >= 0 &&
-    box.top <= window.innerHeight &&
-    box.right >= 0 &&
-    box.left <= window.innerWidth
-  );
+/** Copia il fotogramma di una superficie gemella. */
+function copy(from: HTMLCanvasElement, to: HTMLCanvasElement): void {
+  const ctx = to.getContext("2d");
+  ctx?.clearRect(0, 0, to.width, to.height);
+  ctx?.drawImage(from, 0, 0);
+}
+
+/** Due superfici con la stessa firma mostrano lo stesso disegno. */
+const signature = (surface: HTMLCanvasElement): string =>
+  `${surface.width}x${surface.height}|${Object.values(surface.dataset).join("|")}`;
+
+/** I fotogrammi di un giro, affiancati in un solo canvas. */
+interface Film {
+  sheet: HTMLCanvasElement;
+  columns: number;
+  recorded: Set<number>;
+}
+
+function createFilm({ width, height }: HTMLCanvasElement, frames: number): Film {
+  const columns = Math.ceil(Math.sqrt((frames * height) / width));
+  const sheet = document.createElement("canvas");
+  sheet.width = columns * width;
+  sheet.height = Math.ceil(frames / columns) * height;
+  return { sheet, columns, recorded: new Set() };
+}
+
+/** Passa il fotogramma `frame` dal canvas al film (`record`) o dal film al canvas. */
+function passFrame(film: Film, surface: HTMLCanvasElement, frame: number, record: boolean): void {
+  const { width: w, height: h } = surface;
+  const x = (frame % film.columns) * w;
+  const y = Math.floor(frame / film.columns) * h;
+  if (record) {
+    film.sheet.getContext("2d")?.drawImage(surface, x, y);
+    film.recorded.add(frame);
+    return;
+  }
+  const ctx = surface.getContext("2d");
+  ctx?.clearRect(0, 0, w, h);
+  ctx?.drawImage(film.sheet, x, y, w, h, 0, 0, w, h);
 }
 
 type Tick = (now: number, dt: number, covered: boolean) => void;
@@ -128,7 +184,7 @@ let last = 0;
 
 function loop(now: number): void {
   window.requestAnimationFrame(loop);
-  if (now - last < 1000 / FPS) return;
+  if (now - last < 1000 / FPS - SLACK) return;
   const dt = Math.min(0.25, (now - last) / 1000);
   last = now;
   const covered = document.querySelector(COVERS) !== null;
@@ -150,20 +206,64 @@ export function startSurfaces(effect: SurfaceEffect): void {
     const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
     const surfaces = document.getElementsByClassName(className);
     const drawn = new WeakMap<Element, string>();
+    const signatures = new WeakMap<Element, string>();
+    // Le superfici visibili le dice il browser: misurarle a ogni passo costa un layout.
+    const visible = new WeakSet<Element>();
+    const observer = new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting } of entries) {
+        if (isIntersecting) visible.add(target);
+        else visible.delete(target);
+        if (!target.isConnected) {
+          observer.unobserve(target);
+          signatures.delete(target);
+        }
+      }
+    });
+    const films = new Map<string, Film>();
     const start = performance.now();
+    // Il passo corrente: i film avanzano di un fotogramma per volta, senza salti.
+    let step = 0;
     ticks.push((now, dt, covered) => {
       if (surfaces.length === 0) return;
       effect.step?.(dt, reduced);
       if (covered) return;
+      step += 1;
       const time = (now - start) / 1000;
       const complete =
         document.getElementById("room-stage")?.classList.contains("is-complete") ?? false;
+      const painted = new Map<string, HTMLCanvasElement>();
       for (const surface of Array.from(surfaces) as HTMLCanvasElement[]) {
+        let sign = signatures.get(surface);
+        if (sign === undefined) {
+          sign = signature(surface);
+          signatures.set(surface, sign);
+          observer.observe(surface);
+        }
+        if (!visible.has(surface)) continue;
         // Immobile con `prefers-reduced-motion` e, nello sfondo, finché la sala è spenta.
         const still = reduced || (!complete && surface.closest(".layer-background") !== null);
+        const loopTime = still ? undefined : effect.loop?.(surface);
+        if (loopTime !== undefined) {
+          const frames = Math.round(loopTime * FPS);
+          const frame = step % frames;
+          let film = films.get(sign);
+          if (!film) films.set(sign, (film = createFilm(surface, frames)));
+          if (film.recorded.has(frame)) passFrame(film, surface, frame, false);
+          else {
+            paint(renderer, surface, effect.uniforms(surface, (frame / frames) * loopTime, still));
+            passFrame(film, surface, frame, true);
+          }
+          drawn.set(surface, `film ${frame}`);
+          continue;
+        }
         const key = effect.key(surface, time, still);
-        if (drawn.get(surface) === key || !isOnScreen(surface)) continue;
-        paint(renderer, surface, effect.uniforms(surface, time, still));
+        if (drawn.get(surface) === key) continue;
+        const twin = painted.get(`${sign}|${key}`);
+        if (twin) copy(twin, surface);
+        else {
+          paint(renderer, surface, effect.uniforms(surface, time, still));
+          painted.set(`${sign}|${key}`, surface);
+        }
         drawn.set(surface, key);
       }
     });

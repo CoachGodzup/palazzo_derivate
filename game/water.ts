@@ -18,7 +18,7 @@
  * Senza WebGL resta il colore piatto di sotto.
  */
 
-import { startSurfaces, type Uniforms } from "./surface";
+import { canvasSize, startSurfaces, type Uniforms } from "./surface";
 
 /** Pixel del canvas per unità di scena. */
 const RES = 1.5;
@@ -26,6 +26,10 @@ const RES = 1.5;
 const SQUASH = 0.36;
 /** Istante del fotogramma fermo, in secondi. */
 const STILL_TIME = 4;
+/** Disegni al secondo del Voronoi, che scorre piano. */
+const SLOW_FPS = 15;
+/** Durata del giro degli zampilli, in secondi interi: si registra e si ripassa. */
+const SPRAY_LOOP = 3;
 /** Classe dei canvas d'acqua. */
 const CLASS = "fo-water";
 
@@ -122,34 +126,59 @@ vec4 waterfall(float along, float x, float t, float across, float len, float gra
   return vec4(col * alpha, alpha);
 }
 
-// Zampillo: ogni goccia percorre una parabola calcolata dal suo numero, quindi
-// non serve nessun elemento nella pagina. «p» è il punto rispetto alla sorgente
-// (y verso il basso), «jet» = gocce, apertura, salita, ricaduta.
+// Zampillo: ogni goccia è una macchia morbida e le macchie si sommano, così le
+// gocce vicine si fondono in un getto solo. Dove l'acqua è sottile c'è schiuma
+// chiara, dove è densa il cuore azzurro (l'idea è di «2D Fountain» di
+// CasualGarageCoder, MIT; lì le macchie sono particelle, qui una formula).
+// Tutto si ripete ogni SPRAY_LOOP secondi: periodi e pulsazioni ci stanno un numero
+// intero di volte, così il giro registrato da «surface.ts» si chiude senza salti.
+const float SPRAY_LOOP = ${SPRAY_LOOP}.0;
 const int MAX_DROPS = 16;
-vec4 spray(vec4 under, vec2 p, vec4 jet, float period, float radius, float t) {
-  vec4 col = under;
-  float px = uSize.x / uRes.x;                         // un pixel, in unità di scena
+float whole(float dur) { return SPRAY_LOOP / floor(SPRAY_LOOP / dur + 0.5); }
+float beat(float w) { return 6.2831853 * floor(w * SPRAY_LOOP / 6.2831853 + 0.5) / SPRAY_LOOP; }
+const int FOAM = 6;
+float blob(vec2 d, float r) {
+  float q = max(0.0, 1.0 - dot(d, d) / (r * r * 5.3));
+  return q * q;
+}
+float spray(vec2 p, vec4 jet, float period, float radius, float t) {
+  float sum = 0.0;
   for (int i = 0; i < MAX_DROPS; i++) {
     float n = float(i);
     if (n >= jet.x) break;
     float side = mod(n, 2.0) < 0.5 ? -1.0 : 1.0;
     float dx = side * jet.y * (0.35 + 0.65 * fract((n + 1.0) * 0.618));
     float rise = jet.z * (0.6 + 0.4 * fract((n + 1.0) * 0.414));
-    float dur = period * (0.85 + 0.3 * fract((n + 1.0) * 0.731));
+    float dur = whole(period * (0.8 + 0.5 * fract((n + 1.0) * 0.731)));
     float r = radius * (0.75 + 0.5 * fract((n + 1.0) * 0.277));
     float u = fract(t / dur + n / jet.x);
     // Sale rallentando fino al 38% della corsa, poi ricade accelerando.
     float up = 1.0 - u / 0.38;
     float down = (u - 0.38) / 0.62;
     float y = u < 0.38 ? -rise * (1.0 - up * up) : mix(-rise, jet.w, down * down);
-    float d = length(p - vec2(dx * u, y));
-    float a = (1.0 - smoothstep(r + 0.4 - px * 0.5, r + 0.4 + px * 0.5, d)) *
-              smoothstep(0.0, 0.1, u) * (1.0 - smoothstep(0.88, 1.0, u));
-    vec3 c = mix(vec3(0.659, 0.863, 1.0), vec3(0.290, 0.639, 0.878),
-                 smoothstep(r - 0.4 - px * 0.5, r - 0.4 + px * 0.5, d));
-    col = vec4(c * a, a) + col * (1.0 - a);
+    sum += blob(p - vec2(dx * u, y), r) * smoothstep(0.0, 0.1, u) * (1.0 - smoothstep(0.88, 1.0, u));
   }
-  return col;
+  // Gli zampilli alti hanno una colonna d'acqua, che pulsa e si assottiglia in cima.
+  if (jet.z > 30.0) {
+    float h = jet.z * (0.72 + 0.06 * sin(t * beat(5.3)) + 0.04 * sin(t * beat(8.9)));
+    float k = clamp(-p.y / h, 0.0, 1.0);
+    float sway = sin(t * beat(4.0) + p.y * 0.14) * radius * 0.35 * k;
+    sum += 1.25 * blob(vec2(p.x - sway, p.y + k * h), radius * mix(1.25, 0.75, k));
+  }
+  return sum;
+}
+// La schiuma dove l'acqua ricade: sbuffi bassi e larghi che si toccano e respirano.
+float foam(vec2 p, vec4 jet, float radius, float t) {
+  float sum = 0.0;
+  float size = max(radius * 0.8, jet.y * 0.12);
+  for (int i = 0; i < FOAM; i++) {
+    float n = float(i);
+    float h = fract((n + 1.0) * 0.618);
+    float puff = 0.5 + 0.5 * sin(t * beat(1.7 + 2.6 * h) + n * 2.4);
+    float bx = jet.y * 0.62 * ((n + 0.7 * h) / float(FOAM - 1) * 2.0 - 1.1);
+    sum += blob((p - vec2(bx, jet.w)) * vec2(1.0, 1.9), size * (0.7 + 0.35 * h + 0.35 * puff));
+  }
+  return sum;
 }
 
 void main() {
@@ -159,8 +188,19 @@ void main() {
   vec2 o = vec2(uSeed * 7.31, uSeed * 3.17);
   if (uMode > 3.5) {
     vec2 p = vec2(x, v * uSize.y) - uSprayO;
-    vec4 first = spray(vec4(0.0), p, uSprayA, uSprayT.x, uSprayT.y, t);
-    gl_FragColor = spray(first, p, uSprayB, uSprayT.z, uSprayT.w, t);
+    float f = spray(p, uSprayA, uSprayT.x, uSprayT.y, t) + spray(p, uSprayB, uSprayT.z, uSprayT.w, t);
+    // Un pixel e il filo di contorno, misurati sul campo al bordo di una goccia.
+    float px = 0.65 / uSprayT.y * uSize.x / uRes.x;
+    float rim = 0.65 / uSprayT.y * 0.7;
+    float a = smoothstep(0.6 - px, 0.6 + px, f);
+    vec3 c = mix(vec3(0.290, 0.639, 0.878), vec3(0.953, 0.984, 1.0), smoothstep(0.6 + rim - px, 0.6 + rim + px, f));
+    c = mix(c, vec3(0.608, 0.859, 1.0), smoothstep(1.0 - px, 1.0 + px, f));
+    c = mix(c, vec3(0.486, 0.796, 1.0), smoothstep(1.5 - px, 1.5 + px, f));
+    // La schiuma sta davanti, bianca e senza contorno, con un'ombra celeste in basso.
+    float g = foam(p, uSprayA, uSprayT.y, t);
+    float b = smoothstep(0.6 - px, 0.6 + px, g);
+    vec3 white = mix(vec3(0.780, 0.906, 0.984), vec3(0.965, 0.988, 1.0), smoothstep(0.95 - px, 0.95 + px, g));
+    gl_FragColor = vec4(mix(c * a, white, b), max(a, b));
     return;
   }
   if (uMode > 0.5 && uMode < 2.5) {
@@ -220,6 +260,17 @@ void main() {
 /** Numeri separati da virgole in un `data-*`. */
 const list = (text?: string): number[] => (text ? text.split(",").map(Number) : []);
 
+/**
+ * Vasche e suolo (Voronoi) scorrono piano: bastano `SLOW_FPS` disegni al secondo,
+ * metà superfici a un passo e metà all'altro, secondo il seme. Le cascate no.
+ */
+function waterKey({ dataset: d }: HTMLCanvasElement, time: number, still: boolean): string {
+  if (still) return "still";
+  if (d.mode !== "0" && d.mode !== "3") return String(time);
+  const turn = Math.round(Number(d.seed) * 100) % 2 === 0 ? 0 : 0.5;
+  return String(Math.floor(time * SLOW_FPS + turn));
+}
+
 function waterUniforms({ dataset: d }: HTMLCanvasElement, time: number, still: boolean): Uniforms {
   const [edgeTop = 0, edgeBottom = 0, foam = 0] = list(d.edge);
   const [gx = 0, gy = 0, gcx = 0, gk0 = 1, gy0 = 0, gslope = 0, gdepth = 1] = list(d.ground);
@@ -250,7 +301,8 @@ const startWater = (): void =>
   startSurfaces({
     className: CLASS,
     fragment: FRAG,
-    key: (_surface, time, still) => (still ? "still" : String(time)),
+    key: waterKey,
+    loop: ({ dataset }) => (dataset.spray ? SPRAY_LOOP : undefined),
     uniforms: waterUniforms,
   });
 
@@ -320,13 +372,11 @@ export function waterSurface(
     squash = SQUASH,
   } = options;
   const seed = fixedSeed ?? (seedCounter++ * 0.37) % 5;
-  const pw = Math.max(1, Math.round(width * res));
-  const ph = Math.max(1, Math.round(height * res));
   const mode = ground ? 3 : fall ? (fall.turn ? 2 : 1) : 0;
   const edge = fall ? `${fall.top},${fall.bottom},${fall.foam === false ? 0 : 1}` : "0,0,0";
   return (
     `<foreignObject width="${width}" height="${height}">` +
-    `<canvas xmlns="http://www.w3.org/1999/xhtml" class="${CLASS}" width="${pw}" height="${ph}" ` +
+    `<canvas xmlns="http://www.w3.org/1999/xhtml" class="${CLASS}" ${canvasSize(width, height, res)} ` +
     `data-w="${width}" data-h="${height}" data-seed="${seed.toFixed(2)}" data-speed="${fast ? 1.6 : 1}" data-mode="${mode}" data-edge="${edge}" data-shift="${shift}" data-cell="${cell}" data-squash="${squash}" ` +
     `data-ground="${ground ? [ground.x, ground.y, ground.cx, ground.k0, ground.y0, ground.slope, ground.depth].join(",") : ""}" ` +
     `style="display:block;width:100%;height:100%"></canvas></foreignObject>`
@@ -357,7 +407,7 @@ const SPRAY_RES = 2.5;
 export function spraySurface(x: number, y: number, first: SprayJet, second?: SprayJet): string {
   startWater();
   const jets = second ? [first, second] : [first];
-  const margin = Math.max(...jets.map((jet) => (jet.r ?? 2) * 1.25)) + 1;
+  const margin = Math.max(...jets.map((jet) => (jet.r ?? 2) * 1.8)) + 1;
   const left = Math.max(...jets.map((jet) => jet.spread)) + margin;
   const up = Math.max(...jets.map((jet) => jet.rise)) + margin;
   const width = 2 * left;
@@ -369,7 +419,7 @@ export function spraySurface(x: number, y: number, first: SprayJet, second?: Spr
   return (
     `<g class="fo-spray" transform="translate(${x - left} ${y - up})">` +
     `<foreignObject width="${width}" height="${height}">` +
-    `<canvas xmlns="http://www.w3.org/1999/xhtml" class="${CLASS}" width="${Math.round(width * SPRAY_RES)}" height="${Math.round(height * SPRAY_RES)}" ` +
+    `<canvas xmlns="http://www.w3.org/1999/xhtml" class="${CLASS}" ${canvasSize(width, height, SPRAY_RES)} ` +
     `data-w="${width}" data-h="${height}" data-seed="0" data-speed="1" data-mode="4" data-spray="${data.join(",")}" ` +
     `style="display:block;width:100%;height:100%"></canvas></foreignObject></g>`
   );

@@ -46,7 +46,7 @@ import "./fountains.css";
 import type { SceneDefinition } from "../scene";
 import { sky } from "./sky";
 import { steamSurface } from "../steam";
-import { spraySurface, waterSurface } from "../water";
+import { spraySurface, waterSurface, type SprayJet } from "../water";
 import anforaTerracotta from "../assets/fountains/anfora-terracotta.svg";
 import anforaTurchese from "../assets/fountains/anfora-turchese.svg";
 import calice from "../assets/fountains/calice.svg";
@@ -178,7 +178,7 @@ let streamId = 0;
 
 /**
  * Un filo d'acqua verticale (rettangolo arrotondato col contorno) con dentro la
- * cascata dello shader, in scala. `className` porta l'oscillazione in CSS;
+ * cascata dello shader, in scala. Il seme è fisso: i fili uguali si calcolano una volta. `className` porta l'oscillazione in CSS;
  * `foam` mette la schiuma di labbro e base.
  */
 function streamWater(x: number, y: number, w: number, h: number): string {
@@ -191,10 +191,19 @@ function streamWater(x: number, y: number, w: number, h: number): string {
     `<defs><clipPath id="${id}"><rect x="${x + inset}" y="${y + inset}" width="${iw}" height="${ih}" rx="${w / 2 - inset}"/></clipPath></defs>` +
     `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${w / 2}" fill="${WATER}" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>` +
     `<g clip-path="url(#${id})"><g transform="translate(${x + inset} ${y + inset})">` +
-    waterSurface(iw, ih, { fall: { top: iw / 2, bottom: iw / 2 } }) +
+    waterSurface(iw, ih, { seed: 1, fall: { top: iw / 2, bottom: iw / 2 } }) +
     `</g></g></g>`
   );
 }
+
+/**
+ * Lo zampillo delle fontane, uno solo per la vasca e per i calici: con gli
+ * stessi valori `surface.ts` lo calcola una volta e lo copia.
+ */
+const FOUNTAIN: [SprayJet, SprayJet] = [
+  { count: 9, spread: 30, rise: 38, fall: 4, period: 1.3, r: 3.2 },
+  { count: 6, spread: 9, rise: 58, fall: 4, period: 1.1, r: 2.8 },
+];
 
 /** Anelli che si allargano sull'acqua attorno a (x, y); `rx` e `ry` sono quelli finali. */
 const ripples = (x: number, y: number, rx: number, ry: number): string =>
@@ -545,16 +554,7 @@ function chalice(x: number, scale = 1): string {
         circle(-16, -16, 4, GLASS, O3) +
         circle(16, -16, 4, GLASS, O3),
     ) +
-    group(
-      "when-on",
-      ripples(0, 0, 40, 4) +
-        spraySurface(
-          0,
-          -2,
-          { count: 9, spread: 30, rise: 38, fall: 4, period: 1.3, r: 3.2 },
-          { count: 6, spread: 9, rise: 58, fall: 4, period: 1.1, r: 2.8 },
-        ),
-    ) +
+    group("when-on", ripples(0, 0, 40, 4) + spraySurface(0, -2, ...FOUNTAIN)) +
     `</g>`
   );
 }
@@ -840,7 +840,7 @@ function channels(): string {
       group(
         "when-on",
         `<g clip-path="url(#fo-pipe-${i})"><rect x="${x - 4}" y="${HEADER_Y}" width="8" height="${length}" fill="${WATER}"/>` +
-          `<g transform="translate(${x - 4} ${HEADER_Y + 12})">${waterSurface(8, length - 24, { fall: { top: 4.5, bottom: 4.5, foam: false } })}</g></g>`,
+          `<g transform="translate(${x - 4} ${HEADER_Y + 12})">${waterSurface(8, length - 24, { seed: 1, fall: { top: 4.5, bottom: 4.5, foam: false } })}</g></g>`,
       );
     return (
       rect(x - 10, HEADER_Y, 20, length, BRASS, 6) +
@@ -985,7 +985,7 @@ function well(): string {
         spraySurface(197, 6, { count: 5, spread: 14, rise: 9, fall: 2, period: 1.1, r: 1.8 }) +
         // nebbiolina alla base della lama (shader di `steam.ts`) e sbuffi di riserva
         `<g class="fo-puff"><circle cx="190" cy="-6" r="7" fill="#f2fbff"/><circle cx="202" cy="-12" r="6" fill="#f2fbff"/></g>` +
-        `<g transform="translate(165 -42)">${steamSurface(64, 50, { shape: "plume", seed: 2.3, density: 0.4, speed: 0.8, color: "#f2fbff", shade: "#9fd3ee" })}</g>`,
+        `<g transform="translate(165 -42)">${steamSurface(64, 50, { shape: "plume", seed: 2.3, density: 0.4, speed: 0.8, color: "#f2fbff", shade: "#9fd3ee", frozen: true })}</g>`,
     );
   const pierId = "fo-pier";
   const aqueduct =
@@ -1131,18 +1131,12 @@ function grand(): string {
       `<g clip-path="url(#fo-quat-clip)"><g transform="translate(${-QA} ${f(-QB * QS)})">${inside(2 * QA, 2 * QB * QS)}</g></g>` +
       `<path d="${d}" fill="none" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>` +
       // la fontana: una cupola bassa di ottone; da spenta una goccia sospesa, da
-      // accesa solo particelle (nessuna colonna d'acqua): una corona di gocce
-      // che ricadono tutt'attorno, un po' di spruzzo più alto e anelli sull'acqua
+      // accesa lo stesso zampillo dei calici, un po' più grande, e anelli sull'acqua
       path("M -9 3 Q -9 -6 0 -6 Q 9 -6 9 3 Q 0 6 -9 3 Z", BRASS, O3) +
       group("when-off", drop(0, -22, 0.8)) +
       group(
         "when-on",
-        spraySurface(
-          0,
-          -6,
-          { count: 14, spread: 38, rise: 46, fall: 12, period: 1.7, r: 2.8 },
-          { count: 8, spread: 12, rise: 62, fall: 12, period: 1.5, r: 2.4 },
-        ) + ripples(0, 4, 34, 7),
+        `<g transform="scale(1.2)">${spraySurface(0, -2, ...FOUNTAIN)}</g>` + ripples(0, 4, 34, 7),
       ) +
       `</g>`
     );
