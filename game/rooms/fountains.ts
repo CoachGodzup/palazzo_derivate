@@ -196,6 +196,18 @@ function streamWater(x: number, y: number, w: number, h: number): string {
   );
 }
 
+/** Nebbiolina ferma dove l'acqua batte: base in (x, y), `density` da 0 a 1. */
+const mist = (x: number, y: number, seed: number, density = 0.4, size = 1): string =>
+  `<g transform="translate(${x - 32 * size} ${y - 50 * size})">` +
+  steamSurface(64 * size, 50 * size, {
+    seed,
+    density,
+    color: "#f2fbff",
+    shade: "#9fd3ee",
+    frozen: true,
+  }) +
+  `</g>`;
+
 /**
  * Lo zampillo delle fontane, uno solo per la vasca e per i calici: con gli
  * stessi valori `surface.ts` lo calcola una volta e lo copia.
@@ -985,7 +997,7 @@ function well(): string {
         spraySurface(197, 6, { count: 5, spread: 14, rise: 9, fall: 2, period: 1.1, r: 1.8 }) +
         // nebbiolina alla base della lama (shader di `steam.ts`) e sbuffi di riserva
         `<g class="fo-puff"><circle cx="190" cy="-6" r="7" fill="#f2fbff"/><circle cx="202" cy="-12" r="6" fill="#f2fbff"/></g>` +
-        `<g transform="translate(165 -42)">${steamSurface(64, 50, { shape: "plume", seed: 2.3, density: 0.4, speed: 0.8, color: "#f2fbff", shade: "#9fd3ee", frozen: true })}</g>`,
+        mist(197, 8, 2.3),
     );
   const pierId = "fo-pier";
   const aqueduct =
@@ -1004,7 +1016,9 @@ function well(): string {
     `<rect x="${TROUGH.x0 + 6}" y="${TROUGH.top + 3}" width="${tw - 12}" height="3" rx="1.5" fill="${MARBLE_LIGHT}"/>` +
     rect(TROUGH.x0 + 6, TROUGH.bottom - 5, tw - 12, 3, MARBLE_SHADE, 1) +
     rect(TROUGH.x1 - 14, TROUGH.bottom - 4, 18, 10, MARBLE, 3) +
-    lama;
+    lama +
+    // e dove i secchi si rovesciano nell'acequia
+    group("when-on", mist(88, TROUGH.top + 5, 3.1, 1, 1.35));
   // La parte bassa della noria e del pilone è sommersa: una fascia d'acqua
   // semitrasparente col pelo dell'acqua. Spenta è vetro fermo; accesa ha anelli e
   // spruzzi dove i secchi entrano ed escono.
