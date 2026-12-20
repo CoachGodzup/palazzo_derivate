@@ -175,7 +175,8 @@
 }
 
 .room-stage.is-complete .layer-background .md-ftile {
-  animation: md-ftile 0.9s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+  /* `backwards`, non `both`: finita la comparsa le tessere non devono restare animate. */
+  animation: md-ftile 0.9s cubic-bezier(0.3, 1.4, 0.5, 1) backwards;
   animation-delay: var(--d, 0s);
 }
 

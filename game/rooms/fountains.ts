@@ -239,10 +239,19 @@ function glass(width: number, height: number, streaks = 2): string {
 
 /** Linee chiare che scorrono, per il velo d'acqua e i riflessi. */
 const glints = (xs: number[], y: number, width: number, className: string): string =>
-  xs
-    .map(
-      (x, i) =>
-        `<rect class="${className}${i % 2 ? " t2" : ""}" x="${x}" y="${y + (i % 3) * 7}" width="${width}" height="3.5" rx="1.75" fill="#ffffff" opacity="0.8"/>`,
+  [0, 1]
+    .map((turn) =>
+      // Le righe con lo stesso passo si muovono insieme: basta un'animazione per gruppo.
+      group(
+        turn ? `${className} t2` : className,
+        xs
+          .map((x, i) =>
+            i % 2 === turn
+              ? `<rect x="${x}" y="${y + (i % 3) * 7}" width="${width}" height="3.5" rx="1.75" fill="#ffffff"/>`
+              : "",
+          )
+          .join(""),
+      ),
     )
     .join("");
 
@@ -545,7 +554,7 @@ function pavement(): string {
  * sospese, come tutta l'acqua della sala; a stanza completata l'acqua si
  * muove con le gocce di `spraySurface` e gli anelli di `ripples`).
  */
-function chalice(x: number, scale = 1): string {
+function chalice(x: number, scale = 1, rings = false): string {
   // L'asset ha viewBox -8 -8 394 571: la base sta a y = 563, il centro della coppa a (189, 47).
   const k = (130 / 394) * scale;
   const rimY = (47 - 563) * k;
@@ -566,7 +575,7 @@ function chalice(x: number, scale = 1): string {
         circle(-16, -16, 4, GLASS, O3) +
         circle(16, -16, 4, GLASS, O3),
     ) +
-    group("when-on", ripples(0, 0, 40, 4) + spraySurface(0, -2, ...FOUNTAIN)) +
+    group("when-on", (rings ? ripples(0, 0, 40, 4) : "") + spraySurface(0, -2, ...FOUNTAIN)) +
     `</g>`
   );
 }
@@ -584,9 +593,12 @@ function waterJar(x: number, scale: number, turquoise: boolean): string {
 /** Fontanelle a calice e giare ai due lati, dalla soglia dell'inquadratura fin dove serve. */
 function sideGarden(): string {
   const parts: string[] = [];
-  for (let k = 0; k < 6; k += 1) {
+  // Quattro per lato bastano fino ai 32:9; solo la prima coppia, quella che si
+  // vede sugli schermi comuni, ha gli anelli animati sull'acqua.
+  for (let k = 0; k < 4; k += 1) {
     const d = 600 + k * 300;
-    parts.push(chalice(640 - d, k % 2 ? 0.9 : 1), chalice(640 + d, k % 2 ? 1 : 0.9));
+    const rings = k === 0;
+    parts.push(chalice(640 - d, k % 2 ? 0.9 : 1, rings), chalice(640 + d, k % 2 ? 1 : 0.9, rings));
     parts.push(
       waterJar(640 - d - 150, 0.95, k % 2 === 0),
       waterJar(640 + d + 150, 0.95, k % 2 === 1),
