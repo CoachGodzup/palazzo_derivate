@@ -1720,6 +1720,19 @@ kbd {
   font-size: 22px;
   transform: rotate(-8deg);
   cursor: pointer;
+}
+
+/* Il bagliore pulsa con l'opacità, che il browser anima senza ridisegnare: animato
+   come `box-shadow` ridisegnava la scena sotto a ogni fotogramma (nel Bazar, la
+   più pesante, i tasti rispondevano a metà della velocità). */
+.page-object::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 20px 8px rgb(255 226 150 / 85%);
+  opacity: 0;
+  pointer-events: none;
   animation: page-float 3.2s ease-in-out infinite;
 }
 
@@ -1728,8 +1741,11 @@ kbd {
 }
 
 .page-object.is-found {
-  animation: none;
   box-shadow: 0 4px 0 rgb(58 36 24 / 30%);
+}
+
+.page-object.is-found::after {
+  animation: none;
 }
 
 .page-object:hover {
@@ -1742,21 +1758,13 @@ kbd {
 }
 
 @keyframes page-float {
-  0%,
-  100% {
-    box-shadow:
-      0 4px 0 rgb(58 36 24 / 30%),
-      0 0 0 3px rgb(255 236 190 / 70%);
-  }
   50% {
-    box-shadow:
-      0 4px 0 rgb(58 36 24 / 30%),
-      0 0 20px 8px rgb(255 226 150 / 85%);
+    opacity: 1;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .page-object {
+  .page-object::after {
     animation: none;
   }
 }
