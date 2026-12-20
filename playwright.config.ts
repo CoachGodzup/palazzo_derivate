@@ -19,6 +19,10 @@ export default defineConfig({
     video: "off",
     locale: "it-IT",
     colorScheme: "dark",
+    // Test leggeri: acqua, vapore e sabbia (WebGL) disegnano un solo fotogramma e
+    // le animazioni CSS si fermano. Senza scheda grafica costano quasi tutto il
+    // processore; le prova, accese, il solo test «effetti».
+    contextOptions: { reducedMotion: "reduce" },
   },
   webServer: [
     {
