@@ -47,3 +47,11 @@
 .room-stage.is-complete .bz-door {
   transform: scaleX(0.18);
 }
+
+/* Dietro il libro e il duello, opachi e a tutto schermo, la sala si ferma: le
+   animazioni riprendono da dove erano (gli shader li ferma `surface.ts`). */
+:root:has(.book[open]:not(.is-leaving), .duel[open]) #room-stage *,
+:root:has(.book[open]:not(.is-leaving), .duel[open]) #room-stage *::before,
+:root:has(.book[open]:not(.is-leaving), .duel[open]) #room-stage *::after {
+  animation-play-state: paused !important;
+}
