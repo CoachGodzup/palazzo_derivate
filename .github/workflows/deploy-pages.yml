@@ -28,10 +28,31 @@ jobs:
       # Derivator vive sotto /fighter/, accanto al Palazzo.
       - run: npm run build:fighter
       - run: mkdir -p dist/fighter && cp -R dist-fighter/. dist/fighter/
+
+      # Avviato a mano da un ramo diverso da main (`gh workflow run deploy-pages.yml
+      # --ref <ramo>`): il sito resta quello di main e il ramo va in /anteprima/,
+      # per provarlo online senza toccare il resto.
+      - name: Il sito di main
+        if: github.ref != 'refs/heads/main'
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: sito-main
+      - name: Il sito di main, con il ramo in /anteprima/
+        if: github.ref != 'refs/heads/main'
+        working-directory: sito-main
+        run: |
+          npm ci
+          npm run build
+          npm run build:fighter
+          mkdir -p dist/fighter && cp -R dist-fighter/. dist/fighter/
+          mkdir -p dist/anteprima && cp -R ../dist/. dist/anteprima/
+          echo "SITO=sito-main/dist" >> "$GITHUB_ENV"
+
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: ${{ env.SITO || 'dist' }}
 
   deploy:
     needs: build
