@@ -825,7 +825,8 @@ body:has(dialog[open]) .room-stage.is-admiring .room-next {
 
 .formula-row {
   min-height: 52px;
-  /* Una funzione lunga scorre di lato invece di uscire dal riquadro. */
+  /* Una funzione lunga si rimpicciolisce (`--formula-scale`, da fitFormula in
+     main.ts); se non basta, scorre di lato invece di uscire dal riquadro. */
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scrollbar-width: thin;
@@ -879,8 +880,13 @@ math-field::part(virtual-keyboard-toggle) {
   display: none;
 }
 
+.formula-row > .formula-prefix {
+  font-size: calc(24px * var(--formula-scale, 1));
+}
+
 #function-field {
   flex-shrink: 0;
+  font-size: calc(28px * var(--formula-scale, 1));
 }
 
 /* Il focus del campo risposta è mostrato dal contenitore `.answer-row`. */
@@ -1494,6 +1500,10 @@ kbd {
 
   math-field {
     font-size: 23px;
+  }
+
+  #function-field {
+    font-size: calc(23px * var(--formula-scale, 1));
   }
 
   .typing-tips {

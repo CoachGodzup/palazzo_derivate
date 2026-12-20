@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import campaign from "../../content/campaign.json" with { type: "json" };
 import { DEMO_ENDS_AFTER_DUEL } from "../../game/demo";
 
 // Il gioco gira con il backend (`npm run dev`): le risposte passano dalla
@@ -83,6 +84,36 @@ async function solve(page: Page, name: RegExp, latex: string): Promise<void> {
 }
 
 const litLayer = (page: Page, kind: string) => page.locator(`.layer.is-on[data-kind="${kind}"]`);
+
+test("ogni funzione della campagna sta intera nella riga, anche a 390 px", async ({ page }) => {
+  const functions = campaign.rooms.flatMap((room) =>
+    room.mechanisms.map(({ id, functionLatex }) => ({ id, functionLatex })),
+  );
+  await enterCourt(page);
+  await openPuzzle(page, /sigillo solare/);
+  await page.setViewportSize({ width: 390, height: 844 });
+  const cut = await page.evaluate(async (list) => {
+    const field = document.querySelector("#function-field") as HTMLElement & {
+      setValue(value: string): void;
+    };
+    const row = field.parentElement!;
+    const ids: string[] = [];
+    for (const { id, functionLatex } of list) {
+      field.setValue(functionLatex);
+      // MathLive disegna al fotogramma dopo, poi si adatta la dimensione: almeno
+      // due fotogrammi, e qualcuno in più se il browser è in ritardo.
+      for (let i = 0; i < 2; i += 1) await new Promise(requestAnimationFrame);
+      for (let i = 0; i < 20 && row.scrollWidth > row.clientWidth; i += 1) {
+        await new Promise(requestAnimationFrame);
+      }
+      if (row.scrollWidth > row.clientWidth) {
+        ids.push(`${id}: ${row.scrollWidth} > ${row.clientWidth} (${row.style.cssText})`);
+      }
+    }
+    return ids;
+  }, functions);
+  expect(cut, "funzioni tagliate a 390 px").toEqual([]);
+});
 
 test.describe("corte delle meridiane", () => {
   test("errore, sintassi e indizio non accendono il meccanismo", async ({ page }) => {

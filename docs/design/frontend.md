@@ -36,6 +36,7 @@ Vincoli invariati: MathLive resta un elemento HTML dentro il `dialog`, il focus 
 Stato: **implementato** in demo-2 e demo-3, allineato alla demo-1.
 
 - Il dialogo enigma mostra la funzione da derivare in un `<math-field id="function-field" read-only>`, alimentato con `functionLatex` dei contenuti: stessa resa tipografica della demo-1, nessun testo semplice.
+- Se la funzione è più larga della riga (telefoni stretti), `fitFormula` in `game/main.ts` la rimpicciolisce quanto basta, fino al 65%; le altre restano alla dimensione normale. Oltre quel limite la riga scorre di lato.
 - La risposta resta un secondo `<math-field id="answer-field">` con `virtual-keyboard-policy="auto"`; il valore inviato alla verifica locale è sempre `getValue("ascii-math")`.
 - La tastiera delle derivate è una sola per le demo statiche (`demo-2/keyboard.ts`, importata da `demo-3/keyboard.ts`) e replica tasti e disposizione di `client/ui/keyboard.ts`: stesse funzioni (`sin`, `cos`, `tan`, `ln`, `log`, `exp`), costanti (`e`, `π`), potenza rapida e tastierino numerico. `tests/static-keyboard.test.ts` impedisce nuove divergenze.
 - Dal 30 novembre 2026 la tastiera è un tastierino HTML del gioco (sezione «Tastiera matematica» sopra), non più la tastiera virtuale MathLive.
