@@ -5,7 +5,7 @@ import "./style.css";
 import "mathlive";
 import type { MathfieldElement } from "mathlive";
 import campaign from "../content/campaign.json";
-import { ambientTracks, gameAudio, musicFor } from "./audio";
+import { ambientTracks, gameAudio, musicFile, musicFor } from "./audio";
 import { PORTRAITS, portrait, showDialogue, speakerName, type Speaker } from "./dialogue";
 import {
   LANGS,
@@ -1279,6 +1279,26 @@ function bind(): void {
 }
 
 /**
+ * I file audio che serviranno dopo questa sala, nell'ordine in cui arrivano: il
+ * racconto del passaggio, il duello o il finale, poi la sala successiva.
+ */
+function upcomingAudio(): { music: string[]; ambient: string[] } {
+  const duelNext = room === duelRoom && sessionSettings().duel.enabled;
+  const music = [
+    musicFile("prologo"),
+    duelNext ? musicFile("duello") : undefined,
+    scene.finale?.music,
+    nextRoom && musicFor(nextRoom.slug, nextRoom.theme),
+  ];
+  return {
+    music: music.filter((url): url is string => !!url),
+    ambient: nextRoom
+      ? [...ambientTracks(nextRoom, "spento"), ...ambientTracks(nextRoom, "acceso")]
+      : [],
+  };
+}
+
+/**
  * Suoni: il pulsante ♪ dell'HUD spegne e riaccende tutto; nel taccuino musica,
  * ambiente ed effetti si scelgono separatamente. L'audio si sblocca al primo
  * gesto. L'ambiente segue la stanza: un fondo (più l'eventuale strato tematico)
@@ -1293,7 +1313,10 @@ function bindAudio(): void {
   });
   gameAudio.setAmbient(isRoomComplete() ? "acceso" : "spento");
   const unlock = (): void => {
-    void gameAudio.unlock().then(() => gameAudio.preload());
+    void gameAudio
+      .unlock()
+      .then(() => gameAudio.preload())
+      .then(() => gameAudio.prefetch(upcomingAudio()));
   };
   document.addEventListener("pointerdown", unlock, { capture: true, passive: true });
   document.addEventListener("keydown", unlock, { capture: true });

@@ -70,4 +70,4 @@ Suoni propri già dati (dal 17 dicembre 2026, gli uccelli non stanno bene in una
 
 - Nessun suono serve per capire l'esito: feedback testuale e visivo restano completi (`gameplay.md`).
 - L'audio non blocca mai input, focus o lettura del testo.
-- Peso contenuto: effetti sotto i 100 KB in tutto, ambiente circa 1 MB (mono 64 kbps); musica e ambiente si caricano solo nel capitolo che li usa, il loop acceso solo dopo il primo gesto.
+- Peso contenuto: effetti sotto i 100 KB in tutto, ambiente circa 1 MB (mono 64 kbps); musica e ambiente si caricano solo nel capitolo che li usa, il loop acceso solo dopo il primo gesto. Quando la sala ha finito di caricare i suoi suoni, `gameAudio.prefetch` scarica a bassa priorità quelli che verranno (racconto del passaggio, duello o finale, sala successiva). A musica spenta nessun brano si scarica.

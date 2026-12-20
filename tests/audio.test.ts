@@ -1,5 +1,5 @@
 import { existsSync, readFileSync } from "node:fs";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { ambientFor, ambientTracks, musicFor } from "../game/audio";
 
 const sfx = ["click", "open", "close", "page", "hint", "wrong", "solved", "unlock", "complete"];
@@ -77,5 +77,36 @@ describe("audio", () => {
       expect(existsSync(`game/assets/audio/sfx/${name}.mp3`), name).toBe(true);
       expect(credits, name).toContain(`${name}.mp3`);
     }
+  });
+});
+
+describe("prefetch", () => {
+  const next = { music: ["duello.mp3", "prologo.mp3"], ambient: ["chiusa.mp3"] };
+
+  async function freshAudio(off: string[] = []) {
+    vi.resetModules();
+    vi.stubGlobal("localStorage", { getItem: (key: string) => (off.includes(key) ? "off" : null) });
+    const urls: string[] = [];
+    vi.stubGlobal("fetch", (url: string) => {
+      urls.push(url);
+      return Promise.resolve(new Response(""));
+    });
+    const { gameAudio } = await import("../game/audio");
+    return { gameAudio, urls };
+  }
+
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("scarica nell'ordine, una volta sola", async () => {
+    const { gameAudio, urls } = await freshAudio();
+    await gameAudio.prefetch(next);
+    await gameAudio.prefetch(next);
+    expect(urls).toEqual(["duello.mp3", "prologo.mp3", "chiusa.mp3"]);
+  });
+
+  it("a musica spenta non scarica brani", async () => {
+    const { gameAudio, urls } = await freshAudio(["palazzo-derivate:audio:musica"]);
+    await gameAudio.prefetch(next);
+    expect(urls).toEqual(["chiusa.mp3"]);
   });
 });

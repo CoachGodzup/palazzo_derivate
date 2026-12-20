@@ -179,6 +179,8 @@ class GameAudio {
     ambient: readFlag(AUDIO_KEYS.ambient),
   };
   private readonly listeners = new Set<() => void>();
+  private readonly prefetched = new Set<string>();
+  private prefetching = false;
   /** Vero mentre un'altra scena (il prologo) ha una colonna sonora propria. */
   private held = false;
 
@@ -320,9 +322,33 @@ class GameAudio {
   }
 
   /** Carica in anticipo gli effetti, perché il primo non arrivi in ritardo. */
-  preload(): void {
-    for (const name of Object.keys(SFX_GAIN) as Sfx[]) void this.buffer(SFX_FILES.get(name));
-    for (const url of this.ambientUrls.acceso ?? []) void this.buffer(url);
+  async preload(): Promise<void> {
+    const urls = (Object.keys(SFX_GAIN) as Sfx[]).map((name) => SFX_FILES.get(name));
+    if (this.flags.master && this.flags.ambient) urls.push(...(this.ambientUrls.acceso ?? []));
+    await Promise.all(urls.map((url) => this.buffer(url)));
+  }
+
+  /**
+   * Scarica nella cache del browser, uno alla volta e a bassa priorità, i file
+   * che serviranno fra poco (sala successiva, duello, finale). Salta i canali
+   * spenti, chi ha chiesto di risparmiare dati e i file già presi; mentre suona
+   * il libro aspetta la chiamata seguente.
+   */
+  async prefetch(next: { music: string[]; ambient: string[] }): Promise<void> {
+    const { connection } = navigator as Navigator & { connection?: { saveData?: boolean } };
+    if (this.held || this.prefetching || connection?.saveData) return;
+    this.prefetching = true;
+    const wanted = (["music", "ambient"] as const).flatMap((channel) =>
+      this.flags.master && this.flags[channel] ? next[channel] : [],
+    );
+    for (const url of wanted) {
+      if (this.prefetched.has(url)) continue;
+      this.prefetched.add(url);
+      await fetch(url, { priority: "low" })
+        .then((response) => response.blob())
+        .catch(() => this.prefetched.delete(url));
+    }
+    this.prefetching = false;
   }
 
   private buffer(url: string | undefined): Promise<AudioBuffer | null> {
