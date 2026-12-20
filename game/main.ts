@@ -668,6 +668,21 @@ function openPuzzle(mechanism: Mechanism): void {
   }
 }
 
+/** Sotto questa scala la funzione non si leggerebbe più: meglio lo scorrimento. */
+const MIN_FORMULA_SCALE = 0.65;
+
+/** Rimpicciolisce la funzione quel tanto che basta a farla stare nella riga. */
+function fitFormula(): void {
+  const row = document.querySelector<HTMLElement>(".formula-row");
+  if (!row || row.clientWidth === 0) return;
+  let scale = 1;
+  row.style.setProperty("--formula-scale", "1");
+  while (row.scrollWidth > row.clientWidth && scale > MIN_FORMULA_SCALE) {
+    scale = Math.max(MIN_FORMULA_SCALE, scale - 0.02);
+    row.style.setProperty("--formula-scale", scale.toFixed(2));
+  }
+}
+
 function renderHints(mechanism: Mechanism, progress: MechanismProgress): void {
   const list = element<HTMLOListElement>("hint-list");
   list.replaceChildren();
@@ -1604,6 +1619,10 @@ function start(): void {
   const observer = new ResizeObserver(frame);
   for (const id of ["room-stage", "hud", "device-row"]) observer.observe(element(id));
   frame();
+  // MathLive disegna la funzione dopo `setValue`: si misura quando il campo cambia.
+  const formulaObserver = new ResizeObserver(fitFormula);
+  formulaObserver.observe(element("function-field").parentElement!);
+  formulaObserver.observe(element("function-field"));
   // Il prologo di Sherazade e l'arrivo precedono il benvenuto alla prima entrata nella corte
   // (o con `?prologo`).
   if (inLoggia) enterLoggia();
