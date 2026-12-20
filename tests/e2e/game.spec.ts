@@ -617,10 +617,23 @@ test.describe("cornice", () => {
     await expect(arrival).toBeVisible();
     for (const width of [360, 430, 480, 560, 621, 700]) {
       await page.setViewportSize({ width, height: 900 });
-      const next = (await arrival.locator(".book-next").boundingBox())!;
-      const skip = (await arrival.locator(".book-skip").boundingBox())!;
-      const apart = next.x + next.width <= skip.x || next.y + next.height <= skip.y;
-      expect(apart, `larghezza ${width}`).toBe(true);
+      // I due pulsanti si misurano nello stesso istante, e solo a finestra già
+      // ridimensionata: letti uno dopo l'altro, durante il riadattamento della
+      // pagina, darebbero posizioni di due disposizioni diverse.
+      await expect
+        .poll(
+          () =>
+            page.evaluate((expected) => {
+              const [next, skip] = [".book-next", ".book-skip"].map((selector) =>
+                document.querySelector(`dialog.arrival ${selector}`)!.getBoundingClientRect(),
+              );
+              return (
+                window.innerWidth === expected && (next.right <= skip.x || next.bottom <= skip.y)
+              );
+            }, width),
+          { message: `larghezza ${width}` },
+        )
+        .toBe(true);
     }
   });
 
