@@ -8,11 +8,6 @@
  * dello sfondo).
  */
 
-.kt-center {
-  transform-box: fill-box;
-  transform-origin: 50% 50%;
-}
-
 /* Fiamme a goccia: un lieve guizzo, sfasato con `--d`. */
 .layer.is-on .kt-flicker {
   transform-box: fill-box;

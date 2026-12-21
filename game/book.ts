@@ -89,6 +89,9 @@ function fade(audio: HTMLAudioElement, to: number, ms: number): Promise<void> {
   });
 }
 
+/** La musica del racconto segue le scelte del taccuino. */
+const musicOn = (): boolean => gameAudio.isOn("master") && gameAudio.isOn("music");
+
 /**
  * Il tema del racconto (_Suspended time_) fuori dal libro: lo usano i dialoghi
  * a tutto schermo che non sono tavole, come intro e chiusa del duello del
@@ -96,13 +99,14 @@ function fade(audio: HTMLAudioElement, to: number, ms: number): Promise<void> {
  */
 export function storyTheme(from = 0): { start: () => void; stop: () => Promise<void> } {
   const music = new Audio(themeUrl);
-  music.preload = "auto";
+  // A musica spenta il file non si scarica.
+  music.preload = musicOn() ? "auto" : "none";
   music.loop = true;
   music.volume = 0;
   music.currentTime = from;
   return {
     start: () => {
-      if (!gameAudio.isOn("master") || !gameAudio.isOn("music")) return;
+      if (!musicOn()) return;
       void music.play().then(
         () => fade(music, MUSIC_VOLUME, FADE_IN_MS),
         () => undefined,
@@ -168,10 +172,10 @@ export function showTale(options: TaleOptions): void {
   for (const plate of plates) new Image().src = plate.image;
 
   const music = new Audio(options.music?.url ?? themeUrl);
-  music.preload = "auto";
+  // A musica spenta il file non si scarica.
+  music.preload = musicOn() ? "auto" : "none";
   music.volume = 0;
   if (options.musicFrom) music.currentTime = options.musicFrom;
-  const musicOn = (): boolean => gameAudio.isOn("master") && gameAudio.isOn("music");
   const startMusic = (): void => {
     if (!musicOn()) return;
     // Il browser può rifiutare se manca un gesto recente: il racconto prosegue in silenzio.

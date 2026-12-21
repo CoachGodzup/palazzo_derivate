@@ -1,5 +1,7 @@
 @import "mathlive/fonts.css";
 @import "./theme.css";
+@import "./base.css";
+@import "./scene.css";
 
 /* ---------------------------------------------------------------------------
  * Demo 3 — La Corte delle Meridiane, interfaccia da gioco.
@@ -30,18 +32,6 @@ body {
 
 [hidden] {
   display: none !important;
-}
-
-button {
-  font: inherit;
-  color: inherit;
-  cursor: pointer;
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-}
-
-button:disabled {
-  cursor: not-allowed;
 }
 
 /* Bottoni e link col focus non hanno bordo: si «illuminano», un poco più trasparenti. */
@@ -111,11 +101,6 @@ math-field:focus-visible {
   }
 }
 
-/* Corte: parti dello sfondo che si vedono solo in un'inquadratura. */
-[data-layout="landscape"] .co-only-portrait {
-  display: none;
-}
-
 /* --- Meccanismi nella scena ---------------------------------------------- */
 
 .layer .when-on {
@@ -161,18 +146,6 @@ math-field:focus-visible {
   }
 }
 
-@keyframes spin-up {
-  from {
-    transform: rotate(-120deg);
-  }
-}
-
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
 /* Passo dell'ombra: corta da spenta, poi avanza di tratti uguali. */
 .layer .shadow-step {
   transform: scaleX(0.27);
@@ -210,22 +183,8 @@ math-field:focus-visible {
   }
 }
 
-.door-panel {
-  transition: transform 1s cubic-bezier(0.3, 1.45, 0.5, 1) 0.15s;
-}
-
-.layer.is-on .door-panel {
-  transform: scaleX(0.18);
-}
-
 .layer.is-on .sparkles {
   animation: twinkle 1.8s ease-in-out infinite;
-}
-
-@keyframes twinkle {
-  50% {
-    opacity: 0.25;
-  }
 }
 
 /* --- Torre degli ingranaggi ---------------------------------------------- */
@@ -241,41 +200,7 @@ math-field:focus-visible {
 .torch-flicker {
   transform-box: fill-box;
   transform-origin: 50% 100%;
-  animation: torch-flicker 0.9s ease-in-out infinite alternate;
-}
-
-@keyframes torch-flicker {
-  to {
-    transform: scale(0.92, 1.08);
-  }
-}
-
-.layer.is-on .wheel-cw {
-  animation:
-    spin-up 0.9s cubic-bezier(0.3, 1.5, 0.5, 1),
-    spin 8s linear 0.9s infinite;
-}
-
-/* La ruota piccola gira al contrario, più in fretta. */
-.layer.is-on .wheel-ccw {
-  animation:
-    spin-up 0.9s cubic-bezier(0.3, 1.5, 0.5, 1) reverse,
-    spin 5.2s linear 0.9s infinite reverse;
-}
-
-.layer.is-on .wheel-eccentric {
-  transform-origin: 14px 10px;
-  animation: spin 4s linear infinite;
-}
-
-.layer.is-on .lift {
-  animation: lift 4s ease-in-out infinite;
-}
-
-@keyframes lift {
-  50% {
-    transform: translateY(-46px);
-  }
+  animation: flicker 0.9s ease-in-out infinite alternate;
 }
 
 /* --- Cornici e pulsanti -------------------------------------------------- */
@@ -1234,14 +1159,6 @@ kbd {
   font-size: 14px;
 }
 
-.demo-link a {
-  display: inline-block;
-  min-height: 44px;
-  padding: 10px;
-  color: var(--theme-accent);
-  font-weight: 700;
-}
-
 .final-score {
   font-size: 56px;
   font-weight: 700;
@@ -1803,6 +1720,19 @@ kbd {
   font-size: 22px;
   transform: rotate(-8deg);
   cursor: pointer;
+}
+
+/* Il bagliore pulsa con l'opacità, che il browser anima senza ridisegnare: animato
+   come `box-shadow` ridisegnava la scena sotto a ogni fotogramma (nel Bazar, la
+   più pesante, i tasti rispondevano a metà della velocità). */
+.page-object::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 20px 8px rgb(255 226 150 / 85%);
+  opacity: 0;
+  pointer-events: none;
   animation: page-float 3.2s ease-in-out infinite;
 }
 
@@ -1811,8 +1741,11 @@ kbd {
 }
 
 .page-object.is-found {
-  animation: none;
   box-shadow: 0 4px 0 rgb(58 36 24 / 30%);
+}
+
+.page-object.is-found::after {
+  animation: none;
 }
 
 .page-object:hover {
@@ -1825,21 +1758,13 @@ kbd {
 }
 
 @keyframes page-float {
-  0%,
-  100% {
-    box-shadow:
-      0 4px 0 rgb(58 36 24 / 30%),
-      0 0 0 3px rgb(255 236 190 / 70%);
-  }
   50% {
-    box-shadow:
-      0 4px 0 rgb(58 36 24 / 30%),
-      0 0 20px 8px rgb(255 226 150 / 85%);
+    opacity: 1;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .page-object {
+  .page-object::after {
     animation: none;
   }
 }

@@ -10,19 +10,8 @@
 .layer.is-on .bz-flicker {
   transform-box: fill-box;
   transform-origin: 50% 100%;
-  animation: bz-flicker 0.9s ease-in-out infinite alternate;
+  animation: flicker 0.9s ease-in-out infinite alternate;
   animation-delay: var(--d, 0s);
-}
-
-@keyframes bz-flicker {
-  to {
-    transform: scale(0.92, 1.08);
-  }
-}
-
-.bz-center {
-  transform-box: fill-box;
-  transform-origin: 50% 50%;
 }
 
 /* Bolle: salgono dal liquido e scoppiano in cima. */
@@ -139,22 +128,8 @@
  * Portale nello sfondo: le ante si aprono e la ruota gira a stanza completa,
  * cioè quando il mortaio (l'uscita) ha preparato il composto.
  */
-.bz-door {
-  transition: transform 1s cubic-bezier(0.3, 1.45, 0.5, 1) 0.15s;
-}
-
-.room-stage.is-complete .bz-door {
-  transform: scaleX(0.18);
-}
-
 .room-stage.is-complete .bz-wheel {
-  animation: bz-spin 9s linear infinite;
-}
-
-@keyframes bz-spin {
-  to {
-    transform: rotate(360deg);
-  }
+  animation: spin 9s linear infinite;
 }
 
 /* Sabbia nel mortaio: il mucchietto si smuove col pestello, i granelli saltano e ricadono. */

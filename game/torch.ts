@@ -5,8 +5,7 @@
  * Spenta ha solo i carboni; si accende quando l'intera stanza è risolta
  * (`when-on`/`when-off`). Sostituisce le torce Kenney.
  */
-
-const INK = "#3a2418";
+import { INK } from "./svg";
 
 /** Torcia con il centro della coppa in `(x, y)`. */
 export function torch(x: number, y: number): string {

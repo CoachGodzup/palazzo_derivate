@@ -50,9 +50,9 @@ import star from "../assets/observatory/star.svg";
 import tessera from "../assets/observatory/tessera.svg";
 import lanternsOn from "../assets/mirrors/lanterne_on.svg";
 import glow from "../assets/sky/glow.png";
-import doorLeft from "../assets/portale/door-left.svg";
-import doorRight from "../assets/portale/door-right.svg";
 import portal from "../assets/portale/portal.svg";
+import { INK, at, group, image, range } from "../svg";
+import { portalFrame } from "./portal";
 
 /** Quota del pavimento, uguale a quella delle altre sale. */
 const FLOOR = 522;
@@ -74,7 +74,6 @@ const QUAD = { x: 166, y: FLOOR + 56, r: 136 };
 const POLESTAR = { x: 960, y: 206 };
 const POLESTAR_PORTRAIT = { x: 424, y: 315 };
 
-const INK = "#3a2418";
 const BRASS = "#d6a64f";
 const BRASS_LIGHT = "#f2d48a";
 const BRASS_DARK = "#a8772f";
@@ -87,21 +86,13 @@ const IVORY = "#efe4c8";
 const WOOD = "#5e3a24";
 const STONE = "#a9a5c2";
 
-const image = (href: string, x: number, y: number, width: number, height = width): string =>
-  `<image href="${href}" x="${x}" y="${y}" width="${width}" height="${height}" preserveAspectRatio="none"/>`;
 /** Immagine centrata nell'origine. */
 const centered = (href: string, width: number, height = width): string =>
   image(href, -width / 2, -height / 2, width, height);
-const group = (className: string, content: string, style = ""): string =>
-  `<g class="${className}"${style ? ` style="${style}"` : ""}>${content}</g>`;
-const at = (x: number, y: number, content: string): string =>
-  `<g transform="translate(${x} ${y})">${content}</g>`;
 const rect = (x: number, y: number, w: number, h: number, fill: string, extra = ""): string =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}"${extra}/>`;
 const stroked = (width: number): string =>
   `stroke="${INK}" stroke-width="${width}" stroke-linejoin="round"`;
-const range = (from: number, to: number, step: number): number[] =>
-  Array.from({ length: Math.floor((to - from) / step) + 1 }, (_, i) => from + i * step);
 const sparkle = (x: number, y: number, size = 40): string =>
   image(star, x - size / 2, y - size / 2, size);
 /** Punto sul cerchio di raggio r, angolo in gradi da destra in senso orario. */
@@ -327,8 +318,8 @@ function background(): string {
     // La posizione cambia con l'inquadratura (vedi `POLESTAR`).
     group(
       "when-on sky-fade",
-      group("os-only-landscape", polestarAt(POLESTAR)) +
-        group("os-only-portrait", polestarAt(POLESTAR_PORTRAIT)),
+      group("only-landscape", polestarAt(POLESTAR)) +
+        group("only-portrait", polestarAt(POLESTAR_PORTRAIT)),
     ),
   ].join("");
 }
@@ -438,7 +429,7 @@ function hangingAstrolabe(): string {
   return (
     `<path d="M 0 -172 V -160" stroke="${INK}" stroke-width="4"/>` +
     // in verticale pende dal fregio, con una corda più lunga
-    group("os-only-portrait", `<path d="M 0 -560 V -172" stroke="${INK}" stroke-width="4"/>`) +
+    group("only-portrait", `<path d="M 0 -560 V -172" stroke="${INK}" stroke-width="4"/>`) +
     group("bounce", astrolabe())
   );
 }
@@ -643,25 +634,7 @@ function quadrant(): string {
  */
 function quadrantExit(): string {
   const height = 440;
-  const k = height / 856;
-  const width = 616 * k;
-  const top = FLOOR - height;
-  const door = { x: -104 * k, y: top + 440 * k, half: 104 * k, height: 408 * k };
-  const leaf = (side: -1 | 1): string =>
-    at(
-      side * door.half,
-      0,
-      group(
-        "door-panel",
-        image(
-          side < 0 ? doorLeft : doorRight,
-          side < 0 ? 0 : -door.half,
-          door.y,
-          door.half,
-          door.height,
-        ),
-      ),
-    );
+  const { width, top, door, leaves } = portalFrame(height, FLOOR);
   // Dietro le ante il cielo della notte: un rettangolo blu con qualche stella.
   const nightView =
     rect(door.x, door.y, door.half * 2, door.height, NIGHT) +
@@ -678,16 +651,15 @@ function quadrantExit(): string {
   return (
     group("os-portal", image(portal, -width / 2, top, width, height)) +
     nightView +
-    leaf(-1) +
-    leaf(1) +
+    leaves +
     // In verticale il quadrante sta a sinistra del portale, più piccolo e non specchiato,
     // perché a destra c'è la sfera armillare.
     group(
-      "os-only-landscape",
+      "only-landscape",
       `<g transform="translate(${QUAD.x} ${QUAD.y}) scale(-1 1)">${quadrant()}</g>`,
     ) +
     group(
-      "os-only-portrait",
+      "only-portrait",
       `<g transform="translate(${-QUAD.x + 36} ${QUAD.y - 50}) scale(0.7)">${quadrant()}</g>`,
     )
   );

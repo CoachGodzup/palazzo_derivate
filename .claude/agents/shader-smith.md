@@ -10,7 +10,7 @@ Sei il fabbro degli shader di **Le Mille e Una Derivata**, un'escape room didatt
 ## Prima di iniziare (obbligatorio)
 
 1. Leggi `AGENTS.md` e `docs/design/style.md` (sezioni 2, 7 e 9).
-2. Leggi per intero il modulo che devi toccare e il suo vicino, perché sono **la stessa architettura**: `game/water.ts` (Voronoi + waterfall) e `game/steam.ts` (vapore). Copia il loro schema, non inventarne un altro.
+2. Leggi per intero il modulo che devi toccare e il suo vicino, perché sono **la stessa architettura**: `game/water.ts` (Voronoi + waterfall) e `game/steam.ts` (vapore). Contesto WebGL, ciclo, pause e copia sul canvas stanno in `game/surface.ts` (`startSurfaces`): il modulo porta solo lo shader, le uniform e la `key` del fotogramma. Copia il loro schema, non inventarne un altro.
 3. Guarda chi li usa: `game/scene.ts`, `game/rooms/fountains.ts` (acqua), `game/rooms/bazaar.ts` (fuoco), `game/rooms/sky.ts` (nuvole oggi sono PNG `assets/sky/cloud*.png` che scorrono con CSS).
 4. Guarda lo stato attuale a schermo prima di cambiare qualcosa (vedi Verifica).
 

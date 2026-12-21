@@ -10,12 +10,6 @@
   filter: brightness(0.78) saturate(0.55);
 }
 
-/* I tratti della canaletta e le vasche seguono l'inquadratura (`frameScene`). */
-[data-layout="portrait"] .fo-only-landscape,
-[data-layout="landscape"] .fo-only-portrait {
-  display: none;
-}
-
 .layer.is-on .fo-streak {
   animation: fo-streak 2.6s ease-in infinite;
 }
@@ -131,48 +125,7 @@
   transform: rotate(90deg);
 }
 
-/* Particelle della fontana: gocce che schizzano e anelli sull'acqua.
-   Ogni goccia è due animazioni su due elementi: il guscio va in orizzontale (lineare),
-   la goccia sale e ricade (ease-out poi ease-in), così la traiettoria è una parabola.
-   Parametri per goccia: --dx, --rise, --fall, --dur, --delay. Solo transform e opacity. */
-.layer.is-on .fo-spray,
-.room-stage.is-complete .fo-spray {
-  animation: fo-spray-x var(--dur) var(--delay) linear infinite;
-}
-
-.layer.is-on .fo-drop,
-.room-stage.is-complete .fo-drop {
-  animation: fo-spray-y var(--dur) var(--delay) infinite;
-}
-
-@keyframes fo-spray-x {
-  to {
-    transform: translateX(var(--dx));
-  }
-}
-
-@keyframes fo-spray-y {
-  0% {
-    transform: translateY(0);
-    opacity: 0;
-    animation-timing-function: ease-out;
-  }
-  10% {
-    opacity: 1;
-  }
-  38% {
-    transform: translateY(calc(var(--rise) * -1));
-    animation-timing-function: ease-in;
-  }
-  88% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(var(--fall));
-    opacity: 0;
-  }
-}
-
+/* Anelli sull'acqua attorno agli zampilli (le gocce sono in `water.ts`, `spraySurface`). */
 .layer.is-on .fo-ripple,
 .room-stage.is-complete .fo-ripple {
   transform-box: fill-box;
@@ -188,6 +141,19 @@
   to {
     transform: scale(1.15);
     opacity: 0;
+  }
+}
+
+/* Riflessi: fermi (sala spenta, movimento ridotto) restano semitrasparenti. */
+.fo-glint,
+.fo-streak {
+  opacity: 0.8;
+}
+
+/* Ogni meccanismo su un livello suo: quando se ne muove uno non si ridisegnano gli altri. */
+@media (prefers-reduced-motion: no-preference) {
+  .room-stage[data-scene="fountains"] .layer {
+    will-change: transform;
   }
 }
 
@@ -217,7 +183,7 @@
 
 /* La noria gira lenta; i secchi si contro-ruotano e restano dritti. */
 .layer.is-on .fo-noria {
-  animation: fo-noria 26s linear infinite;
+  animation: spin 26s linear infinite;
 }
 
 /* Ogni secchio si contro-ruota e resta dritto, e a 45° dalla cima si rovescia
@@ -244,12 +210,6 @@
   }
   100% {
     transform: rotate(-242deg);
-  }
-}
-
-@keyframes fo-noria {
-  to {
-    transform: rotate(360deg);
   }
 }
 

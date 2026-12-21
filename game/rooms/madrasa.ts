@@ -40,9 +40,10 @@ import campanello from "../assets/madrasa/campanello.svg";
 import girihRaw from "../assets/madrasa/girih-pannello.svg?raw";
 import dado from "../assets/tower/arch/dado.png";
 import wall from "../assets/tower/arch/wall.png";
+import { INK, at, ell, group, imageRounded as image, path, pointed } from "../svg";
+import { checkerFloor, ROWS, rowY, VANISH } from "./checker-floor";
 
 const FLOOR = 522;
-const INK = "#3a2418";
 const TURQ = "#2fa3a0";
 const AQUA = "#4cc3b8";
 const MINT = "#7fd0b5";
@@ -54,29 +55,10 @@ const DEEP = "#5a3a28";
 const GOLD = "#e0b04a";
 const BRASS = "#c9953f";
 
-const image = (href: string, x: number, y: number, w: number, h = w): string =>
-  `<image href="${href}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" preserveAspectRatio="none"/>`;
-const group = (cls: string, content: string, style = ""): string =>
-  `<g class="${cls}"${style ? ` style="${style}"` : ""}>${content}</g>`;
-const at = (x: number, y: number, content: string, extra = ""): string =>
-  `<g transform="translate(${x} ${y})${extra}">${content}</g>`;
 const rect = (x: number, y: number, w: number, h: number, fill: string, r = 3, sw = 4): string =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${INK}" stroke-width="${sw}" stroke-linejoin="round"/>`;
-const path = (d: string, fill: string, w = 4): string =>
-  `<path d="${d}" fill="${fill}" stroke="${INK}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`;
-const ell = (cx: number, cy: number, rx: number, ry: number, fill: string, w = 4): string =>
-  `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${fill}" stroke="${INK}" stroke-width="${w}"/>`;
 const shadow = (x: number, y: number, rx: number, ry: number, o = 0.26): string =>
   `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${INK}" opacity="${o}"/>`;
-
-/** Arco acuto (a sesto acuto): due archi di cerchio che si incontrano in chiave. */
-function pointed(cx: number, half: number, spring: number, apex: number, bottom: number): string {
-  const R = 1.25 * Math.hypot(half, spring - apex);
-  return (
-    `M ${cx - half} ${bottom} V ${spring} A ${R.toFixed(1)} ${R.toFixed(1)} 0 0 1 ${cx} ${apex} ` +
-    `A ${R.toFixed(1)} ${R.toFixed(1)} 0 0 1 ${cx + half} ${spring} V ${bottom} Z`
-  );
-}
 
 /* --- Moduli ripetuti ------------------------------------------------------ */
 
@@ -279,42 +261,16 @@ function minaret(cx: number): string {
 }
 
 /** Pavimento a maioliche avorio e verde acqua, in prospettiva (punto di fuga al centro). */
-const VANISH = 250;
-const ROWS = [1, 0.86, 0.74, 0.64, 0.55, 0.48, 0.42, 0.36, 0.31, 0.27];
-const rowY = (k: number): number => VANISH + (FLOOR - VANISH) / (ROWS[k] ?? 0.27);
-
-function floor(): string {
-  const cx = 640;
-  const tiles: string[] = [];
-  for (let k = 0; k < ROWS.length - 1; k += 1) {
-    const s0 = 1 / (ROWS[k] ?? 1);
-    const s1 = 1 / (ROWS[k + 1] ?? 1);
-    const y0 = rowY(k);
-    const y1 = rowY(k + 1);
-    for (let i = -22; i <= 22; i += 1) {
-      const x = i * 100;
-      const pts = [
-        [cx + x * s0, y0],
-        [cx + (x + 100) * s0, y0],
-        [cx + (x + 100) * s1, y1],
-        [cx + x * s1, y1],
-      ]
-        .map(([px, py]) => `${(px ?? 0).toFixed(1)},${(py ?? 0).toFixed(1)}`)
-        .join(" ");
-      tiles.push(
-        `<polygon points="${pts}" fill="${(i + k) % 2 ? IVORY : MINT}" stroke="${SHADE}" stroke-width="2"/>`,
-      );
-    }
-  }
-  const last = rowY(ROWS.length - 1);
-  return (
-    `<rect x="-1300" y="${FLOOR}" width="3900" height="${last - FLOOR + 400}" fill="${MINT}"/>` +
-    tiles.join("") +
-    `<defs><linearGradient id="md-floor-shade" gradientUnits="userSpaceOnUse" x1="0" y1="${FLOOR}" x2="0" y2="${FLOOR + 200}"><stop offset="0" stop-color="#2a140c" stop-opacity="0.32"/><stop offset="1" stop-color="#2a140c" stop-opacity="0"/></linearGradient></defs>` +
-    `<rect x="-1300" y="${FLOOR}" width="3900" height="200" fill="url(#md-floor-shade)"/>` +
-    `<rect x="-1300" y="${FLOOR - 6}" width="3900" height="12" fill="${OCHRE}" stroke="${INK}" stroke-width="4"/>`
-  );
-}
+const floor = (): string =>
+  checkerFloor({
+    floor: FLOOR,
+    light: IVORY,
+    dark: MINT,
+    joint: SHADE,
+    skirting: OCHRE,
+    shadeId: "md-floor-shade",
+    shade: 0.32,
+  });
 
 /* --- Il mosaico del pavimento (a sala completata) ------------------------- */
 
@@ -417,7 +373,7 @@ function floorMosaic(): string {
       }
     }
   }
-  const last = rowY(ROWS.length - 1);
+  const last = rowY(FLOOR, ROWS.length - 1);
   out.push(`<rect x="-1300" y="${last.toFixed(1)}" width="3900" height="1800" fill="${MINT}"/>`);
   return group("when-on", out.join("") + frames.join(""));
 }
@@ -455,7 +411,7 @@ function completion(): string {
     group(
       "when-on sky-fade",
       chain +
-        at(PISHTAQ.cx, STAR_Y, `<g class="md-center md-turn" style="--t:30s">${star(26)}</g>`),
+        at(PISHTAQ.cx, STAR_Y, `<g class="fill-center md-turn" style="--t:30s">${star(26)}</g>`),
     )
   );
 }
@@ -569,7 +525,7 @@ function starwheelMechanism(): string {
   const niche = pointed(0, 124, -190, -322, -34);
   const astro =
     `<circle r="86" fill="${IVORY}" stroke="${INK}" stroke-width="3"/>` +
-    `<g class="md-center md-wheel" style="transform:rotate(14deg)">${rosette(72)}</g>` +
+    `<g class="fill-center md-wheel" style="transform:rotate(14deg)">${rosette(72)}</g>` +
     degreeScale(81) +
     image(rete, -256 * k, -274 * k, 512 * k) +
     `<line x1="-84" y1="0" x2="84" y2="0" stroke="${INK}" stroke-width="2.5" stroke-dasharray="6 5"/>` +
@@ -598,7 +554,7 @@ function portalsMechanism(): string {
   const BASE = 24;
   const halfBase = gx + W / 2 + 16;
   const halo = (cx: number, id: string): string =>
-    `<ellipse class="md-glow md-center" cx="${cx}" cy="${-BASE - H / 2}" rx="${W * 0.9}" ry="${H * 0.62}" fill="url(#${id})"/>`;
+    `<ellipse class="md-glow fill-center" cx="${cx}" cy="${-BASE - H / 2}" rx="${W * 0.9}" ry="${H * 0.62}" fill="url(#${id})"/>`;
   const gradient = (id: string, c: string): string =>
     `<defs><radialGradient id="${id}"><stop offset="0" stop-color="${c}" stop-opacity="0.85"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient></defs>`;
   const portal = (cx: number, field: string, id: string): string =>
@@ -729,7 +685,7 @@ function harmonicMechanism(): string {
   const rings = [0, 1, 2]
     .map((i) =>
       group(
-        "md-ring md-center",
+        "md-ring fill-center",
         `<ellipse cx="0" cy="${DOME_TOP + 95}" rx="160" ry="150" fill="none" stroke="${MINT}" stroke-width="5"/>`,
         `--d:${(i * 1.2).toFixed(1)}s`,
       ),
@@ -738,12 +694,12 @@ function harmonicMechanism(): string {
   const finial =
     `<line x1="0" y1="${DOME_TOP + 2}" x2="0" y2="${DOME_TOP - 26}" stroke="${INK}" stroke-width="7" stroke-linecap="round"/>` +
     `<line x1="0" y1="${DOME_TOP + 2}" x2="0" y2="${DOME_TOP - 26}" stroke="${GOLD}" stroke-width="3" stroke-linecap="round"/>` +
-    `<g class="md-tip md-center">${ell(0, DOME_TOP - 8, 7, 7, GOLD, 3)}${ell(0, DOME_TOP - 28, 4, 4, GOLD, 2.5)}</g>`;
+    `<g class="md-tip fill-center">${ell(0, DOME_TOP - 8, 7, 7, GOLD, 3)}${ell(0, DOME_TOP - 28, 4, 4, GOLD, 2.5)}</g>`;
   return (
     group(
       "when-on",
       `<defs><radialGradient id="md-dome-glow"><stop offset="0" stop-color="${MINT}" stop-opacity="0.8"/><stop offset="1" stop-color="${MINT}" stop-opacity="0"/></radialGradient></defs>` +
-        `<ellipse class="md-glow md-center" cx="0" cy="${DOME_TOP + 150}" rx="230" ry="230" fill="url(#md-dome-glow)"/>` +
+        `<ellipse class="md-glow fill-center" cx="0" cy="${DOME_TOP + 150}" rx="230" ry="230" fill="url(#md-dome-glow)"/>` +
         rings,
     ) +
     stairs() +

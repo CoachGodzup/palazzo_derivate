@@ -46,29 +46,14 @@ import rock from "../assets/treasure/rock_center.svg";
 import chain from "../assets/tower/kenney/chain.svg";
 import column from "../assets/tower/arch/column.png";
 import { torch } from "../torch";
+import { INK, at, group, image, tiled } from "../svg";
 
 /** Quota del pavimento, uguale a quella della torre. */
 const FLOOR = 522;
 /** Base della parete di roccia: sotto c'è lo zoccolo di muratura. */
 const WALL_BOTTOM = FLOOR - 64;
-const INK = "#3a2418";
 const GOLD = "#ffcc00";
 const GOLD_LIGHT = "#fff27a";
-
-const image = (href: string, x: number, y: number, width: number, height = width): string =>
-  `<image href="${href}" x="${x}" y="${y}" width="${width}" height="${height}" preserveAspectRatio="none"/>`;
-const group = (className: string, content: string): string =>
-  `<g class="${className}">${content}</g>`;
-const at = (x: number, y: number, content: string): string =>
-  `<g transform="translate(${x} ${y})">${content}</g>`;
-
-/** Fascia orizzontale ottenuta ripetendo un'immagine. */
-function tiled(id: string, href: string, y: number, w: number, h: number, height = h): string {
-  return (
-    `<defs><pattern id="${id}" x="0" y="${y}" width="${w}" height="${h}" patternUnits="userSpaceOnUse">${image(href, 0, 0, w + 0.5, h + 0.5)}</pattern></defs>` +
-    `<rect x="-1300" y="${y}" width="3900" height="${height}" fill="url(#${id})"/>`
-  );
-}
 
 /* --- Monete: un solo modulo, riusato con <use> ----------------------------- */
 
@@ -228,7 +213,7 @@ function floorDecor(): string {
     rug(toU(736, 660), toU(904, 660), 630, 716, TEAL) +
     coinHeap(430, 800, 0.7, 3) +
     coinHeap(850, 800, 0.7, 3);
-  return runner + group("tr-land", landscape) + group("tr-port", portrait);
+  return runner + group("only-landscape", landscape) + group("only-portrait", portrait);
 }
 
 /** A stanza finita: il pavimento si scalda alla luce delle torce e dello spiraglio. */

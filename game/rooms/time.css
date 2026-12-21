@@ -16,7 +16,8 @@
   animation-delay: 2s;
 }
 
-/* --- Fasi: `tm-from-N` compare dalla fase N, `tm-until-N` sparisce ------------ */
+/* --- Fasi: `tm-from-N` compare dalla fase N, `tm-until-N` sparisce ------------
+   `data-phases` elenca le fasi raggiunte («1 2 3»): `~="3"` vuol dire dalla terza in poi. */
 
 [class*="tm-from-"],
 [class*="tm-until-"],
@@ -29,45 +30,16 @@
   opacity: 0;
 }
 
-.room-stage:is(
-    [data-phase="1"],
-    [data-phase="2"],
-    [data-phase="3"],
-    [data-phase="4"],
-    [data-phase="5"],
-    [data-phase="6"],
-    .is-complete
-  )
-  .tm-from-1,
-.room-stage:is(
-    [data-phase="2"],
-    [data-phase="3"],
-    [data-phase="4"],
-    [data-phase="5"],
-    [data-phase="6"],
-    .is-complete
-  )
-  .tm-from-2,
-.room-stage:is([data-phase="3"], [data-phase="4"], [data-phase="5"], [data-phase="6"], .is-complete)
-  .tm-from-3,
-.room-stage:is([data-phase="4"], [data-phase="5"], [data-phase="6"], .is-complete) .tm-from-4,
-.room-stage:is([data-phase="5"], [data-phase="6"], .is-complete) .tm-from-5 {
+.room-stage[data-phases~="2"] .tm-from-2,
+.room-stage[data-phases~="3"] .tm-from-3,
+.room-stage[data-phases~="4"] .tm-from-4,
+.room-stage[data-phases~="5"] .tm-from-5 {
   opacity: 1;
 }
 
-.room-stage:is(
-    [data-phase="2"],
-    [data-phase="3"],
-    [data-phase="4"],
-    [data-phase="5"],
-    [data-phase="6"],
-    .is-complete
-  )
-  .tm-until-2,
-.room-stage:is([data-phase="3"], [data-phase="4"], [data-phase="5"], [data-phase="6"], .is-complete)
-  .tm-until-3,
-.room-stage:is([data-phase="4"], [data-phase="5"], [data-phase="6"], .is-complete) .tm-until-4,
-.room-stage:is([data-phase="5"], [data-phase="6"], .is-complete) .tm-until-5 {
+.room-stage[data-phases~="2"] .tm-until-2,
+.room-stage[data-phases~="4"] .tm-until-4,
+.room-stage[data-phases~="5"] .tm-until-5 {
   opacity: 0;
 }
 
@@ -202,7 +174,7 @@
 }
 
 .tm-gear {
-  animation: tm-spin 22s linear infinite;
+  animation: spin 22s linear infinite;
   animation-play-state: paused;
 }
 
@@ -211,39 +183,19 @@
   animation-duration: 16s;
 }
 
-.room-stage:is(
-    [data-phase="2"],
-    [data-phase="3"],
-    [data-phase="4"],
-    [data-phase="5"],
-    [data-phase="6"],
-    .is-complete
-  )
-  .tm-gear {
+.room-stage[data-phases~="2"] .tm-gear {
   animation-play-state: running;
 }
 
 .layer.is-on .tm-seal-ring {
-  animation: tm-spin 26s linear infinite;
-}
-
-@keyframes tm-spin {
-  to {
-    transform: rotate(360deg);
-  }
+  animation: spin 26s linear infinite;
 }
 
 /* --- Fiamme azzurre dei bracieri (fase 4) ----------------------------------- */
 
 .tm-flicker {
   transform-origin: 50% 100%;
-  animation: tm-flicker 0.9s ease-in-out infinite alternate;
-}
-
-@keyframes tm-flicker {
-  to {
-    transform: scale(0.92, 1.08);
-  }
+  animation: flicker 0.9s ease-in-out infinite alternate;
 }
 
 /* --- La clessidra ------------------------------------------------------------ */
@@ -254,8 +206,7 @@
   transition: fill 1.6s ease;
 }
 
-.room-stage:is([data-phase="3"], [data-phase="4"], [data-phase="5"], [data-phase="6"], .is-complete)
-  .tm-sand {
+.room-stage[data-phases~="3"] .tm-sand {
   fill: #f0c46a;
 }
 
@@ -269,8 +220,7 @@
   transition: color 1.6s ease;
 }
 
-.room-stage:is([data-phase="3"], [data-phase="4"], [data-phase="5"], [data-phase="6"], .is-complete)
-  .fo-sand {
+.room-stage[data-phases~="3"] .fo-sand {
   color: #f0c46a;
 }
 
@@ -286,13 +236,11 @@
   clip-path: inset(0 0 0 0);
 }
 
-.room-stage:is([data-phase="3"], [data-phase="4"], [data-phase="5"], [data-phase="6"], .is-complete)
-  .tm-sand-top {
+.room-stage[data-phases~="3"] .tm-sand-top {
   clip-path: inset(50% 0 0 0);
 }
 
-.room-stage:is([data-phase="3"], [data-phase="4"], [data-phase="5"], [data-phase="6"], .is-complete)
-  .tm-sand-bottom {
+.room-stage[data-phases~="3"] .tm-sand-bottom {
   clip-path: inset(35% 0 0 0);
 }
 

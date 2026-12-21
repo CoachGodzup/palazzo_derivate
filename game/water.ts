@@ -13,25 +13,25 @@
  * al punto del piano (più lontano in alto): le celle in alto sono più piccole e
  * strette, quelle in basso più grandi, e tutto è schiacciato in verticale.
  *
- * Un solo contesto WebGL fuori schermo serve tutte le superfici d'acqua: per
- * ognuna disegna e copia il risultato sul suo `<canvas>` (dentro un
- * `<foreignObject>`, vedi `waterSurface`). Le superfici nascoste (altro
- * layout, scena spenta) si saltano. Con `prefers-reduced-motion` ogni
- * superficie si disegna una volta sola, ferma. Senza WebGL resta il colore piatto
- * di sotto.
+ * Ciclo, contesto WebGL e superfici da saltare: `surface.ts`. Con
+ * `prefers-reduced-motion` ogni superficie si disegna una volta sola, ferma.
+ * Senza WebGL resta il colore piatto di sotto.
  */
+
+import { canvasSize, startSurfaces, type Uniforms } from "./surface";
 
 /** Pixel del canvas per unità di scena. */
 const RES = 1.5;
-const FPS = 30;
 /** Schiacciamento verticale predefinito del piano d'acqua visto di sbieco. */
 const SQUASH = 0.36;
 /** Istante del fotogramma fermo, in secondi. */
 const STILL_TIME = 4;
+/** Disegni al secondo del Voronoi, che scorre piano. */
+const SLOW_FPS = 15;
+/** Durata del giro degli zampilli, in secondi interi: si registra e si ripassa. */
+const SPRAY_LOOP = 3;
 /** Classe dei canvas d'acqua. */
 const CLASS = "fo-water";
-
-const VERT = `attribute vec2 a; void main() { gl_Position = vec4(a, 0.0, 1.0); }`;
 
 const FRAG = `
 precision highp float;
@@ -45,7 +45,11 @@ uniform vec4 uG0;       // suolo: origine del canvas (x, y) in scena, centro di 
 uniform vec3 uG1;       // suolo: quota y0 di k0, pendenza di k su y, profondità F
 uniform float uCell;    // vasca: moltiplicatore della grandezza delle celle
 uniform float uSquash;  // vasca: schiacciamento verticale (1 = visto di fronte)
-uniform float uMode;    // 0 vasca (piano di sbieco), 1 cascata verso il basso, 2 cascata verso destra, 3 suolo
+uniform float uMode;    // 0 vasca (piano di sbieco), 1 cascata verso il basso, 2 cascata verso destra, 3 suolo, 4 zampillo
+uniform vec4 uSprayA;   // zampillo: numero di gocce, apertura, salita, ricaduta
+uniform vec4 uSprayB;   // secondo getto dello stesso zampillo (0 gocce = non c'è)
+uniform vec4 uSprayT;   // periodo e raggio del primo getto, poi del secondo
+uniform vec2 uSprayO;   // sorgente dello zampillo, dall'angolo in alto a sinistra
 uniform vec3 uEdge;     // cascata: semilarghezza alla sorgente e alla foce (unità di scena), schiuma di labbro e base (0/1)
 
 const float CELL = 62.0;   // lato di una cella al bordo vicino, in unità di scena
@@ -122,11 +126,83 @@ vec4 waterfall(float along, float x, float t, float across, float len, float gra
   return vec4(col * alpha, alpha);
 }
 
+// Zampillo: ogni goccia è una macchia morbida e le macchie si sommano, così le
+// gocce vicine si fondono in un getto solo. Dove l'acqua è sottile c'è schiuma
+// chiara, dove è densa il cuore azzurro (l'idea è di «2D Fountain» di
+// CasualGarageCoder, MIT; lì le macchie sono particelle, qui una formula).
+// Tutto si ripete ogni SPRAY_LOOP secondi: periodi e pulsazioni ci stanno un numero
+// intero di volte, così il giro registrato da «surface.ts» si chiude senza salti.
+const float SPRAY_LOOP = ${SPRAY_LOOP}.0;
+const int MAX_DROPS = 16;
+float whole(float dur) { return SPRAY_LOOP / floor(SPRAY_LOOP / dur + 0.5); }
+float beat(float w) { return 6.2831853 * floor(w * SPRAY_LOOP / 6.2831853 + 0.5) / SPRAY_LOOP; }
+const int FOAM = 6;
+float blob(vec2 d, float r) {
+  float q = max(0.0, 1.0 - dot(d, d) / (r * r * 5.3));
+  return q * q;
+}
+float spray(vec2 p, vec4 jet, float period, float radius, float t) {
+  float sum = 0.0;
+  for (int i = 0; i < MAX_DROPS; i++) {
+    float n = float(i);
+    if (n >= jet.x) break;
+    float side = mod(n, 2.0) < 0.5 ? -1.0 : 1.0;
+    float dx = side * jet.y * (0.35 + 0.65 * fract((n + 1.0) * 0.618));
+    float rise = jet.z * (0.6 + 0.4 * fract((n + 1.0) * 0.414));
+    float dur = whole(period * (0.8 + 0.5 * fract((n + 1.0) * 0.731)));
+    float r = radius * (0.75 + 0.5 * fract((n + 1.0) * 0.277));
+    float u = fract(t / dur + n / jet.x);
+    // Sale rallentando fino al 38% della corsa, poi ricade accelerando.
+    float up = 1.0 - u / 0.38;
+    float down = (u - 0.38) / 0.62;
+    float y = u < 0.38 ? -rise * (1.0 - up * up) : mix(-rise, jet.w, down * down);
+    sum += blob(p - vec2(dx * u, y), r) * smoothstep(0.0, 0.1, u) * (1.0 - smoothstep(0.88, 1.0, u));
+  }
+  // Gli zampilli alti hanno una colonna d'acqua, che pulsa e si assottiglia in cima.
+  if (jet.z > 30.0) {
+    float h = jet.z * (0.72 + 0.06 * sin(t * beat(5.3)) + 0.04 * sin(t * beat(8.9)));
+    float k = clamp(-p.y / h, 0.0, 1.0);
+    float sway = sin(t * beat(4.0) + p.y * 0.14) * radius * 0.35 * k;
+    sum += 1.25 * blob(vec2(p.x - sway, p.y + k * h), radius * mix(1.25, 0.75, k));
+  }
+  return sum;
+}
+// La schiuma dove l'acqua ricade: sbuffi bassi e larghi che si toccano e respirano.
+float foam(vec2 p, vec4 jet, float radius, float t) {
+  float sum = 0.0;
+  float size = max(radius * 0.8, jet.y * 0.12);
+  for (int i = 0; i < FOAM; i++) {
+    float n = float(i);
+    float h = fract((n + 1.0) * 0.618);
+    float puff = 0.5 + 0.5 * sin(t * beat(1.7 + 2.6 * h) + n * 2.4);
+    float bx = jet.y * 0.62 * ((n + 0.7 * h) / float(FOAM - 1) * 2.0 - 1.1);
+    sum += blob((p - vec2(bx, jet.w)) * vec2(1.0, 1.9), size * (0.7 + 0.35 * h + 0.35 * puff));
+  }
+  return sum;
+}
+
 void main() {
   float v = 1.0 - gl_FragCoord.y / uRes.y;           // 0 in alto (lontano), 1 in basso
   float x = gl_FragCoord.x / uRes.x * uSize.x;
   float t = uTime * uSpeed;
   vec2 o = vec2(uSeed * 7.31, uSeed * 3.17);
+  if (uMode > 3.5) {
+    vec2 p = vec2(x, v * uSize.y) - uSprayO;
+    float f = spray(p, uSprayA, uSprayT.x, uSprayT.y, t) + spray(p, uSprayB, uSprayT.z, uSprayT.w, t);
+    // Un pixel e il filo di contorno, misurati sul campo al bordo di una goccia.
+    float px = 0.65 / uSprayT.y * uSize.x / uRes.x;
+    float rim = 0.65 / uSprayT.y * 0.7;
+    float a = smoothstep(0.6 - px, 0.6 + px, f);
+    vec3 c = mix(vec3(0.290, 0.639, 0.878), vec3(0.953, 0.984, 1.0), smoothstep(0.6 + rim - px, 0.6 + rim + px, f));
+    c = mix(c, vec3(0.608, 0.859, 1.0), smoothstep(1.0 - px, 1.0 + px, f));
+    c = mix(c, vec3(0.486, 0.796, 1.0), smoothstep(1.5 - px, 1.5 + px, f));
+    // La schiuma sta davanti, bianca e senza contorno, con un'ombra celeste in basso.
+    float g = foam(p, uSprayA, uSprayT.y, t);
+    float b = smoothstep(0.6 - px, 0.6 + px, g);
+    vec3 white = mix(vec3(0.780, 0.906, 0.984), vec3(0.965, 0.988, 1.0), smoothstep(0.95 - px, 0.95 + px, g));
+    gl_FragColor = vec4(mix(c * a, white, b), max(a, b));
+    return;
+  }
   if (uMode > 0.5 && uMode < 2.5) {
     bool turn = uMode > 1.5;                           // 2: il flusso va verso destra
     float across = turn ? uSize.y : uSize.x;
@@ -181,112 +257,54 @@ void main() {
 }
 `;
 
-interface Renderer {
-  gl: WebGLRenderingContext;
-  canvas: HTMLCanvasElement;
-  uRes: WebGLUniformLocation | null;
-  uSize: WebGLUniformLocation | null;
-  uTime: WebGLUniformLocation | null;
-  uSeed: WebGLUniformLocation | null;
-  uSpeed: WebGLUniformLocation | null;
-  uMode: WebGLUniformLocation | null;
-  uEdge: WebGLUniformLocation | null;
-  uShift: WebGLUniformLocation | null;
-  uCell: WebGLUniformLocation | null;
-  uSquash: WebGLUniformLocation | null;
-  uG0: WebGLUniformLocation | null;
-  uG1: WebGLUniformLocation | null;
+/** Numeri separati da virgole in un `data-*`. */
+const list = (text?: string): number[] => (text ? text.split(",").map(Number) : []);
+
+/**
+ * Vasche e suolo (Voronoi) scorrono piano: bastano `SLOW_FPS` disegni al secondo,
+ * metà superfici a un passo e metà all'altro, secondo il seme. Le cascate no.
+ */
+function waterKey({ dataset: d }: HTMLCanvasElement, time: number, still: boolean): string {
+  if (still) return "still";
+  if (d.mode !== "0" && d.mode !== "3") return String(time);
+  const turn = Math.round(Number(d.seed) * 100) % 2 === 0 ? 0 : 0.5;
+  return String(Math.floor(time * SLOW_FPS + turn));
 }
 
-function createRenderer(): Renderer | null {
-  const canvas = document.createElement("canvas");
-  canvas.width = 64;
-  canvas.height = 64;
-  const gl = canvas.getContext("webgl", {
-    alpha: true,
-    premultipliedAlpha: true,
-    antialias: false,
-  });
-  if (!gl) return null;
-  const compile = (type: number, source: string): WebGLShader | null => {
-    const shader = gl.createShader(type);
-    if (!shader) return null;
-    gl.shaderSource(shader, source);
-    gl.compileShader(shader);
-    return gl.getShaderParameter(shader, gl.COMPILE_STATUS) ? shader : null;
-  };
-  const vs = compile(gl.VERTEX_SHADER, VERT);
-  const fs = compile(gl.FRAGMENT_SHADER, FRAG);
-  const program = gl.createProgram();
-  if (!vs || !fs) return null;
-  gl.attachShader(program, vs);
-  gl.attachShader(program, fs);
-  gl.linkProgram(program);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null;
-  gl.useProgram(program);
-  const buffer = gl.createBuffer();
-  gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-  const attribute = gl.getAttribLocation(program, "a");
-  gl.enableVertexAttribArray(attribute);
-  gl.vertexAttribPointer(attribute, 2, gl.FLOAT, false, 0, 0);
-  const at = (name: string): WebGLUniformLocation | null => gl.getUniformLocation(program, name);
+function waterUniforms({ dataset: d }: HTMLCanvasElement, time: number, still: boolean): Uniforms {
+  const [edgeTop = 0, edgeBottom = 0, foam = 0] = list(d.edge);
+  const [gx = 0, gy = 0, gcx = 0, gk0 = 1, gy0 = 0, gslope = 0, gdepth = 1] = list(d.ground);
+  const spray = list(d.spray);
   return {
-    gl,
-    canvas,
-    uRes: at("uRes"),
-    uSize: at("uSize"),
-    uTime: at("uTime"),
-    uSeed: at("uSeed"),
-    uSpeed: at("uSpeed"),
-    uMode: at("uMode"),
-    uEdge: at("uEdge"),
-    uShift: at("uShift"),
-    uCell: at("uCell"),
-    uSquash: at("uSquash"),
-    uG0: at("uG0"),
-    uG1: at("uG1"),
+    uTime: still ? STILL_TIME : time,
+    uSize: [Number(d.w), Number(d.h)],
+    uSeed: Number(d.seed),
+    uSpeed: Number(d.speed),
+    uMode: Number(d.mode),
+    uEdge: [edgeTop, edgeBottom, foam],
+    uShift: Number(d.shift ?? 0),
+    uCell: Number(d.cell ?? 1),
+    uSquash: Number(d.squash ?? SQUASH),
+    uG0: [gx, gy, gcx, gk0],
+    uG1: [gy0, gslope, gdepth],
+    ...(spray.length > 0 && {
+      uSprayA: spray.slice(0, 4),
+      uSprayB: spray.slice(4, 8),
+      uSprayT: spray.slice(8, 12),
+      uSprayO: spray.slice(12, 14),
+    }),
   };
 }
 
-/** Disegna una superficie: shader sul contesto condiviso, poi copia sul suo canvas. */
-function paint(r: Renderer, target: HTMLCanvasElement, time: number): void {
-  const w = target.width;
-  const h = target.height;
-  if (r.canvas.width < w || r.canvas.height < h) {
-    r.canvas.width = Math.max(r.canvas.width, w);
-    r.canvas.height = Math.max(r.canvas.height, h);
-  }
-  const { gl } = r;
-  gl.viewport(0, 0, w, h);
-  gl.uniform2f(r.uRes, w, h);
-  gl.uniform2f(r.uSize, Number(target.dataset.w), Number(target.dataset.h));
-  gl.uniform1f(r.uTime, time);
-  gl.uniform1f(r.uSeed, Number(target.dataset.seed));
-  gl.uniform1f(r.uSpeed, Number(target.dataset.speed));
-  gl.uniform1f(r.uMode, Number(target.dataset.mode));
-  const [edgeTop = 0, edgeBottom = 0, foam = 0] = (target.dataset.edge ?? "")
-    .split(",")
-    .map(Number);
-  gl.uniform3f(r.uEdge, edgeTop, edgeBottom, foam);
-  gl.uniform1f(r.uShift, Number(target.dataset.shift ?? 0));
-  gl.uniform1f(r.uCell, Number(target.dataset.cell ?? 1));
-  gl.uniform1f(r.uSquash, Number(target.dataset.squash ?? SQUASH));
-  const [gx = 0, gy = 0, gcx = 0, gk0 = 1, gy0 = 0, gslope = 0, gdepth = 1] = (
-    target.dataset.ground ?? ""
-  )
-    .split(",")
-    .map(Number);
-  gl.uniform4f(r.uG0, gx, gy, gcx, gk0);
-  gl.uniform3f(r.uG1, gy0, gslope, gdepth);
-  gl.clearColor(0, 0, 0, 0);
-  gl.clear(gl.COLOR_BUFFER_BIT);
-  gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-  const ctx = target.getContext("2d");
-  // Il viewport parte in basso a sinistra: la nostra area è nell'angolo in basso.
-  ctx?.clearRect(0, 0, w, h);
-  ctx?.drawImage(r.canvas, 0, r.canvas.height - h, w, h, 0, 0, w, h);
-}
+/** Accende l'acqua: conta solo la prima chiamata. */
+const startWater = (): void =>
+  startSurfaces({
+    className: CLASS,
+    fragment: FRAG,
+    key: waterKey,
+    loop: ({ dataset }) => (dataset.spray ? SPRAY_LOOP : undefined),
+    uniforms: waterUniforms,
+  });
 
 let seedCounter = 0;
 
@@ -354,62 +372,55 @@ export function waterSurface(
     squash = SQUASH,
   } = options;
   const seed = fixedSeed ?? (seedCounter++ * 0.37) % 5;
-  const pw = Math.max(1, Math.round(width * res));
-  const ph = Math.max(1, Math.round(height * res));
   const mode = ground ? 3 : fall ? (fall.turn ? 2 : 1) : 0;
   const edge = fall ? `${fall.top},${fall.bottom},${fall.foam === false ? 0 : 1}` : "0,0,0";
   return (
     `<foreignObject width="${width}" height="${height}">` +
-    `<canvas xmlns="http://www.w3.org/1999/xhtml" class="${CLASS}" width="${pw}" height="${ph}" ` +
+    `<canvas xmlns="http://www.w3.org/1999/xhtml" class="${CLASS}" ${canvasSize(width, height, res)} ` +
     `data-w="${width}" data-h="${height}" data-seed="${seed.toFixed(2)}" data-speed="${fast ? 1.6 : 1}" data-mode="${mode}" data-edge="${edge}" data-shift="${shift}" data-cell="${cell}" data-squash="${squash}" ` +
     `data-ground="${ground ? [ground.x, ground.y, ground.cx, ground.k0, ground.y0, ground.slope, ground.depth].join(",") : ""}" ` +
     `style="display:block;width:100%;height:100%"></canvas></foreignObject>`
   );
 }
 
-let started = false;
+/** Un getto di gocce: quante, quanto si aprono, salgono e ricadono (unità di scena). */
+export interface SprayJet {
+  /** Al massimo 16 (`MAX_DROPS` nello shader). */
+  count: number;
+  spread: number;
+  rise: number;
+  /** Quanto scendono sotto la sorgente (predefinito 0). */
+  fall?: number;
+  /** Durata media di un salto, in secondi (predefinito 1,6). */
+  period?: number;
+  /** Raggio medio di una goccia (predefinito 2). */
+  r?: number;
+}
 
-/** Accende il ciclo: va chiamata una volta; le chiamate successive non fanno nulla. */
-export function startWater(): void {
-  if (started || typeof window === "undefined") return;
-  started = true;
-  // Dopo il primo disegno della scena: il contesto WebGL non deve ritardarla.
-  window.setTimeout(() => {
-    const renderer = createRenderer();
-    if (!renderer) return;
-    const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
-    const surfaces = document.getElementsByClassName(CLASS) as HTMLCollectionOf<HTMLCanvasElement>;
-    const start = performance.now();
-    let last = 0;
-    const tick = (now: number): void => {
-      window.requestAnimationFrame(tick);
-      if (now - last < 1000 / FPS) return;
-      last = now;
-      const time = (now - start) / 1000;
-      const stage = document.getElementById("room-stage");
-      for (const surface of Array.from(surfaces)) {
-        // Immobile (un solo fotogramma) con `prefers-reduced-motion` e, per l'acqua
-        // dello sfondo, finché la sala è spenta: parte quando la sala si accende.
-        const still =
-          reduced ||
-          (surface.closest(".layer-background") !== null &&
-            !(stage?.classList.contains("is-complete") ?? false));
-        const mode = still ? "still" : "live";
-        if (still && surface.dataset.drawn === mode) continue;
-        // Nascosta (altro layout, scena spenta): niente da disegnare.
-        if (surface.getClientRects().length === 0) continue;
-        const box = surface.getBoundingClientRect();
-        if (
-          box.bottom < 0 ||
-          box.top > window.innerHeight ||
-          box.right < 0 ||
-          box.left > window.innerWidth
-        )
-          continue;
-        paint(renderer, surface, still ? STILL_TIME : time);
-        surface.dataset.drawn = mode;
-      }
-    };
-    window.requestAnimationFrame(tick);
-  }, 0);
+/** Pixel per unità di scena degli zampilli: le gocce sono piccole. */
+const SPRAY_RES = 2.5;
+
+/**
+ * Uno zampillo con la sorgente in (x, y): uno o due getti di gocce, in un solo
+ * canvas. Senza WebGL non si vede; con `prefers-reduced-motion` lo nasconde il CSS.
+ */
+export function spraySurface(x: number, y: number, first: SprayJet, second?: SprayJet): string {
+  startWater();
+  const jets = second ? [first, second] : [first];
+  const margin = Math.max(...jets.map((jet) => (jet.r ?? 2) * 1.8)) + 1;
+  const left = Math.max(...jets.map((jet) => jet.spread)) + margin;
+  const up = Math.max(...jets.map((jet) => jet.rise)) + margin;
+  const width = 2 * left;
+  const height = up + Math.max(...jets.map((jet) => jet.fall ?? 0)) + margin;
+  const shape = (jet?: SprayJet): number[] =>
+    jet ? [jet.count, jet.spread, jet.rise, jet.fall ?? 0] : [0, 0, 0, 0];
+  const timing = (jet?: SprayJet): number[] => [jet?.period ?? 1.6, jet?.r ?? 2];
+  const data = [...shape(first), ...shape(second), ...timing(first), ...timing(second), left, up];
+  return (
+    `<g class="fo-spray" transform="translate(${x - left} ${y - up})">` +
+    `<foreignObject width="${width}" height="${height}">` +
+    `<canvas xmlns="http://www.w3.org/1999/xhtml" class="${CLASS}" ${canvasSize(width, height, SPRAY_RES)} ` +
+    `data-w="${width}" data-h="${height}" data-seed="0" data-speed="1" data-mode="4" data-spray="${data.join(",")}" ` +
+    `style="display:block;width:100%;height:100%"></canvas></foreignObject></g>`
+  );
 }

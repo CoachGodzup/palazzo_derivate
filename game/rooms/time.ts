@@ -46,12 +46,12 @@ import skylineNight from "../assets/sky/skyline-night.png";
 import gearBrass from "../assets/tower/kenney/gear_brass.svg";
 import gearCopper from "../assets/tower/kenney/gear_copper.svg";
 import star from "../assets/tower/kenney/star.svg";
+import { INK, at, group, image, line } from "../svg";
 
 /** Quota del pavimento, uguale a quella della torre. */
 const FLOOR = 522;
 /** Davanzale delle finestre. */
 const SILL = 410;
-const INK = "#3a2418";
 const WOOD = "#b97a43";
 const GOLD = "#ffd35c";
 const LAPIS = "#2456b8";
@@ -69,16 +69,8 @@ const SEAL_PLACES = Object.fromEntries(
   SEALS.map((kind, i) => [kind, { x: i < 3 ? 488 : 792, y: SEAL_ROWS[i % 3], scale: 0.86 }]),
 );
 
-const image = (href: string, x: number, y: number, width: number, height = width): string =>
-  `<image href="${href}" x="${x}" y="${y}" width="${width}" height="${height}" preserveAspectRatio="none"/>`;
-const group = (className: string, content: string): string =>
-  `<g class="${className}">${content}</g>`;
-const at = (x: number, y: number, content: string): string =>
-  `<g transform="translate(${x} ${y})">${content}</g>`;
 const shadow = (cx: number, cy: number, rx: number): string =>
   `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="9" fill="${INK}" opacity="0.22"/>`;
-const line = (d: string, color: string, width: number, extra = ""): string =>
-  `<path d="${d}" fill="none" stroke="${color}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"${extra}/>`;
 const sparkle = (x: number, y: number, size = 40): string =>
   image(star, x - size / 2, y - size / 2, size);
 

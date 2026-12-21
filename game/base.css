@@ -1,0 +1,15 @@
+/*
+ * Le regole di base dei pulsanti, comuni al Palazzo e a Derivator.
+ */
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}

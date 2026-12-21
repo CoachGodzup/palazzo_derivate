@@ -45,15 +45,14 @@ import sailTeal from "../assets/bazaar/sail_teal.png";
 import pestleSvg from "../assets/kitchen/pestello-legno.svg";
 import column from "../assets/tower/arch/column.png";
 import dado from "../assets/tower/arch/dado.png";
-import doorLeft from "../assets/portale/door-left.svg";
-import doorRight from "../assets/portale/door-right.svg";
 import mihrab from "../assets/bazaar/mihrab.svg";
 import gearBrass from "../assets/tower/kenney/gear_brass.svg";
 import star from "../assets/tower/kenney/star.svg";
+import { INK, at, group, image, tiled } from "../svg";
+import { portalFrame } from "./portal";
 
 /** Quota del pavimento, uguale a quella della torre. */
 const FLOOR = 522;
-const INK = "#3a2418";
 
 /**
  * Misure del portale nello sfondo: altezza, scala, larghezza e bordi esterni.
@@ -61,23 +60,17 @@ const INK = "#3a2418";
  */
 const PORTAL = (() => {
   const height = 404;
-  const k = height / 856;
-  const width = 616 * k;
-  return { height, k, width, cx: 640, left: 640 - width / 2, right: 640 + width / 2 };
+  const cx = 640;
+  const frame = portalFrame(height, FLOOR, cx, "bz-door");
+  return { ...frame, height, cx, left: cx - frame.width / 2, right: cx + frame.width / 2 };
 })();
 
-const image = (href: string, x: number, y: number, width: number, height = width): string =>
-  `<image href="${href}" x="${x}" y="${y}" width="${width}" height="${height}" preserveAspectRatio="none"/>`;
-const group = (className: string, content: string): string =>
-  `<g class="${className}">${content}</g>`;
-const at = (x: number, y: number, content: string): string =>
-  `<g transform="translate(${x} ${y})">${content}</g>`;
 const sparkle = (x: number, y: number, size = 40): string =>
   image(star, x - size / 2, y - size / 2, size);
 
 /**
  * Fiamma a goccia disegnata a mano, come i bracieri della Camera del Tempo:
- * sagoma con contorno d'inchiostro, cuore chiaro e un lieve guizzo (`bz-flicker`).
+ * sagoma con contorno d'inchiostro, cuore chiaro e un lieve guizzo (`flicker`).
  * Alta `h`, con la base appoggiata alla quota `base`; `seed` sfasa il guizzo.
  */
 const flame = (
@@ -97,14 +90,6 @@ const flame = (
     `</g></g>`
   );
 };
-
-/** Fascia orizzontale ottenuta ripetendo un'immagine. */
-function tiled(id: string, href: string, y: number, w: number, h: number, height = h): string {
-  return (
-    `<defs><pattern id="${id}" x="0" y="${y}" width="${w}" height="${h}" patternUnits="userSpaceOnUse">${image(href, 0, 0, w + 0.5, h + 0.5)}</pattern></defs>` +
-    `<rect x="-1300" y="${y}" width="3900" height="${height}" fill="url(#${id})"/>`
-  );
-}
 
 /* --- Ampolle ------------------------------------------------------------- */
 
@@ -138,7 +123,7 @@ function flask({ x, y, s, id, liquid, surface, level, cork = false, wave = false
     `<defs><clipPath id="bz-clip-${id}"><path d="${FLASK_OUTER}"/></clipPath></defs>` +
     `<path d="${FLASK_OUTER}" fill="#e9f5ee"/>` +
     `<g clip-path="url(#bz-clip-${id})"><rect x="2040" y="${top}" width="230" height="${BASE - top + 6}" fill="${liquid}"/>` +
-    `<ellipse class="${wave ? "bz-surface bz-center" : ""}" cx="${CX}" cy="${top}" rx="80" ry="12" fill="${surface}"/></g>` +
+    `<ellipse class="${wave ? "bz-surface fill-center" : ""}" cx="${CX}" cy="${top}" rx="80" ry="12" fill="${surface}"/></g>` +
     `<path d="M2093 705 q-9 30 4 58" fill="none" stroke="#ffffff" stroke-width="${10}" stroke-linecap="round" opacity="0.8"/>` +
     `<path d="${FLASK_OUTER}" fill="none" stroke="${INK}" stroke-width="${w}" stroke-linejoin="round"/>` +
     (cork
@@ -206,7 +191,7 @@ function jar(x: number, y: number, s: number, color: string): string {
 }
 
 const bubble = (x: number, y: number, r: number, delay: number, dx: number, dy: number): string =>
-  `<circle class="bz-bubble bz-center" cx="${x}" cy="${y}" r="${r}" fill="#ffffff" fill-opacity="0.85" stroke="${INK}" stroke-width="3" style="--d:${delay}s;--dx:${dx}px;--dy:${dy}px"/>`;
+  `<circle class="bz-bubble fill-center" cx="${x}" cy="${y}" r="${r}" fill="#ffffff" fill-opacity="0.85" stroke="${INK}" stroke-width="3" style="--d:${delay}s;--dx:${dx}px;--dy:${dy}px"/>`;
 
 /* --- Sala ---------------------------------------------------------------- */
 
@@ -455,7 +440,7 @@ function potWithLiquid({
   return (
     pot(href, x, y, width) +
     `<ellipse cx="${mx}" cy="${cy}" rx="${380 * k}" ry="${52 * k}" fill="${liquid}"/>` +
-    `<ellipse class="${wave ? "bz-surface bz-center" : ""}" cx="${mx}" cy="${cy - 10 * k}" rx="${250 * k}" ry="${26 * k}" fill="${surface}"/>`
+    `<ellipse class="${wave ? "bz-surface fill-center" : ""}" cx="${mx}" cy="${cy - 10 * k}" rx="${250 * k}" ry="${26 * k}" fill="${surface}"/>`
   );
 }
 
@@ -622,7 +607,7 @@ function alembicArt(still = false): string {
   );
   const drips = [0, 0.5, 1].map(
     (d) =>
-      `<g class="bz-drip bz-center" style="--d:${d}s;--fall:90px">${image(drop, 104, -66, 16, 22)}</g>`,
+      `<g class="bz-drip fill-center" style="--d:${d}s;--fall:90px">${image(drop, 104, -66, 16, 22)}</g>`,
   );
   const crate =
     banded("M 70 58 L 154 58 L 154 146 L 70 146 Z", WOOD) +
@@ -736,32 +721,14 @@ const onTable = (
  * completa, cioè quando il mortaio (l'uscita) ha preparato il composto.
  */
 function portalBackground(): string {
-  const { height, k, width, cx } = PORTAL;
-  const top = FLOOR - height;
-  const door = { x: cx - 104 * k, y: top + 440 * k, half: 104 * k, height: 408 * k };
-  const leaf = (side: -1 | 1): string =>
-    at(
-      cx + side * door.half,
-      0,
-      group(
-        "bz-door",
-        image(
-          side < 0 ? doorLeft : doorRight,
-          side < 0 ? 0 : -door.half,
-          door.y,
-          door.half,
-          door.height,
-        ),
-      ),
-    );
+  const { height, width, top, door, cx, leaves } = PORTAL;
   return (
     image(mihrab, cx - width / 2, top, width, height) +
     `<svg x="${door.x}" y="${door.y}" width="${door.half * 2}" height="${door.height}" viewBox="0 0 160 256" preserveAspectRatio="xMidYMid slice">` +
     `<rect width="160" height="256" fill="#3a2418"/><circle cx="80" cy="128" r="84" fill="#ffc83d" opacity="0.5"/>` +
-    group("bz-wheel bz-center", image(gearBrass, 16, 64, 128)) +
+    group("bz-wheel fill-center", image(gearBrass, 16, 64, 128)) +
     `</svg>` +
-    leaf(-1) +
-    leaf(1)
+    leaves
   );
 }
 
@@ -845,7 +812,7 @@ function sand(): string {
   ];
   return (
     `<ellipse cx="0" cy="${cy + 1.5}" rx="${ix}" ry="${iy}" fill="#d9b874" stroke="${INK}" stroke-width="3"/>` +
-    `<path class="bz-sand bz-center" d="M ${-ix + 6} ${cy + 2} Q -14 ${cy - 7} 0 ${cy - 5} Q 16 ${cy - 8} ${ix - 6} ${cy + 2} Q 0 ${cy + 5} ${-ix + 6} ${cy + 2} Z" fill="#ecd39c"/>` +
+    `<path class="bz-sand fill-center" d="M ${-ix + 6} ${cy + 2} Q -14 ${cy - 7} 0 ${cy - 5} Q 16 ${cy - 8} ${ix - 6} ${cy + 2} Q 0 ${cy + 5} ${-ix + 6} ${cy + 2} Z" fill="#ecd39c"/>` +
     `<path d="M -22 ${cy} Q -10 ${cy - 4} 2 ${cy - 2}" fill="none" stroke="#c49a5a" stroke-width="2" stroke-linecap="round"/>` +
     grains
       .map(

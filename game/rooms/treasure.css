@@ -5,12 +5,6 @@
  * prefisso `tr-`.
  */
 
-/* Elementi fissi del pavimento che valgono solo per una delle due inquadrature. */
-[data-layout="portrait"] .tr-land,
-[data-layout="landscape"] .tr-port {
-  display: none;
-}
-
 /* --- Bilancia: il giogo si smorza verso l'equilibrio ------------------------ */
 
 .tr-beam {

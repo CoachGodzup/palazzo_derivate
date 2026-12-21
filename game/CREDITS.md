@@ -65,20 +65,16 @@ https://opengameart.org/content/new-platformer-pack. Testo della licenza in
 `assets/tower/kenney/LICENSE-Kenney.txt`. Originali in `Vector/Tiles/` e
 `Vector/Backgrounds/`; in tutti il contorno `#353541` è diventato `#3a2418`.
 
-| File                            | Originale               | Altro ritocco    |
-| ------------------------------- | ----------------------- | ---------------- |
-| `gear_brass.svg`                | `saw.svg`               | grigi → ottone   |
-| `gear_copper.svg`               | `saw.svg`               | grigi → rame     |
-| `gear_teal.svg`                 | `saw.svg`               | grigi → turchese |
-| `sky_clouds.svg`                | `background_clouds.svg` | nessuno          |
-| `block_planks.svg`              | stesso nome             | nessuno          |
-| `chain.svg`                     | stesso nome             | nessuno          |
-| `lever_left.svg`                | stesso nome             | nessuno          |
-| `lever_right.svg`               | stesso nome             | nessuno          |
-| `star.svg`                      | stesso nome             | nessuno          |
-| `terrain_sand_block_center.svg` | stesso nome             | nessuno          |
-| `terrain_sand_block_top.svg`    | stesso nome             | nessuno          |
-| `weight.svg`                    | stesso nome             | nessuno          |
+| File                         | Originale               | Altro ritocco    |
+| ---------------------------- | ----------------------- | ---------------- |
+| `gear_brass.svg`             | `saw.svg`               | grigi → ottone   |
+| `gear_copper.svg`            | `saw.svg`               | grigi → rame     |
+| `gear_teal.svg`              | `saw.svg`               | grigi → turchese |
+| `sky_clouds.svg`             | `background_clouds.svg` | nessuno          |
+| `chain.svg`                  | stesso nome             | nessuno          |
+| `star.svg`                   | stesso nome             | nessuno          |
+| `terrain_sand_block_top.svg` | stesso nome             | nessuno          |
+| `weight.svg`                 | stesso nome             | nessuno          |
 
 Le torce a muro (torre e tesoro) sono disegnate in codice (`game/torch.ts`): le torce Kenney sono state sostituite.
 
@@ -94,7 +90,6 @@ Colori scaldati; contorno `#3a2418` aggiunto dove indicato.
 | ------------ | ------------------------- | -------------------------------- |
 | `wall.png`   | `courtyard-wall-bay-*`    | fughe riempite, tinta terracotta |
 | `dado.png`   | `tiled-dado-panel-r-333*` | saturazione                      |
-| `window.png` | `iron-window-grille-*`    | contorno                         |
 | `column.png` | `prayer-hall-column-*`    | contorno                         |
 
 ## Torre degli ingranaggi — quadrante e pavimento — `assets/tower/clock/`, `assets/tower/floor/`
@@ -220,8 +215,7 @@ dietro il tetto del portico (`palm()`), l'acqua nelle coppe, i secchi della nori
 gocce sospese, il riflesso del portale (lo stesso portale rovesciato e accorciato)
 e le aperture ad arco a ferro di cavallo nel muro (`fountains.ts`). Niente più
 stelline di completamento.
-`bucket.svg` e `terrain_sand_horizontal_middle.svg` restano qui perché li usano
-anche la torre e altre sale.
+`bucket.svg` resta qui perché lo usano anche la torre e altre sale.
 
 Fontanelle, anfore e noria sono clipart **Openclipart**, CC0 1.0 (nessuna
 attribuzione richiesta; autori citati per cortesia). Testi delle licenze in
@@ -237,14 +231,13 @@ destra, staccate dal bordo); contorno `#3a2418`.
 | `secchio.svg`                                  | Openclipart 169797 «Wooden bucket», hansendo, https://openclipart.org/detail/169797           | ritagliato sotto la staffa, legno e ferro caldi, tratto `#3a2418`, fasce                           |
 | `cavalletto.svg`                               | disegnato per il gioco (raccordo SVG)                                                         | cavalletto ad A di due assi con traversa e blocco del perno                                        |
 
-| File                                 | Originale                                                              | Ritocco                                                                  |
-| ------------------------------------ | ---------------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| `water.svg`, `water_top.svg`         | New Platformer Pack, `Vector/Tiles/` (stesso nome)                     | contorno; acqua e onde della sala                                        |
-| `terrain_sand_horizontal_middle.svg` | New Platformer Pack, `Vector/Tiles/` (stesso nome)                     | contorno; usato da altre sale (non da questa)                            |
-| `bucket.svg`                         | New Platformer Pack, `Vector/Tiles/weight.svg`                         | contorno; grigi → legno (icona e argano della torre)                     |
-| `plank.svg`                          | New Platformer Pack, `Vector/Tiles/terrain_sand_horizontal_middle.svg` | contorno; sabbia → legno (icona del pulsante della noria)                |
-| `valve_hub.png`                      | Pirate Pack, `PNG/Retina/Tiles/tile_14.png`                            | grigi → ottone con mappa dei toni dalla luminanza (icona delle condotte) |
-| `bubble_ring.svg`, `bubble_dot.svg`  | Fish Pack, `Vector/bubble_c.svg`, `bubble_b.svg`                       | nessuno                                                                  |
+| File                                | Originale                                                              | Ritocco                                                                  |
+| ----------------------------------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| `water.svg`, `water_top.svg`        | New Platformer Pack, `Vector/Tiles/` (stesso nome)                     | contorno; acqua e onde della sala                                        |
+| `bucket.svg`                        | New Platformer Pack, `Vector/Tiles/weight.svg`                         | contorno; grigi → legno (icona e argano della torre)                     |
+| `plank.svg`                         | New Platformer Pack, `Vector/Tiles/terrain_sand_horizontal_middle.svg` | contorno; sabbia → legno (icona del pulsante della noria)                |
+| `valve_hub.png`                     | Pirate Pack, `PNG/Retina/Tiles/tile_14.png`                            | grigi → ottone con mappa dei toni dalla luminanza (icona delle condotte) |
+| `bubble_ring.svg`, `bubble_dot.svg` | Fish Pack, `Vector/bubble_c.svg`, `bubble_b.svg`                       | nessuno                                                                  |
 
 Tolti dalla cartella in questa riscrittura (la sala non li usa più):
 `bush.svg`, `fish_skeleton.svg`, `terrain_sand_horizontal_left.svg`,
@@ -448,8 +441,7 @@ della demo-3 (contorno `#3a2418`, colori pieni) e sono opera del progetto,
 senza licenza esterna. Cupola, condutture, nicchia, lampada, vapore e raggi
 sono disegnati in codice (`rooms/hammam.ts`). La sala riusa inoltre, senza
 copiarli, gli asset della torre (`assets/tower/arch/`: muro, colonne, portale,
-ante; `assets/tower/kenney/`: pavimento, stella) e
-`assets/fountains/terrain_sand_horizontal_middle.svg` (davanzali).
+ante; `assets/tower/kenney/`: pavimento, stella).
 
 | File            | Origine                                          |
 | --------------- | ------------------------------------------------ |
@@ -511,15 +503,13 @@ dell'alba dietro le ante, il disco viola dietro il sigillo, i granelli che
 scendono nel collo della clessidra, le ombre sotto gli oggetti e il velo viola
 sopra muro e pavimento (`time.ts`). Il Visir non è disegnato: resta il quaderno.
 
-| File             | Originale                                                 | Ritocco                                                                                   |
-| ---------------- | --------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| `sandclock.svg`  | Sand Clock di sonild, `Sand clock svg_1.svg`              | `viewBox` stretto; stili in attributi; contorno `#3a2418`; vetro lilla, basi e sabbia oro |
-| `lock.svg`       | New Platformer Pack, `Vector/Items/lock_yellow.svg`       | contorno `#353541` → `#3a2418`                                                            |
-| `seal-ring.png`  | Particle Pack, `PNG (Transparent)/magic_02.png`           | luminanza come trasparenza, tinta oro, ridotto a 256 px                                   |
-| `orbit-arc.png`  | Particle Pack, `twirl_01.png`                             | luminanza come trasparenza, tinta crema `#fff1c8`, ridotto a 256 px                       |
-| `orbit-ring.png` | Particle Pack, `circle_02.png`                            | luminanza come trasparenza, tinta crema `#fff1c8`, ridotto a 256 px                       |
-| `book.png`       | Generic Items #1, `PNG/Colored/genericItem_color_032.png` | ×2; copertina blu → bordeaux; contorno `#3a2418`                                          |
-| `quill.png`      | Generic Items #1, `PNG/Colored/genericItem_color_029.png` | ×2; contorno `#3a2418`                                                                    |
+| File            | Originale                                                 | Ritocco                                                                                   |
+| --------------- | --------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| `sandclock.svg` | Sand Clock di sonild, `Sand clock svg_1.svg`              | `viewBox` stretto; stili in attributi; contorno `#3a2418`; vetro lilla, basi e sabbia oro |
+| `lock.svg`      | New Platformer Pack, `Vector/Items/lock_yellow.svg`       | contorno `#353541` → `#3a2418`                                                            |
+| `seal-ring.png` | Particle Pack, `PNG (Transparent)/magic_02.png`           | luminanza come trasparenza, tinta oro, ridotto a 256 px                                   |
+| `book.png`      | Generic Items #1, `PNG/Colored/genericItem_color_032.png` | ×2; copertina blu → bordeaux; contorno `#3a2418`                                          |
+| `quill.png`     | Generic Items #1, `PNG/Colored/genericItem_color_029.png` | ×2; contorno `#3a2418`                                                                    |
 
 ## Prologo — `assets/prologue/`
 
@@ -569,7 +559,6 @@ della Voce (`game/prologue.ts`).
 | `campane.jpg`        | `File:Stories from the Arabian nights - London 1907 - plate 27.jpg` | fine dell'hammam (da sostituire: tavola dell'ex sala del vento) |
 | `osservatorio.jpg`   | `File:Stories from the Arabian nights - London 1907 - plate 10.jpg` | fine dell'osservatorio                                          |
 | `visir.jpg`          | `File:Stories from the Arabian nights - London 1907 - plate 17.jpg` | finale, il Visir                                                |
-| `maestro.jpg`        | `File:Stories from the Arabian nights - London 1907 - plate 13.jpg` | non usata (era la Voce che si rivela, storia precedente)        |
 | `tesoro.jpg`         | `File:Stories from the Arabian nights - London 1907 - plate 18.jpg` | fine della stanza segreta                                       |
 | `madrasa.jpg`        | `File:Stories from the Arabian nights - London 1907 - plate 35.jpg` | fine della Madrasa delle Geometrie (stanza segreta)             |
 | `finale-acqua.jpg`   | `File:Stories from the Arabian nights - London 1907 - plate 33.jpg` | finale, l'acqua riparte                                         |

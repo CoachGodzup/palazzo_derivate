@@ -111,13 +111,7 @@
 }
 
 .layer.is-on .hm-valve {
-  animation: hm-turn 9s linear infinite;
-}
-
-@keyframes hm-turn {
-  to {
-    transform: rotate(360deg);
-  }
+  animation: spin 9s linear infinite;
 }
 
 .hm-puff {

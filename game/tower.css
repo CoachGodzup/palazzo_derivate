@@ -249,12 +249,6 @@
   }
 }
 
-/* La trasmissione cambia posto con l'inquadratura (`frameScene`). */
-[data-layout="portrait"] .tw-only-landscape,
-[data-layout="landscape"] .tw-only-portrait {
-  display: none;
-}
-
 /* Il pendolo dell'orologio oscilla attorno al suo perno a torre completata. */
 /* I contrappesi del movimento salgono e scendono piano a torre completata. */
 .room-stage.is-complete .tw-counterweight {

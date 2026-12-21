@@ -43,8 +43,6 @@ import windowsBrass from "./assets/tower/gears/ruota_finestre_ottone.png";
 import crossIron from "./assets/tower/gears/ruota_traversa_ferro.png";
 import column from "./assets/tower/arch/column.png";
 import dado from "./assets/tower/arch/dado.png";
-import doorLeft from "./assets/portale/door-left.svg";
-import doorRight from "./assets/portale/door-right.svg";
 import portal from "./assets/portale/portal.svg";
 import wall from "./assets/tower/arch/wall.png";
 import chain from "./assets/tower/kenney/chain.svg";
@@ -53,6 +51,8 @@ import gearCopper from "./assets/tower/kenney/gear_copper.svg";
 import gearTeal from "./assets/tower/kenney/gear_teal.svg";
 import weight from "./assets/tower/kenney/weight.svg";
 import { torch } from "./torch";
+import { at, group, image, tiled } from "./svg";
+import { portalFrame } from "./rooms/portal";
 
 /** Quota del pavimento, uguale a quella della corte. */
 const FLOOR = 522;
@@ -84,21 +84,6 @@ const DRIVE: Record<FloorKind, { x: number; y: number }> = {
   root: { x: 0, y: -86 },
   pair: { x: -30, y: -130 },
 };
-
-const image = (href: string, x: number, y: number, width: number, height = width): string =>
-  `<image href="${href}" x="${x}" y="${y}" width="${width}" height="${height}" preserveAspectRatio="none"/>`;
-const group = (className: string, content: string): string =>
-  `<g class="${className}">${content}</g>`;
-const at = (x: number, y: number, content: string): string =>
-  `<g transform="translate(${x} ${y})">${content}</g>`;
-
-/** Fascia orizzontale ottenuta ripetendo un'immagine. */
-function tiled(id: string, href: string, y: number, w: number, h: number, height = h): string {
-  return (
-    `<defs><pattern id="${id}" x="0" y="${y}" width="${w}" height="${h}" patternUnits="userSpaceOnUse">${image(href, 0, 0, w + 0.5, h + 0.5)}</pattern></defs>` +
-    `<rect x="-1300" y="${y}" width="3900" height="${height}" fill="url(#${id})"/>`
-  );
-}
 
 function hangingChain(x: number, from: number, links: number, size = 56): string {
   return Array.from({ length: links }, (_, i) =>
@@ -349,7 +334,7 @@ function drive(layout: "landscape" | "portrait"): string {
     })
     .join("");
   return group(
-    `tw-drive tw-only-${layout}`,
+    `tw-drive only-${layout}`,
     `<line x1="${x1}" y1="${axle}" x2="${x2}" y2="${axle}" stroke="#3a2418" stroke-width="11" stroke-linecap="round"/>` +
       `<line x1="${x1}" y1="${axle}" x2="${x2}" y2="${axle}" stroke="#9fa6ad" stroke-width="4" stroke-linecap="round"/>` +
       belts,
@@ -612,26 +597,8 @@ function root(): string {
  */
 function great(): string {
   const height = 404;
-  const k = height / 856;
-  const width = 616 * k;
-  const top = FLOOR - height;
-  const door = { x: -104 * k, y: top + 440 * k, half: 104 * k, height: 408 * k };
+  const { width, top, door, leaves } = portalFrame(height, FLOOR);
   const dial = { y: 222, r: 96 };
-  const leaf = (side: -1 | 1): string =>
-    at(
-      side * door.half,
-      0,
-      group(
-        "door-panel",
-        image(
-          side < 0 ? doorLeft : doorRight,
-          side < 0 ? 0 : -door.half,
-          door.y,
-          door.half,
-          door.height,
-        ),
-      ),
-    );
   // La scala sta tutta nel vano della porta: quattro pioli alti un quarto del vano.
   const rung = door.height / 4;
   const steps = Array.from({ length: 4 }, (_, i) =>
@@ -653,8 +620,7 @@ function great(): string {
     image(portal, -width / 2, top, width, height) +
     `<rect x="${door.x}" y="${door.y}" width="${door.half * 2}" height="${door.height}" fill="#f3d9a0"/>` +
     steps +
-    leaf(-1) +
-    leaf(1) +
+    leaves +
     group(
       "bounce",
       pivot(-122, 300, "tw-side-a", image(gearBrass, -36, -36, 72)) +

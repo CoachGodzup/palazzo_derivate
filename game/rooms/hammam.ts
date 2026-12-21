@@ -29,15 +29,14 @@ import domeIcon from "../assets/hammam/dome_star.svg";
 import doorIcon from "../assets/hammam/door.svg";
 import pipeIcon from "../assets/hammam/pipe.svg";
 import tabletIcon from "../assets/hammam/tablet.svg";
-import doorLeft from "../assets/portale/door-left.svg";
-import doorRight from "../assets/portale/door-right.svg";
 import portal from "../assets/portale/portal.svg";
 import { steamSurface } from "../steam";
 import { waterSurface } from "../water";
+import { INK, at, group, image, pointed } from "../svg";
+import { portalFrame } from "./portal";
 
 /** Quota del pavimento, uguale a quella della torre. */
 const FLOOR = 522;
-const INK = "#3a2418";
 const BRONZE = "#b9772f";
 const BRONZE_LIGHT = "#e3ad62";
 const IVORY = "#f3e3bf";
@@ -47,12 +46,6 @@ const PETROL_DEEP = "#12383e";
 const GOLD = "#ffd77a";
 const AMBER = "#f2a948";
 
-const image = (href: string, x: number, y: number, width: number, height = width): string =>
-  `<image href="${href}" x="${x}" y="${y}" width="${width}" height="${height}" preserveAspectRatio="none"/>`;
-const group = (className: string, content: string, style = ""): string =>
-  `<g class="${className}"${style ? ` style="${style}"` : ""}>${content}</g>`;
-const at = (x: number, y: number, content: string): string =>
-  `<g transform="translate(${x} ${y})">${content}</g>`;
 const rect = (x: number, y: number, w: number, h: number, fill: string, r = 4): string =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${INK}" stroke-width="4"/>`;
 const circle = (x: number, y: number, r: number, fill: string, width = 4): string =>
@@ -68,15 +61,6 @@ function starPoints(cx: number, cy: number, big: number, small: number, points =
 }
 
 /* --- Sfondo: sala termale con volta ogivale, zoccolo di piastrelle, lastre ---- */
-
-/** Arco ogivale (a sesto acuto): due archi di cerchio che si incontrano in chiave. */
-function pointed(cx: number, half: number, spring: number, apex: number, bottom: number): string {
-  const R = 1.25 * Math.hypot(half, spring - apex);
-  return (
-    `M ${cx - half} ${bottom} V ${spring} A ${R.toFixed(1)} ${R.toFixed(1)} 0 0 1 ${cx} ${apex} ` +
-    `A ${R.toFixed(1)} ${R.toFixed(1)} 0 0 1 ${cx + half} ${spring} V ${bottom} Z`
-  );
-}
 
 /**
  * Modulo della volta: mezza larghezza, imposta e chiave dell'arco più grande.
@@ -560,25 +544,7 @@ function inscriptionMechanism(): string {
  */
 function hotDoor(): string {
   const height = 404;
-  const k = height / 856;
-  const width = 616 * k;
-  const top = FLOOR - height;
-  const door = { x: -104 * k, y: top + 440 * k, half: 104 * k, height: 408 * k };
-  const leaf = (side: -1 | 1): string =>
-    at(
-      side * door.half,
-      0,
-      group(
-        "door-panel",
-        image(
-          side < 0 ? doorLeft : doorRight,
-          side < 0 ? 0 : -door.half,
-          door.y,
-          door.half,
-          door.height,
-        ),
-      ),
-    );
+  const { width, top, door, leaves } = portalFrame(height, FLOOR);
   const warmView =
     `<defs><linearGradient id="hm-room" x1="0" y1="0" x2="0" y2="1">` +
     `<stop offset="0" stop-color="#d98a34"/><stop offset="1" stop-color="#ffd77a"/></linearGradient></defs>` +
@@ -610,8 +576,7 @@ function hotDoor(): string {
     wallShadow +
     image(portal, -width / 2, top, width, height) +
     warmView +
-    leaf(-1) +
-    leaf(1) +
+    leaves +
     sill +
     group("when-on", rays)
   );

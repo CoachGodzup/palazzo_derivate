@@ -17,14 +17,10 @@ import testa from "../assets/kitchen/bilancia-testa.svg";
 /** Icona della bilancia intera, per i pulsanti. */
 export const SCALES_ICON = icona;
 
-/** Origine della rotazione nel riquadro del giogo (per `transform-origin` in CSS). */
-export const SCALES_BEAM_ORIGIN = "49.8% 67.8%";
-
 const FULCRUM = { x: 412.5, y: 98 };
 const BASE_Y = 621.9;
-/** Attacchi delle corde (sinistro e destro) e scostamento del piatto destro. */
+/** Attacco della corda sinistra e scostamento del piatto destro. */
 const HANG_L = { x: 158.4, y: 113.9 };
-const HANG_R = { x: 655.3, y: 116.5 };
 const RIGHT = { x: 496.9, y: 2.6 };
 /** Quota della superficie dei piatti e centri dei due piatti, nell'originale. */
 const PLATE_TOP = 329;
@@ -91,5 +87,3 @@ export function scales(k: number): Scales {
     width: 813.5 * k,
   };
 }
-
-export const SCALES_HANG = { l: HANG_L, r: HANG_R };

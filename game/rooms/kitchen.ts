@@ -48,10 +48,11 @@ import pentola from "../assets/kitchen/pentola.svg";
 import pestello from "../assets/kitchen/pestello-legno.svg";
 import cloud from "../assets/sky/cloud2.png";
 import dado from "../assets/tower/arch/dado.png";
+import { INK, at, ell, group, imageRounded as image, path, pointed } from "../svg";
+import { checkerFloor } from "./checker-floor";
 
 /** Quota del pavimento, uguale a quella della torre. */
 const FLOOR = 522;
-const INK = "#3a2418";
 const PLASTER = "#f1e0bb";
 const PLASTER_DEEP = "#e3c993";
 const CREAM = "#f6ecd2";
@@ -63,18 +64,8 @@ const TEAL = "#2d7b81";
 const BRASS = "#e0b04a";
 const STONE = "#cdb994";
 
-const image = (href: string, x: number, y: number, width: number, height = width): string =>
-  `<image href="${href}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${width.toFixed(1)}" height="${height.toFixed(1)}" preserveAspectRatio="none"/>`;
-const group = (className: string, content: string, style = ""): string =>
-  `<g class="${className}"${style ? ` style="${style}"` : ""}>${content}</g>`;
-const at = (x: number, y: number, content: string, extra = ""): string =>
-  `<g transform="translate(${x} ${y})${extra}">${content}</g>`;
-const ell = (cx: number, cy: number, rx: number, ry: number, fill: string, w = 4): string =>
-  `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${fill}" stroke="${INK}" stroke-width="${w}"/>`;
 const rect = (x: number, y: number, w: number, h: number, fill: string, r = 4, sw = 4): string =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${INK}" stroke-width="${sw}" stroke-linejoin="round"/>`;
-const path = (d: string, fill: string, w = 4): string =>
-  `<path d="${d}" fill="${fill}" stroke="${INK}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`;
 const shadow = (x: number, y: number, rx: number, ry: number, o = 0.26): string =>
   `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${INK}" opacity="${o}"/>`;
 
@@ -98,15 +89,6 @@ function flame(
     `<path d="M0 -92 C 20 -60, 30 -40, 16 -18 C 9 -8, -9 -8, -16 -18 C -30 -40, -20 -60, 0 -92 Z" fill="${outer}" stroke="${INK}" stroke-width="${(sw / k).toFixed(1)}" stroke-linejoin="round"/>` +
     `<path d="M0 -60 C 10 -44, 14 -32, 7 -20 C 3 -15, -3 -15, -7 -20 C -14 -32, -10 -44, 0 -60 Z" fill="${inner}"/>` +
     `</g></g>`
-  );
-}
-
-/** Arco ogivale (a sesto acuto): due archi di cerchio che si incontrano in chiave. */
-function pointed(cx: number, half: number, spring: number, apex: number, bottom: number): string {
-  const R = 1.25 * Math.hypot(half, spring - apex);
-  return (
-    `M ${cx - half} ${bottom} V ${spring} A ${R.toFixed(1)} ${R.toFixed(1)} 0 0 1 ${cx} ${apex} ` +
-    `A ${R.toFixed(1)} ${R.toFixed(1)} 0 0 1 ${cx + half} ${spring} V ${bottom} Z`
   );
 }
 
@@ -157,7 +139,7 @@ function skyline(cx: number, base: number, chimneyAt: number[], small: boolean):
           [0, 1, 2]
             .map((p) =>
               group(
-                "kt-smoke kt-center",
+                "kt-smoke fill-center",
                 image(cloud, x - 15 * s, top - 62 * s, 30 * s, 24 * s),
                 `--d:${(p * 1.3 + i * 0.4).toFixed(1)}s`,
               ),
@@ -319,42 +301,16 @@ function furnishings(): string {
 }
 
 /** Pavimento a scacchi crema e terracotta, in prospettiva (punto di fuga al centro). */
-const VANISH = 250;
-const ROWS = [1, 0.86, 0.74, 0.64, 0.55, 0.48, 0.42, 0.36, 0.31, 0.27];
-const rowY = (k: number): number => VANISH + (FLOOR - VANISH) / (ROWS[k] ?? 0.27);
-
-function floor(): string {
-  const cx = 640;
-  const tiles: string[] = [];
-  for (let k = 0; k < ROWS.length - 1; k += 1) {
-    const s0 = 1 / (ROWS[k] ?? 1);
-    const s1 = 1 / (ROWS[k + 1] ?? 1);
-    const y0 = rowY(k);
-    const y1 = rowY(k + 1);
-    for (let i = -22; i <= 22; i += 1) {
-      const x = i * 100;
-      const pts = [
-        [cx + x * s0, y0],
-        [cx + (x + 100) * s0, y0],
-        [cx + (x + 100) * s1, y1],
-        [cx + x * s1, y1],
-      ]
-        .map(([px, py]) => `${(px ?? 0).toFixed(1)},${(py ?? 0).toFixed(1)}`)
-        .join(" ");
-      tiles.push(
-        `<polygon points="${pts}" fill="${(i + k) % 2 ? "#f3e6c8" : "#bd6a3a"}" stroke="#7a3f20" stroke-width="2"/>`,
-      );
-    }
-  }
-  const last = rowY(ROWS.length - 1);
-  return (
-    `<rect x="-1300" y="${FLOOR}" width="3900" height="${last - FLOOR + 400}" fill="#bd6a3a"/>` +
-    tiles.join("") +
-    `<defs><linearGradient id="kt-floor-shade" gradientUnits="userSpaceOnUse" x1="0" y1="${FLOOR}" x2="0" y2="${FLOOR + 200}"><stop offset="0" stop-color="#2a140c" stop-opacity="0.4"/><stop offset="1" stop-color="#2a140c" stop-opacity="0"/></linearGradient></defs>` +
-    `<rect x="-1300" y="${FLOOR}" width="3900" height="200" fill="url(#kt-floor-shade)"/>` +
-    `<rect x="-1300" y="${FLOOR - 6}" width="3900" height="12" fill="${WOOD}" stroke="${INK}" stroke-width="4"/>`
-  );
-}
+const floor = (): string =>
+  checkerFloor({
+    floor: FLOOR,
+    light: "#f3e6c8",
+    dark: "#bd6a3a",
+    joint: "#7a3f20",
+    skirting: WOOD,
+    shadeId: "kt-floor-shade",
+    shade: 0.4,
+  });
 
 function background(): string {
   return [
@@ -374,7 +330,7 @@ function background(): string {
 /* --- La pentola della zuppa ---------------------------------------------- */
 
 const bubble = (x: number, y: number, r: number, d: number): string =>
-  `<circle class="kt-bubble kt-center" cx="${x}" cy="${y}" r="${r}" fill="#ffe9a8" stroke="${INK}" stroke-width="2.5" style="--d:${d}s"/>`;
+  `<circle class="kt-bubble fill-center" cx="${x}" cy="${y}" r="${r}" fill="#ffe9a8" stroke="${INK}" stroke-width="2.5" style="--d:${d}s"/>`;
 
 /** Ciotola di maiolica sul pavimento; `level` è la zuppa (raggio relativo), `d` il ritardo. */
 function bowl(x: number, level: number, d: number): string {
@@ -391,7 +347,7 @@ function bowl(x: number, level: number, d: number): string {
       `<ellipse cx="0" cy="-26" rx="21" ry="4.5" fill="#6b3d22"/>` +
       group(
         "when-on",
-        `<g class="kt-fill kt-center" style="--d:${d}s">${soup("#f0a93f", 21 * level)}${soup("#ffd36a", 12 * level)}</g>`,
+        `<g class="kt-fill fill-center" style="--d:${d}s">${soup("#f0a93f", 21 * level)}${soup("#ffd36a", 12 * level)}</g>`,
       ),
   );
 }
@@ -420,7 +376,7 @@ function potMechanism(): string {
   const my = topY + 110 * k;
   const soupAt = (on: boolean): string =>
     `<ellipse cx="${mx}" cy="${my}" rx="${380 * k}" ry="${52 * k}" fill="${on ? "#e8932f" : "#7d5a3a"}"/>` +
-    `<ellipse class="${on ? "kt-surface kt-center" : ""}" cx="${mx}" cy="${my - 3}" rx="${300 * k}" ry="${34 * k}" fill="${on ? "#ffc861" : "#947050"}"/>`;
+    `<ellipse class="${on ? "kt-surface fill-center" : ""}" cx="${mx}" cy="${my - 3}" rx="${300 * k}" ry="${34 * k}" fill="${on ? "#ffc861" : "#947050"}"/>`;
   const pot =
     image(pentola, -width / 2, topY, width, 944 * k) +
     group("when-off", soupAt(false)) +
@@ -439,7 +395,7 @@ function potMechanism(): string {
       [-30, 4, 36]
         .map((x, i) =>
           group(
-            "kt-steam kt-center",
+            "kt-steam fill-center",
             image(cloud, x - 22, my - 36, 44, 35),
             `--d:${(i * 0.9).toFixed(1)}s`,
           ),
@@ -575,7 +531,7 @@ function mortarMechanism(): string {
   const dust = [0, 1, 2]
     .map(
       (i) =>
-        `<g class="kt-dust kt-center" style="--d:${(i * 0.08).toFixed(2)}s;--dx:${(i - 1) * 26}px">${image(cloud, -6 + (i - 1) * 16, rimY - 22, 34, 27)}</g>`,
+        `<g class="kt-dust fill-center" style="--d:${(i * 0.08).toFixed(2)}s;--dx:${(i - 1) * 26}px">${image(cloud, -6 + (i - 1) * 16, rimY - 22, 34, 27)}</g>`,
     )
     .join("");
   const flecks = [0, 1, 2, 3]
@@ -669,7 +625,7 @@ function ovenMechanism(): string {
       [0, 1, 2]
         .map((i) =>
           group(
-            "kt-smoke kt-center",
+            "kt-smoke fill-center",
             image(cloud, -22, top - 30, 44, 35),
             `--d:${(i * 1.3).toFixed(1)}s`,
           ),
