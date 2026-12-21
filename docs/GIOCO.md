@@ -54,7 +54,7 @@ Navigazione:
 
 ## Interfaccia
 
-- HUD: punteggio con una stella per meccanismo, titolo su nastro, pulsanti mappa, regole (taccuino), suoni e ricomincia.
+- HUD: punteggio con una stella per meccanismo, titolo su nastro, pulsanti mappa, regole (taccuino), suoni, ricomincia la stanza e ricomincia dall'inizio (⟲: cancella tutta la memoria locale del gioco e torna alla corte, con conferma).
 - **Benvenuto compatto**, pensato per uno smartphone senza scorrere: titolo, racconto di Sherazade, fumetto del Custode o del Visir, i tre passi (Scegli · Deriva · Risveglia) su una riga e il pulsante d’ingresso; passi e nota «nessun game over» solo nella prima sala.
 - **Battute in scena**: le battute legate a un meccanismo (`lines` con `when: "solved:<id>"`, oggi solo dopo lo gnomone) compaiono in un fumetto proprio in basso, separato dagli avvisi di gioco.
 - Dialogo dell'enigma con MathLive: funzione in un `<math-field>` in sola lettura, risposta libera, tastierino matematico o tastiera del dispositivo con scorciatoie, a scelta del giocatore (`keyboard.ts`), tre indizi progressivi.
@@ -79,6 +79,7 @@ Navigazione:
 - Progresso per capitolo in `localStorage`, chiave `palazzo-derivate:gioco:<slug>`, con la versione dei contenuti (`gioco-3` dal 10 dicembre 2026, con la cucina e il riordino per temi): cambiando versione i progressi ripartono. I progressi delle vecchie demo non vengono ripresi.
 - **Giri terminati**: quando la Camera del Tempo viene completata si incrementa `palazzo-derivate:giri` (`{ completati, ultimo }`, data ISO), una volta per giro. Sull'ultima tavola del finale «Ricomincia dalla prima pagina» cancella i progressi (`palazzo-derivate:gioco*`, iscrizioni del taccuino, prologo e tangente già visti) e torna alla corte con il prologo; lingua, audio, anteprima e giri terminati restano. «Chiudi il libro» lascia invece il giocatore nella Camera.
 - Ingresso nella stanza in `sessionStorage` (`palazzo-derivate:gioco-entered:<slug>`), per non riproporre il benvenuto a ogni ricarica.
+- «Ricomincia dall'inizio» (`#restart-button` nell'HUD) cancella tutto il `localStorage` e il `sessionStorage` del sito dopo conferma, poi ricarica la pagina senza query: progressi, taccuino, duello, prologo, tangente, lingua, audio, tastiera e sessione docente tornano allo stato iniziale.
 
 ## Contenuti
 
@@ -106,6 +107,6 @@ Pannello docente e sessioni (prossimo passo), backend ospitato online, meccanism
 
 ## Revisione
 
-I test E2E (`tests/e2e/game.spec.ts`, desktop e portrait) girano con il backend e coprono: errori, sintassi e indizi; completamento di corte e torre; ripresa e reset; visibilità dei meccanismi e immagini caricate; tastiera; verifica SymPy con feedback sul prodotto (nel bazar); passaggio dalla corte alle fontane e ripresa dal primo capitolo non completato; fumetto del Custode nelle fontane; pagina del quaderno nella scena, nel taccuino e corretta nel riepilogo della corte; sala illustrata delle campane e stanza segreta del tesoro; mappa con capitoli chiusi; prologo alla prima visita della corte e dal taccuino; lezione della tangente prima del primo gnomone e dal taccuino; tavola del passaggio con la frase della Voce. I test unitari controllano contenuti (anche la progressione di `campaign.md`), verifica di prova, tastiera e redirect delle vecchie demo; quelli del backend (`server/tests/`) la verifica simbolica su tutta la campagna.
+I test E2E (`tests/e2e/game.spec.ts`, desktop e portrait) girano con il backend e coprono: errori, sintassi e indizi; completamento di corte e torre; ripresa e reset; visibilità dei meccanismi e immagini caricate; tastiera; verifica SymPy con feedback sul prodotto (nel bazar); passaggio dalla corte alle fontane e ripresa dal primo capitolo non completato; reset totale con cancellazione della memoria locale; fumetto del Custode nelle fontane; pagina del quaderno nella scena, nel taccuino e corretta nel riepilogo della corte; sala illustrata delle campane e stanza segreta del tesoro; mappa con capitoli chiusi; prologo alla prima visita della corte e dal taccuino; lezione della tangente prima del primo gnomone e dal taccuino; tavola del passaggio con la frase della Voce. I test unitari controllano contenuti (anche la progressione di `campaign.md`), verifica di prova, tastiera e redirect delle vecchie demo; quelli del backend (`server/tests/`) la verifica simbolica su tutta la campagna.
 
 Restano manuali il giudizio su disegno e animazioni e il controllo della build statica (verifica di prova attiva, `data-verify="locale"`).

@@ -1142,6 +1142,17 @@ function resetRoom(): void {
   showWelcome(true);
 }
 
+/** Reset completo: cancella tutta la memoria locale del gioco e riparte dall'inizio. */
+function resetAll(): void {
+  try {
+    localStorage.clear();
+    sessionStorage.clear();
+  } catch {
+    // Senza storage non c'è niente da cancellare.
+  }
+  window.location.assign(window.location.pathname);
+}
+
 function showWelcome(force = false): void {
   if (!force && sessionStorage.getItem(ENTERED_KEY) === "1") return;
   sessionStorage.removeItem(ENTERED_KEY);
@@ -1240,20 +1251,60 @@ function bind(): void {
     }
   });
 
+  const confirmDialog = element<HTMLDialogElement>("confirm-dialog");
+  const confirmEyebrow = element("confirm-eyebrow");
+  const confirmTitle = element("confirm-title");
+  const confirmText = element("confirm-text");
+  const confirmOk = element<HTMLButtonElement>("confirm-reset");
+  const confirmCancel = element<HTMLButtonElement>("cancel-reset");
+  let confirmAction: () => void = resetRoom;
+
+  const openConfirm = (opts: {
+    eyebrow: string;
+    title: string;
+    text: string;
+    ok: string;
+    action: () => void;
+  }): void => {
+    confirmEyebrow.textContent = opts.eyebrow;
+    confirmTitle.textContent = opts.title;
+    confirmText.textContent = opts.text;
+    confirmOk.textContent = opts.ok;
+    confirmAction = opts.action;
+    if (!confirmDialog.open) confirmDialog.showModal();
+    confirmCancel.focus();
+  };
+
   element("reset-button").addEventListener("click", () => {
     gameAudio.play("click");
     if (solvedCount() === 0) {
       resetRoom();
       return;
     }
-    const confirm = element<HTMLDialogElement>("confirm-dialog");
-    if (!confirm.open) confirm.showModal();
-    element<HTMLButtonElement>("cancel-reset").focus();
+    openConfirm({
+      eyebrow: t("confirm.eyebrow"),
+      title: t("confirm.title"),
+      text: t("confirm.text"),
+      ok: t("confirm.ok"),
+      action: resetRoom,
+    });
   });
-  element("cancel-reset").addEventListener("click", () => {
-    element<HTMLDialogElement>("confirm-dialog").close();
+  element("restart-button").addEventListener("click", () => {
+    gameAudio.play("click");
+    openConfirm({
+      eyebrow: t("confirm.restartEyebrow"),
+      title: t("confirm.restartTitle"),
+      text: t("confirm.restartText"),
+      ok: t("confirm.restartOk"),
+      action: resetAll,
+    });
   });
-  element("confirm-reset").addEventListener("click", resetRoom);
+  confirmCancel.addEventListener("click", () => {
+    confirmDialog.close();
+  });
+  confirmOk.addEventListener("click", () => {
+    confirmAction();
+  });
 
   element("next-room").addEventListener("click", leaveCompletion);
   element("close-completion").addEventListener("click", () => {

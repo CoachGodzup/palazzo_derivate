@@ -146,6 +146,33 @@ test.describe("corte delle meridiane", () => {
     await expect(page.locator("#hud-score")).toHaveText("0");
   });
 
+  test("il reset totale cancella la memoria locale e riparte dall'inizio", async ({ page }) => {
+    await enterCourt(page);
+    await solve(page, /sigillo solare/, "2x+2");
+    await page.reload();
+    await expect(litLayer(page, "sigil")).toHaveCount(1);
+
+    await openHudMenu(page);
+    await page.getByRole("button", { name: "Ricomincia dall'inizio" }).click();
+    await expect(page.locator("#confirm-dialog")).toContainText("Cancellare tutto il progresso?");
+    await page.getByRole("button", { name: /Sì, cancella tutto/ }).click();
+
+    await expect(litLayer(page, "sigil")).toHaveCount(0);
+    await expect(page.locator("#hud-score")).toHaveText("0");
+    await expect
+      .poll(() =>
+        page.evaluate(() =>
+          Object.keys(localStorage).filter(
+            (key) =>
+              key.startsWith("palazzo-derivate:") &&
+              key !== "palazzo-derivate:prologo-visto" &&
+              key !== "palazzo-derivate:tangente-vista",
+          ),
+        ),
+      )
+      .toEqual([]);
+  });
+
   test("i meccanismi restano visibili tra HUD e pulsanti", async ({ page }) => {
     await enterCourt(page);
     await expect(page.locator(".layer-mechanism")).toHaveCount(4);
