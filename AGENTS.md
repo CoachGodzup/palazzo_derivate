@@ -4,7 +4,7 @@
 
 Escape room didattica per studenti della scuola superiore. La matematica deve produrre conseguenze visibili nel mondo di gioco: non trasformare la stanza in un eserciziario con una cornice fantasy.
 
-Dal 30 novembre 2026 c'è **un solo gioco** (`game/`, pubblicato a `/`): otto capitoli dai contenuti di `content/campaign.json`, verifica SymPy quando gira il backend, verifica di prova altrimenti. Il prossimo passo, importante, è il **pannello docente** (`/docente/`, requisiti in `docs/design/teacher-sessions.md`). Non ampliare il perimetro con account, classi o altro senza richiesta esplicita.
+Dal 30 novembre 2026 c'è **un solo gioco** (`game/`, pubblicato a `/`): nove capitoli dai contenuti di `content/campaign.json`, verifica SymPy quando gira il backend, verifica di prova altrimenti. Il prossimo passo, importante, è il **pannello docente** (`/docente/`, requisiti in `docs/design/teacher-sessions.md`). Non ampliare il perimetro con account, classi o altro senza richiesta esplicita.
 
 ## Stato dei percorsi
 
@@ -18,8 +18,8 @@ Dal 30 novembre 2026 c'è **un solo gioco** (`game/`, pubblicato a `/`): otto ca
 1. `docs/GIOCO.md`: perimetro operativo, navigazione, verifica, salvataggio e criteri di revisione del gioco.
 2. `docs/design/`: decisioni di design per area.
 3. `transcript_architecture_requirements.md`: vincoli tecnici decisi (MathLive, FastAPI, SymPy, mobile portrait, contenuti configurabili). Phaser non è più usato.
-4. `Il_Palazzo_delle_Derivate_GDD_v1.1.md`: design aggiornato.
-5. `Il_Palazzo_delle_Derivate_GDD_v1-1.pdf`: GDD v1.0, riferimento storico in caso di divergenze.
+4. `Il_Palazzo_delle_Derivate_GDD_v1.2.md`: design aggiornato.
+5. `old/Il_Palazzo_delle_Derivate_GDD_v1.1.md` e `old/Il_Palazzo_delle_Derivate_GDD_v1-1.pdf`: versioni precedenti, riferimento storico in caso di divergenze.
 
 Se modifichi architettura, struttura, comandi, workflow o perimetro descritti qui o in `docs/GIOCO.md`, aggiorna contestualmente la documentazione.
 
@@ -32,6 +32,7 @@ Se modifichi architettura, struttura, comandi, workflow o perimetro descritti qu
 - `server/tests/`: test API e matematici.
 - `tests/`: test unitari (contenuti, verifica di prova, tastiera) ed end-to-end Playwright (`tests/e2e/game.spec.ts`).
 - `docs/`: `GIOCO.md` e `docs/design/` con le decisioni di design (`frontend.md` per input e tastiera, `gameplay.md` per il feedback, `narrative.md` per storia, personaggi e regole dei testi narrativi, `campaign.md` per ordine delle sale, ore ed esercizi di ogni capitolo, `fonti/` per i documenti di partenza (il canovaccio narrativo del 2 dicembre), `style.md` per palette, stile cartoon, sfondi e meccanismi, `backend.md` per parser, verifica simbolica ed equivalenza delle risposte, `audio.md` per musica ed effetti sonori del gioco, `testing.md` per la strategia locale/CI, `teacher-sessions.md` per accesso docente e sessioni di gioco, `deriv-fighter.md` per la demo del picchiaduro, `duello-del-bazar.md` per il bonus stage col motore del Fighter dopo il Bazar, `level-design.md` per il linguaggio visivo della demo-4 Godot).
+- `old/`: vecchio `README.md`, `Il_Palazzo_delle_Derivate_GDD_v1.1.md` e `Il_Palazzo_delle_Derivate_GDD_v1-1.pdf`.
 - `demo-4/`: prototipo 3D Godot congelato, non pubblicato.
 - `fighter/`: **Derivator**, demo separata di un picchiaduro delle derivate (non pubblicata con il gioco, `make fighter`, build in `dist-fighter/`). Riusa `game/verify.ts` e `game/keyboard.ts`; i suoi esercizi stanno in `content/fighter.json`, generato con SymPy da `scripts/fighter_content.py`. Decisioni in `docs/design/deriv-fighter.md`.
 - `.github/workflows/ci.yml`: suite completa (lint, build, API, unit, E2E desktop + portrait) su push e pull request; `deploy-pages.yml` pubblica `dist/` su GitHub Pages.
