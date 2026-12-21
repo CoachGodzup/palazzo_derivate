@@ -12,7 +12,8 @@ __pycache__/
 .vitest/
 artifacts/
 package-lock.json
-Il_Palazzo_delle_Derivate_GDD_v1.1.md
+Il_Palazzo_delle_Derivate_GDD_v1.2.md
+old/
 transcript_architecture_requirements.md
 .playwright-mcp/
 docs/design/fonti/

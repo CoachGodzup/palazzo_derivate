@@ -99,5 +99,5 @@ Per sostituire/arricchire una visuale con un modello `.glb`:
 
 - Script demo-4: `demo-4/scripts/` (`geometry.gd`, `mechanism.gd`, `fountain.gd`, `main.gd`).
 - Palette: `docs/design/style.md`.
-- GDD direzione artistica: `Il_Palazzo_delle_Derivate_GDD_v1.1.md`.
+- GDD direzione artistica: `Il_Palazzo_delle_Derivate_GDD_v1.2.md`.
 - Subagente dedicato: `.opencode/agent/level-designer.md`.
