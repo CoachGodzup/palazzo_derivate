@@ -552,9 +552,9 @@ function pavement(): string {
  * Fontanella a calice (Openclipart «Birdbath»): il marmo è l'asset, l'acqua
  * nella coppa e lo zampillo sono in codice (da spenta vetro azzurro e gocce
  * sospese, come tutta l'acqua della sala; a stanza completata l'acqua si
- * muove con le gocce di `spraySurface` e gli anelli di `ripples`).
+ * muove con le gocce di `spraySurface`).
  */
-function chalice(x: number, scale = 1, rings = false): string {
+function chalice(x: number, scale = 1): string {
   // L'asset ha viewBox -8 -8 394 571: la base sta a y = 563, il centro della coppa a (189, 47).
   const k = (130 / 394) * scale;
   const rimY = (47 - 563) * k;
@@ -575,7 +575,7 @@ function chalice(x: number, scale = 1, rings = false): string {
         circle(-16, -16, 4, GLASS, O3) +
         circle(16, -16, 4, GLASS, O3),
     ) +
-    group("when-on", (rings ? ripples(0, 0, 40, 4) : "") + spraySurface(0, -2, ...FOUNTAIN)) +
+    group("when-on", spraySurface(0, -2, ...FOUNTAIN)) +
     `</g>`
   );
 }
@@ -593,12 +593,11 @@ function waterJar(x: number, scale: number, turquoise: boolean): string {
 /** Fontanelle a calice e giare ai due lati, dalla soglia dell'inquadratura fin dove serve. */
 function sideGarden(): string {
   const parts: string[] = [];
-  // Quattro per lato bastano fino ai 32:9; solo la prima coppia, quella che si
-  // vede sugli schermi comuni, ha gli anelli animati sull'acqua.
+  // Quattro posti per lato bastano fino ai 32:9. Nel primo, quello che si vede
+  // sugli schermi comuni, solo la giara: le fontanelle cominciano più in là.
   for (let k = 0; k < 4; k += 1) {
     const d = 600 + k * 300;
-    const rings = k === 0;
-    parts.push(chalice(640 - d, k % 2 ? 0.9 : 1, rings), chalice(640 + d, k % 2 ? 1 : 0.9, rings));
+    if (k > 0) parts.push(chalice(640 - d, k % 2 ? 0.9 : 1), chalice(640 + d, k % 2 ? 1 : 0.9));
     parts.push(
       waterJar(640 - d - 150, 0.95, k % 2 === 0),
       waterJar(640 + d + 150, 0.95, k % 2 === 1),
