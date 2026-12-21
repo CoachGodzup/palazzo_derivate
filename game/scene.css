@@ -48,10 +48,53 @@
   transform: scaleX(0.18);
 }
 
-/* Dietro il libro e il duello, opachi e a tutto schermo, la sala si ferma: le
-   animazioni riprendono da dove erano (gli shader li ferma `surface.ts`). */
-:root:has(.book[open]:not(.is-leaving), .duel[open]) #room-stage *,
-:root:has(.book[open]:not(.is-leaving), .duel[open]) #room-stage *::before,
-:root:has(.book[open]:not(.is-leaving), .duel[open]) #room-stage *::after {
+/* Sotto una finestra la sala si ferma: libro e duello la coprono, l'enigma e le
+   altre finestre la scuriscono. Le animazioni riprendono da dove erano (gli
+   shader li ferma `surface.ts`, con lo stesso elenco). Ogni animazione di una
+   scena SVG ridisegna tutto il suo livello: su un telefono scalda e consuma. */
+:root:has(.book[open]:not(.is-leaving), .duel[open], .modal[open]) #room-stage *,
+:root:has(.book[open]:not(.is-leaving), .duel[open], .modal[open]) #room-stage *::before,
+:root:has(.book[open]:not(.is-leaving), .duel[open], .modal[open]) #room-stage *::after {
+  animation-play-state: paused !important;
+}
+
+/* Ferme anche le animazioni di ciò che non si vede: nascosto (`display: none`)
+   o trasparente in attesa di comparire. Riprendono quando la parte compare. Le
+   due liste sono uguali: la prima ferma la parte, la seconda ciò che contiene. */
+:is(
+  .room-stage:not(.is-complete) .layer-background .when-on,
+  .room-stage.is-complete .layer-background .when-off,
+  .layer-mechanism:not(.is-on) .when-on,
+  .layer-mechanism.is-on .when-off,
+  [data-layout="portrait"] .only-landscape,
+  [data-layout="landscape"] .only-portrait,
+  .room-stage:not([data-phases~="2"]) .tm-from-2,
+  .room-stage:not([data-phases~="3"]) .tm-from-3,
+  .room-stage:not([data-phases~="4"]) .tm-from-4,
+  .room-stage:not([data-phases~="5"]) .tm-from-5,
+  .room-stage[data-phases~="2"] .tm-until-2,
+  .room-stage[data-phases~="4"] .tm-until-4,
+  .room-stage[data-phases~="5"] .tm-until-5,
+  .steam-live .hm-puff,
+  .steam-live .hm-haze
+),
+:is(
+    .room-stage:not(.is-complete) .layer-background .when-on,
+    .room-stage.is-complete .layer-background .when-off,
+    .layer-mechanism:not(.is-on) .when-on,
+    .layer-mechanism.is-on .when-off,
+    [data-layout="portrait"] .only-landscape,
+    [data-layout="landscape"] .only-portrait,
+    .room-stage:not([data-phases~="2"]) .tm-from-2,
+    .room-stage:not([data-phases~="3"]) .tm-from-3,
+    .room-stage:not([data-phases~="4"]) .tm-from-4,
+    .room-stage:not([data-phases~="5"]) .tm-from-5,
+    .room-stage[data-phases~="2"] .tm-until-2,
+    .room-stage[data-phases~="4"] .tm-until-4,
+    .room-stage[data-phases~="5"] .tm-until-5,
+    .steam-live .hm-puff,
+    .steam-live .hm-haze
+  )
+  * {
   animation-play-state: paused !important;
 }

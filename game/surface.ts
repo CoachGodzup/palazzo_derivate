@@ -13,10 +13,16 @@
  *   e si copia sulle altre;
  * - gli effetti periodici (`loop`) dopo il primo giro: lo shader li calcola una
  *   volta, poi si ripassano i fotogrammi registrati;
- * - niente del tutto finché il libro o il duello coprono la sala.
+ * - niente del tutto finché una finestra (enigma, mappa, libro, duello) sta
+ *   sopra la sala.
+ *
+ * Sugli schermi touch (telefoni, tablet) il ciclo va a 15 disegni al secondo invece di 30: conta la
+ * batteria, e un disegno ogni quattro fotogrammi resta allineato ai 60 Hz.
  */
 
-const FPS = 30;
+/** Disegni al secondo, al massimo: 15 sugli schermi touch, 30 altrove. */
+const FPS =
+  typeof window !== "undefined" && window.matchMedia?.("(pointer: coarse)").matches ? 15 : 30;
 /**
  * Tolleranza sul passo, in ms: a 60 Hz due fotogrammi durano 33,3 ms e senza
  * margine il ciclo ne aspetterebbe a volte tre, a scatti.
@@ -29,8 +35,11 @@ const SLACK = 4;
  */
 const MIN_PIXELS = 17000;
 
-/** Schermate opache a tutto schermo: sotto non si vede la sala. */
-const COVERS = ".book[open]:not(.is-leaving), .duel[open]";
+/**
+ * Finestre sopra la sala: libro e duello la coprono, le altre la scuriscono. In
+ * entrambi i casi la sala si ferma (le animazioni CSS le ferma `scene.css`).
+ */
+const COVERS = ".book[open]:not(.is-leaving), .duel[open], .modal[open]";
 
 const VERT = `attribute vec2 a; void main() { gl_Position = vec4(a, 0.0, 1.0); }`;
 

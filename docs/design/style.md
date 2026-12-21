@@ -200,6 +200,15 @@ Quando tutti i meccanismi della stanza sono risolti, la corte torna a colori e l
 - Target touch minimo 44×44 px per tutti i bottoni meccanismo.
 - Il testo è sempre presente come rinforzo: il colore da solo non comunica lo stato (per esempio, il rosso dell'errore è affiancato da un messaggio).
 
+### 5.1 Consumo su telefono
+
+Dal 21 dicembre 2026, dopo segnalazioni di iPhone caldi e batteria scarica. Un'animazione CSS su un elemento dentro una scena SVG non va alla GPU: ogni fotogramma ridisegna tutto il livello, a piena densità di schermo. Quindi:
+
+- **Sala ferma sotto una finestra.** Con l'enigma, la mappa, il taccuino o un'altra `.modal` aperta, come sotto il libro e il duello, le animazioni della sala vanno in pausa e gli shader non disegnano (`game/scene.css`, `COVERS` in `game/surface.ts`). La sala scurita resta visibile, ferma; riparte alla chiusura, anche dopo una risposta giusta.
+- **Ferme le parti che non si vedono.** `when-on`/`when-off` nello stato opposto, `only-landscape`/`only-portrait` nell'altra inquadratura, le fasi `tm-from-N`/`tm-until-N` della Camera del Tempo e le riserve del vapore quando c'è lo shader: animazioni in pausa (`game/scene.css`). Una nuova classe che nasconde una parte animata va aggiunta a quell'elenco.
+- **Shader a 15 disegni al secondo sugli schermi touch** (`pointer: coarse`), 30 altrove. A 15 un disegno ogni quattro fotogrammi resta allineato ai 60 Hz e alle superfici che già scorrono a 15 (vasche, vapore).
+- **Da fare:** dare un livello proprio alle parti animate (un `<svg>` piccolo dentro un elemento HTML, animato con `transform`/`opacity`), come la torre fatta di immagini, che costa quasi zero.
+
 ## 6. Applicazione nelle demo
 
 | Demo   | Ambito                                  | Implementazione                                                  |
