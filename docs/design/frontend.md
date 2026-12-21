@@ -76,6 +76,10 @@ riattivare. Le stanze con quattro meccanismi restano a griglia 2 × 2. Codice:
 `#device-track` in `game/index.html`, `renderDeviceRow` e `bindCarousel` in
 `game/main.ts`.
 
+## Reset totale dall'HUD
+
+Stato: **implementato** il 21 dicembre 2026. Accanto a «Ricomincia la stanza» (↻, che azzera solo il capitolo corrente) c'è «Ricomincia dall'inizio» (⟲, `#restart-button`): apre la stessa finestra di conferma con testi dedicati e, alla conferma, `resetAll()` in `game/main.ts` chiama `localStorage.clear()` e `sessionStorage.clear()`, poi ricarica `window.location.pathname` senza query né frammento. Serve a chi apre il gioco su un browser con progressi vecchi e lo trova «a metà»: un clic riporta tutto allo stato iniziale. Cancella anche lingua, audio, impostazione della tastiera, sessione docente e contatore dei giri: è una scelta esplicita, segnalata nel testo di conferma. «Ricomincia dalla prima pagina» dell'ultima tavola resta il reset narrativo, che conserva le preferenze. I test E2E coprono il pulsante su desktop e portrait (`tests/e2e/game.spec.ts`).
+
 ## HUD e drappo su smartphone
 
 Dal 2026-12-09: il drappo del titolo e i quattro pulsanti rotondi (mappa,
