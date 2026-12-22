@@ -150,13 +150,6 @@
   opacity: 0.8;
 }
 
-/* Ogni meccanismo su un livello suo: quando se ne muove uno non si ridisegnano gli altri. */
-@media (prefers-reduced-motion: no-preference) {
-  .room-stage[data-scene="fountains"] .layer {
-    will-change: transform;
-  }
-}
-
 /* La canaletta luccica: le righe di luce corrono lungo il tratto. */
 .layer.is-on .fo-glint {
   animation: fo-glint 2.8s linear infinite;

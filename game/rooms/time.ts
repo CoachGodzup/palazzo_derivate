@@ -34,7 +34,7 @@
 import "./time.css";
 import { musicFile } from "../audio";
 import type { SceneDefinition } from "../scene";
-import { sky, skyline } from "./sky";
+import { sky, skyline, skyPlane } from "./sky";
 import book from "../assets/time/book.png";
 import quill from "../assets/time/quill.png";
 import sandclockRaw from "../assets/time/sandclock.svg?raw";
@@ -96,10 +96,11 @@ function skies(): string {
     `<circle cx="640" cy="230" r="58" fill="#c8302a" opacity="0.85"/>` +
     skyline(skylineNight, HORIZON - 10, 0.9) +
     `<rect x="-1300" y="200" width="3900" height="400" fill="#8a1018" style="mix-blend-mode:multiply" opacity="0.8"/>`;
-  return (
+  // Tutti i cieli in un piano solo: il rosso si fonde (`multiply`) con quello sotto.
+  return skyPlane(
     sky("notte-fonda") +
-    group("tm-dawn", sky("alba") + skyline(skylineDay, HORIZON - 10)) +
-    group("tm-until-5 tm-sky-red", red)
+      group("tm-dawn", sky("alba") + skyline(skylineDay, HORIZON - 10)) +
+      group("tm-until-5 tm-sky-red", red),
   );
 }
 

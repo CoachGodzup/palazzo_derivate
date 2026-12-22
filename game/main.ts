@@ -387,9 +387,12 @@ function render(): void {
  */
 function renderScene(): void {
   for (const mechanism of mechanisms) {
-    element("scene")
-      .querySelector(`.layer[data-kind="${mechanism.kind}"]`)
-      ?.classList.toggle("is-on", progressOf(mechanism.id).solved);
+    // Il livello del meccanismo e i suoi gemelli nei piani (`planes.ts`).
+    for (const layer of element("scene").querySelectorAll(
+      `.layer[data-kind="${mechanism.kind}"]`,
+    )) {
+      layer.classList.toggle("is-on", progressOf(mechanism.id).solved);
+    }
   }
   const stage = element("room-stage");
   // Le fasi di una sala che cambia per gradi (la Camera): prove risolte prima dell'uscita.

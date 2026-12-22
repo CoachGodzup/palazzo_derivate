@@ -7,7 +7,9 @@
  * ognuna disegna e copia il risultato sul suo `<canvas>` (dentro un
  * `<foreignObject>`). Un solo ciclo muove tutti gli effetti e non disegna:
  *
- * - le superfici nascoste (altro layout, scena spenta) o fuori dallo schermo;
+ * - le superfici nascoste (altro layout, scena spenta) o fuori dallo schermo,
+ *   e di quelle a metà la parte fuori (`Part`): sul telefono in verticale la
+ *   scena è più larga dello schermo;
  * - i fotogrammi uguali a quello già sul canvas (`key`);
  * - le superfici gemelle (stesse misure e stessi `data-*`): si calcola la prima
  *   e si copia sulle altre;
@@ -110,6 +112,8 @@ function createRenderer({ className, fragment }: SurfaceEffect): Renderer | null
   gl.enableVertexAttribArray(attribute);
   gl.vertexAttribPointer(attribute, 2, gl.FLOAT, false, 0, 0);
   gl.clearColor(0, 0, 0, 0);
+  // Lo shader calcola solo la parte che si vede (`paint`).
+  gl.enable(gl.SCISSOR_TEST);
 
   const places = new Map<string, WebGLUniformLocation | null>();
   const set: Renderer["set"] = (name, value) => {
@@ -127,22 +131,77 @@ function createRenderer({ className, fragment }: SurfaceEffect): Renderer | null
   return { gl, canvas, set };
 }
 
-/** Disegna una superficie sul contesto condiviso, poi la copia sul suo canvas. */
-function paint({ gl, canvas, set }: Renderer, target: HTMLCanvasElement, uniforms: Uniforms): void {
+/** La parte di un canvas da disegnare, in pixel del canvas dall'angolo in alto a sinistra. */
+interface Part {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
+/** Margine attorno alla parte visibile, in frazione del lato: copre i piccoli movimenti. */
+const PART_MARGIN = 0.06;
+
+/**
+ * La parte di `target` che cade sullo schermo, con un margine; `undefined` se è
+ * quasi tutta visibile (si disegna intera). Solo per superfici non capovolte e
+ * non ruotate, dove il riquadro sullo schermo corrisponde a quello del canvas.
+ */
+function visiblePart(
+  target: HTMLCanvasElement,
+  { boundingClientRect: box, intersectionRect: seen }: IntersectionObserverEntry,
+): Part | undefined {
+  if (box.width <= 0 || box.height <= 0) return undefined;
+  const left = Math.max(0, (seen.left - box.left) / box.width - PART_MARGIN);
+  const right = Math.min(1, (seen.right - box.left) / box.width + PART_MARGIN);
+  const top = Math.max(0, (seen.top - box.top) / box.height - PART_MARGIN);
+  const bottom = Math.min(1, (seen.bottom - box.top) / box.height + PART_MARGIN);
+  if ((right - left) * (bottom - top) > 0.85) return undefined;
+  const { width, height } = target;
+  const x = Math.floor(left * width);
+  const y = Math.floor(top * height);
+  return { x, y, w: Math.ceil(right * width) - x, h: Math.ceil(bottom * height) - y };
+}
+
+/** Il canvas sta sulla scena dritto: né capovolto né ruotato (allora `visiblePart` vale). */
+function upright(target: HTMLCanvasElement): boolean {
+  const matrix = target.closest("foreignObject")?.getScreenCTM();
+  return (
+    matrix !== null &&
+    matrix !== undefined &&
+    matrix.a > 0 &&
+    matrix.d > 0 &&
+    matrix.b === 0 &&
+    matrix.c === 0
+  );
+}
+
+/**
+ * Disegna una superficie sul contesto condiviso, poi la copia sul suo canvas;
+ * con `part`, solo quella parte (lo shader non calcola il resto).
+ */
+function paint(
+  { gl, canvas, set }: Renderer,
+  target: HTMLCanvasElement,
+  uniforms: Uniforms,
+  part?: Part,
+): void {
   const { width: w, height: h } = target;
   if (canvas.width < w || canvas.height < h) {
     canvas.width = Math.max(canvas.width, w);
     canvas.height = Math.max(canvas.height, h);
   }
+  const { x, y, w: pw, h: ph } = part ?? { x: 0, y: 0, w, h };
   gl.viewport(0, 0, w, h);
+  // Il viewport parte in basso a sinistra: la nostra area è nell'angolo in basso.
+  gl.scissor(x, h - y - ph, pw, ph);
   set("uRes", [w, h]);
   for (const name in uniforms) set(name, uniforms[name] ?? 0);
   gl.clear(gl.COLOR_BUFFER_BIT);
   gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   const ctx = target.getContext("2d");
-  // Il viewport parte in basso a sinistra: la nostra area è nell'angolo in basso.
-  ctx?.clearRect(0, 0, w, h);
-  ctx?.drawImage(canvas, 0, canvas.height - h, w, h, 0, 0, w, h);
+  ctx?.clearRect(x, y, pw, ph);
+  ctx?.drawImage(canvas, x, canvas.height - h + y, pw, ph, x, y, pw, ph);
 }
 
 /** Copia il fotogramma di una superficie gemella. */
@@ -216,18 +275,31 @@ export function startSurfaces(effect: SurfaceEffect): void {
     const surfaces = document.getElementsByClassName(className);
     const drawn = new WeakMap<Element, string>();
     const signatures = new WeakMap<Element, string>();
-    // Le superfici visibili le dice il browser: misurarle a ogni passo costa un layout.
+    // Le superfici visibili, e quanto, le dice il browser: misurarle a ogni passo
+    // costa un layout. Le soglie fitte aggiornano la parte visibile (`visiblePart`)
+    // quando la scena si inquadra di nuovo (rotazione, finestra più larga).
     const visible = new WeakSet<Element>();
-    const observer = new IntersectionObserver((entries) => {
-      for (const { target, isIntersecting } of entries) {
-        if (isIntersecting) visible.add(target);
-        else visible.delete(target);
-        if (!target.isConnected) {
-          observer.unobserve(target);
-          signatures.delete(target);
+    const parts = new WeakMap<Element, Part>();
+    const straight = new WeakMap<Element, boolean>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const target = entry.target as HTMLCanvasElement;
+          if (entry.isIntersecting) visible.add(target);
+          else visible.delete(target);
+          let flat = straight.get(target);
+          if (flat === undefined) straight.set(target, (flat = upright(target)));
+          const part = flat ? visiblePart(target, entry) : undefined;
+          if (part) parts.set(target, part);
+          else parts.delete(target);
+          if (!target.isConnected) {
+            observer.unobserve(target);
+            signatures.delete(target);
+          }
         }
-      }
-    });
+      },
+      { threshold: Array.from({ length: 21 }, (_, i) => i / 20) },
+    );
     const films = new Map<string, Film>();
     const start = performance.now();
     // Il passo corrente: i film avanzano di un fotogramma per volta, senza salti.
@@ -265,12 +337,14 @@ export function startSurfaces(effect: SurfaceEffect): void {
           drawn.set(surface, `film ${frame}`);
           continue;
         }
-        const key = effect.key(surface, time, still);
+        // I fotogrammi fermi si disegnano interi: non si ridisegnano più.
+        const part = still ? undefined : parts.get(surface);
+        const key = `${effect.key(surface, time, still)}|${part ? `${part.x},${part.y},${part.w},${part.h}` : "tutta"}`;
         if (drawn.get(surface) === key) continue;
         const twin = painted.get(`${sign}|${key}`);
         if (twin) copy(twin, surface);
         else {
-          paint(renderer, surface, effect.uniforms(surface, time, still));
+          paint(renderer, surface, effect.uniforms(surface, time, still), part);
           painted.set(`${sign}|${key}`, surface);
         }
         drawn.set(surface, key);

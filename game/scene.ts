@@ -9,6 +9,7 @@
  * I colori dell'illustrazione sono qui; quelli dell'interfaccia in `theme.css`.
  */
 import arancioVespolate from "./assets/meridiane/arancio-vespolate.svg";
+import { sceneStyles, splitPlanes } from "./planes";
 import { sky } from "./rooms/sky";
 import { waterSurface } from "./water";
 import { INK, group, line, range } from "./svg";
@@ -312,10 +313,14 @@ function background(): string {
   };
   const CANALS = range(-2240, 3520, 480);
   const channels = CANALS.map(channel).join("");
-  // L'acqua a Voronoi (vedi `water.ts`) dei canali: una sola superficie sul suolo,
-  // in prospettiva come il disegno, ritagliata sulle canalette. Copre il tratto
-  // che si vede; più in là resta il colore piatto.
-  const FLOOR_WATER = { x: -300, y: ACEQUIA.bottom, width: 1880, bottom: 1000 };
+  // L'acqua a Voronoi (vedi `water.ts`) di tutte le acequie, il canale madre e
+  // le canalette: una sola superficie sul suolo, in prospettiva come il disegno,
+  // ritagliata sull'acqua. Copre il tratto che si vede sugli schermi più larghi
+  // (il telefono in orizzontale); più in là resta il colore piatto. Lo shader
+  // salta i pixel fuori dall'acqua (`lanes`), e il madre in cima scorre di
+  // traverso (`band`).
+  const MADRE = { top: ACEQUIA.top + 2, bottom: ACEQUIA.bottom - 2 };
+  const FLOOR_WATER = { x: -700, y: MADRE.top, width: 2680, bottom: 1000 };
   const canalPolygons = CANALS.filter((x) => x > -700 && x < 1980)
     .map((x) => {
       const w = 12.5; // un filo meno dei 15 del canale: il contorno resta visibile
@@ -323,8 +328,9 @@ function background(): string {
       return `<polygon points="${toward(x - w, top)},${top} ${toward(x + w, top)},${top} ${toward(x + w, FLOOR_WATER.bottom)},${FLOOR_WATER.bottom} ${toward(x - w, FLOOR_WATER.bottom)},${FLOOR_WATER.bottom}"/>`;
     })
     .join("");
+  const madreRect = `<rect x="${FLOOR_WATER.x}" y="${MADRE.top}" width="${FLOOR_WATER.width}" height="${MADRE.bottom - MADRE.top}"/>`;
   const canalWater =
-    `<defs><clipPath id="co-canals">${canalPolygons}</clipPath></defs>` +
+    `<defs><clipPath id="co-canals">${madreRect}${canalPolygons}</clipPath></defs>` +
     `<g clip-path="url(#co-canals)"><g transform="translate(${FLOOR_WATER.x} ${FLOOR_WATER.y})">` +
     waterSurface(FLOOR_WATER.width, FLOOR_WATER.bottom - FLOOR_WATER.y, {
       ground: {
@@ -335,19 +341,14 @@ function background(): string {
         y0: 522,
         slope: 1.95 / 978,
         depth: 850,
+        lanes: { period: 480, first: CANALS[0] ?? 0, half: 13 },
+        band: { ...MADRE, cell: 0.4, squash: 0.9 },
       },
       seed: 0,
       res: 1,
     }) +
     `</g></g>`;
 
-  // Il canale madre: tratti di 400 che combaciano (stesso seme, spostamento in x).
-  const madre = range(-1300, 2200, 400)
-    .map(
-      (x0) =>
-        `<g transform="translate(${x0} ${ACEQUIA.top + 2})">${waterSurface(400, ACEQUIA.bottom - ACEQUIA.top - 4, { fast: true, shift: x0 + 200 - 640, seed: 0, cell: 0.4, squash: 0.9 })}</g>`,
-    )
-    .join("");
   const paving = [600, 676, 780, 920, 1100, 1320]
     .map((y) => line(`M -1300 ${y} L 2580 ${y}`, "#cf9a5c", 4))
     .join("");
@@ -399,7 +400,6 @@ function background(): string {
       WATER,
       4,
     ),
-    madre,
     channels,
     canalWater,
     farTrees,
@@ -721,6 +721,8 @@ export function mountScene(container: HTMLElement, scene: SceneDefinition): void
         svg("layer-mechanism", `<g class="place">${scene.artwork[kind]?.() ?? ""}</g>`, kind),
       )
       .join("");
+  // Cielo dietro, sala ferma, animazioni davanti: si ridipinge solo ciò che si muove.
+  splitPlanes(container, sceneStyles(Array.from(document.styleSheets)));
 }
 
 /**

@@ -351,7 +351,22 @@ const HOURS: Record<SkyHour, () => string> = {
   "fuori-dal-tempo": outOfTime,
 };
 
-/** Markup SVG del cielo dell'ora indicata, da mettere in `background()`. */
+/**
+ * Markup SVG del cielo dell'ora indicata, da mettere in `background()`. Sta nel
+ * piano del cielo (`planes.ts`), dietro la sala: va disegnato prima di ciò che
+ * lo copre, e nulla di fermo sotto di lui deve trasparire.
+ */
 export function sky(hour: SkyHour): string {
+  return skyPlane(HOURS[hour]());
+}
+
+/**
+ * Il cielo dentro una piccola apertura con qualcosa di fermo sotto (il rosone
+ * degli Specchi): resta al suo posto nella sala, fuori dal piano del cielo.
+ */
+export function skyView(hour: SkyHour): string {
   return HOURS[hour]();
 }
+
+/** Mette un disegno nel piano del cielo (`planes.ts`). */
+export const skyPlane = (content: string): string => `<g data-plane="sky">${content}</g>`;

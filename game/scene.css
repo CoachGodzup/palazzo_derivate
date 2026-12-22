@@ -48,6 +48,17 @@
   transform: scaleX(0.18);
 }
 
+/* I tre piani della scena (`planes.ts`): cielo, sala ferma, animazioni. Cielo e
+   animazioni hanno un livello della GPU ciascuno, la sala ferma un altro: quando
+   qualcosa si muove si ridipinge solo il suo piano. Non aggiungere altri
+   `will-change` dentro la scena: ogni livello in più occupa memoria. */
+.plane {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
 /* Sotto una finestra la sala si ferma: libro e duello la coprono, l'enigma e le
    altre finestre la scuriscono. Le animazioni riprendono da dove erano (gli
    shader li ferma `surface.ts`, con lo stesso elenco). Ogni animazione di una
@@ -97,4 +108,18 @@
   )
   * {
   animation-play-state: paused !important;
+}
+
+/*
+ * I fili d'acqua sottili (`waterThread` in `water.ts`): le strisce scendono di un
+ * passo (26 unità) e ricominciano, a scatti di 15 al secondo come gli shader.
+ */
+.water-thread {
+  animation: water-thread 0.6s steps(9) infinite;
+}
+
+@keyframes water-thread {
+  to {
+    transform: translateY(26px);
+  }
 }

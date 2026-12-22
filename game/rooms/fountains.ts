@@ -44,9 +44,9 @@
  */
 import "./fountains.css";
 import type { SceneDefinition } from "../scene";
-import { sky } from "./sky";
+import { sky, skyPlane } from "./sky";
 import { steamSurface } from "../steam";
-import { spraySurface, waterSurface, type SprayJet } from "../water";
+import { spraySurface, waterSurface, waterThread, type SprayJet } from "../water";
 import anforaTerracotta from "../assets/fountains/anfora-terracotta.svg";
 import anforaTurchese from "../assets/fountains/anfora-turchese.svg";
 import calice from "../assets/fountains/calice.svg";
@@ -177,9 +177,8 @@ function waterRows(width: number, height: number, fast = false): string {
 let streamId = 0;
 
 /**
- * Un filo d'acqua verticale (rettangolo arrotondato col contorno) con dentro la
- * cascata dello shader, in scala. Il seme è fisso: i fili uguali si calcolano una volta. `className` porta l'oscillazione in CSS;
- * `foam` mette la schiuma di labbro e base.
+ * Un filo d'acqua verticale (rettangolo arrotondato col contorno) con dentro le
+ * strisce che scendono (`waterThread`): troppo stretto per uno shader.
  */
 function streamWater(x: number, y: number, w: number, h: number): string {
   const id = `fo-stream-${streamId++}`;
@@ -191,7 +190,7 @@ function streamWater(x: number, y: number, w: number, h: number): string {
     `<defs><clipPath id="${id}"><rect x="${x + inset}" y="${y + inset}" width="${iw}" height="${ih}" rx="${w / 2 - inset}"/></clipPath></defs>` +
     `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${w / 2}" fill="${WATER}" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>` +
     `<g clip-path="url(#${id})"><g transform="translate(${x + inset} ${y + inset})">` +
-    waterSurface(iw, ih, { seed: 1, fall: { top: iw / 2, bottom: iw / 2 } }) +
+    waterThread(iw, ih) +
     `</g></g></g>`
   );
 }
@@ -675,8 +674,9 @@ function background(): string {
   const { shade, garden } = arcade();
   return [
     sky("mattina"),
-    // Le palme stanno dietro al portico: il tetto ne nasconde i tronchi.
-    palms(),
+    // Le palme stanno dietro al portico: il tetto ne nasconde i tronchi. Dondolano
+    // nel piano del cielo (`planes.ts`), dietro la sala.
+    skyPlane(palms()),
     garden,
     // Il portico è in ombra fresca: più scuro, freddo e poco saturo.
     group(
@@ -863,7 +863,7 @@ function channels(): string {
       group(
         "when-on",
         `<g clip-path="url(#fo-pipe-${i})"><rect x="${x - 4}" y="${HEADER_Y}" width="8" height="${length}" fill="${WATER}"/>` +
-          `<g transform="translate(${x - 4} ${HEADER_Y + 12})">${waterSurface(8, length - 24, { seed: 1, fall: { top: 4.5, bottom: 4.5, foam: false } })}</g></g>`,
+          `<g transform="translate(${x - 4} ${HEADER_Y + 12})">${waterThread(8, length - 24)}</g></g>`,
       );
     return (
       rect(x - 10, HEADER_Y, 20, length, BRASS, 6) +
@@ -1129,7 +1129,6 @@ function grand(): string {
       "when-on",
       waterRows(w, h) +
         `<g transform="translate(${w / 2} ${-win.y})">${mirrored}</g>` +
-        `<g opacity="0.16">${waterRows(w + 20, h, true)}</g>` +
         group(
           "fo-fish fo-koi",
           at(w * 0.14, h * 0.32, `<g class="fo-fish-body">${image(fishKoi, 0, 0, 44, 28)}</g>`),
