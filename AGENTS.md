@@ -80,6 +80,7 @@ npm run lint
 npm run format:check
 npm run test:api
 npm run test:unit
+npm run test:coverage   # copertura API + unit, report HTML in coverage/
 PLAYWRIGHT_BROWSERS_PATH=.cache/ms-playwright npx playwright install chromium
 npm run test:local      # API + unit + E2E smoke desktop
 npm run test:e2e        # suite E2E completa, desktop + portrait

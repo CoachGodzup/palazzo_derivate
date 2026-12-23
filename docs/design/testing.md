@@ -81,3 +81,19 @@ Decisioni del 23 dicembre 2026.
   ESLint i soli file del commit, senza modificarli. È un hook di git senza
   Husky né lint-staged: `npm install` lo attiva con `core.hooksPath`. Se un file è
   aggiunto solo in parte, viene controllata la versione su disco. La CI ripete i controlli su tutto.
+
+## Copertura
+
+Decisione del 23 dicembre 2026. `npm run test:coverage` (o `make copertura`)
+misura la copertura con Vitest (V8) per TypeScript e con `pytest-cov` per il
+server; i report HTML finiscono in `coverage/web` e `coverage/server`.
+
+- Il report comprende **tutti** i file, anche quelli senza test unitari. Il
+  totale del frontend è basso (circa 11% all'inizio) perché scene, dialoghi e
+  pagina li provano i test E2E, che qui non contano.
+- Le **soglie** valgono solo per la logica: motore di Derivator, verifica di
+  prova e scelta dei brani in `vitest.config.ts`; tutto il server (85%) in
+  `server/pyproject.toml`. Sotto soglia la CI fallisce.
+- Quando della logica esce da un modulo di interfaccia si scrivono i suoi test
+  e la si aggiunge alle soglie. Le soglie si alzano, non si abbassano per far
+  passare una modifica.

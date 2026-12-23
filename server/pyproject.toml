@@ -13,6 +13,7 @@ dependencies = [
 dev = [
     "httpx>=0.28,<1",
     "pytest>=8.3,<10",
+    "pytest-cov>=6,<8",
     "ruff>=0.9,<1",
 ]
 
@@ -23,6 +24,18 @@ package = false
 testpaths = ["tests"]
 pythonpath = ["."]
 addopts = "-q"
+
+[tool.coverage.run]
+source = ["app"]
+branch = true
+data_file = "coverage/.coverage"
+
+[tool.coverage.report]
+fail_under = 85
+skip_empty = true
+
+[tool.coverage.html]
+directory = "coverage/server"
 
 [tool.ruff]
 target-version = "py312"
