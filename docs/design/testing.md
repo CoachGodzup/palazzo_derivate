@@ -58,3 +58,26 @@ Il workflow di deploy Pages resta separato e non esegue i test.
 - Se un test smoke diventa lento o instabile, si sposta l'ambito in CI invece di duplicarlo in locale.
 - Ogni nuova scritta passa dai cataloghi `content/locales/it.json` ed `en.json` (i testi dei capitoli da `content/campaign.json` e dalla sua traduzione `content/locales/campaign/en.json`). `tests/i18n.test.ts` verifica che le chiavi usate nel client e in `index.html` esistano, che italiano e inglese abbiano le stesse chiavi e gli stessi segnaposto, che la traduzione copra ogni capitolo e meccanismo senza toccarne formule e struttura, e che i dialoghi inglesi restino brevi e senza residui d'italiano. `tests/story.test.ts` resta il gate della storia sui testi italiani; il racconto di prologo e arrivo lo legge da `it.json` (`story`). `node scripts/i18n-gate.mjs` (o `npm run i18n:gate`, che lancia anche `tests/i18n.test.ts`) è il gate dei pezzi persi: segnala testi di campagna mancanti, orfani o rimasti vecchi in inglese dopo una modifica all'italiano; lo usa l'agente `.claude/agents/localizzazione.md` prima di unire o rilasciare. L'E2E `lingua inglese` (`@smoke`) gioca un meccanismo con `?lang=en` e torna all'italiano dal taccuino.
 - La suite completa in CI è la fonte di verità: un test verde in locale non sostituisce il risultato del workflow.
+
+## Qualità del codice
+
+Decisioni del 23 dicembre 2026.
+
+- **Prettier** decide il formato, **ESLint** (versione 10) tutto il resto. Le
+  regole stanno in `eslint.config.js`: `typescript-eslint` nelle versioni
+  `strictTypeChecked` e `stylisticTypeChecked`, più `eslint-plugin-import-x`
+  per ordine degli import, cicli e confini fra cartelle. La configurazione
+  airbnb è stata scartata: è ferma al 2021 e supporta solo ESLint 7 e 8.
+- **Confini**: `game` → `fighter` → `shared`, mai al contrario. Li controlla
+  `import-x/no-restricted-paths`.
+- **`noUncheckedIndexedAccess`** è acceso: leggere da un array o da un
+  dizionario può dare `undefined`, e il compilatore obbliga a gestirlo.
+- **I dati letti da `localStorage` si dichiarano `unknown`** e si controllano
+  campo per campo. Con un tipo ottimista ESLint giudica superfluo il controllo
+  e `--fix` lo toglie.
+- **L'ordine dei CSS** sta in `game/styles/index.css`, non negli import dei
+  moduli: riordinarli non deve cambiare l'aspetto del gioco.
+- **Hook di pre-commit**: `.githooks/pre-commit` controlla con Prettier ed
+  ESLint i soli file del commit, senza modificarli. È un hook di git senza
+  Husky né lint-staged: `npm install` lo attiva con `core.hooksPath`. Se un file è
+  aggiunto solo in parte, viene controllata la versione su disco. La CI ripete i controlli su tutto.

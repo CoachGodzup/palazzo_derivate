@@ -24,7 +24,7 @@ Se modifichi architettura, struttura, comandi, workflow o perimetro descritti qu
 
 ## Struttura
 
-- `shared/`: ciò che usano sia il gioco sia Derivator: `i18n.ts` (lingue italiano e inglese, `?lang=`), `verify.ts` (verifica di prova), `keyboard.ts` (tastierino matematico e scorciatoie per la tastiera di sistema).
+- `shared/`: ciò che usano sia il gioco sia Derivator: `i18n.ts` (lingue italiano e inglese, `?lang=`), `verify.ts` (verifica di prova), `keyboard.ts` (tastierino matematico e scorciatoie per la tastiera di sistema), `dom.ts` (accesso al DOM che fallisce subito se manca un elemento).
 - `game/`: il gioco. Le dipendenze vanno in una sola direzione, `game` → `fighter` → `shared`.
   - `main.ts`: stato, navigazione fra capitoli, mappa, dialoghi, verifica.
   - `scene/`: motore delle scene a livelli (`scene.ts`), mattoni SVG (`svg.ts`) ed effetti WebGL (`effects/`: acqua, vapore, sabbia, torce).
@@ -32,7 +32,7 @@ Se modifichi architettura, struttura, comandi, workflow o perimetro descritti qu
   - `story/`: prologo, arrivo, dialoghi, libro di Sherazade e lezione sulla tangente.
   - `duel/`: il duello del bazar. `audio/`: scelta dei brani (`tracks.ts`) e motore (`engine.ts`).
   - `config/`: rilascio demo (`demo.ts`) e impostazioni di sessione del docente (`session.ts`).
-  - `preview/`: modalità anteprima `?anteprima`. `styles/`: temi per ora del giorno e fogli comuni.
+  - `preview/`: modalità anteprima `?anteprima`. `styles/`: temi per ora del giorno e fogli comuni; `index.css` elenca tutti i CSS nell'ordine in cui valgono, i moduli non li importano.
   - `assets/` (licenze in `game/CREDITS.md`) e `public/` (redirect dei vecchi indirizzi delle demo).
 - `content/campaign.json`: sorgente unica dei contenuti, letta dal gioco e dal backend (capitoli, testi, meccanismi, funzioni, derivate attese, indizi).
 - `content/locales/it.json` ed `en.json`: cataloghi di lingua con le stesse chiavi (interfaccia, racconto di Sherazade, feedback del backend); `content/locales/campaign/en.json` traduce i testi di `campaign.json` per id. Modulo `shared/i18n.ts`; decisioni in `docs/design/frontend.md`, sezione «Lingue». Ogni nuova scritta va in entrambe le lingue.
@@ -44,6 +44,7 @@ Se modifichi architettura, struttura, comandi, workflow o perimetro descritti qu
 - `fighter/`: **Derivator**, demo separata di un picchiaduro delle derivate (non pubblicata con il gioco, `make fighter`, build in `dist-fighter/`). Riusa `shared/verify.ts` e `shared/keyboard.ts`; i suoi esercizi stanno in `content/fighter.json`, generato con SymPy da `scripts/fighter_content.py`. Decisioni in `docs/design/deriv-fighter.md`.
 - `.github/workflows/ci.yml`: suite completa (lint, build, API, unit, E2E desktop + portrait) su push e pull request; `deploy-pages.yml` pubblica `dist/` su GitHub Pages.
 - `Makefile`: `make` avvia gioco e backend e apre il browser, `make statico` solo il gioco con la verifica di prova, `make stop` spegne; `make help` elenca gli altri (setup, test, lint, build, anteprima, deploy).
+- `eslint.config.js` e `.githooks/pre-commit`: regole di lint e controllo dei file prima di ogni commit (attivato da `npm install`); scelte in `docs/design/testing.md`, sezione «Qualità del codice».
 - `scripts/deploy-online.sh`: pubblica su GitHub Pages partendo da `main` (test, build, commit, push, attesa del workflow e verifica di `/` e di un vecchio indirizzo).
 - `.opencode/skills/`: workflow specialistici OpenCode (`palazzo-demo` per gameplay e verifica, `deploy-online` per pubblicare su GitHub Pages).
 - `.opencode/agent/`: subagenti specialistici:

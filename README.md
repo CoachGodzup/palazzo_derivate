@@ -60,6 +60,6 @@ make stop   # spegne tutto
 ## Come contribuire
 
 - Leggi `AGENTS.md` e `docs/GIOCO.md`; le decisioni di design sono in `docs/design/` e nel game design document `Il_Palazzo_delle_Derivate_GDD_v1.2.md`.
-- Prima di proporre una modifica esegui `make lint` e `make test-veloce`; la suite completa è `make test`.
+- Prima di proporre una modifica esegui `make lint` e `make test-veloce`; la suite completa è `make test`. Un hook di git, attivato da `npm install`, controlla con Prettier ed ESLint i file di ogni commit.
 - Lavora su un ramo e apri una pull request; i push su `main` pubblicano il gioco. Per pubblicare da `main` c'è `make deploy`.
 - Il codice è sotto licenza MIT (`LICENSE`); gli asset esterni hanno le licenze elencate in `game/CREDITS.md`.
