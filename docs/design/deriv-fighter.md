@@ -167,7 +167,7 @@ funzione: `shared/verify.ts` (client) e `server/app/symbolic.py` (whitelist) li
 accettano entrambi. MathLive manda `sen(x)` come `s e n(x)`: il client toglie gli
 spazi, il server ricompone le lettere (nessun nome ammesso contiene una `s`
 sola). Il tasto del tastierino è «sen», digitando `sen` il campo lo trasforma in
-operatore (`enableItalianSine` in `shared/keyboard.ts`), e il LaTeX generato da
+operatore (`prepareMathField` in `shared/keyboard.ts`), e il LaTeX generato da
 `scripts/fighter_content.py` scrive `\operatorname{sen}` (solo nel testo
 mostrato, mai nelle formule da verificare). Test: `tests/campaign.test.ts`,
 `server/tests/test_sen.py`. Restano da allineare i LaTeX della campagna del

@@ -1,6 +1,6 @@
 import { convertLatexToMarkup, type MathfieldElement } from "mathlive";
 import { restartAnimation } from "../shared/dom";
-import { PAD_ROWS, enableItalianSine, type PadKey } from "../shared/keyboard";
+import { PAD_ROWS, prepareMathField, type PadKey } from "../shared/keyboard";
 import type { PlayerState, Reveal } from "./battle";
 import { ABILITIES, type Ability, type Character } from "./characters";
 import { BALANCE, comboMultiplier, type AttackLevel } from "./config";
@@ -43,7 +43,7 @@ function mathField(readOnly: boolean, label: string): MathfieldElement {
   if (readOnly) field.setAttribute("read-only", "");
   field.setAttribute("aria-label", label);
   field.mathVirtualKeyboardPolicy = "manual";
-  enableItalianSine(field);
+  prepareMathField(field);
   return field;
 }
 

@@ -135,12 +135,19 @@ function keyButton(padKey: PadKey, field: MathfieldElement): HTMLButtonElement {
 }
 
 /**
- * In italiano il seno si scrive «sen»: digitando «sen» il campo lo trasforma in
- * un operatore, come MathLive fa già con «sin». Il motore accetta entrambi.
+ * I nomi che si usano a scuola in Italia: digitandoli il campo li trasforma in
+ * un operatore, come MathLive fa già con «sin». «sen» resta scritto così, e il
+ * motore lo accetta; «tg» e «arctg» diventano «tan» e «arctan».
  */
-export function enableItalianSine(field: MathfieldElement): void {
+const ITALIAN_NAMES = {
+  sen: "\\operatorname{sen}",
+  tg: "\\tan",
+  arctg: "\\arctan",
+};
+
+function enableItalianNames(field: MathfieldElement): void {
   const apply = (): void => {
-    field.inlineShortcuts = { ...field.inlineShortcuts, sen: "\\operatorname{sen}" };
+    field.inlineShortcuts = { ...field.inlineShortcuts, ...ITALIAN_NAMES };
   };
   // Prima del montaggio nel DOM MathLive non permette di leggere le scorciatoie.
   try {
@@ -148,6 +155,26 @@ export function enableItalianSine(field: MathfieldElement): void {
   } catch {
     field.addEventListener("mount", apply, { once: true });
   }
+}
+
+/**
+ * «\» aprirebbe la modalità LaTeX di MathLive: ciò che si scrive dopo non è più
+ * una formula e resta nel campo anche riaprendo l'enigma. Qui il tasto non fa nulla.
+ */
+function blockLatexMode(field: MathfieldElement): void {
+  field.addEventListener(
+    "keydown",
+    (event) => {
+      if (event.key === "\\") event.preventDefault();
+    },
+    { capture: true },
+  );
+}
+
+/** Ciò che serve a ogni campo in cui si scrive una derivata, con o senza tastierino. */
+export function prepareMathField(field: MathfieldElement): void {
+  enableItalianNames(field);
+  blockLatexMode(field);
 }
 
 /** Collega tastierino, acceleratori e selettore di modalità al campo risposta. */
@@ -160,7 +187,7 @@ export function mountKeyboard(options: {
   const { field, pad, accelerators, switches } = options;
   // La tastiera virtuale di MathLive non si apre mai: la sostituisce il tastierino.
   field.mathVirtualKeyboardPolicy = "manual";
-  enableItalianSine(field);
+  prepareMathField(field);
 
   pad.replaceChildren(...PAD_ROWS.flat().map((padKey) => keyButton(padKey, field)));
   accelerators.prepend(...ACCELERATORS.map((padKey) => keyButton(padKey, field)));

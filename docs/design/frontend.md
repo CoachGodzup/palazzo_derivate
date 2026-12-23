@@ -51,6 +51,8 @@ Stato: **implementato** in `shared/keyboard.ts` (30 novembre 2026). Sostituisce 
 
 **Layout.** I tasti misurano almeno 44 px da 390 px di larghezza in su (sotto, fino a 320 px, scendono a circa 40 px). Per guadagnare spazio il dialogo supera il `max-width` predefinito del browser (`calc(100vw - 20px)`) e su smartphone il tastierino invade di 3 px il margine interno. All'apertura di un enigma il dialogo scorre quanto basta perché «Verifica e attiva» sia visibile: su uno schermo da 360×640 restano a vista funzione, risposta, tastierino e verifica. Con l'enigma già risolto tastierino e scorciatoie sono attenuati e non rispondono.
 
+**Nomi scritti a mano** (24 dicembre 2026). Il campo riconosce `sin` e `sen`, `tan` e `tg`, `arctan` e `arctg`. `sen` resta scritto così; `tg` e `arctg` diventano `tan` e `arctan` mentre si scrive, quindi alla verifica arriva sempre un nome che conosce. Il tasto `\` non fa nulla: aprirebbe la modalità LaTeX di MathLive, e ciò che si scrive lì resta nel campo anche riaprendo l'enigma. Vale anche per Derivator (`prepareMathField` in `shared/keyboard.ts`).
+
 La tastiera fisica funziona sempre e il valore inviato resta `getValue("ascii-math")`. I font matematici arrivano solo da `mathlive/fonts.css`: `--ML__static-fonts` in `game/styles/document.css`, caricato prima di MathLive in `main.ts`, evita che MathLive li cerchi in una cartella che Vite non serve (prima finiva in un errore in console). Il menu contestuale e il pulsante della tastiera virtuale del campo MathLive sono nascosti (`::part(menu-toggle)`, `::part(virtual-keyboard-toggle)`).
 
 Vincoli invariati: MathLive resta un elemento HTML dentro il `dialog`, il focus resta nativo e il layout non introduce overflow sul portrait.
