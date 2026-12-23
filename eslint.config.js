@@ -42,7 +42,6 @@ export default tseslint.config(
       "test-results/",
       ".cache/",
       "**/.venv/",
-      "artifacts/",
       "server/",
       "content/",
     ],

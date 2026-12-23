@@ -1,6 +1,6 @@
 # Il duello del bazar
 
-Stato: **deciso l'11 dicembre 2026, in corso** (ramo `feat/duello-bazar`).
+Stato: **deciso l'11 dicembre 2026, nel gioco**.
 Un piccolo bonus stage col motore di Deriv Fighter (`deriv-fighter.md`) dentro
 la campagna del Palazzo (`campaign.md`).
 
@@ -209,8 +209,8 @@ pannello di debug (`game/duel/duel-debug.ts`):
   uso;
 - le impostazioni di sessione come le scriverà il pannello docente (duello
   acceso, bonus, durata) e «Sessione predefinita»;
-- **↺ Azzera esito**: cancella `palazzo-derivate:gioco-duello`, così dopo il
-  Bazar il Visir sfida di nuovo il ladro;
+- **↺ Azzera esito**: cancella `palazzo-derivate:gioco-duello`, così dopo la
+  Galleria degli Specchi il Visir sfida di nuovo il ladro;
 - «Forza vittoria», «Forza sconfitta», «Forza salto», per provare il finale;
 - «Apri il duello».
 

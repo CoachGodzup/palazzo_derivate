@@ -11,7 +11,7 @@ Sei lo scout degli asset di **Le Mille e Una Derivata**. Per una sala che ti vie
 
 1. Leggi `docs/design/style.md`, sezioni 7 e 9 (stile cartoon, cielo comune, composizione, regole sugli asset), e `game/CREDITS.md` per sapere cosa è già nel gioco.
 2. Leggi in `content/campaign.json` il capitolo assegnato: nome, ora, intro, outro e i quattro meccanismi (nome, `kind`, `prompt`). Per ogni meccanismo chiediti che cosa deve **muoversi** quando si accende: è ciò che la derivata misura.
-3. Guarda come appaiono le sale esistenti: `artifacts/demo3-torre-desktop-chromium.png` e gli screenshot del cortile delle fontane che ti indica chi ti avvia.
+3. Guarda come appaiono le sale esistenti: `.cache/screenshots/ingranaggi-desktop-chromium.png` e gli screenshot del cortile delle fontane che ti indica chi ti avvia.
 
 ## Dove cercare
 

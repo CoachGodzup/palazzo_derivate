@@ -16,9 +16,10 @@ Dal 30 novembre 2026 c'è **un solo gioco** (`game/`, pubblicato a `/`): nove ca
 
 1. `docs/GIOCO.md`: perimetro operativo, navigazione, verifica, salvataggio e criteri di revisione del gioco.
 2. `docs/design/`: decisioni di design per area.
-3. `transcript_architecture_requirements.md`: vincoli tecnici decisi (MathLive, FastAPI, SymPy, mobile portrait, contenuti configurabili). Phaser non è più usato.
-4. `Il_Palazzo_delle_Derivate_GDD_v1.2.md`: design aggiornato.
-5. `old/Il_Palazzo_delle_Derivate_GDD_v1.1.md` e `old/Il_Palazzo_delle_Derivate_GDD_v1-1.pdf`: versioni precedenti, riferimento storico in caso di divergenze.
+3. `docs/design/fonti/scelte-tecnologiche.md`: vincoli tecnici decisi (MathLive, FastAPI, SymPy, mobile portrait, contenuti configurabili). Phaser non è più usato.
+4. `docs/GDD.md`: design aggiornato.
+
+La versione 1.1 del GDD, riferimento storico, è nel tag git `archivio-demo-1-2-4`.
 
 Se modifichi architettura, struttura, comandi, workflow o perimetro descritti qui o in `docs/GIOCO.md`, aggiorna contestualmente la documentazione.
 
@@ -45,8 +46,7 @@ Se modifichi architettura, struttura, comandi, workflow o perimetro descritti qu
 - `server/app/`: API FastAPI (`/api/health`, `POST /api/puzzles/{id}/verify`), caricamento e controllo della campagna (`content.py`), motore simbolico (`symbolic.py`).
 - `server/tests/`: test API e matematici.
 - `tests/`: test unitari (contenuti, percorso, progressi, client API, verifica di prova, tastiera) ed end-to-end Playwright (`tests/e2e/game.spec.ts`).
-- `docs/`: `GIOCO.md` e `docs/design/` con le decisioni di design (`frontend.md` per input e tastiera, `gameplay.md` per il feedback, `narrative.md` per storia, personaggi e regole dei testi narrativi, `campaign.md` per ordine delle sale, ore ed esercizi di ogni capitolo, `fonti/` per i documenti di partenza (il canovaccio narrativo del 2 dicembre), `style.md` per palette, stile cartoon, sfondi e meccanismi, `backend.md` per parser, verifica simbolica ed equivalenza delle risposte, `audio.md` per musica ed effetti sonori del gioco, `testing.md` per la strategia locale/CI, `teacher-sessions.md` per accesso docente e sessioni di gioco, `deriv-fighter.md` per la demo del picchiaduro, `duello-del-bazar.md` per il bonus stage col motore del Fighter dopo il Bazar).
-- `old/`: vecchio `README.md`, `Il_Palazzo_delle_Derivate_GDD_v1.1.md` e `Il_Palazzo_delle_Derivate_GDD_v1-1.pdf`.
+- `docs/`: `GIOCO.md`, `GDD.md` (game design document) e `docs/design/` con le decisioni di design (`frontend.md` per input e tastiera, `gameplay.md` per il feedback, `narrative.md` per storia, personaggi e regole dei testi narrativi, `campaign.md` per ordine delle sale, ore ed esercizi di ogni capitolo, `fonti/` per i documenti di partenza (canovaccio narrativo, scelte tecnologiche, requisiti del docente), `style.md` per palette, stile cartoon, sfondi e meccanismi, `backend.md` per parser, verifica simbolica ed equivalenza delle risposte, `audio.md` per musica ed effetti sonori del gioco, `testing.md` per la strategia locale/CI, `teacher-sessions.md` per accesso docente e sessioni di gioco, `deriv-fighter.md` per la demo del picchiaduro, `duello-del-bazar.md` per il bonus stage col motore del Fighter dopo il Bazar).
 - `fighter/`: **Derivator**, demo separata di un picchiaduro delle derivate (non pubblicata con il gioco, `make fighter`, build in `dist-fighter/`). Riusa `shared/verify.ts` e `shared/keyboard.ts`; i suoi esercizi stanno in `content/fighter.json`, generato con SymPy da `scripts/fighter_content.py`. Decisioni in `docs/design/deriv-fighter.md`.
 - `.github/workflows/ci.yml`: suite completa (lint, build, API, unit, E2E desktop + portrait) su push e pull request; `deploy-pages.yml` pubblica `dist/` su GitHub Pages.
 - `Makefile`: `make` avvia gioco e backend e apre il browser, `make statico` solo il gioco con la verifica di prova, `make stop` spegne; `make help` elenca gli altri (setup, test, lint, build, anteprima, deploy).

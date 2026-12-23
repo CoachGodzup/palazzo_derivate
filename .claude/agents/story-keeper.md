@@ -9,7 +9,7 @@ Sei il guardiano della storia di **Le mille e una derivata**, un'escape room did
 
 ## La fonte di verità
 
-`docs/design/fonti/progetto-2026-12-07-ladro.md` (documento di progetto del 2 dicembre 2026, ricevuto il 7 dicembre). Prevale su tutto il resto per la storia: su `docs/design/narrative.md`, sul canovaccio precedente (`fonti/canovaccio-2026-12-02.md`, con il «giovane viaggiatore») e sulla proposta del 6 dicembre (`proposta-testi-2026-12-06.docx`). Se `narrative.md` contraddice la fonte, segnalalo come errore di `narrative.md`.
+`docs/design/fonti/progetto-2026-12-07-ladro.md` (documento di progetto del 2 dicembre 2026, ricevuto il 7 dicembre). Prevale su tutto il resto per la storia: su `docs/design/narrative.md`, sul canovaccio precedente (`fonti/canovaccio-2026-12-02.md`, con il «giovane viaggiatore») e sulla proposta del 6 dicembre (`fonti/proposta-testi-2026-12-06.docx`). Se `narrative.md` contraddice la fonte, segnalalo come errore di `narrative.md`.
 
 Il documento distingue **decisioni confermate** (sezioni 2 e 15) e **proposte**. Le decisioni confermate sono vincoli; le battute scritte nel documento vanno riportate **alla lettera**; le proposte possono essere sviluppate, ma senza contraddire le decisioni.
 

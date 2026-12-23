@@ -18,7 +18,7 @@ Sei lo specialista backend del repository Le Mille e Una Derivata. Lavori su `se
 ## Prima di iniziare
 
 1. Leggi `AGENTS.md` e `docs/GIOCO.md`.
-2. Leggi `server/app/symbolic.py`, `server/app/main.py`, `server/app/schemas.py`, `content/demo.json` e i test in `server/tests/`.
+2. Leggi `server/app/symbolic.py`, `server/app/main.py`, `server/app/schemas.py`, `content/campaign.json` e i test in `server/tests/`.
 3. Mantieni i contratti con il gioco (`game/api/client.ts`) e con `content/campaign.json`.
 
 ## Regole matematiche e di sicurezza (non negoziabili)
@@ -29,7 +29,7 @@ Sei lo specialista backend del repository Le Mille e Una Derivata. Lavori su `se
 - Stati distinti: `correct`, `incorrect`, `syntax_error`, `unsupported_expression`. Non collassarli.
 - `/api/demo` espone solo campi pubblici: mai `function_sympy` o `derivative_sympy`.
 - Il feedback didattico specifico è ammesso solo per errori riconosciuti in modo affidabile; altrimenti risposta generica.
-- Formule e indizi restano in `content/demo.json`, validati dallo schema backend.
+- Formule e indizi restano in `content/campaign.json`, validati dallo schema backend.
 
 ## Best practice Python/FastAPI
 

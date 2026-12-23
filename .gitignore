@@ -10,8 +10,6 @@ test-results/
 coverage/
 playwright-report/
 .cache/
-artifacts/*.png
-artifacts/*.webm
 *.log
 .DS_Store
 

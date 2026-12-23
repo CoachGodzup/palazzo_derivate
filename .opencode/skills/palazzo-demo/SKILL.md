@@ -12,7 +12,7 @@ Use this skill for gameplay and math changes in this repository.
 1. Read `AGENTS.md` and `docs/GIOCO.md`.
 2. Check the current contract in `game/main.ts` and `server/app/schemas.py`.
 3. Keep the three services separate: the scenes in `game/` render and animate; HTML/MathLive collects input; FastAPI/SymPy validates (the local `shared/verify.ts` is only a fallback when there is no backend).
-4. Treat `content/demo.json` as the only source of puzzle content. Do not duplicate formulas or expected answers in the client.
+4. Treat `content/campaign.json` as the only source of puzzle content. Do not duplicate formulas or expected answers in the client.
 
 ## Implementing a puzzle or mechanism
 
@@ -39,7 +39,7 @@ A diagnostic hint is appropriate only if independently verified; otherwise show 
 
 ## Browser review
 
-Start with `npm run dev`, then use Playwright at desktop 1440×900 and portrait 390×844. Exercise the real backend and MathLive, not API mocks. Test keyboard operation, hints, reload persistence, final door and reset. Capture `artifacts/demo-desktop.png`, `artifacts/demo-mobile.png` and `artifacts/demo-complete.png` when completing a review build.
+Start with `npm run dev`, then use Playwright at desktop 1440×900 and portrait 390×844. Exercise the real backend and MathLive, not API mocks. Test keyboard operation, hints, reload persistence, final door and reset. Capture `.cache/screenshots/desktop.png`, `.cache/screenshots/mobile.png` and `.cache/screenshots/complete.png` when completing a review build.
 
 Run `npm run build` and `npm run test:local` before reporting completion locally: API and unit suites run in full, while E2E executes only the desktop `@smoke` subset. The full E2E matrix runs in GitHub Actions (`.github/workflows/ci.yml`); use `npm run test:e2e` locally only when CI parity is needed. If browser binaries are missing, install Chromium with `PLAYWRIGHT_BROWSERS_PATH=.cache/ms-playwright npx playwright install chromium`; keep dependencies inside the project.
 

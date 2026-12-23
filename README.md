@@ -31,6 +31,44 @@ _Le Mille e Una Derivata_ è un puzzle adventure ambientato in un palazzo ispira
 
 La risposta è sempre libera, scritta con MathLive: niente scelta multipla e niente regola da selezionare. La verifica è simbolica con SymPy quando il gioco gira con il proprio backend; online, su GitHub Pages, usa una verifica di prova locale. Il gioco è in italiano e in inglese, funziona su desktop e smartphone verticale, non ha game over e salva i progressi solo nel browser.
 
+## Architettura
+
+```mermaid
+flowchart LR
+  contenuti[("content/campaign.json<br>sale, funzioni, indizi")]
+  subgraph browser["Browser"]
+    gioco["game/<br>interfaccia, sale, progressi"] --> motore["fighter/<br>motore del duello"]
+    gioco --> comune["shared/<br>lingue, tastiera, verifica di prova"]
+    motore --> comune
+  end
+  subgraph api["Backend FastAPI"]
+    server["server/<br>parser con whitelist e SymPy"]
+  end
+  contenuti --> gioco
+  contenuti --> server
+  gioco -- "POST /api/puzzles/{id}/verify" --> server
+```
+
+| Cartella   | Che cosa contiene                                                                      |
+| ---------- | -------------------------------------------------------------------------------------- |
+| `game/`    | il gioco in TypeScript, senza framework; `main.ts` monta i pezzi, poi ognuno sta da sé |
+| `fighter/` | il motore del duello, usato anche da Derivator, una demo a parte                       |
+| `shared/`  | ciò che serve a entrambi                                                               |
+| `server/`  | l'API REST che verifica le derivate                                                    |
+| `content/` | testi ed enigmi, sorgente unica per gioco e backend                                    |
+| `tests/`   | test unitari ed end-to-end; quelli dell'API sono in `server/tests/`                    |
+
+Dentro `game/`, le regole (`campaign/`, `progress/`, `verification/`, `api/`) non conoscono la pagina; `ui/` disegna, `flow/` decide che cosa succede dopo. Per leggere il codice conviene partire da `game/main.ts`, poi `game/flow/room.ts`.
+
+Le scelte che spiegano il resto:
+
+- **La risposta si verifica, non si confronta.** `2x + 2x` e `4x` sono entrambe giuste: decide SymPy, dopo un parser che accetta solo una lista chiusa di simboli e non usa mai `eval`.
+- **Il gioco funziona anche senza server.** Online è un sito statico: se l'API non risponde, la verifica passa a un controllo numerico su punti campione, dichiarato come meno preciso.
+- **Le dipendenze vanno in un solo verso**, `game` → `fighter` → `shared`, e lo controlla ESLint.
+- **I contenuti si controllano da soli.** All'avvio il backend ricalcola ogni derivata della campagna: un errore nei testi ferma il server, non lo studente.
+
+Il ragionamento dietro ogni area è in `docs/design/`, a partire da [`frontend.md`](docs/design/frontend.md), [`backend.md`](docs/design/backend.md) e [`testing.md`](docs/design/testing.md).
+
 ## Dipendenze
 
 - [Node.js](https://nodejs.org/) 20.20 o più recente
@@ -59,7 +97,7 @@ make stop   # spegne tutto
 
 ## Come contribuire
 
-- Leggi `AGENTS.md` e `docs/GIOCO.md`; le decisioni di design sono in `docs/design/` e nel game design document `Il_Palazzo_delle_Derivate_GDD_v1.2.md`.
+- Leggi `AGENTS.md` e `docs/GIOCO.md`; le decisioni di design sono in `docs/design/` e nel game design document `docs/GDD.md`.
 - Prima di proporre una modifica esegui `make lint` e `make test-veloce`; la suite completa è `make test`. Un hook di git, attivato da `npm install`, controlla con Prettier ed ESLint i file di ogni commit.
 - Lavora su un ramo e apri una pull request; i push su `main` pubblicano il gioco. Per pubblicare da `main` c'è `make deploy`.
 - Il codice è sotto licenza MIT (`LICENSE`); gli asset esterni hanno le licenze elencate in `game/CREDITS.md`.

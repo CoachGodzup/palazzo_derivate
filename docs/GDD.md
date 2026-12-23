@@ -5,7 +5,7 @@
 **Versione:** 1.2 — 21 dicembre 2026
 **Gioco di riferimento:** v0.12.5
 **Stato:** gioco 2D in sviluppo e pubblicato come demo su GitHub Pages; pannello docente prossimo passo.
-**Sostituisce:** GDD v1.1 (5 dicembre 2026) e GDD v1.0 (2 novembre 2026), conservati in `old/`.
+**Sostituisce:** GDD v1.1 (5 dicembre 2026) e GDD v1.0 (2 novembre 2026), nel tag git `archivio-demo-1-2-4`.
 
 Questo documento fotografa il gioco realizzato e le decisioni ancora valide, riorganizzando in un'unica visione i documenti di area in `docs/design/`. Dove c'è una decisione operativa o un dettaglio di implementazione, la fonte resta il documento di area:
 
@@ -18,7 +18,7 @@ Questo documento fotografa il gioco realizzato e le decisioni ancora valide, rio
 - `docs/design/backend.md`: parser, verifica simbolica, equivalenza.
 - `docs/design/audio.md`: musica, ambiente, effetti.
 - `docs/design/testing.md`: strategia di test locale e CI.
-- `docs/design/teacher-sessions.md` e `docs/policy_accesso_prof_e_gestione_sessione_gioco.md`: pannello docente e sessioni.
+- `docs/design/teacher-sessions.md` e `docs/design/fonti/accesso-docente-e-sessioni.md`: pannello docente e sessioni.
 - `docs/design/duello-del-bazar.md` e `docs/design/deriv-fighter.md`: duello col Visir e Derivator.
 - `content/campaign.json`: sorgente unica dei contenuti, letta dal gioco e dal backend.
 
@@ -472,7 +472,7 @@ Nessun account studente e nessun dato personale nella versione attuale: tutto st
 
 ## 9. Pannello docente e sessioni di gioco
 
-Stato: **prossimo passo, non ancora implementato**. Richiede un backend ospitato online; GitHub Pages pubblica solo file statici. Requisiti in `docs/design/teacher-sessions.md` e `docs/policy_accesso_prof_e_gestione_sessione_gioco.md`.
+Stato: **prossimo passo, non ancora implementato**. Richiede un backend ospitato online; GitHub Pages pubblica solo file statici. Requisiti in `docs/design/teacher-sessions.md` e `docs/design/fonti/accesso-docente-e-sessioni.md`.
 
 ### 9.1 Ruoli e accesso
 
@@ -601,7 +601,7 @@ Account e classi oltre al pannello docente, ampliamento del perimetro senza rich
 - Asset di gioco: `game/CREDITS.md` (Kenney CC0, Openclipart CC0, CC BY-SA di Bluce e Cronholm144, pubblico dominio per Dulac e al-Jazari, CC BY 4.0 per l'arancio di Vespolate, OFL per i font, musica del progetto su Pixabay e brano del duello CC BY 3.0).
 - Asset di Derivator: `fighter/CREDITS.md`.
 - Fonti narrative e di progetto: `docs/design/fonti/` (canovaccio del 2 dicembre 2026, progetto del ladro del 7 dicembre 2026, letture, osservatorio, specifica di Derivator).
-- Versioni precedenti del documento: `old/Il_Palazzo_delle_Derivate_GDD_v1.1.md` e `old/Il_Palazzo_delle_Derivate_GDD_v1-1.pdf`; vecchio README in `old/README.md`.
+- Versioni precedenti del documento: nel tag git `archivio-demo-1-2-4`.
 
 ---
 

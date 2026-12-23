@@ -238,7 +238,7 @@ test.describe("corte delle meridiane", () => {
     expect(layout.hidden).toEqual([]);
     expect(layout.smallTargets).toBe(0);
     expect(layout.overflow).toBeLessThanOrEqual(1);
-    await page.screenshot({ path: `artifacts/demo3-${test.info().project.name}.png` });
+    await page.screenshot({ path: `.cache/screenshots/corte-${test.info().project.name}.png` });
   });
 });
 
@@ -323,7 +323,9 @@ test.describe("sala degli ingranaggi", () => {
 
     expect(hidden).toEqual([]);
     expect(failed).toEqual([]);
-    await page.screenshot({ path: `artifacts/demo3-torre-${test.info().project.name}.png` });
+    await page.screenshot({
+      path: `.cache/screenshots/ingranaggi-${test.info().project.name}.png`,
+    });
   });
 
   test("il tastierino scrive la risposta e si può sostituire con la tastiera di sistema", async ({

@@ -241,7 +241,7 @@ Stato: **implementato in demo-3** per i temi «fiaba solare» (corte) e «offici
 - Interfaccia e MathLive: `docs/design/frontend.md`
 - Perimetro demo-2: il tag `archivio-demo-1-2-4`
 - Perimetro demo-3: `docs/GIOCO.md`
-- GDD direzione artistica: `Il_Palazzo_delle_Derivate_GDD_v1.2.md`, sezione 3 Direzione artistica e audio
+- GDD direzione artistica: `docs/GDD.md`, sezione 3 Direzione artistica e audio
 
 ### 8.1 Ispirazioni
 

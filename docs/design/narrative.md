@@ -101,7 +101,7 @@ Nella scena ogni pagina è un oggetto da cliccare, una delle «pergamene» della
 
 ## 5. Prologo
 
-Una breve sequenza in quattro tavole, raccontata da Sherazade, prima del benvenuto della corte. Si vede solo al primo avvio, ha sempre il pulsante «Salta» e si può rivedere dal taccuino. Testi rivisti il 6 dicembre 2026 secondo la proposta `docs/design/proposta-testi-2026-12-06.docx` (sezione 3), che riallinea la storia al canovaccio.
+Una breve sequenza in quattro tavole, raccontata da Sherazade, prima del benvenuto della corte. Si vede solo al primo avvio, ha sempre il pulsante «Salta» e si può rivedere dal taccuino. Testi rivisti il 6 dicembre 2026 secondo la proposta `docs/design/fonti/proposta-testi-2026-12-06.docx` (sezione 3), che riallinea la storia al canovaccio.
 
 1. È la mille-e-unesima notte, e Sherazade comincia un nuovo racconto: un sovrano illuminato chiese al più grande matematico e astronomo del regno un palazzo che fosse una macchina per comprendere il mondo.
 2. In ogni sala il palazzo custodiva un fenomeno, e al centro batteva il Meccanismo del Tempo, che il tempo non lo possedeva: ne mostrava il ritmo.

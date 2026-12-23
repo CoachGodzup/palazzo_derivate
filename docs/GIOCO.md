@@ -13,7 +13,7 @@ URL pubblico: `https://coachgodzup.github.io/palazzo_derivate/`. I vecchi indiri
 
 ## Esperienza
 
-Otto capitoli, uno per ora del giorno, dall'alba alla Camera del Tempo (GDD, sezione 4). Ogni capitolo è una stanza con quattro meccanismi: i primi tre si risolvono in ordine libero, il quarto (`exit`) si sblocca dopo gli altri tre e chiude la stanza. Fa eccezione la Camera del Tempo, lo scontro finale, con sette prove: sei sigilli in ordine libero e la clessidra (`docs/design/camera-del-tempo-finale.md`). Ogni capitolo si apre quando il precedente è completato.
+Nove capitoli, uno per ora del giorno, dall'alba alla Camera del Tempo (GDD, sezione 4). Ogni capitolo è una stanza con quattro meccanismi: i primi tre si risolvono in ordine libero, il quarto (`exit`) si sblocca dopo gli altri tre e chiude la stanza. Fa eccezione la Camera del Tempo, lo scontro finale, con sette prove: sei sigilli in ordine libero e la clessidra (`docs/design/camera-del-tempo-finale.md`). Ogni capitolo si apre quando il precedente è completato.
 
 **Rilascio demo (18 dicembre 2026).** Con `DEMO_ENDS_AFTER_DUEL` in `game/config/demo.ts` la partita finisce dopo il duello col Visir nella loggia: mappa e taccuino contano solo i capitoli fino alla Galleria degli Specchi (dal 19 dicembre 2026; prima fino agli Ingranaggi); comunque vada il duello (dal 19 dicembre 2026 la sala del tesoro non fa più parte della demo) l'ultima tavola di Sherazade («La storia proseguirà alla prossima derivata») offre di ricominciare dalla prima pagina. Le sale successive restano raggiungibili solo con `?stanza=`. La versione completa precedente è il tag `pre-demo` (v0.11.0).
 
