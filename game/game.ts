@@ -6,7 +6,7 @@ import { createCampaign, type Campaign } from "./campaign/campaign";
 import { LOGGIA, roomAfter, selectRoom, type Journey } from "./campaign/navigation";
 import type { CampaignData, Room } from "./campaign/types";
 import { DEMO_ENDS_AFTER_DUEL } from "./config/demo";
-import { duelDue, sealWon } from "./duel/duel";
+import { duelDue, sealWon } from "./duel/record";
 import { RoomProgress } from "./progress/room-progress";
 import { createLocalStore } from "./progress/store";
 import { sceneFor } from "./rooms";

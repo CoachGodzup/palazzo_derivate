@@ -39,4 +39,10 @@
 @import "../rooms/time.css";
 @import "../rooms/treasure.css";
 @import "../rooms/tower.css";
-@import "../duel/duel.css";
+@import "mathlive/static.css";
+@import "../duel/arena.css";
+@import "../duel/rope.css";
+@import "../duel/tablet.css";
+@import "../duel/answer.css";
+@import "../duel/verdict.css";
+@import "../duel/arena-debug.css";

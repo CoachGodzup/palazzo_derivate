@@ -9,6 +9,7 @@
  */
 import type { Theme } from "../../fighter/config";
 import { DEFAULT_DUEL, DUEL_LEVELS, DUEL_SECONDS, type DuelLevel } from "../../fighter/duel";
+import { readJson, removeKey, writeJson } from "../../shared/storage";
 
 export const SESSION_KEY = "palazzo-derivate:sessione";
 
@@ -62,13 +63,7 @@ export function parseSession(raw: unknown): SessionSettings {
  * `?duello=facile` (o `normale`, `difficile`) cambia solo il bonus del duello.
  */
 export function sessionSettings(): SessionSettings {
-  let raw: unknown;
-  try {
-    raw = JSON.parse(localStorage.getItem(SESSION_KEY) ?? "null");
-  } catch {
-    raw = null;
-  }
-  const settings = parseSession(raw);
+  const settings = parseSession(readJson(SESSION_KEY));
   const level = new URLSearchParams(window.location.search).get("duello");
   if (isLevel(level)) settings.duel.level = level;
   return settings;
@@ -76,26 +71,17 @@ export function sessionSettings(): SessionSettings {
 
 /** Salva le impostazioni come le scriverà il pannello docente (lo usa l'anteprima). */
 export function saveSession(settings: SessionSettings): void {
-  const raw = {
+  writeJson(SESSION_KEY, {
     duello: {
       attivo: settings.duel.enabled,
       livello: settings.duel.level,
       secondi: settings.duel.seconds,
     },
     ...(settings.themes ? { temi: settings.themes } : {}),
-  };
-  try {
-    localStorage.setItem(SESSION_KEY, JSON.stringify(raw));
-  } catch {
-    // Senza localStorage le impostazioni restano quelle predefinite.
-  }
+  });
 }
 
 /** Torna alla sessione predefinita (gioco senza docente). */
 export function clearSession(): void {
-  try {
-    localStorage.removeItem(SESSION_KEY);
-  } catch {
-    // Niente da cancellare.
-  }
+  removeKey(SESSION_KEY);
 }

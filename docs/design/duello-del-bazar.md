@@ -234,13 +234,32 @@ a circa 35 secondi in loop e la si converte in mp3, con il credito in
 `game/CREDITS.md`. Vittoria e sconfitta hanno effetti brevi: `vittoria.mp3`
 resta al finale vero.
 
+## Struttura del codice
+
+Il motore (`fighter/duel.ts`) non sa niente della pagina; tutto il resto sta in
+`game/duel/`, un compito per file (23 dicembre 2026):
+
+| File                              | Compito                                                            |
+| --------------------------------- | ------------------------------------------------------------------ |
+| `duel.ts`                         | il racconto: sfida, arena, chiusa secondo l'esito                  |
+| `arena.ts`                        | il tentativo: tempo, risposte, fine, salto e nuovo tentativo       |
+| `board.ts`                        | il campo di gioco: borsa, tempo, termine, risposta                 |
+| `verdict.ts`                      | l'esito: numeri, record personali e pulsanti                       |
+| `record.ts`                       | l'esito salvato, senza pagina: test in `tests/duel-record.test.ts` |
+| `arena-markup.ts`, `ornaments.ts` | l'HTML dell'arena e le sue figure                                  |
+| `viewport.ts`                     | la carta sopra la tastiera di sistema dei telefoni                 |
+| `arena-debug.ts`, `duel-debug.ts` | gli strumenti dell'anteprima                                       |
+
+Gli stili seguono le parti: `arena.css`, `rope.css`, `tablet.css`,
+`answer.css`, `verdict.css`, `arena-debug.css`.
+
 ## Piano di lavoro
 
 1. Fatto l'11 dicembre: etichette per tema, filtro `MODE.themes`,
    `fighter/themes.ts` e test. Il Palazzo può importare il motore da `fighter/`,
    come il Fighter già importa la verifica da `game/`.
 2. Fatto l'11 dicembre: scena del duello nel passaggio `c3` → `c4`
-   (`game/duel/duel.ts`, `game/duel/duel.css`), con intro, duello, esito, chiusa,
+   (`game/duel/`), con intro, duello, esito, chiusa,
    «Salta il duello» (con conferma, anche con Esc) e «Riprova». L'esito
    migliore sta in `palazzo-derivate:gioco-duello` (lo cancella «Ricomincia»);
    `sealWon()` dice se il ladro ha il sigillo. `?duello` apre il duello per

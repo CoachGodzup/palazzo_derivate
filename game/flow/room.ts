@@ -3,7 +3,7 @@ import { quote, t } from "../../shared/i18n";
 import { gameAudio } from "../audio/engine";
 import { restartRoomAudio } from "../audio/room-audio";
 import type { Mechanism } from "../campaign/types";
-import { resetDuel } from "../duel/duel";
+import { resetDuel } from "../duel/record";
 import type { Game } from "../game";
 import { showDialogue } from "../story/dialogue";
 import { linesFor } from "../story/lines";

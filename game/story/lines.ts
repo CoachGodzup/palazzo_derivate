@@ -1,6 +1,6 @@
 import type { Room, RoomLine } from "../campaign/types";
 import { sessionSettings } from "../config/session";
-import { duelRecord } from "../duel/duel";
+import { duelRecord } from "../duel/record";
 
 /** L'esito del duello per chi racconta: saltarlo vale come perderlo. */
 function duelOutcome(): RoomLine["duel"] {

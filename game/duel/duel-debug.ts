@@ -8,7 +8,8 @@
 import { DUEL_LEVELS, DUEL_SECONDS, type DuelLevel } from "../../fighter/duel";
 import { query } from "../../shared/dom";
 import { clearSession, saveSession, sessionSettings } from "../config/session";
-import { duelRecord, forceDuelOutcome, openDuel, resetDuel, sealWon } from "./duel";
+import { openDuel } from "./duel";
+import { duelRecord, forceDuelOutcome, resetDuel, sealWon } from "./record";
 
 const LEVEL_HINT: Record<DuelLevel, string> = {
   facile: "3 giuste, anche sparse",

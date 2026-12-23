@@ -17,3 +17,12 @@ export function writeJson(key: string, value: unknown): void {
     // Navigazione privata o spazio esaurito: si gioca lo stesso.
   }
 }
+
+/** Dimentica un valore salvato. */
+export function removeKey(key: string): void {
+  try {
+    localStorage.removeItem(key);
+  } catch {
+    // Senza `localStorage` non c'è niente da cancellare.
+  }
+}

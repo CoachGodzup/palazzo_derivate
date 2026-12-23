@@ -5,7 +5,8 @@
 import { gameAudio } from "../audio/engine";
 import { afterLoggia, afterPassage } from "../campaign/navigation";
 import { sessionSettings } from "../config/session";
-import { openDuel, sealWon } from "../duel/duel";
+import { openDuel } from "../duel/duel";
+import { sealWon } from "../duel/record";
 import type { Game } from "../game";
 import { markRoundCompleted } from "../progress/rounds";
 import { linesFor } from "../story/lines";
