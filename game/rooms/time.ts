@@ -44,11 +44,10 @@ import star from "../assets/tower/kenney/star.svg";
 import { musicFile } from "../audio/tracks";
 import { sandSurface } from "../scene/effects/sand";
 import type { SceneDefinition } from "../scene/scene";
-import { INK, at, group, image, line } from "../scene/svg";
+import { INK, at, group, image, imageCentered, line, rect, shadow } from "../scene/svg";
+import { FLOOR } from "./parts/floor";
 import { sky, skyline } from "./parts/sky";
 
-/** Quota del pavimento, uguale a quella della torre. */
-const FLOOR = 522;
 /** Davanzale delle finestre. */
 const SILL = 410;
 const WOOD = "#b97a43";
@@ -67,11 +66,6 @@ const SEAL_ROWS = [300, 386, 472];
 const SEAL_PLACES = Object.fromEntries(
   SEALS.map((kind, i) => [kind, { x: i < 3 ? 488 : 792, y: SEAL_ROWS[i % 3], scale: 0.86 }]),
 );
-
-const shadow = (cx: number, cy: number, rx: number): string =>
-  `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="9" fill="${INK}" opacity="0.22"/>`;
-const sparkle = (x: number, y: number, size = 40): string =>
-  image(star, x - size / 2, y - size / 2, size);
 
 /** Numeri pseudo-casuali ripetibili, per braci e foglie sempre negli stessi posti. */
 function random(seed: number): () => number {
@@ -251,8 +245,6 @@ function windowMask(): string {
   );
 }
 
-const rect = (x: number, y: number, w: number, h: number, fill: string, extra = ""): string =>
-  `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}"${extra}/>`;
 const hline = (y: number, color = GOLD, width = 4): string =>
   line(`M -1300 ${y} H 2600`, color, width);
 
@@ -749,7 +741,7 @@ function brazier(x: number): string {
   return at(
     x,
     FLOOR + 20,
-    shadow(0, 0, 46) +
+    shadow(0, 0, 46, 9, 0.22) +
       line("M -30 0 L -10 -70 M 30 0 L 10 -70 M 0 0 L 0 -70", "#5a3a22", 7) +
       `<path d="M -46 -84 Q 0 -48 46 -84 Z" fill="#8a5a2c" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>` +
       at(
@@ -768,7 +760,7 @@ function lectern(x: number): string {
   return at(
     x,
     0,
-    shadow(0, y, 38) +
+    shadow(0, y, 38, 9, 0.22) +
       `<rect x="-9" y="${y - 74}" width="18" height="74" rx="6" fill="${WOOD}" stroke="${INK}" stroke-width="4"/>` +
       `<rect x="-34" y="${y - 14}" width="68" height="16" rx="8" fill="${WOOD}" stroke="${INK}" stroke-width="4"/>` +
       image(book, -44, y - 78 - 82, 88, 85) +
@@ -857,7 +849,7 @@ function seal(kind: string): () => string {
             `<circle r="30" fill="#163d8a" stroke="${GOLD}" stroke-width="4"/>` +
             emblem(kind, "#fff1b8"),
         ) +
-        group("sparkles", sparkle(-48, -46, 26) + sparkle(50, 30, 22)),
+        group("sparkles", imageCentered(star, -48, -46, 26) + imageCentered(star, 50, 30, 22)),
     );
 }
 
@@ -909,16 +901,16 @@ function hourglass(): string {
       "when-on",
       at(0, middle, `<circle r="260" fill="url(#tm-aura-gold)" class="tm-hg-gold"/>`),
     ) +
-    shadow(0, 2, 128) +
+    shadow(0, 2, 128, 9, 0.22) +
     `<rect x="-128" y="${-PLINTH}" width="256" height="${PLINTH}" rx="8" fill="#5a3a22" stroke="${INK}" stroke-width="5"/>` +
     `<rect x="-136" y="${-PLINTH - 10}" width="272" height="16" rx="8" fill="#d9a441" stroke="${INK}" stroke-width="5"/>` +
     group("tm-flip", clock) +
     group("when-on", at(0, middle, `<circle r="120" fill="url(#tm-wave)" class="tm-wave"/>`)) +
     group(
       "when-on sparkles",
-      sparkle(-170, middle - 120, 40) +
-        sparkle(176, middle - 20, 32) +
-        sparkle(-150, middle + 120, 28),
+      imageCentered(star, -170, middle - 120, 40) +
+        imageCentered(star, 176, middle - 20, 32) +
+        imageCentered(star, -150, middle + 120, 28),
     )
   );
 }

@@ -8,8 +8,27 @@
 /** L'inchiostro dei contorni, uguale in tutto il gioco. */
 export const INK = "#3a2418";
 
-export const image = (href: string, x: number, y: number, width: number, height = width): string =>
-  `<image href="${href}" x="${x}" y="${y}" width="${width}" height="${height}" preserveAspectRatio="none"/>`;
+export const image = (
+  href: string,
+  x: number,
+  y: number,
+  width: number,
+  height = width,
+  extra = "",
+): string =>
+  `<image href="${href}" x="${x}" y="${y}" width="${width}" height="${height}" preserveAspectRatio="none"${extra}/>`;
+
+/** Immagine quadrata centrata in (x, y): scintille, stelle, rosoni. */
+export const imageCentered = (
+  href: string,
+  x: number,
+  y: number,
+  size: number,
+  extra = "",
+): string => image(href, x - size / 2, y - size / 2, size, size, extra);
+
+/** L'icona di un meccanismo per il suo pulsante, che è HTML e non SVG. */
+export const icon = (href: string): string => `<img src="${href}" alt="" />`;
 
 /** Come `image`, con le misure arrotondate a un decimale (coordinate calcolate). */
 export const imageRounded = (
@@ -27,6 +46,35 @@ export const group = (className: string, content: string, style = ""): string =>
 /** Sposta il contenuto in (x, y); `extra` continua la trasformazione (es. ` scale(2)`). */
 export const at = (x: number, y: number, content: string, extra = ""): string =>
   `<g transform="translate(${x} ${y})${extra}">${content}</g>`;
+
+/** Attributi del contorno d'inchiostro, per le forme disegnate a mano. */
+export const stroked = (width: number): string =>
+  `stroke="${INK}" stroke-width="${width}" stroke-linejoin="round"`;
+
+/** Rettangolo di solo colore. */
+export const rect = (
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  fill: string,
+  extra = "",
+): string => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}"${extra}/>`;
+
+/** Rettangolo smussato con il contorno d'inchiostro: assi, basi, tubi. */
+export const box = (
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  fill: string,
+  r = 4,
+  width = 4,
+): string => rect(x, y, w, h, fill, ` rx="${r}" ${stroked(width)}`);
+
+/** Ombra a terra sotto un oggetto. */
+export const shadow = (cx: number, cy: number, rx: number, ry = 9, opacity = 0.26): string =>
+  `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${INK}" opacity="${opacity}"/>`;
 
 /** Ellisse con il contorno d'inchiostro. */
 export const ell = (cx: number, cy: number, rx: number, ry: number, fill: string, w = 4): string =>
@@ -69,4 +117,10 @@ export function pointed(
     `M ${cx - half} ${bottom} V ${spring} A ${R.toFixed(1)} ${R.toFixed(1)} 0 0 1 ${cx} ${apex} ` +
     `A ${R.toFixed(1)} ${R.toFixed(1)} 0 0 1 ${cx + half} ${spring} V ${bottom} Z`
   );
+}
+
+/** Arco acuto con la base in (0, 0) e la cima in (0, -h): i due archi hanno raggio w. */
+export function arch(w: number, h: number): string {
+  const spring = h - 0.866 * w;
+  return `M ${-w / 2} 0 V ${-spring} A ${w} ${w} 0 0 1 0 ${-h} A ${w} ${w} 0 0 1 ${w / 2} ${-spring} V 0 Z`;
 }

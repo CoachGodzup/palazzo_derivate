@@ -45,13 +45,12 @@ import gearBrass from "../assets/tower/kenney/gear_brass.svg";
 import star from "../assets/tower/kenney/star.svg";
 import { steamSurface } from "../scene/effects/steam";
 import type { SceneDefinition } from "../scene/scene";
-import { INK, at, group, image, tiled } from "../scene/svg";
+import { INK, at, group, icon, image, imageCentered, tiled } from "../scene/svg";
 import { FLASK_CORK, FLASK_OUTER } from "./bazaar-paths";
 import { SCALES_ICON, scales } from "./parts/balance-art";
+import { flame } from "./parts/flame";
+import { FLOOR } from "./parts/floor";
 import { portalFrame } from "./parts/portal";
-
-/** Quota del pavimento, uguale a quella della torre. */
-const FLOOR = 522;
 
 /**
  * Misure del portale nello sfondo: altezza, scala, larghezza e bordi esterni.
@@ -63,32 +62,6 @@ const PORTAL = (() => {
   const frame = portalFrame(height, FLOOR, cx, "bz-door");
   return { ...frame, height, cx, left: cx - frame.width / 2, right: cx + frame.width / 2 };
 })();
-
-const sparkle = (x: number, y: number, size = 40): string =>
-  image(star, x - size / 2, y - size / 2, size);
-
-/**
- * Fiamma a goccia disegnata a mano, come i bracieri della Camera del Tempo:
- * sagoma con contorno d'inchiostro, cuore chiaro e un lieve guizzo (`flicker`).
- * Alta `h`, con la base appoggiata alla quota `base`; `seed` sfasa il guizzo.
- */
-const flame = (
-  x: number,
-  base: number,
-  h: number,
-  outer: string,
-  inner: string,
-  seed: number,
-): string => {
-  const k = h / 84;
-  return (
-    `<g transform="translate(${x} ${base + 10 * k}) scale(${k.toFixed(3)})">` +
-    `<g class="bz-flicker" style="--d:${(-seed * 0.37).toFixed(2)}s">` +
-    `<path d="M0 -92 C 20 -60, 30 -40, 16 -18 C 9 -8, -9 -8, -16 -18 C -30 -40, -20 -60, 0 -92 Z" fill="${outer}" stroke="${INK}" stroke-width="${(3.5 / k).toFixed(1)}" stroke-linejoin="round"/>` +
-    `<path d="M0 -60 C 10 -44, 14 -32, 7 -20 C 3 -15, -3 -15, -7 -20 C -14 -32, -10 -44, 0 -60 Z" fill="${inner}"/>` +
-    `</g></g>`
-  );
-};
 
 /* --- Ampolle ------------------------------------------------------------- */
 
@@ -482,7 +455,10 @@ function cauldronArt(): string {
         }),
       ),
     ) +
-    group("when-on sparkles", sparkle(-150, -70) + sparkle(160, -40, 30))
+    group(
+      "when-on sparkles",
+      imageCentered(star, -150, -70, 40) + imageCentered(star, 160, -40, 30),
+    )
   );
 }
 
@@ -600,9 +576,30 @@ function alembicArt(still = false): string {
     `<circle cx="26" cy="20" r="9" fill="#5b4a42" stroke="${INK}" stroke-width="5"/>`;
   const fire = group(
     "bz-flame",
-    flame(-98, 24, 54, "#ff9900", "#ffd21f", 0.2) +
-      flame(18, 24, 50, "#ff9900", "#ffd21f", 1.3) +
-      flame(-40, 26, 40, "#f2792b", "#ffb340", 0.7),
+    flame("bz-flicker", {
+      x: -98,
+      base: 24,
+      height: 54,
+      outer: "#ff9900",
+      inner: "#ffd21f",
+      seed: 0.2,
+    }) +
+      flame("bz-flicker", {
+        x: 18,
+        base: 24,
+        height: 50,
+        outer: "#ff9900",
+        inner: "#ffd21f",
+        seed: 1.3,
+      }) +
+      flame("bz-flicker", {
+        x: -40,
+        base: 26,
+        height: 40,
+        outer: "#f2792b",
+        inner: "#ffb340",
+        seed: 0.7,
+      }),
   );
   const drips = [0, 0.5, 1].map(
     (d) =>
@@ -633,7 +630,8 @@ function alembicArt(still = false): string {
     receiver +
     group(
       "when-on",
-      drips.join("") + group("sparkles", sparkle(-150, -160) + sparkle(150, -20, 30)),
+      drips.join("") +
+        group("sparkles", imageCentered(star, -150, -160, 40) + imageCentered(star, 150, -20, 30)),
     )
   );
 }
@@ -672,7 +670,10 @@ function balanceArt(): string {
         SC.beam(`class="bz-beam"`),
     ) +
     SC.knob +
-    group("when-on sparkles", sparkle(-150, -150, 34) + sparkle(150, -170))
+    group(
+      "when-on sparkles",
+      imageCentered(star, -150, -150, 34) + imageCentered(star, 150, -170, 40),
+    )
   );
 }
 
@@ -757,7 +758,10 @@ function compoundMechanism(): string {
         `</g>` +
         mortarFront(),
     ) +
-    group("when-on sparkles", sparkle(-80, -146, 34) + sparkle(84, -116, 28))
+    group(
+      "when-on sparkles",
+      imageCentered(star, -80, -146, 34) + imageCentered(star, 84, -116, 28),
+    )
   );
 }
 
@@ -876,8 +880,6 @@ const flaskMechanism = (): string =>
   group("when-on", sack(-96, TABLE_H + 22, "#d94f4f") + sack(96, TABLE_H + 22, "#3fb6a8"));
 const stillMechanism = (): string => onTable(190, 74, 0.56, 10, 146, alembicArt());
 const essenceMechanism = (): string => onTable(190, 70, 0.56, 0, 0, balanceArt());
-
-const icon = (href: string): string => `<img src="${href}" alt="" />`;
 
 /** Icona del distillatore: l'alambicco fermo. */
 const alembicIcon = `data:image/svg+xml,${encodeURIComponent(

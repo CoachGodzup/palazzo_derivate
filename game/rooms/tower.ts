@@ -49,12 +49,10 @@ import weight from "../assets/tower/kenney/weight.svg";
 import ladder from "../assets/treasure/ladder_mid.svg";
 import { torch } from "../scene/effects/torch";
 import type { SceneDefinition } from "../scene/scene";
-import { at, group, image, tiled } from "../scene/svg";
+import { at, group, icon, image, tiled } from "../scene/svg";
+import { FLOOR } from "./parts/floor";
 import { portalFrame } from "./parts/portal";
 import { sky } from "./parts/sky";
-
-/** Quota del pavimento, uguale a quella della corte. */
-const FLOOR = 522;
 
 interface Place {
   x: number;
@@ -627,8 +625,6 @@ function great(): string {
     )
   );
 }
-
-const icon = (href: string): string => `<img src="${href}" alt="" />`;
 
 export const TOWER: SceneDefinition = {
   layouts: {

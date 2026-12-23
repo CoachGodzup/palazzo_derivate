@@ -44,11 +44,11 @@ import ladder from "../assets/treasure/ladder_mid.svg";
 import rock from "../assets/treasure/rock_center.svg";
 import { torch } from "../scene/effects/torch";
 import type { SceneDefinition } from "../scene/scene";
-import { INK, at, group, image, tiled } from "../scene/svg";
+import { INK, at, group, icon, image, tiled } from "../scene/svg";
+import { ROWS, rowY, VANISH } from "./parts/checker-floor";
+import { FLOOR } from "./parts/floor";
 import { sky } from "./parts/sky";
 
-/** Quota del pavimento, uguale a quella della torre. */
-const FLOOR = 522;
 /** Base della parete di roccia: sotto c'è lo zoccolo di muratura. */
 const WALL_BOTTOM = FLOOR - 64;
 const GOLD = "#ffcc00";
@@ -113,9 +113,6 @@ const stack = (count: number): string =>
 
 /* --- Pavimento: lastre di arenaria in prospettiva frontale ----------------- */
 
-const VANISH = 250;
-const ROWS = [1, 0.86, 0.74, 0.64, 0.55, 0.48, 0.42, 0.36, 0.31, 0.27];
-const rowY = (k: number): number => VANISH + (FLOOR - VANISH) / (ROWS[k] ?? 0.27);
 /** Ingrandimento del pavimento alla quota y (1 sulla soglia). */
 const depth = (y: number): number => (y - VANISH) / (FLOOR - VANISH);
 /** Punto del pavimento: u è l'ascissa rispetto al centro alla quota della soglia. */
@@ -128,12 +125,12 @@ const SLAB_TONES = ["#c9a874", "#bd9a68", "#d3b585", "#b59363"];
 const SLAB = 130;
 
 function floor(): string {
-  const last = rowY(ROWS.length - 1);
+  const last = rowY(FLOOR, ROWS.length - 1);
   const fills: string[] = SLAB_TONES.map(() => "");
   let bevel = "";
   for (let k = 0; k < ROWS.length - 1; k += 1) {
-    const y0 = rowY(k);
-    const y1 = rowY(k + 1);
+    const y0 = rowY(FLOOR, k);
+    const y1 = rowY(FLOOR, k + 1);
     for (let i = -14; i <= 14; i += 1) {
       const u0 = (i + (k % 2) * 0.5) * SLAB;
       const u1 = u0 + SLAB;
@@ -585,8 +582,6 @@ function sesame(): string {
     puffs
   );
 }
-
-const icon = (href: string): string => `<img src="${href}" alt="" />`;
 
 export const TREASURE: SceneDefinition = {
   layouts: {
