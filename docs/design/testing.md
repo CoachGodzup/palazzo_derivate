@@ -18,7 +18,7 @@ Esegue:
 2. `npm run test:unit` — tutti i test unitari TypeScript;
 3. `npm run test:e2e:smoke` — solo il progetto `desktop-chromium` con i test taggati `@smoke`.
 
-La suite E2E (`tests/e2e/`: `game.spec.ts` per la partita, `keyboard.spec.ts` per la risposta, `performance.spec.ts` per le Fontane, `support.ts` per i gesti comuni) prova il gioco con il backend reale: Playwright avvia `npm run dev` (gioco sulla porta 5173 e API sulla 8000) e aspetta `/api/health`. Le risposte passano quindi dalla verifica SymPy; la verifica di prova (`shared/verify.ts`) è coperta dai test unitari.
+La suite E2E (`tests/e2e/`: `game.spec.ts` per la partita, `keyboard.spec.ts` per la risposta, `story.spec.ts` per il racconto, `music.spec.ts` per i brani, `performance.spec.ts` per le Fontane, `support.ts` per i gesti comuni) prova il gioco con il backend reale: Playwright avvia `npm run dev` (gioco sulla porta 5173 e API sulla 8000) e aspetta `/api/health`. Le risposte passano quindi dalla verifica SymPy; la verifica di prova (`shared/verify.ts`) è coperta dai test unitari.
 
 **Effetti spenti nei test (20 dicembre 2026).** `playwright.config.ts` chiede `reducedMotion: "reduce"`: acqua, vapore e sabbia disegnano un solo fotogramma e le animazioni CSS si fermano. Nei browser headless il WebGL gira sul processore ed era quasi tutto il costo della suite. Il gioco è lo stesso, senza codice riservato ai test. Il gruppo «effetti» tiene le animazioni accese e controlla che acqua e vapore si disegnino senza errori.
 
@@ -45,8 +45,8 @@ npm test                 # suite completa, come in CI
 2. esegue `npm run lint` e `npm run build`;
 3. esegue `npm run test:api` e `npm run test:unit`;
 4. installa Chromium con dipendenze di sistema;
-5. esegue `npm run test:e2e` su entrambi i progetti (`desktop-chromium`, `portrait-chromium`);
-6. carica `playwright-report/` e `test-results/` come artifact, anche in caso di fallimento.
+5. esegue `npm run test:e2e` in due lavori paralleli, uno per progetto (`desktop-chromium`, `portrait-chromium`): in fila supererebbero i 20 minuti;
+6. carica `playwright-report/` e `test-results/` come artifact, uno per progetto, anche in caso di fallimento.
 
 Il workflow di deploy Pages resta separato e non esegue i test.
 

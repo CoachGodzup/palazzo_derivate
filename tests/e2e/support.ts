@@ -1,5 +1,6 @@
 /** Gesti comuni ai test end-to-end. */
 import { expect, type Locator, type Page } from "@playwright/test";
+import campaign from "../../content/campaign.json" with { type: "json" };
 
 /**
  * Prima di aprire il gioco: prologo e lezione della tangente si aprono da soli
@@ -26,6 +27,29 @@ export async function prepareGame(
       await dialogue.getByRole("button", { name: /^(Salta|Skip)$/ }).click();
     },
     { noWaitAfter: true },
+  );
+}
+
+type SavedMechanism = (typeof campaign.rooms)[number]["mechanisms"][number];
+
+/** Una partita già cominciata: nella sala sono risolti i meccanismi scelti. */
+export async function saveSolved(
+  page: Page,
+  slug: string,
+  isSolved: (mechanism: SavedMechanism) => boolean,
+): Promise<void> {
+  const room = campaign.rooms.find((candidate) => candidate.slug === slug)!;
+  const mechanisms = Object.fromEntries(
+    room.mechanisms.filter(isSolved).map(({ id }) => [id, { solved: true, attempts: 1 }]),
+  );
+  await page.addInitScript(
+    ([key, saved]) => {
+      localStorage.setItem(key, saved);
+    },
+    [
+      `palazzo-derivate:gioco:${slug}`,
+      JSON.stringify({ version: campaign.version, mechanisms }),
+    ] as const,
   );
 }
 

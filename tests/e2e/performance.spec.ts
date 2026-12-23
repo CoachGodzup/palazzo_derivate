@@ -1,6 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import campaign from "../../content/campaign.json" with { type: "json" };
-import { prepareGame } from "./support";
+import { prepareGame, saveSolved } from "./support";
 
 // Il Cortile delle Fontane è la sala più pesante: acqua, zampilli e riflessi
 // animati. I fotogrammi al secondo dipendono dalla macchina (in CI non c'è la
@@ -157,22 +156,10 @@ test.describe("fontane con le animazioni accese", () => {
 
   test("con tre fontane accese si scrive la risposta senza attese", async ({ page }) => {
     // La partita vera: tre meccanismi risolti, si apre il quarto.
-    const room = campaign.rooms.find(({ slug }) => slug === "fontane")!;
-    const mechanisms = Object.fromEntries(
-      room.mechanisms
-        .filter((mechanism) => !("exit" in mechanism) && !("secret" in mechanism))
-        .map(({ id }) => [id, { solved: true, attempts: 1 }]),
-    );
-    await page.addInitScript(
-      ([version, saved]) => {
-        localStorage.setItem(
-          "palazzo-derivate:gioco:fontane",
-          JSON.stringify({ version, mechanisms: saved }),
-        );
-        localStorage.setItem("palazzo-tastiera", "matematica");
-      },
-      [campaign.version, mechanisms] as const,
-    );
+    await saveSolved(page, "fontane", (mechanism) => !("exit" in mechanism));
+    await page.addInitScript(() => {
+      localStorage.setItem("palazzo-tastiera", "matematica");
+    });
     await page.goto("/?stanza=fontane");
     await expect(page.locator(".layer-mechanism.is-on")).toHaveCount(3);
     const welcome = page.getByRole("button", { name: /Entra nel cortile/ });

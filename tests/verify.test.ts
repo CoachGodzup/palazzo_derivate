@@ -1,19 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { verifyDerivative, type VerificationStatus } from "../shared/verify";
-
-/** Generatore con seme (mulberry32): testo casuale, ma uguale a ogni esecuzione. */
-function seeded(seed: number): () => number {
-  let state = seed;
-  return () => {
-    state = (state + 0x6d2b79f5) | 0;
-    let mixed = Math.imul(state ^ (state >>> 15), 1 | state);
-    mixed = (mixed + Math.imul(mixed ^ (mixed >>> 7), 61 | mixed)) ^ mixed;
-    return ((mixed ^ (mixed >>> 14)) >>> 0) / 2 ** 32;
-  };
-}
+import { seededRandom } from "./random";
 
 function randomTexts(seed: number, count: number, pieces: readonly string[]): string[] {
-  const random = seeded(seed);
+  const random = seededRandom(seed);
   return Array.from({ length: count }, () =>
     Array.from(
       { length: 1 + Math.floor(random() * 30) },
