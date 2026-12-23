@@ -4,7 +4,6 @@
 import "./styles/index.css";
 import "mathlive";
 import { applyStaticTranslations } from "../shared/i18n";
-import { palaceApi } from "./api/client";
 import { startRoomAudio } from "./audio/room-audio";
 import { LOGGIA, resumesInLoggia } from "./campaign/navigation";
 import { duelRequested, openDuel } from "./duel/duel";
@@ -13,6 +12,7 @@ import { createPassage, type Passage } from "./flow/passage";
 import { startRoom } from "./flow/room";
 import { goToRoom, resetEverything } from "./flow/travel";
 import { createGame, type Game } from "./game";
+import { palaceApi } from "./network/client";
 import { initPreview, isPreview } from "./preview/preview";
 import { prologueRequested, showPrologue } from "./story/prologue";
 import { mountAudioControls } from "./ui/audio-controls";

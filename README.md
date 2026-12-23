@@ -61,7 +61,7 @@ flowchart TB
 | `content/` | testi ed enigmi, sorgente unica per gioco e backend                                    |
 | `tests/`   | test unitari ed end-to-end; quelli dell'API sono in `server/tests/`                    |
 
-Dentro `game/`, le regole (`campaign/`, `progress/`, `verification/`, `api/`) non conoscono la pagina; `ui/` disegna, `flow/` decide che cosa succede dopo. Per leggere il codice conviene partire da `game/main.ts`, poi `game/flow/room.ts`.
+Dentro `game/`, le regole (`campaign/`, `progress/`, `verification/`, `network/`) non conoscono la pagina; `ui/` disegna, `flow/` decide che cosa succede dopo. Per leggere il codice conviene partire da `game/main.ts`, poi `game/flow/room.ts`.
 
 Le scelte che spiegano il resto:
 

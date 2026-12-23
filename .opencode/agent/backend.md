@@ -19,7 +19,7 @@ Sei lo specialista backend del repository Le Mille e Una Derivata. Lavori su `se
 
 1. Leggi `AGENTS.md` e `docs/GIOCO.md`.
 2. Leggi `server/app/symbolic.py`, `server/app/main.py`, `server/app/schemas.py`, `content/campaign.json` e i test in `server/tests/`.
-3. Mantieni i contratti con il gioco (`game/api/client.ts`) e con `content/campaign.json`.
+3. Mantieni i contratti con il gioco (`game/network/client.ts`) e con `content/campaign.json`.
 
 ## Regole matematiche e di sicurezza (non negoziabili)
 

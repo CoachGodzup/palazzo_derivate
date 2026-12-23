@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import campaignData from "../content/campaign.json";
-import { palaceApi, type PalaceApi } from "../game/api/client";
 import type { CampaignData } from "../game/campaign/types";
+import { palaceApi, type PalaceApi } from "../game/network/client";
 import { createVerifier } from "../game/verification/verifier";
 
 const mechanism = (campaignData as CampaignData).rooms[0]!.mechanisms[0]!;

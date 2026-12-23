@@ -26,7 +26,7 @@ aggiungerebbe uno schema, un esecutore e limiti di complessità da difendere.
 Oggi ci sono `GET /api/health` e `POST /api/puzzles/{id}/verify`. Regole per
 quelli che verranno (sessioni del docente, `teacher-sessions.md`):
 
-- nel gioco la rete passa solo da `game/api/client.ts`, un metodo per endpoint;
+- nel gioco la rete passa solo da `game/network/client.ts`, un metodo per endpoint;
   la risposta si controlla prima di usarla e un errore vale «nessuna risposta»;
 - il gioco funziona anche senza server. La verifica passa da `AnswerVerifier`
   (`game/verification/`), che ripiega su quella di prova;

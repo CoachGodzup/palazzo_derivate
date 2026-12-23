@@ -23,9 +23,9 @@ const LAYERS = [
     message: "Il motore di Derivator non conosce il Palazzo.",
   },
   {
-    target: ["./game/campaign", "./game/progress", "./game/api", "./game/verification"],
+    target: ["./game/campaign", "./game/progress", "./game/network", "./game/verification"],
     from: "./game",
-    except: ["./campaign", "./progress", "./api", "./verification"],
+    except: ["./campaign", "./progress", "./network", "./verification"],
     message: "Regole e dati non dipendono dall'interfaccia: passa ciò che serve da fuori.",
   },
 ];

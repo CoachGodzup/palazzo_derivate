@@ -10,7 +10,7 @@ Decisione del 23 dicembre 2026: `game/main.ts` conteneva tutto il gioco (oltre
 1700 righe) ed è diviso per responsabilità. Tre livelli, dal più stabile al più
 mutevole:
 
-1. **Regole e dati** (`campaign/`, `progress/`, `api/`, `verification/`): capitoli
+1. **Regole e dati** (`campaign/`, `progress/`, `network/`, `verification/`): capitoli
    e percorso, progressi e punteggio, rete, verifica. Non toccano la pagina e si
    provano con test unitari; ESLint vieta loro di importare il resto.
 2. **Pagina** (`ui/`): un modulo per parte visibile. `mountX` collega gli eventi
