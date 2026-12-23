@@ -26,30 +26,30 @@
  * raggi di luce, dichiarati in `CREDITS.md`.
  */
 import "./sky.css";
-import cloud1 from "../assets/sky/cloud1.png";
-import cloud1Night from "../assets/sky/cloud1-night.png";
-import cloud1Warm from "../assets/sky/cloud1-warm.png";
-import cloud2 from "../assets/sky/cloud2.png";
-import cloud2Night from "../assets/sky/cloud2-night.png";
-import cloud2Warm from "../assets/sky/cloud2-warm.png";
-import cloud3 from "../assets/sky/cloud3.png";
-import cloud3Warm from "../assets/sky/cloud3-warm.png";
-import glintA from "../assets/sky/glint-a.png";
-import glintB from "../assets/sky/glint-b.png";
-import glintC from "../assets/sky/glint-c.png";
-import glow from "../assets/sky/glow.png";
-import moon from "../assets/sky/moon.png";
-import moonFull from "../assets/sky/moonFull.png";
-import planet2 from "../assets/sky/planet2.png";
-import planet5 from "../assets/sky/planet5.png";
-import planet7 from "../assets/sky/planet7.png";
-import planet9 from "../assets/sky/planet9.png";
-import skylineDay from "../assets/sky/skyline-day.png";
-import skylineDusk from "../assets/sky/skyline-dusk.png";
-import skylineNight from "../assets/sky/skyline-night.png";
-import sun from "../assets/sky/sun.png";
-import sunOrange from "../assets/sky/sun-orange.png";
-import { group, image } from "../svg";
+import cloud1 from "../../assets/sky/cloud1.png";
+import cloud1Night from "../../assets/sky/cloud1-night.png";
+import cloud1Warm from "../../assets/sky/cloud1-warm.png";
+import cloud2 from "../../assets/sky/cloud2.png";
+import cloud2Night from "../../assets/sky/cloud2-night.png";
+import cloud2Warm from "../../assets/sky/cloud2-warm.png";
+import cloud3 from "../../assets/sky/cloud3.png";
+import cloud3Warm from "../../assets/sky/cloud3-warm.png";
+import glintA from "../../assets/sky/glint-a.png";
+import glintB from "../../assets/sky/glint-b.png";
+import glintC from "../../assets/sky/glint-c.png";
+import glow from "../../assets/sky/glow.png";
+import moon from "../../assets/sky/moon.png";
+import moonFull from "../../assets/sky/moonFull.png";
+import planet2 from "../../assets/sky/planet2.png";
+import planet5 from "../../assets/sky/planet5.png";
+import planet7 from "../../assets/sky/planet7.png";
+import planet9 from "../../assets/sky/planet9.png";
+import skylineDay from "../../assets/sky/skyline-day.png";
+import skylineDusk from "../../assets/sky/skyline-dusk.png";
+import skylineNight from "../../assets/sky/skyline-night.png";
+import sun from "../../assets/sky/sun.png";
+import sunOrange from "../../assets/sky/sun-orange.png";
+import { group, image } from "../../scene/svg";
 
 export type SkyHour =
   "alba" | "mattina" | "pomeriggio" | "tramonto" | "notte" | "notte-fonda" | "fuori-dal-tempo";

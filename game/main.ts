@@ -1,12 +1,13 @@
 // Lo stile va caricato prima di MathLive: dichiara i font matematici
 // (`--ML__static-fonts`), che MathLive altrimenti cerca in una cartella che
 // Vite non serve.
-import "./style.css";
+import "./styles/style.css";
 import "mathlive";
 import type { MathfieldElement } from "mathlive";
 import campaign from "../content/campaign.json";
-import { ambientTracks, gameAudio, musicFile, musicFor } from "./audio";
-import { PORTRAITS, portrait, showDialogue, speakerName, type Speaker } from "./dialogue";
+import { gameAudio } from "./audio/engine";
+import { ambientTracks, musicFile, musicFor } from "./audio/tracks";
+import { PORTRAITS, portrait, showDialogue, speakerName, type Speaker } from "./story/dialogue";
 import {
   LANGS,
   applyStaticTranslations,
@@ -18,20 +19,21 @@ import {
   setLang,
   t,
   type Lang,
-} from "./i18n";
-import { mountKeyboard } from "./keyboard";
-import { plainScene } from "./plain";
-import { initPreview, isPreview, roomSearch } from "./preview";
+} from "../shared/i18n";
+import { mountKeyboard } from "../shared/keyboard";
+import { plainScene } from "./rooms/plain";
+import { initPreview, isPreview, roomSearch } from "./preview/preview";
 import {
   prologueRequested,
   showDemoEnd,
   showPassage,
   showPassageStory,
   showPrologue,
-} from "./prologue";
-import { DEMO_ENDS_AFTER_DUEL } from "./demo";
-import { showTangentLesson, tangentLessonSeen } from "./tangent";
-import { COURT, frameScene, mountScene, type MechanismKind, type SceneDefinition } from "./scene";
+} from "./story/prologue";
+import { DEMO_ENDS_AFTER_DUEL } from "./config/demo";
+import { showTangentLesson, tangentLessonSeen } from "./story/tangent";
+import { frameScene, mountScene, type MechanismKind, type SceneDefinition } from "./scene/scene";
+import { COURT } from "./rooms/court";
 import { BAZAAR } from "./rooms/bazaar";
 import { HAMMAM } from "./rooms/hammam";
 import { KITCHEN } from "./rooms/kitchen";
@@ -41,12 +43,12 @@ import { MIRRORS } from "./rooms/mirrors";
 import { OBSERVATORY } from "./rooms/observatory";
 import { TIME } from "./rooms/time";
 import { TREASURE } from "./rooms/treasure";
-import { TOWER } from "./tower";
-import { verifyDerivative, type VerificationStatus } from "./verify";
-import { duelDue, duelRecord, duelRequested, openDuel, resetDuel, sealWon } from "./duel";
-import { duelDebugTool } from "./duel-debug";
+import { TOWER } from "./rooms/tower";
+import { verifyDerivative, type VerificationStatus } from "../shared/verify";
+import { duelDue, duelRecord, duelRequested, openDuel, resetDuel, sealWon } from "./duel/duel";
+import { duelDebugTool } from "./duel/duel-debug";
 import { DUEL_AFTER } from "../fighter/themes";
-import { sessionSettings } from "./session";
+import { sessionSettings } from "./config/session";
 
 interface Mechanism {
   id: string;

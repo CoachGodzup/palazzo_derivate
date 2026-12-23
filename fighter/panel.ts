@@ -1,5 +1,5 @@
 import { convertLatexToMarkup, type MathfieldElement } from "mathlive";
-import { PAD_ROWS, enableItalianSine, type PadKey } from "../game/keyboard";
+import { PAD_ROWS, enableItalianSine, type PadKey } from "../shared/keyboard";
 import type { PlayerState, Reveal } from "./battle";
 import { ABILITIES, type Character } from "./characters";
 import { BALANCE, comboMultiplier, type AttackLevel } from "./config";

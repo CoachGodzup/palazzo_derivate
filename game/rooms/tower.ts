@@ -27,32 +27,32 @@
  * Crediti in `CREDITS.md`.
  */
 import "./tower.css";
-import type { SceneDefinition } from "./scene";
-import { sky } from "./rooms/sky";
-import clockBack from "./assets/tower/clock/clock_back.svg";
-import ladder from "./assets/treasure/ladder_mid.svg";
-import bucket from "./assets/fountains/bucket.svg";
-import floorLattice from "./assets/tower/floor/floor_lattice.svg";
-import escapement from "./assets/tower/gears/ruota_scappamento.svg";
-import lantern from "./assets/tower/gears/rocchetto_lanterna.svg";
-import spokes8Copper from "./assets/tower/gears/ruota_raggi8_rame.png";
-import pegWheel from "./assets/tower/gears/ruota_caviglie_legno.svg";
-import pinionCopper from "./assets/tower/gears/pignone_raggi4_rame.png";
-import spokes4Brass from "./assets/tower/gears/ruota_raggi4_ottone.png";
-import windowsBrass from "./assets/tower/gears/ruota_finestre_ottone.png";
-import crossIron from "./assets/tower/gears/ruota_traversa_ferro.png";
-import column from "./assets/tower/arch/column.png";
-import dado from "./assets/tower/arch/dado.png";
-import portal from "./assets/portale/portal.svg";
-import wall from "./assets/tower/arch/wall.png";
-import chain from "./assets/tower/kenney/chain.svg";
-import gearBrass from "./assets/tower/kenney/gear_brass.svg";
-import gearCopper from "./assets/tower/kenney/gear_copper.svg";
-import gearTeal from "./assets/tower/kenney/gear_teal.svg";
-import weight from "./assets/tower/kenney/weight.svg";
-import { torch } from "./torch";
-import { at, group, image, tiled } from "./svg";
-import { portalFrame } from "./rooms/portal";
+import type { SceneDefinition } from "../scene/scene";
+import { sky } from "./parts/sky";
+import clockBack from "../assets/tower/clock/clock_back.svg";
+import ladder from "../assets/treasure/ladder_mid.svg";
+import bucket from "../assets/fountains/bucket.svg";
+import floorLattice from "../assets/tower/floor/floor_lattice.svg";
+import escapement from "../assets/tower/gears/ruota_scappamento.svg";
+import lantern from "../assets/tower/gears/rocchetto_lanterna.svg";
+import spokes8Copper from "../assets/tower/gears/ruota_raggi8_rame.png";
+import pegWheel from "../assets/tower/gears/ruota_caviglie_legno.svg";
+import pinionCopper from "../assets/tower/gears/pignone_raggi4_rame.png";
+import spokes4Brass from "../assets/tower/gears/ruota_raggi4_ottone.png";
+import windowsBrass from "../assets/tower/gears/ruota_finestre_ottone.png";
+import crossIron from "../assets/tower/gears/ruota_traversa_ferro.png";
+import column from "../assets/tower/arch/column.png";
+import dado from "../assets/tower/arch/dado.png";
+import portal from "../assets/portale/portal.svg";
+import wall from "../assets/tower/arch/wall.png";
+import chain from "../assets/tower/kenney/chain.svg";
+import gearBrass from "../assets/tower/kenney/gear_brass.svg";
+import gearCopper from "../assets/tower/kenney/gear_copper.svg";
+import gearTeal from "../assets/tower/kenney/gear_teal.svg";
+import weight from "../assets/tower/kenney/weight.svg";
+import { torch } from "../scene/effects/torch";
+import { at, group, image, tiled } from "../scene/svg";
+import { portalFrame } from "./parts/portal";
 
 /** Quota del pavimento, uguale a quella della corte. */
 const FLOOR = 522;

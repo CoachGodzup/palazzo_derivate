@@ -8,9 +8,9 @@
  * Usa la stessa cornice a livelli delle altre scene, così un capitolo può
  * passare a una stanza illustrata senza cambiare il resto del gioco.
  */
-import type { SceneDefinition } from "./scene";
-import floorTop from "./assets/tower/kenney/terrain_sand_block_top.svg";
-import medal from "./assets/ui/round_brown.png";
+import type { SceneDefinition } from "../scene/scene";
+import floorTop from "../assets/tower/kenney/terrain_sand_block_top.svg";
+import medal from "../assets/ui/round_brown.png";
 
 /** I meccanismi della schermata semplice usano i tipi `m1` … `m4`. */
 export const PLAIN_KINDS = ["m1", "m2", "m3", "m4"];

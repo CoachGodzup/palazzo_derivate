@@ -7,12 +7,12 @@
  * soli sotto una scala comune. Origine del disegno: centro del fulcro in
  * orizzontale, base del fusto in verticale (y = 0), la bilancia sta sopra.
  */
-import corde from "../assets/kitchen/bilancia-corde.svg";
-import fusto from "../assets/kitchen/bilancia-fusto.svg";
-import giogo from "../assets/kitchen/bilancia-giogo.svg";
-import icona from "../assets/kitchen/bilancia-icona.svg";
-import piatto from "../assets/kitchen/bilancia-piatto.svg";
-import testa from "../assets/kitchen/bilancia-testa.svg";
+import corde from "../../assets/kitchen/bilancia-corde.svg";
+import fusto from "../../assets/kitchen/bilancia-fusto.svg";
+import giogo from "../../assets/kitchen/bilancia-giogo.svg";
+import icona from "../../assets/kitchen/bilancia-icona.svg";
+import piatto from "../../assets/kitchen/bilancia-piatto.svg";
+import testa from "../../assets/kitchen/bilancia-testa.svg";
 
 /** Icona della bilancia intera, per i pulsanti. */
 export const SCALES_ICON = icona;

@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import campaign from "../content/campaign.json";
-import { PLAIN_KINDS } from "../game/plain";
-import { equivalentExpressions, verifyDerivative } from "../game/verify";
+import { PLAIN_KINDS } from "../game/rooms/plain";
+import { equivalentExpressions, verifyDerivative } from "../shared/verify";
 
 interface Mechanism {
   id: string;

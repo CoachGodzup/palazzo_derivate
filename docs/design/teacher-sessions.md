@@ -117,7 +117,7 @@ dell'11 dicembre 2026), e negli Specchi il Visir non fa l'eco del duello. Gli
 esercizi del duello seguono i temi sbloccati nella sessione.
 
 Il pannello non esiste ancora. Il gioco legge già queste impostazioni
-(`game/session.ts`) da `localStorage`, chiave `palazzo-derivate:sessione`:
+(`game/config/session.ts`) da `localStorage`, chiave `palazzo-derivate:sessione`:
 
 ```json
 { "duello": { "attivo": true, "livello": "facile", "secondi": 45 }, "temi": ["monomi"] }

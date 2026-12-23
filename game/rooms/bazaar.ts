@@ -28,9 +28,9 @@
  * di luce, tubo e carboni. Crediti in `CREDITS.md`.
  */
 import "./bazaar.css";
-import type { SceneDefinition } from "../scene";
-import { SCALES_ICON, scales } from "./balance-art";
-import { steamSurface } from "../steam";
+import type { SceneDefinition } from "../scene/scene";
+import { SCALES_ICON, scales } from "./parts/balance-art";
+import { steamSurface } from "../scene/effects/steam";
 import { FLASK_CORK, FLASK_OUTER } from "./bazaar-paths";
 import booksRed from "../assets/bazaar/books_red.svg";
 import booksTeal from "../assets/bazaar/books_teal.svg";
@@ -48,8 +48,8 @@ import dado from "../assets/tower/arch/dado.png";
 import mihrab from "../assets/bazaar/mihrab.svg";
 import gearBrass from "../assets/tower/kenney/gear_brass.svg";
 import star from "../assets/tower/kenney/star.svg";
-import { INK, at, group, image, tiled } from "../svg";
-import { portalFrame } from "./portal";
+import { INK, at, group, image, tiled } from "../scene/svg";
+import { portalFrame } from "./parts/portal";
 
 /** Quota del pavimento, uguale a quella della torre. */
 const FLOOR = 522;

@@ -3,9 +3,9 @@
  * si aprono restringendosi verso il proprio cardine (`.door-panel` in CSS).
  * Ogni sala disegna da sé il portale, ciò che si vede oltre e gli ornamenti.
  */
-import doorLeft from "../assets/portale/door-left.svg";
-import doorRight from "../assets/portale/door-right.svg";
-import { at, group, image } from "../svg";
+import doorLeft from "../../assets/portale/door-left.svg";
+import doorRight from "../../assets/portale/door-right.svg";
+import { at, group, image } from "../../scene/svg";
 
 /** Riquadro di `portal.svg`: 616 × 856, con il vano di 208 × 408 a quota 440. */
 const BOX = { width: 616, height: 856 };

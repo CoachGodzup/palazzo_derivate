@@ -40,8 +40,8 @@
  * in `CREDITS.md`.
  */
 import "./mirrors.css";
-import type { SceneDefinition } from "../scene";
-import { sky } from "./sky";
+import type { SceneDefinition } from "../scene/scene";
+import { sky } from "./parts/sky";
 import crest from "../assets/mirrors/crest.png";
 import echoFrame from "../assets/mirrors/echoes_frame_tall.svg";
 import facetsLeaf from "../assets/mirrors/facets_anta.svg";

@@ -32,10 +32,10 @@
  * ceppo, piedistallo e cupolette sono raccordi SVG. Crediti in `CREDITS.md`.
  */
 import "./kitchen.css";
-import type { SceneDefinition } from "../scene";
-import { SCALES_ICON, scales } from "./balance-art";
-import { sky } from "./sky";
-import { steamSurface } from "../steam";
+import type { SceneDefinition } from "../scene/scene";
+import { SCALES_ICON, scales } from "./parts/balance-art";
+import { sky } from "./parts/sky";
+import { steamSurface } from "../scene/effects/steam";
 import aglio from "../assets/kitchen/aglio.svg";
 import oven from "../assets/kitchen/forno.svg";
 import legna from "../assets/kitchen/legna.svg";
@@ -48,8 +48,8 @@ import pentola from "../assets/kitchen/pentola.svg";
 import pestello from "../assets/kitchen/pestello-legno.svg";
 import cloud from "../assets/sky/cloud2.png";
 import dado from "../assets/tower/arch/dado.png";
-import { INK, at, ell, group, imageRounded as image, path, pointed } from "../svg";
-import { checkerFloor } from "./checker-floor";
+import { INK, at, ell, group, imageRounded as image, path, pointed } from "../scene/svg";
+import { checkerFloor } from "./parts/checker-floor";
 
 /** Quota del pavimento, uguale a quella della torre. */
 const FLOOR = 522;

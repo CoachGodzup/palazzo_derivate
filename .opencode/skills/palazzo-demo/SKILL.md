@@ -11,7 +11,7 @@ Use this skill for gameplay and math changes in this repository.
 
 1. Read `AGENTS.md` and `docs/GIOCO.md`.
 2. Check the current contract in `game/main.ts` and `server/app/schemas.py`.
-3. Keep the three services separate: the scenes in `game/` render and animate; HTML/MathLive collects input; FastAPI/SymPy validates (the local `game/verify.ts` is only a fallback when there is no backend).
+3. Keep the three services separate: the scenes in `game/` render and animate; HTML/MathLive collects input; FastAPI/SymPy validates (the local `shared/verify.ts` is only a fallback when there is no backend).
 4. Treat `content/demo.json` as the only source of puzzle content. Do not duplicate formulas or expected answers in the client.
 
 ## Implementing a puzzle or mechanism

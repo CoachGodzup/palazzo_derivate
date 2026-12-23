@@ -1,6 +1,6 @@
 # Audio
 
-Decisioni su musica, suoni d'ambiente ed effetti sonori del gioco (`game/`). Codice in `game/audio.ts`, file in `game/assets/audio/`, licenze in `game/CREDITS.md`.
+Decisioni su musica, suoni d'ambiente ed effetti sonori del gioco (`game/`). Codice in `game/audio/`, file in `game/assets/audio/`, licenze in `game/CREDITS.md`.
 
 > Fino al 30 novembre 2026 la demo-1 aveva una musica procedurale (Web Audio, scala Hijaz, oud simulato), archiviata con il tag `archivio-demo-1-2-4` in `client/audio/AmbientMusic.ts`. Il gioco ora usa file audio veri; quel codice resta recuperabile se servisse una musica senza file.
 
@@ -26,7 +26,7 @@ Decisioni su musica, suoni d'ambiente ed effetti sonori del gioco (`game/`). Cod
 | `unlock`   | l'uscita si sblocca (poco dopo `solved`)                                                                                   |
 | `complete` | si apre il riepilogo di fine capitolo                                                                                      |
 
-Per cambiare un effetto basta sostituire `game/assets/audio/sfx/<nome>.mp3`; il volume relativo di ciascuno è in `SFX_GAIN` (`game/audio.ts`). Un file mancante non dà errori: quell'effetto tace.
+Per cambiare un effetto basta sostituire `game/assets/audio/sfx/<nome>.mp3`; il volume relativo di ciascuno è in `SFX_GAIN` (`game/audio/`). Un file mancante non dà errori: quell'effetto tace.
 
 ## Musica
 
@@ -36,7 +36,7 @@ Il brano di un capitolo si cerca in `game/assets/audio/music/` in quest'ordine:
 2. `<tema>.mp3`, il tema del capitolo (`fiaba-solare`, `officina`, `tramonto`, `notte`);
 3. `palazzo.mp3`, il brano comune.
 
-Il prologo ha un brano suo, `music/prologo.mp3`, che `game/prologue.ts` suona da sé con una dissolvenza propria, sempre rispettando le scelte di musica del taccuino. Senza nessuno di questi file il capitolo è senza musica. Il brano va in loop, entra con una dissolvenza di 2,5 s e resta basso (`MUSIC_VOLUME`) per non coprire gli effetti. Indicazioni per i brani: strumenti acustici (oud, qanun, ney, percussioni a cornice), niente voce, loop senza stacco, 1–3 minuti, mp3 128 kbps.
+Il prologo ha un brano suo, `music/prologo.mp3`, che `game/story/prologue.ts` suona da sé con una dissolvenza propria, sempre rispettando le scelte di musica del taccuino. Senza nessuno di questi file il capitolo è senza musica. Il brano va in loop, entra con una dissolvenza di 2,5 s e resta basso (`MUSIC_VOLUME`) per non coprire gli effetti. Indicazioni per i brani: strumenti acustici (oud, qanun, ney, percussioni a cornice), niente voce, loop senza stacco, 1–3 minuti, mp3 128 kbps.
 
 ## Ambiente
 

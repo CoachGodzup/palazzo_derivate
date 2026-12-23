@@ -19,10 +19,10 @@ Il documento distingue **decisioni confermate** (sezioni 2 e 15) e **proposte**.
 2. `docs/design/narrative.md`, dove sono descritte le decisioni di adattamento: per esempio quali battute sono raccordi scritti da noi e non vengono dal documento.
 3. I testi del gioco:
    - `content/campaign.json`: per ogni capitolo `name`, `intro`, `outro`, `page`, `pageFix`, `lines` (`who`, `when`, `text`) e `copy`;
-   - `game/prologue.ts`: prologo, passaggi e finale;
-   - `game/arrival.ts` e, se c'è, `game/dialogue.ts`: arrivo e dialoghi;
+   - `game/story/prologue.ts`: prologo, passaggi e finale;
+   - `game/story/arrival.ts` e, se c'è, `game/story/dialogue.ts`: arrivo e dialoghi;
    - `game/index.html` e `game/main.ts`: le etichette narrative (taccuino, iscrizioni, nomi di chi parla);
-   - `game/tangent.ts` per le battute del Custode nella lezione.
+   - `game/story/tangent.ts` per le battute del Custode nella lezione.
 
 ## Controlli
 

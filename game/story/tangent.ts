@@ -12,8 +12,8 @@
  * indispensabile (`docs/design/style.md`, sezione 7).
  */
 import "./tangent.css";
-import { gameAudio } from "./audio";
-import { formatNumber, quote, t } from "./i18n";
+import { gameAudio } from "../audio/engine";
+import { formatNumber, quote, t } from "../../shared/i18n";
 
 const SEEN_KEY = "palazzo-derivate:tangente-vista";
 

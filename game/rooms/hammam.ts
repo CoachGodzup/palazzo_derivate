@@ -24,16 +24,16 @@
  * calore dorato che riempie la sala. Crediti in `CREDITS.md`.
  */
 import "./hammam.css";
-import type { SceneDefinition } from "../scene";
+import type { SceneDefinition } from "../scene/scene";
 import domeIcon from "../assets/hammam/dome_star.svg";
 import doorIcon from "../assets/hammam/door.svg";
 import pipeIcon from "../assets/hammam/pipe.svg";
 import tabletIcon from "../assets/hammam/tablet.svg";
 import portal from "../assets/portale/portal.svg";
-import { steamSurface } from "../steam";
-import { waterSurface } from "../water";
-import { INK, at, group, image, pointed } from "../svg";
-import { portalFrame } from "./portal";
+import { steamSurface } from "../scene/effects/steam";
+import { waterSurface } from "../scene/effects/water";
+import { INK, at, group, image, pointed } from "../scene/svg";
+import { portalFrame } from "./parts/portal";
 
 /** Quota del pavimento, uguale a quella della torre. */
 const FLOOR = 522;

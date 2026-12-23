@@ -1,7 +1,7 @@
 @import "mathlive/fonts.css";
 @import "./theme.css";
 @import "./base.css";
-@import "./scene.css";
+@import "../scene/scene.css";
 
 /* ---------------------------------------------------------------------------
  * Demo 3 — La Corte delle Meridiane, interfaccia da gioco.

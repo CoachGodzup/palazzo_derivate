@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import campaign from "../../content/campaign.json" with { type: "json" };
-import { DEMO_ENDS_AFTER_DUEL } from "../../game/demo";
+import { DEMO_ENDS_AFTER_DUEL } from "../../game/config/demo";
 
 // Il gioco gira con il backend (`npm run dev`): le risposte passano dalla
 // verifica SymPy vera, non da quella di prova.

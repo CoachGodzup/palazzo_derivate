@@ -31,8 +31,8 @@
  * `CREDITS.md`.
  */
 import "./treasure.css";
-import type { SceneDefinition } from "../scene";
-import { sky } from "./sky";
+import type { SceneDefinition } from "../scene/scene";
+import { sky } from "./parts/sky";
 import beam from "../assets/treasure/beam.svg";
 import bricks from "../assets/treasure/bricks.svg";
 import chestClosed from "../assets/treasure/chest_closed.svg";
@@ -45,8 +45,8 @@ import ladder from "../assets/treasure/ladder_mid.svg";
 import rock from "../assets/treasure/rock_center.svg";
 import chain from "../assets/tower/kenney/chain.svg";
 import column from "../assets/tower/arch/column.png";
-import { torch } from "../torch";
-import { INK, at, group, image, tiled } from "../svg";
+import { torch } from "../scene/effects/torch";
+import { INK, at, group, image, tiled } from "../scene/svg";
 
 /** Quota del pavimento, uguale a quella della torre. */
 const FLOOR = 522;

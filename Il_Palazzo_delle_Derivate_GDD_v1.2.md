@@ -123,7 +123,7 @@ Il gioco è in italiano e inglese (`docs/design/frontend.md`, sezione «Lingue»
 **Cartoon per stanza**, con contorni scuri spessi (`#3a2418`), colori pieni, forme tonde ed esagerate, ombre a blocchi e animazioni elastiche. Le decisioni complete sono in `docs/design/style.md`.
 
 - **Temi CSS** (`data-theme` sull'elemento `html`, campo `theme` in `campaign.json`): `fiaba-solare` (alba, mattina, tarda mattina), `officina` (mezzogiorno, primo pomeriggio), `tramonto`, `notte` (notte, notte fonda, Camera del Tempo).
-- **Cielo comune** (`game/rooms/sky.ts`): cielo per ora del giorno, nuvole, sole, luna, stelle; alcune sale sono al chiuso e non mostrano cielo.
+- **Cielo comune** (`game/rooms/parts/sky.ts`): cielo per ora del giorno, nuvole, sole, luna, stelle; alcune sale sono al chiuso e non mostrano cielo.
 - **Tipografia:** Atkinson Hyperlegible Next per l'interfaccia, IM FELL English per i titoli, IM FELL DW Pica per il racconto, font KaTeX per le formule. Tutti inclusi localmente in `game/assets/fonts/` con licenza OFL/MIT.
 - **Interfaccia da gioco:** HUD con punteggio e stelle, titolo su nastro, pulsanti illustrati, dialoghi su pergamena, taccuino delle regole, mappa del palazzo.
 - **Stato spento → acceso:** la scena spenta è filtrata (`--theme-faded`); ogni meccanismo risolto accende la propria parte; a stanza completata il filtro sparisce, parte il lampo di luce e la sala mostra il proprio dettaglio di festa (sole che sale, pesci nella vasca, torce, stelle, ecc.).
@@ -204,7 +204,7 @@ Sorgente unica: `content/campaign.json`. Le derivate attese sono verificate con 
 | `c0-r4` | La porta delle meridiane (uscita) | 3x² − 5x + 4 | Potenze e somme | 2 |
 | `c0-s1` | Il margine del taccuino (segreto) | x³ − 3x | Potenze e somme | 1 |
 
-**Lezione della tangente** (`game/tangent.ts`): la prima volta che si apre lo gnomone, il Custode mostra il grafico di x² con P, un secondo punto Q e la secante; un cursore avvicina Q a P (h da 1 a 0,001) e si legge il rapporto incrementale. P si sposta su x = 1, 2, 3 e il taccuino annota la pendenza («circa 2», «circa 4», «circa 6»). Non scrive la regola né il risultato. Si rivede dal taccuino.
+**Lezione della tangente** (`game/story/tangent.ts`): la prima volta che si apre lo gnomone, il Custode mostra il grafico di x² con P, un secondo punto Q e la secante; un cursore avvicina Q a P (h da 1 a 0,001) e si legge il rapporto incrementale. P si sposta su x = 1, 2, 3 e il taccuino annota la pendenza («circa 2», «circa 4», «circa 6»). Non scrive la regola né il risultato. Si rivede dal taccuino.
 
 #### 1 — Il Cortile delle Fontane
 
@@ -313,7 +313,7 @@ La Camera del Tempo è lo scontro finale: la sala parte corrotta (velatura cremi
 
 ### 4.3 Rilascio demo e campagna completa
 
-- Con `DEMO_ENDS_AFTER_DUEL = true` in `game/demo.ts` la partita si chiude dopo il duello col Visir nella loggia, successiva alla Galleria degli Specchi (dal 19 dicembre 2026): mappa e taccuino contano solo i capitoli fino a lì. Comunque vada il duello, l'ultima tavola di Sherazade («La storia proseguirà alla prossima derivata») offre di ricominciare dalla prima pagina.
+- Con `DEMO_ENDS_AFTER_DUEL = true` in `game/config/demo.ts` la partita si chiude dopo il duello col Visir nella loggia, successiva alla Galleria degli Specchi (dal 19 dicembre 2026): mappa e taccuino contano solo i capitoli fino a lì. Comunque vada il duello, l'ultima tavola di Sherazade («La storia proseguirà alla prossima derivata») offre di ricominciare dalla prima pagina.
 - Le sale successive (`hammam`, `osservatorio`, `camera`) e le stanze extra restano raggiungibili con `?stanza=` e dall'anteprima.
 - La versione completa precedente è il tag `pre-demo` (v0.11.0). Portando `DEMO_ENDS_AFTER_DUEL` a `false` torna la campagna completa, in cui il sigillo vinto apre subito la sala del tesoro.
 
@@ -337,7 +337,7 @@ La Camera del Tempo è lo scontro finale: la sala parte corrotta (velatura cremi
 - **HUD:** punteggio con una stella per meccanismo, titolo su nastro, pulsanti mappa (⌂), regole (?), suoni (♪), lingua (IT/EN), ricomincia la stanza (↻) e ricomincia dall'inizio (⟲, cancella tutta la memoria locale del gioco dopo conferma e ricarica la pagina). Su schermi stretti i comandi secondari stanno in un menu a hamburger.
 - **Mappa del palazzo:** nove capitoli con completati (★), corrente, aperti e chiusi (🔒); le stanze segrete non compaiono.
 - **Taccuino delle regole:** biblioteca delle regole, pagine del quaderno trovate, lezione della tangente, scelte audio, lingua, indizi e regole di verifica; dice quale verifica è attiva (SymPy o locale).
-- **Tastiera matematica** (`game/keyboard.ts`): due modalità, «Matematica» (tastierino HTML a fumetto dentro il dialogo) e «Sistema» (tastiera del dispositivo con scorciatoie per potenze, radici, frazioni, uscita da esponenti). Scelta salvata in `localStorage` (`palazzo-tastiera`); al primo avvio «Matematica» su touch, «Sistema» con mouse e tastiera fisica.
+- **Tastiera matematica** (`shared/keyboard.ts`): due modalità, «Matematica» (tastierino HTML a fumetto dentro il dialogo) e «Sistema» (tastiera del dispositivo con scorciatoie per potenze, radici, frazioni, uscita da esponenti). Scelta salvata in `localStorage` (`palazzo-tastiera`); al primo avvio «Matematica» su touch, «Sistema» con mouse e tastiera fisica.
 - **Carosello su mobile:** con più di quattro meccanismi (la Camera ne ha 7), sotto gli 820 px la fila dei pulsanti diventa un carosello orizzontale a scatti con frecce da 44 px; le stanze con quattro meccanismi restano a griglia 2×2.
 - **Modalità anteprima** (`?anteprima`): strumento di revisione, attivo solo finché il parametro è nell'indirizzo. Barra con capitolo precedente/successivo (`[` e `]`), elenco di tutti i capitoli, interruttore «Accendi/Spegni» (`L`) e pulsante «✓ Completa» che risolve davvero i meccanismi (provvisorio, da togliere nella versione finale). Senza il parametro non compare nessuno strumento di debug.
 - **Scorciatoie di revisione:** `?stanza=<slug>` apre un capitolo anche se chiuso; `?prologo`, `?lang=`, `?duello=facile|normale|difficile`; `?seme` e `?debug` in Derivator.
@@ -397,7 +397,7 @@ Il riconoscimento del solo errore inequivocabile `(fg)′ = f′g′` è separat
 
 ### 6.5 Verifica di prova (senza backend)
 
-Online su GitHub Pages il gioco è statico: se `/api/health` non risponde, usa `game/verify.ts`, che confronta su punti campione e accetta forme equivalenti comuni. Non è una verifica simbolica robusta: è un ripiego dichiarato. `<html data-verify="sympy|locale">` indica la modalità attiva. Nella versione statica le derivate attese stanno in `content/campaign.json` perché servono alla verifica di prova: è un limite noto, da superare quando il backend sarà ospitato online.
+Online su GitHub Pages il gioco è statico: se `/api/health` non risponde, usa `shared/verify.ts`, che confronta su punti campione e accetta forme equivalenti comuni. Non è una verifica simbolica robusta: è un ripiego dichiarato. `<html data-verify="sympy|locale">` indica la modalità attiva. Nella versione statica le derivate attese stanno in `content/campaign.json` perché servono alla verifica di prova: è un limite noto, da superare quando il backend sarà ospitato online.
 
 ---
 
@@ -443,12 +443,12 @@ Nessun account studente e nessun dato personale nella versione attuale: tutto st
 ### 8.2 Struttura del codice
 
 - `game/main.ts`: stato, navigazione fra capitoli, mappa, dialoghi, verifica, salvataggi, reset, anteprima, duello e finale.
-- `game/scene.ts` e `game/tower.ts`: corte e torre; `game/rooms/`: fountains, kitchen, bazaar, mirrors, hammam, observatory, time, treasure, madrasa, più `sky.ts`, `portal.ts` e il pavimento a scacchi.
-- `game/prologue.ts`, `game/arrival.ts`, `game/book.ts`: prologo, arrivo, passaggi, finale.
-- `game/dialogue.ts`, `game/tangent.ts`, `game/duel.ts`, `game/session.ts`.
-- `game/i18n.ts`, `game/keyboard.ts`, `game/audio.ts`, `game/verify.ts`, `game/preview.ts`, `game/plain.ts`.
-- `game/water.ts`, `game/steam.ts`, `game/sand.ts`, `game/surface.ts`: motore WebGL condiviso per acqua, vapore e sabbia.
-- `game/theme.css`, `style.css`, `scene.css`, `base.css`, CSS di stanza e componenti.
+- `game/rooms/court.ts` e `game/rooms/tower.ts`: corte e torre; `game/rooms/`: fountains, kitchen, bazaar, mirrors, hammam, observatory, time, treasure, madrasa, più `sky.ts`, `portal.ts` e il pavimento a scacchi.
+- `game/story/prologue.ts`, `game/story/arrival.ts`, `game/story/book.ts`: prologo, arrivo, passaggi, finale.
+- `game/story/dialogue.ts`, `game/story/tangent.ts`, `game/duel/duel.ts`, `game/config/session.ts`.
+- `shared/i18n.ts`, `shared/keyboard.ts`, `game/audio/`, `shared/verify.ts`, `game/preview/preview.ts`, `game/rooms/plain.ts`.
+- `game/scene/effects/water.ts`, `game/scene/effects/steam.ts`, `game/scene/effects/sand.ts`, `game/scene/effects/surface.ts`: motore WebGL condiviso per acqua, vapore e sabbia.
+- `game/styles/theme.css`, `style.css`, `scene.css`, `base.css`, CSS di stanza e componenti.
 - `server/app/main.py`, `content.py`, `symbolic.py`, `schemas.py`, `i18n.py`.
 - `fighter/`: `battle.ts`, `config.ts`, `exercises.ts`, `characters.ts`, `cpu.ts`, `duel.ts`, `themes.ts`, UI e asset; `content/fighter.json` generato da `scripts/fighter_content.py`.
 - `scripts/`: `deploy-online.sh`, `fighter_content.py`, `i18n-gate.mjs`, `ombreggia-fasce.py`.
@@ -463,8 +463,8 @@ Nessun account studente e nessun dato personale nella versione attuale: tutto st
 
 ### 8.4 Derivator e duello
 
-- **Derivator** (`make fighter`, `http://localhost:5174`): picchiaduro matematico 1 contro 1, progetto autonomo che riusa `game/verify.ts`, `game/keyboard.ts` e il motore degli esercizi generati con SymPy. Roster demo: monomi, `sin x`, `cos x`, `eˣ`, `1/x`, `ln x`; flow a catena di derivate; nessun backend. Dettagli in `docs/design/deriv-fighter.md`.
-- **Duello del bazar** (`game/duel.ts`): dopo la Galleria degli Specchi il Visir sfida il ladro in una gara di derivate a tempo col motore di Derivator. Base 45 secondi (configurabile 20/30/45), bonus facile/normale/difficile, non bloccante, riavviabile, saltabile (saltare vale come sconfitta). Vittoria: il ladro vince il sigillo del Visir; nella campagna completa il sigillo apre la sala del tesoro. Nella demo la partita finisce comunque dopo la loggia. Dettagli in `docs/design/duello-del-bazar.md`.
+- **Derivator** (`make fighter`, `http://localhost:5174`): picchiaduro matematico 1 contro 1, progetto autonomo che riusa `shared/verify.ts`, `shared/keyboard.ts` e il motore degli esercizi generati con SymPy. Roster demo: monomi, `sin x`, `cos x`, `eˣ`, `1/x`, `ln x`; flow a catena di derivate; nessun backend. Dettagli in `docs/design/deriv-fighter.md`.
+- **Duello del bazar** (`game/duel/duel.ts`): dopo la Galleria degli Specchi il Visir sfida il ladro in una gara di derivate a tempo col motore di Derivator. Base 45 secondi (configurabile 20/30/45), bonus facile/normale/difficile, non bloccante, riavviabile, saltabile (saltare vale come sconfitta). Vittoria: il ladro vince il sigillo del Visir; nella campagna completa il sigillo apre la sala del tesoro. Nella demo la partita finisce comunque dopo la loggia. Dettagli in `docs/design/duello-del-bazar.md`.
 
 ---
 
@@ -490,7 +490,7 @@ Per ogni sessione il docente può scegliere:
 - **duello del bazar:** acceso/spento (predefinito acceso), bonus facile/normale/difficile (predefinito normale), durata 20/30/45 secondi (predefinito 45);
 - **temi sbloccati:** restringono gli esercizi del duello fra quelli già visti nella campagna.
 
-Il gioco legge già queste impostazioni da `localStorage` (`palazzo-derivate:sessione`) tramite `game/session.ts`; quando ci sarà il pannello, la sessione arriverà dal backend allo stesso formato. Per provare senza pannello: `?duello=facile` (o `normale`, `difficile`).
+Il gioco legge già queste impostazioni da `localStorage` (`palazzo-derivate:sessione`) tramite `game/config/session.ts`; quando ci sarà il pannello, la sessione arriverà dal backend allo stesso formato. Per provare senza pannello: `?duello=facile` (o `normale`, `difficile`).
 
 ### 9.3 Svolgimento, monitoraggio ed export
 

@@ -29,8 +29,8 @@
  * l'astrolabio e il pannello girih del pavimento (CC BY-SA, vedi `CREDITS.md`).
  */
 import "./madrasa.css";
-import type { SceneDefinition } from "../scene";
-import { sky } from "./sky";
+import type { SceneDefinition } from "../scene/scene";
+import { sky } from "./parts/sky";
 import alidada from "../assets/madrasa/astrolabio-alidada.svg";
 import madre from "../assets/madrasa/astrolabio-madre.svg";
 import rete from "../assets/madrasa/astrolabio-rete.svg";
@@ -40,8 +40,8 @@ import campanello from "../assets/madrasa/campanello.svg";
 import girihRaw from "../assets/madrasa/girih-pannello.svg?raw";
 import dado from "../assets/tower/arch/dado.png";
 import wall from "../assets/tower/arch/wall.png";
-import { INK, at, ell, group, imageRounded as image, path, pointed } from "../svg";
-import { checkerFloor, ROWS, rowY, VANISH } from "./checker-floor";
+import { INK, at, ell, group, imageRounded as image, path, pointed } from "../scene/svg";
+import { checkerFloor, ROWS, rowY, VANISH } from "./parts/checker-floor";
 
 const FLOOR = 522;
 const TURQ = "#2fa3a0";

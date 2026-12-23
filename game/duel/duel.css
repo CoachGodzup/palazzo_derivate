@@ -1,6 +1,6 @@
 @import "mathlive/static.css";
 
-/* Il duello del bazar (`game/duel.ts`): pergamena del gioco, a tutto schermo su mobile. */
+/* Il duello del bazar (`game/duel/duel.ts`): pergamena del gioco, a tutto schermo su mobile. */
 
 /*
  * La loggia del Visir: una scena a tutto schermo, come i dialoghi del racconto
@@ -392,7 +392,7 @@
   position: absolute;
   width: 34px;
   height: 34px;
-  background: url("./assets/ui/corner_girih.svg") center / contain no-repeat;
+  background: url("../assets/ui/corner_girih.svg") center / contain no-repeat;
 }
 
 .duel-corner.is-tl {

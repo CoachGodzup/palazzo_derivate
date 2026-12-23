@@ -63,7 +63,7 @@ ricevono il messaggio generico.
   evitare che la normalizzazione dei decimali allarghi l'accettazione.
 
 Il test E2E continua a usare il backend reale. Senza backend (online su GitHub
-Pages) il gioco ripiega sulla verifica di prova `game/verify.ts`, che confronta
+Pages) il gioco ripiega sulla verifica di prova `shared/verify.ts`, che confronta
 su punti campione e non sostituisce SymPy.
 
 ## Contenuti verificati

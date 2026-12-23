@@ -76,7 +76,7 @@ https://opengameart.org/content/new-platformer-pack. Testo della licenza in
 | `terrain_sand_block_top.svg` | stesso nome             | nessuno          |
 | `weight.svg`                 | stesso nome             | nessuno          |
 
-Le torce a muro (torre e tesoro) sono disegnate in codice (`game/torch.ts`): le torce Kenney sono state sostituite.
+Le torce a muro (torre e tesoro) sono disegnate in codice (`game/scene/effects/torch.ts`): le torce Kenney sono state sostituite.
 
 ## Torre degli ingranaggi — scenario — `assets/tower/arch/`
 
@@ -327,7 +327,7 @@ Animazioni in `rooms/bazaar.css` (bolle, fiamme, gocce, giogo e piatti,
 pestello, ruota).
 
 Il vapore dell'Hammam (pennacchio sulla vasca e foschia sul pavimento) è
-**procedurale in WebGL** (`game/steam.ts`): rumore frattale con domain warping,
+**procedurale in WebGL** (`game/scene/effects/steam.ts`): rumore frattale con domain warping,
 tecnica classica descritta da Inigo Quilez («warping»); il codice GLSL è scritto
 da noi, nessuno shader altrui è stato copiato. Lo shader «Smoke» di
 shader-effects-inc (WebGPU compute, Stable Fluids) è stato valutato e scartato.
@@ -546,7 +546,7 @@ Ridimensionata a 1200 px sul lato lungo, JPEG qualità 72, come le altre.
 
 Altre tavole dello stesso libro di Dulac (stessa licenza, fonte e ritocco del
 prologo). Ognuna chiude un capitolo insieme all'outro di Sherazade e alla frase
-della Voce (`game/prologue.ts`).
+della Voce (`game/story/prologue.ts`).
 
 | File                 | Originale su Wikimedia Commons                                      | Dove                                                            |
 | -------------------- | ------------------------------------------------------------------- | --------------------------------------------------------------- |

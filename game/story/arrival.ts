@@ -8,7 +8,7 @@
  * lingua (`content/locales/*.json`, `story.arrival`).
  */
 import { showDialogue, type DialogueLine } from "./dialogue";
-import { catalogValue, t } from "./i18n";
+import { catalogValue, t } from "../../shared/i18n";
 
 /** Le battute dell'arrivo nella lingua del gioco (`story.arrival.lines`). */
 export const arrivalLines = (): DialogueLine[] =>

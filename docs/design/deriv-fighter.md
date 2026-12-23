@@ -15,8 +15,8 @@ Nessun backend: la verifica è locale. `?seme=123` rende la partita riproducibil
 
 - **Esercizi.** `scripts/fighter_content.py` contiene 48 funzioni: 40 a regola secca in 5 famiglie più 8 boss, con la loro struttura (fattori, numeratore/denominatore, fattore goniometrico o log/esp, funzione interna dei boss). Derivate, LaTeX e passaggi delle tecniche li calcola `server/app/symbolic.py` e finiscono in `content/fighter.json`, file generato: non va modificato a mano. Dopo una modifica: `UV_PROJECT_ENVIRONMENT=.venv uv run --project server python scripts/fighter_content.py`.
 - **Controllo.** `server/tests/test_fighter_content.py` ricontrolla con SymPy ogni derivata, la whitelist del parser e la regola didattica (nessun passaggio rivelato equivale alla derivata intera). `tests/fighter.test.ts` controlla che la verifica di prova accetti ogni derivata attesa.
-- **Verifica delle risposte.** `fighter/check.ts` (`checkDerivativeAnswer`) chiama `verifyDerivative` di `game/verify.ts`: equivalenza su punti campione, mai confronto di stringhe. Il passaggio alla verifica SymPy del backend richiederà un endpoint per esercizi che non stanno nella campagna e cambierà solo questo adapter.
-- **Input.** MathLive e `PAD_ROWS` di `game/keyboard.ts`; suoni Kenney già in `game/assets/audio/sfx`.
+- **Verifica delle risposte.** `fighter/check.ts` (`checkDerivativeAnswer`) chiama `verifyDerivative` di `shared/verify.ts`: equivalenza su punti campione, mai confronto di stringhe. Il passaggio alla verifica SymPy del backend richiederà un endpoint per esercizi che non stanno nella campagna e cambierà solo questo adapter.
+- **Input.** MathLive e `PAD_ROWS` di `shared/keyboard.ts`; suoni Kenney già in `game/assets/audio/sfx`.
 - **Musica.** _The Shadow of the Caliph_ (gritz16, generato con Suno), in `fighter/assets/music/`, normalizzato a −18 LUFS e 128 kbps come il brano del prologo; crediti in `fighter/CREDITS.md`. Parte da capo con «Combatti!» (gesto dell'utente, richiesto dai browser), va in loop sotto gli effetti (volume 0,32) e sfuma allo scadere del tempo. Nella selezione due interruttori, salvati in `localStorage`: «Audio» spegne tutto, «Musica» solo il brano.
 - **Nessuna modifica al Palazzo**: nuovi file in `fighter/`, `vite.fighter.config.ts`, script npm e target `make fighter`.
 
@@ -24,7 +24,7 @@ Nessun backend: la verifica è locale. `?seme=123` rende la partita riproducibil
 
 | Modulo                    | File                                                       | Ruolo                                                                      |
 | ------------------------- | ---------------------------------------------------------- | -------------------------------------------------------------------------- |
-| Derivative Engine (riuso) | `game/verify.ts`, `server/app/symbolic.py`                 | verifica, derivate, passaggi                                               |
+| Derivative Engine (riuso) | `shared/verify.ts`, `server/app/symbolic.py`                 | verifica, derivate, passaggi                                               |
 | Battle Engine             | `fighter/battle.ts`                                        | stato, timer, punti, combo, catena, barra, attacchi, vincitore; niente DOM |
 | Bilanciamento             | `fighter/config.ts`                                        | tutti i numeri della specifica in un posto                                 |
 | Generatore                | `fighter/exercises.ts`                                     | mazzo condiviso, scelta degli esercizi                                     |
@@ -163,11 +163,11 @@ Tutto ciò che la specifica elenca al paragrafo 14, più: recap della catena com
 ## Seno: «sen» (10 dicembre 2026)
 
 In italiano il seno si scrive **sen**. Per il motore `sen` e `sin` sono la stessa
-funzione: `game/verify.ts` (client) e `server/app/symbolic.py` (whitelist) li
+funzione: `shared/verify.ts` (client) e `server/app/symbolic.py` (whitelist) li
 accettano entrambi. MathLive manda `sen(x)` come `s e n(x)`: il client toglie gli
 spazi, il server ricompone le lettere (nessun nome ammesso contiene una `s`
 sola). Il tasto del tastierino è «sen», digitando `sen` il campo lo trasforma in
-operatore (`enableItalianSine` in `game/keyboard.ts`), e il LaTeX generato da
+operatore (`enableItalianSine` in `shared/keyboard.ts`), e il LaTeX generato da
 `scripts/fighter_content.py` scrive `\operatorname{sen}` (solo nel testo
 mostrato, mai nelle formule da verificare). Test: `tests/campaign.test.ts`,
 `server/tests/test_sen.py`. Restano da allineare i LaTeX della campagna del

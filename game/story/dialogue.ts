@@ -11,16 +11,16 @@
  */
 import "./book.css";
 import "./dialogue.css";
-import { gameAudio } from "./audio";
-import { t } from "./i18n";
-import sherazadeFigure from "./assets/personaggi/sherazade.webp";
-import ladroFigure from "./assets/personaggi/ladro.webp";
-import custodeFigure from "./assets/personaggi/custode.webp";
-import visirFigure from "./assets/personaggi/visir.webp";
-import sherazadePortrait from "./assets/personaggi/ritratto-sherazade.webp";
-import ladroPortrait from "./assets/personaggi/ritratto-ladro.webp";
-import custodePortrait from "./assets/personaggi/ritratto-custode.webp";
-import visirPortrait from "./assets/personaggi/ritratto-visir.webp";
+import { gameAudio } from "../audio/engine";
+import { t } from "../../shared/i18n";
+import sherazadeFigure from "../assets/personaggi/sherazade.webp";
+import ladroFigure from "../assets/personaggi/ladro.webp";
+import custodeFigure from "../assets/personaggi/custode.webp";
+import visirFigure from "../assets/personaggi/visir.webp";
+import sherazadePortrait from "../assets/personaggi/ritratto-sherazade.webp";
+import ladroPortrait from "../assets/personaggi/ritratto-ladro.webp";
+import custodePortrait from "../assets/personaggi/ritratto-custode.webp";
+import visirPortrait from "../assets/personaggi/ritratto-visir.webp";
 
 export type Speaker = "racconto" | "ladro" | "custode" | "visir" | "voce";
 

@@ -6,7 +6,7 @@ Decisioni su composizione HTML/TypeScript, Phaser, MathLive e accessibilità. La
 
 ## Tastiera matematica
 
-Stato: **implementato** in `game/keyboard.ts` (30 novembre 2026). Sostituisce la tastiera virtuale di MathLive, che restava sovrapposta al dialogo come pannello fisso: su smartphone copriva risposta e pulsante «Verifica», portava tab inutili (simboli, lettere, greco) e aveva uno stile proprio, piatto, diverso dal gioco.
+Stato: **implementato** in `shared/keyboard.ts` (30 novembre 2026). Sostituisce la tastiera virtuale di MathLive, che restava sovrapposta al dialogo come pannello fisso: su smartphone copriva risposta e pulsante «Verifica», portava tab inutili (simboli, lettere, greco) e aveva uno stile proprio, piatto, diverso dal gioco.
 
 **Due modalità**, scelte con l'interruttore «Matematica / Sistema» accanto a «La tua derivata» e ricordate in `localStorage` (`palazzo-tastiera`). Al primo avvio: «Matematica» sui dispositivi touch (`pointer: coarse`), «Sistema» con mouse e tastiera fisica.
 
@@ -47,7 +47,7 @@ Stato: **implementato** in demo-2 e demo-3, allineato alla demo-1.
 
 Stato: **implementato** dal 9 dicembre 2026 per italiano (lingua d'origine) e inglese, in un solo gioco con selettore.
 
-- `game/i18n.ts` è il modulo delle lingue: `t(chiave, parametri)`, `plural`, `quote` (virgolette «…» in italiano, “…” in inglese), `formatNumber` (virgola in italiano, punto in inglese), `numberWord`, `applyStaticTranslations` e `localizeCampaign`.
+- `shared/i18n.ts` è il modulo delle lingue: `t(chiave, parametri)`, `plural`, `quote` (virgolette «…» in italiano, “…” in inglese), `formatNumber` (virgola in italiano, punto in inglese), `numberWord`, `applyStaticTranslations` e `localizeCampaign`.
 - **Interfaccia e racconto** stanno nei cataloghi `content/locales/it.json` ed `en.json`, con le stesse chiavi: interfaccia (`hud`, `puzzle`, `rules`, `map`, `completion`, …), nomi di chi parla (`speakers`), tastierino (`keyboard`), messaggi della verifica di prova (`localVerify`) e del backend (`feedback`), lezione della tangente (`tangent`) e racconto di Sherazade (`story`: prologo, arrivo, alt delle tavole dei passaggi, finale). Gli elementi di `index.html` portano `data-i18n` (testo) o `data-i18n-<attributo>` (`aria-label`, `title`, `content`); il testo italiano resta nell'HTML come primo paint e fallback senza JavaScript.
 - **Capitoli e meccanismi** restano in `content/campaign.json`, in italiano, sorgente unica anche per il backend. L'inglese ne traduce solo i testi in `content/locales/campaign/en.json`, per id di capitolo e di meccanismo (`name`, `hour`, `intro`, `outro`, `page`, `pageFix`, `lines[].text`, `copy.*`, e per i meccanismi `name`, `prompt`, `rule`, `hints`). `localizeCampaign` li sovrappone campo per campo; struttura, formule, derivate, `who`/`when` delle battute restano quelli di `campaign.json`. Un campo non tradotto resta in italiano.
 - **Scelta della lingua:** `?lang=it|en`, poi la scelta salvata in `localStorage` (`palazzo-derivate:lingua`), poi la lingua del browser, altrimenti l'italiano. Un `?lang=` viene salvato, così vale anche passando di capitolo in capitolo. Il selettore IT/EN sta nell'angolo del benvenuto e nel taccuino, e un pulsante rotondo nella barra in alto (`#lang-button`, mostra il codice della lingua a cui si passa) cambia lingua con un clic. Sotto i 600 px la barra tiene ⌂ e ? e raccoglie suoni, lingua e ricomincia in un menu a hamburger (`#menu-button`, `aria-expanded`; si chiude con Esc, un clic fuori o dopo una scelta) (fieldset «Lingua · Language», sotto i suoni); cambiare lingua salva la scelta e ricarica la pagina nello stesso capitolo. Il progresso non dipende dalla lingua.
@@ -90,4 +90,4 @@ touch. Sotto i 370 px le stelle decorative spariscono e lasciano tutto lo
 spazio al punteggio. Prima la soglia era a 400 px: fra 401 e 414 px (Pixel 7,
 Galaxy S20) e fra 341 e 351 px l'HUD era più largo del contenitore e l'ultimo
 pulsante finiva tagliato. Codice: `.hud`, `.hud-actions` e le due media query
-in `game/style.css`.
+in `game/styles/style.css`.

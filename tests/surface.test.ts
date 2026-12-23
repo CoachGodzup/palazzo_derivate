@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { canvasSize, startSurfaces, type SurfaceEffect } from "../game/surface";
+import { canvasSize, startSurfaces, type SurfaceEffect } from "../game/scene/effects/surface";
 
 const effect: SurfaceEffect = {
   className: "prova",

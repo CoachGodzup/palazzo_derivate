@@ -32,21 +32,21 @@
  * l'onda. Crediti in `CREDITS.md`.
  */
 import "./time.css";
-import { musicFile } from "../audio";
-import type { SceneDefinition } from "../scene";
-import { sky, skyline } from "./sky";
+import { musicFile } from "../audio/tracks";
+import type { SceneDefinition } from "../scene/scene";
+import { sky, skyline } from "./parts/sky";
 import book from "../assets/time/book.png";
 import quill from "../assets/time/quill.png";
 import sandclockRaw from "../assets/time/sandclock.svg?raw";
 import sealRing from "../assets/time/seal-ring.png";
 import glow from "../assets/sky/glow.png";
-import { sandSurface } from "../sand";
+import { sandSurface } from "../scene/effects/sand";
 import skylineDay from "../assets/sky/skyline-day.png";
 import skylineNight from "../assets/sky/skyline-night.png";
 import gearBrass from "../assets/tower/kenney/gear_brass.svg";
 import gearCopper from "../assets/tower/kenney/gear_copper.svg";
 import star from "../assets/tower/kenney/star.svg";
-import { INK, at, group, image, line } from "../svg";
+import { INK, at, group, image, line } from "../scene/svg";
 
 /** Quota del pavimento, uguale a quella della torre. */
 const FLOOR = 522;

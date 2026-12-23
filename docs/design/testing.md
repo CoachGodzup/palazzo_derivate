@@ -18,7 +18,7 @@ Esegue:
 2. `npm run test:unit` — tutti i test unitari TypeScript;
 3. `npm run test:e2e:smoke` — solo il progetto `desktop-chromium` con i test taggati `@smoke`.
 
-La suite E2E (`tests/e2e/game.spec.ts`) prova il gioco con il backend reale: Playwright avvia `npm run dev` (gioco sulla porta 5173 e API sulla 8000) e aspetta `/api/health`. Le risposte passano quindi dalla verifica SymPy; la verifica di prova (`game/verify.ts`) è coperta dai test unitari.
+La suite E2E (`tests/e2e/game.spec.ts`) prova il gioco con il backend reale: Playwright avvia `npm run dev` (gioco sulla porta 5173 e API sulla 8000) e aspetta `/api/health`. Le risposte passano quindi dalla verifica SymPy; la verifica di prova (`shared/verify.ts`) è coperta dai test unitari.
 
 **Effetti spenti nei test (20 dicembre 2026).** `playwright.config.ts` chiede `reducedMotion: "reduce"`: acqua, vapore e sabbia disegnano un solo fotogramma e le animazioni CSS si fermano. Nei browser headless il WebGL gira sul processore ed era quasi tutto il costo della suite. Il gioco è lo stesso, senza codice riservato ai test. Il gruppo «effetti» tiene le animazioni accese e controlla che acqua e vapore si disegnino senza errori.
 

@@ -2,7 +2,7 @@ import { defineConfig } from "vite";
 
 /**
  * Derivator: progetto separato dal gioco, nella stessa repository per
- * riusare il motore matematico (`game/verify.ts`, `game/keyboard.ts`) e i
+ * riusare il motore matematico (`shared/verify.ts`, `shared/keyboard.ts`) e i
  * contenuti verificati con SymPy (`content/fighter.json`). Non è pubblicato
  * con il Palazzo: la build va in `dist-fighter/`.
  */

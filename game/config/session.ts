@@ -7,8 +7,8 @@
  * cioè il gioco come lo si pubblica oggi. Ogni campo è controllato: un valore
  * sconosciuto torna al predefinito, mai un errore.
  */
-import type { Theme } from "../fighter/config";
-import { DEFAULT_DUEL, DUEL_LEVELS, DUEL_SECONDS, type DuelLevel } from "../fighter/duel";
+import type { Theme } from "../../fighter/config";
+import { DEFAULT_DUEL, DUEL_LEVELS, DUEL_SECONDS, type DuelLevel } from "../../fighter/duel";
 
 export const SESSION_KEY = "palazzo-derivate:sessione";
 

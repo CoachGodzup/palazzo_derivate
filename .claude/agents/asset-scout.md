@@ -25,7 +25,7 @@ Ogni archivio va in una **cartella nuova e vuota** dentro la cartella temporanea
 
 ## Selezione
 
-- Per lo scenario: muro, aperture verso il cielo, colonne, pavimento, decorazioni. Ricorda che il cielo è comune (`game/rooms/sky.ts`) e che lo scenario della torre (`game/assets/tower/arch/`) si può riusare.
+- Per lo scenario: muro, aperture verso il cielo, colonne, pavimento, decorazioni. Ricorda che il cielo è comune (`game/rooms/parts/sky.ts`) e che lo scenario della torre (`game/assets/tower/arch/`) si può riusare.
 - Per ogni meccanismo: lo sprite principale in versione spenta e accesa (o come ottenere l'accesa: un secondo sprite, un ricolore, un elemento che compare), più eventuali particelle o dettagli animabili.
 - Preferisci SVG (`Vector/`) o PNG ad alta risoluzione (`Retina`, `Double`, `2x`). Annota se il contorno va riportato a `#3a2418` e come scaldare i colori.
 - Se nessun asset va bene per un oggetto, dillo chiaramente e proponi il ripiego più semplice (un asset simile ricolorato, oppure un raccordo SVG minimo).

@@ -13,9 +13,9 @@
  * `keepMusic` il brano accompagna anche la scena che segue (il prologo, l'arrivo).
  */
 import "./book.css";
-import { gameAudio } from "./audio";
-import { t } from "./i18n";
-import themeUrl from "./assets/audio/music/prologo.mp3";
+import { gameAudio } from "../audio/engine";
+import { t } from "../../shared/i18n";
+import themeUrl from "../assets/audio/music/prologo.mp3";
 
 export interface TalePlate {
   image: string;

@@ -37,8 +37,8 @@
  * Crediti in `CREDITS.md`.
  */
 import "./observatory.css";
-import type { SceneDefinition } from "../scene";
-import { sky } from "./sky";
+import type { SceneDefinition } from "../scene/scene";
+import { sky } from "./parts/sky";
 import iconArmillary from "../assets/observatory/icon_armillary.svg";
 import iconAstrolabe from "../assets/observatory/icon_astrolabe.svg";
 import iconGlobe from "../assets/observatory/icon_globe.svg";
@@ -51,8 +51,8 @@ import tessera from "../assets/observatory/tessera.svg";
 import lanternsOn from "../assets/mirrors/lanterne_on.svg";
 import glow from "../assets/sky/glow.png";
 import portal from "../assets/portale/portal.svg";
-import { INK, at, group, image, range } from "../svg";
-import { portalFrame } from "./portal";
+import { INK, at, group, image, range } from "../scene/svg";
+import { portalFrame } from "./parts/portal";
 
 /** Quota del pavimento, uguale a quella delle altre sale. */
 const FLOOR = 522;

@@ -43,10 +43,10 @@
  * pesci tornano nella vasca e la canaletta luccica. Crediti in `CREDITS.md`.
  */
 import "./fountains.css";
-import type { SceneDefinition } from "../scene";
-import { sky } from "./sky";
-import { steamSurface } from "../steam";
-import { spraySurface, waterSurface, type SprayJet } from "../water";
+import type { SceneDefinition } from "../scene/scene";
+import { sky } from "./parts/sky";
+import { steamSurface } from "../scene/effects/steam";
+import { spraySurface, waterSurface, type SprayJet } from "../scene/effects/water";
 import anforaTerracotta from "../assets/fountains/anfora-terracotta.svg";
 import anforaTurchese from "../assets/fountains/anfora-turchese.svg";
 import calice from "../assets/fountains/calice.svg";
@@ -65,8 +65,8 @@ import dado from "../assets/tower/arch/dado.png";
 import portal from "../assets/portale/portal.svg";
 import wall from "../assets/tower/arch/wall.png";
 import doorSky from "../assets/tower/kenney/sky_clouds.svg";
-import { INK, at, group, image, line, range, tiled } from "../svg";
-import { portalFrame } from "./portal";
+import { INK, at, group, image, line, range, tiled } from "../scene/svg";
+import { portalFrame } from "./parts/portal";
 
 /** Quota del pavimento, uguale a quella della torre. */
 const FLOOR = 522;

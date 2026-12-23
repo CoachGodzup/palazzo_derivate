@@ -19,6 +19,7 @@
   "include": [
     "game",
     "fighter",
+    "shared",
     "tests",
     "vite.config.ts",
     "vite.fighter.config.ts",

@@ -154,7 +154,7 @@ const RACCORDI = new Set([
   "Il cielo si muove... No! Il Tempo deve restare fermo!",
   "Lo dici a un ladro? Io non sto fermo nemmeno quando dormo.",
   "Il Tempo... mi sfugge!",
-  // L'epilogo: la porta si apre (game/prologue.ts, showFinale).
+  // L'epilogo: la porta si apre (game/story/prologue.ts, showFinale).
   "Pensare che ho sempre usato il grimaldello.",
   // La rivelazione della Voce, alter ego del Visir (decisione del 2026-12-10).
   "Quella voce... La conosco...",
@@ -319,10 +319,10 @@ describe("gate di coerenza con il documento di progetto", () => {
       "content/campaign.json",
       "content/locales/it.json",
       "game/index.html",
-      "game/prologue.ts",
-      "game/arrival.ts",
-      "game/dialogue.ts",
-      "game/tangent.ts",
+      "game/story/prologue.ts",
+      "game/story/arrival.ts",
+      "game/story/dialogue.ts",
+      "game/story/tangent.ts",
     ];
     const residues = [
       /apprendist/i,

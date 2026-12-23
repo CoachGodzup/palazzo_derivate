@@ -16,23 +16,24 @@ import {
   type DuelEvent,
   type DuelOutcome,
   type DuelSettings,
-} from "../fighter/duel";
-import { DUEL_AFTER, duelThemes, themesSeen } from "../fighter/themes";
-import type { Theme } from "../fighter/config";
-import { gameAudio, musicFile } from "./audio";
-import { storyTheme } from "./book";
-import { isPreview } from "./preview";
-import { sessionSettings } from "./session";
-import { PORTRAITS, showDialogue, speakerName, type DialogueLine } from "./dialogue";
-import { catalogValue, t } from "./i18n";
-import { mountKeyboard } from "./keyboard";
-import { verifyDerivative } from "./verify";
-import loggiaPlate from "./assets/tavole/torre.jpg";
-import ladroFigure from "./assets/personaggi/ladro.webp";
-import waxSeal from "./assets/ui/wax_seal.webp";
+} from "../../fighter/duel";
+import { DUEL_AFTER, duelThemes, themesSeen } from "../../fighter/themes";
+import type { Theme } from "../../fighter/config";
+import { gameAudio } from "../audio/engine";
+import { musicFile } from "../audio/tracks";
+import { storyTheme } from "../story/book";
+import { isPreview } from "../preview/preview";
+import { sessionSettings } from "../config/session";
+import { PORTRAITS, showDialogue, speakerName, type DialogueLine } from "../story/dialogue";
+import { catalogValue, t } from "../../shared/i18n";
+import { mountKeyboard } from "../../shared/keyboard";
+import { verifyDerivative } from "../../shared/verify";
+import loggiaPlate from "../assets/tavole/torre.jpg";
+import ladroFigure from "../assets/personaggi/ladro.webp";
+import waxSeal from "../assets/ui/wax_seal.webp";
 /** Il volto del ladro al centro: il ritratto dei dialoghi lo tiene di lato. */
-import ladroAvatar from "./assets/personaggi/ritratto-ladro-duello.webp";
-import visirFigure from "./assets/personaggi/visir.webp";
+import ladroAvatar from "../assets/personaggi/ritratto-ladro-duello.webp";
+import visirFigure from "../assets/personaggi/visir.webp";
 
 /**
  * Sta sotto il prefisso `palazzo-derivate:gioco`: «Ricomincia» lo cancella. Porta

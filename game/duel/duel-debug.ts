@@ -5,9 +5,9 @@
  * apre il duello. Strumento di revisione: testi solo in italiano, come la
  * barra dell'anteprima.
  */
-import { DUEL_LEVELS, DUEL_SECONDS, type DuelLevel } from "../fighter/duel";
+import { DUEL_LEVELS, DUEL_SECONDS, type DuelLevel } from "../../fighter/duel";
 import { duelRecord, forceDuelOutcome, openDuel, resetDuel, sealWon } from "./duel";
-import { clearSession, saveSession, sessionSettings } from "./session";
+import { clearSession, saveSession, sessionSettings } from "../config/session";
 
 const LEVEL_HINT: Record<DuelLevel, string> = {
   facile: "3 giuste, anche sparse",

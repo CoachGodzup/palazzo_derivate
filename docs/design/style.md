@@ -216,7 +216,7 @@ Stato: **implementato in demo-3** per i temi «fiaba solare» (corte) e «offici
 - **Fiaba solare** (default): cortile arabo-moresco di giorno, cielo turchese, sabbia, terracotta, maiolica blu e ottone.
 - **Disegno**: contorni scuri spessi (`#3a2418`), colori pieni, forme tonde ed esagerate, animazioni elastiche.
 - **Interfaccia da gioco**: scena a tutto schermo, punteggio con stelle, titolo su nastro, pulsanti illustrati e dialoghi su pergamena.
-- **Tipografia** (dall'8 dicembre 2026, al posto di Fredoka; font locali in `game/assets/fonts`, variabili in `game/theme.css`):
+- **Tipografia** (dall'8 dicembre 2026, al posto di Fredoka; font locali in `game/assets/fonts`, variabili in `game/styles/theme.css`):
   - `--theme-font`, **Atkinson Hyperlegible Next**: bottoni, etichette, consegne e tutta l'interfaccia;
   - `--theme-title-font`, **IM FELL English**: titoli (nastro della stanza, titoli dei pannelli, copertina del libro), solo in peso 400, senza grassetto;
   - `--theme-story-font`, **IM FELL DW Pica**: racconto di Sherazade e battute dei personaggi;
@@ -275,7 +275,7 @@ Tutte le stanze sono sale dello stesso palazzo, viste di fronte come la torre. C
 | 7 Camera        | Fuori dal tempo  | viola cosmico con stelle ferme; a stanza completata spunta l'alba                              |
 | Tesoro, segreta | Stanza segreta   | sottoterra: solo uno spiraglio caldo in alto, luce dorata                                      |
 
-Il cielo è il modulo comune `game/rooms/sky.ts` (`sky(hour)`), così le ore restano coerenti fra le sale.
+Il cielo è il modulo comune `game/rooms/parts/sky.ts` (`sky(hour)`), così le ore restano coerenti fra le sale.
 
 > **Aggiornata il 6 dicembre 2026** al nuovo ordine delle sale (`campaign.md`): gli specchi sono al tramonto (`sky("tramonto")`), l'hammam sotterraneo (notte, senza cielo), l'osservatorio a notte fonda.
 

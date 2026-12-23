@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { ACCELERATORS, PAD_ROWS } from "../game/keyboard";
+import { ACCELERATORS, PAD_ROWS } from "../shared/keyboard";
 
 describe("tastiera del gioco", () => {
   it("dispone il tastierino in righe da sette tasti", () => {

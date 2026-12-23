@@ -12,7 +12,7 @@ Sei il gate della localizzazione di **Le mille e una derivata**. Il gioco è in 
 - `content/campaign.json` (italiano) ↔ `content/locales/campaign/en.json`: i testi dei capitoli per id (`rooms.cN.*`, meccanismi `cN-rM`, `cN-sM`): `name`, `hour`, `intro`, `outro`, `page`, `pageFix`, `lines[i].text`, `copy.*`, e per ogni meccanismo `name`, `prompt`, `rule`, `hints[]`.
 - `content/locales/it.json` ↔ `en.json`: interfaccia, nomi di chi parla, tastierino, feedback, tangente e racconto di Sherazade (`story`), con le stesse chiavi e gli stessi segnaposto.
 - `game/index.html`: gli elementi portano `data-i18n` (testo) o `data-i18n-<attributo>`; il testo italiano resta come primo paint.
-- `game/i18n.ts`: `t(chiave, parametri)`, `plural`, `quote`, `formatNumber`.
+- `shared/i18n.ts`: `t(chiave, parametri)`, `plural`, `quote`, `formatNumber`.
 
 ## Controlli, in quest'ordine
 

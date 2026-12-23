@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { ambientFor, ambientTracks, musicFor } from "../game/audio";
+import { ambientFor, ambientTracks, musicFor } from "../game/audio/tracks";
 
 const sfx = ["click", "open", "close", "page", "hint", "wrong", "solved", "unlock", "complete"];
 
@@ -91,7 +91,7 @@ describe("prefetch", () => {
       urls.push(url);
       return Promise.resolve(new Response(""));
     });
-    const { gameAudio } = await import("../game/audio");
+    const { gameAudio } = await import("../game/audio/engine");
     return { gameAudio, urls };
   }
 

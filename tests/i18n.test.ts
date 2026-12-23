@@ -10,7 +10,7 @@ import campaign from "../content/campaign.json";
 import itCatalog from "../content/locales/it.json";
 import enCatalog from "../content/locales/en.json";
 import enCampaign from "../content/locales/campaign/en.json";
-import { formatNumber, localizeCampaign, plural, quote, t, useLang } from "../game/i18n";
+import { formatNumber, localizeCampaign, plural, quote, t, useLang } from "../shared/i18n";
 
 /** Ogni foglia di un oggetto, come `percorso → valore`. */
 function leaves(value: unknown, path = ""): Map<string, unknown> {
@@ -54,13 +54,13 @@ describe("cataloghi di lingua", () => {
   it("ogni chiave usata dal codice esiste nel catalogo", () => {
     const files = [
       "game/main.ts",
-      "game/prologue.ts",
-      "game/arrival.ts",
-      "game/dialogue.ts",
-      "game/book.ts",
-      "game/tangent.ts",
-      "game/keyboard.ts",
-      "game/verify.ts",
+      "game/story/prologue.ts",
+      "game/story/arrival.ts",
+      "game/story/dialogue.ts",
+      "game/story/book.ts",
+      "game/story/tangent.ts",
+      "shared/keyboard.ts",
+      "shared/verify.ts",
       "game/index.html",
     ];
     const keys = new Set<string>();

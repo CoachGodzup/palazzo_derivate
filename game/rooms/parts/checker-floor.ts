@@ -2,7 +2,7 @@
  * Pavimento a scacchi in prospettiva, con il punto di fuga al centro: lo usano
  * la Cucina e la Madrasa, ognuna con i suoi colori.
  */
-import { INK } from "../svg";
+import { INK } from "../../scene/svg";
 
 /** Quota dell'orizzonte. */
 export const VANISH = 250;

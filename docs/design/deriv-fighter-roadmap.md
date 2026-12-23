@@ -17,7 +17,7 @@ Vincoli già decisi: demo con solo monomi, sen, cos, eˣ; non riaccendere prodot
 
 1. Rilevare "telefono" (viewport stretto + `pointer: coarse`) e mostrare una **modalità solitaria**: un solo giocatore, CPU attiva ma invisibile.
 2. Layout: timer, punteggio, combo, derivata da risolvere ben leggibile, campo di risposta ampio, tastierino matematico. Via ritratto dello sfidante, VS, pannello CPU.
-3. Il tastierino riusa `PAD_ROWS` di `game/keyboard.ts`; verificare le dimensioni dei tasti a 360 px di larghezza e che la tastiera del sistema non copra il campo (`inputmode="none"` o equivalente).
+3. Il tastierino riusa `PAD_ROWS` di `shared/keyboard.ts`; verificare le dimensioni dei tasti a 360 px di larghezza e che la tastiera del sistema non copra il campo (`inputmode="none"` o equivalente).
 4. Modalità a due giocatori nascosta su telefono, disponibile su desktop e tablet.
 5. Esito finale con il confronto contro la CPU (punteggio suo e vincitore), visto che durante la partita non si vede.
 6. Test: `tests/fighter.test.ts` per la logica (CPU invisibile non cambia il motore) e prove Playwright con viewport 360×740 e 390×844.

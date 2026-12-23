@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { rgb, steamSurface } from "../game/steam";
+import { rgb, steamSurface } from "../game/scene/effects/steam";
 
 describe("steamSurface", () => {
   it("scrive i parametri nei data-* e la forma richiesta", () => {

@@ -10,7 +10,7 @@ Correzioni d'autore dopo la v0.8.2. Servono per il primo rilascio. Quella demo f
 - In c5 lo specchio infranto diventa f(x) = ln x + x·⁴√x. Un altro esercizio diventa un quoziente con esponenziali e logaritmi.
 
 Si lavora nel worktree `.claude/worktrees/release-0.8.2` (ramo `main` a 35f2302), su un nuovo ramo `fix/correzioni-12-15`.
-Attenzione: il checkout principale è su `feat/duello-ui` e ha modifiche non committate a `game/duel.ts` e `duel.css`. Per questo lo spostamento del duello cambia `duel.ts` il meno possibile (solo la tavola di sfondo).
+Attenzione: il checkout principale è su `feat/duello-ui` e ha modifiche non committate a `game/duel/duel.ts` e `duel.css`. Per questo lo spostamento del duello cambia `duel.ts` il meno possibile (solo la tavola di sfondo).
 
 ## Todo list
 
@@ -26,7 +26,7 @@ Attenzione: il checkout principale è su `feat/duello-ui` e ha modifiche non com
 
 - `fighter/themes.ts`: `DUEL_AFTER = "c4"`. I temi visti includono così le goniometriche.
 - `game/main.ts`: commenti e etichette «dopo il Bazar» diventano «dopo la Sala degli Ingranaggi» (righe 188–195, 905–925, 1477–1495). La logica è già guidata da `DUEL_AFTER`.
-- `game/duel.ts:30,157`: lo sfondo passa dalla tavola del bazar a quella degli Ingranaggi (`assets/tavole/…`, da verificare).
+- `game/duel/duel.ts:30,157`: lo sfondo passa dalla tavola del bazar a quella degli Ingranaggi (`assets/tavole/…`, da verificare).
 - Battute legate all'esito (`"duel": "vinto"/"perso"`): oggi sono in c5 `progress:2` e restano dopo il duello. Ricontrollare le battute di c3 e c4 che annunciano la sfida e la chiusa del duello (`duel.closing…` nei locali).
 - Epilogo (`main.ts:783`, bottino/mani vuote): nessun cambio logico, solo i testi che dicono «bazar».
 - Test: `tests/duel.test.ts`, `tests/story.test.ts:122`, `tests/fighter.test.ts`, `server/tests/test_api.py` (temi del docente).
@@ -37,11 +37,11 @@ Attenzione: il checkout principale è su `feat/duello-ui` e ha modifiche non com
 - Il duello pesca gli esercizi `demo: true` di `content/fighter.json`, generati da `scripts/fighter_content.py` (`is_demo`). Oggi le goniometriche sono solo c·sin x e c·cos x.
 - Aggiungere a `scripts/fighter_content.py` esercizi di tangente (c·tan x) e goniometriche fratte brevi (sin x/cos x, 1/cos x, cos x/sin x …). Dargli un flag nuovo, `duel: true`, distinto da `demo`, così il Deriv Fighter su /fighter/ non cambia.
 - Far filtrare a `fighter/themes.ts` e `fighter/duel.ts` gli esercizi `demo || duel`. Rigenerare `fighter.json`.
-- Verifica simbolica con `game/verify.ts`: le risposte equivalenti (1/cos²x = 1 + tan²x = sec²x) devono passare.
+- Verifica simbolica con `shared/verify.ts`: le risposte equivalenti (1/cos²x = 1 + tan²x = sec²x) devono passare.
 
 ### 4. Sala degli Ingranaggi (c4) in `content/campaign.json`
 
-- I quattro meccanismi restano: nomi, `kind`, posizioni in `game/tower.ts`, uscita. Cambiano solo le formule, e con loro prompt, regola, difficoltà e 3 suggerimenti adattati alla metafora di ogni meccanismo.
+- I quattro meccanismi restano: nomi, `kind`, posizioni in `game/rooms/tower.ts`, uscita. Cambiano solo le formule, e con loro prompt, regola, difficoltà e 3 suggerimenti adattati alla metafora di ogni meccanismo.
 - c4-r1 «La prima coppia»: **x sin x**, che oggi è il terzo esercizio, così la sala comincia da lì.
 - c4-r2 «La ruota eccentrica»: **x³ − 4 tan x**, derivata 3x² − 4/cos²x. Introduce la tangente.
 - c4-r3 «La ruota e la leva»: riceve **3 sin x + 2 cos x**, l'ex primo esercizio. Non lo tolgo perché l'utente ha chiesto di cambiarne solo due.
