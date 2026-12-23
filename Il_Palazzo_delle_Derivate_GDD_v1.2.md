@@ -4,7 +4,7 @@
 
 **Versione:** 1.2 — 21 dicembre 2026
 **Gioco di riferimento:** v0.12.5
-**Stato:** gioco 2D in sviluppo e pubblicato come demo su GitHub Pages; pannello docente prossimo passo; prototipo 3D Godot congelato.
+**Stato:** gioco 2D in sviluppo e pubblicato come demo su GitHub Pages; pannello docente prossimo passo.
 **Sostituisce:** GDD v1.1 (5 dicembre 2026) e GDD v1.0 (2 novembre 2026), conservati in `old/`.
 
 Questo documento fotografa il gioco realizzato e le decisioni ancora valide, riorganizzando in un'unica visione i documenti di area in `docs/design/`. Dove c'è una decisione operativa o un dettaglio di implementazione, la fonte resta il documento di area:
@@ -149,7 +149,7 @@ Tutte le sale della campagna sono illustrate. La corte e la torre hanno codice d
 
 ### 3.3 Asset e licenze
 
-Sono ammessi asset esterni con licenza CC0, OFL, CC-BY, CC-BY-SA o GPL, verificata e registrata in `game/CREDITS.md` con autore e attribuzione; a qualità pari si preferisce CC0. Il gioco usa pack 2D di Kenney (CC0), clipart Openclipart (CC0), viste frontali CC0 dei modelli della demo-4 per lo scenario della torre, opere di pubblico dominio per le tavole di Dulac e per l'orologio di al-Jazari, e l'arancio dello stemma di Vespolate (CC BY 4.0). I ritocchi sono documentati nei crediti.
+Sono ammessi asset esterni con licenza CC0, OFL, CC-BY, CC-BY-SA o GPL, verificata e registrata in `game/CREDITS.md` con autore e attribuzione; a qualità pari si preferisce CC0. Il gioco usa pack 2D di Kenney (CC0), clipart Openclipart (CC0), viste frontali di modelli 3D CC0 per lo scenario della torre, opere di pubblico dominio per le tavole di Dulac e per l'orologio di al-Jazari, e l'arancio dello stemma di Vespolate (CC BY 4.0). I ritocchi sono documentati nei crediti.
 
 ### 3.4 Audio
 
@@ -439,7 +439,6 @@ Nessun account studente e nessun dato personale nella versione attuale: tutto st
 | CI/CD | GitHub Actions, GitHub Pages | suite completa su push/PR, deploy statico su `main`, anteprima di ramo in `/anteprima/` |
 | Demo separata | Derivator (`fighter/`) | picchiaduro delle derivate, build in `dist-fighter/`, pubblicato sotto `/fighter/` |
 | Duello nella campagna | motore di Derivator dentro `game/` | bonus stage dopo la Galleria degli Specchi |
-| Prototipo 3D | Godot 4 (`demo-4/`) | congelato, non pubblicato, fuori dalla CI |
 
 ### 8.2 Struttura del codice
 
@@ -460,7 +459,7 @@ Nessun account studente e nessun dato personale nella versione attuale: tutto st
 - `make deploy` (da `main`, albero pulito) esegue `scripts/deploy-online.sh`: test, build, push, attesa del workflow e verifica delle pagine.
 - Ogni push su `main` attiva `.github/workflows/deploy-pages.yml`: costruisce `dist/` e `dist/fighter/`, poi pubblica su GitHub Pages.
 - Un workflow avviato a mano da un altro ramo pubblica il ramo in `/anteprima/` senza toccare il sito di `main`.
-- URL pubblico: `https://coachgodzup.github.io/palazzo_derivate/`. I vecchi indirizzi `/demo-2/`, `/demo-3/` e `/demo-4/` rimandano al gioco.
+- URL pubblico: `https://coachgodzup.github.io/palazzo_derivate/`. I vecchi indirizzi `/demo-2/` e `/demo-3/` rimandano al gioco.
 
 ### 8.4 Derivator e duello
 
@@ -568,7 +567,7 @@ La dashboard docente, quando ci sarà, mostrerà: completamento della campagna, 
 - Italiano e inglese, tastiera matematica/sistema, accessibilità desktop e portrait, reset totale e reset narrativo.
 - Deploy su GitHub Pages con CI completa e anteprima di ramo in `/anteprima/`.
 - Derivator (`fighter/`) e duello col Visir nella campagna.
-- Prototipo 3D Godot congelato; vecchie demo archiviate nel tag `archivio-demo-1-2-4`.
+- Vecchie demo archiviate nel tag `archivio-demo-1-2-4`.
 
 ### 12.2 Prossimi passi
 
@@ -581,7 +580,7 @@ La dashboard docente, quando ci sarà, mostrerà: completamento della campagna, 
 
 ### 12.3 Fuori scope per ora
 
-Account e classi oltre al pannello docente, versione 3D Godot, ampliamento del perimetro senza richiesta esplicita. Il prototipo `demo-4/` non va modificato senza richiesta.
+Account e classi oltre al pannello docente, ampliamento del perimetro senza richiesta esplicita.
 
 ### 12.4 Decisioni ancora aperte
 
@@ -599,7 +598,6 @@ Account e classi oltre al pannello docente, versione 3D Godot, ampliamento del p
 - Codice del progetto: licenza MIT (`LICENSE`).
 - Asset di gioco: `game/CREDITS.md` (Kenney CC0, Openclipart CC0, CC BY-SA di Bluce e Cronholm144, pubblico dominio per Dulac e al-Jazari, CC BY 4.0 per l'arancio di Vespolate, OFL per i font, musica del progetto su Pixabay e brano del duello CC BY 3.0).
 - Asset di Derivator: `fighter/CREDITS.md`.
-- Prototipo 3D: `demo-4/CREDITS.md`.
 - Fonti narrative e di progetto: `docs/design/fonti/` (canovaccio del 2 dicembre 2026, progetto del ladro del 7 dicembre 2026, letture, osservatorio, specifica di Derivator).
 - Versioni precedenti del documento: `old/Il_Palazzo_delle_Derivate_GDD_v1.1.md` e `old/Il_Palazzo_delle_Derivate_GDD_v1-1.pdf`; vecchio README in `old/README.md`.
 

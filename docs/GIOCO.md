@@ -1,6 +1,6 @@
 # Il gioco — Perimetro e criteri di revisione
 
-Dal 30 novembre 2026 le demo separate sono riunite in un solo gioco. Lo stato precedente (demo-1 Phaser con verifica SymPy, demo-2 campagna a schede, demo-3 stanze cartoon, demo-4 3D) è conservato nel tag git `archivio-demo-1-2-4`. Il prototipo 3D resta in `demo-4/`, congelato e non pubblicato (`docs/DEMO_4_SCOPE.md`).
+Dal 30 novembre 2026 le demo separate sono riunite in un solo gioco. Lo stato precedente (demo-1 Phaser con verifica SymPy, demo-2 campagna a schede, demo-3 stanze cartoon) è conservato nel tag git `archivio-demo-1-2-4`.
 
 Il prodotto si divide in due parti:
 
@@ -9,7 +9,7 @@ Il prodotto si divide in due parti:
 | Il gioco         | `/`         | in sviluppo, descritto qui                                   |
 | Pannello docente | `/docente/` | da costruire, requisiti in `docs/design/teacher-sessions.md` |
 
-URL pubblico: `https://coachgodzup.github.io/palazzo_derivate/`. I vecchi indirizzi `/demo-2/`, `/demo-3/` e `/demo-4/` rimandano al gioco.
+URL pubblico: `https://coachgodzup.github.io/palazzo_derivate/`. I vecchi indirizzi `/demo-2/` e `/demo-3/` rimandano al gioco.
 
 ## Esperienza
 
@@ -99,11 +99,11 @@ npm run build    # type-check e build statica in dist/
 make             # avvia gioco e backend e apre il browser; make help per gli altri comandi
 ```
 
-Il workflow `deploy-pages.yml` pubblica `dist/` su GitHub Pages a ogni push su `main`; `make deploy` (da `main`, albero pulito) lancia `scripts/deploy-online.sh`: test, build, push, attesa del workflow e verifica delle pagine. Godot non fa più parte della pubblicazione.
+Il workflow `deploy-pages.yml` pubblica `dist/` su GitHub Pages a ogni push su `main`; `make deploy` (da `main`, albero pulito) lancia `scripts/deploy-online.sh`: test, build, push, attesa del workflow e verifica delle pagine.
 
 ## Fuori scope per ora
 
-Pannello docente e sessioni (prossimo passo), backend ospitato online, meccanismi segreti, clessidra nell'HUD, account e classi, versione 3D.
+Pannello docente e sessioni (prossimo passo), backend ospitato online, meccanismi segreti, clessidra nell'HUD, account e classi.
 
 ## Revisione
 

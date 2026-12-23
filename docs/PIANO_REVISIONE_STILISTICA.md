@@ -42,7 +42,7 @@ Correzioni redazionali, senza cambiare le decisioni di progetto. Le parti di `st
 - Nomi delle demo uniformati a `demo-N` (oggi convivono "demo 02", "Demo-03", "demo 1", …).
 - Titoli in italiano e senza ridondanze: "Level Design — Design" → "Level design", "Graphic Style — Design" → "Stile grafico", "Feedback system v0.2" → "Sistema di feedback v0.2".
 - Legenda di stato unica nei design doc (Proposta / In corso / Implementato in demo-N / Congelato / Futuro). Va allineata anche `gameplay.md`, dove lo stato "proposta" convive con sezioni implementate e con una checklist vuota.
-- Nomi dei meccanismi con maiuscole coerenti ("Sigillo solare" ovunque); in `style.md` un piccolo glossario di nomi e `kind` per demo-1, demo-3 e demo-4.
+- Nomi dei meccanismi con maiuscole coerenti ("Sigillo solare" ovunque); in `style.md` un piccolo glossario di nomi e `kind` per demo-1 e demo-3.
 - README: tagline in italiano, una riga sul rapporto fra "Palazzo delle Derivate" (nome del repository) e "Le Mille e Una Derivata" (titolo), link a demo e documenti.
 
 **Struttura**
@@ -52,7 +52,7 @@ Correzioni redazionali, senza cambiare le decisioni di progetto. Le parti di `st
 - Flusso di completamento (lampo → riepilogo): la fonte resta `gameplay.md`; `style.md` §2.2/§3.3 e `DEMO_3_SCOPE.md` rimandano a quella.
 - Formattazione: `npx prettier --write` sui `.md` toccati (tabelle del GDD comprese).
 
-Fuori scope: `.opencode/**`, `demo-4/**` (congelato), contenuti matematici.
+Fuori scope: `.opencode/**`, contenuti matematici.
 
 ---
 
@@ -69,7 +69,7 @@ Fuori scope: `.opencode/**`, `demo-4/**` (congelato), contenuti matematici.
 1. **Ricerca e selezione** (prima di scrivere codice): Kenney.nl, sempre CC0, per l'interfaccia (UI Pack / Fantasy UI Borders: pulsanti, cornici, pergamene, icone) ed eventuali props; OpenGameArt filtrato per CC0 per elementi orientali (cupole, archi, lanterne, fontane).
 2. **Prevedo pochi asset arabeggianti CC0 cartoon.** Il fallback è disegnare in SVG gli elementi d'architettura (archi a ferro di cavallo, cupola, zellige) **nello stesso stile cartoon**: contorno spesso, colori pieni. Gli asset scaricati, ritoccati di colore, coprono UI, props e meccanismi dove esistono.
 3. Prima dell'integrazione mostro all'utente una **moodboard con gli asset scelti**, pubblicata come pagina privata, per l'approvazione.
-4. Gli asset vanno in `demo-3/assets/` (PNG/WebP ottimizzati, oppure SVG), con `demo-3/CREDITS.md` (fonte, autore, licenza, URL) sul modello di `demo-4/CREDITS.md`.
+4. Gli asset vanno in `demo-3/assets/` (PNG/WebP ottimizzati, oppure SVG), con `demo-3/CREDITS.md` (fonte, autore, licenza, URL).
 
 ### 2.3 Scena (`demo-3/index.html`, `demo-3/style.css`)
 

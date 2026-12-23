@@ -20,8 +20,8 @@
  *
  * Ogni pezzo che gira è disegnato attorno al suo perno, nell'origine del suo
  * gruppo (`pivot()`), e ruota con `transform-origin: 0 0` (`tower.css`).
- * Asset: Kenney (`assets/tower/kenney/` e altre sale), viste frontali della
- * demo-4 (`assets/tower/arch/`), Openclipart (`assets/tower/clock/`, cotto a traliccio in
+ * Asset: Kenney (`assets/tower/kenney/` e altre sale), viste frontali
+ * di modelli 3D CC0 (`assets/tower/arch/`), Openclipart (`assets/tower/clock/`, cotto a traliccio in
  * `assets/tower/floor/`), ruote di sfondo di Bluce e raccordi disegnati
  * (`assets/tower/gears/`); la carpenteria e il pendolo sono disegnati in codice.
  * Crediti in `CREDITS.md`.

@@ -197,7 +197,7 @@ describe("contenuti della campagna", () => {
   });
 
   it("reindirizza al gioco gli indirizzi delle vecchie demo", () => {
-    for (const demo of ["demo-2", "demo-3", "demo-4"]) {
+    for (const demo of ["demo-2", "demo-3"]) {
       const html = readFileSync(`game/public/${demo}/index.html`, "utf8");
       expect(html).toContain('http-equiv="refresh" content="0; url=../"');
     }

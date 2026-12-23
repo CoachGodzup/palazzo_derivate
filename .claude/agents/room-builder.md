@@ -24,7 +24,7 @@ Lavori in parallelo con altri agenti, uno per sala. Modifica **solo**:
 - in `game/CREDITS.md` solo la sottosezione della tua sala (sostituisci `_Da completare._` sotto il suo titolo);
 - in `docs/design/style.md`, sezione 9.4, solo la riga della tua sala, se il disegno finale cambia la proposta.
 
-Non toccare `main.ts`, `scene.ts`, `style.css`, `theme.css`, `campaign.json`, i test, le altre sale né `demo-4/`. Non cambiare i `kind`: sono già fissati nel contenuto e nei test. Non fare commit. Se un file condiviso va cambiato per forza, fermati e scrivilo nel resoconto.
+Non toccare `main.ts`, `scene.ts`, `style.css`, `theme.css`, `campaign.json`, i test né le altre sale. Non cambiare i `kind`: sono già fissati nel contenuto e nei test. Non fare commit. Se un file condiviso va cambiato per forza, fermati e scrivilo nel resoconto.
 
 Il cielo comune è `game/rooms/sky.ts` (`sky(hour)`): se esiste usalo; se ti è stato chiesto di crearlo, crealo tu e documentane le ore. Le sale non ridisegnano il cielo per conto proprio.
 

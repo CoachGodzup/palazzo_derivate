@@ -99,6 +99,5 @@ verificata, ti fermi e lo segnali.
   forzare il deploy, oppure `gh workflow run deploy-pages.yml --ref main`; non
   creare una release vuota.
 - **Solo documentazione**: `PATCH` o `MINOR` secondo impatto, release normale.
-- **Demo-4**: il prototipo 3D Godot non è più pubblicato né compilato in CI.
 - **Rollback**: revert del commit problematico su `main`, nuovo deploy e nuova
   patch release; non cancellare il tag della release rotta senza chiedere.

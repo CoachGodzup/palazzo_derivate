@@ -82,7 +82,7 @@ Le torce a muro (torre e tesoro) sono disegnate in codice (`game/torch.ts`): le 
 
 Viste frontali ortografiche dei modelli del pack **Desert Mosque and Madrasa
 Courtyard** ([3dassets.dev](https://3dassets.dev/packs/desert-mosque-and-madrasa-courtyard)),
-licenza **CC0 1.0**, già presenti in `demo-4/assets/models/`. Sono immagini PNG
+licenza **CC0 1.0**. Sono immagini PNG
 generate una volta sola (200 px per metro): il gioco non carica modelli 3D.
 Colori scaldati; contorno `#3a2418` aggiunto dove indicato.
 

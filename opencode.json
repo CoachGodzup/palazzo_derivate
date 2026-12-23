@@ -29,14 +29,6 @@
       ],
       "enabled": true
     },
-    "godot": {
-      "type": "local",
-      "command": ["npx", "-y", "@coding-solo/godot-mcp"],
-      "environment": {
-        "GODOT_PATH": "/opt/homebrew/bin/godot"
-      },
-      "enabled": true
-    },
     "chrome-devtools": {
       "type": "local",
       "command": [

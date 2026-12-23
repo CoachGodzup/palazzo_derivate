@@ -10,7 +10,6 @@ Un gioco educativo per imparare le derivate: un'escape room ambientata in un pal
 
 - **Il gioco — in sviluppo.** Otto capitoli illustrati, un'ora del giorno ciascuno, nella cornice di Sherazade: prologo, passaggi fra i capitoli e finale. Codice in `game/`, contenuti in `content/campaign.json`.
 - **Pannello docente — prossimo passo.** Requisiti in `docs/design/teacher-sessions.md`.
-- **3D Godot — futuro sviluppo.** `demo-4/` è un prototipo congelato e non pubblicato. Vedi `docs/DEMO_4_SCOPE.md`.
 - Le demo precedenti (demo-1 Phaser, demo-2 a schede, demo-3) sono archiviate nel tag git `archivio-demo-1-2-4`.
 
 ## Avviare il gioco
