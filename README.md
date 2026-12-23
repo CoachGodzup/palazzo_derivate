@@ -37,7 +37,7 @@ La risposta è sempre libera, scritta con MathLive: niente scelta multipla e nie
 ## Architettura
 
 ```mermaid
-flowchart LR
+flowchart TB
   contenuti[("content/campaign.json<br>sale, funzioni, indizi")]
   subgraph browser["Browser"]
     gioco["game/<br>interfaccia, sale, progressi"] --> motore["fighter/<br>motore del duello"]
