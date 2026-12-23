@@ -11,12 +11,14 @@ import type { DuelOutcome } from "../../fighter/duel";
 import { DUEL_AFTER, duelThemes, themesSeen } from "../../fighter/themes";
 import { catalogValue, t } from "../../shared/i18n";
 import { sessionSettings } from "../config/session";
-import { storyTheme } from "../story/book";
+import { storyMusic } from "../story/book";
 import { showDialogue, type DialogueLine } from "../story/dialogue";
 import { openArena } from "./arena";
 
 /** Da dove parte il tema del racconto nel duello (i passaggi partono da punti diversi). */
 const STORY_FROM = 95;
+/** Sfuma in fretta: subito dopo entra il brano del duello. */
+const STORY_FADE_MS = 900;
 
 type Scene = "intro" | "won" | "lost" | "skipped";
 
@@ -51,7 +53,7 @@ export function openDuel({ onDone }: DuelOptions): void {
 
 /** Una scena del racconto, col tema dei passaggi; nell'arena suona il brano del duello. */
 function tell(scene: Scene, seconds: number, onDone: () => void): void {
-  const story = storyTheme(STORY_FROM);
+  const story = storyMusic(STORY_FROM);
   story.start();
   showDialogue({
     lines: lines(scene, seconds),
@@ -59,7 +61,7 @@ function tell(scene: Scene, seconds: number, onDone: () => void): void {
     ...(scene === "intro" ? { finalLabel: t("duel.accept") } : {}),
     variant: "book",
     onDone: () => {
-      void story.stop();
+      void story.stop(STORY_FADE_MS);
       onDone();
     },
   });

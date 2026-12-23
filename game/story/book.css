@@ -67,7 +67,7 @@
 }
 
 .book.is-cover .book-plate,
-.book.is-cover .book-controls .book-next,
+.book.is-cover .book-turn,
 .book.is-cover .book-dots {
   visibility: hidden;
 }
@@ -227,6 +227,7 @@
   background: var(--book-gold);
 }
 
+.book-back,
 .book-next,
 .book-music,
 .book-skip {
@@ -247,18 +248,30 @@
   background: var(--book-gold);
 }
 
+.book-back:hover,
 .book-next:hover,
 .book-music:hover,
 .book-skip:hover {
   filter: brightness(1.12);
 }
 
+.book-back:focus-visible,
 .book-next:focus-visible,
 .book-music:focus-visible,
 .book-skip:focus-visible,
 .book-start:focus-visible {
   outline: none;
   opacity: 0.82;
+}
+
+.book-turn {
+  display: flex;
+  gap: 0.6rem;
+}
+
+/* Sulla prima tavola non si torna indietro, ma «Avanti» non si sposta. */
+.book-back.is-first {
+  visibility: hidden;
 }
 
 .book-side {
@@ -344,6 +357,7 @@
     display: none;
   }
 
+  .book-turn,
   .book-side {
     gap: 0.5rem;
   }

@@ -16,6 +16,7 @@ import { query } from "../../shared/dom";
 import { t } from "../../shared/i18n";
 import themeUrl from "../assets/audio/music/prologo.mp3";
 import { gameAudio } from "../audio/engine";
+import { backButton, turnWithKeys } from "./turning";
 
 export interface TalePlate {
   image: string;
@@ -69,10 +70,13 @@ const MUSIC_VOLUME = 0.5;
 const FADE_IN_MS = 2500;
 const FADE_OUT_MS = 1800;
 
-/** Una dissolvenza alla volta per brano: la nuova ferma quella in corso. */
+/**
+ * Una dissolvenza alla volta per brano: la nuova ferma quella in corso, che
+ * risponde falso perché non è arrivata in fondo.
+ */
 const fades = new WeakMap<HTMLAudioElement, number>();
 
-function fade(audio: HTMLAudioElement, to: number, ms: number): Promise<void> {
+function fade(audio: HTMLAudioElement, to: number, ms: number): Promise<boolean> {
   const from = audio.volume;
   const startedAt = performance.now();
   const id = (fades.get(audio) ?? 0) + 1;
@@ -80,13 +84,13 @@ function fade(audio: HTMLAudioElement, to: number, ms: number): Promise<void> {
   return new Promise((resolve) => {
     const step = (now: number): void => {
       if (fades.get(audio) !== id) {
-        resolve();
+        resolve(false);
         return;
       }
       const progress = Math.min(1, (now - startedAt) / ms);
       audio.volume = Math.min(1, Math.max(0, from + (to - from) * progress));
       if (progress < 1) requestAnimationFrame(step);
-      else resolve();
+      else resolve(true);
     };
     requestAnimationFrame(step);
   });
@@ -95,13 +99,21 @@ function fade(audio: HTMLAudioElement, to: number, ms: number): Promise<void> {
 /** La musica del racconto segue le scelte del taccuino. */
 const musicOn = (): boolean => gameAudio.isOn("master") && gameAudio.isOn("music");
 
+export interface StoryMusic {
+  /** Parte (o riprende) con una dissolvenza, se la musica è accesa. */
+  start: () => void;
+  stop: (fadeMs?: number) => Promise<void>;
+}
+
 /**
- * Il tema del racconto (_Suspended time_) fuori dal libro: lo usano i dialoghi
- * a tutto schermo che non sono tavole, come intro e chiusa del duello del
- * bazar. Rispetta la scelta musica sì/no; `from` sceglie il punto di partenza.
+ * La musica di un racconto: il tema (_Suspended time_) o un altro brano, da
+ * `from` secondi. Finito il brano ricomincia, perché chi legge piano non resti in
+ * silenzio. `loop` di `<audio>` basta: i brani finiscono sfumando, quindi il
+ * piccolo stacco non si sente, e il file suona mentre si scarica invece di stare
+ * tutto decodificato in memoria (`docs/design/audio.md`, sezione «Musica»).
  */
-export function storyTheme(from = 0): { start: () => void; stop: () => Promise<void> } {
-  const music = new Audio(themeUrl);
+export function storyMusic(from = 0, url = themeUrl): StoryMusic {
+  const music = new Audio(url);
   // A musica spenta il file non si scarica.
   music.preload = musicOn() ? "auto" : "none";
   music.loop = true;
@@ -110,14 +122,15 @@ export function storyTheme(from = 0): { start: () => void; stop: () => Promise<v
   return {
     start: () => {
       if (!musicOn()) return;
+      // Il browser può rifiutare se manca un gesto recente: il racconto prosegue in silenzio.
       void music.play().then(
         () => fade(music, MUSIC_VOLUME, FADE_IN_MS),
         () => undefined,
       );
     },
-    stop: async () => {
-      if (!music.paused) await fade(music, 0, FADE_OUT_MS / 2);
-      music.pause();
+    stop: async (fadeMs = FADE_OUT_MS) => {
+      // Riaccesa mentre sfumava: continua a suonare.
+      if (music.paused || (await fade(music, 0, fadeMs))) music.pause();
     },
   };
 }
@@ -160,7 +173,10 @@ export function showTale(options: TaleOptions): void {
     </div>
     <nav class="book-controls">
       <ol class="book-dots" aria-hidden="true">${plates.map(() => "<li></li>").join("")}</ol>
-      <button class="book-next" type="button"></button>
+      <div class="book-turn">
+        ${plates.length > 1 ? backButton() : ""}
+        <button class="book-next" type="button"></button>
+      </div>
       <div class="book-side">
         <button class="book-music" type="button" aria-pressed="true"></button>
         <button class="book-skip" type="button">${escapeHtml(t("dialogue.skip"))}</button>
@@ -176,24 +192,14 @@ export function showTale(options: TaleOptions): void {
   const text = q<HTMLElement>(".book-text");
   const voice = q<HTMLElement>(".book-voice");
   const next = q<HTMLButtonElement>(".book-next");
+  // Una tavola sola non ha niente da sfogliare.
+  const back = dialog.querySelector<HTMLButtonElement>(".book-back");
   const skip = q<HTMLButtonElement>(".book-skip");
   const dots = [...dialog.querySelectorAll<HTMLLIElement>(".book-dots li")];
   if (cover) q<HTMLElement>(".book-cover").style.setProperty("--cover", `url("${cover.image}")`);
   for (const plate of plates) new Image().src = plate.image;
 
-  const music = new Audio(options.music?.url ?? themeUrl);
-  // A musica spenta il file non si scarica.
-  music.preload = musicOn() ? "auto" : "none";
-  music.volume = 0;
-  if (options.musicFrom) music.currentTime = options.musicFrom;
-  const startMusic = (): void => {
-    if (!musicOn()) return;
-    // Il browser può rifiutare se manca un gesto recente: il racconto prosegue in silenzio.
-    void music.play().then(
-      () => fade(music, MUSIC_VOLUME, FADE_IN_MS),
-      () => undefined,
-    );
-  };
+  const music = storyMusic(options.musicFrom, options.music?.url);
 
   let index = -1;
   let finished = false;
@@ -213,8 +219,8 @@ export function showTale(options: TaleOptions): void {
     gameAudio.set("music", on);
     renderMusicButton();
     if (index < 0) return;
-    if (on) startMusic();
-    else void fade(music, 0, 400).then(() => music.pause());
+    if (on) music.start();
+    else void music.stop(400);
   });
 
   const show = (i: number): void => {
@@ -240,6 +246,7 @@ export function showTale(options: TaleOptions): void {
     if (options.finalSkipLabel) {
       skip.textContent = last ? options.finalSkipLabel : t("dialogue.skip");
     }
+    back?.classList.toggle("is-first", i === 0);
     next.focus();
   };
 
@@ -247,10 +254,6 @@ export function showTale(options: TaleOptions): void {
     if (finished) return;
     finished = true;
     dialog.classList.add("is-leaving");
-    const stop = async (): Promise<void> => {
-      if (!music.paused) await fade(music, 0, FADE_OUT_MS);
-      music.pause();
-    };
     if (options.keepMusic && !skipped) {
       // La musica accompagna anche la scena che segue; la stanza resta muta.
       await new Promise((resolve) => setTimeout(resolve, FADE_OUT_MS));
@@ -258,11 +261,11 @@ export function showTale(options: TaleOptions): void {
       dialog.remove();
       options.onDone(false, () => {
         gameAudio.hold(false);
-        void stop();
+        void music.stop();
       });
       return;
     }
-    await stop();
+    await music.stop();
     dialog.close();
     dialog.remove();
     gameAudio.hold(false);
@@ -274,24 +277,25 @@ export function showTale(options: TaleOptions): void {
     if (index < plates.length - 1) show(index + 1);
     else void finish();
   });
+  back?.addEventListener("click", () => {
+    if (index <= 0) return;
+    gameAudio.play("page");
+    show(index - 1);
+    // Il fuoco resta qui finché si può tornare indietro ancora.
+    if (index > 0) back.focus();
+  });
   skip.addEventListener("click", () => void finish(true));
   dialog.addEventListener("cancel", (event) => {
     event.preventDefault();
     void finish(true);
   });
-  dialog.addEventListener("keydown", (event) => {
-    if (index < 0 || event.target instanceof HTMLButtonElement) return;
-    if (event.key === "ArrowRight" || event.key === " ") {
-      event.preventDefault();
-      next.click();
-    }
-  });
+  turnWithKeys(dialog, next, back);
 
   if (cover) {
     const start = q<HTMLButtonElement>(".book-start");
     start.addEventListener("click", () => {
       gameAudio.play("page");
-      startMusic();
+      music.start();
       show(0);
     });
     dialog.classList.add("is-cover");
@@ -299,7 +303,7 @@ export function showTale(options: TaleOptions): void {
     start.focus();
   } else {
     dialog.showModal();
-    startMusic();
+    music.start();
     show(0);
   }
 }

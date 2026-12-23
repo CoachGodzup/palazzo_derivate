@@ -119,6 +119,7 @@
   font-style: italic;
 }
 
+.dialogue-scene .book-back,
 .dialogue-scene .book-next,
 .dialogue-scene .book-skip {
   color: var(--theme-ink, #3a2418);

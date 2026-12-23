@@ -181,6 +181,7 @@
     "restartOk": "Sì, cancella tutto"
   },
   "dialogue": {
+    "back": "Indietro",
     "next": "Avanti",
     "skip": "Salta",
     "room": "Dialogo nella sala",

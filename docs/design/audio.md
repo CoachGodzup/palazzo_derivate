@@ -36,7 +36,9 @@ Il brano di un capitolo si cerca in `game/assets/audio/music/` in quest'ordine:
 2. `<tema>.mp3`, il tema del capitolo (`fiaba-solare`, `officina`, `tramonto`, `notte`);
 3. `palazzo.mp3`, il brano comune.
 
-Il prologo ha un brano suo, `music/prologo.mp3`, che `game/story/prologue.ts` suona da sé con una dissolvenza propria, sempre rispettando le scelte di musica del taccuino. Senza nessuno di questi file il capitolo è senza musica. Il brano va in loop, entra con una dissolvenza di 2,5 s e resta basso (`MUSIC_VOLUME`) per non coprire gli effetti. Indicazioni per i brani: strumenti acustici (oud, qanun, ney, percussioni a cornice), niente voce, loop senza stacco, 1–3 minuti, mp3 128 kbps.
+Il prologo ha un brano suo, `music/prologo.mp3`, che `game/story/prologue.ts` suona da sé con una dissolvenza propria, sempre rispettando le scelte di musica del taccuino. Senza nessuno di questi file il capitolo è senza musica. Il brano va in loop, entra con una dissolvenza di 2,5 s e resta basso (`MUSIC_VOLUME`) per non coprire gli effetti. Vale anche per il libro e per i dialoghi a tutto schermo (`storyMusic` in `game/story/book.ts`): il racconto parte da un punto avanzato del brano, e chi legge piano non deve restare in silenzio.
+
+**Perché `<audio loop>` e non un buffer** (24 dicembre 2026). Il buffer Web Audio usato per l'ambiente toglie lo stacco fra fine e inizio, ma tiene il brano tutto decodificato in memoria: tre minuti stereo sono circa 65–75 MB, troppi per un telefono. `<audio>` suona mentre scarica e ne occupa pochissima. Lo stacco non si sente perché ogni brano finisce sfumando: un brano nuovo che si interrompe di netto va sfumato prima di aggiungerlo. Indicazioni per i brani: strumenti acustici (oud, qanun, ney, percussioni a cornice), niente voce, loop senza stacco, 1–3 minuti, mp3 128 kbps.
 
 ## Ambiente
 

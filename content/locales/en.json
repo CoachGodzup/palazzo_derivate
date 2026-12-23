@@ -181,6 +181,7 @@
     "restartOk": "Yes, clear everything"
   },
   "dialogue": {
+    "back": "Back",
     "next": "Next",
     "skip": "Skip",
     "room": "Dialogue in the room",

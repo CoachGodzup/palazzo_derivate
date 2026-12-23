@@ -1,7 +1,7 @@
 /**
  * I dialoghi del gioco (`docs/design/narrative.md`, sezione 9): scambi veloci
  * fra il ladro, il Custode, il Visir e la Voce del Palazzo, con qualche riga di
- * racconto di Sherazade. Una battuta alla volta, con «Avanti»; «Salta» ed Esc
+ * racconto di Sherazade. Una battuta alla volta, avanti e indietro; «Salta» ed Esc
  * chiudono sempre (documento di progetto, §8 e §14).
  *
  * Due varianti:
@@ -21,6 +21,7 @@ import sherazadeFigure from "../assets/personaggi/sherazade.webp";
 import visirFigure from "../assets/personaggi/visir.webp";
 import { gameAudio } from "../audio/engine";
 import type { Speaker } from "../campaign/types";
+import { backButton, turnWithKeys } from "./turning";
 
 export interface DialogueLine {
   who: Speaker;
@@ -118,7 +119,10 @@ export function showDialogue({
     </div>
     <nav class="book-controls dialogue-controls">
       <ol class="book-dots" aria-hidden="true">${lines.map(() => "<li></li>").join("")}</ol>
-      <button class="book-next" type="button"></button>
+      <div class="book-turn">
+        ${backButton()}
+        <button class="book-next" type="button"></button>
+      </div>
       <button class="book-skip" type="button">${t("dialogue.skip")}</button>
     </nav>`;
   document.body.append(dialog);
@@ -129,6 +133,7 @@ export function showDialogue({
   const who = q<HTMLElement>(".dialogue-who");
   const text = q<HTMLElement>(".dialogue-text");
   const next = q<HTMLButtonElement>(".book-next");
+  const back = q<HTMLButtonElement>(".book-back");
   const figure = q<HTMLImageElement>(".dialogue-figure");
   const frame = q<HTMLElement>(".dialogue-portrait");
   const dots = [...dialog.querySelectorAll<HTMLLIElement>(".book-dots li")];
@@ -167,6 +172,7 @@ export function showDialogue({
       i === lines.length - 1
         ? `${finalLabel} <span aria-hidden="true">→</span>`
         : `${t("dialogue.next")} <span aria-hidden="true">›</span>`;
+    back.classList.toggle("is-first", i === 0);
     next.focus();
   };
 
@@ -184,18 +190,19 @@ export function showDialogue({
     if (index < lines.length - 1) show(index + 1);
     else finish();
   });
+  back.addEventListener("click", () => {
+    if (index <= 0) return;
+    gameAudio.play("page");
+    show(index - 1);
+    // Il fuoco resta qui finché si può tornare indietro ancora.
+    if (index > 0) back.focus();
+  });
   q<HTMLButtonElement>(".book-skip").addEventListener("click", finish);
   dialog.addEventListener("cancel", (event) => {
     event.preventDefault();
     finish();
   });
-  dialog.addEventListener("keydown", (event) => {
-    if (event.target instanceof HTMLButtonElement) return;
-    if (event.key === "ArrowRight" || event.key === " ") {
-      event.preventDefault();
-      next.click();
-    }
-  });
+  turnWithKeys(dialog, next, back);
 
   dialog.showModal();
   show(0);

@@ -112,7 +112,7 @@ Il sottotitolo della copertina è quello del canovaccio: «Una storia di tempo, 
 
 ### 5.1 L'arrivo
 
-Subito dopo il prologo, se non è stato saltato, viene l'arrivo del canovaccio (§6): una scena da visual novel, per ora solo testo (`game/story/arrival.ts`). Sherazade racconta in corsivo e il Custode parla con il suo nome sopra. Una battuta alla volta, con «Avanti»; «Salta» ed Esc chiudono sempre. «Salta» nel prologo salta anche l'arrivo.
+Subito dopo il prologo, se non è stato saltato, viene l'arrivo del canovaccio (§6): una scena da visual novel, per ora solo testo (`game/story/arrival.ts`). Sherazade racconta in corsivo e il Custode parla con il suo nome sopra. Una battuta alla volta, con «Avanti» e «Indietro»; «Salta» ed Esc chiudono sempre. «Salta» nel prologo salta anche l'arrivo.
 
 1. _Racconto_: il palazzo immenso e silenzioso, la porta socchiusa.
 2. _Racconto_: dentro tutto è fermo a metà di un gesto: la fontana, la tenda, la clessidra.
@@ -147,7 +147,9 @@ Poi la cornice si chiude. Fuori dal palazzo del sultano spunta l'alba, e la mill
 
 **Il bottino (deciso il 10 dicembre 2026, da fare).** La tavola del ladro all'alba non sarà più doppia ma graduata sul bottino: i tesori delle stanze extra e i bottini minori dei meccanismi segreti (`campaign.md`, sezione 0). Il bottino si vede **solo qui**, alla fine, mai durante il gioco. Si misura su quello che la sessione rendeva disponibile, perché stanze extra e meccanismi segreti li sceglie il docente. «Il mese senza rubare poteva cominciare domani.» resta per il bottino pieno.
 
-«Salta» nelle prime tavole porta al dialogo, che non si salta mai insieme alle tavole: è il pezzo più divertente. A Camera completata, poco dopo che la clessidra si è girata, in fondo alla sala compare «Ascolta il finale», che avvia subito tutto il finale senza aspettare; resta anche dopo aver ricaricato la pagina.
+«Salta» nelle prime tavole porta al dialogo, che non si salta mai insieme alle tavole: è il pezzo più divertente. **Avanti e indietro (24 dicembre 2026, `game/story/turning.ts`).** Nel libro e in tutti i dialoghi il pulsante «‹» torna alla pagina o alla battuta precedente; sulla prima non si vede, e nei passaggi con una tavola sola non c'è. Si sfoglia anche con le frecce della tastiera.
+
+A Camera completata, poco dopo che la clessidra si è girata, in fondo alla sala compare «Ascolta il finale», che avvia subito tutto il finale senza aspettare; resta anche dopo aver ricaricato la pagina.
 
 ### 6.1 I passaggi fra i capitoli
 
