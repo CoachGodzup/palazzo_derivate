@@ -2,6 +2,7 @@
 import { byId } from "../../shared/dom";
 import { quote, t } from "../../shared/i18n";
 import { gameAudio } from "../audio/engine";
+import { afterPassage } from "../campaign/navigation";
 import type { Game } from "../game";
 import { frameScene, mountScene } from "../scene/scene";
 import { nextRoomLabel } from "./completion";
@@ -27,20 +28,25 @@ export function mountStage(game: Game, onPassage: () => void): void {
 }
 
 /**
- * Mentre si ammira la sala completata, in basso resta il passaggio: riapre il
- * racconto e poi porta al capitolo successivo. Nella Camera del Tempo riapre
- * tutto il finale e c'è sempre, anche dopo aver ricaricato la pagina.
+ * Nella sala completata, al posto dei pulsanti dei meccanismi, resta il
+ * passaggio: riapre il racconto e poi porta avanti (nella Camera del Tempo
+ * riapre tutto il finale). C'è anche tornando nella sala o ricaricando la
+ * pagina, altrimenti non ci sarebbe più modo di proseguire.
  */
 function mountPassageButton(game: Game, onPassage: () => void): void {
-  const isFinale = Boolean(game.scene.finale);
-  byId("room-next-label").textContent = isFinale
-    ? t("completion.finale")
-    : (nextRoomLabel(game) ?? t("completion.review"));
-  if (isFinale && game.progress.isComplete) admireRoom(true);
+  byId("room-next-label").textContent = passageLabel(game);
+  admireRoom(game.progress.isComplete);
   byId("room-next-button").addEventListener("click", () => {
     gameAudio.play("click");
     onPassage();
   });
+}
+
+/** Dopo la sala del duello non c'è un capitolo da nominare, ma si prosegue lo stesso. */
+function passageLabel(game: Game): string {
+  if (game.scene.finale) return t("completion.finale");
+  const goesOn = afterPassage(game.campaign, game.journey, game.room).to !== "stay";
+  return nextRoomLabel(game) ?? t(goesOn ? "completion.continue" : "completion.review");
 }
 
 /** Con la sala da ammirare compare il pulsante del passaggio. */

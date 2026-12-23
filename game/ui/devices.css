@@ -51,7 +51,7 @@
     visibility 0s 0.6s;
 }
 
-.room-stage.is-admiring .room-next {
+.room-stage.is-complete.is-admiring .room-next {
   visibility: visible;
   opacity: 1;
   transform: none;
@@ -59,13 +59,12 @@
   transition-delay: 0.2s;
 }
 
-/* Con un dialogo aperto il passaggio resta nascosto: compare solo dopo
-   «Ammira la stanza». */
+/* Con un dialogo aperto (il riepilogo, il benvenuto) il passaggio resta nascosto. */
 body:has(dialog[open]) .room-next {
   visibility: hidden;
 }
 
-body:has(dialog[open]) .room-stage.is-admiring .room-next {
+body:has(dialog[open]) .room-stage.is-complete.is-admiring .room-next {
   visibility: hidden;
   opacity: 0;
   pointer-events: none;

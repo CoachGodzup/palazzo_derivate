@@ -13,8 +13,8 @@ export const nextRoomLabel = ({ room, nextRoom }: Game): string | undefined =>
 export interface CompletionActions {
   /** Si passa al capitolo successivo senza rivedere la tavola. */
   onNextRoom: () => void;
-  /** Si resta nella sala per guardarla. */
-  onAdmire: () => void;
+  /** Il riepilogo si è chiuso, con un pulsante o con Esc. */
+  onClosed: () => void;
   onReplay: () => void;
 }
 
@@ -35,10 +35,8 @@ export function mountCompletion(game: Game, actions: CompletionActions): void {
     openStory = undefined;
     (story ?? actions.onNextRoom)();
   });
-  byId("close-completion").addEventListener("click", () => {
-    dialog.close();
-    actions.onAdmire();
-  });
+  byId("close-completion").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("close", actions.onClosed);
   byId("replay-button").addEventListener("click", () => {
     dialog.close();
     actions.onReplay();

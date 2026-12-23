@@ -8,6 +8,7 @@ import {
   openHudMenu,
   openPuzzle,
   prepareGame,
+  saveSolved,
   solve,
 } from "./support";
 
@@ -443,6 +444,55 @@ test.describe("campagna", () => {
     await next.click();
     await closePassage(page);
     await expect(page).toHaveURL(/stanza=fontane/);
+  });
+
+  test("il passaggio resta anche se il riepilogo si chiude con Esc", async ({ page }) => {
+    await saveSolved(page, "corte", ({ exit }) => !exit);
+    await page.goto("/?stanza=corte");
+    await page.getByRole("button", { name: /Entra nella corte/ }).click();
+    await solve(page, /porta delle meridiane/, "6x-5");
+
+    const completion = page.locator("#completion-dialog");
+    await expect(completion).toBeVisible({ timeout: 8_000 });
+    await page.keyboard.press("Escape");
+    await expect(completion).not.toBeVisible();
+    await expect(page.locator("#room-next-button")).toBeVisible();
+  });
+
+  test("ricominciando la stanza dal riepilogo il passaggio sparisce", async ({ page }) => {
+    await saveSolved(page, "corte", ({ exit }) => !exit);
+    await page.goto("/?stanza=corte");
+    await page.getByRole("button", { name: /Entra nella corte/ }).click();
+    await solve(page, /porta delle meridiane/, "6x-5");
+
+    await expect(page.locator("#completion-dialog")).toBeVisible({ timeout: 8_000 });
+    await page.locator("#replay-button").click();
+    await page.getByRole("button", { name: /Entra nella corte/ }).click();
+    await expect(page.locator("#device-row .device").first()).toBeVisible();
+    await expect(page.locator("#room-next-button")).not.toBeVisible();
+  });
+
+  for (const { slug, name } of campaign.rooms) {
+    test(`tornando in una sala completata si può proseguire: ${name}`, async ({ page }) => {
+      await saveSolved(page, slug, () => true);
+      await page.goto(`/?stanza=${slug}`);
+      await page.locator("#enter-button").click();
+      // La prova di `click` controlla anche che nulla copra il pulsante.
+      await page.locator("#room-next-button").click();
+      await expect(page.locator("dialog.book")).toBeVisible();
+    });
+  }
+
+  test("dalla galleria degli specchi il passaggio porta al duello", async ({ page }) => {
+    await saveSolved(page, "specchi", () => true);
+    await page.goto("/?stanza=specchi");
+    await page.locator("#enter-button").click();
+    const next = page.locator("#room-next-button");
+    await expect(next).toContainText("Prosegui");
+    await next.click();
+    // Nella loggia si apre subito un altro libro, quello della sfida.
+    await page.locator("dialog.book").getByRole("button", { name: "Prosegui" }).click();
+    await expect(page).toHaveURL(/stanza=loggia/);
   });
 
   test("il cortile delle fontane accende il pozzo delle radici", async ({ page }) => {

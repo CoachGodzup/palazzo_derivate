@@ -45,7 +45,7 @@ function start(): void {
     onNextRoom: () => {
       if (game.nextRoom) goToRoom(game.nextRoom.slug);
     },
-    onAdmire: () => admireRoom(true),
+    onClosed: () => admireRoom(game.progress.isComplete),
     onReplay: room.reset,
   });
   startRoomAudio(game);
