@@ -86,6 +86,8 @@ describe("prefetch", () => {
   async function freshAudio(off: string[] = []) {
     vi.resetModules();
     vi.stubGlobal("localStorage", { getItem: (key: string) => (off.includes(key) ? "off" : null) });
+    // Node 20, usato in CI, non ha `navigator`.
+    vi.stubGlobal("navigator", {});
     const urls: string[] = [];
     vi.stubGlobal("fetch", (url: string) => {
       urls.push(url);
