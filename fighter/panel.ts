@@ -1,6 +1,6 @@
 import { convertLatexToMarkup, type MathfieldElement } from "mathlive";
 import { restartAnimation } from "../shared/dom";
-import { PAD_ROWS, prepareMathField, type PadKey } from "../shared/keyboard";
+import { PAD_ROWS, prepareMathField, readAnswer, type PadKey } from "../shared/keyboard";
 import type { PlayerState, Reveal } from "./battle";
 import { ABILITIES, type Ability, type Character } from "./characters";
 import { BALANCE, comboMultiplier, type AttackLevel } from "./config";
@@ -407,7 +407,7 @@ export class Panel {
 
   private trySubmit(): void {
     if (this.answer.disabled || this.isCpu) return;
-    const value = this.answer.getValue("ascii-math").trim();
+    const value = readAnswer(this.answer);
     this.actions.submit(value);
   }
 

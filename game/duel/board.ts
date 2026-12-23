@@ -4,7 +4,7 @@ import type { PlayerState } from "../../fighter/battle";
 import type { Duel } from "../../fighter/duel";
 import { query, restartAnimation } from "../../shared/dom";
 import { t } from "../../shared/i18n";
-import { mountKeyboard } from "../../shared/keyboard";
+import { mountKeyboard, readAnswer } from "../../shared/keyboard";
 
 const FEEDBACK_MS = 1800;
 /** Quanti termini già giocati restano scritti sotto quello nuovo. */
@@ -134,7 +134,7 @@ export class Board {
     });
     form.addEventListener("submit", (event) => {
       event.preventDefault();
-      const text = field.getValue("ascii-math").trim();
+      const text = readAnswer(field);
       if (text) events.onAnswer(text);
     });
     field.addEventListener("keydown", (event) => {

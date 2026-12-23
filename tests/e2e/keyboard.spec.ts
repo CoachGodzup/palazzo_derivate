@@ -154,6 +154,18 @@ test.describe("nomi delle funzioni scritti a mano", () => {
   });
 });
 
+test.describe("virgola decimale", () => {
+  for (const number of ["2,5", "2.5"]) {
+    test(`in italiano «${number}» è un numero`, async ({ page }) => {
+      await openTower(page, "dispositivo", /prima coppia/);
+      await write(page, `${number}sin(x)-1,5sin(x)+x*cos(x)`);
+      await page.keyboard.press("Enter");
+      await expect(feedback(page)).toContainText("Ben fatto");
+      await expect(litLayer(page, "pair")).toHaveCount(1);
+    });
+  }
+});
+
 test.describe("testo senza senso", () => {
   test("ogni risposta ha un messaggio, niente si accende e poi si può rispondere", async ({
     page,
@@ -172,7 +184,7 @@ test.describe("testo senza senso", () => {
       "2x+",
       "+*/",
       "x=2",
-      "2,5x",
+      "x,2",
       "<script>",
       "🙂",
       "x".repeat(300),

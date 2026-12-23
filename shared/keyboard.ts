@@ -175,6 +175,17 @@ function blockLatexMode(field: MathfieldElement): void {
 export function prepareMathField(field: MathfieldElement): void {
   enableItalianNames(field);
   blockLatexMode(field);
+  // Senza, MathLive disegna «2,5» come un elenco: «2, 5».
+  if (lang() === "it") (field.constructor as typeof MathfieldElement).decimalSeparator = ",";
+}
+
+/**
+ * La risposta da mandare alla verifica. In italiano la virgola fra due cifre è
+ * quella decimale e diventa un punto; in inglese separa le migliaia, e resta.
+ */
+export function readAnswer(field: Pick<MathfieldElement, "getValue">): string {
+  const text = field.getValue("ascii-math").trim();
+  return lang() === "it" ? text.replace(/(?<=\d),(?=\d)/g, ".") : text;
 }
 
 /** Collega tastierino, acceleratori e selettore di modalità al campo risposta. */

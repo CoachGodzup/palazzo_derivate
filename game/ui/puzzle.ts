@@ -2,7 +2,7 @@
 import type { MathfieldElement } from "mathlive";
 import { byId } from "../../shared/dom";
 import { t } from "../../shared/i18n";
-import { mountKeyboard } from "../../shared/keyboard";
+import { mountKeyboard, readAnswer } from "../../shared/keyboard";
 import { gameAudio } from "../audio/engine";
 import type { Mechanism } from "../campaign/types";
 import type { Game } from "../game";
@@ -112,7 +112,7 @@ export function mountPuzzle(
   async function submitAnswer(): Promise<void> {
     if (!active || verifying || progress.of(active).solved) return;
     const mechanism = active;
-    const text = answer.getValue("ascii-math").trim();
+    const text = readAnswer(answer);
     if (!text || text === "?") {
       showFeedback({ status: "syntax_error", message: t("localVerify.empty") });
       shakeAnswer();

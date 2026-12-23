@@ -53,7 +53,9 @@ Stato: **implementato** in `shared/keyboard.ts` (30 novembre 2026). Sostituisce 
 
 **Nomi scritti a mano** (24 dicembre 2026). Il campo riconosce `sin` e `sen`, `tan` e `tg`, `arctan` e `arctg`. `sen` resta scritto così; `tg` e `arctg` diventano `tan` e `arctan` mentre si scrive, quindi alla verifica arriva sempre un nome che conosce. Il tasto `\` non fa nulla: aprirebbe la modalità LaTeX di MathLive, e ciò che si scrive lì resta nel campo anche riaprendo l'enigma. Vale anche per Derivator (`prepareMathField` in `shared/keyboard.ts`).
 
-La tastiera fisica funziona sempre e il valore inviato resta `getValue("ascii-math")`. I font matematici arrivano solo da `mathlive/fonts.css`: `--ML__static-fonts` in `game/styles/document.css`, caricato prima di MathLive in `main.ts`, evita che MathLive li cerchi in una cartella che Vite non serve (prima finiva in un errore in console). Il menu contestuale e il pulsante della tastiera virtuale del campo MathLive sono nascosti (`::part(menu-toggle)`, `::part(virtual-keyboard-toggle)`).
+**Virgola decimale** (24 dicembre 2026). In italiano `2,5x` vale `2.5x`: `readAnswer` in `shared/keyboard.ts` cambia in punto la virgola fra due cifre prima della verifica, e MathLive la disegna senza spazio. Il punto resta accettato. In inglese la virgola separa le migliaia e non è supportata.
+
+La tastiera fisica funziona sempre e il valore inviato è `getValue("ascii-math")`, a parte la virgola decimale. I font matematici arrivano solo da `mathlive/fonts.css`: `--ML__static-fonts` in `game/styles/document.css`, caricato prima di MathLive in `main.ts`, evita che MathLive li cerchi in una cartella che Vite non serve (prima finiva in un errore in console). Il menu contestuale e il pulsante della tastiera virtuale del campo MathLive sono nascosti (`::part(menu-toggle)`, `::part(virtual-keyboard-toggle)`).
 
 Vincoli invariati: MathLive resta un elemento HTML dentro il `dialog`, il focus resta nativo e il layout non introduce overflow sul portrait.
 
