@@ -23,8 +23,6 @@
  * `assets/hammam/`. Il dettaglio che si accende a stanza completata: il
  * calore dorato che riempie la sala. Crediti in `CREDITS.md`.
  */
-import "./hammam.css";
-import type { SceneDefinition } from "../scene/scene";
 import domeIcon from "../assets/hammam/dome_star.svg";
 import doorIcon from "../assets/hammam/door.svg";
 import pipeIcon from "../assets/hammam/pipe.svg";
@@ -32,6 +30,7 @@ import tabletIcon from "../assets/hammam/tablet.svg";
 import portal from "../assets/portale/portal.svg";
 import { steamSurface } from "../scene/effects/steam";
 import { waterSurface } from "../scene/effects/water";
+import type { SceneDefinition } from "../scene/scene";
 import { INK, at, group, image, pointed } from "../scene/svg";
 import { portalFrame } from "./parts/portal";
 
@@ -153,7 +152,11 @@ function poolMarkup(): string {
   const TREAD2 = 12; // il secondo gradino, sotto il pavimento
   const WATER_DROP = 32; // il pelo dell'acqua
   const BOTTOM = 40; // il fondo asciutto
-  type Plan = { back: number; front: number; half: number };
+  interface Plan {
+    back: number;
+    front: number;
+    half: number;
+  }
   const outer: Plan = { back: rowY(1) - 16, front: rowY(3) + 34, half: 270 };
   const stepA: Plan = { back: rowY(1) - 6, front: rowY(3) + 24, half: 244 };
   const stepB: Plan = { back: rowY(1) + 4, front: rowY(3) + 14, half: 216 };
@@ -183,18 +186,18 @@ function poolMarkup(): string {
   };
   const stroke = (w = 5): string => `stroke="${INK}" stroke-width="${w}" stroke-linejoin="round"`;
 
-  /** Un livello: la parete (dalla quota `top`) e il piano (alla quota `floor`) dentro l'apertura. */
+  /** Un livello: la parete (dalla quota `top`) e il piano (alla quota `depth`) dentro l'apertura. */
   const level = (
     id: string,
     plan: Plan,
     top: number,
-    floor: number,
+    depth: number,
     wall: string,
     tread: string,
   ): string =>
     `<defs><clipPath id="${id}"><polygon points="${poly(plan, top)}"/></clipPath></defs>` +
     `<polygon points="${poly(plan, top)}" fill="${wall}" ${stroke(4)}/>` +
-    `<g clip-path="url(#${id})"><polygon points="${poly(plan, floor)}" fill="${tread}"/>` +
+    `<g clip-path="url(#${id})"><polygon points="${poly(plan, depth)}" fill="${tread}"/>` +
     `<polygon points="${poly(plan, top)}" fill="url(#hm-riser-shade)" opacity="0.55"/></g>`;
 
   const defs =

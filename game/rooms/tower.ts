@@ -26,38 +26,41 @@
  * (`assets/tower/gears/`); la carpenteria e il pendolo sono disegnati in codice.
  * Crediti in `CREDITS.md`.
  */
-import "./tower.css";
-import type { SceneDefinition } from "../scene/scene";
-import { sky } from "./parts/sky";
-import clockBack from "../assets/tower/clock/clock_back.svg";
-import ladder from "../assets/treasure/ladder_mid.svg";
 import bucket from "../assets/fountains/bucket.svg";
-import floorLattice from "../assets/tower/floor/floor_lattice.svg";
-import escapement from "../assets/tower/gears/ruota_scappamento.svg";
-import lantern from "../assets/tower/gears/rocchetto_lanterna.svg";
-import spokes8Copper from "../assets/tower/gears/ruota_raggi8_rame.png";
-import pegWheel from "../assets/tower/gears/ruota_caviglie_legno.svg";
-import pinionCopper from "../assets/tower/gears/pignone_raggi4_rame.png";
-import spokes4Brass from "../assets/tower/gears/ruota_raggi4_ottone.png";
-import windowsBrass from "../assets/tower/gears/ruota_finestre_ottone.png";
-import crossIron from "../assets/tower/gears/ruota_traversa_ferro.png";
+import portal from "../assets/portale/portal.svg";
 import column from "../assets/tower/arch/column.png";
 import dado from "../assets/tower/arch/dado.png";
-import portal from "../assets/portale/portal.svg";
 import wall from "../assets/tower/arch/wall.png";
+import clockBack from "../assets/tower/clock/clock_back.svg";
+import floorLattice from "../assets/tower/floor/floor_lattice.svg";
+import pinionCopper from "../assets/tower/gears/pignone_raggi4_rame.png";
+import lantern from "../assets/tower/gears/rocchetto_lanterna.svg";
+import pegWheel from "../assets/tower/gears/ruota_caviglie_legno.svg";
+import windowsBrass from "../assets/tower/gears/ruota_finestre_ottone.png";
+import spokes4Brass from "../assets/tower/gears/ruota_raggi4_ottone.png";
+import spokes8Copper from "../assets/tower/gears/ruota_raggi8_rame.png";
+import escapement from "../assets/tower/gears/ruota_scappamento.svg";
+import crossIron from "../assets/tower/gears/ruota_traversa_ferro.png";
 import chain from "../assets/tower/kenney/chain.svg";
 import gearBrass from "../assets/tower/kenney/gear_brass.svg";
 import gearCopper from "../assets/tower/kenney/gear_copper.svg";
 import gearTeal from "../assets/tower/kenney/gear_teal.svg";
 import weight from "../assets/tower/kenney/weight.svg";
+import ladder from "../assets/treasure/ladder_mid.svg";
 import { torch } from "../scene/effects/torch";
+import type { SceneDefinition } from "../scene/scene";
 import { at, group, image, tiled } from "../scene/svg";
 import { portalFrame } from "./parts/portal";
+import { sky } from "./parts/sky";
 
 /** Quota del pavimento, uguale a quella della corte. */
 const FLOOR = 522;
 
-type Place = { x: number; y: number; scale: number };
+interface Place {
+  x: number;
+  y: number;
+  scale: number;
+}
 type FloorKind = "pair" | "eccentric" | "root";
 
 /**
@@ -134,12 +137,11 @@ function plank(x: number, y: number, w: number, h: number, vertical = false): st
   const shade = vertical
     ? `<rect x="${x + w - 4 - band}" y="${y + 4}" width="${band}" height="${h - 8}" rx="2" fill="${WOOD.dark}"/>`
     : `<rect x="${x + 4}" y="${y + h - 4 - band}" width="${w - 8}" height="${band}" rx="2" fill="${WOOD.dark}"/>`;
-  const grain =
-    t < 14
-      ? ""
-      : vertical
-        ? `<line x1="${x + w * 0.5}" y1="${y + 14}" x2="${x + w * 0.5}" y2="${y + h - 14}" stroke="${WOOD.grain}" stroke-width="2" stroke-dasharray="${t * 2} ${t * 0.8}"/>`
-        : `<line x1="${x + 14}" y1="${y + h * 0.5}" x2="${x + w - 14}" y2="${y + h * 0.5}" stroke="${WOOD.grain}" stroke-width="2" stroke-dasharray="${t * 2} ${t * 0.8}"/>`;
+  const vein = vertical
+    ? `<line x1="${x + w * 0.5}" y1="${y + 14}" x2="${x + w * 0.5}" y2="${y + h - 14}" stroke="${WOOD.grain}" stroke-width="2" stroke-dasharray="${t * 2} ${t * 0.8}"/>`
+    : `<line x1="${x + 14}" y1="${y + h * 0.5}" x2="${x + w - 14}" y2="${y + h * 0.5}" stroke="${WOOD.grain}" stroke-width="2" stroke-dasharray="${t * 2} ${t * 0.8}"/>`;
+  // Le tavole sottili non hanno venatura.
+  const grain = t < 14 ? "" : vein;
   return (
     `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${WOOD.base}" stroke="#3a2418" stroke-width="5"/>` +
     light +
@@ -160,19 +162,12 @@ const bolt = (x: number, y: number, r = 4.5): string =>
 /** Fascia di ferro con due rivetti, per rinforzare un giunto. */
 function strap(x: number, y: number, w: number, h: number): string {
   const horizontal = w >= h;
-  const [a, b] = horizontal
-    ? [
-        [x + 7, y + h / 2],
-        [x + w - 7, y + h / 2],
-      ]
-    : [
-        [x + w / 2, y + 7],
-        [x + w / 2, y + h - 7],
-      ];
+  const rivets = horizontal
+    ? bolt(x + 7, y + h / 2, 3) + bolt(x + w - 7, y + h / 2, 3)
+    : bolt(x + w / 2, y + 7, 3) + bolt(x + w / 2, y + h - 7, 3);
   return (
     `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${IRON.dark}" stroke="#3a2418" stroke-width="3"/>` +
-    bolt(a[0], a[1], 3) +
-    bolt(b[0], b[1], 3)
+    rivets
   );
 }
 
@@ -604,14 +599,14 @@ function great(): string {
   const steps = Array.from({ length: 4 }, (_, i) =>
     image(ladder, -rung / 2, door.y + i * rung, rung, rung),
   ).join("");
-  const hand = (length: number, width: number, angle: number, className: string): string =>
+  const hand = (length: number, thickness: number, angle: number, className: string): string =>
     at(
       0,
       dial.y,
       `<g transform="rotate(${angle})">${group(
         className,
-        `<line x1="0" y1="10" x2="0" y2="${-length}" stroke="#3a2418" stroke-width="${width + 6}" stroke-linecap="round"/>` +
-          `<line x1="0" y1="10" x2="0" y2="${-length}" stroke="#d9a85c" stroke-width="${width}" stroke-linecap="round"/>`,
+        `<line x1="0" y1="10" x2="0" y2="${-length}" stroke="#3a2418" stroke-width="${thickness + 6}" stroke-linecap="round"/>` +
+          `<line x1="0" y1="10" x2="0" y2="${-length}" stroke="#d9a85c" stroke-width="${thickness}" stroke-linecap="round"/>`,
       )}</g>`,
     );
   return (

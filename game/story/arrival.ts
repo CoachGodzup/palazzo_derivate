@@ -7,8 +7,8 @@
  * riassumono le didascalie di scena. Le battute stanno nei cataloghi di
  * lingua (`content/locales/*.json`, `story.arrival`).
  */
-import { showDialogue, type DialogueLine } from "./dialogue";
 import { catalogValue, t } from "../../shared/i18n";
+import { showDialogue, type DialogueLine } from "./dialogue";
 
 /** Le battute dell'arrivo nella lingua del gioco (`story.arrival.lines`). */
 export const arrivalLines = (): DialogueLine[] =>

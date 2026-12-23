@@ -5,4 +5,6 @@
  * duello restano raggiungibili solo con `?stanza=`. Con `false` torna la
  * campagna completa, dove il sigillo vinto apre subito il tesoro.
  */
-export const DEMO_ENDS_AFTER_DUEL = true;
+// Il tipo largo è voluto: con `true` il compilatore scarterebbe la campagna completa.
+// eslint-disable-next-line @typescript-eslint/no-inferrable-types
+export const DEMO_ENDS_AFTER_DUEL: boolean = true;

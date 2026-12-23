@@ -203,7 +203,7 @@ export function startSurfaces(effect: SurfaceEffect): void {
     const renderer = createRenderer(effect);
     if (!renderer) return;
     if (liveClass) document.documentElement.classList.add(liveClass);
-    const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const surfaces = document.getElementsByClassName(className);
     const drawn = new WeakMap<Element, string>();
     const signatures = new WeakMap<Element, string>();

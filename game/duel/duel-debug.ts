@@ -6,8 +6,9 @@
  * barra dell'anteprima.
  */
 import { DUEL_LEVELS, DUEL_SECONDS, type DuelLevel } from "../../fighter/duel";
-import { duelRecord, forceDuelOutcome, openDuel, resetDuel, sealWon } from "./duel";
+import { query } from "../../shared/dom";
 import { clearSession, saveSession, sessionSettings } from "../config/session";
+import { duelRecord, forceDuelOutcome, openDuel, resetDuel, sealWon } from "./duel";
 
 const LEVEL_HINT: Record<DuelLevel, string> = {
   facile: "3 giuste, anche sparse",
@@ -70,7 +71,7 @@ export function duelDebugTool(): HTMLButtonElement {
 
   const save = (): void => {
     const form = (name: string) =>
-      panel.querySelector<HTMLInputElement & HTMLSelectElement>(`[name="${name}"]`)!;
+      query<HTMLInputElement & HTMLSelectElement>(panel, `[name="${name}"]`);
     const settings = sessionSettings();
     settings.duel.enabled = form("enabled").checked;
     settings.duel.level = form("level").value as DuelLevel;

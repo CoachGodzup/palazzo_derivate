@@ -1,0 +1,23 @@
+/*
+ * Tutti i fogli del gioco, nell'ordine in cui valgono: a parità di specificità
+ * vince l'ultimo. L'ordine sta qui, e non negli import dei moduli, perché
+ * riordinare quelli non deve cambiare l'aspetto. Una sala nuova si aggiunge
+ * accanto alle altre.
+ */
+@import "./style.css";
+@import "../story/book.css";
+@import "../story/dialogue.css";
+@import "../preview/preview.css";
+@import "../story/tangent.css";
+@import "../rooms/parts/sky.css";
+@import "../rooms/bazaar.css";
+@import "../rooms/hammam.css";
+@import "../rooms/kitchen.css";
+@import "../rooms/madrasa.css";
+@import "../rooms/fountains.css";
+@import "../rooms/mirrors.css";
+@import "../rooms/observatory.css";
+@import "../rooms/time.css";
+@import "../rooms/treasure.css";
+@import "../rooms/tower.css";
+@import "../duel/duel.css";

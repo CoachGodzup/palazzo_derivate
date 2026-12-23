@@ -24,7 +24,7 @@ test.beforeEach(async ({ page }, testInfo) => {
     await page.addLocatorHandler(
       page.locator("dialog.dialogue-scene"),
       async (dialogue) => {
-        await dialogue.getByRole("button", { name: "Salta" }).click();
+        await dialogue.getByRole("button", { name: /^(Salta|Skip)$/ }).click();
       },
       { noWaitAfter: true },
     );
@@ -93,9 +93,9 @@ test("ogni funzione della campagna sta intera nella riga, anche a 390 px", async
   await openPuzzle(page, /sigillo solare/);
   await page.setViewportSize({ width: 390, height: 844 });
   const cut = await page.evaluate(async (list) => {
-    const field = document.querySelector("#function-field") as HTMLElement & {
-      setValue(value: string): void;
-    };
+    const field = document.querySelector<HTMLElement & { setValue(value: string): void }>(
+      "#function-field",
+    )!;
     const row = field.parentElement!;
     const ids: string[] = [];
     for (const { id, functionLatex } of list) {
@@ -349,7 +349,7 @@ test.describe("sala degli ingranaggi", () => {
 
     const layout = await page.evaluate(() => {
       const keys = [...document.querySelectorAll<HTMLElement>("#math-pad .pad-key")];
-      const key = getComputedStyle(keys[0]);
+      const key = getComputedStyle(keys[0]!);
       return {
         keyBorder: `${key.borderTopWidth} ${key.borderTopColor}`,
         smallKeys: keys.filter((element) => {
@@ -692,7 +692,8 @@ test.describe("cornice", () => {
                 document.querySelector(`dialog.arrival ${selector}`)!.getBoundingClientRect(),
               );
               return (
-                window.innerWidth === expected && (next.right <= skip.x || next.bottom <= skip.y)
+                window.innerWidth === expected &&
+                (next!.right <= skip!.x || next!.bottom <= skip!.y)
               );
             }, width),
           { message: `larghezza ${width}` },

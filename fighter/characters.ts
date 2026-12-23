@@ -1,28 +1,28 @@
-import type { Family, StepKey } from "./exercises";
-import pitagoraUrl from "./assets/portraits/pitagora.jpg";
-import euclideUrl from "./assets/portraits/euclide.jpg";
-import archimedeUrl from "./assets/portraits/archimede.jpg";
-import fibonacciUrl from "./assets/portraits/fibonacci.jpg";
-import newtonUrl from "./assets/portraits/newton.jpg";
-import leibnizUrl from "./assets/portraits/leibniz.jpg";
-import eulerUrl from "./assets/portraits/euler.jpg";
-import noetherUrl from "./assets/portraits/noether.jpg";
-import germainUrl from "./assets/portraits/germain.jpg";
 import agnesiUrl from "./assets/portraits/agnesi.jpg";
-import kovalevskayaUrl from "./assets/portraits/kovalevskaya.jpg";
-import khwarizmiUrl from "./assets/portraits/khwarizmi.jpg";
-import khayyamUrl from "./assets/portraits/khayyam.jpg";
-import haythamUrl from "./assets/portraits/haytham.jpg";
+import archimedeUrl from "./assets/portraits/archimede.jpg";
 import biruniUrl from "./assets/portraits/biruni.png";
-import hypatiaUrl from "./assets/portraits/hypatia.jpg";
-import tabiriUrl from "./assets/portraits/tabiri.jpg";
-import johnsonUrl from "./assets/portraits/johnson.jpg";
 import blackwellUrl from "./assets/portraits/blackwell.jpg";
-import robinsonUrl from "./assets/portraits/robinson.jpg";
-import liuhuiUrl from "./assets/portraits/liuhui.jpg";
-import zuUrl from "./assets/portraits/zu.jpg";
 import chenUrl from "./assets/portraits/chen.jpg";
+import euclideUrl from "./assets/portraits/euclide.jpg";
+import eulerUrl from "./assets/portraits/euler.jpg";
+import fibonacciUrl from "./assets/portraits/fibonacci.jpg";
+import germainUrl from "./assets/portraits/germain.jpg";
+import haythamUrl from "./assets/portraits/haytham.jpg";
+import hypatiaUrl from "./assets/portraits/hypatia.jpg";
+import johnsonUrl from "./assets/portraits/johnson.jpg";
+import khayyamUrl from "./assets/portraits/khayyam.jpg";
+import khwarizmiUrl from "./assets/portraits/khwarizmi.jpg";
+import kovalevskayaUrl from "./assets/portraits/kovalevskaya.jpg";
+import leibnizUrl from "./assets/portraits/leibniz.jpg";
+import liuhuiUrl from "./assets/portraits/liuhui.jpg";
+import newtonUrl from "./assets/portraits/newton.jpg";
+import noetherUrl from "./assets/portraits/noether.jpg";
+import pitagoraUrl from "./assets/portraits/pitagora.jpg";
 import ramanujanUrl from "./assets/portraits/ramanujan.jpg";
+import robinsonUrl from "./assets/portraits/robinson.jpg";
+import tabiriUrl from "./assets/portraits/tabiri.jpg";
+import zuUrl from "./assets/portraits/zu.jpg";
+import type { Family, StepKey } from "./exercises";
 
 /**
  * Personaggi definiti da dati: matematici di tutto il mondo, con il ritratto
@@ -99,7 +99,7 @@ export const ABILITIES: Record<AbilityId, Ability> = {
   },
 };
 
-const portraits: Record<string, string> = {
+const portraits = {
   pitagora: pitagoraUrl,
   euclide: euclideUrl,
   archimede: archimedeUrl,
@@ -134,7 +134,7 @@ export const CHARACTERS: readonly Character[] = [
     place: "Samo e Crotone (Magna Grecia)",
     region: "Europa",
     hue: 38,
-    portrait: portraits["pitagora"],
+    portrait: portraits.pitagora,
     bio: "Fondò a Crotone una scuola in cui tutto era numero; al suo nome è legato il teorema sul triangolo rettangolo.",
   },
   {
@@ -144,7 +144,7 @@ export const CHARACTERS: readonly Character[] = [
     place: "Alessandria d'Egitto (Grecia)",
     region: "Europa",
     hue: 38,
-    portrait: portraits["euclide"],
+    portrait: portraits.euclide,
     bio: "Negli «Elementi» ordinò la geometria in definizioni e dimostrazioni: un libro studiato per oltre duemila anni. Il ritratto è di fantasia.",
   },
   {
@@ -154,7 +154,7 @@ export const CHARACTERS: readonly Character[] = [
     place: "Siracusa (Grecia)",
     region: "Europa",
     hue: 38,
-    portrait: portraits["archimede"],
+    portrait: portraits.archimede,
     bio: "Calcolò aree e volumi con il metodo di esaustione, un antenato dell'integrale, e trovò la legge della spinta nei liquidi.",
   },
   {
@@ -164,7 +164,7 @@ export const CHARACTERS: readonly Character[] = [
     place: "Pisa (Italia)",
     region: "Europa",
     hue: 38,
-    portrait: portraits["fibonacci"],
+    portrait: portraits.fibonacci,
     bio: "Portò in Europa le cifre indo-arabiche con il «Liber abaci»; la sua successione 1, 1, 2, 3, 5, 8… è famosa.",
   },
   {
@@ -174,7 +174,7 @@ export const CHARACTERS: readonly Character[] = [
     place: "Inghilterra",
     region: "Europa",
     hue: 38,
-    portrait: portraits["newton"],
+    portrait: portraits.newton,
     bio: "Inventò il calcolo infinitesimale insieme a Leibniz: le derivate le chiamava «flussioni».",
   },
   {
@@ -184,7 +184,7 @@ export const CHARACTERS: readonly Character[] = [
     place: "Germania",
     region: "Europa",
     hue: 38,
-    portrait: portraits["leibniz"],
+    portrait: portraits.leibniz,
     bio: "Inventò il calcolo in modo indipendente e ci lasciò la notazione dy/dx che usiamo ancora.",
   },
   {
@@ -194,7 +194,7 @@ export const CHARACTERS: readonly Character[] = [
     place: "Svizzera",
     region: "Europa",
     hue: 38,
-    portrait: portraits["euler"],
+    portrait: portraits.euler,
     bio: "Il matematico più prolifico della storia: dobbiamo a lui la notazione f(x) e la lettera e.",
   },
   {
@@ -204,7 +204,7 @@ export const CHARACTERS: readonly Character[] = [
     place: "Germania",
     region: "Europa",
     hue: 38,
-    portrait: portraits["noether"],
+    portrait: portraits.noether,
     bio: "Fondò l'algebra astratta moderna; il suo teorema lega le simmetrie alle leggi di conservazione.",
   },
   {
@@ -214,7 +214,7 @@ export const CHARACTERS: readonly Character[] = [
     place: "Francia",
     region: "Europa",
     hue: 38,
-    portrait: portraits["germain"],
+    portrait: portraits.germain,
     bio: "Studiò sotto pseudonimo maschile per farsi prendere sul serio; lavorò sull'ultimo teorema di Fermat.",
   },
   {
@@ -224,7 +224,7 @@ export const CHARACTERS: readonly Character[] = [
     place: "Italia",
     region: "Europa",
     hue: 38,
-    portrait: portraits["agnesi"],
+    portrait: portraits.agnesi,
     bio: "Scrisse un manuale completo di calcolo differenziale e integrale, le «Istituzioni analitiche».",
   },
   {
@@ -234,7 +234,7 @@ export const CHARACTERS: readonly Character[] = [
     place: "Russia",
     region: "Europa",
     hue: 38,
-    portrait: portraits["kovalevskaya"],
+    portrait: portraits.kovalevskaya,
     bio: "Una delle prime donne con un dottorato in matematica; insegnò a Stoccolma e studiò le equazioni alle derivate parziali.",
   },
   {
@@ -244,7 +244,7 @@ export const CHARACTERS: readonly Character[] = [
     place: "Baghdad (Persia)",
     region: "Mondo islamico",
     hue: 172,
-    portrait: portraits["khwarizmi"],
+    portrait: portraits.khwarizmi,
     bio: "Dal suo nome viene «algoritmo»; il titolo del suo libro, al-jabr, ha dato il nome all'algebra.",
   },
   {
@@ -254,7 +254,7 @@ export const CHARACTERS: readonly Character[] = [
     place: "Persia",
     region: "Mondo islamico",
     hue: 172,
-    portrait: portraits["khayyam"],
+    portrait: portraits.khayyam,
     bio: "Poeta e matematico: classificò le equazioni di terzo grado e le risolse con le coniche.",
   },
   {
@@ -264,7 +264,7 @@ export const CHARACTERS: readonly Character[] = [
     place: "Basra e Il Cairo",
     region: "Mondo islamico",
     hue: 172,
-    portrait: portraits["haytham"],
+    portrait: portraits.haytham,
     bio: "Padre dell'ottica: studiò la visione con gli esperimenti e calcolò volumi sommando potenze.",
   },
   {
@@ -274,7 +274,7 @@ export const CHARACTERS: readonly Character[] = [
     place: "Khwarezm (Asia centrale)",
     region: "Mondo islamico",
     hue: 172,
-    portrait: portraits["biruni"],
+    portrait: portraits.biruni,
     bio: "Misurò il raggio della Terra con la trigonometria, partendo dall'altezza di una montagna.",
   },
   {
@@ -284,7 +284,7 @@ export const CHARACTERS: readonly Character[] = [
     place: "Alessandria d'Egitto",
     region: "Africa",
     hue: 95,
-    portrait: portraits["hypatia"],
+    portrait: portraits.hypatia,
     bio: "Matematica e astronoma, guidò la scuola di Alessandria. Il ritratto è un'immagine tradizionale, non un volto documentato.",
   },
   {
@@ -294,7 +294,7 @@ export const CHARACTERS: readonly Character[] = [
     place: "Ghana",
     region: "Africa",
     hue: 95,
-    portrait: portraits["tabiri"],
+    portrait: portraits.tabiri,
     bio: "Matematica ghanese di oggi: si occupa di algebra e incoraggia le ragazze africane a studiare matematica.",
   },
   {
@@ -304,7 +304,7 @@ export const CHARACTERS: readonly Character[] = [
     place: "Stati Uniti",
     region: "Americhe",
     hue: 215,
-    portrait: portraits["johnson"],
+    portrait: portraits.johnson,
     bio: "Alla NASA calcolò le traiettorie dei primi voli spaziali americani e controllò a mano l'orbita di John Glenn.",
   },
   {
@@ -314,7 +314,7 @@ export const CHARACTERS: readonly Character[] = [
     place: "Stati Uniti",
     region: "Americhe",
     hue: 215,
-    portrait: portraits["blackwell"],
+    portrait: portraits.blackwell,
     bio: "Statistico e studioso di teoria dei giochi, primo afroamericano nell'Accademia nazionale delle scienze.",
   },
   {
@@ -324,7 +324,7 @@ export const CHARACTERS: readonly Character[] = [
     place: "Stati Uniti",
     region: "Americhe",
     hue: 215,
-    portrait: portraits["robinson"],
+    portrait: portraits.robinson,
     bio: "Contribuì alla soluzione del decimo problema di Hilbert; fu la prima donna presidente della Società matematica americana.",
   },
   {
@@ -334,7 +334,7 @@ export const CHARACTERS: readonly Character[] = [
     place: "Cina",
     region: "Asia",
     hue: 350,
-    portrait: portraits["liuhui"],
+    portrait: portraits.liuhui,
     bio: "Commentò i «Nove capitoli sull'arte matematica» e stimò π con poligoni a 96 lati.",
   },
   {
@@ -344,7 +344,7 @@ export const CHARACTERS: readonly Character[] = [
     place: "Cina",
     region: "Asia",
     hue: 350,
-    portrait: portraits["zu"],
+    portrait: portraits.zu,
     bio: "Calcolò π tra 3,1415926 e 3,1415927: un record rimasto imbattuto per quasi mille anni.",
   },
   {
@@ -354,7 +354,7 @@ export const CHARACTERS: readonly Character[] = [
     place: "Cina",
     region: "Asia",
     hue: 350,
-    portrait: portraits["chen"],
+    portrait: portraits.chen,
     bio: "Il suo teorema è il passo più vicino alla congettura di Goldbach: ogni pari grande è un primo più un quasi-primo.",
   },
   {
@@ -364,7 +364,7 @@ export const CHARACTERS: readonly Character[] = [
     place: "India",
     region: "Asia",
     hue: 295,
-    portrait: portraits["ramanujan"],
+    portrait: portraits.ramanujan,
     bio: "Autodidatta di Madras: scrisse a Hardy, a Cambridge, con formule su serie, frazioni continue e π.",
   },
 ];

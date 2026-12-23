@@ -55,8 +55,6 @@ function writeFlag(key: string, on: boolean): void {
   }
 }
 
-type AudioContextConstructor = new () => AudioContext;
-
 class GameAudio {
   private context?: AudioContext;
   private musicGain?: GainNode;
@@ -176,12 +174,8 @@ class GameAudio {
    */
   async unlock(): Promise<void> {
     if (!this.context) {
-      const Context =
-        window.AudioContext ??
-        (window as unknown as { webkitAudioContext?: AudioContextConstructor }).webkitAudioContext;
-      if (!Context) return;
       try {
-        this.context = new Context();
+        this.context = new AudioContext();
       } catch {
         return;
       }

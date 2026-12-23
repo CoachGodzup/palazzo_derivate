@@ -8,8 +8,8 @@
  * l'arena, con la borsa contesa, il termine da derivare e la risposta. Il
  * duello non blocca mai: si può saltare (vale come sconfitta) e riprovare.
  */
-import "./duel.css";
 import { convertLatexToMarkup, type MathfieldElement } from "mathlive";
+import type { Theme } from "../../fighter/config";
 import {
   Duel,
   bestOutcome,
@@ -18,22 +18,22 @@ import {
   type DuelSettings,
 } from "../../fighter/duel";
 import { DUEL_AFTER, duelThemes, themesSeen } from "../../fighter/themes";
-import type { Theme } from "../../fighter/config";
-import { gameAudio } from "../audio/engine";
-import { musicFile } from "../audio/tracks";
-import { storyTheme } from "../story/book";
-import { isPreview } from "../preview/preview";
-import { sessionSettings } from "../config/session";
-import { PORTRAITS, showDialogue, speakerName, type DialogueLine } from "../story/dialogue";
+import { query, restartAnimation } from "../../shared/dom";
 import { catalogValue, t } from "../../shared/i18n";
 import { mountKeyboard } from "../../shared/keyboard";
 import { verifyDerivative } from "../../shared/verify";
-import loggiaPlate from "../assets/tavole/torre.jpg";
 import ladroFigure from "../assets/personaggi/ladro.webp";
-import waxSeal from "../assets/ui/wax_seal.webp";
 /** Il volto del ladro al centro: il ritratto dei dialoghi lo tiene di lato. */
 import ladroAvatar from "../assets/personaggi/ritratto-ladro-duello.webp";
 import visirFigure from "../assets/personaggi/visir.webp";
+import loggiaPlate from "../assets/tavole/torre.jpg";
+import waxSeal from "../assets/ui/wax_seal.webp";
+import { gameAudio } from "../audio/engine";
+import { musicFile } from "../audio/tracks";
+import { sessionSettings } from "../config/session";
+import { isPreview } from "../preview/preview";
+import { storyTheme } from "../story/book";
+import { PORTRAITS, showDialogue, speakerName, type DialogueLine } from "../story/dialogue";
 
 /**
  * Sta sotto il prefisso `palazzo-derivate:gioco`: «Ricomincia» lo cancella. Porta
@@ -253,6 +253,34 @@ const banner = (text: string, extra = ""): string =>
 const chainLatex = (latex: string): string =>
   latex.trim().startsWith("-") ? `\\left(${latex}\\right)` : latex;
 
+/** Chi è in vantaggio, dalla posizione della borsa. */
+function leadOf(position: number): "thief" | "vizier" | "even" {
+  if (position > 0) return "thief";
+  return position < 0 ? "vizier" : "even";
+}
+
+/** La riga sotto il verdetto: in quanto tempo si è vinto, o quanto mancava. */
+function verdictLine(won: boolean, seconds: number, missing: number): string {
+  if (won) return t("duel.wonLine", { n: seconds });
+  return missing === 1 ? t("duel.lostLineOne") : t("duel.lostLineMany", { n: missing });
+}
+
+/** La riga dei tentativi, con l'eventuale record o il sigillo già vinto. */
+function recordLine(result: {
+  won: boolean;
+  sealKept: boolean;
+  attempts: number;
+  improved: Improved;
+}): string {
+  if (result.sealKept) return t("duel.sealKept");
+  const attempt = t("duel.attempt", { n: result.attempts });
+  if (!result.won) return `${attempt} · ${t("duel.emptyHanded")}`;
+  const { correct, streak, time } = result.improved;
+  return correct || streak || time
+    ? `${attempt} · <strong>${t("duel.personalBest")}</strong>`
+    : attempt;
+}
+
 function openArena(themes: readonly Theme[], settings: DuelSettings, onDone: () => void): void {
   const roomTrack = gameAudio.currentTrack();
   const dialog = document.createElement("dialog");
@@ -355,8 +383,7 @@ function openArena(themes: readonly Theme[], settings: DuelSettings, onDone: () 
     }`;
   document.body.append(dialog);
 
-  const q = <T extends Element = HTMLElement>(selector: string): T =>
-    dialog.querySelector<T>(selector)!;
+  const q = <T extends Element = HTMLElement>(selector: string): T => query<T>(dialog, selector);
   const field = document.createElement("math-field") as MathfieldElement;
   field.setAttribute("aria-label", t("duel.answer"));
   q(".duel-answer").append(field);
@@ -389,17 +416,20 @@ function openArena(themes: readonly Theme[], settings: DuelSettings, onDone: () 
     dialog.classList.toggle("is-keyboard-open", viewport.height < window.innerHeight * 0.75);
   }
 
-  let duel: Duel;
+  let duel = new Duel(themes, settings);
   let frame = 0;
   let last = 0;
   let closed = false;
   let feedbackTimer: number | undefined;
 
+  /** Riletto ogni volta: una risposta può chiudere il duello. */
+  const isOver = (): boolean => duel.over;
+
   const render = (): void => {
     // 0 = la borsa in mano al Visir, 1 = in mano al ladro: muove borsa e fascia del vantaggio.
     rope.style.setProperty("--pos", String((duel.bag + 1) / 2));
     rope.setAttribute("aria-valuenow", duel.bag.toFixed(2));
-    rope.dataset.lead = duel.bag > 0 ? "thief" : duel.bag < 0 ? "vizier" : "even";
+    rope.dataset.lead = leadOf(duel.bag);
     dialog.dataset.lead = rope.dataset.lead;
     const battle = duel.battle;
     if (battle.status === "countdown") {
@@ -445,9 +475,7 @@ function openArena(themes: readonly Theme[], settings: DuelSettings, onDone: () 
 
   /** Lo strattone della borsa a ogni risposta giusta. */
   const tug = (): void => {
-    bag.classList.remove("is-tugged");
-    void bag.offsetWidth;
-    bag.classList.add("is-tugged");
+    restartAnimation(bag, "is-tugged");
   };
 
   const handle = (events: DuelEvent[]): void => {
@@ -467,11 +495,11 @@ function openArena(themes: readonly Theme[], settings: DuelSettings, onDone: () 
     last = now;
     handle(duel.advance(dt));
     render();
-    if (!duel.over) frame = requestAnimationFrame(tick);
+    if (!isOver()) frame = requestAnimationFrame(tick);
   };
 
   const start = (): void => {
-    duel?.dispose();
+    duel.dispose();
     duel = new Duel(themes, settings);
     last = 0;
     delete card.dataset.state;
@@ -502,8 +530,8 @@ function openArena(themes: readonly Theme[], settings: DuelSettings, onDone: () 
   const setStat = (name: string, value: string, label: string, isNew: boolean): void => {
     const stat = q(`.duel-stat[data-stat="${name}"]`);
     stat.classList.toggle("is-new", isNew);
-    stat.querySelector("b")!.textContent = value;
-    stat.querySelector("small")!.innerHTML = isNew
+    query(stat, "b").textContent = value;
+    query(stat, "small").innerHTML = isNew
       ? `${label} <span class="duel-new">${t("duel.new")}</span>`
       : label;
   };
@@ -535,11 +563,7 @@ function openArena(themes: readonly Theme[], settings: DuelSettings, onDone: () 
     const seconds = Math.max(1, Math.round((winMs ?? 0) / 1000));
     // Le risposte giuste che mancavano per portare la borsa oltre la metà.
     const missing = Math.floor(-duel.bag / duel.tuning.pull) + 1;
-    q(".duel-result-line").textContent = won
-      ? t("duel.wonLine", { n: seconds })
-      : missing === 1
-        ? t("duel.lostLineOne")
-        : t("duel.lostLineMany", { n: missing });
+    q(".duel-result-line").textContent = verdictLine(won, seconds, missing);
 
     setStat("correct", String(stats.correct), t("duel.statCorrect"), improved.correct);
     setStat("streak", `×${stats.maxCombo}`, t("duel.statStreak"), improved.streak);
@@ -550,18 +574,12 @@ function openArena(themes: readonly Theme[], settings: DuelSettings, onDone: () 
       improved.time,
     );
 
-    const attempt = t("duel.attempt", { n: record.tentativi });
-    const recordLine = q(".duel-record");
-    if (won) {
-      const best = improved.correct || improved.streak || improved.time;
-      recordLine.innerHTML = best
-        ? `${attempt} · <strong>${t("duel.personalBest")}</strong>`
-        : attempt;
-    } else if (sealKept) {
-      recordLine.textContent = t("duel.sealKept");
-    } else {
-      recordLine.textContent = `${attempt} · ${t("duel.emptyHanded")}`;
-    }
+    q(".duel-record").innerHTML = recordLine({
+      won,
+      sealKept,
+      attempts: record.tentativi,
+      improved,
+    });
 
     const leave = (): void => close(outcome);
     if (won) setButtons([t("duel.continue"), leave], [t("duel.playAgain"), start]);
@@ -614,7 +632,7 @@ function openArena(themes: readonly Theme[], settings: DuelSettings, onDone: () 
     if (correct) tug();
     else flash("✗", "wrong", exercise.derivativeLatex);
     handle(duel.answer(correct));
-    if (!duel.over) showExercise();
+    if (!isOver()) showExercise();
     render();
   });
   field.addEventListener("keydown", (event) => {
@@ -664,7 +682,7 @@ function openArena(themes: readonly Theme[], settings: DuelSettings, onDone: () 
     else {
       if (action === "giusta") tug();
       handle(duel.answer(action === "giusta"));
-      if (!duel.over) showExercise();
+      if (!isOver()) showExercise();
     }
     render();
   });

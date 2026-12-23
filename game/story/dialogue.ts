@@ -9,18 +9,17 @@
  * - `scene`: un fumetto in basso, sopra la sala, che lascia vedere la scena
  *   (le battute dentro i capitoli).
  */
-import "./book.css";
-import "./dialogue.css";
-import { gameAudio } from "../audio/engine";
+import { query } from "../../shared/dom";
 import { t } from "../../shared/i18n";
-import sherazadeFigure from "../assets/personaggi/sherazade.webp";
-import ladroFigure from "../assets/personaggi/ladro.webp";
 import custodeFigure from "../assets/personaggi/custode.webp";
-import visirFigure from "../assets/personaggi/visir.webp";
-import sherazadePortrait from "../assets/personaggi/ritratto-sherazade.webp";
-import ladroPortrait from "../assets/personaggi/ritratto-ladro.webp";
+import ladroFigure from "../assets/personaggi/ladro.webp";
 import custodePortrait from "../assets/personaggi/ritratto-custode.webp";
+import ladroPortrait from "../assets/personaggi/ritratto-ladro.webp";
+import sherazadePortrait from "../assets/personaggi/ritratto-sherazade.webp";
 import visirPortrait from "../assets/personaggi/ritratto-visir.webp";
+import sherazadeFigure from "../assets/personaggi/sherazade.webp";
+import visirFigure from "../assets/personaggi/visir.webp";
+import { gameAudio } from "../audio/engine";
 
 export type Speaker = "racconto" | "ladro" | "custode" | "visir" | "voce";
 
@@ -126,7 +125,7 @@ export function showDialogue({
   document.body.append(dialog);
   if (variant === "book") gameAudio.hold(true);
 
-  const q = <T extends Element>(selector: string): T => dialog.querySelector<T>(selector)!;
+  const q = <T extends Element>(selector: string): T => query<T>(dialog, selector);
   const line = q<HTMLElement>(".dialogue-line");
   const who = q<HTMLElement>(".dialogue-who");
   const text = q<HTMLElement>(".dialogue-text");
@@ -138,8 +137,9 @@ export function showDialogue({
   let finished = false;
 
   const show = (i: number): void => {
-    index = i;
     const current = lines[i];
+    if (!current) return;
+    index = i;
     line.dataset.who = current.who;
     line.classList.remove("is-shown");
     void line.offsetWidth;

@@ -12,10 +12,10 @@
  * Ambiente e musica della stanza tacciono finché il libro è aperto; con
  * `keepMusic` il brano accompagna anche la scena che segue (il prologo, l'arrivo).
  */
-import "./book.css";
-import { gameAudio } from "../audio/engine";
+import { query } from "../../shared/dom";
 import { t } from "../../shared/i18n";
 import themeUrl from "../assets/audio/music/prologo.mp3";
+import { gameAudio } from "../audio/engine";
 
 export interface TalePlate {
   image: string;
@@ -79,10 +79,13 @@ function fade(audio: HTMLAudioElement, to: number, ms: number): Promise<void> {
   fades.set(audio, id);
   return new Promise((resolve) => {
     const step = (now: number): void => {
-      if (fades.get(audio) !== id) return resolve();
-      const t = Math.min(1, (now - startedAt) / ms);
-      audio.volume = Math.min(1, Math.max(0, from + (to - from) * t));
-      if (t < 1) requestAnimationFrame(step);
+      if (fades.get(audio) !== id) {
+        resolve();
+        return;
+      }
+      const progress = Math.min(1, (now - startedAt) / ms);
+      audio.volume = Math.min(1, Math.max(0, from + (to - from) * progress));
+      if (progress < 1) requestAnimationFrame(step);
       else resolve();
     };
     requestAnimationFrame(step);
@@ -119,8 +122,15 @@ export function storyTheme(from = 0): { start: () => void; stop: () => Promise<v
   };
 }
 
+const HTML_ENTITIES: Record<string, string> = {
+  "&": "&amp;",
+  "<": "&lt;",
+  ">": "&gt;",
+  '"': "&quot;",
+};
+
 const escapeHtml = (text: string): string =>
-  text.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
+  text.replace(/[&<>"]/g, (char) => HTML_ENTITIES[char] ?? char);
 
 /** Apre il libro e chiama `onDone` quando il giocatore lo finisce o lo salta. */
 export function showTale(options: TaleOptions): void {
@@ -160,7 +170,7 @@ export function showTale(options: TaleOptions): void {
   document.body.append(dialog);
   gameAudio.hold(true);
 
-  const q = <T extends Element>(selector: string): T => dialog.querySelector<T>(selector)!;
+  const q = <T extends Element>(selector: string): T => query<T>(dialog, selector);
   const figure = q<HTMLElement>(".book-plate");
   const image = q<HTMLImageElement>(".book-frame img");
   const text = q<HTMLElement>(".book-text");
@@ -208,8 +218,9 @@ export function showTale(options: TaleOptions): void {
   });
 
   const show = (i: number): void => {
-    index = i;
     const plate = plates[i];
+    if (!plate) return;
+    index = i;
     dialog.dataset.step = String(i);
     dialog.classList.remove("is-cover");
     // Riavvia le animazioni della tavola: dissolvenza e lento avvicinamento.
@@ -255,7 +266,7 @@ export function showTale(options: TaleOptions): void {
     dialog.close();
     dialog.remove();
     gameAudio.hold(false);
-    options.onDone(skipped, () => {});
+    options.onDone(skipped, () => undefined);
   };
 
   next.addEventListener("click", () => {

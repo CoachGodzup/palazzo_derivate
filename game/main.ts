@@ -1,13 +1,12 @@
 // Lo stile va caricato prima di MathLive: dichiara i font matematici
 // (`--ML__static-fonts`), che MathLive altrimenti cerca in una cartella che
 // Vite non serve.
-import "./styles/style.css";
+import "./styles/index.css";
 import "mathlive";
 import type { MathfieldElement } from "mathlive";
 import campaign from "../content/campaign.json";
-import { gameAudio } from "./audio/engine";
-import { ambientTracks, musicFile, musicFor } from "./audio/tracks";
-import { PORTRAITS, portrait, showDialogue, speakerName, type Speaker } from "./story/dialogue";
+import { DUEL_AFTER } from "../fighter/themes";
+import { byId as element, query } from "../shared/dom";
 import {
   LANGS,
   applyStaticTranslations,
@@ -21,8 +20,28 @@ import {
   type Lang,
 } from "../shared/i18n";
 import { mountKeyboard } from "../shared/keyboard";
-import { plainScene } from "./rooms/plain";
+import { verifyDerivative, type VerificationStatus } from "../shared/verify";
+import { gameAudio } from "./audio/engine";
+import { ambientTracks, musicFile, musicFor } from "./audio/tracks";
+import { DEMO_ENDS_AFTER_DUEL } from "./config/demo";
+import { sessionSettings } from "./config/session";
+import { duelDue, duelRecord, duelRequested, openDuel, resetDuel, sealWon } from "./duel/duel";
+import { duelDebugTool } from "./duel/duel-debug";
 import { initPreview, isPreview, roomSearch } from "./preview/preview";
+import { BAZAAR } from "./rooms/bazaar";
+import { COURT } from "./rooms/court";
+import { FOUNTAINS } from "./rooms/fountains";
+import { HAMMAM } from "./rooms/hammam";
+import { KITCHEN } from "./rooms/kitchen";
+import { MADRASA } from "./rooms/madrasa";
+import { MIRRORS } from "./rooms/mirrors";
+import { OBSERVATORY } from "./rooms/observatory";
+import { plainScene } from "./rooms/plain";
+import { TIME } from "./rooms/time";
+import { TOWER } from "./rooms/tower";
+import { TREASURE } from "./rooms/treasure";
+import { frameScene, mountScene, type MechanismKind, type SceneDefinition } from "./scene/scene";
+import { PORTRAITS, portrait, showDialogue, speakerName, type Speaker } from "./story/dialogue";
 import {
   prologueRequested,
   showDemoEnd,
@@ -30,25 +49,7 @@ import {
   showPassageStory,
   showPrologue,
 } from "./story/prologue";
-import { DEMO_ENDS_AFTER_DUEL } from "./config/demo";
 import { showTangentLesson, tangentLessonSeen } from "./story/tangent";
-import { frameScene, mountScene, type MechanismKind, type SceneDefinition } from "./scene/scene";
-import { COURT } from "./rooms/court";
-import { BAZAAR } from "./rooms/bazaar";
-import { HAMMAM } from "./rooms/hammam";
-import { KITCHEN } from "./rooms/kitchen";
-import { MADRASA } from "./rooms/madrasa";
-import { FOUNTAINS } from "./rooms/fountains";
-import { MIRRORS } from "./rooms/mirrors";
-import { OBSERVATORY } from "./rooms/observatory";
-import { TIME } from "./rooms/time";
-import { TREASURE } from "./rooms/treasure";
-import { TOWER } from "./rooms/tower";
-import { verifyDerivative, type VerificationStatus } from "../shared/verify";
-import { duelDue, duelRecord, duelRequested, openDuel, resetDuel, sealWon } from "./duel/duel";
-import { duelDebugTool } from "./duel/duel-debug";
-import { DUEL_AFTER } from "../fighter/themes";
-import { sessionSettings } from "./config/session";
 
 interface Mechanism {
   id: string;
@@ -157,6 +158,12 @@ interface DemoState {
   mechanisms: Record<string, MechanismProgress>;
 }
 
+/** Lo stato come arriva da `localStorage`: può essere vecchio o manomesso, si controlla campo per campo. */
+interface StoredState {
+  version?: unknown;
+  mechanisms?: Record<string, Partial<Record<keyof MechanismProgress, unknown>> | null>;
+}
+
 const SCENES: Record<string, SceneDefinition> = {
   court: COURT,
   kitchen: KITCHEN,
@@ -209,8 +216,8 @@ function selectRoom(): Room {
  */
 function resumeRoom(): Room | undefined {
   const pending = sequence.find((candidate) => !isStoredRoomComplete(candidate));
-  const afterDuel = pending === undefined || pending === chapters[duelIndex + 1];
-  if (afterDuel && treasureDue()) return treasureRoom;
+  const pastDuel = pending === undefined || pending === chapters[duelIndex + 1];
+  if (pastDuel && treasureDue()) return treasureRoom;
   return pending ?? (DEMO_ENDS_AFTER_DUEL ? sequence.at(-1) : undefined);
 }
 
@@ -243,19 +250,13 @@ const roomIndex = sequence.indexOf(room);
  * Il capitolo successivo. Il tesoro porta al capitolo dopo il duello; le altre
  * stanze segrete, e nella demo la sala del duello, non ne hanno.
  */
-const nextRoom =
-  roomIndex >= 0 ? sequence[roomIndex + 1] : room === treasureRoom ? afterDuelRoom : undefined;
+const roomAfterSecret = room === treasureRoom ? afterDuelRoom : undefined;
+const nextRoom = roomIndex >= 0 ? sequence[roomIndex + 1] : roomAfterSecret;
 const mechanisms = mainMechanisms(room);
 const scene = SCENES[room.scene] ?? plainScene(mechanisms.map((mechanism) => mechanism.icon));
 const STORAGE_KEY = storageKey(room);
 const ENTERED_KEY = `palazzo-derivate:gioco-entered:${room.slug}`;
 const MAX_SCORE = mechanisms.length * 100;
-
-function element<T extends HTMLElement = HTMLElement>(id: string): T {
-  const found = document.getElementById(id);
-  if (!found) throw new Error(`Elemento mancante: ${id}`);
-  return found as T;
-}
 
 function emptyProgress(): MechanismProgress {
   return {
@@ -280,7 +281,7 @@ function loadState(target: Room = room): DemoState {
   try {
     const raw = window.localStorage.getItem(storageKey(target));
     if (!raw) return freshState(target);
-    const saved = JSON.parse(raw) as Partial<DemoState>;
+    const saved = JSON.parse(raw) as StoredState;
     if (saved.version !== data.version || !saved.mechanisms) return freshState(target);
     const state = freshState(target);
     for (const mechanism of mainMechanisms(target)) {
@@ -451,10 +452,10 @@ function fillPage(
 ): void {
   const corrected = complete && Boolean(fix);
   sheet.classList.toggle("is-corrected", corrected);
-  const wrong = sheet.querySelector<HTMLElement>(".notebook-wrong")!;
-  wrong.replaceChildren(document.createElement(corrected ? "s" : "span"));
-  wrong.firstElementChild!.textContent = `“${text}”`;
-  const fixLine = sheet.querySelector<HTMLElement>(".notebook-fix")!;
+  const formula = document.createElement(corrected ? "s" : "span");
+  formula.textContent = `“${text}”`;
+  query(sheet, ".notebook-wrong").replaceChildren(formula);
+  const fixLine = query(sheet, ".notebook-fix");
   fixLine.hidden = !corrected || !fix;
   fixLine.textContent = fix ?? "";
 }
@@ -463,9 +464,10 @@ function showPage(): void {
   if (!room.page) return;
   const complete = isRoomComplete();
   fillPage(element("page-sheet"), room.page, room.pageFix, complete);
-  const state = !complete ? "" : room.pageFix ? "Fixed" : "True";
-  element("page-title").textContent = t(`page.title${state}`);
-  element("page-note").textContent = t(`page.note${state}`);
+  const truth = room.pageFix ? "Fixed" : "True";
+  const variant = complete ? truth : "";
+  element("page-title").textContent = t(`page.title${variant}`);
+  element("page-note").textContent = t(`page.note${variant}`);
   markPageFound();
   renderPageObject();
   gameAudio.play("page");
@@ -478,9 +480,10 @@ function showPage(): void {
 function renderCollection(): void {
   const found = foundPages();
   const withPage = sequence.filter((target) => target.page);
+  const collected = withPage.filter((target) => found.has(target.slug));
   const list = element<HTMLOListElement>("collection-list");
   list.replaceChildren();
-  for (const target of withPage.filter((t) => found.has(t.slug))) {
+  for (const target of collected) {
     const complete = target === room ? isRoomComplete() : isStoredRoomComplete(target);
     const item = document.createElement("li");
     const where = document.createElement("small");
@@ -489,12 +492,12 @@ function renderCollection(): void {
     sheet.className = "notebook-page";
     sheet.innerHTML =
       '<p class="notebook-wrong"></p><span class="notebook-sign"></span><p class="notebook-fix" hidden></p>';
-    sheet.querySelector(".notebook-sign")!.textContent = t("page.seal");
-    fillPage(sheet, target.page!, target.pageFix, complete);
+    query(sheet, ".notebook-sign").textContent = t("page.seal");
+    fillPage(sheet, target.page ?? "", target.pageFix, complete);
     item.append(where, sheet);
     list.append(item);
   }
-  const count = withPage.filter((t) => found.has(t.slug)).length;
+  const count = collected.length;
   element("collection-count").textContent =
     count === 0
       ? t("rules.collectionEmpty")
@@ -527,7 +530,8 @@ function updateCarousel(): void {
   const row = element("device-row");
   const track = element("device-track");
   const scrollable = track.scrollWidth > track.clientWidth + 1;
-  const [prev, next] = [...row.querySelectorAll<HTMLButtonElement>(".carousel-arrow")];
+  const prev = query<HTMLButtonElement>(row, ".is-prev");
+  const next = query<HTMLButtonElement>(row, ".is-next");
   prev.hidden = !scrollable;
   next.hidden = !scrollable;
   prev.disabled = track.scrollLeft <= 1;
@@ -552,25 +556,29 @@ function bindCarousel(): void {
   updateCarousel();
 }
 
+/** Stato di un meccanismo in parole: per esteso (etichetta) e in breve (sul pulsante). */
+function deviceText(mechanism: Mechanism): { label: string; status: string } {
+  const { solved, score } = progressOf(mechanism.id);
+  if (solved)
+    return { label: t("device.solvedLabel", { score }), status: t("device.solved", { score }) };
+  if (isLocked(mechanism)) {
+    const count = numberWord(mechanisms.length - 1);
+    return { label: t("device.lockedLabel", { count }), status: t("device.locked", { count }) };
+  }
+  return { label: t("device.todoLabel"), status: t("device.off", { rule: mechanism.rule }) };
+}
+
 function deviceCard(mechanism: Mechanism): HTMLButtonElement {
   const progress = progressOf(mechanism.id);
   const button = document.createElement("button");
   button.type = "button";
   const locked = isLocked(mechanism);
+  const text = deviceText(mechanism);
   button.className = `device${progress.solved ? " is-solved" : ""}${locked ? " is-locked" : ""}`;
   button.disabled = locked;
   button.dataset.kind = mechanism.kind;
   button.dataset.mechanismId = mechanism.id;
-  button.setAttribute(
-    "aria-label",
-    `${mechanism.name}. ${
-      progress.solved
-        ? t("device.solvedLabel", { score: progress.score })
-        : locked
-          ? t("device.lockedLabel", { count: numberWord(mechanisms.length - 1) })
-          : t("device.todoLabel")
-    }.`,
-  );
+  button.setAttribute("aria-label", `${mechanism.name}. ${text.label}.`);
   button.addEventListener("click", () => openPuzzle(mechanism));
 
   const icon = document.createElement("span");
@@ -584,11 +592,7 @@ function deviceCard(mechanism: Mechanism): HTMLButtonElement {
 
   const status = document.createElement("span");
   status.className = "device-status";
-  status.textContent = progress.solved
-    ? t("device.solved", { score: progress.score })
-    : locked
-      ? t("device.locked", { count: numberWord(mechanisms.length - 1) })
-      : t("device.off", { rule: mechanism.rule });
+  status.textContent = text.status;
 
   button.append(icon, name, status);
   return button;
@@ -724,6 +728,13 @@ function setSubmitLabel(label: string, icon: string): void {
   submit.append(text, rune);
 }
 
+const FEEDBACK_ICONS: Record<VerificationStatus, string> = {
+  correct: "✓",
+  incorrect: "↻",
+  syntax_error: "!",
+  unsupported_expression: "!",
+};
+
 function showFeedback(result: { status: VerificationStatus | "correct"; message: string }): void {
   const feedback = element<HTMLDivElement>("verification-feedback");
   feedback.className = `feedback ${result.status}`;
@@ -731,7 +742,7 @@ function showFeedback(result: { status: VerificationStatus | "correct"; message:
   const icon = document.createElement("span");
   icon.className = "feedback-icon";
   icon.setAttribute("aria-hidden", "true");
-  icon.textContent = result.status === "correct" ? "✓" : result.status === "incorrect" ? "↻" : "!";
+  icon.textContent = FEEDBACK_ICONS[result.status];
   const copy = document.createElement("span");
   copy.className = "feedback-copy";
   if (result.status === "correct") {
@@ -1484,7 +1495,8 @@ function bindHudMenu(): void {
 function linesFor(when: string): RoomLine[] {
   // Col duello spento dal docente l'eco non parla, anche se c'è un esito vecchio.
   const duel = sessionSettings().duel.enabled ? duelRecord()?.migliore : undefined;
-  const outcome = duel === "vinto" ? "vinto" : duel ? "perso" : undefined;
+  const lost = duel ? "perso" : undefined;
+  const outcome = duel === "vinto" ? "vinto" : lost;
   return (room.lines ?? []).filter(
     (line) => line.when === when && (!line.duel || line.duel === outcome),
   );
@@ -1498,8 +1510,7 @@ function linesFor(when: string): RoomLine[] {
  */
 function speakAfterSolve(mechanism: Mechanism): void {
   if (isRoomComplete()) return;
-  const solvedCount = mechanisms.filter((m) => progressOf(m.id).solved).length;
-  const lines = [...linesFor(`progress:${solvedCount}`), ...linesFor(`solved:${mechanism.id}`)];
+  const lines = [...linesFor(`progress:${solvedCount()}`), ...linesFor(`solved:${mechanism.id}`)];
   if (lines.length === 0) return;
   // Il dialogo parte quando la finestra dell'enigma si è chiusa e la scena si
   // muove; se nel frattempo il giocatore ha aperto un'altra finestra, aspetta.
@@ -1517,6 +1528,17 @@ function goToRoom(slug: string): void {
   window.location.search = roomSearch(slug);
 }
 
+/** Simbolo e nota di un capitolo sulla mappa. */
+function mapStatus(chapter: { complete: boolean; current: boolean; open: boolean }): {
+  mark: string;
+  note: string;
+} {
+  if (chapter.complete) return { mark: "★", note: t("map.completed") };
+  const note = chapter.open ? "" : t("map.closed");
+  if (chapter.current) return { mark: "●", note };
+  return { mark: chapter.open ? "›" : "🔒", note };
+}
+
 /** Mappa del palazzo: i nove capitoli, con quelli completati, aperti e chiusi. */
 function renderMap(): void {
   const list = element<HTMLOListElement>("map-list");
@@ -1529,12 +1551,12 @@ function renderMap(): void {
     item.className = `map-item${complete ? " is-complete" : ""}${current ? " is-current" : ""}`;
     const label = `${chapterNumber(target)} · ${target.name}`;
     const hour = document.createElement("small");
-    const state = complete ? t("map.completed") : open ? "" : t("map.closed");
-    hour.textContent = state ? `${target.hour} · ${state}` : target.hour;
+    const { mark: symbol, note } = mapStatus({ complete, current, open });
+    hour.textContent = note ? `${target.hour} · ${note}` : target.hour;
     const mark = document.createElement("span");
     mark.className = "map-mark";
     mark.setAttribute("aria-hidden", "true");
-    mark.textContent = complete ? "★" : current ? "●" : open ? "›" : "🔒";
+    mark.textContent = symbol;
     // In anteprima ogni capitolo si può aprire dalla mappa.
     if ((open || isPreview) && !current) {
       const link = document.createElement("a");
@@ -1593,9 +1615,8 @@ function applyRoomCopy(): void {
 
   const nextButton = element<HTMLButtonElement>("next-room");
   nextButton.hidden = !nextRoom;
-  element("next-room-label").textContent = nextRoom
-    ? (copy.next ?? t("completion.next", { name: nextRoom.name }))
-    : "";
+  const nextLabel = nextRoom && (copy.next ?? t("completion.next", { name: nextRoom.name }));
+  element("next-room-label").textContent = nextLabel ?? "";
   // Con una stanza successiva il passaggio è l'azione principale.
   if (nextRoom) element("close-completion").className = "text-button";
 
@@ -1606,9 +1627,7 @@ function applyRoomCopy(): void {
   const finaleRoom = Boolean(scene.finale);
   element("room-next-label").textContent = finaleRoom
     ? t("completion.finale")
-    : nextRoom
-      ? (copy.next ?? t("completion.next", { name: nextRoom.name }))
-      : t("completion.review");
+    : (nextLabel ?? t("completion.review"));
   if (finaleRoom && isRoomComplete()) element("room-stage").classList.add("is-admiring");
   element("room-next-button").addEventListener("click", () => {
     gameAudio.play("click");
@@ -1674,7 +1693,7 @@ function start(): void {
   frame();
   // MathLive disegna la funzione dopo `setValue`: si misura quando il campo cambia.
   const formulaObserver = new ResizeObserver(fitFormula);
-  formulaObserver.observe(element("function-field").parentElement!);
+  formulaObserver.observe(query(document, ".formula-row"));
   formulaObserver.observe(element("function-field"));
   // Il prologo di Sherazade e l'arrivo precedono il benvenuto alla prima entrata nella corte
   // (o con `?prologo`).

@@ -31,22 +31,21 @@
  * emblemi, crepe, braci, bracieri, maioliche, decori, foglie, il leggio e
  * l'onda. Crediti in `CREDITS.md`.
  */
-import "./time.css";
-import { musicFile } from "../audio/tracks";
-import type { SceneDefinition } from "../scene/scene";
-import { sky, skyline } from "./parts/sky";
+import glow from "../assets/sky/glow.png";
+import skylineDay from "../assets/sky/skyline-day.png";
+import skylineNight from "../assets/sky/skyline-night.png";
 import book from "../assets/time/book.png";
 import quill from "../assets/time/quill.png";
 import sandclockRaw from "../assets/time/sandclock.svg?raw";
 import sealRing from "../assets/time/seal-ring.png";
-import glow from "../assets/sky/glow.png";
-import { sandSurface } from "../scene/effects/sand";
-import skylineDay from "../assets/sky/skyline-day.png";
-import skylineNight from "../assets/sky/skyline-night.png";
 import gearBrass from "../assets/tower/kenney/gear_brass.svg";
 import gearCopper from "../assets/tower/kenney/gear_copper.svg";
 import star from "../assets/tower/kenney/star.svg";
+import { musicFile } from "../audio/tracks";
+import { sandSurface } from "../scene/effects/sand";
+import type { SceneDefinition } from "../scene/scene";
 import { INK, at, group, image, line } from "../scene/svg";
+import { sky, skyline } from "./parts/sky";
 
 /** Quota del pavimento, uguale a quella della torre. */
 const FLOOR = 522;
@@ -341,11 +340,14 @@ interface Tile {
   cx: number;
 }
 const TILES: Tile[] = [];
+/** Quota della riga `j` del pavimento. */
+const floorRow = (j: number): number => FLOOR_ROWS[j] ?? FLOOR;
 for (let j = 0; j < FLOOR_ROWS.length - 1; j += 1) {
-  const [y0, y1] = [FLOOR_ROWS[j], FLOOR_ROWS[j + 1]];
+  const y0 = floorRow(j);
+  const y1 = floorRow(j + 1);
   const reach = Math.ceil(1500 / (FLOOR_TILE * ((y0 - FLOOR_VY) / (FLOOR - FLOOR_VY))));
   for (let i = -reach; i < reach; i += 1) {
-    const corners = [
+    const corners: [number, number][] = [
       [floorX(i, y0), y0],
       [floorX(i + 1, y0), y0],
       [floorX(i + 1, y1), y1],
@@ -355,7 +357,7 @@ for (let j = 0; j < FLOOR_ROWS.length - 1; j += 1) {
       i,
       j,
       points: corners.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(" "),
-      cx: (corners[0][0] + corners[2][0]) / 2,
+      cx: (floorX(i, y0) + floorX(i + 1, y1)) / 2,
     });
   }
 }
@@ -367,23 +369,25 @@ for (let j = 0; j < FLOOR_ROWS.length - 1; j += 1) {
  */
 const CARPET_HALF = 3;
 const CARPET_TOP = FLOOR + 6;
-const CARPET_NEAR = FLOOR_ROWS[4];
+const CARPET_NEAR = floorRow(4);
 const carpetSide = (side: -1 | 1, from: number, to: number): string =>
   `M ${floorX(side * CARPET_HALF, from).toFixed(1)} ${from} L ${floorX(side * CARPET_HALF, to).toFixed(1)} ${to.toFixed(1)}`;
 
 /** Pavimento a scacchi di marmo e lapislazzuli, in prospettiva verso il portale. */
 function floor(): string {
   const tiles = TILES.map(({ i, j, points }) => {
-    const fill = (i + j) % 2 === 0 ? IVORY : (((i + j) % 4) + 4) % 4 === 1 ? LAPIS : TURQUOISE;
+    const colored = (((i + j) % 4) + 4) % 4 === 1 ? LAPIS : TURQUOISE;
+    const fill = (i + j) % 2 === 0 ? IVORY : colored;
     return `<polygon points="${points}" fill="${fill}" stroke="#b8923e" stroke-width="2"/>`;
   }).join("");
   // Un tappeto davanti al portale, rosso scuro con bordo d'oro.
-  const corners = [
+  const carpetCorners: [number, number][] = [
     [-CARPET_HALF, CARPET_TOP],
     [CARPET_HALF, CARPET_TOP],
     [CARPET_HALF, CARPET_NEAR],
     [-CARPET_HALF, CARPET_NEAR],
-  ]
+  ];
+  const corners = carpetCorners
     .map(([i, y]) => `${floorX(i, y).toFixed(1)},${y.toFixed(1)}`)
     .join(" ");
   const carpet = `<polygon points="${corners}" fill="#9c2a2a" stroke="${GOLD}" stroke-width="5"/>`;
@@ -420,7 +424,10 @@ function startDefrag(): void {
   const next = random(98);
   const scramble = (): void => {
     for (const block of blocks) {
-      block.setAttribute("class", DEFRAG_STATES[Math.floor(next() * DEFRAG_STATES.length)]);
+      block.setAttribute(
+        "class",
+        DEFRAG_STATES[Math.floor(next() * DEFRAG_STATES.length)] ?? "df-free",
+      );
     }
   };
   let cursor = 0;
@@ -440,7 +447,7 @@ function startDefrag(): void {
       return;
     }
     blocks[cursor - 1]?.setAttribute("class", "df-opt");
-    blocks[cursor].setAttribute("class", "df-read");
+    blocks[cursor]?.setAttribute("class", "df-read");
     cursor += 1;
     defragTimer = window.setTimeout(tick, DEFRAG_STEP_MS);
   };
@@ -551,11 +558,11 @@ function portal(): string {
       )
       .join("");
   const imposts = [
-    [jambLeft - 14, doorLeft + 6],
-    [doorRight - 6, jambRight + 14],
+    { x0: jambLeft - 14, x1: doorLeft + 6 },
+    { x0: doorRight - 6, x1: jambRight + 14 },
   ]
     .map(
-      ([x0, x1]) =>
+      ({ x0, x1 }) =>
         rect(x0, impost - 14, x1 - x0, 16, IVORY, ` stroke="${INK}" stroke-width="4"`) +
         line(`M ${x0 + 4} ${impost - 6} H ${x1 - 4}`, GOLD, 3),
     )

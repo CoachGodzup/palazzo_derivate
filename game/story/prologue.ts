@@ -15,34 +15,34 @@
  *   tre tavole (il destino del Visir, lasciato aperto come nel documento, il
  *   ladro all'alba e la chiusa di Sherazade). Suona il brano della vittoria.
  */
-import { showArrival } from "./arrival";
-import { gameAudio } from "../audio/engine";
-import { musicFile } from "../audio/tracks";
-import { showTale, type TalePlate } from "./book";
-import { showDialogue, type DialogueLine } from "./dialogue";
 import { catalogValue, t } from "../../shared/i18n";
+import cover from "../assets/prologue/copertina.jpg";
+import mechanism from "../assets/prologue/meccanismo.jpg";
 import plate1 from "../assets/prologue/tavola-1.jpg";
 import plate2 from "../assets/prologue/tavola-2.jpg";
 import plate3 from "../assets/prologue/tavola-3.jpg";
-import mechanism from "../assets/prologue/meccanismo.jpg";
-import cover from "../assets/prologue/copertina.jpg";
+import bazar from "../assets/tavole/bazar.jpg";
+import campane from "../assets/tavole/campane.jpg";
 import corte from "../assets/tavole/corte.jpg";
 import cucina from "../assets/tavole/cucina.jpg";
-import fontane from "../assets/tavole/fontane.jpg";
-import bazar from "../assets/tavole/bazar.jpg";
-import torre from "../assets/tavole/torre.jpg";
-import specchi from "../assets/tavole/specchi.jpg";
-import campane from "../assets/tavole/campane.jpg";
-import osservatorio from "../assets/tavole/osservatorio.jpg";
-import tesoro from "../assets/tavole/tesoro.jpg";
-import madrasa from "../assets/tavole/madrasa.jpg";
-import visir from "../assets/tavole/visir.jpg";
 import finaleAcqua from "../assets/tavole/finale-acqua.jpg";
-import finaleOmbre from "../assets/tavole/finale-ombre.jpg";
-import finaleIngranaggi from "../assets/tavole/finale-ingranaggi.jpg";
-import finaleStelle from "../assets/tavole/finale-stelle.jpg";
-import finaleDestino from "../assets/tavole/finale-destino.jpg";
 import finaleAlba from "../assets/tavole/finale-alba.jpg";
+import finaleDestino from "../assets/tavole/finale-destino.jpg";
+import finaleIngranaggi from "../assets/tavole/finale-ingranaggi.jpg";
+import finaleOmbre from "../assets/tavole/finale-ombre.jpg";
+import finaleStelle from "../assets/tavole/finale-stelle.jpg";
+import fontane from "../assets/tavole/fontane.jpg";
+import madrasa from "../assets/tavole/madrasa.jpg";
+import osservatorio from "../assets/tavole/osservatorio.jpg";
+import specchi from "../assets/tavole/specchi.jpg";
+import tesoro from "../assets/tavole/tesoro.jpg";
+import torre from "../assets/tavole/torre.jpg";
+import visir from "../assets/tavole/visir.jpg";
+import { gameAudio } from "../audio/engine";
+import { musicFile } from "../audio/tracks";
+import { showArrival } from "./arrival";
+import { showTale, type TalePlate } from "./book";
+import { showDialogue, type DialogueLine } from "./dialogue";
 
 const SEEN_KEY = "palazzo-derivate:prologo-visto";
 
@@ -68,7 +68,10 @@ const FINALE_IMAGES = [finaleAcqua, finaleOmbre, finaleIngranaggi, finaleStelle,
 /** Le tavole dopo il riepilogo (`story.finale.epilogue`), prima della chiusa. */
 const EPILOGUE_IMAGES = [finaleDestino, finaleAlba];
 
-type CatalogPlate = { alt: string; text: string };
+interface CatalogPlate {
+  alt: string;
+  text: string;
+}
 
 /** Le tavole di una chiave del catalogo (testi) con le loro immagini, nell'ordine. */
 const withImages = (key: string, images: string[]): TalePlate[] =>
@@ -222,7 +225,8 @@ function passageStory(room: PassageRoom, onDone: () => void): void {
  */
 function finaleStory(onDone: () => void, treasure = false, restart?: () => void): void {
   const epilogue = withImages("story.finale.epilogue", EPILOGUE_IMAGES);
-  if (treasure) epilogue[1] = { ...epilogue[1], text: t("story.finale.dawnTreasure") };
+  const dawn = epilogue[1];
+  if (treasure && dawn) epilogue[1] = { ...dawn, text: t("story.finale.dawnTreasure") };
   showTale({
     label: t("story.finale.closeLabel"),
     variant: "is-finale",

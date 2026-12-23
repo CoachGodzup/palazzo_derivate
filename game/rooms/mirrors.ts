@@ -39,9 +39,6 @@
  * codice nicchie, pavimento, cornici d'ottone lisce, fasci e raccordi. Crediti
  * in `CREDITS.md`.
  */
-import "./mirrors.css";
-import type { SceneDefinition } from "../scene/scene";
-import { sky } from "./parts/sky";
 import crest from "../assets/mirrors/crest.png";
 import echoFrame from "../assets/mirrors/echoes_frame_tall.svg";
 import facetsLeaf from "../assets/mirrors/facets_anta.svg";
@@ -51,21 +48,23 @@ import iconFacets from "../assets/mirrors/icon_facets.svg";
 import iconTwin from "../assets/mirrors/icon_twin.svg";
 import lanternsOff from "../assets/mirrors/lanterne_off.svg";
 import lanternsOn from "../assets/mirrors/lanterne_on.svg";
+import rosette from "../assets/mirrors/rosone.svg";
+import shatteredPost from "../assets/mirrors/shattered_montante.webp";
 import paneCracked from "../assets/mirrors/shattered_pane_cracked.svg";
 import paneWhole from "../assets/mirrors/shattered_pane_whole.svg";
-import rosette from "../assets/mirrors/rosone.svg";
 import shardA from "../assets/mirrors/shattered_shard_a.svg";
 import shardB from "../assets/mirrors/shattered_shard_b.svg";
 import shardC from "../assets/mirrors/shattered_shard_c.svg";
-import shatteredPost from "../assets/mirrors/shattered_montante.webp";
 import shatteredRail from "../assets/mirrors/shattered_traversa.webp";
 import tessera from "../assets/mirrors/tessera.svg";
 import twinChain from "../assets/mirrors/twin_chain.svg";
 import twinTable from "../assets/mirrors/twin_tavolino.webp";
-import sunOrange from "../assets/sky/sun-orange.png";
 import doorLeft from "../assets/portale/door-left.svg";
 import doorRight from "../assets/portale/door-right.svg";
 import portal from "../assets/portale/portal.svg";
+import sunOrange from "../assets/sky/sun-orange.png";
+import type { SceneDefinition } from "../scene/scene";
+import { sky } from "./parts/sky";
 
 /** Quota del pavimento, uguale a quella della torre. */
 const FLOOR = 522;

@@ -372,7 +372,9 @@ export function waterSurface(
     squash = SQUASH,
   } = options;
   const seed = fixedSeed ?? (seedCounter++ * 0.37) % 5;
-  const mode = ground ? 3 : fall ? (fall.turn ? 2 : 1) : 0;
+  const fallMode = fall?.turn ? 2 : 1;
+  const flatMode = fall ? fallMode : 0;
+  const mode = ground ? 3 : flatMode;
   const edge = fall ? `${fall.top},${fall.bottom},${fall.foam === false ? 0 : 1}` : "0,0,0";
   return (
     `<foreignObject width="${width}" height="${height}">` +

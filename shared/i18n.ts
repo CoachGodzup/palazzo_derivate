@@ -11,9 +11,9 @@
  * - La lingua si sceglie con `?lang=`, poi la scelta salvata, poi la lingua
  *   del browser; altrimenti l'italiano. Cambiarla ricarica la pagina.
  */
-import it from "../content/locales/it.json";
-import en from "../content/locales/en.json";
 import enCampaign from "../content/locales/campaign/en.json";
+import en from "../content/locales/en.json";
+import it from "../content/locales/it.json";
 
 export const LANGS = ["it", "en"] as const;
 export type Lang = (typeof LANGS)[number];
@@ -30,13 +30,13 @@ const isLang = (value: unknown): value is Lang => LANGS.includes(value as Lang);
 export function detectLang(): Lang {
   if (typeof window === "undefined") return DEFAULT_LANG;
   const fromQuery = new URLSearchParams(window.location.search).get("lang");
-  let stored: string | null = null;
+  let stored: string | null;
   try {
     stored = window.localStorage.getItem(STORAGE_KEY);
   } catch {
     stored = null;
   }
-  const fromBrowser = window.navigator?.language?.split("-")[0];
+  const fromBrowser = window.navigator.language.split("-")[0];
   for (const candidate of [fromQuery, stored, fromBrowser]) {
     if (!isLang(candidate)) continue;
     // Chi arriva con `?lang=` la ritrova passando di capitolo in capitolo.
@@ -145,7 +145,9 @@ export function applyStaticTranslations(root: ParentNode = document): void {
 }
 
 /** Un oggetto di testi tradotti: ogni campo stringa sostituisce l'originale. */
-type Overlay = { [key: string]: string | string[] | Overlay | Overlay[] | undefined };
+interface Overlay {
+  [key: string]: string | string[] | Overlay | Overlay[] | undefined;
+}
 
 function merge<T>(base: T, overlay: unknown): T {
   if (overlay === undefined || overlay === null) return base;

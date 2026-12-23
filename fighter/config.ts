@@ -76,12 +76,11 @@ export const DIFFICULTY_RANK: Record<Difficulty, number> = { easy: 0, medium: 1,
 
 export function comboMultiplier(combo: number): number {
   const table = BALANCE.comboMultipliers;
-  return table[Math.min(Math.max(combo, 1), table.length) - 1];
+  return table[Math.min(Math.max(combo, 1), table.length) - 1] ?? 1;
 }
 
 export function attackForCombo(combo: number): AttackLevel | null {
-  if (combo >= 5) return BALANCE.attacks[5];
-  return BALANCE.attacks[combo] ?? null;
+  return BALANCE.attacks[Math.min(combo, 5)] ?? null;
 }
 
 /**

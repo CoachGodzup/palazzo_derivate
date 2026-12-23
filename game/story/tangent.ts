@@ -11,15 +11,15 @@
  * Il grafico è un SVG disegnato in codice, uno dei casi in cui un disegno è
  * indispensabile (`docs/design/style.md`, sezione 7).
  */
-import "./tangent.css";
-import { gameAudio } from "../audio/engine";
+import { query } from "../../shared/dom";
 import { formatNumber, quote, t } from "../../shared/i18n";
+import { gameAudio } from "../audio/engine";
 
 const SEEN_KEY = "palazzo-derivate:tangente-vista";
 
 /** I passi del cursore: il secondo punto si avvicina a P. */
-const STEPS = [1, 0.5, 0.1, 0.01, 0.001];
-const POINTS = [1, 2, 3];
+const STEPS = [1, 0.5, 0.1, 0.01, 0.001] as const;
+const POINTS = [1, 2, 3] as const;
 
 // Piano cartesiano: x da -0,4 a 4,4; y da -1,5 a 17.
 const W = 320;
@@ -113,7 +113,7 @@ export function showTangentLesson(onDone: () => void): void {
     <button class="primary-button tangent-done" type="button">${t("tangent.done")} <span aria-hidden="true">→</span></button>`;
   document.body.append(dialog);
 
-  const q = <T extends Element>(selector: string): T => dialog.querySelector<T>(selector)!;
+  const q = <T extends Element>(selector: string): T => query<T>(dialog, selector);
   const slider = q<HTMLInputElement>('input[type="range"]');
   const secant = q<SVGLineElement>(".tangent-secant");
   const rise = q<SVGLineElement>(".tangent-rise");
@@ -123,8 +123,8 @@ export function showTangentLesson(onDone: () => void): void {
   const pLabel = q<SVGTextElement>(".tangent-label-p");
   const qLabel = q<SVGTextElement>(".tangent-label-q");
 
-  let x0 = POINTS[0];
-  let h = STEPS[0];
+  let x0: number = POINTS[0];
+  let h: number = STEPS[0];
   let frame = 0;
 
   const set = (el: Element, attrs: Record<string, number>): void => {
@@ -182,16 +182,16 @@ export function showTangentLesson(onDone: () => void): void {
     }
     const startedAt = performance.now();
     const step = (now: number): void => {
-      const t = Math.min(1, (now - startedAt) / 450);
-      const eased = 1 - (1 - t) ** 3;
+      const progress = Math.min(1, (now - startedAt) / 450);
+      const eased = 1 - (1 - progress) ** 3;
       // Interpolazione logaritmica: da 1 a 0,001 il movimento resta regolare.
       draw(Math.exp(Math.log(from) + (Math.log(target) - Math.log(from)) * eased));
-      if (t < 1) frame = requestAnimationFrame(step);
+      if (progress < 1) frame = requestAnimationFrame(step);
     };
     frame = requestAnimationFrame(step);
   };
 
-  slider.addEventListener("input", () => moveTo(STEPS[Number(slider.value)]));
+  slider.addEventListener("input", () => moveTo(STEPS[Number(slider.value)] ?? h));
   for (const radio of dialog.querySelectorAll<HTMLInputElement>('input[name="tangent-p"]')) {
     radio.addEventListener("change", () => {
       x0 = Number(radio.value);

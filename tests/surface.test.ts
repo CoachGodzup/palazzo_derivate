@@ -17,7 +17,7 @@ describe("startSurfaces", () => {
 
   it("accende ogni effetto una volta sola", () => {
     const setTimeout = vi.fn();
-    vi.stubGlobal("window", { setTimeout });
+    vi.stubGlobal("window", { setTimeout, matchMedia: () => ({ matches: false }) });
     startSurfaces(effect);
     startSurfaces(effect);
     startSurfaces({ ...effect, className: "altra" });

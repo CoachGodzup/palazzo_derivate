@@ -5,10 +5,10 @@
  * I colori dell'illustrazione sono qui; quelli dell'interfaccia in `theme.css`.
  */
 import arancioVespolate from "../assets/meridiane/arancio-vespolate.svg";
-import { sky } from "./parts/sky";
 import { waterSurface } from "../scene/effects/water";
 import type { Layout, MechanismKind, SceneDefinition } from "../scene/scene";
 import { INK, group, line, range } from "../scene/svg";
+import { sky } from "./parts/sky";
 
 const LANDSCAPE: Layout = {
   // Comincia in alto, sopra i merli del portale (y ~ 0), che in proporzione

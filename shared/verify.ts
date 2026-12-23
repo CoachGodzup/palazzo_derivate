@@ -105,7 +105,7 @@ export function moveFunctionPowers(source: string): string {
   let text = source;
   let match: RegExpExecArray | null;
   while ((match = head.exec(text))) {
-    const [whole, name, power] = match;
+    const [whole, name = "", power = ""] = match;
     const argStart = match.index + whole.length;
     let argEnd = -1;
     if (text[argStart] === "(") {
@@ -163,39 +163,45 @@ function splitIdentifiers(letters: string): string[] {
   return parts;
 }
 
+type Operator = Extract<Token, { kind: "op" }>["value"];
+
+const isOperator = (char: string): char is Operator => "+-*/^".includes(char);
+
+/** I caratteri consecutivi che rispettano `allowed`, a partire da `from`. */
+function run(source: string, from: number, allowed: RegExp): string {
+  let end = from;
+  while (end < source.length && allowed.test(source.charAt(end))) end += 1;
+  return source.slice(from, end);
+}
+
+function parseNumber(digits: string): number {
+  const value = Number(digits);
+  if (!Number.isFinite(value)) throw new ExpressionError("syntax", "Numero non valido.");
+  return value;
+}
+
 function tokenize(source: string): Token[] {
   const tokens: Token[] = [];
   let index = 0;
   while (index < source.length) {
-    const char = source[index];
+    const char = source.charAt(index);
     if (/\s/.test(char)) {
       index += 1;
       continue;
     }
     if (/\d/.test(char) || (char === "." && /\d/.test(source[index + 1] ?? ""))) {
-      let end = index;
-      let dots = 0;
-      while (end < source.length && (/\d/.test(source[end]) || source[end] === ".")) {
-        if (source[end] === ".") dots += 1;
-        end += 1;
-      }
-      if (dots > 1) throw new ExpressionError("syntax", "Numero non valido.");
-      const value = Number(source.slice(index, end));
-      if (!Number.isFinite(value)) throw new ExpressionError("syntax", "Numero non valido.");
-      tokens.push({ kind: "number", value });
-      index = end;
+      const digits = run(source, index, /[\d.]/);
+      tokens.push({ kind: "number", value: parseNumber(digits) });
+      index += digits.length;
       continue;
     }
     if (/[a-z]/.test(char)) {
-      let end = index;
-      while (end < source.length && /[a-z]/.test(source[end])) end += 1;
-      for (const value of splitIdentifiers(source.slice(index, end))) {
-        tokens.push({ kind: "ident", value });
-      }
-      index = end;
+      const letters = run(source, index, /[a-z]/);
+      for (const value of splitIdentifiers(letters)) tokens.push({ kind: "ident", value });
+      index += letters.length;
       continue;
     }
-    if (char === "+" || char === "-" || char === "*" || char === "/" || char === "^") {
+    if (isOperator(char)) {
       tokens.push({ kind: "op", value: char });
       index += 1;
       continue;
@@ -301,7 +307,8 @@ class Parser {
     }
     if (token.kind === "ident") {
       if (token.value === "x") return this.variable;
-      if (token.value in CONSTANTS) return CONSTANTS[token.value];
+      const constant = CONSTANTS[token.value];
+      if (constant !== undefined) return constant;
       const fn = FUNCTIONS[token.value];
       if (!fn) {
         throw new ExpressionError("unsupported", `Funzione non supportata: ${token.value}`);

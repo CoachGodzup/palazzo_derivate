@@ -36,23 +36,22 @@
  * i quattro strumenti, perché nessun pack li ha nello stile del gioco.
  * Crediti in `CREDITS.md`.
  */
-import "./observatory.css";
-import type { SceneDefinition } from "../scene/scene";
-import { sky } from "./parts/sky";
+import lanternsOn from "../assets/mirrors/lanterne_on.svg";
+import glintStar05 from "../assets/observatory/glint_star05.png";
+import glintStar06 from "../assets/observatory/glint_star06.png";
 import iconArmillary from "../assets/observatory/icon_armillary.svg";
 import iconAstrolabe from "../assets/observatory/icon_astrolabe.svg";
 import iconGlobe from "../assets/observatory/icon_globe.svg";
 import iconQuadrant from "../assets/observatory/icon_quadrant.svg";
-import glintStar05 from "../assets/observatory/glint_star05.png";
-import glintStar06 from "../assets/observatory/glint_star06.png";
 import polestar from "../assets/observatory/polestar.png";
 import star from "../assets/observatory/star.svg";
 import tessera from "../assets/observatory/tessera.svg";
-import lanternsOn from "../assets/mirrors/lanterne_on.svg";
-import glow from "../assets/sky/glow.png";
 import portal from "../assets/portale/portal.svg";
+import glow from "../assets/sky/glow.png";
+import type { SceneDefinition } from "../scene/scene";
 import { INK, at, group, image, range } from "../scene/svg";
 import { portalFrame } from "./parts/portal";
+import { sky } from "./parts/sky";
 
 /** Quota del pavimento, uguale a quella delle altre sale. */
 const FLOOR = 522;

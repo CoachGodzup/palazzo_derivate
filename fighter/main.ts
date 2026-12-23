@@ -2,6 +2,7 @@
 import "./lang";
 // Lo stile va caricato prima di MathLive: dichiara i suoi font statici.
 import "./style.css";
+import { byId as $ } from "../shared/dom";
 import "mathlive";
 import { Battle, type BattleEvent, type PlayerIndex } from "./battle";
 import { CHARACTERS, characterById, type Character } from "./characters";
@@ -20,12 +21,6 @@ import {
 } from "./sound";
 
 type Mode = "2p" | CpuLevel;
-
-const $ = <T extends HTMLElement = HTMLElement>(id: string): T => {
-  const node = document.getElementById(id);
-  if (!node) throw new Error(`Elemento mancante: #${id}`);
-  return node as T;
-};
 
 const params = new URLSearchParams(location.search);
 const choice: { mode: Mode; characters: [string, string] } = {
@@ -110,6 +105,11 @@ function setupGrid(): void {
   }
 }
 
+const pickLabel = (side: PlayerIndex): string => {
+  if (side === 0) return "Giocatore 1";
+  return choice.mode === "2p" ? "Giocatore 2" : `CPU ${choice.mode}`;
+};
+
 function renderRosters(): void {
   const secondName = choice.mode === "2p" ? "G2" : "CPU";
   for (const side of [0, 1] as const) {
@@ -120,8 +120,7 @@ function renderRosters(): void {
     box.replaceChildren();
     const tag = document.createElement("span");
     tag.className = "pick-tag";
-    tag.textContent =
-      side === 0 ? "Giocatore 1" : choice.mode === "2p" ? "Giocatore 2" : `CPU ${choice.mode}`;
+    tag.textContent = pickLabel(side);
     const name = document.createElement("strong");
     name.className = "pick-name";
     name.textContent = character.name;
@@ -204,14 +203,13 @@ function startBattle(): void {
   battle = new Battle(characters, seed);
   cpu = choice.mode === "2p" ? null : new CpuController(1, choice.mode, seededRandom(seed + 7));
   const current = battle;
-  panels = [0, 1].map(
-    (side) =>
-      new Panel(current.players[side], side === 1 && cpu !== null, label(side as PlayerIndex), {
-        submit: (answer) => submit(side as PlayerIndex, answer),
-        skip: () => dispatch(current.skip(side as PlayerIndex)),
-        special: () => dispatch(current.activateSpecial(side as PlayerIndex)),
-      }),
-  ) as [Panel, Panel];
+  const panelFor = (side: PlayerIndex): Panel =>
+    new Panel(current.players[side], side === 1 && cpu !== null, label(side), {
+      submit: (answer) => submit(side, answer),
+      skip: () => dispatch(current.skip(side)),
+      special: () => dispatch(current.activateSpecial(side)),
+    });
+  panels = [panelFor(0), panelFor(1)];
   $("panels").replaceChildren(...panels.map((panel) => panel.root));
   for (const side of [0, 1] as const) {
     $(`name-${side}`).textContent = `${label(side)} · ${characters[side].name}`;
@@ -229,7 +227,7 @@ function startBattle(): void {
 }
 
 function submit(side: PlayerIndex, answer: string): void {
-  if (!battle || battle.status !== "playing") return;
+  if (battle?.status !== "playing") return;
   const status = checkDerivativeAnswer(answer, battle.players[side].exercise);
   if (status === "syntax_error" || status === "unsupported_expression") {
     // Una formula incompleta non è un errore di matematica: la combo resta.
@@ -244,6 +242,8 @@ const shown: [Exercise | null, Exercise | null] = [null, null];
 
 function dispatch(events: BattleEvent[]): void {
   if (!battle || !panels) return;
+  const { players } = battle;
+  const answered = (player: PlayerIndex): Exercise => shown[player] ?? players[player].exercise;
   for (const event of events) {
     switch (event.type) {
       case "playing":
@@ -262,17 +262,17 @@ function dispatch(events: BattleEvent[]): void {
         break;
       case "correct":
         // Gli eventi arrivano prima del cambio di esercizio: `shown` è ancora quello risolto.
-        if (panels[event.player].isCpu) panels[event.player].showCpuAnswer(shown[event.player]!);
+        if (panels[event.player].isCpu) panels[event.player].showCpuAnswer(answered(event.player));
         panels[event.player].showPoints(event.points, event.multiplier, event.bonus);
         play("correct", 1 + 0.07 * Math.min(event.combo - 1, 6));
         break;
       case "wrong":
         // Gli eventi arrivano prima del cambio di esercizio: `shown` è ancora quello sbagliato.
-        panels[event.player].showWrong(event.lostCombo, shown[event.player]!);
+        panels[event.player].showWrong(event.lostCombo, answered(event.player));
         play("wrong", 1, 0.45);
         break;
       case "skip":
-        panels[event.player].showSkip(shown[event.player]!);
+        panels[event.player].showSkip(answered(event.player));
         break;
       case "attack": {
         const target = event.from === 0 ? 1 : 0;

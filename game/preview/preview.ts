@@ -13,7 +13,6 @@
  * Scorciatoie (fuori dai campi di testo e con i dialoghi chiusi): `[` e `]`
  * cambiano capitolo, `L` accende o spegne la scena.
  */
-import "./preview.css";
 
 interface PreviewRoom {
   slug: string;
@@ -91,9 +90,13 @@ export function initPreview(
   }
   select.addEventListener("change", () => go(select.value));
 
-  const back = button("Capitolo precedente ([)", "‹", () => previous && go(previous.slug));
+  const back = button("Capitolo precedente ([)", "‹", () => {
+    if (previous) go(previous.slug);
+  });
   back.disabled = !previous;
-  const forward = button("Capitolo successivo (])", "›", () => next && go(next.slug));
+  const forward = button("Capitolo successivo (])", "›", () => {
+    if (next) go(next.slug);
+  });
   forward.disabled = !next;
   const toggle = button("Accendi o spegni tutta la scena (L)", "", () =>
     setLit(toggle.getAttribute("aria-pressed") !== "true", toggle),

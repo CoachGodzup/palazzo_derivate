@@ -31,11 +31,6 @@
  * codice, senza shader; pavimento, nicchia, fornello, mensole, giare, ciotole,
  * ceppo, piedistallo e cupolette sono raccordi SVG. Crediti in `CREDITS.md`.
  */
-import "./kitchen.css";
-import type { SceneDefinition } from "../scene/scene";
-import { SCALES_ICON, scales } from "./parts/balance-art";
-import { sky } from "./parts/sky";
-import { steamSurface } from "../scene/effects/steam";
 import aglio from "../assets/kitchen/aglio.svg";
 import oven from "../assets/kitchen/forno.svg";
 import legna from "../assets/kitchen/legna.svg";
@@ -43,13 +38,17 @@ import melograno from "../assets/kitchen/melograno.svg";
 import mortaio from "../assets/kitchen/mortaio.svg";
 import paneCotto from "../assets/kitchen/pane-cotto.svg";
 import paneCrudo from "../assets/kitchen/pane-crudo.svg";
-import peperoncino from "../assets/kitchen/peperoncino.svg";
 import pentola from "../assets/kitchen/pentola.svg";
+import peperoncino from "../assets/kitchen/peperoncino.svg";
 import pestello from "../assets/kitchen/pestello-legno.svg";
 import cloud from "../assets/sky/cloud2.png";
 import dado from "../assets/tower/arch/dado.png";
+import { steamSurface } from "../scene/effects/steam";
+import type { SceneDefinition } from "../scene/scene";
 import { INK, at, ell, group, imageRounded as image, path, pointed } from "../scene/svg";
+import { SCALES_ICON, scales } from "./parts/balance-art";
 import { checkerFloor } from "./parts/checker-floor";
+import { sky } from "./parts/sky";
 
 /** Quota del pavimento, uguale a quella della torre. */
 const FLOOR = 522;

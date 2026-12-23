@@ -1,5 +1,5 @@
-import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
 import campaign from "../content/campaign.json";
 import { PLAIN_KINDS } from "../game/rooms/plain";
 import { equivalentExpressions, verifyDerivative } from "../shared/verify";
@@ -27,7 +27,7 @@ const rooms: Chapter[] = campaign.rooms;
 /** I capitoli in sequenza; le stanze segrete stanno a parte. */
 const chapters = rooms.filter((room) => !room.secret);
 const secretRooms = rooms.filter((room) => room.secret);
-const mechanismsOf = (index: number): Mechanism[] => chapters[index].mechanisms;
+const mechanismsOf = (index: number): Mechanism[] => chapters[index]!.mechanisms;
 const all = rooms.flatMap((room) => room.mechanisms);
 
 describe("contenuti della campagna", () => {

@@ -42,31 +42,30 @@
  * stelline di completamento: a stanza completata si accende il sole nel cielo, i
  * pesci tornano nella vasca e la canaletta luccica. Crediti in `CREDITS.md`.
  */
-import "./fountains.css";
-import type { SceneDefinition } from "../scene/scene";
-import { sky } from "./parts/sky";
-import { steamSurface } from "../scene/effects/steam";
-import { spraySurface, waterSurface, type SprayJet } from "../scene/effects/water";
 import anforaTerracotta from "../assets/fountains/anfora-terracotta.svg";
 import anforaTurchese from "../assets/fountains/anfora-turchese.svg";
-import calice from "../assets/fountains/calice.svg";
-import cavalletto from "../assets/fountains/cavalletto.svg";
 import bubbleDot from "../assets/fountains/bubble_dot.svg";
 import bubbleRing from "../assets/fountains/bubble_ring.svg";
-import fishOrange from "../assets/fountains/pesce-arancio.svg";
-import fishKoi from "../assets/fountains/pesce-koi.svg";
+import calice from "../assets/fountains/calice.svg";
+import cavalletto from "../assets/fountains/cavalletto.svg";
 import noriaMozzo from "../assets/fountains/noria-mozzo.svg";
 import noriaRuota from "../assets/fountains/noria-ruota.svg";
+import fishOrange from "../assets/fountains/pesce-arancio.svg";
+import fishKoi from "../assets/fountains/pesce-koi.svg";
 import plank from "../assets/fountains/plank.svg";
 import valveHub from "../assets/fountains/valve_hub.png";
 import water from "../assets/fountains/water.svg";
 import waterTop from "../assets/fountains/water_top.svg";
-import dado from "../assets/tower/arch/dado.png";
 import portal from "../assets/portale/portal.svg";
+import dado from "../assets/tower/arch/dado.png";
 import wall from "../assets/tower/arch/wall.png";
 import doorSky from "../assets/tower/kenney/sky_clouds.svg";
+import { steamSurface } from "../scene/effects/steam";
+import { spraySurface, waterSurface, type SprayJet } from "../scene/effects/water";
+import type { SceneDefinition } from "../scene/scene";
 import { INK, at, group, image, line, range, tiled } from "../scene/svg";
 import { portalFrame } from "./parts/portal";
+import { sky } from "./parts/sky";
 
 /** Quota del pavimento, uguale a quella della torre. */
 const FLOOR = 522;
@@ -84,7 +83,11 @@ const BRASS_LIGHT = "#f8d98a";
 const BRASS_DARK = "#b87a26";
 const RED = "#e2573a";
 
-type Place = { x: number; y: number; scale: number };
+interface Place {
+  x: number;
+  y: number;
+  scale: number;
+}
 type Layout = "landscape" | "portrait";
 
 /**

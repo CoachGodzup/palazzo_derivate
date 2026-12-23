@@ -27,28 +27,27 @@
  * Openclipart (pubblico dominio). Si disegnano in codice liquidi, bolle, raggio
  * di luce, tubo e carboni. Crediti in `CREDITS.md`.
  */
-import "./bazaar.css";
-import type { SceneDefinition } from "../scene/scene";
-import { SCALES_ICON, scales } from "./parts/balance-art";
-import { steamSurface } from "../scene/effects/steam";
-import { FLASK_CORK, FLASK_OUTER } from "./bazaar-paths";
 import booksRed from "../assets/bazaar/books_red.svg";
 import booksTeal from "../assets/bazaar/books_teal.svg";
 import cabinet from "../assets/bazaar/cabinet.svg";
 import cauldron from "../assets/bazaar/cauldron.svg";
 import cauldronCopper from "../assets/bazaar/cauldron_copper.svg";
-import floorTile from "../assets/bazaar/floor_tile.svg";
 import drop from "../assets/bazaar/drop.svg";
+import floorTile from "../assets/bazaar/floor_tile.svg";
+import mihrab from "../assets/bazaar/mihrab.svg";
 import sailRed from "../assets/bazaar/sail_red.png";
 import sailSaffron from "../assets/bazaar/sail_saffron.png";
 import sailTeal from "../assets/bazaar/sail_teal.png";
 import pestleSvg from "../assets/kitchen/pestello-legno.svg";
 import column from "../assets/tower/arch/column.png";
 import dado from "../assets/tower/arch/dado.png";
-import mihrab from "../assets/bazaar/mihrab.svg";
 import gearBrass from "../assets/tower/kenney/gear_brass.svg";
 import star from "../assets/tower/kenney/star.svg";
+import { steamSurface } from "../scene/effects/steam";
+import type { SceneDefinition } from "../scene/scene";
 import { INK, at, group, image, tiled } from "../scene/svg";
+import { FLASK_CORK, FLASK_OUTER } from "./bazaar-paths";
+import { SCALES_ICON, scales } from "./parts/balance-art";
 import { portalFrame } from "./parts/portal";
 
 /** Quota del pavimento, uguale a quella della torre. */
@@ -124,7 +123,7 @@ function flask({ x, y, s, id, liquid, surface, level, cork = false, wave = false
     `<path d="${FLASK_OUTER}" fill="#e9f5ee"/>` +
     `<g clip-path="url(#bz-clip-${id})"><rect x="2040" y="${top}" width="230" height="${BASE - top + 6}" fill="${liquid}"/>` +
     `<ellipse class="${wave ? "bz-surface fill-center" : ""}" cx="${CX}" cy="${top}" rx="80" ry="12" fill="${surface}"/></g>` +
-    `<path d="M2093 705 q-9 30 4 58" fill="none" stroke="#ffffff" stroke-width="${10}" stroke-linecap="round" opacity="0.8"/>` +
+    `<path d="M2093 705 q-9 30 4 58" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" opacity="0.8"/>` +
     `<path d="${FLASK_OUTER}" fill="none" stroke="${INK}" stroke-width="${w}" stroke-linejoin="round"/>` +
     (cork
       ? `<path d="${FLASK_CORK}" fill="#c98a4b" stroke="${INK}" stroke-width="${w * 0.8}" stroke-linejoin="round"/>`
@@ -309,7 +308,7 @@ function background(): string {
     "#f2a63a",
     "#6cc36a",
   ];
-  const gap = [520, 760];
+  const gap = { left: 520, right: 760 };
   const sails = [sailRed, sailSaffron, sailTeal];
   // Le cuciture delle tende cadono sulle colonne: da ogni lato del varco, ogni
   // tenda va da una cucitura alla successiva (oltre l'ultima colonna, 259).
@@ -318,8 +317,8 @@ function background(): string {
     while (list.length < 8) list.push((list[list.length - 1] ?? from) + dir * 259);
     return list;
   };
-  const leftSeams = seams(gap[0], [221, -55], -1);
-  const rightSeams = seams(gap[1], [1058, 1324, 1575], 1);
+  const leftSeams = seams(gap.left, [221, -55], -1);
+  const rightSeams = seams(gap.right, [1058, 1324, 1575], 1);
   const awnings: string[] = [];
   const hang = (seam: number[], first: number): void => {
     for (let i = 0; i + 1 < seam.length; i += 1) {
@@ -385,7 +384,7 @@ function background(): string {
     portalBackground(),
     // Soffitto della tenda e spiraglio di luce piena fra due tende.
     `<rect x="-1300" y="-2000" width="3900" height="2000" fill="#4a2c1c"/>`,
-    `<rect x="${gap[0] + 14}" y="-2000" width="${gap[1] - gap[0] - 28}" height="2018" fill="#fff6c2"/>`,
+    `<rect x="${gap.left + 14}" y="-2000" width="${gap.right - gap.left - 28}" height="2018" fill="#fff6c2"/>`,
     columns,
     // Le tende coprono le cime delle colonne.
     awnings.join(""),
@@ -393,11 +392,11 @@ function background(): string {
     // Raggio di luce: appena accennato, a stanza completata si scalda.
     group(
       "when-off",
-      `<polygon points="${gap[0] + 14},0 ${gap[1] - 14},0 1010,${FLOOR} 270,${FLOOR}" fill="url(#bz-light)" opacity="0.35"/>`,
+      `<polygon points="${gap.left + 14},0 ${gap.right - 14},0 1010,${FLOOR} 270,${FLOOR}" fill="url(#bz-light)" opacity="0.35"/>`,
     ),
     group(
       "when-on",
-      `<polygon points="${gap[0] + 14},0 ${gap[1] - 14},0 1010,${FLOOR} 270,${FLOOR}" fill="url(#bz-light)" opacity="0.9"/>`,
+      `<polygon points="${gap.left + 14},0 ${gap.right - 14},0 1010,${FLOOR} 270,${FLOOR}" fill="url(#bz-light)" opacity="0.9"/>`,
     ),
     // Pavimento di piastrelle smaltate, schiacciate in altezza per lo scorcio,
     // con il battiscopa di legno.
@@ -657,13 +656,13 @@ const powderHeap = (side: "l" | "r", fill: string): string =>
  * con lui: il quoziente si confronta, non si divide pezzo per pezzo.
  */
 function balanceArt(): string {
-  const drop = SC.drop(TILT);
+  const panDrop = SC.drop(TILT);
   return (
     SC.stand +
     group(
       "when-off",
-      SC.pan("l", powderHeap("l", "#a35a52"), "", drop) +
-        SC.pan("r", powderHeap("r", "#5a8a84"), "", -drop) +
+      SC.pan("l", powderHeap("l", "#a35a52"), "", panDrop) +
+        SC.pan("r", powderHeap("r", "#5a8a84"), "", -panDrop) +
         SC.beam(`transform="rotate(${-TILT} ${SC.ax(412.5)} ${SC.ay(98)})"`),
     ) +
     group(

@@ -7,9 +7,9 @@
 import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it } from "vitest";
 import campaign from "../content/campaign.json";
-import itCatalog from "../content/locales/it.json";
-import enCatalog from "../content/locales/en.json";
 import enCampaign from "../content/locales/campaign/en.json";
+import enCatalog from "../content/locales/en.json";
+import itCatalog from "../content/locales/it.json";
 import { formatNumber, localizeCampaign, plural, quote, t, useLang } from "../shared/i18n";
 
 /** Ogni foglia di un oggetto, come `percorso → valore`. */
@@ -26,7 +26,7 @@ function leaves(value: unknown, path = ""): Map<string, unknown> {
 }
 
 const placeholders = (text: string): string[] =>
-  [...text.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
+  [...text.matchAll(/\{(\w+)\}/g)].map((m) => m[1] ?? "").sort();
 
 const itLeaves = leaves(itCatalog);
 const enLeaves = leaves(enCatalog);
@@ -66,8 +66,8 @@ describe("cataloghi di lingua", () => {
     const keys = new Set<string>();
     for (const file of files) {
       const text = readFileSync(file, "utf8");
-      for (const [, key] of text.matchAll(/\bt\("([\w.]+)"/g)) keys.add(key);
-      for (const [, key] of text.matchAll(/data-i18n(?:-[\w-]+)?="([\w.]+)"/g)) keys.add(key);
+      for (const [, key] of text.matchAll(/\bt\("([\w.]+)"/g)) keys.add(key!);
+      for (const [, key] of text.matchAll(/data-i18n(?:-[\w-]+)?="([\w.]+)"/g)) keys.add(key!);
     }
     expect(keys.size).toBeGreaterThan(80);
     for (const key of keys) expect(itLeaves.has(key), key).toBe(true);
@@ -131,7 +131,7 @@ describe("traduzione inglese della campagna", () => {
   it("copre ogni capitolo e ogni meccanismo, e nient'altro", () => {
     expect(Object.keys(overlayRooms).sort()).toEqual(campaign.rooms.map((r) => r.id).sort());
     for (const room of campaign.rooms) {
-      const overlay = overlayRooms[room.id];
+      const overlay = overlayRooms[room.id]!;
       expect(Object.keys(overlay.mechanisms ?? {}).sort(), room.id).toEqual(
         room.mechanisms.map((m) => m.id).sort(),
       );
@@ -140,7 +140,7 @@ describe("traduzione inglese della campagna", () => {
 
   it("traduce solo i testi, con le stesse battute, chiavi e indizi", () => {
     for (const room of campaign.rooms) {
-      const overlay = overlayRooms[room.id];
+      const overlay = overlayRooms[room.id]!;
       for (const field of Object.keys(overlay))
         expect(ROOM_TEXT, `${room.id}.${field}`).toContain(field);
       for (const field of ["name", "hour", "intro", "outro", "page", "pageFix"] as const) {
@@ -152,7 +152,7 @@ describe("traduzione inglese della campagna", () => {
         Object.keys(room.copy).sort(),
       );
       for (const mechanism of room.mechanisms as Mechanism[]) {
-        const translated = overlay.mechanisms![mechanism.id];
+        const translated = overlay.mechanisms![mechanism.id]!;
         expect(Object.keys(translated).sort(), mechanism.id).toEqual([...MECHANISM_TEXT].sort());
         expect(translated.hints?.length, mechanism.id).toBe(mechanism.hints.length);
       }
@@ -163,14 +163,14 @@ describe("traduzione inglese della campagna", () => {
     const localized = localizeCampaign(campaign, "en");
     expect(localized.title).toBe("The Thousand and One Derivatives");
     localized.rooms.forEach((room, r) => {
-      const original = campaign.rooms[r];
+      const original = campaign.rooms[r]!;
       expect(room.slug).toBe(original.slug);
       expect(room.name).not.toBe(original.name);
       expect(room.lines?.map((l) => [l.who, l.when])).toEqual(
         original.lines?.map((l) => [l.who, l.when]),
       );
       room.mechanisms.forEach((mechanism, m) => {
-        const source = original.mechanisms[m];
+        const source = original.mechanisms[m]!;
         for (const field of [
           "id",
           "kind",

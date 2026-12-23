@@ -265,11 +265,12 @@ export class Battle {
 
   /** Tecnica speciale: risolve un passaggio dell'esercizio corrente, se c'è. */
   activateSpecial(index: PlayerIndex): BattleEvent[] {
-    if (!this.canUseSpecial(index)) return [];
     const player = this.players[index];
-    const step = this.specialStep(index)!;
+    const { ability } = player.character;
+    const step = this.specialStep(index);
+    if (!ability || !step || !this.canUseSpecial(index)) return [];
     player.meter = 0;
-    player.reveal = { ability: ABILITIES[player.character.ability!], step };
+    player.reveal = { ability: ABILITIES[ability], step };
     player.stats.specials += 1;
     return [{ type: "special", player: index, reveal: player.reveal }];
   }

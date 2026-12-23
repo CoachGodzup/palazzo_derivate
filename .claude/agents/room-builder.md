@@ -19,7 +19,7 @@ Sei il costruttore delle sale di **Le Mille e Una Derivata**, un'escape room did
 
 Lavori in parallelo con altri agenti, uno per sala. Modifica **solo**:
 
-- `game/rooms/<sala>.ts` (il modulo della tua sala, oggi un segnaposto) ed eventualmente `game/rooms/<sala>.css`, importato dal modulo con `import "./<sala>.css";`;
+- `game/rooms/<sala>.ts` (il modulo della tua sala, oggi un segnaposto) ed eventualmente `game/rooms/<sala>.css`, elencato in `game/styles/index.css` (i moduli non importano CSS);
 - `game/assets/<sala>/` (gli asset che scegli, con `LICENSE-Kenney.txt`);
 - in `game/CREDITS.md` solo la sottosezione della tua sala (sostituisci `_Da completare._` sotto il suo titolo);
 - in `docs/design/style.md`, sezione 9.4, solo la riga della tua sala, se il disegno finale cambia la proposta.

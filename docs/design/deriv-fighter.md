@@ -24,7 +24,7 @@ Nessun backend: la verifica è locale. `?seme=123` rende la partita riproducibil
 
 | Modulo                    | File                                                       | Ruolo                                                                      |
 | ------------------------- | ---------------------------------------------------------- | -------------------------------------------------------------------------- |
-| Derivative Engine (riuso) | `shared/verify.ts`, `server/app/symbolic.py`                 | verifica, derivate, passaggi                                               |
+| Derivative Engine (riuso) | `shared/verify.ts`, `server/app/symbolic.py`               | verifica, derivate, passaggi                                               |
 | Battle Engine             | `fighter/battle.ts`                                        | stato, timer, punti, combo, catena, barra, attacchi, vincitore; niente DOM |
 | Bilanciamento             | `fighter/config.ts`                                        | tutti i numeri della specifica in un posto                                 |
 | Generatore                | `fighter/exercises.ts`                                     | mazzo condiviso, scelta degli esercizi                                     |

@@ -62,7 +62,7 @@ export function parseSession(raw: unknown): SessionSettings {
  * `?duello=facile` (o `normale`, `difficile`) cambia solo il bonus del duello.
  */
 export function sessionSettings(): SessionSettings {
-  let raw: unknown = null;
+  let raw: unknown;
   try {
     raw = JSON.parse(localStorage.getItem(SESSION_KEY) ?? "null");
   } catch {

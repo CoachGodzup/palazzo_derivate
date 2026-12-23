@@ -1,7 +1,8 @@
 import { convertLatexToMarkup, type MathfieldElement } from "mathlive";
+import { restartAnimation } from "../shared/dom";
 import { PAD_ROWS, enableItalianSine, type PadKey } from "../shared/keyboard";
 import type { PlayerState, Reveal } from "./battle";
-import { ABILITIES, type Character } from "./characters";
+import { ABILITIES, type Ability, type Character } from "./characters";
 import { BALANCE, comboMultiplier, type AttackLevel } from "./config";
 import { FAMILY_NAMES, type Exercise } from "./exercises";
 import { play } from "./sound";
@@ -44,6 +45,12 @@ function mathField(readOnly: boolean, label: string): MathfieldElement {
   field.mathVirtualKeyboardPolicy = "manual";
   enableItalianSine(field);
   return field;
+}
+
+/** La scritta sotto la barra della tecnica speciale. */
+function meterText(ability: Ability, ready: boolean, usable: boolean): string {
+  if (!ready) return ability.name;
+  return usable ? `SPECIAL READY · ${ability.name}` : `Carica · aspetta ${ability.target}`;
 }
 
 /** Un termine con segno meno va fra parentesi per restare leggibile dopo un «+». */
@@ -263,7 +270,7 @@ export class Panel {
         "attack",
       );
     }
-    this.pulse(this.formula.parentElement!, "pop");
+    this.pulse(this.formula.parentElement ?? this.formula, "pop");
   }
 
   showReveal(reveal: Reveal): void {
@@ -281,7 +288,7 @@ export class Panel {
     if (bonus) pop.append(el("small", "bonus", " bonus"));
     this.root.append(pop);
     window.setTimeout(() => pop.remove(), 1100);
-    this.pulse(this.comboValue.parentElement!, "pop");
+    this.pulse(this.comboValue.parentElement ?? this.comboValue, "pop");
     if (!this.isCpu) this.message("Esatto!", "good");
   }
 
@@ -337,15 +344,9 @@ export class Panel {
     this.root.dataset.combo = String(Math.min(combo, 5));
     this.meterFill.style.width = `${meter}%`;
     const ready = meter >= BALANCE.meter.max;
-    this.meterFill.parentElement!.setAttribute("aria-valuenow", String(meter));
+    this.meterFill.parentElement?.setAttribute("aria-valuenow", String(meter));
     const ability = this.state.character.ability && ABILITIES[this.state.character.ability];
-    this.meterLabel.textContent = !ability
-      ? ""
-      : !ready
-        ? ability.name
-        : usable
-          ? `SPECIAL READY · ${ability.name}`
-          : `Carica · aspetta ${ability.target}`;
+    this.meterLabel.textContent = ability ? meterText(ability, ready, usable) : "";
     this.root.classList.toggle("is-ready", ready && usable);
     this.root.classList.toggle("is-charged", ready && !usable && !this.state.reveal);
     if (!this.isCpu) this.specialButton.disabled = !usable || !this.enabled;
@@ -432,10 +433,8 @@ export class Panel {
     window.setTimeout(() => banner.remove(), 1400);
   }
 
-  private pulse(node: Element, name: string): void {
-    node.classList.remove(`fx-${name}`);
-    void (node as HTMLElement).offsetWidth;
-    node.classList.add(`fx-${name}`);
+  private pulse(node: HTMLElement, name: string): void {
+    restartAnimation(node, `fx-${name}`);
   }
 
   private actionButton(kind: string, text: string, run: () => void): HTMLButtonElement {
