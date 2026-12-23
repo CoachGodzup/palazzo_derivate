@@ -1,35 +1,26 @@
 import { expect, test, type Page } from "@playwright/test";
 import campaign from "../../content/campaign.json" with { type: "json" };
 import { DEMO_ENDS_AFTER_DUEL } from "../../game/config/demo";
+import {
+  answer,
+  enterCourt,
+  litLayer,
+  openHudMenu,
+  openPuzzle,
+  prepareGame,
+  solve,
+} from "./support";
 
 // Il gioco gira con il backend (`npm run dev`): le risposte passano dalla
 // verifica SymPy vera, non da quella di prova.
 
-// Il prologo e la lezione della tangente si aprono da soli la prima volta: nei
-// test si considerano già visti, tranne in quelli che li provano.
-test.beforeEach(async ({ page }, testInfo) => {
-  const { title } = testInfo;
-  await page.addInitScript(
-    ([prologue, tangent]) => {
-      if (prologue) localStorage.setItem("palazzo-derivate:prologo-visto", "1");
-      if (tangent) localStorage.setItem("palazzo-derivate:tangente-vista", "1");
-    },
-    [!title.includes("prologo"), !title.includes("tangente")],
-  );
-  // I dialoghi dopo un meccanismo coprono la sala: se bloccano un'azione, si
-  // saltano, tranne nei test che li provano.
-  if (!title.includes("dialog")) {
-    // `noWaitAfter`: chiuso un dialogo se ne può aprire subito un altro, e allora
-    // il gestore riparte invece di aspettare che non ce ne siano più.
-    await page.addLocatorHandler(
-      page.locator("dialog.dialogue-scene"),
-      async (dialogue) => {
-        await dialogue.getByRole("button", { name: /^(Salta|Skip)$/ }).click();
-      },
-      { noWaitAfter: true },
-    );
-  }
-});
+test.beforeEach(({ page }, { title }) =>
+  prepareGame(page, {
+    prologue: title.includes("prologo"),
+    tangent: title.includes("tangente"),
+    dialogues: title.includes("dialog"),
+  }),
+);
 
 /**
  * Dalla fine di un capitolo: il dialogo della sala completata lo salta il
@@ -51,39 +42,6 @@ async function closePassage(page: Page): Promise<void> {
   await book.getByRole("button", { name: /Prosegui|Chiudi il libro/ }).click();
   await expect(book).toHaveCount(0);
 }
-
-/** Su schermi stretti i comandi secondari stanno nel menu a hamburger: lo apre. */
-async function openHudMenu(page: Page): Promise<void> {
-  const menu = page.locator("#menu-button");
-  if (await menu.isVisible()) await menu.click();
-}
-
-async function enterCourt(page: Page): Promise<void> {
-  await page.goto("/");
-  await page.getByRole("button", { name: /Entra nella corte/ }).click();
-  await expect(page.locator("#welcome-dialog")).not.toBeVisible();
-}
-
-async function openPuzzle(page: Page, name: RegExp): Promise<void> {
-  await page.locator("#device-row").getByRole("button", { name }).click();
-  await expect(page.locator("#puzzle-dialog")).toBeVisible();
-}
-
-async function answer(page: Page, latex: string): Promise<void> {
-  await page.locator("#answer-field").evaluate((field, value) => {
-    (field as HTMLElement & { setValue(value: string): void }).setValue(value);
-  }, latex);
-  await page.getByRole("button", { name: /Verifica e attiva/ }).click();
-}
-
-async function solve(page: Page, name: RegExp, latex: string): Promise<void> {
-  await openPuzzle(page, name);
-  await answer(page, latex);
-  await expect(page.locator("#verification-feedback")).toContainText("Ben fatto");
-  await expect(page.locator("#puzzle-dialog")).not.toBeVisible({ timeout: 5_000 });
-}
-
-const litLayer = (page: Page, kind: string) => page.locator(`.layer.is-on[data-kind="${kind}"]`);
 
 test("ogni funzione della campagna sta intera nella riga, anche a 390 px", async ({ page }) => {
   const functions = campaign.rooms.flatMap((room) =>

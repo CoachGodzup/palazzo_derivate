@@ -23,7 +23,7 @@ export default defineConfig({
         },
         "shared/verify.ts": { statements: 90, branches: 80, functions: 90, lines: 90 },
         "shared/storage.ts": { statements: 90, branches: 80, functions: 90, lines: 90 },
-        "game/{api,campaign,progress,verification}/*.ts": {
+        "game/{campaign,network,progress,verification}/*.ts": {
           statements: 90,
           branches: 80,
           functions: 90,
