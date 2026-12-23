@@ -94,3 +94,17 @@ verifica tutti i meccanismi della campagna, segreti compresi
 `derivativeSympy` sia la derivata di `functionSympy`: un errore nei contenuti
 ferma il server. Il feedback specifico su (fg)′ = f′g′ vale solo per i
 meccanismi la cui `rule` nomina il prodotto.
+
+## Difetti noti
+
+Al 24 dicembre 2026, trovati dai test col testo senza senso. Stanno in
+`server/tests/test_malformed_answers.py` come `xfail` stretti: quando il codice
+li risolve il test segnala XPASS, e il segno va tolto insieme alla voce qui sotto.
+
+- **Una parentesi chiusa di troppo** (`x)`): `parse_expr` lancia un `IndexError`
+  non gestito e l'API risponde 500. Il gioco ripiega sulla verifica di prova.
+- **Più punti in un numero** (`1.2.3`): SymPy lo legge come `1.2 * .3` invece di
+  segnalare un errore di sintassi.
+- **Funzioni senza parentesi** (`sin x`, `sen x`, `ln x`, `sqrt x`): errore di
+  sintassi, mentre la verifica di prova le accetta. Una risposta giusta può
+  quindi passare online ed essere respinta con il backend.

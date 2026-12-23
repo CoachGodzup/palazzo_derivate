@@ -166,6 +166,19 @@ test.describe("virgola decimale", () => {
   }
 });
 
+test("anche nel duello «2,5» è un numero", async ({ page }) => {
+  await page.goto("/?stanza=specchi&duello");
+  const next = page.locator("dialog.arrival .book-next");
+  while (await next.isVisible()) await next.click();
+  const duel = page.locator("dialog.duel");
+  await expect(duel.locator(".duel-play")).toHaveClass(/is-live/, { timeout: 10_000 });
+  await expect(duel.locator("math-field").last()).toBeFocused();
+  await page.keyboard.type("2,5");
+  await page.keyboard.press("Enter");
+  // Nessun termine ha 2,5 come derivata: è sbagliata, non scritta male.
+  await expect(duel.locator(".duel-feedback")).toHaveClass(/is-wrong/);
+});
+
 test.describe("testo senza senso", () => {
   test("ogni risposta ha un messaggio, niente si accende e poi si può rispondere", async ({
     page,

@@ -50,12 +50,24 @@ describe("la verifica di prova con testo qualsiasi", () => {
     },
   );
 
-  it.each(["", "   ", "2x+", "(x", "x)", "()", "*x", "1.2.3"])(
+  it.each(["", "   ", "2x+", "(x", "x)", "()", "*x", ")", "2x)+1", "sin(x))", "1.2.3", "1.2.3x"])(
     "«%s» è un errore di sintassi",
     (text) => {
       expect(verifyDerivative(text, EXPECTED).status).toBe("syntax_error");
     },
   );
+});
+
+describe("la verifica di prova con le funzioni senza parentesi", () => {
+  it.each([
+    ["sin x", "sin(x)"],
+    ["s e n x", "sin(x)"],
+    ["ln x", "ln(x)"],
+    ["sqrt x", "sqrt(x)"],
+    ["x cos x+sin x", "x*cos(x)+sin(x)"],
+  ])("«%s» vale «%s»", (text, expected) => {
+    expect(verifyDerivative(text, expected).status).toBe("correct");
+  });
 });
 
 describe("la verifica di prova è veloce", () => {
