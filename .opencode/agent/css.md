@@ -19,7 +19,7 @@ Sei lo specialista CSS del repository Le Mille e Una Derivata. Puoi modificare `
 ## Prima di iniziare
 
 1. Leggi `AGENTS.md`, `docs/GIOCO.md` e la skill `.opencode/skills/palazzo-demo/SKILL.md`.
-2. Leggi `game/styles/style.css` e `game/styles/theme.css` e le classi realmente usate in `game/index.html` e `game/main.ts` prima di aggiungere regole.
+2. Leggi `game/styles/style.css` e `game/styles/theme.css` e le classi realmente usate in `game/index.html` e `game/ui/` prima di aggiungere regole.
 3. Copia lo stile esistente: token in `:root`, nomi delle classi esistenti, nesting coerente.
 
 ## Regole di stile

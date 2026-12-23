@@ -442,7 +442,9 @@ Nessun account studente e nessun dato personale nella versione attuale: tutto st
 
 ### 8.2 Struttura del codice
 
-- `game/main.ts`: stato, navigazione fra capitoli, mappa, dialoghi, verifica, salvataggi, reset, anteprima, duello e finale.
+- `game/main.ts`: avvio; `game/game.ts`: la partita aperta nella pagina.
+- `game/campaign/`: capitoli e percorso; `game/progress/`: progressi, punteggio, salvataggi e reset; `game/api/` e `game/verification/`: API REST e verifica delle risposte.
+- `game/ui/`: parti della pagina (enigma, mappa, taccuino, riepilogo, …); `game/flow/`: sala, passaggio, duello e finale.
 - `game/rooms/court.ts` e `game/rooms/tower.ts`: corte e torre; `game/rooms/`: fountains, kitchen, bazaar, mirrors, hammam, observatory, time, treasure, madrasa, più `sky.ts`, `portal.ts` e il pavimento a scacchi.
 - `game/story/prologue.ts`, `game/story/arrival.ts`, `game/story/book.ts`: prologo, arrivo, passaggi, finale.
 - `game/story/dialogue.ts`, `game/story/tangent.ts`, `game/duel/duel.ts`, `game/config/session.ts`.

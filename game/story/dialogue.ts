@@ -20,8 +20,7 @@ import visirPortrait from "../assets/personaggi/ritratto-visir.webp";
 import sherazadeFigure from "../assets/personaggi/sherazade.webp";
 import visirFigure from "../assets/personaggi/visir.webp";
 import { gameAudio } from "../audio/engine";
-
-export type Speaker = "racconto" | "ladro" | "custode" | "visir" | "voce";
+import type { Speaker } from "../campaign/types";
 
 export interface DialogueLine {
   who: Speaker;

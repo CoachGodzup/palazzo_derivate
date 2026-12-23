@@ -21,7 +21,7 @@ Il documento distingue **decisioni confermate** (sezioni 2 e 15) e **proposte**.
    - `content/campaign.json`: per ogni capitolo `name`, `intro`, `outro`, `page`, `pageFix`, `lines` (`who`, `when`, `text`) e `copy`;
    - `game/story/prologue.ts`: prologo, passaggi e finale;
    - `game/story/arrival.ts` e, se c'è, `game/story/dialogue.ts`: arrivo e dialoghi;
-   - `game/index.html` e `game/main.ts`: le etichette narrative (taccuino, iscrizioni, nomi di chi parla);
+   - `game/index.html` e `game/ui/`: le etichette narrative (taccuino, iscrizioni, nomi di chi parla);
    - `game/story/tangent.ts` per le battute del Custode nella lezione.
 
 ## Controlli

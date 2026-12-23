@@ -6,7 +6,8 @@ import tseslint from "typescript-eslint";
 
 /**
  * Chi può importare che cosa. Le dipendenze vanno in una sola direzione:
- * `game` → `fighter` → `shared`, mai al contrario.
+ * `game` → `fighter` → `shared`, mai al contrario. Dentro `game/`, le regole
+ * del gioco e l'accesso ai dati non sanno come si presentano: niente DOM.
  */
 const LAYERS = [
   {
@@ -20,6 +21,12 @@ const LAYERS = [
     // Font, suoni e azzeramento degli stili sono gli stessi file del gioco.
     except: ["./assets", "./styles/base.css"],
     message: "Il motore di Derivator non conosce il Palazzo.",
+  },
+  {
+    target: ["./game/campaign", "./game/progress", "./game/api", "./game/verification"],
+    from: "./game",
+    except: ["./campaign", "./progress", "./api", "./verification"],
+    message: "Regole e dati non dipendono dall'interfaccia: passa ciò che serve da fuori.",
   },
 ];
 

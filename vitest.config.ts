@@ -22,6 +22,13 @@ export default defineConfig({
           lines: 90,
         },
         "shared/verify.ts": { statements: 90, branches: 80, functions: 90, lines: 90 },
+        "shared/storage.ts": { statements: 90, branches: 80, functions: 90, lines: 90 },
+        "game/{api,campaign,progress,verification}/*.ts": {
+          statements: 90,
+          branches: 80,
+          functions: 90,
+          lines: 90,
+        },
         "game/audio/tracks.ts": { statements: 90, branches: 80, functions: 80, lines: 90 },
       },
     },

@@ -16,6 +16,26 @@ Il confronto testuale rifiuterebbe forme equivalenti; il campionamento
 numerico accetterebbe anche risposte sbagliate che coincidono su pochi punti.
 Per questo la verifica usa SymPy e solo SymPy.
 
+## API: REST
+
+Decisione del 23 dicembre 2026: l'API è e resta **REST**, su JSON, descritta
+dall'OpenAPI che FastAPI genera. **Niente GraphQL**: gli endpoint sono pochi, ogni
+schermata ne chiama uno e nessun client deve comporre dati di risorse diverse;
+aggiungerebbe uno schema, un esecutore e limiti di complessità da difendere.
+
+Oggi ci sono `GET /api/health` e `POST /api/puzzles/{id}/verify`. Regole per
+quelli che verranno (sessioni del docente, `teacher-sessions.md`):
+
+- nel gioco la rete passa solo da `game/api/client.ts`, un metodo per endpoint;
+  la risposta si controlla prima di usarla e un errore vale «nessuna risposta»;
+- il gioco funziona anche senza server. La verifica passa da `AnswerVerifier`
+  (`game/verification/`), che ripiega su quella di prova;
+- i progressi passano da `ProgressStore` (`game/progress/store.ts`), sincrono e
+  locale. Uno store collegato al server salverà prima in locale e poi invierà,
+  così una rete lenta non ferma mai la partita;
+- database e ORM arriveranno con la prima tabella vera, quella delle sessioni,
+  e resteranno dietro il server: il gioco conosce solo gli endpoint.
+
 ## Parser
 
 `server/app/symbolic.py` interpreta l'ASCII Math con un parser a whitelist:

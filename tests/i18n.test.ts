@@ -4,7 +4,7 @@
  * traduzione della campagna copre ogni capitolo e meccanismo senza toccarne
  * struttura e formule, e l'inglese rispetta la forma dei dialoghi italiani.
  */
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { afterEach, describe, expect, it } from "vitest";
 import campaign from "../content/campaign.json";
 import enCampaign from "../content/locales/campaign/en.json";
@@ -52,17 +52,11 @@ describe("cataloghi di lingua", () => {
   });
 
   it("ogni chiave usata dal codice esiste nel catalogo", () => {
-    const files = [
-      "game/main.ts",
-      "game/story/prologue.ts",
-      "game/story/arrival.ts",
-      "game/story/dialogue.ts",
-      "game/story/book.ts",
-      "game/story/tangent.ts",
-      "shared/keyboard.ts",
-      "shared/verify.ts",
-      "game/index.html",
-    ];
+    const files = ["game", "shared"].flatMap((folder) =>
+      readdirSync(folder, { recursive: true, encoding: "utf8" })
+        .filter((name) => /\.(ts|html)$/.test(name))
+        .map((name) => `${folder}/${name}`),
+    );
     const keys = new Set<string>();
     for (const file of files) {
       const text = readFileSync(file, "utf8");

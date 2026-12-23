@@ -257,7 +257,7 @@ Le opere a cui ci siamo ispirati, anche quando non ne usiamo le immagini.
 
 ## 9. Le sale del palazzo (capitoli 1, 3–7)
 
-Stato: **in corso**. Ogni capitolo ha un modulo in `game/rooms/` (`fountains.ts`, `bazaar.ts`, `mirrors.ts`, `hammam.ts`, `observatory.ts`, `time.ts`, `treasure.ts`) registrato in `SCENES` di `main.ts`; finché una sala non è illustrata il modulo usa la schermata semplice con i tipi di meccanismo definitivi.
+Stato: **in corso**. Ogni capitolo ha un modulo in `game/rooms/` (`fountains.ts`, `bazaar.ts`, `mirrors.ts`, `hammam.ts`, `observatory.ts`, `time.ts`, `treasure.ts`) registrato in `game/rooms/index.ts`; finché una sala non è illustrata il modulo usa la schermata semplice con i tipi di meccanismo definitivi.
 
 ### 9.1 L'idea: una notte che passa dalle finestre
 

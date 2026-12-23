@@ -4,6 +4,25 @@
 
 Decisioni su composizione HTML/TypeScript, Phaser, MathLive e accessibilità. La verifica resta sul server; il client non conosce le soluzioni.
 
+## Struttura del codice
+
+Decisione del 23 dicembre 2026: `game/main.ts` conteneva tutto il gioco (oltre
+1700 righe) ed è diviso per responsabilità. Tre livelli, dal più stabile al più
+mutevole:
+
+1. **Regole e dati** (`campaign/`, `progress/`, `api/`, `verification/`): capitoli
+   e percorso, progressi e punteggio, rete, verifica. Non toccano la pagina e si
+   provano con test unitari; ESLint vieta loro di importare il resto.
+2. **Pagina** (`ui/`): un modulo per parte visibile. `mountX` collega gli eventi
+   una volta sola, `renderX` ridisegna dallo stato; le conseguenze delle azioni
+   escono come funzioni ricevute da chi monta.
+3. **Flusso** (`flow/`): cosa succede dopo una soluzione, a sala completata, dopo
+   il duello. `main.ts` compone i pezzi e avvia.
+
+Lo stato della pagina sta in un solo oggetto, `Game` (`game/game.ts`), passato ai
+moduli: niente variabili globali condivise. Niente framework: ogni sala è una
+pagina, e ciò che si ridisegna è poco.
+
 ## Tastiera matematica
 
 Stato: **implementato** in `shared/keyboard.ts` (30 novembre 2026). Sostituisce la tastiera virtuale di MathLive, che restava sovrapposta al dialogo come pannello fisso: su smartphone copriva risposta e pulsante «Verifica», portava tab inutili (simboli, lettere, greco) e aveva uno stile proprio, piatto, diverso dal gioco.
@@ -36,7 +55,7 @@ Vincoli invariati: MathLive resta un elemento HTML dentro il `dialog`, il focus 
 Stato: **implementato** in demo-2 e demo-3, allineato alla demo-1.
 
 - Il dialogo enigma mostra la funzione da derivare in un `<math-field id="function-field" read-only>`, alimentato con `functionLatex` dei contenuti: stessa resa tipografica della demo-1, nessun testo semplice.
-- Se la funzione è più larga della riga (telefoni stretti), `fitFormula` in `game/main.ts` la rimpicciolisce quanto basta, fino al 65%; le altre restano alla dimensione normale. Oltre quel limite la riga scorre di lato.
+- Se la funzione è più larga della riga (telefoni stretti), `fitFormula` in `game/ui/formula.ts` la rimpicciolisce quanto basta, fino al 65%; le altre restano alla dimensione normale. Oltre quel limite la riga scorre di lato.
 - La risposta resta un secondo `<math-field id="answer-field">` con `virtual-keyboard-policy="auto"`; il valore inviato alla verifica locale è sempre `getValue("ascii-math")`.
 - La tastiera delle derivate è una sola per le demo statiche (`demo-2/keyboard.ts`, importata da `demo-3/keyboard.ts`) e replica tasti e disposizione di `client/ui/keyboard.ts`: stesse funzioni (`sin`, `cos`, `tan`, `ln`, `log`, `exp`), costanti (`e`, `π`), potenza rapida e tastierino numerico. `tests/static-keyboard.test.ts` impedisce nuove divergenze.
 - Dal 30 novembre 2026 la tastiera è un tastierino HTML del gioco (sezione «Tastiera matematica» sopra), non più la tastiera virtuale MathLive.
@@ -73,12 +92,12 @@ carosello orizzontale con scorrimento a scatti (`scroll-snap`), due pulsanti all
 volta, e due frecce da 44 px ai lati, disattivate ai capi e nascoste se non c'è
 da scorrere. All'ingresso il carosello si porta sul primo meccanismo ancora da
 riattivare. Le stanze con quattro meccanismi restano a griglia 2 × 2. Codice:
-`#device-track` in `game/index.html`, `renderDeviceRow` e `bindCarousel` in
-`game/main.ts`.
+`#device-track` in `game/index.html`, `renderDevices` e `mountCarousel` in
+`game/ui/devices.ts`.
 
 ## Reset totale dall'HUD
 
-Stato: **implementato** il 21 dicembre 2026. Accanto a «Ricomincia la stanza» (↻, che azzera solo il capitolo corrente) c'è «Ricomincia dall'inizio» (⟲, `#restart-button`): apre la stessa finestra di conferma con testi dedicati e, alla conferma, `resetAll()` in `game/main.ts` chiama `localStorage.clear()` e `sessionStorage.clear()`, poi ricarica `window.location.pathname` senza query né frammento. Serve a chi apre il gioco su un browser con progressi vecchi e lo trova «a metà»: un clic riporta tutto allo stato iniziale. Cancella anche lingua, audio, impostazione della tastiera, sessione docente e contatore dei giri: è una scelta esplicita, segnalata nel testo di conferma. «Ricomincia dalla prima pagina» dell'ultima tavola resta il reset narrativo, che conserva le preferenze. I test E2E coprono il pulsante su desktop e portrait (`tests/e2e/game.spec.ts`).
+Stato: **implementato** il 21 dicembre 2026. Accanto a «Ricomincia la stanza» (↻, che azzera solo il capitolo corrente) c'è «Ricomincia dall'inizio» (⟲, `#restart-button`): apre la stessa finestra di conferma con testi dedicati e, alla conferma, `resetEverything()` in `game/flow/travel.ts` chiama `localStorage.clear()` e `sessionStorage.clear()`, poi ricarica `window.location.pathname` senza query né frammento. Serve a chi apre il gioco su un browser con progressi vecchi e lo trova «a metà»: un clic riporta tutto allo stato iniziale. Cancella anche lingua, audio, impostazione della tastiera, sessione docente e contatore dei giri: è una scelta esplicita, segnalata nel testo di conferma. «Ricomincia dalla prima pagina» dell'ultima tavola resta il reset narrativo, che conserva le preferenze. I test E2E coprono il pulsante su desktop e portrait (`tests/e2e/game.spec.ts`).
 
 ## HUD e drappo su smartphone
 
