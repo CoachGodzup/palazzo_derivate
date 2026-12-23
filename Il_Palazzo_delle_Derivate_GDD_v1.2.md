@@ -450,7 +450,7 @@ Nessun account studente e nessun dato personale nella versione attuale: tutto st
 - `game/story/dialogue.ts`, `game/story/tangent.ts`, `game/duel/duel.ts`, `game/config/session.ts`.
 - `shared/i18n.ts`, `shared/keyboard.ts`, `game/audio/`, `shared/verify.ts`, `game/preview/preview.ts`, `game/rooms/plain.ts`.
 - `game/scene/effects/water.ts`, `game/scene/effects/steam.ts`, `game/scene/effects/sand.ts`, `game/scene/effects/surface.ts`: motore WebGL condiviso per acqua, vapore e sabbia.
-- `game/styles/theme.css`, `style.css`, `scene.css`, `base.css`, CSS di stanza e componenti.
+- `game/styles/`: `index.css` (ordine dei fogli), `theme.css`, `base.css`, `document.css`, `buttons.css`, `modal.css`; accanto ai moduli i CSS di scena, stanze e componenti.
 - `server/app/main.py`, `content.py`, `symbolic.py`, `schemas.py`, `i18n.py`.
 - `fighter/`: `battle.ts`, `config.ts`, `exercises.ts`, `characters.ts`, `cpu.ts`, `duel.ts`, `themes.ts`, UI e asset; `content/fighter.json` generato da `scripts/fighter_content.py`.
 - `scripts/`: `deploy-online.sh`, `fighter_content.py`, `i18n-gate.mjs`, `ombreggia-fasce.py`.

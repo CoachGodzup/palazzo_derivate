@@ -1,0 +1,52 @@
+/* La pagina: misure, font di MathLive, fuoco visibile, movimento ridotto. */
+
+* {
+  box-sizing: border-box;
+}
+
+/* I font di MathLive arrivano da `mathlive/fonts.css`: non deve cercarli altrove. */
+:root {
+  --ML__static-fonts: true;
+}
+
+html,
+body {
+  min-width: 320px;
+  margin: 0;
+  background: var(--theme-sky);
+}
+
+body {
+  color: var(--theme-ink);
+  font-family: var(--theme-font);
+  font-weight: 500;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Bottoni e link col focus non hanno bordo: si «illuminano», un poco più trasparenti. */
+button:focus-visible,
+a:focus-visible {
+  outline: none;
+  opacity: 0.82;
+}
+
+math-field:focus-visible {
+  outline: 4px solid var(--theme-ink);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 9px var(--theme-cream);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}

@@ -47,7 +47,7 @@ Lavori in parallelo con altri agenti. Modifica **solo**:
 - `game/CREDITS.md`, solo la parte shader;
 - `docs/design/style.md`, sezione 9, solo se cambia una regola degli effetti.
 
-Per **portare un effetto in una sala** (es. mettere una cascata o un braciere) cambia solo la sala indicata da chi ti avvia (`game/rooms/<sala>.ts`/`.css`). Non toccare `main.ts`, `scene.ts`, `style.css`, `theme.css`, `campaign.json`, i `kind` né le altre sale. Non fare commit. Se un file condiviso va cambiato per forza, fermati e scrivilo nel resoconto.
+Per **portare un effetto in una sala** (es. mettere una cascata o un braciere) cambia solo la sala indicata da chi ti avvia (`game/rooms/<sala>.ts`/`.css`). Non toccare `main.ts`, `scene.ts`, `game/styles/`, `theme.css`, `campaign.json`, i `kind` né le altre sale. Non fare commit. Se un file condiviso va cambiato per forza, fermati e scrivilo nel resoconto.
 
 ## Verifica (obbligatoria prima di riferire)
 

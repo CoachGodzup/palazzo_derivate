@@ -1,0 +1,242 @@
+/* I pulsanti dei meccanismi, il carosello e il passaggio alla sala successiva. */
+
+.device-row {
+  position: absolute;
+  z-index: 2;
+  right: 3%;
+  bottom: 16px;
+  left: 3%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition:
+    transform 0.65s cubic-bezier(0.5, -0.4, 0.75, 0.4) 0.6s,
+    visibility 0s 1.25s;
+}
+
+.device-track {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* Le frecce del carosello servono solo su mobile (sotto). */
+.carousel-arrow {
+  display: none;
+}
+
+.room-stage.is-complete .device-row {
+  transform: translateY(140%);
+  visibility: hidden;
+}
+
+/* Passaggio alla stanza successiva: sale al posto dei pulsanti dei meccanismi. */
+.room-next {
+  position: absolute;
+  z-index: 2;
+  right: 3%;
+  bottom: 24px;
+  left: 3%;
+  display: flex;
+  justify-content: center;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(40px);
+  pointer-events: none;
+  transition:
+    opacity 0.5s ease,
+    transform 0.6s cubic-bezier(0.3, 1.6, 0.5, 1),
+    visibility 0s 0.6s;
+}
+
+.room-stage.is-admiring .room-next {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+  transition-delay: 0.2s;
+}
+
+/* Con un dialogo aperto il passaggio resta nascosto: compare solo dopo
+   «Ammira la stanza». */
+body:has(dialog[open]) .room-next {
+  visibility: hidden;
+}
+
+body:has(dialog[open]) .room-stage.is-admiring .room-next {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.room-next .primary-button {
+  min-width: min(100%, 340px);
+}
+
+.device {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    "icon name"
+    "icon status";
+  gap: 0 10px;
+  align-content: center;
+  align-items: center;
+  min-height: 78px;
+  padding: 0 4px 2px;
+  border: 10px solid transparent;
+  border-width: 10px 14px 14px;
+  border-image: var(--theme-button-off) 16 18 22 18 fill stretch;
+  background: none;
+  text-align: left;
+  transition: transform 0.25s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+
+.device:hover {
+  transform: translateY(-5px) scale(1.02);
+}
+
+.device.is-solved {
+  border-image-source: var(--theme-button);
+}
+
+/* L'uscita bloccata resta leggibile: cambia l'icona, non il contrasto del testo. */
+.device.is-locked {
+  cursor: not-allowed;
+  transform: none;
+}
+
+.device.is-locked .device-icon {
+  opacity: 0.4;
+}
+
+.device-icon {
+  grid-area: icon;
+  width: 34px;
+  height: 34px;
+}
+
+.device-icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.device-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.device-name {
+  grid-area: name;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.device-status {
+  grid-area: status;
+  font-size: 13px;
+  line-height: 1.25;
+}
+
+.device.is-solved .device-status {
+  color: var(--theme-accent);
+  font-weight: 700;
+}
+
+@media (max-width: 1100px) {
+  .device-name {
+    font-size: 15px;
+  }
+
+  .device-icon {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+@media (max-width: 820px) {
+  .device-row {
+    right: 10px;
+    bottom: 10px;
+    left: 10px;
+    gap: 6px;
+  }
+
+  .device-track {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  /* Carosello: una fila che scorre a scatti, due pulsanti alla volta, con le frecce. */
+  .device-row.is-carousel .device-track {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - 8px) / 2);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+
+  .device-row.is-carousel .device-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .device-row.is-carousel .device {
+    scroll-snap-align: start;
+  }
+
+  .device-row.is-carousel .device-name {
+    font-size: 15px;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+
+  .device-row.is-carousel .carousel-arrow:not([hidden]) {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 44px;
+    height: 74px;
+    padding: 0;
+    border: 3px solid var(--ink, #3a2418);
+    border-radius: 14px;
+    background: #fff7e3;
+    color: var(--ink, #3a2418);
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .device-row.is-carousel .carousel-arrow:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+
+  .device-row.is-carousel .carousel-arrow:focus-visible {
+    outline: none;
+    opacity: 0.82;
+  }
+
+  .device {
+    min-height: 74px;
+    padding: 0;
+    border-width: 8px 10px 12px;
+    gap: 0 8px;
+  }
+
+  .device-status {
+    font-size: 12px;
+  }
+}

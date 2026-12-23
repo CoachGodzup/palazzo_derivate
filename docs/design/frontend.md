@@ -23,6 +23,11 @@ Lo stato della pagina sta in un solo oggetto, `Game` (`game/game.ts`), passato a
 moduli: niente variabili globali condivise. Niente framework: ogni sala è una
 pagina, e ciò che si ridisegna è poco.
 
+**Stile.** Il foglio unico da 1900 righe è diviso allo stesso modo: ogni parte
+della pagina ha il suo CSS accanto al modulo, con le sue regole responsive in
+fondo. L'ordine dei fogli conta (a parità di specificità vince l'ultimo) e sta
+tutto in `game/styles/index.css`.
+
 ## Tastiera matematica
 
 Stato: **implementato** in `shared/keyboard.ts` (30 novembre 2026). Sostituisce la tastiera virtuale di MathLive, che restava sovrapposta al dialogo come pannello fisso: su smartphone copriva risposta e pulsante «Verifica», portava tab inutili (simboli, lettere, greco) e aveva uno stile proprio, piatto, diverso dal gioco.
@@ -46,7 +51,7 @@ Stato: **implementato** in `shared/keyboard.ts` (30 novembre 2026). Sostituisce 
 
 **Layout.** I tasti misurano almeno 44 px da 390 px di larghezza in su (sotto, fino a 320 px, scendono a circa 40 px). Per guadagnare spazio il dialogo supera il `max-width` predefinito del browser (`calc(100vw - 20px)`) e su smartphone il tastierino invade di 3 px il margine interno. All'apertura di un enigma il dialogo scorre quanto basta perché «Verifica e attiva» sia visibile: su uno schermo da 360×640 restano a vista funzione, risposta, tastierino e verifica. Con l'enigma già risolto tastierino e scorciatoie sono attenuati e non rispondono.
 
-La tastiera fisica funziona sempre e il valore inviato resta `getValue("ascii-math")`. I font matematici arrivano solo da `mathlive/fonts.css`: `--ML__static-fonts` in `style.css`, caricato prima di MathLive in `main.ts`, evita che MathLive li cerchi in una cartella che Vite non serve (prima finiva in un errore in console). Il menu contestuale e il pulsante della tastiera virtuale del campo MathLive sono nascosti (`::part(menu-toggle)`, `::part(virtual-keyboard-toggle)`).
+La tastiera fisica funziona sempre e il valore inviato resta `getValue("ascii-math")`. I font matematici arrivano solo da `mathlive/fonts.css`: `--ML__static-fonts` in `game/styles/document.css`, caricato prima di MathLive in `main.ts`, evita che MathLive li cerchi in una cartella che Vite non serve (prima finiva in un errore in console). Il menu contestuale e il pulsante della tastiera virtuale del campo MathLive sono nascosti (`::part(menu-toggle)`, `::part(virtual-keyboard-toggle)`).
 
 Vincoli invariati: MathLive resta un elemento HTML dentro il `dialog`, il focus resta nativo e il layout non introduce overflow sul portrait.
 
@@ -109,4 +114,4 @@ touch. Sotto i 370 px le stelle decorative spariscono e lasciano tutto lo
 spazio al punteggio. Prima la soglia era a 400 px: fra 401 e 414 px (Pixel 7,
 Galaxy S20) e fra 341 e 351 px l'HUD era più largo del contenitore e l'ultimo
 pulsante finiva tagliato. Codice: `.hud`, `.hud-actions` e le due media query
-in `game/styles/style.css`.
+in `game/ui/hud.css`.

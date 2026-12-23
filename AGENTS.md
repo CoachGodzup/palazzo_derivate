@@ -33,12 +33,12 @@ Se modifichi architettura, struttura, comandi, workflow o perimetro descritti qu
   - `ui/`: un modulo per parte della pagina (enigma, pulsanti dei meccanismi, barra, mappa, taccuino, benvenuto, riepilogo, …).
   - `flow/`: cosa succede dopo (`room.ts` dentro la sala, `passage.ts` da una sala all'altra, `travel.ts` cambio di pagina e ripartenza).
   - `campaign/`, `progress/`, `api/` e `verification/` non dipendono dall'interfaccia: lo impone ESLint.
-  - `scene/`: motore delle scene a livelli (`scene.ts`), mattoni SVG (`svg.ts`) ed effetti WebGL (`effects/`: acqua, vapore, sabbia, torce).
-  - `rooms/`: le sale illustrate, una per capitolo (`court.ts`, `tower.ts`, …), registrate in `index.ts`, `plain.ts` per i capitoli senza stanza disegnata e `parts/` per i pezzi comuni (cielo, portale, pavimento, bilance). Stile in `docs/design/style.md`, sezione 9.
+  - `scene/`: motore delle scene a livelli (`scene.ts`), mattoni SVG comuni (`svg.ts`), stile del palco (`stage.css`) ed effetti WebGL (`effects/`: acqua, vapore, sabbia, torce).
+  - `rooms/`: le sale illustrate, una per capitolo (`court.ts`, `tower.ts`, …), registrate in `index.ts`, `plain.ts` per i capitoli senza stanza disegnata e `parts/` per i pezzi comuni (cielo, portale, pavimento, fiamme, bilance). Stile in `docs/design/style.md`, sezione 9.
   - `story/`: prologo, arrivo, dialoghi, battute delle sale (`lines.ts`), libro di Sherazade e lezione sulla tangente.
   - `duel/`: il duello del bazar. `audio/`: scelta dei brani (`tracks.ts`), motore (`engine.ts`) e suoni della sala (`room-audio.ts`).
   - `config/`: rilascio demo (`demo.ts`) e impostazioni di sessione del docente (`session.ts`).
-  - `preview/`: modalità anteprima `?anteprima`. `styles/`: temi per ora del giorno e fogli comuni; `index.css` elenca tutti i CSS nell'ordine in cui valgono, i moduli non li importano.
+  - `preview/`: modalità anteprima `?anteprima`. `styles/`: temi per ora del giorno e fogli comuni (pagina, pulsanti, dialoghi); ogni parte della pagina ha il suo foglio accanto al modulo (`ui/hud.ts` e `ui/hud.css`), con le regole responsive in fondo. `index.css` elenca tutti i CSS nell'ordine in cui valgono, i moduli non li importano.
   - `assets/` (licenze in `game/CREDITS.md`) e `public/` (redirect dei vecchi indirizzi delle demo).
 - `content/campaign.json`: sorgente unica dei contenuti, letta dal gioco e dal backend (capitoli, testi, meccanismi, funzioni, derivate attese, indizi).
 - `content/locales/it.json` ed `en.json`: cataloghi di lingua con le stesse chiavi (interfaccia, racconto di Sherazade, feedback del backend); `content/locales/campaign/en.json` traduce i testi di `campaign.json` per id. Modulo `shared/i18n.ts`; decisioni in `docs/design/frontend.md`, sezione «Lingue». Ogni nuova scritta va in entrambe le lingue.

@@ -1,0 +1,217 @@
+/* Il taccuino: regole, suoni, lingua e iscrizioni del Visir. */
+
+.rule-card {
+  margin-bottom: 10px;
+  padding: 10px 12px;
+  border: 3px solid var(--theme-ink);
+  border-radius: 14px;
+  background: var(--theme-paper-light);
+}
+
+.audio-settings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border: 3px solid var(--theme-ink);
+  border-radius: 14px;
+  background: var(--theme-paper-light);
+}
+
+.audio-settings legend {
+  padding: 0 6px;
+  color: var(--theme-accent);
+  font-weight: 700;
+}
+
+.audio-settings label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-weight: 600;
+}
+
+.audio-settings input {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--theme-accent);
+}
+
+.audio-settings .journal-note {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+.language-settings .lang-switch {
+  margin: 4px 0;
+}
+
+.rule-card > span {
+  color: var(--theme-accent);
+  font-weight: 700;
+}
+
+.rule-card .rule-formula {
+  display: block;
+  font-size: 21px;
+}
+
+.rule-card p {
+  margin: 4px 0 0;
+  font-size: 14px;
+}
+
+.notebook-page {
+  margin: 0 auto 14px;
+  max-width: 30rem;
+  padding: 10px 16px 8px;
+  border-radius: 2px;
+  background: #f4ead2
+    repeating-linear-gradient(0deg, transparent 0 21px, rgb(120 150 190 / 28%) 21px 22px);
+  box-shadow: 0 2px 8px rgb(58 36 24 / 22%);
+  transform: rotate(-1deg);
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  text-align: left;
+}
+
+.notebook-page p {
+  margin: 0;
+  font-size: 15px;
+  font-style: italic;
+  line-height: 22px;
+}
+
+.notebook-sign {
+  display: block;
+  color: var(--theme-ink-soft);
+  font-size: 13px;
+  text-align: right;
+}
+
+.notebook-sign::before {
+  content: "— ";
+}
+
+/* Pagina cancellata e corretta, quando la sala è completa. */
+.notebook-wrong s {
+  text-decoration-color: #b3261e;
+  text-decoration-thickness: 2px;
+  opacity: 0.75;
+}
+
+.notebook-page .notebook-fix {
+  margin-top: 6px;
+  color: #1f4e8c;
+  font-family: "Bradley Hand", "Segoe Print", "Comic Sans MS", cursive;
+  font-size: 15px;
+  font-style: normal;
+}
+
+.notebook-page .notebook-fix::before {
+  content: "✎ ";
+}
+
+/* La pagina strappata nella scena: un foglio che brilla finché non lo leggi. */
+.page-object {
+  position: absolute;
+  top: clamp(96px, 18%, 150px);
+  left: 14px;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 60px;
+  padding: 0;
+  border: 0;
+  border-radius: 2px 10px 2px 6px;
+  color: var(--theme-ink-soft, #5a4632);
+  background: #f4ead2
+    repeating-linear-gradient(0deg, transparent 0 9px, rgb(120 150 190 / 30%) 9px 10px);
+  box-shadow:
+    0 4px 0 rgb(58 36 24 / 30%),
+    0 0 0 3px rgb(255 236 190 / 70%);
+  font-size: 22px;
+  transform: rotate(-8deg);
+  cursor: pointer;
+}
+
+/* Il bagliore pulsa con l'opacità, che il browser anima senza ridisegnare: animato
+   come `box-shadow` ridisegnava la scena sotto a ogni fotogramma (nel Bazar, la
+   più pesante, i tasti rispondevano a metà della velocità). */
+.page-object::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 20px 8px rgb(255 226 150 / 85%);
+  opacity: 0;
+  pointer-events: none;
+  animation: page-float 3.2s ease-in-out infinite;
+}
+
+.page-object[hidden] {
+  display: none;
+}
+
+.page-object.is-found {
+  box-shadow: 0 4px 0 rgb(58 36 24 / 30%);
+}
+
+.page-object.is-found::after {
+  animation: none;
+}
+
+.page-object:hover {
+  transform: rotate(-3deg) scale(1.06);
+}
+
+.page-object:focus-visible {
+  outline: none;
+  opacity: 0.82;
+}
+
+@keyframes page-float {
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Le pagine raccolte nel taccuino. */
+.notebook-collection {
+  margin: 18px 0 8px;
+}
+
+.notebook-collection h3 {
+  margin: 0 0 4px;
+  font-size: 16px;
+}
+
+.collection-list {
+  display: grid;
+  gap: 12px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.collection-list small {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--theme-ink-soft);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.collection-list .notebook-page {
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-object::after {
+    animation: none;
+  }
+}
