@@ -219,12 +219,31 @@ const FOUNTAIN: [SprayJet, SprayJet] = [
 
 /** Anelli che si allargano sull'acqua attorno a (x, y); `rx` e `ry` sono quelli finali. */
 const ripples = (x: number, y: number, rx: number, ry: number): string =>
-  [0, -1.1]
-    .map(
-      (delay) =>
-        `<ellipse class="fo-ripple" cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="none" stroke="#eaf6ff" stroke-width="1.6" style="animation-delay:${delay}s"/>`,
-    )
-    .join("");
+  `<ellipse class="fo-ripple" cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="none" stroke="#eaf6ff" stroke-width="1.6"/>`;
+
+/**
+ * Schizzo fermo dove un filo d'acqua tocca l'acqua: schiuma e qualche goccia in
+ * SVG, con i colori delle gocce di `spraySurface`. Largo pochi pixel, uno shader
+ * costava un canvas e un livello in più per un movimento che non si vedeva; il
+ * moto lo danno il filo che cade e gli anelli.
+ */
+function splash(x: number, y: number, { count, spread, rise, fall = 0, r = 2 }: SprayJet): string {
+  const drip = fall > rise;
+  const drops = Array.from({ length: count }, (_, i) => {
+    const u = count > 1 ? (i / (count - 1)) * 2 - 1 : 0;
+    const dx = drip ? u * spread * 0.5 : u * spread;
+    const dy = drip ? ((i + 1) / (count + 1)) * fall : -rise * (1 - u * u * 0.7);
+    const k = 1 - Math.abs(u) * 0.3;
+    return (
+      `<circle cx="${(x + dx).toFixed(1)}" cy="${(y + dy).toFixed(1)}" r="${(r * k).toFixed(1)}" fill="#9bdbff" stroke="#4aa3e0" stroke-width="0.8"/>` +
+      `<circle cx="${(x + dx - r * 0.3).toFixed(1)}" cy="${(y + dy - r * 0.3).toFixed(1)}" r="${(r * k * 0.35).toFixed(1)}" fill="#f3fbff"/>`
+    );
+  }).join("");
+  const foam = drip
+    ? ""
+    : `<ellipse cx="${x}" cy="${y}" rx="${(spread * 0.45).toFixed(1)}" ry="${(r * 0.9).toFixed(1)}" fill="#f6fcff"/>`;
+  return drops + foam;
+}
 
 /** Acqua bloccata: vetro azzurro opaco con poche righe di luce fisse. */
 function glass(width: number, height: number, streaks = 2): string {
@@ -344,7 +363,7 @@ function spout(x: number, y: number): string {
         group(
           "when-on",
           streamWater(x - 4, y + 12, 8, fall) +
-            spraySurface(x, y + 12 + fall, { count: 3, spread: 9, rise: 7, period: 0.9, r: 1.5 }),
+            splash(x, y + 12 + fall, { count: 3, spread: 9, rise: 7, period: 0.9, r: 1.5 }),
         ),
     )
   );
@@ -706,7 +725,12 @@ function canalBed(): string {
   );
 }
 
-/** Il tratto d'acqua della canaletta di un meccanismo (in coordinate di scena). */
+/**
+ * Il tratto d'acqua della canaletta di un meccanismo (in coordinate di scena).
+ * Acceso è acqua piatta in SVG con i riflessi che corrono: alta 16 unità (una
+ * decina di pixel sul telefono), il Voronoi non si leggeva e i quattro tratti
+ * costavano quattro canvas ridisegnati 15 volte al secondo (24 dicembre 2026).
+ */
 function canalWater(kind: string, layout: Layout): string {
   const [a, b] = SEGMENTS[layout][kind] ?? [0, 0];
   const w = b - a;
@@ -714,7 +738,9 @@ function canalWater(kind: string, layout: Layout): string {
     group("when-off", glass(w, CANAL.waterHeight, Math.round(w / 120))) +
     group(
       "when-on",
-      waterRows(w, CANAL.waterHeight, true) +
+      `<rect width="${w}" height="${CANAL.waterHeight}" fill="${WATER}"/>` +
+        `<rect y="${CANAL.waterHeight * 0.55}" width="${w}" height="${CANAL.waterHeight * 0.3}" fill="#9bdbff" opacity="0.7"/>` +
+        `<rect width="${w}" height="6" fill="${INK}" opacity="0.18"/>` +
         `<g class="fo-glints">${glints(range(10, w - 30, 52), 3, 22, "fo-glint")}</g>`,
     );
   return inScene(layout, kind, clip(a, CANAL.waterTop, w, CANAL.waterHeight, content));
@@ -795,10 +821,7 @@ function dry(): string {
     group(
       "when-on",
       waterRows(w, h) +
-        group(
-          "fo-fish",
-          at(w * 0.3, 2, `<g class="fo-fish-body">${image(fishOrange, 0, 0, 50, 32)}</g>`),
-        ) +
+        group("fo-fish", at(w * 0.3, 2, image(fishOrange, 0, 0, 50, 32))) +
         bubble(w * 0.2, h * 0.5, 10, 1, true) +
         bubble(w * 0.72, h * 0.55, 9, 2),
     );
@@ -881,7 +904,7 @@ function channels(): string {
       group(
         "when-on",
         streamWater(x - 4, NOZZLE + 10, 8, CANAL.waterTop - NOZZLE - 8) +
-          spraySurface(x, CANAL.waterTop + 2, {
+          splash(x, CANAL.waterTop + 2, {
             count: 3,
             spread: 9,
             rise: 7,
@@ -1002,11 +1025,11 @@ function well(): string {
       "when-on",
       `<clipPath id="${lamaId}"><path d="${sheet}"/></clipPath>` +
         `<path d="${sheet}" fill="${WATER}"/>` +
-        `<g clip-path="url(#${lamaId})"><g transform="translate(178 -76)">${waterSurface(28, 86, { fall: { top: 6, bottom: 6 } })}</g></g>` +
+        `<g clip-path="url(#${lamaId})"><g transform="translate(178 -76)">${waterThread(28, 86)}</g></g>` +
         `<path d="${sheet}" fill="none" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>` +
         `<ellipse cx="195" cy="8" rx="13" ry="3" fill="#fff" opacity="0.85"/>` +
         ripples(195, 10, 20, 3.5) +
-        spraySurface(197, 6, { count: 5, spread: 14, rise: 9, fall: 2, period: 1.1, r: 1.8 }) +
+        splash(197, 6, { count: 5, spread: 14, rise: 9, fall: 2, period: 1.1, r: 1.8 }) +
         // nebbiolina alla base della lama (shader di `steam.ts`) e sbuffi di riserva
         `<g class="fo-puff"><circle cx="190" cy="-6" r="7" fill="#f2fbff"/><circle cx="202" cy="-12" r="6" fill="#f2fbff"/></g>` +
         mist(197, 8, 2.3),
@@ -1046,7 +1069,7 @@ function well(): string {
       `<rect x="${sub.x}" y="${sub.y}" width="${sub.w}" height="${sub.h}" fill="${WATER}" opacity="0.5"/>` +
         `<rect x="${sub.x}" y="${sub.y}" width="${sub.w}" height="3" fill="${MARBLE_LIGHT}" opacity="0.8"/>` +
         ripples(0, sub.y + 8, 50, 4) +
-        spraySurface(-62, sub.y + 2, {
+        splash(-62, sub.y + 2, {
           count: 5,
           spread: 16,
           rise: 14,
@@ -1054,7 +1077,7 @@ function well(): string {
           period: 1.3,
           r: 2.2,
         }) +
-        spraySurface(62, sub.y + 2, {
+        splash(62, sub.y + 2, {
           count: 5,
           spread: 16,
           rise: 14,
@@ -1063,7 +1086,7 @@ function well(): string {
           r: 2.2,
         }) +
         // dal lato che sale i secchi sono pieni: gocce che gocciolano
-        spraySurface(-78, cy + 18, { count: 3, spread: 6, rise: 2, fall: 26, period: 1.5, r: 1.8 }),
+        splash(-78, cy + 18, { count: 3, spread: 6, rise: 2, fall: 26, period: 1.5, r: 1.8 }),
     );
   const inside = (w: number, h: number): string =>
     group("when-off", stoneBed(w, h)) + group("when-on", waterRows(w, h));
@@ -1130,10 +1153,7 @@ function grand(): string {
       "when-on",
       waterRows(w, h) +
         `<g transform="translate(${w / 2} ${-win.y})">${mirrored}</g>` +
-        group(
-          "fo-fish fo-koi",
-          at(w * 0.14, h * 0.32, `<g class="fo-fish-body">${image(fishKoi, 0, 0, 44, 28)}</g>`),
-        ) +
+        group("fo-fish fo-koi", at(w * 0.14, h * 0.32, image(fishKoi, 0, 0, 44, 28))) +
         `<g transform="translate(${w / 2} 0)">${glints([-130, -70, 56, 110], 8, 36, "fo-streak")}</g>`,
     );
   const quatrefoil = (): string => {

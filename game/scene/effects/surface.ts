@@ -25,8 +25,8 @@
 /** Disegni al secondo, al massimo: 15 sugli schermi touch, 30 altrove. */
 let FPS = 30;
 /**
- * Tolleranza sul passo, in ms: a 60 Hz due fotogrammi durano 33,3 ms e senza
- * margine il ciclo ne aspetterebbe a volte tre, a scatti.
+ * Anticipo sull'attesa fra due passi, in ms: il fotogramma chiesto cade sul
+ * refresh successivo, e senza margine a 60 Hz il ciclo ne salterebbe a volte uno.
  */
 const SLACK = 4;
 
@@ -249,13 +249,20 @@ type Tick = (now: number, dt: number, covered: boolean) => void;
 const ticks: Tick[] = [];
 let last = 0;
 
+/**
+ * Un passo del ciclo, poi il prossimo fra 1/FPS. Fra un passo e l'altro la pagina
+ * non chiede fotogrammi: ognuno costringe il browser a rifare stili, disegno e
+ * livelli di tutte le animazioni CSS della sala, che altrimenti girano da sole
+ * sul compositore. Chiederlo a ogni refresh (60 o 120 Hz) per disegnare 15 volte
+ * al secondo raddoppiava il lavoro delle Fontane (24 dicembre 2026).
+ */
 function loop(now: number): void {
-  window.requestAnimationFrame(loop);
-  if (now - last < 1000 / FPS - SLACK) return;
   const dt = Math.min(0.25, (now - last) / 1000);
   last = now;
   const covered = document.querySelector(COVERS) !== null;
   for (const tick of ticks) tick(now, dt, covered);
+  const wait = 1000 / FPS - SLACK - (performance.now() - now);
+  window.setTimeout(() => window.requestAnimationFrame(loop), Math.max(0, wait));
 }
 
 const started = new Set<string>();
