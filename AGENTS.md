@@ -122,6 +122,16 @@ I test E2E avviano automaticamente i servizi se non sono già attivi. Non usare 
 
 Ogni modifica di design va registrata nel design document dell'area interessata, in `docs/design/` (`frontend.md`, `gameplay.md`, `backend.md`, ...). Se il documento non esiste, crealo e aggiungilo alla sezione `docs/` di questo file. Non lasciare decisioni di design solo nel codice o nei messaggi di commit.
 
+## Language
+
+From 24 December 2026 the project is written in English. This section is in English on purpose; the rest of this file will follow when it is rewritten.
+
+- **GitHub:** commit messages, branch names, pull request titles and descriptions, issues, review comments, release notes and tags.
+- **Code:** identifiers (variables, functions, types, files, folders, CSS classes, test names), comments and log or error messages meant for developers.
+- **Documentation:** new files and new sections in `docs/`, `README`, this file and the agent definitions in `.claude/` and `.opencode/`.
+- **Existing Italian:** do not translate or rename it all at once. Translate a document or rename identifiers when you rewrite that part anyway, and never mix the two languages in one new name. Public URL parameters (`?stanza=`, `?anteprima`, `?lang=`) stay as they are, because old links must keep working.
+- **Unchanged:** what the player reads stays in Italian and English through the catalogs (`content/locales/`, `content/campaign.json`), with Italian as the source. Talking with the user stays in Italian.
+
 ## Stile delle modifiche
 
 TypeScript strict e Python tipizzato, moduli piccoli, dipendenze minime, copiare lo stile esistente. Non duplicare i dati degli enigmi nel client. Evitare framework UI e database finché non richiesti.
