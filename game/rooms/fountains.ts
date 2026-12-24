@@ -222,28 +222,12 @@ const ripples = (x: number, y: number, rx: number, ry: number): string =>
   `<ellipse class="fo-ripple" cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="none" stroke="#eaf6ff" stroke-width="1.6"/>`;
 
 /**
- * Schizzo fermo dove un filo d'acqua tocca l'acqua: schiuma e qualche goccia in
- * SVG, con i colori delle gocce di `spraySurface`. Largo pochi pixel, uno shader
- * costava un canvas e un livello in più per un movimento che non si vedeva; il
- * moto lo danno il filo che cade e gli anelli.
+ * Foam where a water thread meets the water: one still ellipse. The movement
+ * comes from the falling thread and the ripples; drops cost elements and gave
+ * nothing a player would notice.
  */
-function splash(x: number, y: number, { count, spread, rise, fall = 0, r = 2 }: SprayJet): string {
-  const drip = fall > rise;
-  const drops = Array.from({ length: count }, (_, i) => {
-    const u = count > 1 ? (i / (count - 1)) * 2 - 1 : 0;
-    const dx = drip ? u * spread * 0.5 : u * spread;
-    const dy = drip ? ((i + 1) / (count + 1)) * fall : -rise * (1 - u * u * 0.7);
-    const k = 1 - Math.abs(u) * 0.3;
-    return (
-      `<circle cx="${(x + dx).toFixed(1)}" cy="${(y + dy).toFixed(1)}" r="${(r * k).toFixed(1)}" fill="#9bdbff" stroke="#4aa3e0" stroke-width="0.8"/>` +
-      `<circle cx="${(x + dx - r * 0.3).toFixed(1)}" cy="${(y + dy - r * 0.3).toFixed(1)}" r="${(r * k * 0.35).toFixed(1)}" fill="#f3fbff"/>`
-    );
-  }).join("");
-  const foam = drip
-    ? ""
-    : `<ellipse cx="${x}" cy="${y}" rx="${(spread * 0.45).toFixed(1)}" ry="${(r * 0.9).toFixed(1)}" fill="#f6fcff"/>`;
-  return drops + foam;
-}
+const foam = (x: number, y: number, width: number, r = 2): string =>
+  `<ellipse cx="${x}" cy="${y}" rx="${(width * 0.45).toFixed(1)}" ry="${(r * 0.9).toFixed(1)}" fill="#f6fcff"/>`;
 
 /** Acqua bloccata: vetro azzurro opaco con poche righe di luce fisse. */
 function glass(width: number, height: number, streaks = 2): string {
@@ -360,11 +344,7 @@ function spout(x: number, y: number): string {
     group(
       "only-landscape",
       group("when-off", drop(x, y + 24, 0.7)) +
-        group(
-          "when-on",
-          streamWater(x - 4, y + 12, 8, fall) +
-            splash(x, y + 12 + fall, { count: 3, spread: 9, rise: 7, period: 0.9, r: 1.5 }),
-        ),
+        group("when-on", streamWater(x - 4, y + 12, 8, fall) + foam(x, y + 12 + fall, 9, 1.5)),
     )
   );
 }
@@ -904,13 +884,7 @@ function channels(): string {
       group(
         "when-on",
         streamWater(x - 4, NOZZLE + 10, 8, CANAL.waterTop - NOZZLE - 8) +
-          splash(x, CANAL.waterTop + 2, {
-            count: 3,
-            spread: 9,
-            rise: 7,
-            period: 0.9,
-            r: 1.5,
-          }),
+          foam(x, CANAL.waterTop + 2, 9, 1.5),
       )
     );
   }).join("");
@@ -1029,7 +1003,7 @@ function well(): string {
         `<path d="${sheet}" fill="none" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>` +
         `<ellipse cx="195" cy="8" rx="13" ry="3" fill="#fff" opacity="0.85"/>` +
         ripples(195, 10, 20, 3.5) +
-        splash(197, 6, { count: 5, spread: 14, rise: 9, fall: 2, period: 1.1, r: 1.8 }) +
+        foam(197, 6, 14, 1.8) +
         // nebbiolina alla base della lama (shader di `steam.ts`) e sbuffi di riserva
         `<g class="fo-puff"><circle cx="190" cy="-6" r="7" fill="#f2fbff"/><circle cx="202" cy="-12" r="6" fill="#f2fbff"/></g>` +
         mist(197, 8, 2.3),
@@ -1054,9 +1028,9 @@ function well(): string {
     lama +
     // e dove i secchi si rovesciano nell'acequia
     group("when-on", mist(88, TROUGH.top + 5, 3.1, 1, 1.35));
-  // La parte bassa della noria e del pilone è sommersa: una fascia d'acqua
-  // semitrasparente col pelo dell'acqua. Spenta è vetro fermo; accesa ha anelli e
-  // spruzzi dove i secchi entrano ed escono.
+  // The lower part of the noria and its pier is under water: a see-through band
+  // with the waterline on top. Off it is still glass; on it has ripples and foam
+  // where the buckets go in and come out.
   const sub = { x: -104, y: 8, w: 308, h: 32 };
   const submerged =
     group(
@@ -1069,24 +1043,8 @@ function well(): string {
       `<rect x="${sub.x}" y="${sub.y}" width="${sub.w}" height="${sub.h}" fill="${WATER}" opacity="0.5"/>` +
         `<rect x="${sub.x}" y="${sub.y}" width="${sub.w}" height="3" fill="${MARBLE_LIGHT}" opacity="0.8"/>` +
         ripples(0, sub.y + 8, 50, 4) +
-        splash(-62, sub.y + 2, {
-          count: 5,
-          spread: 16,
-          rise: 14,
-          fall: 2,
-          period: 1.3,
-          r: 2.2,
-        }) +
-        splash(62, sub.y + 2, {
-          count: 5,
-          spread: 16,
-          rise: 14,
-          fall: 2,
-          period: 1.1,
-          r: 2.2,
-        }) +
-        // dal lato che sale i secchi sono pieni: gocce che gocciolano
-        splash(-78, cy + 18, { count: 3, spread: 6, rise: 2, fall: 26, period: 1.5, r: 1.8 }),
+        foam(-62, sub.y + 2, 16, 2.2) +
+        foam(62, sub.y + 2, 16, 2.2),
     );
   const inside = (w: number, h: number): string =>
     group("when-off", stoneBed(w, h)) + group("when-on", waterRows(w, h));
