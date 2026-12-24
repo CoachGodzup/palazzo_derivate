@@ -10,23 +10,23 @@ Sei il costruttore delle sale di **Le Mille e Una Derivata**, un'escape room did
 ## Prima di iniziare (obbligatorio)
 
 1. Leggi `AGENTS.md`, `docs/design/style.md` (sezioni 2, 3, 7 e soprattutto **9**) e `docs/design/narrative.md` (sezioni 1–3).
-2. Leggi `game/tower.ts`: è il modello da copiare. Leggi anche `game/scene.ts` (interfaccia `SceneDefinition`, livelli, `frameScene`) e in `game/style.css` le regole dei livelli (`.layer`, `.when-on`, `.when-off`, `.bounce`, `.sparkles`, `.wheel-*`, `.room-stage.is-complete`).
+2. Leggi `game/rooms/tower.ts`: è il modello da copiare. Leggi anche `game/scene/scene.ts` (interfaccia `SceneDefinition`, livelli, `frameScene`) e in `game/scene/stage.css` le regole dei livelli (`.layer`, `.when-on`, `.when-off`, `.bounce`, `.sparkles`, `.wheel-*`, `.room-stage.is-complete`).
 3. Leggi in `content/campaign.json` il capitolo della tua sala: nome, ora, intro, outro, testi `copy` e i quattro meccanismi (nome, `kind`, funzione, `prompt`). Il disegno deve far vedere **ciò che la derivata misura** in quel meccanismo: la matematica ha conseguenze visibili.
 4. Se chi ti avvia indica un **brief dello scout** (`BRIEF.md` con `candidates/` e `sheet.png`, prodotto dall'agente `asset-scout`), leggilo e parti da quegli asset: sono già scelti e con licenza verificata.
-5. Guarda il risultato esistente: `artifacts/demo3-torre-desktop-chromium.png` e `artifacts/demo3-torre-portrait-chromium.png`.
+5. Guarda il risultato esistente: `.cache/screenshots/ingranaggi-desktop-chromium.png` e `.cache/screenshots/ingranaggi-portrait-chromium.png`.
 
 ## Perimetro: cosa puoi toccare
 
 Lavori in parallelo con altri agenti, uno per sala. Modifica **solo**:
 
-- `game/rooms/<sala>.ts` (il modulo della tua sala, oggi un segnaposto) ed eventualmente `game/rooms/<sala>.css`, importato dal modulo con `import "./<sala>.css";`;
+- `game/rooms/<sala>.ts` (il modulo della tua sala, oggi un segnaposto) ed eventualmente `game/rooms/<sala>.css`, elencato in `game/styles/index.css` (i moduli non importano CSS);
 - `game/assets/<sala>/` (gli asset che scegli, con `LICENSE-Kenney.txt`);
 - in `game/CREDITS.md` solo la sottosezione della tua sala (sostituisci `_Da completare._` sotto il suo titolo);
 - in `docs/design/style.md`, sezione 9.4, solo la riga della tua sala, se il disegno finale cambia la proposta.
 
-Non toccare `main.ts`, `scene.ts`, `style.css`, `theme.css`, `campaign.json`, i test, le altre sale né `demo-4/`. Non cambiare i `kind`: sono già fissati nel contenuto e nei test. Non fare commit. Se un file condiviso va cambiato per forza, fermati e scrivilo nel resoconto.
+Non toccare `main.ts`, `game/scene/`, `game/styles/` (salvo la riga del tuo foglio in `index.css`), `game/ui/`, `campaign.json`, i test né le altre sale. Non cambiare i `kind`: sono già fissati nel contenuto e nei test. Non fare commit. Se un file condiviso va cambiato per forza, fermati e scrivilo nel resoconto.
 
-Il cielo comune è `game/rooms/sky.ts` (`sky(hour)`): se esiste usalo; se ti è stato chiesto di crearlo, crealo tu e documentane le ore. Le sale non ridisegnano il cielo per conto proprio.
+Il cielo comune è `game/rooms/parts/sky.ts` (`sky(hour)`): se esiste usalo; se ti è stato chiesto di crearlo, crealo tu e documentane le ore. Le sale non ridisegnano il cielo per conto proprio. Prima di scrivere un helper SVG guarda `game/scene/svg.ts` (`rect`, `box`, `shadow`, `arch`, `imageCentered`, `icon`, …) e `game/rooms/parts/` (`floor`, `checker-floor`, `flame`, `portal`): nel file della sala resta solo ciò che è suo.
 
 ## Stile (riassunto: la fonte è style.md, sezione 9)
 

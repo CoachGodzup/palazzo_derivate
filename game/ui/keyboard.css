@@ -1,0 +1,150 @@
+/* La tastiera matematica (`shared/keyboard.ts`) e gli interruttori a pillola. */
+
+.keyboard-switch,
+.lang-switch {
+  display: inline-flex;
+  flex-shrink: 0;
+  padding: 2px;
+  border: 3px solid var(--theme-ink);
+  border-radius: 999px;
+  background: var(--theme-paper-light);
+}
+
+.keyboard-switch button,
+.lang-switch button {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--theme-ink-soft);
+  font-size: 14px;
+  font-weight: 700;
+  position: relative;
+}
+
+.keyboard-switch button[aria-pressed="true"],
+.lang-switch button[aria-pressed="true"] {
+  background: var(--theme-accent);
+  color: var(--theme-cream);
+}
+
+/* La pillola è alta 36 px: l'area di tocco arriva a 44 px con il bordo e il margine. */
+.keyboard-switch button::after,
+.lang-switch button::after {
+  content: "";
+  position: absolute;
+  inset: -6px 0;
+}
+
+.math-pad {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  margin: 10px 0 12px;
+}
+
+.pad-key {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  height: 52px;
+  padding: 0;
+  border: 3px solid var(--theme-ink);
+  border-bottom-width: 6px;
+  border-radius: 12px;
+  background: var(--theme-paper-light);
+  color: var(--theme-ink);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+  user-select: none;
+  -webkit-user-select: none;
+  transition:
+    transform 0.08s ease,
+    border-bottom-width 0.08s ease;
+}
+
+.pad-key.is-digit {
+  font-size: 24px;
+}
+
+.pad-key.is-function {
+  background: var(--theme-paper);
+  color: var(--theme-accent-deep);
+  font-size: 19px;
+}
+
+.pad-key.is-operator {
+  font: 700 24px var(--theme-math-font);
+}
+
+.pad-key.is-action {
+  background: var(--theme-sand);
+}
+
+.pad-key:hover {
+  background-color: var(--theme-cream);
+}
+
+.pad-key:active {
+  border-bottom-width: 3px;
+  transform: translateY(3px);
+}
+
+/* Enigma già risolto: il campo è disattivato e i tasti non servono. */
+#answer-form:has(#answer-field[disabled]) :is(.math-pad, .accelerators) {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.accelerators {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  align-items: center;
+  margin: 8px 0 12px;
+}
+
+.accelerators .pad-key {
+  width: 56px;
+  height: 46px;
+  font-size: 20px;
+}
+
+.typing-tips {
+  margin-left: auto;
+  color: var(--theme-ink-soft);
+  font-size: 13px;
+}
+
+kbd {
+  padding: 1px 6px;
+  border: 2px solid var(--theme-ink-soft);
+  border-radius: 6px;
+  background: var(--theme-paper-light);
+}
+
+@media (max-width: 560px) {
+  .typing-tips {
+    display: none;
+  }
+
+  /* Sette tasti da 44 px nei 326 px del dialogo su uno schermo da 390 px. */
+  .math-pad {
+    gap: 3px;
+    margin: 8px -3px 10px;
+  }
+
+  .pad-key {
+    height: 48px;
+  }
+
+  .pad-key.is-function {
+    font-size: 17px;
+  }
+
+  .pad-key.is-operator {
+    font-size: 20px;
+  }
+}

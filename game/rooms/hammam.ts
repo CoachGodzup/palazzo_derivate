@@ -23,20 +23,18 @@
  * `assets/hammam/`. Il dettaglio che si accende a stanza completata: il
  * calore dorato che riempie la sala. Crediti in `CREDITS.md`.
  */
-import "./hammam.css";
-import type { SceneDefinition } from "../scene";
 import domeIcon from "../assets/hammam/dome_star.svg";
 import doorIcon from "../assets/hammam/door.svg";
 import pipeIcon from "../assets/hammam/pipe.svg";
 import tabletIcon from "../assets/hammam/tablet.svg";
 import portal from "../assets/portale/portal.svg";
-import { steamSurface } from "../steam";
-import { waterSurface } from "../water";
-import { INK, at, group, image, pointed } from "../svg";
-import { portalFrame } from "./portal";
+import { steamSurface } from "../scene/effects/steam";
+import { waterSurface } from "../scene/effects/water";
+import type { SceneDefinition } from "../scene/scene";
+import { INK, at, box, group, icon, image, pointed } from "../scene/svg";
+import { FLOOR } from "./parts/floor";
+import { portalFrame } from "./parts/portal";
 
-/** Quota del pavimento, uguale a quella della torre. */
-const FLOOR = 522;
 const BRONZE = "#b9772f";
 const BRONZE_LIGHT = "#e3ad62";
 const IVORY = "#f3e3bf";
@@ -46,8 +44,6 @@ const PETROL_DEEP = "#12383e";
 const GOLD = "#ffd77a";
 const AMBER = "#f2a948";
 
-const rect = (x: number, y: number, w: number, h: number, fill: string, r = 4): string =>
-  `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${INK}" stroke-width="4"/>`;
 const circle = (x: number, y: number, r: number, fill: string, width = 4): string =>
   `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${INK}" stroke-width="${width}"/>`;
 
@@ -153,7 +149,11 @@ function poolMarkup(): string {
   const TREAD2 = 12; // il secondo gradino, sotto il pavimento
   const WATER_DROP = 32; // il pelo dell'acqua
   const BOTTOM = 40; // il fondo asciutto
-  type Plan = { back: number; front: number; half: number };
+  interface Plan {
+    back: number;
+    front: number;
+    half: number;
+  }
   const outer: Plan = { back: rowY(1) - 16, front: rowY(3) + 34, half: 270 };
   const stepA: Plan = { back: rowY(1) - 6, front: rowY(3) + 24, half: 244 };
   const stepB: Plan = { back: rowY(1) + 4, front: rowY(3) + 14, half: 216 };
@@ -183,18 +183,18 @@ function poolMarkup(): string {
   };
   const stroke = (w = 5): string => `stroke="${INK}" stroke-width="${w}" stroke-linejoin="round"`;
 
-  /** Un livello: la parete (dalla quota `top`) e il piano (alla quota `floor`) dentro l'apertura. */
+  /** Un livello: la parete (dalla quota `top`) e il piano (alla quota `depth`) dentro l'apertura. */
   const level = (
     id: string,
     plan: Plan,
     top: number,
-    floor: number,
+    depth: number,
     wall: string,
     tread: string,
   ): string =>
     `<defs><clipPath id="${id}"><polygon points="${poly(plan, top)}"/></clipPath></defs>` +
     `<polygon points="${poly(plan, top)}" fill="${wall}" ${stroke(4)}/>` +
-    `<g clip-path="url(#${id})"><polygon points="${poly(plan, floor)}" fill="${tread}"/>` +
+    `<g clip-path="url(#${id})"><polygon points="${poly(plan, depth)}" fill="${tread}"/>` +
     `<polygon points="${poly(plan, top)}" fill="url(#hm-riser-shade)" opacity="0.55"/></g>`;
 
   const defs =
@@ -417,16 +417,16 @@ function pipesMechanism(): string {
   const TOP = -250;
   const SPOUT = 70;
   const flange = (x: number, y: number, w: number, h: number): string =>
-    rect(x, y, w, h, BRONZE_LIGHT, 3);
+    box(x, y, w, h, BRONZE_LIGHT, 3);
   const pipes =
-    rect(PX - 18, TOP, 36, -TOP, BRONZE, 5) +
-    rect(PX - 18, TOP - 18, SPOUT - PX + 36, 36, BRONZE, 5) +
+    box(PX - 18, TOP, 36, -TOP, BRONZE, 5) +
+    box(PX - 18, TOP - 18, SPOUT - PX + 36, 36, BRONZE, 5) +
     circle(PX, TOP, 26, BRONZE_LIGHT) +
     flange(PX - 26, -170, 52, 12) +
     flange(PX - 26, -60, 52, 12) +
     flange(PX + 60, TOP - 26, 12, 52) +
-    rect(SPOUT - 22, TOP + 6, 44, 48, BRONZE_LIGHT, 5) +
-    rect(SPOUT - 10, TOP + 54, 20, 14, BRONZE, 4);
+    box(SPOUT - 22, TOP + 6, 44, 48, BRONZE_LIGHT, 5) +
+    box(SPOUT - 10, TOP + 54, 20, 14, BRONZE, 4);
   const wheel = at(
     PX,
     -105,
@@ -476,7 +476,7 @@ function pipesMechanism(): string {
   );
   return (
     `<ellipse cx="${(PX + SPOUT) / 2}" cy="2" rx="170" ry="9" fill="${INK}" opacity="0.28"/>` +
-    rect(PX - 34, -14, 68, 14, STONE, 3) +
+    box(PX - 34, -14, 68, 14, STONE, 3) +
     pipes +
     wheel +
     basin +
@@ -509,7 +509,7 @@ function inscriptionMechanism(): string {
     )
     .join("");
   const lamp =
-    rect(-26, -64, 52, 10, BRONZE_LIGHT, 3) +
+    box(-26, -64, 52, 10, BRONZE_LIGHT, 3) +
     `<path d="M -22 -64 q 0 -22 22 -22 q 22 0 22 22 Z" fill="${BRONZE}" stroke="${INK}" stroke-width="4"/>` +
     group(
       "when-on",
@@ -581,8 +581,6 @@ function hotDoor(): string {
     group("when-on", rays)
   );
 }
-
-const icon = (href: string): string => `<img src="${href}" alt="" />`;
 
 export const HAMMAM: SceneDefinition = {
   layouts: {

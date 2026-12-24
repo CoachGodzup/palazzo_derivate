@@ -1,6 +1,6 @@
 # Il duello del bazar
 
-Stato: **deciso l'11 dicembre 2026, in corso** (ramo `feat/duello-bazar`).
+Stato: **deciso l'11 dicembre 2026, nel gioco**.
 Un piccolo bonus stage col motore di Deriv Fighter (`deriv-fighter.md`) dentro
 la campagna del Palazzo (`campaign.md`).
 
@@ -96,7 +96,7 @@ il sigillo, uscendo dalla loggia si va dritti alla sala dei quaranta ladroni
 (`?stanza=tesoro`), la porta che il sigillo apre; finito il tesoro si prosegue
 col capitolo dopo il duello. A mani vuote (sconfitta, salto o duello spento)
 si prosegue subito. Senza `?stanza=` il gioco riprende dal tesoro finché il
-sigillo è vinto e il tesoro ancora chiuso. Nella demo (`game/demo.ts`) dopo
+sigillo è vinto e il tesoro ancora chiuso. Nella demo (`game/config/demo.ts`) dopo
 duello e tesoro non c'è un capitolo successivo: chiude l'ultima tavola di
 Sherazade, «La storia proseguirà alla prossima derivata».
 
@@ -115,7 +115,7 @@ Sherazade, «La storia proseguirà alla prossima derivata».
   sezione «Duello del bazar». Valori in `DUEL_LEVELS` (`fighter/duel.ts`). Avevo provato anche una scala
   a gradini (vince chi arriva a N risposte giuste): l'utente ha preferito
   tenere la borsa che scivola, con più spinta alle risposte giuste.
-- **Tastiera:** lo stesso tastierino simbolico delle sale (`game/keyboard.ts`),
+- **Tastiera:** lo stesso tastierino simbolico delle sale (`shared/keyboard.ts`),
   con la stessa scelta fra «Matematica» e «Sistema».
 - Come nel Fighter:
   - i termini già derivati si vedono in fila sopra la risposta;
@@ -192,7 +192,7 @@ arrivano dopo il duello, quindi nel duello non escono mai.
 ## Pannello docente
 
 - Controlli e formato in `teacher-sessions.md`, sezione «Duello del bazar»;
-  il gioco li legge da `game/session.ts`.
+  il gioco li legge da `game/config/session.ts`.
 - Un interruttore per sessione accende o spegne il duello. **Duello spento =
   finale standard, a mani vuote** (11 dicembre 2026; prima avevo proposto il
   finale col bottino), e niente eco negli Specchi.
@@ -203,14 +203,14 @@ arrivano dopo il duello, quindi nel duello non escono mai.
 ## Debug (anteprima)
 
 Con `?anteprima` la barra dell'anteprima ha il pulsante **Duello**, che apre un
-pannello di debug (`game/duel-debug.ts`):
+pannello di debug (`game/duel/duel-debug.ts`):
 
 - esito salvato, sigillo nel finale (col bottino o a mani vuote) e taratura in
   uso;
 - le impostazioni di sessione come le scriverà il pannello docente (duello
   acceso, bonus, durata) e «Sessione predefinita»;
-- **↺ Azzera esito**: cancella `palazzo-derivate:gioco-duello`, così dopo il
-  Bazar il Visir sfida di nuovo il ladro;
+- **↺ Azzera esito**: cancella `palazzo-derivate:gioco-duello`, così dopo la
+  Galleria degli Specchi il Visir sfida di nuovo il ladro;
 - «Forza vittoria», «Forza sconfitta», «Forza salto», per provare il finale;
 - «Apri il duello».
 
@@ -234,13 +234,32 @@ a circa 35 secondi in loop e la si converte in mp3, con il credito in
 `game/CREDITS.md`. Vittoria e sconfitta hanno effetti brevi: `vittoria.mp3`
 resta al finale vero.
 
+## Struttura del codice
+
+Il motore (`fighter/duel.ts`) non sa niente della pagina; tutto il resto sta in
+`game/duel/`, un compito per file (23 dicembre 2026):
+
+| File                              | Compito                                                            |
+| --------------------------------- | ------------------------------------------------------------------ |
+| `duel.ts`                         | il racconto: sfida, arena, chiusa secondo l'esito                  |
+| `arena.ts`                        | il tentativo: tempo, risposte, fine, salto e nuovo tentativo       |
+| `board.ts`                        | il campo di gioco: borsa, tempo, termine, risposta                 |
+| `verdict.ts`                      | l'esito: numeri, record personali e pulsanti                       |
+| `record.ts`                       | l'esito salvato, senza pagina: test in `tests/duel-record.test.ts` |
+| `arena-markup.ts`, `ornaments.ts` | l'HTML dell'arena e le sue figure                                  |
+| `viewport.ts`                     | la carta sopra la tastiera di sistema dei telefoni                 |
+| `arena-debug.ts`, `duel-debug.ts` | gli strumenti dell'anteprima                                       |
+
+Gli stili seguono le parti: `arena.css`, `rope.css`, `tablet.css`,
+`answer.css`, `verdict.css`, `arena-debug.css`.
+
 ## Piano di lavoro
 
 1. Fatto l'11 dicembre: etichette per tema, filtro `MODE.themes`,
    `fighter/themes.ts` e test. Il Palazzo può importare il motore da `fighter/`,
    come il Fighter già importa la verifica da `game/`.
 2. Fatto l'11 dicembre: scena del duello nel passaggio `c3` → `c4`
-   (`game/duel.ts`, `game/duel.css`), con intro, duello, esito, chiusa,
+   (`game/duel/`), con intro, duello, esito, chiusa,
    «Salta il duello» (con conferma, anche con Esc) e «Riprova». L'esito
    migliore sta in `palazzo-derivate:gioco-duello` (lo cancella «Ricomincia»);
    `sealWon()` dice se il ladro ha il sigillo. `?duello` apre il duello per

@@ -10,11 +10,8 @@ test-results/
 __pycache__/
 .ruff_cache/
 .vitest/
-artifacts/
 package-lock.json
-Il_Palazzo_delle_Derivate_GDD_v1.2.md
-old/
-transcript_architecture_requirements.md
+docs/GDD.md
 .playwright-mcp/
 docs/design/fonti/
 content/fighter.json

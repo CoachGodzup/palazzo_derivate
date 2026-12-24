@@ -44,12 +44,10 @@ const chapters = rooms.filter((room) => !room.secret);
 const arrival = itCatalog.story.arrival.lines as Line[];
 
 /** Tutti i testi del racconto di Sherazade nel catalogo italiano (`story`). */
-const strings = (value: unknown): string[] =>
-  typeof value === "string"
-    ? [value]
-    : value && typeof value === "object"
-      ? Object.values(value).flatMap(strings)
-      : [];
+const strings = (value: unknown): string[] => {
+  if (typeof value === "string") return [value];
+  return value && typeof value === "object" ? Object.values(value).flatMap(strings) : [];
+};
 const prologue = strings(itCatalog.story).join("\n");
 
 /** Tutto ciò che il gioco racconta, per cercarvi i testi della fonte. */
@@ -76,20 +74,20 @@ const SPEAKER: Record<string, Who> = {
 
 /** Le battute del copione: `**LADRO:** «…»`, anche su più righe. */
 const script = [...SOURCE.matchAll(/\*\*([A-Z ]+):\*\*\s*«([^»]+)»/g)].map(([, who, text]) => ({
-  who: SPEAKER[who.trim()],
-  text: squash(text),
+  who: SPEAKER[who!.trim()],
+  text: squash(text!),
 }));
 
 /** Le citazioni in blocco (`> «…»`): Sherazade e il motivo della Voce. */
 const quotes = [...SOURCE.matchAll(/^> «([\s\S]+?)»/gm)].map(([, text]) =>
-  squash(text.replace(/^> ?/gm, "")),
+  squash(text!.replace(/^> ?/gm, "")),
 );
 
 const spoken = [...rooms.flatMap((room) => room.lines ?? []), ...arrival];
 
 /** Tutte le frasi fra «» della fonte, comprese le battute d'esempio (§4–§6). */
 const sourceQuotes = new Set(
-  [...SOURCE.matchAll(/«([^»]+)»/g)].map(([, text]) => squash(text.replace(/^> ?/gm, ""))),
+  [...SOURCE.matchAll(/«([^»]+)»/g)].map(([, text]) => squash(text!.replace(/^> ?/gm, ""))),
 );
 
 /**
@@ -154,7 +152,7 @@ const RACCORDI = new Set([
   "Il cielo si muove... No! Il Tempo deve restare fermo!",
   "Lo dici a un ladro? Io non sto fermo nemmeno quando dormo.",
   "Il Tempo... mi sfugge!",
-  // L'epilogo: la porta si apre (game/prologue.ts, showFinale).
+  // L'epilogo: la porta si apre (game/story/prologue.ts, showFinale).
   "Pensare che ho sempre usato il grimaldello.",
   // La rivelazione della Voce, alter ego del Visir (decisione del 2026-12-10).
   "Quella voce... La conosco...",
@@ -293,7 +291,7 @@ describe("gate di coerenza con il documento di progetto", () => {
 
   it("chiama i luoghi come la fonte (§10)", () => {
     const names = [...SOURCE.matchAll(/^### Capitolo [IVX]+ -- (.+)$/gm)].map(([, name]) =>
-      name.trim(),
+      name!.trim(),
     );
     expect(names).toHaveLength(8);
     // Dal 9 dicembre 2026 l'Hammam delle Soglie sostituisce le Sale del Vento e
@@ -319,10 +317,10 @@ describe("gate di coerenza con il documento di progetto", () => {
       "content/campaign.json",
       "content/locales/it.json",
       "game/index.html",
-      "game/prologue.ts",
-      "game/arrival.ts",
-      "game/dialogue.ts",
-      "game/tangent.ts",
+      "game/story/prologue.ts",
+      "game/story/arrival.ts",
+      "game/story/dialogue.ts",
+      "game/story/tangent.ts",
     ];
     const residues = [
       /apprendist/i,
@@ -381,7 +379,7 @@ describe("gate di coerenza con il documento di progetto", () => {
     const finale = rooms.find((room) => room.slug === "camera")!.lines!;
     const revealIndex = finale.findIndex((l) => l.who === "voce" && l.revealed);
     expect(revealIndex, "manca la rivelazione della Voce").toBeGreaterThan(-1);
-    expect(finale[revealIndex].when).toBe("complete");
+    expect(finale[revealIndex]!.when).toBe("complete");
     const before = spoken.filter((l) => l.who === "voce" && !l.revealed);
     for (const line of before) {
       expect(line.text).not.toMatch(/\b(ero|sono) (il|la) |\bsono ciò\b|\bVisir\b/i);

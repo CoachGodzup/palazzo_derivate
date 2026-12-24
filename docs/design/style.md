@@ -153,14 +153,14 @@ Stato: **implementato in demo-1 e demo-3**, con meccanismi diversi.
 
 La demo-1 ha tre meccanismi in ordine obbligato (**sigillo → ingranaggi → fontana**) e la porta come esito finale. La demo-3 segue il tutorial del GDD (capitolo 0): ingranaggi e fontana appartengono ora alla torre e al cortile delle fontane, e nella corte li sostituiscono lo gnomone e il passo dell'ombra. In demo-3 il quarto meccanismo di ogni stanza è l'uscita e si sblocca dopo gli altri tre, risolvibili in ordine libero.
 
-| Meccanismo                           | demo-1 (`mechanism`) | demo-3 (`kind`) | demo-4 (`kind`)         |
-| ------------------------------------ | -------------------- | --------------- | ----------------------- |
-| Lo gnomone                           | —                    | `gnomon`        | —                       |
-| Il passo dell'ombra                  | —                    | `step`          | —                       |
-| Sigillo solare (`#faa968` in demo-1) | `seal`               | `sigil`         | `sigil`                 |
-| Ingranaggi gemelli (`#3f8f8a`)       | `gears`              | —               | `gears`                 |
-| Fontana del tempo (`#028391`)        | `fountain`           | —               | `hourglass` (Clessidra) |
-| Porta delle meridiane                | esito finale         | `gate`          | `gate`                  |
+| Meccanismo                           | demo-1 (`mechanism`) | demo-3 (`kind`) |
+| ------------------------------------ | -------------------- | --------------- |
+| Lo gnomone                           | —                    | `gnomon`        |
+| Il passo dell'ombra                  | —                    | `step`          |
+| Sigillo solare (`#faa968` in demo-1) | `seal`               | `sigil`         |
+| Ingranaggi gemelli (`#3f8f8a`)       | `gears`              | —               |
+| Fontana del tempo (`#028391`)        | `fountain`           | —               |
+| Porta delle meridiane                | esito finale         | `gate`          |
 
 Quando tutti i meccanismi della stanza sono risolti, la corte torna a colori e la porta finale si apre.
 
@@ -216,7 +216,7 @@ Stato: **implementato in demo-3** per i temi «fiaba solare» (corte) e «offici
 - **Fiaba solare** (default): cortile arabo-moresco di giorno, cielo turchese, sabbia, terracotta, maiolica blu e ottone.
 - **Disegno**: contorni scuri spessi (`#3a2418`), colori pieni, forme tonde ed esagerate, animazioni elastiche.
 - **Interfaccia da gioco**: scena a tutto schermo, punteggio con stelle, titolo su nastro, pulsanti illustrati e dialoghi su pergamena.
-- **Tipografia** (dall'8 dicembre 2026, al posto di Fredoka; font locali in `game/assets/fonts`, variabili in `game/theme.css`):
+- **Tipografia** (dall'8 dicembre 2026, al posto di Fredoka; font locali in `game/assets/fonts`, variabili in `game/styles/theme.css`):
   - `--theme-font`, **Atkinson Hyperlegible Next**: bottoni, etichette, consegne e tutta l'interfaccia;
   - `--theme-title-font`, **IM FELL English**: titoli (nastro della stanza, titoli dei pannelli, copertina del libro), solo in peso 400, senza grassetto;
   - `--theme-story-font`, **IM FELL DW Pica**: racconto di Sherazade e battute dei personaggi;
@@ -226,7 +226,7 @@ Stato: **implementato in demo-3** per i temi «fiaba solare» (corte) e «offici
 - **Oggetti**: sprite 2D di Kenney (New Platformer Pack), con contorno scuro riportato al colore `#3a2418`.
 - **Portale comune**: tutte le sale illustrate usano lo stesso portale in stile Alhambra (`assets/portale/`, disegnato in SVG: sebka, alfiz, arco a lobi, colonnine binate, zoccolo di alicatado, ante intagliate a stelle), con la stessa misura e lo stesso vano della porta; la corte ha il suo portale a ferro di cavallo e archi alla maniera della Mezquita di Cordova (conci alternati rossi e bianchi).
 - **Aranci e acequie della corte**: gli aranci della corte usano l'albero dello stemma di Vespolate disegnato da Matteo Garza (`assets/meridiane/arancio-vespolate.svg`, CC BY 4.0), ritagliato sopra le radici, con le arance ingrandite e ricolorato con la palette della scena (ogni albero sta in una piccola aiuola ellittica, scala dalla prospettiva del pavimento, posizioni elencate in `scene.ts`; i cipressi sono stati tolti): la chioma piena e irregolare sostituisce le forme tonde disegnate in codice, che sembravano troppo generiche. Le canalette del pavimento non sono più strisce indipendenti appoggiate l'una sull'altra: si innestano sul bordo inferiore di un unico canale madre che corre lungo il portico, con i contorni che si fermano alla giunzione. La scena resta disegnata in codice tranne l'albero.
-- **Scenario**: sono ammesse viste frontali dei modelli architettonici CC0 della demo-4 (muro, maiolica, finestre, colonne, portale), con colori scaldati e contorno scuro. Gli oggetti della demo-4 non si usano.
+- **Scenario**: sono ammesse viste frontali dei modelli architettonici CC0 di 3dassets.dev (muro, maiolica, finestre, colonne, portale), con colori scaldati e contorno scuro.
 - **Officina** (torre degli ingranaggi): l'interno di un campanile, stanza di servizio del palazzo. Muro a mattoni in penombra che si scurisce verso l'alto; un castello di travi di legno spesse (montanti e traverse del solaio di sopra); bifore ad arco aperte sul cielo del pomeriggio (una all'estrema sinistra e una all'estrema destra dell'inquadratura, altre oltre i montanti per gli schermi larghi); il movimento dell'orologio in ombra sul muro (ruote scure legate da assi) e, ai lati, il pendolo e i contrappesi sulle catene, perché anche le finestre larghe del pc non restino vuote. Il pavimento è un'unica superficie continua di cotto a traliccio moresco (Openclipart), senza gradini, bordi o fasce; i tre meccanismi a terra poggiano ciascuno sul proprio basamento di legno (carpenteria disegnata in codice: montanti con piede e capitello, saette, fasce e chiavarde di ferro) e li lega un albero di trasmissione steso a terra con una cinghia fino al perno di ciascuno (nel maglio, a una puleggia sull'asse della camma): sono parti della stessa macchina. Sul muro, solo ruote in penombra (le Kenney restano sui meccanismi) di sagome diverse (razze, disco a finestre, anello, pignone, scappamento, rocchetto a lanterna, caviglie), a coppie ingranate con versi opposti e durate in proporzione ai diametri. Il secondo meccanismo ha il maglio come telaio rovesciato: la traversa sta poco sopra la camma e il peso, a riposo, sta sul basamento di legno: sosta a terra per circa un terzo di giro, poi la camma lo solleva e lo lascia ricadere sul basamento. Le strutture di legno dei meccanismi sono travi squadrate spesse, disegnate in codice. L'albero segue l'inquadratura grazie all'attributo `data-layout` che `frameScene` mette sul contenitore della scena. Al centro il portale con il quadrante dell'orologio controluce. Lo sfondo resta scuro e poco saturo perché i quattro meccanismi, chiari e colorati, si stacchino anche spenti; ognuno ha una sagoma diversa (ruote su montanti, maglio con camma, argano con secchio, orologio) e ogni pezzo che gira ruota attorno al proprio perno. Niente stelline di completamento: a stanza completata le torce si accendono, il movimento in ombra gira piano e il pendolo oscilla.
 - **Cortile** (fontane): un cortile all'aperto sotto il cielo del mattino, ispirato all'Alhambra di Granada (patio dei Leoni): archi a tutto sesto rialzati con l'intradosso a lobi su colonnine binate, stucco traforato a rombi (sebka) sopra gli archi, gronda di coppi; dietro gli archi la galleria in ombra del patio, con soffitto di legno a cassettoni, stucco, zoccolo di alicatado, le porte buie delle sale e qualche lampada d'ottone (niente paesaggio, ma dal 9 dicembre 2026 qualche palma spunta da dietro il tetto del portico per rompere la linea piatta: solo le chiome, con il ciuffo di datteri, che dondolano appena; i tronchi restano nascosti dalla gronda; né cipressi né Sierra Nevada). Il portico sul fondo sta in ombra fresca (più scuro, freddo e poco saturo, come l'officina); davanti il cortile è in pieno sole, con lastricato di pietra chiara a lastre grandi (giunti sottili) e una fascia di zellige, né le maioliche del bazar né il cotto della torre; fontanelle a calice di marmo (come quelle del patio) e giare d'acqua ai lati riempiono i bordi degli schermi larghi. Le vasche sono marmo disegnato in codice; una canaletta incassata nel pavimento fa da «albero di trasmissione» (come nella torre) e il suo tratto cambia posto con l'inquadratura (`data-layout`). I quattro meccanismi, chiari e colorati, si staccano dal portico anche da spenti; da spenti l'acqua è bloccata (vetro azzurro opaco), non assente. Contorni `#3a2418` dello stesso spessore (circa 4 a schermo) e ombre di contatto; niente stelline di completamento.
 - **Tastiera**: dal 30 novembre 2026 è un tastierino del gioco uguale in tutti i temi, con tasti a fumetto (bordo `--theme-ink`, fondo spesso, raggio 12 px) e colori per gruppo; dettagli in `docs/design/frontend.md`, sezione «Tastiera matematica». La vecchia tastiera della torre su MathLive non esiste più.
@@ -241,7 +241,7 @@ Stato: **implementato in demo-3** per i temi «fiaba solare» (corte) e «offici
 - Interfaccia e MathLive: `docs/design/frontend.md`
 - Perimetro demo-2: il tag `archivio-demo-1-2-4`
 - Perimetro demo-3: `docs/GIOCO.md`
-- GDD direzione artistica: `Il_Palazzo_delle_Derivate_GDD_v1.2.md`, sezione 3 Direzione artistica e audio
+- GDD direzione artistica: `docs/GDD.md`, sezione 3 Direzione artistica e audio
 
 ### 8.1 Ispirazioni
 
@@ -257,7 +257,7 @@ Le opere a cui ci siamo ispirati, anche quando non ne usiamo le immagini.
 
 ## 9. Le sale del palazzo (capitoli 1, 3–7)
 
-Stato: **in corso**. Ogni capitolo ha un modulo in `game/rooms/` (`fountains.ts`, `bazaar.ts`, `mirrors.ts`, `hammam.ts`, `observatory.ts`, `time.ts`, `treasure.ts`) registrato in `SCENES` di `main.ts`; finché una sala non è illustrata il modulo usa la schermata semplice con i tipi di meccanismo definitivi.
+Stato: **in corso**. Ogni capitolo ha un modulo in `game/rooms/` (`fountains.ts`, `bazaar.ts`, `mirrors.ts`, `hammam.ts`, `observatory.ts`, `time.ts`, `treasure.ts`) registrato in `game/rooms/index.ts`; finché una sala non è illustrata il modulo usa la schermata semplice con i tipi di meccanismo definitivi.
 
 ### 9.1 L'idea: una notte che passa dalle finestre
 
@@ -275,7 +275,7 @@ Tutte le stanze sono sale dello stesso palazzo, viste di fronte come la torre. C
 | 7 Camera        | Fuori dal tempo  | viola cosmico con stelle ferme; a stanza completata spunta l'alba                              |
 | Tesoro, segreta | Stanza segreta   | sottoterra: solo uno spiraglio caldo in alto, luce dorata                                      |
 
-Il cielo è il modulo comune `game/rooms/sky.ts` (`sky(hour)`), così le ore restano coerenti fra le sale.
+Il cielo è il modulo comune `game/rooms/parts/sky.ts` (`sky(hour)`), così le ore restano coerenti fra le sale.
 
 > **Aggiornata il 6 dicembre 2026** al nuovo ordine delle sale (`campaign.md`): gli specchi sono al tramonto (`sky("tramonto")`), l'hammam sotterraneo (notte, senza cielo), l'osservatorio a notte fonda.
 

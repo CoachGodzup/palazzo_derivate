@@ -4,7 +4,7 @@ Stato: **prossimo passo, non ancora implementato**. Il pannello docente sarà la
 seconda parte del prodotto, a `/docente/`, accanto al gioco (`docs/GIOCO.md`).
 Richiede un backend ospitato online: GitHub Pages pubblica solo file statici.
 I requisiti funzionali sono in
-`docs/policy_accesso_prof_e_gestione_sessione_gioco.md`; le domande aperte in
+`docs/design/fonti/accesso-docente-e-sessioni.md`; le domande aperte in
 `../domande_sessione_di_gioco.md`, fuori dal repository.
 
 ## Decisioni confermate
@@ -27,7 +27,7 @@ I requisiti funzionali sono in
 
 - Esistono un set di **default** e set alternativi nominati, scelti per
   sessione, con import/export. Coerente con i contenuti data-driven e versionati
-  del transcript §7: i set devono essere versionati, così una modifica successiva
+  di `fonti/scelte-tecnologiche.md` §7: i set devono essere versionati, così una modifica successiva
   non altera i risultati storici delle sessioni già concluse.
 
 ### Formulario
@@ -117,7 +117,7 @@ dell'11 dicembre 2026), e negli Specchi il Visir non fa l'eco del duello. Gli
 esercizi del duello seguono i temi sbloccati nella sessione.
 
 Il pannello non esiste ancora. Il gioco legge già queste impostazioni
-(`game/session.ts`) da `localStorage`, chiave `palazzo-derivate:sessione`:
+(`game/config/session.ts`) da `localStorage`, chiave `palazzo-derivate:sessione`:
 
 ```json
 { "duello": { "attivo": true, "livello": "facile", "secondi": 45 }, "temi": ["monomi"] }

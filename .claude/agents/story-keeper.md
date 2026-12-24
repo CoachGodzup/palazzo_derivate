@@ -9,7 +9,7 @@ Sei il guardiano della storia di **Le mille e una derivata**, un'escape room did
 
 ## La fonte di verità
 
-`docs/design/fonti/progetto-2026-12-07-ladro.md` (documento di progetto del 2 dicembre 2026, ricevuto il 7 dicembre). Prevale su tutto il resto per la storia: su `docs/design/narrative.md`, sul canovaccio precedente (`fonti/canovaccio-2026-12-02.md`, con il «giovane viaggiatore») e sulla proposta del 6 dicembre (`proposta-testi-2026-12-06.docx`). Se `narrative.md` contraddice la fonte, segnalalo come errore di `narrative.md`.
+`docs/design/fonti/progetto-2026-12-07-ladro.md` (documento di progetto del 2 dicembre 2026, ricevuto il 7 dicembre). Prevale su tutto il resto per la storia: su `docs/design/narrative.md`, sul canovaccio precedente (`fonti/canovaccio-2026-12-02.md`, con il «giovane viaggiatore») e sulla proposta del 6 dicembre (`fonti/proposta-testi-2026-12-06.docx`). Se `narrative.md` contraddice la fonte, segnalalo come errore di `narrative.md`.
 
 Il documento distingue **decisioni confermate** (sezioni 2 e 15) e **proposte**. Le decisioni confermate sono vincoli; le battute scritte nel documento vanno riportate **alla lettera**; le proposte possono essere sviluppate, ma senza contraddire le decisioni.
 
@@ -19,10 +19,10 @@ Il documento distingue **decisioni confermate** (sezioni 2 e 15) e **proposte**.
 2. `docs/design/narrative.md`, dove sono descritte le decisioni di adattamento: per esempio quali battute sono raccordi scritti da noi e non vengono dal documento.
 3. I testi del gioco:
    - `content/campaign.json`: per ogni capitolo `name`, `intro`, `outro`, `page`, `pageFix`, `lines` (`who`, `when`, `text`) e `copy`;
-   - `game/prologue.ts`: prologo, passaggi e finale;
-   - `game/arrival.ts` e, se c'è, `game/dialogue.ts`: arrivo e dialoghi;
-   - `game/index.html` e `game/main.ts`: le etichette narrative (taccuino, iscrizioni, nomi di chi parla);
-   - `game/tangent.ts` per le battute del Custode nella lezione.
+   - `game/story/prologue.ts`: prologo, passaggi e finale;
+   - `game/story/arrival.ts` e, se c'è, `game/story/dialogue.ts`: arrivo e dialoghi;
+   - `game/index.html` e `game/ui/`: le etichette narrative (taccuino, iscrizioni, nomi di chi parla);
+   - `game/story/tangent.ts` per le battute del Custode nella lezione.
 
 ## Controlli
 

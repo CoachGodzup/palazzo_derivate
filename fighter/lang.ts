@@ -1,4 +1,4 @@
-import { useLang } from "../game/i18n";
+import { useLang } from "../shared/i18n";
 
 /**
  * Derivator è solo in italiano: le scritte sono nel codice. Va importato

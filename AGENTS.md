@@ -10,33 +10,47 @@ Dal 30 novembre 2026 c'è **un solo gioco** (`game/`, pubblicato a `/`): nove ca
 
 - **2D — in sviluppo.** Il gioco in `game/` (TypeScript + MathLive, senza framework) con il backend FastAPI/SymPy in `server/`. Qui si concentra il lavoro corrente.
 - **Pannello docente — da costruire.** Richiederà un backend ospitato online: GitHub Pages pubblica solo file statici.
-- **3D Godot — futuro sviluppo.** `demo-4/` (Godot 4) è un prototipo congelato, non pubblicato e fuori dalla CI: non modificarlo, non ampliarlo e non usarlo come riferimento architetturale senza richiesta esplicita. Perimetro in `docs/DEMO_4_SCOPE.md`.
 - **Archivio.** Demo-1 (Phaser), demo-2 (campagna a schede) e la vecchia pubblicazione separata delle demo sono nel tag git `archivio-demo-1-2-4`.
 
 ## Fonti e precedenza
 
 1. `docs/GIOCO.md`: perimetro operativo, navigazione, verifica, salvataggio e criteri di revisione del gioco.
 2. `docs/design/`: decisioni di design per area.
-3. `transcript_architecture_requirements.md`: vincoli tecnici decisi (MathLive, FastAPI, SymPy, mobile portrait, contenuti configurabili). Phaser non è più usato.
-4. `Il_Palazzo_delle_Derivate_GDD_v1.2.md`: design aggiornato.
-5. `old/Il_Palazzo_delle_Derivate_GDD_v1.1.md` e `old/Il_Palazzo_delle_Derivate_GDD_v1-1.pdf`: versioni precedenti, riferimento storico in caso di divergenze.
+3. `docs/design/fonti/scelte-tecnologiche.md`: vincoli tecnici decisi (MathLive, FastAPI, SymPy, mobile portrait, contenuti configurabili). Phaser non è più usato.
+4. `docs/GDD.md`: design aggiornato.
+
+La versione 1.1 del GDD, riferimento storico, è nel tag git `archivio-demo-1-2-4`.
 
 Se modifichi architettura, struttura, comandi, workflow o perimetro descritti qui o in `docs/GIOCO.md`, aggiorna contestualmente la documentazione.
 
 ## Struttura
 
-- `game/`: il gioco. `main.ts` (stato, navigazione fra capitoli, mappa, dialoghi, verifica), `scene.ts` (cornice delle scene a livelli e corte disegnata), `tower.ts` (torre composta da immagini), `rooms/` (le altre sale illustrate, una per capitolo, e il cielo comune `sky.ts`; stile in `docs/design/style.md`, sezione 9), `plain.ts` (schermata semplice per i capitoli senza stanza disegnata), `preview.ts` (modalità anteprima `?anteprima` per rivedere le sale), `i18n.ts` (lingue italiano e inglese, `?lang=`), `verify.ts` (verifica di prova), `keyboard.ts` (tastierino matematico e scorciatoie per la tastiera di sistema), `theme.css` (temi per ora del giorno), `style.css`, `assets/` (licenze in `game/CREDITS.md`), `public/` (redirect dei vecchi indirizzi delle demo).
+- `shared/`: ciò che usano sia il gioco sia Derivator: `i18n.ts` (lingue italiano e inglese, `?lang=`), `verify.ts` (verifica di prova), `keyboard.ts` (tastierino matematico e scorciatoie per la tastiera di sistema), `dom.ts` (accesso al DOM che fallisce subito se manca un elemento), `storage.ts` (`localStorage` che non fallisce mai).
+- `game/`: il gioco. Le dipendenze vanno in una sola direzione, `game` → `fighter` → `shared`.
+  - `main.ts`: solo l'avvio, monta i moduli nell'ordine giusto. `game.ts`: la partita aperta nella pagina (campagna, sala, progressi, scena), passata a tutti gli altri.
+  - `campaign/`: tipi dei contenuti, sequenza dei capitoli (`campaign.ts`) e percorso fra le sale (`navigation.ts`, funzioni pure).
+  - `progress/`: progressi di una sala (`room-progress.ts`), controllo dei dati salvati e punteggio (`progress.ts`), dove si salvano (`store.ts`, interfaccia `ProgressStore`), iscrizioni trovate, giri e reset.
+  - `network/client.ts`: client dell'API REST, l'unico punto che usa la rete. `verification/verifier.ts`: SymPy se il server c'è, altrimenti la verifica di prova.
+  - `ui/`: un modulo per parte della pagina (enigma, pulsanti dei meccanismi, barra, mappa, taccuino, benvenuto, riepilogo, …).
+  - `flow/`: cosa succede dopo (`room.ts` dentro la sala, `passage.ts` da una sala all'altra, `travel.ts` cambio di pagina e ripartenza).
+  - `campaign/`, `progress/`, `network/` e `verification/` non dipendono dall'interfaccia: lo impone ESLint.
+  - `scene/`: motore delle scene a livelli (`scene.ts`), mattoni SVG comuni (`svg.ts`), stile del palco (`stage.css`) ed effetti WebGL (`effects/`: acqua, vapore, sabbia, torce).
+  - `rooms/`: le sale illustrate, una per capitolo (`court.ts`, `tower.ts`, …), registrate in `index.ts`, `plain.ts` per i capitoli senza stanza disegnata e `parts/` per i pezzi comuni (cielo, portale, pavimento, fiamme, bilance). Stile in `docs/design/style.md`, sezione 9.
+  - `story/`: prologo, arrivo, dialoghi, battute delle sale (`lines.ts`), libro di Sherazade, avanti e indietro (`turning.ts`) e lezione sulla tangente.
+  - `duel/`: il duello del bazar. `duel.ts` racconta (sfida e chiusa), `arena.ts` fa scorrere il tempo e parla col motore, `board.ts` e `verdict.ts` disegnano il campo e l'esito, `record.ts` salva l'esito migliore. `audio/`: scelta dei brani (`tracks.ts`), motore (`engine.ts`) e suoni della sala (`room-audio.ts`).
+  - `config/`: rilascio demo (`demo.ts`) e impostazioni di sessione del docente (`session.ts`).
+  - `preview/`: modalità anteprima `?anteprima`. `styles/`: temi per ora del giorno e fogli comuni (pagina, pulsanti, dialoghi); ogni parte della pagina ha il suo foglio accanto al modulo (`ui/hud.ts` e `ui/hud.css`), con le regole responsive in fondo. `index.css` elenca tutti i CSS nell'ordine in cui valgono, i moduli non li importano.
+  - `assets/` (licenze in `game/CREDITS.md`) e `public/` (redirect dei vecchi indirizzi delle demo).
 - `content/campaign.json`: sorgente unica dei contenuti, letta dal gioco e dal backend (capitoli, testi, meccanismi, funzioni, derivate attese, indizi).
-- `content/locales/it.json` ed `en.json`: cataloghi di lingua con le stesse chiavi (interfaccia, racconto di Sherazade, feedback del backend); `content/locales/campaign/en.json` traduce i testi di `campaign.json` per id. Modulo `game/i18n.ts`; decisioni in `docs/design/frontend.md`, sezione «Lingue». Ogni nuova scritta va in entrambe le lingue.
+- `content/locales/it.json` ed `en.json`: cataloghi di lingua con le stesse chiavi (interfaccia, racconto di Sherazade, feedback del backend); `content/locales/campaign/en.json` traduce i testi di `campaign.json` per id. Modulo `shared/i18n.ts`; decisioni in `docs/design/frontend.md`, sezione «Lingue». Ogni nuova scritta va in entrambe le lingue.
 - `server/app/`: API FastAPI (`/api/health`, `POST /api/puzzles/{id}/verify`), caricamento e controllo della campagna (`content.py`), motore simbolico (`symbolic.py`).
 - `server/tests/`: test API e matematici.
-- `tests/`: test unitari (contenuti, verifica di prova, tastiera) ed end-to-end Playwright (`tests/e2e/game.spec.ts`).
-- `docs/`: `GIOCO.md` e `docs/design/` con le decisioni di design (`frontend.md` per input e tastiera, `gameplay.md` per il feedback, `narrative.md` per storia, personaggi e regole dei testi narrativi, `campaign.md` per ordine delle sale, ore ed esercizi di ogni capitolo, `fonti/` per i documenti di partenza (il canovaccio narrativo del 2 dicembre), `style.md` per palette, stile cartoon, sfondi e meccanismi, `backend.md` per parser, verifica simbolica ed equivalenza delle risposte, `audio.md` per musica ed effetti sonori del gioco, `testing.md` per la strategia locale/CI, `teacher-sessions.md` per accesso docente e sessioni di gioco, `deriv-fighter.md` per la demo del picchiaduro, `duello-del-bazar.md` per il bonus stage col motore del Fighter dopo il Bazar, `level-design.md` per il linguaggio visivo della demo-4 Godot).
-- `old/`: vecchio `README.md`, `Il_Palazzo_delle_Derivate_GDD_v1.1.md` e `Il_Palazzo_delle_Derivate_GDD_v1-1.pdf`.
-- `demo-4/`: prototipo 3D Godot congelato, non pubblicato.
-- `fighter/`: **Derivator**, demo separata di un picchiaduro delle derivate (non pubblicata con il gioco, `make fighter`, build in `dist-fighter/`). Riusa `game/verify.ts` e `game/keyboard.ts`; i suoi esercizi stanno in `content/fighter.json`, generato con SymPy da `scripts/fighter_content.py`. Decisioni in `docs/design/deriv-fighter.md`.
+- `tests/`: test unitari (contenuti, percorso, progressi, client API, verifica di prova, tastiera) ed end-to-end Playwright (`tests/e2e/`: `game.spec.ts` per la partita, `keyboard.spec.ts` per la risposta, `story.spec.ts` per il racconto, `music.spec.ts` per i brani, `performance.spec.ts` per il lavoro chiesto dalle Fontane).
+- `docs/`: `GIOCO.md`, `GDD.md` (game design document) e `docs/design/` con le decisioni di design (`frontend.md` per input e tastiera, `gameplay.md` per il feedback, `narrative.md` per storia, personaggi e regole dei testi narrativi, `campaign.md` per ordine delle sale, ore ed esercizi di ogni capitolo, `fonti/` per i documenti di partenza (canovaccio narrativo, scelte tecnologiche, requisiti del docente), `style.md` per palette, stile cartoon, sfondi e meccanismi, `backend.md` per parser, verifica simbolica ed equivalenza delle risposte, `audio.md` per musica ed effetti sonori del gioco, `testing.md` per la strategia locale/CI, `teacher-sessions.md` per accesso docente e sessioni di gioco, `deriv-fighter.md` per la demo del picchiaduro, `duello-del-bazar.md` per il bonus stage col motore del Fighter dopo il Bazar).
+- `fighter/`: **Derivator**, demo separata di un picchiaduro delle derivate (non pubblicata con il gioco, `make fighter`, build in `dist-fighter/`). Riusa `shared/verify.ts` e `shared/keyboard.ts`; i suoi esercizi stanno in `content/fighter.json`, generato con SymPy da `scripts/fighter_content.py`. Decisioni in `docs/design/deriv-fighter.md`.
 - `.github/workflows/ci.yml`: suite completa (lint, build, API, unit, E2E desktop + portrait) su push e pull request; `deploy-pages.yml` pubblica `dist/` su GitHub Pages.
 - `Makefile`: `make` avvia gioco e backend e apre il browser, `make statico` solo il gioco con la verifica di prova, `make stop` spegne; `make help` elenca gli altri (setup, test, lint, build, anteprima, deploy).
+- `eslint.config.js` e `.githooks/pre-commit`: regole di lint e controllo dei file prima di ogni commit (attivato da `npm install`); scelte in `docs/design/testing.md`, sezione «Qualità del codice».
 - `scripts/deploy-online.sh`: pubblica su GitHub Pages partendo da `main` (test, build, commit, push, attesa del workflow e verifica di `/` e di un vecchio indirizzo).
 - `.opencode/skills/`: workflow specialistici OpenCode (`palazzo-demo` per gameplay e verifica, `deploy-online` per pubblicare su GitHub Pages).
 - `.opencode/agent/`: subagenti specialistici:
@@ -46,12 +60,11 @@ Se modifichi architettura, struttura, comandi, workflow o perimetro descritti qu
   - `frontend.md`: TypeScript/MathLive e test client;
   - `backend.md`: FastAPI/SymPy, parser con whitelist e test pytest;
   - `database.md`: guardiano del perimetro senza DB; supporto a un futuro Supabase di test;
-  - `level-designer.md`: level design della demo-4 Godot 3D (futuro sviluppo, non perimetro corrente).
   - `release.md`: release manager — verifica completa, deploy su GitHub Pages, tag semver e GitHub Release con controllo finale delle URL online.
 
 Per Claude Code: `.claude/agents/asset-scout.md` (modello Opus) cerca e verifica gli asset CC0 di una sala e consegna un brief; `.claude/agents/room-builder.md` (modello Sonnet) costruisce la sala in `game/rooms/` da quel brief, con verifica visiva desktop e verticale.
 
-MCP in `opencode.json`: `playwright` e `chrome-devtools` per il browser, `context7` per le documentazioni, `github` per repository e avvisi di sicurezza, `godot` per avviare/eseguire il progetto demo-4 e leggerne l'output, `release` per creare release GitHub (usa il token di `gh`). Il server `supabase` è predisposto in sola lettura ma disabilitato finché non esiste un progetto di test (`project_ref`).
+MCP in `opencode.json`: `playwright` e `chrome-devtools` per il browser, `context7` per le documentazioni, `github` per repository e avvisi di sicurezza, `release` per creare release GitHub (usa il token di `gh`). Il server `supabase` è predisposto in sola lettura ma disabilitato finché non esiste un progetto di test (`project_ref`).
 
 MathLive rimane un elemento HTML nel `dialog`. Ogni meccanismo della scena ha il suo pulsante HTML, così il gioco si usa anche da tastiera e touch.
 
@@ -73,6 +86,7 @@ npm run lint
 npm run format:check
 npm run test:api
 npm run test:unit
+npm run test:coverage   # copertura API + unit, report HTML in coverage/
 PLAYWRIGHT_BROWSERS_PATH=.cache/ms-playwright npx playwright install chromium
 npm run test:local      # API + unit + E2E smoke desktop
 npm run test:e2e        # suite E2E completa, desktop + portrait

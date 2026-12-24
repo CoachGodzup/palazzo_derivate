@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { canvasSize, startSurfaces, type SurfaceEffect } from "../game/surface";
+import { canvasSize, startSurfaces, type SurfaceEffect } from "../game/scene/effects/surface";
 
 const effect: SurfaceEffect = {
   className: "prova",
@@ -17,7 +17,7 @@ describe("startSurfaces", () => {
 
   it("accende ogni effetto una volta sola", () => {
     const setTimeout = vi.fn();
-    vi.stubGlobal("window", { setTimeout });
+    vi.stubGlobal("window", { setTimeout, matchMedia: () => ({ matches: false }) });
     startSurfaces(effect);
     startSurfaces(effect);
     startSurfaces({ ...effect, className: "altra" });

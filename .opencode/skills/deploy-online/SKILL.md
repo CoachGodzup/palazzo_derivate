@@ -77,5 +77,3 @@ Se il browser mostra la versione vecchia, è cache: suggerisci un refresh forzat
 - **Una pagina resta non-200** — attende qualche minuto: la propagazione di
   GitHub Pages può essere più lenta del workflow; poi riprova con l'URL
   cache-busted.
-- **Demo-4** — l'export Web Godot avviene nel workflow, non in locale; lo script
-  verifica solo che gli asset siano serviti.

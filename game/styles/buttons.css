@@ -1,0 +1,55 @@
+/* I pulsanti comuni a dialoghi e sale. */
+
+.primary-button,
+.secondary-button,
+.danger-button,
+.hint-button {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 12px 4px;
+  border: 10px solid transparent;
+  border-width: 10px 14px 14px;
+  border-image: var(--theme-button) 16 18 22 18 fill stretch;
+  background: none;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.primary-button,
+.danger-button {
+  /* Cornice a gradini con filo d'ottone: 9-slice da 30 px su 104, bordo 15 px. */
+  padding: 0 6px;
+  border-width: 15px;
+  border-image: var(--theme-button-primary) 30 fill stretch;
+  color: var(--theme-cream);
+  text-shadow: 0 2px 0 rgba(58, 36, 24, 0.6);
+}
+
+.primary-button:hover:not(:disabled),
+.secondary-button:hover,
+.danger-button:hover,
+.hint-button:hover {
+  transform: translateY(-2px);
+}
+
+.primary-button:disabled {
+  opacity: 0.7;
+}
+
+.text-button {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--theme-accent);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

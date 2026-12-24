@@ -31,7 +31,7 @@ export const CHAPTER_ORDER = Object.keys(CHAPTER_THEMES);
 export function themesSeen(upTo: string): Theme[] {
   const last = CHAPTER_ORDER.indexOf(upTo);
   if (last < 0) throw new Error(`capitolo sconosciuto: ${upTo}`);
-  return [...new Set(CHAPTER_ORDER.slice(0, last + 1).flatMap((id) => CHAPTER_THEMES[id]))];
+  return [...new Set(CHAPTER_ORDER.slice(0, last + 1).flatMap((id) => CHAPTER_THEMES[id] ?? []))];
 }
 
 /**

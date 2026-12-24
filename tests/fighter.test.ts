@@ -10,7 +10,6 @@ import {
 import { checkDerivativeAnswer } from "../fighter/check";
 import { BALANCE, MODE, chainEscalation, comboMultiplier } from "../fighter/config";
 import { CpuController } from "../fighter/cpu";
-import { DUEL_AFTER, duelThemes, themesSeen } from "../fighter/themes";
 import {
   BOSS_FAMILY,
   Deck,
@@ -19,6 +18,7 @@ import {
   seededRandom,
   type Exercise,
 } from "../fighter/exercises";
+import { DUEL_AFTER, duelThemes, themesSeen } from "../fighter/themes";
 
 // I test del gioco completo girano con la demo «solo monomi» spenta; il blocco
 // in fondo la riaccende.

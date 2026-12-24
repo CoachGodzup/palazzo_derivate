@@ -1,0 +1,275 @@
+/* La borsa contesa: la fune fra il Visir e il ladro. */
+
+.duel-rope {
+  --pos: 0.5;
+  --lo: min(var(--pos), 0.5);
+  --hi: max(var(--pos), 0.5);
+  --lead-color: rgb(196 86 47 / 62%);
+
+  display: grid;
+  grid-template-columns: 84px 1fr 84px;
+  align-items: center;
+  margin: 14px 0 24px;
+}
+
+.duel-rope[data-lead="thief"] {
+  --lead-color: rgb(47 156 147 / 58%);
+}
+
+.duel-side {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Il nome sta sotto il medaglione senza contare nell'altezza: il cerchio resta in asse con la fune. */
+.duel-side figcaption {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  padding-top: 8px;
+  translate: -50% 0;
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+/* Medaglioni: doppio anello, oro su inchiostro. */
+.duel-side img {
+  display: block;
+  width: 72px;
+  height: 72px;
+  margin: 0 auto;
+  object-fit: cover;
+  background: var(--theme-cream);
+  border: 3px solid var(--theme-ink);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 3px var(--duel-gold),
+    0 0 0 5px var(--theme-ink);
+  transition: box-shadow 0.3s;
+}
+
+.duel-rope[data-lead="vizier"] .is-vizier img,
+.duel-rope[data-lead="thief"] .is-thief img {
+  box-shadow:
+    0 0 0 3px var(--duel-gold),
+    0 0 0 5px var(--theme-ink),
+    0 0 18px 6px rgb(232 184 74 / 70%);
+}
+
+/*
+ * Le due metà appena tinte e, fra il centro e la borsa, una fascia piena nel
+ * colore di chi conduce: più la borsa si allontana, più cresce il suo campo.
+ */
+.duel-track {
+  position: relative;
+  height: 84px;
+  margin: 0 -6px;
+  background:
+    linear-gradient(
+      90deg,
+      transparent calc(var(--pos) * 100% - 1px),
+      var(--theme-ink) 0 calc(var(--pos) * 100% + 1px),
+      transparent 0
+    ),
+    linear-gradient(
+      90deg,
+      transparent calc(var(--lo) * 100%),
+      var(--lead-color) 0 calc(var(--hi) * 100%),
+      transparent 0
+    ),
+    linear-gradient(90deg, rgb(196 86 47 / 16%) 50%, rgb(47 156 147 / 16%) 50%),
+    var(--theme-paper-light);
+  border: 2px solid var(--theme-ink);
+  border-radius: 8px;
+}
+
+/* Le zone di vittoria alle due estremità. */
+.duel-track::before,
+.duel-track::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 12%;
+  background: repeating-linear-gradient(45deg, rgb(58 36 24 / 18%) 0 4px, transparent 4px 9px);
+}
+
+.duel-track::before {
+  left: 0;
+  border-right: 2px solid var(--theme-ink);
+}
+
+.duel-track::after {
+  right: 0;
+  border-left: 2px solid var(--theme-ink);
+}
+
+/* Una tacca ogni quarto. */
+.duel-ticks {
+  position: absolute;
+  inset: auto 12% 0;
+  height: 12px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--theme-ink) 0 2px,
+    transparent 2px calc(25% - 0.5px)
+  );
+}
+
+/* Il centro: due punte d'ottone. */
+.duel-peg {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  border: 8px solid transparent;
+}
+
+.duel-peg.is-top {
+  top: -2px;
+  border-top: 11px solid var(--duel-gold);
+  filter: drop-shadow(0 1px 0 var(--theme-ink));
+}
+
+.duel-peg.is-bottom {
+  bottom: -2px;
+  border-bottom: 11px solid var(--duel-gold);
+  filter: drop-shadow(0 -1px 0 var(--theme-ink));
+}
+
+/* La fune di canapa, che passa sotto i due medaglioni. */
+.duel-cord {
+  position: absolute;
+  top: 50%;
+  right: -40px;
+  left: -40px;
+  height: 18px;
+  translate: 0 -50%;
+  background: repeating-linear-gradient(
+    -60deg,
+    #e0b878 0 6px,
+    #8a5a2e 6px 8px,
+    #c99a5b 8px 14px,
+    #6b4423 14px 16px
+  );
+  border: 2px solid var(--theme-ink);
+  border-radius: 9px;
+}
+
+.duel-knot,
+.duel-bag {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--pos) * 100%);
+  transition: left 0.25s ease-out;
+}
+
+.duel-knot {
+  width: 22px;
+  height: 22px;
+  translate: -50% -50%;
+  background: radial-gradient(circle at 35% 35%, #e0b878, #8a5a2e);
+  border: 2px solid var(--theme-ink);
+  border-radius: 50%;
+}
+
+/* La borsa si inclina verso chi tira e a ogni risposta giusta dà uno strattone. */
+.duel-bag {
+  z-index: 1;
+  translate: -50% -58%;
+  transform-origin: 50% 20%;
+  filter: drop-shadow(0 3px 0 rgb(58 36 24 / 35%));
+  transition:
+    left 0.25s ease-out,
+    rotate 0.3s ease-out;
+}
+
+.duel-bag svg {
+  display: block;
+  width: 74px;
+  height: 74px;
+}
+
+.duel-rope[data-lead="vizier"] .duel-bag {
+  rotate: -8deg;
+}
+
+.duel-rope[data-lead="thief"] .duel-bag {
+  rotate: 8deg;
+}
+
+.duel-bag.is-tugged svg {
+  animation: duel-tug 0.12s ease-out;
+}
+
+@keyframes duel-tug {
+  50% {
+    translate: 3px 0;
+  }
+}
+
+.duel-pulls {
+  display: flex;
+  justify-content: space-between;
+  margin: -18px 84px 0;
+  color: var(--theme-ink-soft);
+  font-size: 0.78rem;
+  font-variant: small-caps;
+  letter-spacing: 0.06em;
+}
+
+@media (max-width: 520px) {
+  .duel-pulls,
+  .duel-ticks,
+  .duel-peg,
+  .duel-side figcaption {
+    display: none;
+  }
+
+  .duel-rope {
+    grid-template-columns: 48px 1fr 48px;
+    margin: 6px 0 2px;
+  }
+
+  .duel-side img {
+    width: 40px;
+    height: 40px;
+    border-width: 2px;
+    box-shadow:
+      0 0 0 2px var(--duel-gold),
+      0 0 0 4px var(--theme-ink);
+  }
+
+  .duel-track {
+    height: 48px;
+    margin: 0 -4px;
+  }
+
+  .duel-track::before,
+  .duel-track::after {
+    width: 9%;
+  }
+
+  .duel-cord {
+    height: 12px;
+  }
+
+  .duel-bag svg {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .duel-knot,
+  .duel-bag {
+    transition: none;
+  }
+
+  .duel-bag.is-tugged svg {
+    animation: none;
+  }
+}

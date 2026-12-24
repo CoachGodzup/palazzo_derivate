@@ -31,11 +31,6 @@
  * codice, senza shader; pavimento, nicchia, fornello, mensole, giare, ciotole,
  * ceppo, piedistallo e cupolette sono raccordi SVG. Crediti in `CREDITS.md`.
  */
-import "./kitchen.css";
-import type { SceneDefinition } from "../scene";
-import { SCALES_ICON, scales } from "./balance-art";
-import { sky } from "./sky";
-import { steamSurface } from "../steam";
 import aglio from "../assets/kitchen/aglio.svg";
 import oven from "../assets/kitchen/forno.svg";
 import legna from "../assets/kitchen/legna.svg";
@@ -43,16 +38,32 @@ import melograno from "../assets/kitchen/melograno.svg";
 import mortaio from "../assets/kitchen/mortaio.svg";
 import paneCotto from "../assets/kitchen/pane-cotto.svg";
 import paneCrudo from "../assets/kitchen/pane-crudo.svg";
-import peperoncino from "../assets/kitchen/peperoncino.svg";
 import pentola from "../assets/kitchen/pentola.svg";
+import peperoncino from "../assets/kitchen/peperoncino.svg";
 import pestello from "../assets/kitchen/pestello-legno.svg";
 import cloud from "../assets/sky/cloud2.png";
 import dado from "../assets/tower/arch/dado.png";
-import { INK, at, ell, group, imageRounded as image, path, pointed } from "../svg";
-import { checkerFloor } from "./checker-floor";
+import { steamSurface } from "../scene/effects/steam";
+import type { SceneDefinition } from "../scene/scene";
+import {
+  INK,
+  at,
+  box,
+  ell,
+  group,
+  icon,
+  imageRounded as image,
+  path,
+  pointed,
+  shadow,
+  tiled,
+} from "../scene/svg";
+import { SCALES_ICON, scales } from "./parts/balance-art";
+import { checkerFloor } from "./parts/checker-floor";
+import { flame } from "./parts/flame";
+import { FLOOR } from "./parts/floor";
+import { sky } from "./parts/sky";
 
-/** Quota del pavimento, uguale a quella della torre. */
-const FLOOR = 522;
 const PLASTER = "#f1e0bb";
 const PLASTER_DEEP = "#e3c993";
 const CREAM = "#f6ecd2";
@@ -63,42 +74,6 @@ const WOOD_DEEP = "#8a4f26";
 const TEAL = "#2d7b81";
 const BRASS = "#e0b04a";
 const STONE = "#cdb994";
-
-const rect = (x: number, y: number, w: number, h: number, fill: string, r = 4, sw = 4): string =>
-  `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${INK}" stroke-width="${sw}" stroke-linejoin="round"/>`;
-const shadow = (x: number, y: number, rx: number, ry: number, o = 0.26): string =>
-  `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${INK}" opacity="${o}"/>`;
-
-/**
- * Fiamma a goccia disegnata a mano, come quelle del bazar: base appoggiata
- * alla quota `base`, alta `h`, con contorno `sw` nelle unità del contenitore.
- */
-function flame(
-  x: number,
-  base: number,
-  h: number,
-  outer: string,
-  inner: string,
-  seed: number,
-  sw = 3.5,
-): string {
-  const k = h / 84;
-  return (
-    `<g transform="translate(${x} ${base + 10 * k}) scale(${k.toFixed(3)})">` +
-    `<g class="kt-flicker" style="--d:${(-seed * 0.37).toFixed(2)}s">` +
-    `<path d="M0 -92 C 20 -60, 30 -40, 16 -18 C 9 -8, -9 -8, -16 -18 C -30 -40, -20 -60, 0 -92 Z" fill="${outer}" stroke="${INK}" stroke-width="${(sw / k).toFixed(1)}" stroke-linejoin="round"/>` +
-    `<path d="M0 -60 C 10 -44, 14 -32, 7 -20 C 3 -15, -3 -15, -7 -20 C -14 -32, -10 -44, 0 -60 Z" fill="${inner}"/>` +
-    `</g></g>`
-  );
-}
-
-/** Fascia orizzontale ottenuta ripetendo un'immagine. */
-function tiled(id: string, href: string, y: number, w: number, h: number): string {
-  return (
-    `<defs><pattern id="${id}" x="0" y="${y}" width="${w}" height="${h}" patternUnits="userSpaceOnUse">${image(href, 0, 0, w + 0.5, h + 0.5)}</pattern></defs>` +
-    `<rect x="-1300" y="${y}" width="3900" height="${h}" fill="url(#${id})"/>`
-  );
-}
 
 /* --- Sala ---------------------------------------------------------------- */
 
@@ -120,13 +95,13 @@ function skyline(cx: number, base: number, chimneyAt: number[], small: boolean):
   const dome = (x: number, r: number, h: number): string =>
     path(`M ${x - r} ${base} A ${r} ${h} 0 0 1 ${x + r} ${base} Z`, CREAM, 4) +
     `<path d="M ${x - r * 0.55} ${base - h * 0.45} Q ${x - r * 0.4} ${base - h * 0.85} ${x - r * 0.05} ${base - h * 0.95}" fill="none" stroke="#e3c993" stroke-width="5" stroke-linecap="round"/>` +
-    rect(x - 2.5, base - h - 12, 5, 12, BRASS, 1, 3) +
+    box(x - 2.5, base - h - 12, 5, 12, BRASS, 1, 3) +
     ell(x, base - h - 14, 5, 5, BRASS, 3);
   const stack = (x: number, h: number, i: number): string => {
     const top = base - h;
     return (
-      rect(x - 15 * s, top, 30 * s, h, PLASTER_DEEP, 3) +
-      rect(x - 11 * s, top - 26 * s, 22 * s, 28 * s, TERRA, 3) +
+      box(x - 15 * s, top, 30 * s, h, PLASTER_DEEP, 3) +
+      box(x - 11 * s, top - 26 * s, 22 * s, 28 * s, TERRA, 3) +
       path(
         `M ${x - 17 * s} ${top - 26 * s} L ${x + 17 * s} ${top - 26 * s} L ${x + 9 * s} ${top - 38 * s} L ${x - 9 * s} ${top - 38 * s} Z`,
         TERRA_DEEP,
@@ -171,7 +146,7 @@ function windowFrame(w: (typeof WINDOWS)[number], id: string, small: boolean): s
     `<path d="${d}" fill="none" stroke="${INK}" stroke-width="22" stroke-linejoin="round"/>` +
     `<path d="${d}" fill="none" stroke="${TEAL}" stroke-width="14" stroke-linejoin="round"/>` +
     `<path d="${d}" fill="none" stroke="#e8f3ea" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"/>` +
-    rect(w.cx - w.half - 18, w.bottom + 6, w.half * 2 + 36, 14, STONE, 3, 4)
+    box(w.cx - w.half - 18, w.bottom + 6, w.half * 2 + 36, 14, STONE, 3, 4)
   );
 }
 
@@ -230,7 +205,7 @@ function niche(): string {
 function shelf(x: number, y: number, w: number, items: string): string {
   return (
     items +
-    rect(x, y, w, 14, WOOD, 3, 4) +
+    box(x, y, w, 14, WOOD, 3, 4) +
     path(`M ${x + 16} ${y + 14} L ${x + 16} ${y + 36} L ${x + 38} ${y + 14} Z`, WOOD_DEEP, 3) +
     path(
       `M ${x + w - 16} ${y + 14} L ${x + w - 16} ${y + 36} L ${x + w - 38} ${y + 14} Z`,
@@ -283,7 +258,7 @@ function furnishings(): string {
       jar(1010, 302, 40, 62),
   );
   const rail = (x: number, w: number): string =>
-    rect(x, 118, w, 10, WOOD_DEEP, 3, 4) +
+    box(x, 118, w, 10, WOOD_DEEP, 3, 4) +
     ell(x + 4, 123, 5, 5, BRASS, 3) +
     ell(x + w - 4, 123, 5, 5, BRASS, 3);
   return (
@@ -364,9 +339,33 @@ function potMechanism(): string {
     path("M -27 8 L -27 -26 A 27 27 0 0 1 27 -26 L 27 8 Z", "#2a1810", 4);
   const fireOuter = "#f2792b";
   const fire =
-    flame(-12, -8, 38, "#ff9900", "#ffd21f", 0.2, 2.5) +
-    flame(12, -8, 44, fireOuter, "#ffb340", 1.1, 2.5) +
-    flame(0, -6, 50, "#ff9900", "#ffe680", 0.6, 2.5);
+    flame("kt-flicker", {
+      x: -12,
+      base: -8,
+      height: 38,
+      outer: "#ff9900",
+      inner: "#ffd21f",
+      seed: 0.2,
+      outline: 2.5,
+    }) +
+    flame("kt-flicker", {
+      x: 12,
+      base: -8,
+      height: 44,
+      outer: fireOuter,
+      inner: "#ffb340",
+      seed: 1.1,
+      outline: 2.5,
+    }) +
+    flame("kt-flicker", {
+      x: 0,
+      base: -6,
+      height: 50,
+      outer: "#ff9900",
+      inner: "#ffe680",
+      seed: 0.6,
+      outline: 2.5,
+    });
   // Pentola di rame: bocca ellittica come nei calderoni del bazar.
   const width = 250;
   const k = width / 1208;
@@ -441,8 +440,8 @@ function balanceMechanism(): string {
     .join("");
   const pedestal =
     shadow(-30, 4, 170, 11, 0.3) +
-    rect(-120, -PED, 176, PED, WOOD_DEEP, 5, 5) +
-    rect(-132, -PED - 12, 200, 16, WOOD, 4, 5) +
+    box(-120, -PED, 176, PED, WOOD_DEEP, 5, 5) +
+    box(-132, -PED - 12, 200, 16, WOOD, 4, 5) +
     `<path d="M -90 ${-PED + 10} V -8 M -30 ${-PED + 10} V -8 M 30 ${-PED + 10} V -8" stroke="${INK}" stroke-width="3" opacity="0.45"/>`;
   const art =
     SC.stand +
@@ -588,9 +587,33 @@ function ovenMechanism(): string {
   const fire = (clip: boolean): string =>
     `<g${clip ? ' clip-path="url(#kt-oven-mouth)"' : ""}>` +
     `<rect x="${cx - inner}" y="${spring - inner - 4}" width="${inner * 2}" height="${inner + bottom - spring + 8}" fill="url(#kt-oven-glow)" class="kt-glow"/>` +
-    flame(cx - 40, bottom - 4, 104, "#ff9900", "#ffd21f", 0.3, 5) +
-    flame(cx + 38, bottom - 4, 96, "#ff9900", "#ffd21f", 1.4, 5) +
-    flame(cx, bottom - 2, 132, "#f2792b", "#ffe680", 0.8, 5) +
+    flame("kt-flicker", {
+      x: cx - 40,
+      base: bottom - 4,
+      height: 104,
+      outer: "#ff9900",
+      inner: "#ffd21f",
+      seed: 0.3,
+      outline: 5,
+    }) +
+    flame("kt-flicker", {
+      x: cx + 38,
+      base: bottom - 4,
+      height: 96,
+      outer: "#ff9900",
+      inner: "#ffd21f",
+      seed: 1.4,
+      outline: 5,
+    }) +
+    flame("kt-flicker", {
+      x: cx,
+      base: bottom - 2,
+      height: 132,
+      outer: "#f2792b",
+      inner: "#ffe680",
+      seed: 0.8,
+      outline: 5,
+    }) +
     `</g>`;
   const mouth = ring + dark + glow + group("when-on", fire(true));
   const body =
@@ -641,8 +664,6 @@ function ovenMechanism(): string {
     smoke
   );
 }
-
-const icon = (href: string): string => `<img src="${href}" alt="" />`;
 
 export const KITCHEN: SceneDefinition = {
   layouts: {

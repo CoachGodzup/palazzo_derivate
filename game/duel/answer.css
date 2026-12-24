@@ -1,0 +1,212 @@
+/* La risposta, lo switch e il tastierino. */
+
+.duel-play {
+  opacity: 0.55;
+  transition: opacity 0.3s;
+}
+
+.duel-play.is-live {
+  opacity: 1;
+}
+
+.duel-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  margin-top: 22px;
+}
+
+.duel-answer-row {
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.duel-answer {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+  gap: 6px;
+  min-height: 56px;
+  padding: 0 10px;
+  background: var(--theme-paper-light);
+  border: 2px solid var(--theme-ink);
+  border-radius: 8px;
+  box-shadow:
+    inset 0 0 0 2px var(--theme-paper-light),
+    inset 0 0 0 3px var(--duel-gold);
+}
+
+.duel-answer:focus-within {
+  outline: 3px solid var(--theme-accent);
+  outline-offset: 1px;
+}
+
+.duel-answer-pre {
+  color: var(--theme-ink-soft);
+  font-family: var(--theme-math-font);
+  font-size: 1.15rem;
+  white-space: nowrap;
+}
+
+.duel-answer math-field {
+  flex: 1;
+  min-width: 0;
+  padding: 4px 0;
+  font-size: 1.5rem;
+  background: transparent;
+  border: 0;
+  outline: none;
+}
+
+.duel .duel-check {
+  min-width: 120px;
+  box-shadow:
+    inset 0 0 0 2px var(--theme-accent),
+    inset 0 0 0 3px var(--duel-gold-light),
+    0 3px 0 var(--theme-ink);
+}
+
+.duel-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+}
+
+.duel-pass {
+  margin-left: auto;
+}
+
+.duel .duel-switch {
+  border-width: 2px;
+}
+
+.duel .duel-switch button {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 11px;
+}
+
+.duel .duel-switch button[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 1px var(--duel-gold-light);
+}
+
+/* Il vassoio dei tasti: la stessa cornice della tavoletta, più sottile. */
+.duel .duel-pad,
+.duel .duel-accelerators {
+  margin: 0;
+  padding: 7px 6px 6px;
+  background: var(--duel-tray);
+  border: 2px solid var(--theme-ink);
+  border-radius: 10px;
+  box-shadow:
+    inset 0 0 0 3px var(--duel-tray),
+    inset 0 0 0 4px var(--duel-gold);
+}
+
+.duel .duel-pad {
+  gap: 4px;
+}
+
+.duel .duel-accelerators {
+  flex-wrap: nowrap;
+  gap: 8px;
+}
+
+.duel .duel-accelerators[hidden],
+.duel .duel-pad[hidden] {
+  display: none;
+}
+
+/* Tasti più fini, vicini al tratto delle cornici (solo nel duello). */
+.duel .pad-key {
+  border-width: 2px;
+  border-bottom-width: 5px;
+  border-radius: 9px;
+}
+
+.duel .pad-key.is-function {
+  color: #7c2a1c;
+  box-shadow:
+    inset 0 0 0 2px var(--theme-paper),
+    inset 0 0 0 3px rgb(184 134 46 / 55%);
+}
+
+.duel .pad-key:active {
+  border-bottom-width: 2px;
+  box-shadow: inset 0 0 0 2px var(--duel-gold-light);
+}
+
+.duel .accelerators .pad-key {
+  height: 44px;
+}
+
+@media (max-width: 520px) {
+  .duel-form {
+    gap: 6px;
+    margin-top: 16px;
+  }
+
+  .duel-answer {
+    min-height: 52px;
+  }
+
+  .duel-answer-pre {
+    font-size: 1rem;
+  }
+
+  .duel-answer math-field {
+    font-size: 1.35rem;
+  }
+
+  .duel .duel-check {
+    min-width: 92px;
+  }
+
+  .duel .duel-pad {
+    margin: 0 -4px;
+  }
+
+  .duel .pad-key {
+    height: 46px;
+  }
+
+  .duel .duel-accelerators {
+    flex: 0 1 auto;
+    padding: 4px;
+    gap: 4px;
+  }
+
+  .duel .accelerators .pad-key {
+    width: 44px;
+    height: 42px;
+  }
+
+  /* Con i tasti rapidi accanto, lo switch si riduce alle icone. */
+  .duel-controls:has(.duel-accelerators:not([hidden])) {
+    gap: 6px;
+  }
+
+  .duel-controls:has(.duel-accelerators:not([hidden])) .duel-switch-label {
+    display: none;
+  }
+
+  .duel-controls:has(.duel-accelerators:not([hidden])) .duel-switch {
+    margin-left: auto;
+  }
+
+  .duel-controls:has(.duel-accelerators:not([hidden])) .duel-pass {
+    margin-left: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .duel-play {
+    transition: none;
+  }
+}

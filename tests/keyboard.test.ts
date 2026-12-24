@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
-import { describe, expect, it } from "vitest";
-import { ACCELERATORS, PAD_ROWS } from "../game/keyboard";
+import { afterEach, describe, expect, it } from "vitest";
+import { useLang } from "../shared/i18n";
+import { ACCELERATORS, PAD_ROWS, readAnswer } from "../shared/keyboard";
 
 describe("tastiera del gioco", () => {
   it("dispone il tastierino in righe da sette tasti", () => {
@@ -46,5 +47,33 @@ describe("tastiera del gioco", () => {
     const html = readFileSync("game/index.html", "utf8");
     expect(html).toContain('id="function-field"');
     expect(html).toContain("read-only");
+  });
+});
+
+describe("la risposta mandata alla verifica", () => {
+  afterEach(() => {
+    useLang("it");
+  });
+
+  const read = (text: string): string => readAnswer({ getValue: () => text });
+
+  it.each([
+    ["2,5x", "2.5x"],
+    [" 0,5x^2+1,25 ", "0.5x^2+1.25"],
+    ["2.5x", "2.5x"],
+    // Più virgole non sono un numero: la verifica le respinge.
+    ["1,2,3", "1.2.3"],
+    // Non fra due cifre: non è una virgola decimale.
+    ["x,2", "x,2"],
+    ["2,x", "2,x"],
+    [",5", ",5"],
+  ])("in italiano «%s» diventa «%s»", (typed, sent) => {
+    expect(read(typed)).toBe(sent);
+  });
+
+  it("in inglese la virgola resta com'è: separa le migliaia", () => {
+    useLang("en");
+    expect(read("2,500x")).toBe("2,500x");
+    expect(read("2.5x")).toBe("2.5x");
   });
 });
