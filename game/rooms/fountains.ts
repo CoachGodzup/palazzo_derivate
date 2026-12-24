@@ -42,34 +42,32 @@
  * stelline di completamento: a stanza completata si accende il sole nel cielo, i
  * pesci tornano nella vasca e la canaletta luccica. Crediti in `CREDITS.md`.
  */
-import "./fountains.css";
-import type { SceneDefinition } from "../scene";
-import { sky, skyPlane } from "./sky";
-import { steamSurface } from "../steam";
-import { spraySurface, waterSurface, waterThread, type SprayJet } from "../water";
 import anforaTerracotta from "../assets/fountains/anfora-terracotta.svg";
 import anforaTurchese from "../assets/fountains/anfora-turchese.svg";
-import calice from "../assets/fountains/calice.svg";
-import cavalletto from "../assets/fountains/cavalletto.svg";
 import bubbleDot from "../assets/fountains/bubble_dot.svg";
 import bubbleRing from "../assets/fountains/bubble_ring.svg";
-import fishOrange from "../assets/fountains/pesce-arancio.svg";
-import fishKoi from "../assets/fountains/pesce-koi.svg";
+import calice from "../assets/fountains/calice.svg";
+import cavalletto from "../assets/fountains/cavalletto.svg";
 import noriaMozzo from "../assets/fountains/noria-mozzo.svg";
 import noriaRuota from "../assets/fountains/noria-ruota.svg";
+import fishOrange from "../assets/fountains/pesce-arancio.svg";
+import fishKoi from "../assets/fountains/pesce-koi.svg";
 import plank from "../assets/fountains/plank.svg";
 import valveHub from "../assets/fountains/valve_hub.png";
 import water from "../assets/fountains/water.svg";
 import waterTop from "../assets/fountains/water_top.svg";
-import dado from "../assets/tower/arch/dado.png";
 import portal from "../assets/portale/portal.svg";
+import dado from "../assets/tower/arch/dado.png";
 import wall from "../assets/tower/arch/wall.png";
 import doorSky from "../assets/tower/kenney/sky_clouds.svg";
-import { INK, at, group, image, line, range, tiled } from "../svg";
-import { portalFrame } from "./portal";
+import { steamSurface } from "../scene/effects/steam";
+import { spraySurface, waterSurface, waterThread, type SprayJet } from "../scene/effects/water";
+import type { SceneDefinition } from "../scene/scene";
+import { INK, at, group, icon, image, line, range, shadow, tiled } from "../scene/svg";
+import { FLOOR } from "./parts/floor";
+import { portalFrame } from "./parts/portal";
+import { sky, skyPlane } from "./parts/sky";
 
-/** Quota del pavimento, uguale a quella della torre. */
-const FLOOR = 522;
 /** Cima del muro basso: da qui in su la loggia è aperta sul cielo. */
 const WALL_TOP = 412;
 const WATER = "#7ccbff";
@@ -84,7 +82,11 @@ const BRASS_LIGHT = "#f8d98a";
 const BRASS_DARK = "#b87a26";
 const RED = "#e2573a";
 
-type Place = { x: number; y: number; scale: number };
+interface Place {
+  x: number;
+  y: number;
+  scale: number;
+}
 type Layout = "landscape" | "portrait";
 
 /**
@@ -132,6 +134,7 @@ const clip = (x: number, y: number, w: number, h: number, content: string): stri
 
 /** Contorno uniforme di tutte le forme (circa 4 a schermo). */
 const O = `stroke="${INK}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"`;
+const GROUND_SHADE = 0.24;
 const O3 = `stroke="${INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"`;
 const rect = (
   x: number,
@@ -147,8 +150,6 @@ const circle = (x: number, y: number, r: number, fill: string, outline = O): str
   `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" ${outline}/>`;
 const path = (d: string, fill: string, outline = O): string =>
   `<path d="${d}" fill="${fill}" ${outline}/>`;
-const shadow = (cx: number, cy: number, rx: number, ry = 9): string =>
-  `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${INK}" opacity="0.24"/>`;
 
 /** Il disegno di un livello in coordinate di scena, per l'inquadratura data. */
 function inScene(layout: Layout, kind: string, content: string): string {
@@ -299,7 +300,7 @@ function basin({ cx, width, top, inner, face, inside, between = "", onFace }: Ba
   const bottom = faceTop + face;
   const win = { x: x0 + 11, y: innerTop, w: width - 22, h: inner + 8 };
   const svg =
-    shadow(cx, bottom + 2, width * 0.58) +
+    shadow(cx, bottom + 2, width * 0.58, 9, GROUND_SHADE) +
     // corpo di marmo con il bordo lontano e le testate
     rect(x0, top, width, lipBottom - top, MARBLE, 11) +
     `<rect x="${x0 + 6}" y="${top + 4}" width="${width - 12}" height="4" rx="2" fill="${MARBLE_LIGHT}"/>` +
@@ -558,7 +559,7 @@ function chalice(x: number, scale = 1): string {
   const k = (130 / 394) * scale;
   const rimY = (47 - 563) * k;
   return (
-    shadow(x, FLOOR + 66, 64 * scale, 9) +
+    shadow(x, FLOOR + 66, 64 * scale, 9, GROUND_SHADE) +
     `<g transform="translate(${x} ${FLOOR + 62}) scale(${k}) translate(-189 -563)">` +
     image(calice, -8, -8, 394, 571) +
     `<ellipse class="when-off" cx="189" cy="47" rx="160" ry="38" fill="${GLASS}"/>` +
@@ -584,7 +585,7 @@ function waterJar(x: number, scale: number, turquoise: boolean): string {
   const w = 75 * scale;
   const h = (w * 319) / 204;
   return (
-    shadow(x, FLOOR + 70, 42 * scale, 8) +
+    shadow(x, FLOOR + 70, 42 * scale, 8, GROUND_SHADE) +
     image(turquoise ? anforaTurchese : anforaTerracotta, x - w / 2, FLOOR + 66 - h, w, h)
   );
 }
@@ -697,7 +698,7 @@ function background(): string {
 function canalBed(): string {
   const { x0, x1, top, height } = CANAL;
   return (
-    shadow((x0 + x1) / 2, top + height + 2, (x1 - x0) / 2 + 6, 6) +
+    shadow((x0 + x1) / 2, top + height + 2, (x1 - x0) / 2 + 6, 6, GROUND_SHADE) +
     rect(x0, top, x1 - x0, height, "#f3e8d0", 10) +
     `<rect x="${x0 + 8}" y="${top + 8}" width="${x1 - x0 - 16}" height="${height - 12}" rx="5" fill="#8f7d62" ${O3}/>` +
     `<rect x="${x0 + 10}" y="${top + 10}" width="${x1 - x0 - 20}" height="6" fill="${INK}" opacity="0.3"/>` +
@@ -779,7 +780,7 @@ function dry(): string {
   const slab =
     `<defs><clipPath id="fo-veil-clip"><polygon points="${poly(22)}"/></clipPath><clipPath id="fo-slab-clip"><polygon points="${surface}"/></clipPath></defs>` +
     // contatto con il muro
-    shadow(0, BOTTOM + 4, 110, 8) +
+    shadow(0, BOTTOM + 4, 110, 8, GROUND_SHADE) +
     `<polygon points="${poly(-2, 4)}" fill="${MARBLE}" ${O} stroke-width="4.5"/>` +
     `<polygon points="${surface}" fill="#efe2c8" ${O3} stroke="#b9a584"/>` +
     `<g clip-path="url(#fo-slab-clip)">${waves}<rect x="-120" y="${TOP}" width="240" height="14" fill="${INK}" opacity="0.14"/></g>` +
@@ -1148,7 +1149,7 @@ function grand(): string {
     return (
       `<g transform="translate(0 ${QY})">` +
       `<defs><clipPath id="fo-quat-clip"><path d="${d}"/></clipPath></defs>` +
-      shadow(0, QB * QS + 14, QA + 14, 11) +
+      shadow(0, QB * QS + 14, QA + 14, 11, GROUND_SHADE) +
       // il fianco di marmo, poi il bordo
       ring(9, MARBLE_SHADE, MARBLE_SHADE) +
       ring(0, MARBLE, MARBLE) +
@@ -1173,8 +1174,6 @@ function grand(): string {
     canalFor("grand")
   );
 }
-
-const icon = (href: string): string => `<img src="${href}" alt="" />`;
 
 export const FOUNTAINS: SceneDefinition = {
   layouts: {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DEFAULT_SESSION, parseSession } from "../game/session";
+import { DEFAULT_SESSION, parseSession } from "../game/config/session";
 
 describe("Impostazioni della sessione del docente", () => {
   it("senza sessione vale il gioco di oggi: duello acceso, normale, quarantacinque secondi", () => {

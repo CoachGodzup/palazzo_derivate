@@ -1,4 +1,4 @@
-import { Battle, type BattleEvent } from "./battle";
+import { Battle, type BattleEvent, type PlayerState } from "./battle";
 import type { Character } from "./characters";
 import { MODE, comboMultiplier, type Theme } from "./config";
 
@@ -108,7 +108,7 @@ export class Duel {
     return this.bag > 0 ? "vinto" : "perso";
   }
 
-  get thief() {
+  get thief(): PlayerState {
     return this.battle.players[0];
   }
 

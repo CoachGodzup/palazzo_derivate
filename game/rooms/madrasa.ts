@@ -28,9 +28,6 @@
  * rosone, portale); gli unici file sono la calotta, il campanello,
  * l'astrolabio e il pannello girih del pavimento (CC BY-SA, vedi `CREDITS.md`).
  */
-import "./madrasa.css";
-import type { SceneDefinition } from "../scene";
-import { sky } from "./sky";
 import alidada from "../assets/madrasa/astrolabio-alidada.svg";
 import madre from "../assets/madrasa/astrolabio-madre.svg";
 import rete from "../assets/madrasa/astrolabio-rete.svg";
@@ -40,10 +37,22 @@ import campanello from "../assets/madrasa/campanello.svg";
 import girihRaw from "../assets/madrasa/girih-pannello.svg?raw";
 import dado from "../assets/tower/arch/dado.png";
 import wall from "../assets/tower/arch/wall.png";
-import { INK, at, ell, group, imageRounded as image, path, pointed } from "../svg";
-import { checkerFloor, ROWS, rowY, VANISH } from "./checker-floor";
+import type { SceneDefinition } from "../scene/scene";
+import {
+  INK,
+  at,
+  box,
+  ell,
+  group,
+  imageRounded as image,
+  path,
+  pointed,
+  shadow,
+} from "../scene/svg";
+import { checkerFloor, ROWS, rowY, VANISH } from "./parts/checker-floor";
+import { FLOOR } from "./parts/floor";
+import { sky } from "./parts/sky";
 
-const FLOOR = 522;
 const TURQ = "#2fa3a0";
 const AQUA = "#4cc3b8";
 const MINT = "#7fd0b5";
@@ -54,11 +63,6 @@ const SHADE = "#8a5634";
 const DEEP = "#5a3a28";
 const GOLD = "#e0b04a";
 const BRASS = "#c9953f";
-
-const rect = (x: number, y: number, w: number, h: number, fill: string, r = 3, sw = 4): string =>
-  `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${INK}" stroke-width="${sw}" stroke-linejoin="round"/>`;
-const shadow = (x: number, y: number, rx: number, ry: number, o = 0.26): string =>
-  `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${INK}" opacity="${o}"/>`;
 
 /* --- Moduli ripetuti ------------------------------------------------------ */
 
@@ -241,13 +245,13 @@ function minaret(cx: number): string {
   const w = 38;
   const cupola = (w + 10) * 2;
   return (
-    rect(cx - w - 12, bottom - 12, (w + 12) * 2, 18, OCHRE, 3, 4) +
+    box(cx - w - 12, bottom - 12, (w + 12) * 2, 18, OCHRE, 3, 4) +
     `<rect x="${cx - w}" y="${top}" width="${w * 2}" height="${bottom - top}" fill="url(#md-brick)" stroke="${INK}" stroke-width="5"/>` +
     `<rect x="${cx - w}" y="250" width="${w * 2}" height="50" fill="${IVORY}" stroke="${INK}" stroke-width="4"/>` +
     `<rect x="${cx - w}" y="256" width="${w * 2}" height="38" fill="url(#md-girih)"/>` +
     `<rect x="${cx - w}" y="${top + 40}" width="${w * 2}" height="18" fill="${TURQ}" stroke="${INK}" stroke-width="4"/>` +
     `<rect x="${cx - w}" y="${top}" width="${w * 2}" height="${bottom - top}" fill="url(#md-side)"/>` +
-    rect(cx - w - 10, top - 4, (w + 10) * 2, 16, IVORY, 3, 4) +
+    box(cx - w - 10, top - 4, (w + 10) * 2, 16, IVORY, 3, 4) +
     image(
       calottaUrl,
       cx - cupola / 2,
@@ -491,9 +495,9 @@ function mosaicMechanism(): string {
   return (
     `<defs><symbol id="md-tile" viewBox="0 0 100 100">${tileShapes()}</symbol></defs>` +
     shadow(0, 3, 164, 12, 0.45) +
-    rect(-124, -68, 248, 62, OCHRE, 4, 5) +
+    box(-124, -68, 248, 62, OCHRE, 4, 5) +
     `<path d="M -124 -37 H 124 M -62 -68 V -37 M 40 -68 V -37 M -20 -37 V -6 M 90 -37 V -6" stroke="${SHADE}" stroke-width="3"/>` +
-    rect(-117, -302, 234, 234, TURQ, 5, 5) +
+    box(-117, -302, 234, 234, TURQ, 5, 5) +
     `<rect x="-111" y="-296" width="222" height="222" fill="none" stroke="${IVORY}" stroke-width="2.5"/>` +
     `<rect x="${GX}" y="${GY}" width="${3 * T}" height="${3 * T}" fill="${DEEP}"/>` +
     present.join("") +
@@ -534,7 +538,7 @@ function starwheelMechanism(): string {
     `<circle r="7" fill="${GOLD}" stroke="${INK}" stroke-width="3"/>`;
   return (
     shadow(0, 3, 164, 12, 0.45) +
-    rect(-146, -36, 292, 36, OCHRE, 4, 5) +
+    box(-146, -36, 292, 36, OCHRE, 4, 5) +
     path(niche, "#ecd7aa", 6) +
     `<path d="${niche}" fill="none" stroke="${TURQ}" stroke-width="12" stroke-linejoin="round"/>` +
     `<path d="${niche}" fill="none" stroke="${IVORY}" stroke-width="2.5" stroke-dasharray="3 10" stroke-linecap="round"/>` +
@@ -562,7 +566,7 @@ function portalsMechanism(): string {
   // Basamento di mattoni che stacca i portali dal pavimento.
   const base =
     shadow(0, 3, halfBase + 24, 12, 0.45) +
-    rect(-halfBase, -BASE, halfBase * 2, BASE, OCHRE, 3, 5) +
+    box(-halfBase, -BASE, halfBase * 2, BASE, OCHRE, 3, 5) +
     `<path d="M ${-halfBase} ${-BASE / 2} H ${halfBase} M -70 ${-BASE} V ${-BASE / 2} M 10 ${-BASE} V ${-BASE / 2} M 86 ${-BASE} V ${-BASE / 2} M -30 ${-BASE / 2} V 0 M 48 ${-BASE / 2} V 0" stroke="${SHADE}" stroke-width="3"/>`;
   return (
     base +
@@ -601,8 +605,8 @@ function stairs(): string {
     const hw = 126 + j * 8.5;
     const yt = top + j * 15;
     return (
-      rect(-hw - 3, yt, hw * 2 + 6, 7, "#fff7e3", 2, 3.5) +
-      rect(-hw, yt + 6, hw * 2, 11, IVORY, 1, 3.5) +
+      box(-hw - 3, yt, hw * 2 + 6, 7, "#fff7e3", 2, 3.5) +
+      box(-hw, yt + 6, hw * 2, 11, IVORY, 1, 3.5) +
       `<rect x="${-hw + 5}" y="${yt + 9}" width="${hw * 2 - 10}" height="5" fill="${TURQ}"/>` +
       `<line x1="${-hw + 5}" y1="${yt + 11.5}" x2="${hw - 5}" y2="${yt + 11.5}" stroke="${IVORY}" stroke-width="1.5" stroke-dasharray="2 6" stroke-linecap="round"/>`
     );
@@ -610,7 +614,7 @@ function stairs(): string {
   const base = top + 4 * 15 + 17;
   return (
     shadow(0, base + 3, 196, 11, 0.5) +
-    rect(-120, DAIS, 240, 20, IVORY, 3, 5) +
+    box(-120, DAIS, 240, 20, IVORY, 3, 5) +
     steps +
     `<line x1="-170" y1="${base}" x2="170" y2="${base}" stroke="${INK}" stroke-width="3" opacity="0.6"/>`
   );
@@ -624,11 +628,11 @@ function drum(): string {
   };
   return (
     lattice("md-lat-drum", SHADE, 2.2) +
-    rect(-DRUM_W / 2, DRUM_TOP, DRUM_W, DRUM_H, OCHRE, 2, 5) +
+    box(-DRUM_W / 2, DRUM_TOP, DRUM_W, DRUM_H, OCHRE, 2, 5) +
     `<rect x="${-DRUM_W / 2 + 2}" y="${DRUM_TOP + 32}" width="${DRUM_W - 4}" height="${DRUM_H - 34}" fill="url(#md-lat-drum)"/>` +
-    rect(-DRUM_W / 2, DRUM_TOP, DRUM_W, 12, TERRA, 2, 4) +
+    box(-DRUM_W / 2, DRUM_TOP, DRUM_W, 12, TERRA, 2, 4) +
     `<line x1="${-DRUM_W / 2 + 4}" y1="${DRUM_TOP + 6}" x2="${DRUM_W / 2 - 4}" y2="${DRUM_TOP + 6}" stroke="${SHADE}" stroke-width="8" stroke-dasharray="6 5"/>` +
-    rect(-DRUM_W / 2, DRUM_TOP + 12, DRUM_W, 20, IVORY, 2, 4) +
+    box(-DRUM_W / 2, DRUM_TOP + 12, DRUM_W, 20, IVORY, 2, 4) +
     `<line x1="${-DRUM_W / 2}" y1="${DRUM_TOP + 22}" x2="${DRUM_W / 2}" y2="${DRUM_TOP + 22}" stroke="${TURQ}" stroke-width="4"/>` +
     w(0, 21, 96) +
     w(-72, 14, 76) +

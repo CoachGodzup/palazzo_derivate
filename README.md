@@ -1,73 +1,106 @@
+<a href="https://coachgodzup.github.io/palazzo_derivate/?stanza=fontane">
+  <img src="docs/assets/header-fontane.png" width="549" height="118" alt="Il Cortile delle Fontane, il livello delle fontane del gioco, nella sua scena attiva">
+</a>
+
 # Le Mille e Una Derivata
 
-Un gioco educativo per imparare le derivate: un'escape room ambientata in un palazzo delle _Mille e una notte_, dove ogni derivata calcolata rimette in moto un meccanismo.
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
+![MathLive](https://img.shields.io/badge/MathLive-0F766E?style=for-the-badge&logo=mathjax&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
+![SymPy](https://img.shields.io/badge/SymPy-3B5526?style=for-the-badge&logo=sympy&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-5FA04E?style=for-the-badge&logo=nodedotjs&logoColor=white)
+![Playwright](https://img.shields.io/badge/Playwright-2EAD33?style=for-the-badge&logo=playwright&logoColor=white)
+![Vitest](https://img.shields.io/badge/Vitest-6E9F18?style=for-the-badge&logo=vitest&logoColor=white)
+![ESLint](https://img.shields.io/badge/ESLint-4B32C3?style=for-the-badge&logo=eslint&logoColor=white)
+![Prettier](https://img.shields.io/badge/Prettier-F7B93E?style=for-the-badge&logo=prettier&logoColor=black)
+![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)
+![OpenCode](https://img.shields.io/badge/OpenCode-6C5CE7?style=for-the-badge&logo=openai&logoColor=white)
+![Claude Code](https://img.shields.io/badge/Claude_Code-FF6600?style=for-the-badge&logo=anthropic&logoColor=white)
+![Claude](https://img.shields.io/badge/Claude-D97757?style=for-the-badge&logo=claude&logoColor=white)
+![DeepSeek](https://img.shields.io/badge/DeepSeek-5786FE?style=for-the-badge&logo=deepseek&logoColor=white)
 
-"Palazzo delle Derivate" è il nome di lavoro del repository; il titolo del gioco è _Le Mille e Una Derivata_.
+## Breve descrizione
 
-**Gioca online:** https://coachgodzup.github.io/palazzo_derivate/
+Un'escape room didattica in cui ogni derivata calcolata rimette in moto una stanza di un palazzo fermo nel tempo. **Gioca online:** https://coachgodzup.github.io/palazzo_derivate/
 
-## Stato
+## Descrizione del progetto
 
-- **Il gioco — in sviluppo.** Otto capitoli illustrati, un'ora del giorno ciascuno, nella cornice di Sherazade: prologo, passaggi fra i capitoli e finale. Codice in `game/`, contenuti in `content/campaign.json`.
-- **Pannello docente — prossimo passo.** Requisiti in `docs/design/teacher-sessions.md`.
-- **3D Godot — futuro sviluppo.** `demo-4/` è un prototipo congelato e non pubblicato. Vedi `docs/DEMO_4_SCOPE.md`.
-- Le demo precedenti (demo-1 Phaser, demo-2 a schede, demo-3) sono archiviate nel tag git `archivio-demo-1-2-4`.
+_Le Mille e Una Derivata_ è un puzzle adventure ambientato in un palazzo ispirato alle _Mille e una notte_. Si attraversano nove capitoli, uno per ora del giorno, più due stanze extra segrete; in ogni stanza si risolvono enigmi di derivazione e l'ultimo meccanismo apre il passaggio successivo.
 
-## Avviare il gioco
+La risposta è sempre libera, scritta con MathLive: niente scelta multipla e niente regola da selezionare. La verifica è simbolica con SymPy quando il gioco gira con il proprio backend; online, su GitHub Pages, usa una verifica di prova locale. Il gioco è in italiano e in inglese, funziona su desktop e smartphone verticale, non ha game over e salva i progressi solo nel browser.
 
-Servono [Node.js](https://nodejs.org/) 20 o più recente e [uv](https://docs.astral.sh/uv/) per il backend Python (uv scarica da solo Python 3.12).
+## Architettura
 
-```bash
-make setup      # solo la prima volta: dipendenze Node, backend e browser dei test
-make            # avvia gioco e backend e apre http://localhost:5173
-make stop       # spegne tutto
+```mermaid
+flowchart TB
+  contenuti[("content/campaign.json<br>sale, funzioni, indizi")]
+  subgraph browser["Browser"]
+    gioco["game/<br>interfaccia, sale, progressi"] --> motore["fighter/<br>motore del duello"]
+    gioco --> comune["shared/<br>lingue, tastiera, verifica di prova"]
+    motore --> comune
+  end
+  subgraph api["Backend FastAPI"]
+    server["server/<br>parser con whitelist e SymPy"]
+  end
+  contenuti --> gioco
+  contenuti --> server
+  gioco -- "POST /api/puzzles/{id}/verify" --> server
 ```
 
-`make` avvia due server:
+| Cartella   | Che cosa contiene                                                                      |
+| ---------- | -------------------------------------------------------------------------------------- |
+| `game/`    | il gioco in TypeScript, senza framework; `main.ts` monta i pezzi, poi ognuno sta da sé |
+| `fighter/` | il motore del duello, usato anche da Derivator, una demo a parte                       |
+| `shared/`  | ciò che serve a entrambi                                                               |
+| `server/`  | l'API REST che verifica le derivate                                                    |
+| `content/` | testi ed enigmi, sorgente unica per gioco e backend                                    |
+| `tests/`   | test unitari ed end-to-end; quelli dell'API sono in `server/tests/`                    |
 
-- il gioco (Vite) su http://localhost:5173, che si ricarica a ogni modifica;
-- il backend FastAPI su http://localhost:8000, che verifica le derivate con SymPy. La documentazione dell'API è su http://localhost:8000/docs.
+Dentro `game/`, le regole (`campaign/`, `progress/`, `verification/`, `network/`) non conoscono la pagina; `ui/` disegna, `flow/` decide che cosa succede dopo. Per leggere il codice conviene partire da `game/main.ts`, poi `game/flow/room.ts`.
 
-Per provare il gioco come online, senza backend, usa `make statico`: le risposte si verificano con una verifica di prova locale, meno precisa.
+Le scelte che spiegano il resto:
 
-Il prologo, la lezione della tangente e le pagine del quaderno compaiono solo la prima volta. Per rivederli apri il gioco in una finestra in incognito, oppure usa i pulsanti del taccuino.
+- **La risposta si verifica, non si confronta.** `2x + 2x` e `4x` sono entrambe giuste: decide SymPy, dopo un parser che accetta solo una lista chiusa di simboli e non usa mai `eval`.
+- **Il gioco funziona anche senza server.** Online è un sito statico: se l'API non risponde, la verifica passa a un controllo numerico su punti campione, dichiarato come meno preciso.
+- **Le dipendenze vanno in un solo verso**, `game` → `fighter` → `shared`, e lo controlla ESLint.
+- **I contenuti si controllano da soli.** All'avvio il backend ricalcola ogni derivata della campagna: un errore nei testi ferma il server, non lo studente.
 
-`make help` elenca tutti i comandi.
+Il ragionamento dietro ogni area è in `docs/design/`, a partire da [`frontend.md`](docs/design/frontend.md), [`backend.md`](docs/design/backend.md) e [`testing.md`](docs/design/testing.md).
 
-## Verifiche
+## Dipendenze
+
+- [Node.js](https://nodejs.org/) 20.20 o più recente
+- [uv](https://docs.astral.sh/uv/) (per il backend Python e la verifica con SymPy)
+- `make` e una shell Unix per i comandi rapidi
+
+## Come installarlo
 
 ```bash
-make test-veloce   # API, unitari e E2E smoke: da lanciare prima di ogni commit
-make test          # tutto, con gli E2E su desktop e telefono (come la CI)
-make lint          # Ruff, ESLint, Prettier e TypeScript
-make format        # formatta il codice
+make setup
 ```
 
-La CI (`.github/workflows/ci.yml`) esegue lint, build e tutti i test a ogni push e pull request.
+Installa le dipendenze Node, il backend Python e Chromium per i test. In alternativa: `npm install`, `uv sync --project server` e `npx playwright install chromium`.
 
-## Pubblicare online
-
-Il gioco online è statico, su GitHub Pages: non c'è backend, quindi usa la verifica di prova.
-
-**Ogni push su `main` pubblica il gioco**, grazie al workflow `.github/workflows/deploy-pages.yml`: costruisce `dist/` e lo carica su Pages in circa un minuto. Il flusso normale è quindi:
+## Come giocarlo
 
 ```bash
-git checkout main
-git merge <ramo>
-make deploy        # test unitari, build, push, attesa del deploy e verifica delle pagine
-make online        # apre il gioco pubblicato
+make        # avvia gioco e backend e apre http://localhost:5173
+make stop   # spegne tutto
 ```
 
-`make deploy` parte solo da `main` e con tutte le modifiche già committate. Basterebbe anche un semplice `git push origin main`, ma `make deploy` controlla prima che la build passi e alla fine che le pagine rispondano.
+- Gioco: http://localhost:5173 · API e documentazione: http://localhost:8000/docs
+- `make statico` avvia solo il gioco con la verifica di prova, come online.
+- `make online` apre il gioco pubblicato; `make anteprima` serve la build di produzione in locale.
+- `make help` elenca gli altri comandi, tra cui `make fighter` per Derivator.
 
-Per vedere la build di produzione in locale prima di pubblicarla: `make anteprima` (http://localhost:4173).
+## Come contribuire
 
-Se serve ripubblicare senza nuovi commit, avvia il workflow a mano: `gh workflow run deploy-pages.yml`.
-
-## Documentazione
-
-- `AGENTS.md`: istruzioni operative, struttura, comandi e regole.
-- `docs/GIOCO.md`: perimetro e criteri di revisione del gioco.
-- `Il_Palazzo_delle_Derivate_GDD_v1.1.md`: game design document.
-- `docs/design/`: decisioni di design per area (narrazione, stile, gameplay, frontend, backend, test, sessioni docente).
-- `game/CREDITS.md`: autori e licenze di immagini, suoni e musica.
+- Leggi `AGENTS.md` e `docs/GIOCO.md`; le decisioni di design sono in `docs/design/` e nel game design document `docs/GDD.md`.
+- Prima di proporre una modifica esegui `make lint` e `make test-veloce`; la suite completa è `make test`. Un hook di git, attivato da `npm install`, controlla con Prettier ed ESLint i file di ogni commit.
+- Lavora su un ramo e apri una pull request; i push su `main` pubblicano il gioco. Per pubblicare da `main` c'è `make deploy`.
+- Il codice è sotto licenza MIT (`LICENSE`); gli asset esterni hanno le licenze elencate in `game/CREDITS.md`.

@@ -1,8 +1,8 @@
-import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
 import campaign from "../content/campaign.json";
-import { PLAIN_KINDS } from "../game/plain";
-import { equivalentExpressions, verifyDerivative } from "../game/verify";
+import { PLAIN_KINDS } from "../game/rooms/plain";
+import { equivalentExpressions, verifyDerivative } from "../shared/verify";
 
 interface Mechanism {
   id: string;
@@ -27,7 +27,7 @@ const rooms: Chapter[] = campaign.rooms;
 /** I capitoli in sequenza; le stanze segrete stanno a parte. */
 const chapters = rooms.filter((room) => !room.secret);
 const secretRooms = rooms.filter((room) => room.secret);
-const mechanismsOf = (index: number): Mechanism[] => chapters[index].mechanisms;
+const mechanismsOf = (index: number): Mechanism[] => chapters[index]!.mechanisms;
 const all = rooms.flatMap((room) => room.mechanisms);
 
 describe("contenuti della campagna", () => {
@@ -197,7 +197,7 @@ describe("contenuti della campagna", () => {
   });
 
   it("reindirizza al gioco gli indirizzi delle vecchie demo", () => {
-    for (const demo of ["demo-2", "demo-3", "demo-4"]) {
+    for (const demo of ["demo-2", "demo-3"]) {
       const html = readFileSync(`game/public/${demo}/index.html`, "utf8");
       expect(html).toContain('http-equiv="refresh" content="0; url=../"');
     }

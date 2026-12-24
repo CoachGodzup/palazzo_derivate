@@ -31,25 +31,23 @@
  * emblemi, crepe, braci, bracieri, maioliche, decori, foglie, il leggio e
  * l'onda. Crediti in `CREDITS.md`.
  */
-import "./time.css";
-import { musicFile } from "../audio";
-import type { SceneDefinition } from "../scene";
-import { sky, skyline, skyPlane } from "./sky";
+import glow from "../assets/sky/glow.png";
+import skylineDay from "../assets/sky/skyline-day.png";
+import skylineNight from "../assets/sky/skyline-night.png";
 import book from "../assets/time/book.png";
 import quill from "../assets/time/quill.png";
 import sandclockRaw from "../assets/time/sandclock.svg?raw";
 import sealRing from "../assets/time/seal-ring.png";
-import glow from "../assets/sky/glow.png";
-import { sandSurface } from "../sand";
-import skylineDay from "../assets/sky/skyline-day.png";
-import skylineNight from "../assets/sky/skyline-night.png";
 import gearBrass from "../assets/tower/kenney/gear_brass.svg";
 import gearCopper from "../assets/tower/kenney/gear_copper.svg";
 import star from "../assets/tower/kenney/star.svg";
-import { INK, at, group, image, line } from "../svg";
+import { musicFile } from "../audio/tracks";
+import { sandSurface } from "../scene/effects/sand";
+import type { SceneDefinition } from "../scene/scene";
+import { INK, at, group, image, imageCentered, line, rect, shadow } from "../scene/svg";
+import { FLOOR } from "./parts/floor";
+import { sky, skyline, skyPlane } from "./parts/sky";
 
-/** Quota del pavimento, uguale a quella della torre. */
-const FLOOR = 522;
 /** Davanzale delle finestre. */
 const SILL = 410;
 const WOOD = "#b97a43";
@@ -68,11 +66,6 @@ const SEAL_ROWS = [300, 386, 472];
 const SEAL_PLACES = Object.fromEntries(
   SEALS.map((kind, i) => [kind, { x: i < 3 ? 488 : 792, y: SEAL_ROWS[i % 3], scale: 0.86 }]),
 );
-
-const shadow = (cx: number, cy: number, rx: number): string =>
-  `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="9" fill="${INK}" opacity="0.22"/>`;
-const sparkle = (x: number, y: number, size = 40): string =>
-  image(star, x - size / 2, y - size / 2, size);
 
 /** Numeri pseudo-casuali ripetibili, per braci e foglie sempre negli stessi posti. */
 function random(seed: number): () => number {
@@ -253,8 +246,6 @@ function windowMask(): string {
   );
 }
 
-const rect = (x: number, y: number, w: number, h: number, fill: string, extra = ""): string =>
-  `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}"${extra}/>`;
 const hline = (y: number, color = GOLD, width = 4): string =>
   line(`M -1300 ${y} H 2600`, color, width);
 
@@ -342,11 +333,14 @@ interface Tile {
   cx: number;
 }
 const TILES: Tile[] = [];
+/** Quota della riga `j` del pavimento. */
+const floorRow = (j: number): number => FLOOR_ROWS[j] ?? FLOOR;
 for (let j = 0; j < FLOOR_ROWS.length - 1; j += 1) {
-  const [y0, y1] = [FLOOR_ROWS[j], FLOOR_ROWS[j + 1]];
+  const y0 = floorRow(j);
+  const y1 = floorRow(j + 1);
   const reach = Math.ceil(1500 / (FLOOR_TILE * ((y0 - FLOOR_VY) / (FLOOR - FLOOR_VY))));
   for (let i = -reach; i < reach; i += 1) {
-    const corners = [
+    const corners: [number, number][] = [
       [floorX(i, y0), y0],
       [floorX(i + 1, y0), y0],
       [floorX(i + 1, y1), y1],
@@ -356,7 +350,7 @@ for (let j = 0; j < FLOOR_ROWS.length - 1; j += 1) {
       i,
       j,
       points: corners.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(" "),
-      cx: (corners[0][0] + corners[2][0]) / 2,
+      cx: (floorX(i, y0) + floorX(i + 1, y1)) / 2,
     });
   }
 }
@@ -368,23 +362,25 @@ for (let j = 0; j < FLOOR_ROWS.length - 1; j += 1) {
  */
 const CARPET_HALF = 3;
 const CARPET_TOP = FLOOR + 6;
-const CARPET_NEAR = FLOOR_ROWS[4];
+const CARPET_NEAR = floorRow(4);
 const carpetSide = (side: -1 | 1, from: number, to: number): string =>
   `M ${floorX(side * CARPET_HALF, from).toFixed(1)} ${from} L ${floorX(side * CARPET_HALF, to).toFixed(1)} ${to.toFixed(1)}`;
 
 /** Pavimento a scacchi di marmo e lapislazzuli, in prospettiva verso il portale. */
 function floor(): string {
   const tiles = TILES.map(({ i, j, points }) => {
-    const fill = (i + j) % 2 === 0 ? IVORY : (((i + j) % 4) + 4) % 4 === 1 ? LAPIS : TURQUOISE;
+    const colored = (((i + j) % 4) + 4) % 4 === 1 ? LAPIS : TURQUOISE;
+    const fill = (i + j) % 2 === 0 ? IVORY : colored;
     return `<polygon points="${points}" fill="${fill}" stroke="#b8923e" stroke-width="2"/>`;
   }).join("");
   // Un tappeto davanti al portale, rosso scuro con bordo d'oro.
-  const corners = [
+  const carpetCorners: [number, number][] = [
     [-CARPET_HALF, CARPET_TOP],
     [CARPET_HALF, CARPET_TOP],
     [CARPET_HALF, CARPET_NEAR],
     [-CARPET_HALF, CARPET_NEAR],
-  ]
+  ];
+  const corners = carpetCorners
     .map(([i, y]) => `${floorX(i, y).toFixed(1)},${y.toFixed(1)}`)
     .join(" ");
   const carpet = `<polygon points="${corners}" fill="#9c2a2a" stroke="${GOLD}" stroke-width="5"/>`;
@@ -421,7 +417,10 @@ function startDefrag(): void {
   const next = random(98);
   const scramble = (): void => {
     for (const block of blocks) {
-      block.setAttribute("class", DEFRAG_STATES[Math.floor(next() * DEFRAG_STATES.length)]);
+      block.setAttribute(
+        "class",
+        DEFRAG_STATES[Math.floor(next() * DEFRAG_STATES.length)] ?? "df-free",
+      );
     }
   };
   let cursor = 0;
@@ -441,7 +440,7 @@ function startDefrag(): void {
       return;
     }
     blocks[cursor - 1]?.setAttribute("class", "df-opt");
-    blocks[cursor].setAttribute("class", "df-read");
+    blocks[cursor]?.setAttribute("class", "df-read");
     cursor += 1;
     defragTimer = window.setTimeout(tick, DEFRAG_STEP_MS);
   };
@@ -552,11 +551,11 @@ function portal(): string {
       )
       .join("");
   const imposts = [
-    [jambLeft - 14, doorLeft + 6],
-    [doorRight - 6, jambRight + 14],
+    { x0: jambLeft - 14, x1: doorLeft + 6 },
+    { x0: doorRight - 6, x1: jambRight + 14 },
   ]
     .map(
-      ([x0, x1]) =>
+      ({ x0, x1 }) =>
         rect(x0, impost - 14, x1 - x0, 16, IVORY, ` stroke="${INK}" stroke-width="4"`) +
         line(`M ${x0 + 4} ${impost - 6} H ${x1 - 4}`, GOLD, 3),
     )
@@ -743,7 +742,7 @@ function brazier(x: number): string {
   return at(
     x,
     FLOOR + 20,
-    shadow(0, 0, 46) +
+    shadow(0, 0, 46, 9, 0.22) +
       line("M -30 0 L -10 -70 M 30 0 L 10 -70 M 0 0 L 0 -70", "#5a3a22", 7) +
       `<path d="M -46 -84 Q 0 -48 46 -84 Z" fill="#8a5a2c" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>` +
       at(
@@ -762,7 +761,7 @@ function lectern(x: number): string {
   return at(
     x,
     0,
-    shadow(0, y, 38) +
+    shadow(0, y, 38, 9, 0.22) +
       `<rect x="-9" y="${y - 74}" width="18" height="74" rx="6" fill="${WOOD}" stroke="${INK}" stroke-width="4"/>` +
       `<rect x="-34" y="${y - 14}" width="68" height="16" rx="8" fill="${WOOD}" stroke="${INK}" stroke-width="4"/>` +
       image(book, -44, y - 78 - 82, 88, 85) +
@@ -851,7 +850,7 @@ function seal(kind: string): () => string {
             `<circle r="30" fill="#163d8a" stroke="${GOLD}" stroke-width="4"/>` +
             emblem(kind, "#fff1b8"),
         ) +
-        group("sparkles", sparkle(-48, -46, 26) + sparkle(50, 30, 22)),
+        group("sparkles", imageCentered(star, -48, -46, 26) + imageCentered(star, 50, 30, 22)),
     );
 }
 
@@ -903,16 +902,16 @@ function hourglass(): string {
       "when-on",
       at(0, middle, `<circle r="260" fill="url(#tm-aura-gold)" class="tm-hg-gold"/>`),
     ) +
-    shadow(0, 2, 128) +
+    shadow(0, 2, 128, 9, 0.22) +
     `<rect x="-128" y="${-PLINTH}" width="256" height="${PLINTH}" rx="8" fill="#5a3a22" stroke="${INK}" stroke-width="5"/>` +
     `<rect x="-136" y="${-PLINTH - 10}" width="272" height="16" rx="8" fill="#d9a441" stroke="${INK}" stroke-width="5"/>` +
     group("tm-flip", clock) +
     group("when-on", at(0, middle, `<circle r="120" fill="url(#tm-wave)" class="tm-wave"/>`)) +
     group(
       "when-on sparkles",
-      sparkle(-170, middle - 120, 40) +
-        sparkle(176, middle - 20, 32) +
-        sparkle(-150, middle + 120, 28),
+      imageCentered(star, -170, middle - 120, 40) +
+        imageCentered(star, 176, middle - 20, 32) +
+        imageCentered(star, -150, middle + 120, 28),
     )
   );
 }

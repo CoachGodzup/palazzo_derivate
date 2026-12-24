@@ -1,0 +1,26 @@
+/* La schermata semplice, per i capitoli senza sala disegnata. */
+
+.plain-glow {
+  fill: #ffd23f;
+  opacity: 0.55;
+}
+
+.plain-glyph {
+  fill: var(--theme-ink);
+  font-family: var(--theme-font);
+  font-size: 92px;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.plain-icon {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  color: var(--theme-ink);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1;
+}

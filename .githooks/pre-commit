@@ -1,0 +1,23 @@
+#!/bin/sh
+# Controlla con Prettier ed ESLint i file che stanno per entrare nel commit.
+# Non corregge niente: per farlo, `npm run format` e `npx eslint --fix <file>`.
+# Lo attiva `npm install` (script `prepare`); si salta con `git commit --no-verify`.
+
+staged() {
+  git diff --cached --name-only --diff-filter=ACMR -z -- "$@"
+}
+
+if [ ! -d node_modules ]; then
+  echo "pre-commit: manca node_modules, esegui npm install." >&2
+  exit 1
+fi
+
+status=0
+staged | xargs -0 sh -c '[ $# -eq 0 ] || npx --no-install prettier --check --ignore-unknown "$@"' _ || status=1
+staged '*.ts' '*.js' '*.mjs' |
+  xargs -0 sh -c '[ $# -eq 0 ] || npx --no-install eslint --max-warnings 0 --no-warn-ignored "$@"' _ || status=1
+
+if [ $status -ne 0 ]; then
+  echo "pre-commit: commit fermato, correggi i file qui sopra." >&2
+fi
+exit $status

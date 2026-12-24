@@ -1,35 +1,27 @@
 import { expect, test, type Page } from "@playwright/test";
 import campaign from "../../content/campaign.json" with { type: "json" };
-import { DEMO_ENDS_AFTER_DUEL } from "../../game/demo";
+import { DEMO_ENDS_AFTER_DUEL } from "../../game/config/demo";
+import {
+  answer,
+  enterCourt,
+  litLayer,
+  openHudMenu,
+  openPuzzle,
+  prepareGame,
+  saveSolved,
+  solve,
+} from "./support";
 
 // Il gioco gira con il backend (`npm run dev`): le risposte passano dalla
 // verifica SymPy vera, non da quella di prova.
 
-// Il prologo e la lezione della tangente si aprono da soli la prima volta: nei
-// test si considerano già visti, tranne in quelli che li provano.
-test.beforeEach(async ({ page }, testInfo) => {
-  const { title } = testInfo;
-  await page.addInitScript(
-    ([prologue, tangent]) => {
-      if (prologue) localStorage.setItem("palazzo-derivate:prologo-visto", "1");
-      if (tangent) localStorage.setItem("palazzo-derivate:tangente-vista", "1");
-    },
-    [!title.includes("prologo"), !title.includes("tangente")],
-  );
-  // I dialoghi dopo un meccanismo coprono la sala: se bloccano un'azione, si
-  // saltano, tranne nei test che li provano.
-  if (!title.includes("dialog")) {
-    // `noWaitAfter`: chiuso un dialogo se ne può aprire subito un altro, e allora
-    // il gestore riparte invece di aspettare che non ce ne siano più.
-    await page.addLocatorHandler(
-      page.locator("dialog.dialogue-scene"),
-      async (dialogue) => {
-        await dialogue.getByRole("button", { name: "Salta" }).click();
-      },
-      { noWaitAfter: true },
-    );
-  }
-});
+test.beforeEach(({ page }, { title }) =>
+  prepareGame(page, {
+    prologue: title.includes("prologo"),
+    tangent: title.includes("tangente"),
+    dialogues: title.includes("dialog"),
+  }),
+);
 
 /**
  * Dalla fine di un capitolo: il dialogo della sala completata lo salta il
@@ -52,39 +44,6 @@ async function closePassage(page: Page): Promise<void> {
   await expect(book).toHaveCount(0);
 }
 
-/** Su schermi stretti i comandi secondari stanno nel menu a hamburger: lo apre. */
-async function openHudMenu(page: Page): Promise<void> {
-  const menu = page.locator("#menu-button");
-  if (await menu.isVisible()) await menu.click();
-}
-
-async function enterCourt(page: Page): Promise<void> {
-  await page.goto("/");
-  await page.getByRole("button", { name: /Entra nella corte/ }).click();
-  await expect(page.locator("#welcome-dialog")).not.toBeVisible();
-}
-
-async function openPuzzle(page: Page, name: RegExp): Promise<void> {
-  await page.locator("#device-row").getByRole("button", { name }).click();
-  await expect(page.locator("#puzzle-dialog")).toBeVisible();
-}
-
-async function answer(page: Page, latex: string): Promise<void> {
-  await page.locator("#answer-field").evaluate((field, value) => {
-    (field as HTMLElement & { setValue(value: string): void }).setValue(value);
-  }, latex);
-  await page.getByRole("button", { name: /Verifica e attiva/ }).click();
-}
-
-async function solve(page: Page, name: RegExp, latex: string): Promise<void> {
-  await openPuzzle(page, name);
-  await answer(page, latex);
-  await expect(page.locator("#verification-feedback")).toContainText("Ben fatto");
-  await expect(page.locator("#puzzle-dialog")).not.toBeVisible({ timeout: 5_000 });
-}
-
-const litLayer = (page: Page, kind: string) => page.locator(`.layer.is-on[data-kind="${kind}"]`);
-
 test("ogni funzione della campagna sta intera nella riga, anche a 390 px", async ({ page }) => {
   const functions = campaign.rooms.flatMap((room) =>
     room.mechanisms.map(({ id, functionLatex }) => ({ id, functionLatex })),
@@ -93,9 +52,9 @@ test("ogni funzione della campagna sta intera nella riga, anche a 390 px", async
   await openPuzzle(page, /sigillo solare/);
   await page.setViewportSize({ width: 390, height: 844 });
   const cut = await page.evaluate(async (list) => {
-    const field = document.querySelector("#function-field") as HTMLElement & {
-      setValue(value: string): void;
-    };
+    const field = document.querySelector<HTMLElement & { setValue(value: string): void }>(
+      "#function-field",
+    )!;
     const row = field.parentElement!;
     const ids: string[] = [];
     for (const { id, functionLatex } of list) {
@@ -183,6 +142,33 @@ test.describe("corte delle meridiane", () => {
     await expect(page.locator("#hud-score")).toHaveText("0");
   });
 
+  test("il reset totale cancella la memoria locale e riparte dall'inizio", async ({ page }) => {
+    await enterCourt(page);
+    await solve(page, /sigillo solare/, "2x+2");
+    await page.reload();
+    await expect(litLayer(page, "sigil")).toHaveCount(1);
+
+    await openHudMenu(page);
+    await page.getByRole("button", { name: "Ricomincia dall'inizio" }).click();
+    await expect(page.locator("#confirm-dialog")).toContainText("Cancellare tutto il progresso?");
+    await page.getByRole("button", { name: /Sì, cancella tutto/ }).click();
+
+    await expect(litLayer(page, "sigil")).toHaveCount(0);
+    await expect(page.locator("#hud-score")).toHaveText("0");
+    await expect
+      .poll(() =>
+        page.evaluate(() =>
+          Object.keys(localStorage).filter(
+            (key) =>
+              key.startsWith("palazzo-derivate:") &&
+              key !== "palazzo-derivate:prologo-visto" &&
+              key !== "palazzo-derivate:tangente-vista",
+          ),
+        ),
+      )
+      .toEqual([]);
+  });
+
   test("i meccanismi restano visibili tra HUD e pulsanti", async ({ page }) => {
     await enterCourt(page);
     await expect(page.locator(".layer-mechanism")).toHaveCount(4);
@@ -211,7 +197,7 @@ test.describe("corte delle meridiane", () => {
     expect(layout.hidden).toEqual([]);
     expect(layout.smallTargets).toBe(0);
     expect(layout.overflow).toBeLessThanOrEqual(1);
-    await page.screenshot({ path: `artifacts/demo3-${test.info().project.name}.png` });
+    await page.screenshot({ path: `.cache/screenshots/corte-${test.info().project.name}.png` });
   });
 });
 
@@ -296,7 +282,9 @@ test.describe("sala degli ingranaggi", () => {
 
     expect(hidden).toEqual([]);
     expect(failed).toEqual([]);
-    await page.screenshot({ path: `artifacts/demo3-torre-${test.info().project.name}.png` });
+    await page.screenshot({
+      path: `.cache/screenshots/ingranaggi-${test.info().project.name}.png`,
+    });
   });
 
   test("il tastierino scrive la risposta e si può sostituire con la tastiera di sistema", async ({
@@ -322,7 +310,7 @@ test.describe("sala degli ingranaggi", () => {
 
     const layout = await page.evaluate(() => {
       const keys = [...document.querySelectorAll<HTMLElement>("#math-pad .pad-key")];
-      const key = getComputedStyle(keys[0]);
+      const key = getComputedStyle(keys[0]!);
       return {
         keyBorder: `${key.borderTopWidth} ${key.borderTopColor}`,
         smallKeys: keys.filter((element) => {
@@ -456,6 +444,55 @@ test.describe("campagna", () => {
     await next.click();
     await closePassage(page);
     await expect(page).toHaveURL(/stanza=fontane/);
+  });
+
+  test("il passaggio resta anche se il riepilogo si chiude con Esc", async ({ page }) => {
+    await saveSolved(page, "corte", ({ exit }) => !exit);
+    await page.goto("/?stanza=corte");
+    await page.getByRole("button", { name: /Entra nella corte/ }).click();
+    await solve(page, /porta delle meridiane/, "6x-5");
+
+    const completion = page.locator("#completion-dialog");
+    await expect(completion).toBeVisible({ timeout: 8_000 });
+    await page.keyboard.press("Escape");
+    await expect(completion).not.toBeVisible();
+    await expect(page.locator("#room-next-button")).toBeVisible();
+  });
+
+  test("ricominciando la stanza dal riepilogo il passaggio sparisce", async ({ page }) => {
+    await saveSolved(page, "corte", ({ exit }) => !exit);
+    await page.goto("/?stanza=corte");
+    await page.getByRole("button", { name: /Entra nella corte/ }).click();
+    await solve(page, /porta delle meridiane/, "6x-5");
+
+    await expect(page.locator("#completion-dialog")).toBeVisible({ timeout: 8_000 });
+    await page.locator("#replay-button").click();
+    await page.getByRole("button", { name: /Entra nella corte/ }).click();
+    await expect(page.locator("#device-row .device").first()).toBeVisible();
+    await expect(page.locator("#room-next-button")).not.toBeVisible();
+  });
+
+  for (const { slug, name } of campaign.rooms) {
+    test(`tornando in una sala completata si può proseguire: ${name}`, async ({ page }) => {
+      await saveSolved(page, slug, () => true);
+      await page.goto(`/?stanza=${slug}`);
+      await page.locator("#enter-button").click();
+      // La prova di `click` controlla anche che nulla copra il pulsante.
+      await page.locator("#room-next-button").click();
+      await expect(page.locator("dialog.book")).toBeVisible();
+    });
+  }
+
+  test("dalla galleria degli specchi il passaggio porta al duello", async ({ page }) => {
+    await saveSolved(page, "specchi", () => true);
+    await page.goto("/?stanza=specchi");
+    await page.locator("#enter-button").click();
+    const next = page.locator("#room-next-button");
+    await expect(next).toContainText("Prosegui");
+    await next.click();
+    // Nella loggia si apre subito un altro libro, quello della sfida.
+    await page.locator("dialog.book").getByRole("button", { name: "Prosegui" }).click();
+    await expect(page).toHaveURL(/stanza=loggia/);
   });
 
   test("il cortile delle fontane accende il pozzo delle radici", async ({ page }) => {
@@ -665,7 +702,8 @@ test.describe("cornice", () => {
                 document.querySelector(`dialog.arrival ${selector}`)!.getBoundingClientRect(),
               );
               return (
-                window.innerWidth === expected && (next.right <= skip.x || next.bottom <= skip.y)
+                window.innerWidth === expected &&
+                (next!.right <= skip!.x || next!.bottom <= skip!.y)
               );
             }, width),
           { message: `larghezza ${width}` },

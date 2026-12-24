@@ -27,32 +27,30 @@
  * Openclipart (pubblico dominio). Si disegnano in codice liquidi, bolle, raggio
  * di luce, tubo e carboni. Crediti in `CREDITS.md`.
  */
-import "./bazaar.css";
-import type { SceneDefinition } from "../scene";
-import { SCALES_ICON, scales } from "./balance-art";
-import { steamSurface } from "../steam";
-import { FLASK_CORK, FLASK_OUTER } from "./bazaar-paths";
 import booksRed from "../assets/bazaar/books_red.svg";
 import booksTeal from "../assets/bazaar/books_teal.svg";
 import cabinet from "../assets/bazaar/cabinet.svg";
 import cauldron from "../assets/bazaar/cauldron.svg";
 import cauldronCopper from "../assets/bazaar/cauldron_copper.svg";
-import floorTile from "../assets/bazaar/floor_tile.svg";
 import drop from "../assets/bazaar/drop.svg";
+import floorTile from "../assets/bazaar/floor_tile.svg";
+import mihrab from "../assets/bazaar/mihrab.svg";
 import sailRed from "../assets/bazaar/sail_red.png";
 import sailSaffron from "../assets/bazaar/sail_saffron.png";
 import sailTeal from "../assets/bazaar/sail_teal.png";
 import pestleSvg from "../assets/kitchen/pestello-legno.svg";
 import column from "../assets/tower/arch/column.png";
 import dado from "../assets/tower/arch/dado.png";
-import mihrab from "../assets/bazaar/mihrab.svg";
 import gearBrass from "../assets/tower/kenney/gear_brass.svg";
 import star from "../assets/tower/kenney/star.svg";
-import { INK, at, group, image, tiled } from "../svg";
-import { portalFrame } from "./portal";
-
-/** Quota del pavimento, uguale a quella della torre. */
-const FLOOR = 522;
+import { steamSurface } from "../scene/effects/steam";
+import type { SceneDefinition } from "../scene/scene";
+import { INK, at, group, icon, image, imageCentered, tiled } from "../scene/svg";
+import { FLASK_CORK, FLASK_OUTER } from "./bazaar-paths";
+import { SCALES_ICON, scales } from "./parts/balance-art";
+import { flame } from "./parts/flame";
+import { FLOOR } from "./parts/floor";
+import { portalFrame } from "./parts/portal";
 
 /**
  * Misure del portale nello sfondo: altezza, scala, larghezza e bordi esterni.
@@ -64,32 +62,6 @@ const PORTAL = (() => {
   const frame = portalFrame(height, FLOOR, cx, "bz-door");
   return { ...frame, height, cx, left: cx - frame.width / 2, right: cx + frame.width / 2 };
 })();
-
-const sparkle = (x: number, y: number, size = 40): string =>
-  image(star, x - size / 2, y - size / 2, size);
-
-/**
- * Fiamma a goccia disegnata a mano, come i bracieri della Camera del Tempo:
- * sagoma con contorno d'inchiostro, cuore chiaro e un lieve guizzo (`flicker`).
- * Alta `h`, con la base appoggiata alla quota `base`; `seed` sfasa il guizzo.
- */
-const flame = (
-  x: number,
-  base: number,
-  h: number,
-  outer: string,
-  inner: string,
-  seed: number,
-): string => {
-  const k = h / 84;
-  return (
-    `<g transform="translate(${x} ${base + 10 * k}) scale(${k.toFixed(3)})">` +
-    `<g class="bz-flicker" style="--d:${(-seed * 0.37).toFixed(2)}s">` +
-    `<path d="M0 -92 C 20 -60, 30 -40, 16 -18 C 9 -8, -9 -8, -16 -18 C -30 -40, -20 -60, 0 -92 Z" fill="${outer}" stroke="${INK}" stroke-width="${(3.5 / k).toFixed(1)}" stroke-linejoin="round"/>` +
-    `<path d="M0 -60 C 10 -44, 14 -32, 7 -20 C 3 -15, -3 -15, -7 -20 C -14 -32, -10 -44, 0 -60 Z" fill="${inner}"/>` +
-    `</g></g>`
-  );
-};
 
 /* --- Ampolle ------------------------------------------------------------- */
 
@@ -124,7 +96,7 @@ function flask({ x, y, s, id, liquid, surface, level, cork = false, wave = false
     `<path d="${FLASK_OUTER}" fill="#e9f5ee"/>` +
     `<g clip-path="url(#bz-clip-${id})"><rect x="2040" y="${top}" width="230" height="${BASE - top + 6}" fill="${liquid}"/>` +
     `<ellipse class="${wave ? "bz-surface fill-center" : ""}" cx="${CX}" cy="${top}" rx="80" ry="12" fill="${surface}"/></g>` +
-    `<path d="M2093 705 q-9 30 4 58" fill="none" stroke="#ffffff" stroke-width="${10}" stroke-linecap="round" opacity="0.8"/>` +
+    `<path d="M2093 705 q-9 30 4 58" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" opacity="0.8"/>` +
     `<path d="${FLASK_OUTER}" fill="none" stroke="${INK}" stroke-width="${w}" stroke-linejoin="round"/>` +
     (cork
       ? `<path d="${FLASK_CORK}" fill="#c98a4b" stroke="${INK}" stroke-width="${w * 0.8}" stroke-linejoin="round"/>`
@@ -309,7 +281,7 @@ function background(): string {
     "#f2a63a",
     "#6cc36a",
   ];
-  const gap = [520, 760];
+  const gap = { left: 520, right: 760 };
   const sails = [sailRed, sailSaffron, sailTeal];
   // Le cuciture delle tende cadono sulle colonne: da ogni lato del varco, ogni
   // tenda va da una cucitura alla successiva (oltre l'ultima colonna, 259).
@@ -318,8 +290,8 @@ function background(): string {
     while (list.length < 8) list.push((list[list.length - 1] ?? from) + dir * 259);
     return list;
   };
-  const leftSeams = seams(gap[0], [221, -55], -1);
-  const rightSeams = seams(gap[1], [1058, 1324, 1575], 1);
+  const leftSeams = seams(gap.left, [221, -55], -1);
+  const rightSeams = seams(gap.right, [1058, 1324, 1575], 1);
   const awnings: string[] = [];
   const hang = (seam: number[], first: number): void => {
     for (let i = 0; i + 1 < seam.length; i += 1) {
@@ -385,7 +357,7 @@ function background(): string {
     portalBackground(),
     // Soffitto della tenda e spiraglio di luce piena fra due tende.
     `<rect x="-1300" y="-2000" width="3900" height="2000" fill="#4a2c1c"/>`,
-    `<rect x="${gap[0] + 14}" y="-2000" width="${gap[1] - gap[0] - 28}" height="2018" fill="#fff6c2"/>`,
+    `<rect x="${gap.left + 14}" y="-2000" width="${gap.right - gap.left - 28}" height="2018" fill="#fff6c2"/>`,
     columns,
     // Le tende coprono le cime delle colonne.
     awnings.join(""),
@@ -393,11 +365,11 @@ function background(): string {
     // Raggio di luce: appena accennato, a stanza completata si scalda.
     group(
       "when-off",
-      `<polygon points="${gap[0] + 14},0 ${gap[1] - 14},0 1010,${FLOOR} 270,${FLOOR}" fill="url(#bz-light)" opacity="0.35"/>`,
+      `<polygon points="${gap.left + 14},0 ${gap.right - 14},0 1010,${FLOOR} 270,${FLOOR}" fill="url(#bz-light)" opacity="0.35"/>`,
     ),
     group(
       "when-on",
-      `<polygon points="${gap[0] + 14},0 ${gap[1] - 14},0 1010,${FLOOR} 270,${FLOOR}" fill="url(#bz-light)" opacity="0.9"/>`,
+      `<polygon points="${gap.left + 14},0 ${gap.right - 14},0 1010,${FLOOR} 270,${FLOOR}" fill="url(#bz-light)" opacity="0.9"/>`,
     ),
     // Pavimento di piastrelle smaltate, schiacciate in altezza per lo scorcio,
     // con il battiscopa di legno.
@@ -483,7 +455,10 @@ function cauldronArt(): string {
         }),
       ),
     ) +
-    group("when-on sparkles", sparkle(-150, -70) + sparkle(160, -40, 30))
+    group(
+      "when-on sparkles",
+      imageCentered(star, -150, -70, 40) + imageCentered(star, 160, -40, 30),
+    )
   );
 }
 
@@ -601,9 +576,30 @@ function alembicArt(still = false): string {
     `<circle cx="26" cy="20" r="9" fill="#5b4a42" stroke="${INK}" stroke-width="5"/>`;
   const fire = group(
     "bz-flame",
-    flame(-98, 24, 54, "#ff9900", "#ffd21f", 0.2) +
-      flame(18, 24, 50, "#ff9900", "#ffd21f", 1.3) +
-      flame(-40, 26, 40, "#f2792b", "#ffb340", 0.7),
+    flame("bz-flicker", {
+      x: -98,
+      base: 24,
+      height: 54,
+      outer: "#ff9900",
+      inner: "#ffd21f",
+      seed: 0.2,
+    }) +
+      flame("bz-flicker", {
+        x: 18,
+        base: 24,
+        height: 50,
+        outer: "#ff9900",
+        inner: "#ffd21f",
+        seed: 1.3,
+      }) +
+      flame("bz-flicker", {
+        x: -40,
+        base: 26,
+        height: 40,
+        outer: "#f2792b",
+        inner: "#ffb340",
+        seed: 0.7,
+      }),
   );
   const drips = [0, 0.5, 1].map(
     (d) =>
@@ -634,7 +630,8 @@ function alembicArt(still = false): string {
     receiver +
     group(
       "when-on",
-      drips.join("") + group("sparkles", sparkle(-150, -160) + sparkle(150, -20, 30)),
+      drips.join("") +
+        group("sparkles", imageCentered(star, -150, -160, 40) + imageCentered(star, 150, -20, 30)),
     )
   );
 }
@@ -657,13 +654,13 @@ const powderHeap = (side: "l" | "r", fill: string): string =>
  * con lui: il quoziente si confronta, non si divide pezzo per pezzo.
  */
 function balanceArt(): string {
-  const drop = SC.drop(TILT);
+  const panDrop = SC.drop(TILT);
   return (
     SC.stand +
     group(
       "when-off",
-      SC.pan("l", powderHeap("l", "#a35a52"), "", drop) +
-        SC.pan("r", powderHeap("r", "#5a8a84"), "", -drop) +
+      SC.pan("l", powderHeap("l", "#a35a52"), "", panDrop) +
+        SC.pan("r", powderHeap("r", "#5a8a84"), "", -panDrop) +
         SC.beam(`transform="rotate(${-TILT} ${SC.ax(412.5)} ${SC.ay(98)})"`),
     ) +
     group(
@@ -673,7 +670,10 @@ function balanceArt(): string {
         SC.beam(`class="bz-beam"`),
     ) +
     SC.knob +
-    group("when-on sparkles", sparkle(-150, -150, 34) + sparkle(150, -170))
+    group(
+      "when-on sparkles",
+      imageCentered(star, -150, -150, 34) + imageCentered(star, 150, -170, 40),
+    )
   );
 }
 
@@ -758,7 +758,10 @@ function compoundMechanism(): string {
         `</g>` +
         mortarFront(),
     ) +
-    group("when-on sparkles", sparkle(-80, -146, 34) + sparkle(84, -116, 28))
+    group(
+      "when-on sparkles",
+      imageCentered(star, -80, -146, 34) + imageCentered(star, 84, -116, 28),
+    )
   );
 }
 
@@ -877,8 +880,6 @@ const flaskMechanism = (): string =>
   group("when-on", sack(-96, TABLE_H + 22, "#d94f4f") + sack(96, TABLE_H + 22, "#3fb6a8"));
 const stillMechanism = (): string => onTable(190, 74, 0.56, 10, 146, alembicArt());
 const essenceMechanism = (): string => onTable(190, 70, 0.56, 0, 0, balanceArt());
-
-const icon = (href: string): string => `<img src="${href}" alt="" />`;
 
 /** Icona del distillatore: l'alambicco fermo. */
 const alembicIcon = `data:image/svg+xml,${encodeURIComponent(

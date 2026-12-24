@@ -60,7 +60,8 @@
     "devices": "Mechanisms in the room",
     "previous": "Previous mechanisms",
     "next": "Next mechanisms",
-    "pageObject": "An inscription bearing the Vizier's seal"
+    "pageObject": "An inscription bearing the Vizier's seal",
+    "restart": "Start over from the beginning"
   },
   "device": {
     "solvedLabel": "Reawakened with {score} points",
@@ -173,9 +174,14 @@
     "title": "Erase your progress?",
     "text": "Mechanisms, score and hints will go back to the start.",
     "cancel": "Keep playing",
-    "ok": "Yes, start over"
+    "ok": "Yes, start over",
+    "restartEyebrow": "Start over completely",
+    "restartTitle": "Erase all progress?",
+    "restartText": "All data this game has saved in your browser (rooms, hints, language, audio, duel and preferences) will be cleared.",
+    "restartOk": "Yes, clear everything"
   },
   "dialogue": {
+    "back": "Back",
     "next": "Next",
     "skip": "Skip",
     "room": "Dialogue in the room",
@@ -364,7 +370,6 @@
     "skipConfirm": "If you skip the duel, the Vizier keeps the purse: it counts as a defeat. Skip it?",
     "skipYes": "Yes, skip",
     "skipNo": "No, I'll play",
-    "ready": "Ready…",
     "time": "Time",
     "bag": "The contested purse: the Vizier on the left, the thief on the right",
     "derive": "Differentiate",

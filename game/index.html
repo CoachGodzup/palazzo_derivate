@@ -96,6 +96,17 @@
             >
               ↻
             </button>
+            <button
+              class="round-button"
+              id="restart-button"
+              type="button"
+              aria-label="Ricomincia dall'inizio"
+              title="Ricomincia dall'inizio"
+              data-i18n-aria-label="hud.restart"
+              data-i18n-title="hud.restart"
+            >
+              ⟲
+            </button>
           </div>
         </div>
         <p id="scene-state" class="scene-state" role="status"></p>
@@ -478,9 +489,11 @@
     </dialog>
 
     <dialog id="confirm-dialog" class="modal confirm-modal" aria-labelledby="confirm-title">
-      <span class="eyebrow" data-i18n="confirm.eyebrow">Ricominciare</span>
+      <span id="confirm-eyebrow" class="eyebrow" data-i18n="confirm.eyebrow">Ricominciare</span>
       <h2 id="confirm-title" data-i18n="confirm.title">Cancellare il progresso?</h2>
-      <p data-i18n="confirm.text">Meccanismi, punteggio e indizi torneranno allo stato iniziale.</p>
+      <p id="confirm-text" data-i18n="confirm.text">
+        Meccanismi, punteggio e indizi torneranno allo stato iniziale.
+      </p>
       <div class="confirm-actions">
         <button id="cancel-reset" class="secondary-button" type="button" data-i18n="confirm.cancel">
           Continua a giocare

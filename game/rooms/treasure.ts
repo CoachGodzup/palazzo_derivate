@@ -30,26 +30,25 @@
  * le nicchie, la cornice di roccia, la crepa, i raggi di luce. Crediti in
  * `CREDITS.md`.
  */
-import "./treasure.css";
-import type { SceneDefinition } from "../scene";
-import { sky } from "./sky";
+import column from "../assets/tower/arch/column.png";
+import chain from "../assets/tower/kenney/chain.svg";
 import beam from "../assets/treasure/beam.svg";
 import bricks from "../assets/treasure/bricks.svg";
 import chestClosed from "../assets/treasure/chest_closed.svg";
 import chestOpen from "../assets/treasure/chest_open.svg";
 import gemBlue from "../assets/treasure/gem_blu.svg";
-import gemGreen from "../assets/treasure/gem_verde.svg";
-import gemRed from "../assets/treasure/gem_rossa.svg";
 import gemYellow from "../assets/treasure/gem_gialla.svg";
+import gemRed from "../assets/treasure/gem_rossa.svg";
+import gemGreen from "../assets/treasure/gem_verde.svg";
 import ladder from "../assets/treasure/ladder_mid.svg";
 import rock from "../assets/treasure/rock_center.svg";
-import chain from "../assets/tower/kenney/chain.svg";
-import column from "../assets/tower/arch/column.png";
-import { torch } from "../torch";
-import { INK, at, group, image, tiled } from "../svg";
+import { torch } from "../scene/effects/torch";
+import type { SceneDefinition } from "../scene/scene";
+import { INK, at, group, icon, image, tiled } from "../scene/svg";
+import { ROWS, rowY, VANISH } from "./parts/checker-floor";
+import { FLOOR } from "./parts/floor";
+import { sky } from "./parts/sky";
 
-/** Quota del pavimento, uguale a quella della torre. */
-const FLOOR = 522;
 /** Base della parete di roccia: sotto c'è lo zoccolo di muratura. */
 const WALL_BOTTOM = FLOOR - 64;
 const GOLD = "#ffcc00";
@@ -81,7 +80,7 @@ const coinUse = (x: number, y: number, k: number): string =>
  * file di dischi che si restringono, più qualche moneta caduta di taglio.
  * Dietro ha un alone dorato che si accende a stanza finita (`when-on`).
  */
-function coinHeap(cx: number, y: number, scale = 1, rows = 5): string {
+function coinHeap(cx: number, y: number, size = 1, rows = 5): string {
   let coins = "";
   for (let j = rows - 1; j >= 0; j -= 1) {
     const n = rows - j + 1;
@@ -95,7 +94,7 @@ function coinHeap(cx: number, y: number, scale = 1, rows = 5): string {
     "when-on",
     `<ellipse cx="0" cy="-6" rx="${(rows + 2) * 17}" ry="14" fill="#ffe58a" opacity="0.45"/>`,
   );
-  return `<g transform="translate(${cx} ${y}) scale(${scale})">${glow}${coins}${fallen}</g>`;
+  return `<g transform="translate(${cx} ${y}) scale(${size})">${glow}${coins}${fallen}</g>`;
 }
 
 /** Moneta caduta, di taglio. */
@@ -114,9 +113,6 @@ const stack = (count: number): string =>
 
 /* --- Pavimento: lastre di arenaria in prospettiva frontale ----------------- */
 
-const VANISH = 250;
-const ROWS = [1, 0.86, 0.74, 0.64, 0.55, 0.48, 0.42, 0.36, 0.31, 0.27];
-const rowY = (k: number): number => VANISH + (FLOOR - VANISH) / (ROWS[k] ?? 0.27);
 /** Ingrandimento del pavimento alla quota y (1 sulla soglia). */
 const depth = (y: number): number => (y - VANISH) / (FLOOR - VANISH);
 /** Punto del pavimento: u è l'ascissa rispetto al centro alla quota della soglia. */
@@ -129,18 +125,18 @@ const SLAB_TONES = ["#c9a874", "#bd9a68", "#d3b585", "#b59363"];
 const SLAB = 130;
 
 function floor(): string {
-  const last = rowY(ROWS.length - 1);
+  const last = rowY(FLOOR, ROWS.length - 1);
   const fills: string[] = SLAB_TONES.map(() => "");
   let bevel = "";
   for (let k = 0; k < ROWS.length - 1; k += 1) {
-    const y0 = rowY(k);
-    const y1 = rowY(k + 1);
+    const y0 = rowY(FLOOR, k);
+    const y1 = rowY(FLOOR, k + 1);
     for (let i = -14; i <= 14; i += 1) {
       const u0 = (i + (k % 2) * 0.5) * SLAB;
       const u1 = u0 + SLAB;
       const tone = (((i * 7 + k * 3 + ((i * k) % 5)) % 4) + 4) % 4;
-      fills[tone] +=
-        `M${ground(u0, y0)} L${ground(u1, y0)} L${ground(u1, y1)} L${ground(u0, y1)} Z `;
+      fills[tone] =
+        `${fills[tone] ?? ""}M${ground(u0, y0)} L${ground(u1, y0)} L${ground(u1, y1)} L${ground(u0, y1)} Z `;
       bevel += `M${ground(u0, y0 + 2.5)} L${ground(u1, y0 + 2.5)} `;
     }
   }
@@ -331,9 +327,9 @@ function background(): string {
 /* --- chest: il primo forziere ---------------------------------------------- */
 
 function chest(): string {
-  const scale = 1.5;
-  const closed = { w: 142 * scale, h: 124 * scale };
-  const open = { w: 146 * scale, h: 150 * scale };
+  const size = 1.5;
+  const closed = { w: 142 * size, h: 124 * size };
+  const open = { w: 146 * size, h: 150 * size };
   // Le due immagini hanno il fondo alla stessa quota; 7 px di margine in basso.
   return (
     `<ellipse cx="0" cy="2" rx="130" ry="11" fill="${INK}" opacity="0.25"/>` +
@@ -586,8 +582,6 @@ function sesame(): string {
     puffs
   );
 }
-
-const icon = (href: string): string => `<img src="${href}" alt="" />`;
 
 export const TREASURE: SceneDefinition = {
   layouts: {

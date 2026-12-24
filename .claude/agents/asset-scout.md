@@ -11,7 +11,7 @@ Sei lo scout degli asset di **Le Mille e Una Derivata**. Per una sala che ti vie
 
 1. Leggi `docs/design/style.md`, sezioni 7 e 9 (stile cartoon, cielo comune, composizione, regole sugli asset), e `game/CREDITS.md` per sapere cosa è già nel gioco.
 2. Leggi in `content/campaign.json` il capitolo assegnato: nome, ora, intro, outro e i quattro meccanismi (nome, `kind`, `prompt`). Per ogni meccanismo chiediti che cosa deve **muoversi** quando si accende: è ciò che la derivata misura.
-3. Guarda come appaiono le sale esistenti: `artifacts/demo3-torre-desktop-chromium.png` e gli screenshot del cortile delle fontane che ti indica chi ti avvia.
+3. Guarda come appaiono le sale esistenti: `.cache/screenshots/ingranaggi-desktop-chromium.png` e gli screenshot del cortile delle fontane che ti indica chi ti avvia.
 
 ## Dove cercare
 
@@ -25,7 +25,7 @@ Ogni archivio va in una **cartella nuova e vuota** dentro la cartella temporanea
 
 ## Selezione
 
-- Per lo scenario: muro, aperture verso il cielo, colonne, pavimento, decorazioni. Ricorda che il cielo è comune (`game/rooms/sky.ts`) e che lo scenario della torre (`game/assets/tower/arch/`) si può riusare.
+- Per lo scenario: muro, aperture verso il cielo, colonne, pavimento, decorazioni. Ricorda che il cielo è comune (`game/rooms/parts/sky.ts`) e che lo scenario della torre (`game/assets/tower/arch/`) si può riusare.
 - Per ogni meccanismo: lo sprite principale in versione spenta e accesa (o come ottenere l'accesa: un secondo sprite, un ricolore, un elemento che compare), più eventuali particelle o dettagli animabili.
 - Preferisci SVG (`Vector/`) o PNG ad alta risoluzione (`Retina`, `Double`, `2x`). Annota se il contorno va riportato a `#3a2418` e come scaldare i colori.
 - Se nessun asset va bene per un oggetto, dillo chiaramente e proponi il ripiego più semplice (un asset simile ricolorato, oppure un raccordo SVG minimo).

@@ -1,0 +1,262 @@
+/* L'esito del tentativo. */
+
+.duel-result {
+  --band: var(--duel-turq);
+
+  margin-top: 34px;
+  padding: 40px 34px 20px;
+}
+
+.duel-result[data-outcome="perso"] {
+  --band: var(--duel-terra);
+
+  background: #f6ead4;
+  box-shadow:
+    inset 0 0 0 5px #f6ead4,
+    inset 0 0 0 7px var(--duel-gold),
+    inset 0 0 0 9px #f6ead4,
+    inset 0 0 0 10px var(--theme-ink-soft),
+    0 0 0 6px var(--band),
+    0 0 0 8px var(--theme-ink),
+    0 6px 0 8px rgb(58 36 24 / 25%);
+}
+
+.duel-result .duel-banner {
+  top: -28px;
+  min-width: 240px;
+  height: 56px;
+}
+
+.duel-verdict {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  justify-content: center;
+  margin: 6px 0 4px;
+}
+
+.duel-face {
+  width: 86px;
+  height: 86px;
+  object-fit: cover;
+  border: 3px solid var(--theme-ink);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 3px var(--duel-gold),
+    0 0 0 5px var(--theme-ink);
+}
+
+.duel-verdict-bag svg {
+  display: block;
+  width: 64px;
+  height: 64px;
+}
+
+.duel-result[data-outcome="vinto"] .duel-verdict-bag svg {
+  rotate: 8deg;
+}
+
+.duel-result[data-outcome="perso"] .duel-verdict-bag svg {
+  rotate: -8deg;
+}
+
+.duel-seal > svg,
+.duel-wax {
+  display: block;
+  width: 78px;
+  height: 78px;
+}
+
+/* La ceralacca dipinta, con la stella d'oro al centro. */
+.duel-wax {
+  position: relative;
+}
+
+.duel-wax img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.duel-wax svg {
+  position: absolute;
+  inset: 21%;
+  width: 58%;
+  height: 58%;
+}
+
+/* Il sigillo vinto entra con un timbro. */
+.duel-result[data-outcome="vinto"] .duel-wax {
+  rotate: -12deg;
+  animation: duel-stamp 0.25s ease-out;
+}
+
+@keyframes duel-stamp {
+  from {
+    opacity: 0;
+    scale: 1.3;
+  }
+}
+
+.duel-result h3 {
+  margin: 0;
+  font-family: var(--theme-title-font);
+  font-size: 2rem;
+}
+
+.duel-result[data-outcome="vinto"] h3 {
+  color: var(--theme-success);
+}
+
+.duel-result[data-outcome="perso"] h3 {
+  color: #7c2a1c;
+}
+
+.duel-result-line {
+  margin: 2px 0 12px;
+  color: var(--theme-ink-soft);
+  font-style: italic;
+}
+
+.duel-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 0 0 10px;
+}
+
+.duel-stat {
+  margin: 0;
+  padding: 6px 4px 8px;
+  background: var(--theme-cream);
+  border: 2px solid var(--theme-ink);
+  border-radius: 6px;
+}
+
+.duel-stat b {
+  display: block;
+  font-family: var(--theme-title-font);
+  font-size: 1.7rem;
+  line-height: 1.1;
+}
+
+.duel-stat small {
+  color: var(--theme-ink-soft);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.duel-stat.is-new {
+  border-color: var(--duel-gold);
+  box-shadow: 0 0 0 2px var(--duel-gold);
+}
+
+.duel-new {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 0 6px;
+  color: var(--theme-ink);
+  font-size: 0.65rem;
+  font-weight: 700;
+  background: var(--theme-sand);
+  border: 1px solid var(--theme-ink);
+  border-radius: 99px;
+  vertical-align: 2px;
+}
+
+.duel-record {
+  margin: 0 0 14px;
+  color: var(--theme-ink-soft);
+  font-size: 0.9rem;
+}
+
+.duel-record strong {
+  color: var(--theme-ink);
+}
+
+@media (max-width: 520px) {
+  .duel-result {
+    margin: 26px 4px 6px;
+    padding: 34px 14px 14px;
+    box-shadow:
+      inset 0 0 0 4px var(--theme-paper-light),
+      inset 0 0 0 5px var(--duel-gold),
+      0 0 0 4px var(--band),
+      0 0 0 6px var(--theme-ink);
+  }
+
+  .duel-result[data-outcome="perso"] {
+    box-shadow:
+      inset 0 0 0 4px #f6ead4,
+      inset 0 0 0 5px var(--duel-gold),
+      0 0 0 4px var(--band),
+      0 0 0 6px var(--theme-ink);
+  }
+
+  .duel-result .duel-banner {
+    top: -21px;
+    min-width: 180px;
+    height: 42px;
+  }
+
+  .duel-face {
+    width: 64px;
+    height: 64px;
+  }
+
+  .duel-verdict-bag svg {
+    width: 46px;
+    height: 46px;
+  }
+
+  .duel-seal > svg,
+  .duel-wax {
+    width: 56px;
+    height: 56px;
+  }
+
+  .duel-result h3 {
+    font-size: 1.5rem;
+  }
+
+  .duel-result-line {
+    display: none;
+  }
+
+  .duel-stats {
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .duel-stat b {
+    font-size: 1.35rem;
+  }
+
+  .duel-stat small {
+    font-size: 0.6rem;
+    letter-spacing: 0.04em;
+  }
+
+  /* Pulsanti impilati: il principale sopra, a tutta larghezza. */
+  .duel-result-buttons {
+    flex-direction: column-reverse;
+    gap: 6px;
+  }
+
+  .duel-result-buttons .primary-button {
+    width: 100%;
+    min-height: 48px;
+  }
+
+  .duel-result-buttons .text-button {
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .duel-result .duel-wax {
+    animation: none;
+  }
+}

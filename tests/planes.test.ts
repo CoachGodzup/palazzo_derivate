@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { subjectsOf } from "../game/planes";
+import { subjectsOf } from "../game/scene/planes";
 
 describe("subjectsOf", () => {
   it("tiene le classi dell'elemento colpito, non quelle degli antenati", () => {

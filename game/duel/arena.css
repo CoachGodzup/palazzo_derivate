@@ -1,0 +1,190 @@
+/* L'arena del duello: la loggia sullo sfondo, le figure e la carta di pergamena. */
+
+/*
+ * La loggia del Visir: una scena a tutto schermo, come i dialoghi del racconto
+ * (`book.css`), con la tavola del bazar velata sullo sfondo, le figure intere
+ * del Visir e del ladro ai lati e la pergamena dell'arena in mezzo.
+ *
+ * I colori vengono dalla piastrella del bazar: terracotta per il Visir,
+ * turchese per il ladro; l'oro solo per i filetti, come nelle pagine miniate.
+ */
+.duel {
+  --duel-gold: #b8862e;
+  --duel-gold-light: #e8b84a;
+  --duel-terra: #c4562f;
+  --duel-turq: #2f9c93;
+  --duel-tray: #f6e3bd;
+
+  width: 100vw;
+  max-width: none;
+  height: var(--vvh, 100dvh);
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  color: var(--theme-ink);
+  border: none;
+  background:
+    linear-gradient(rgb(18 12 26 / 78%), rgb(18 12 26 / 92%)),
+    var(--duel-plate) center / cover no-repeat,
+    #120c1a;
+}
+
+.duel::backdrop {
+  background: #120c1a;
+}
+
+.duel[open] {
+  display: grid;
+  place-items: center;
+}
+
+.duel-figure {
+  position: fixed;
+  bottom: 0;
+  max-width: 26vw;
+  max-height: min(82dvh, 760px);
+  filter: drop-shadow(0 12px 28px rgb(0 0 0 / 55%)) brightness(0.8);
+  pointer-events: none;
+  transition: filter 0.4s;
+}
+
+.duel-figure.is-vizier {
+  left: 2vw;
+}
+
+.duel-figure.is-thief {
+  right: 2vw;
+  transform: scaleX(-1);
+}
+
+.duel[data-lead="vizier"] .duel-figure.is-vizier,
+.duel[data-lead="thief"] .duel-figure.is-thief {
+  filter: drop-shadow(0 0 22px rgb(232 184 74 / 55%)) brightness(1);
+}
+
+.duel-card {
+  position: relative;
+  z-index: 1;
+  width: min(720px, 100vw - 24px);
+  margin: 12px;
+  padding: 18px 22px 22px;
+  background: var(--theme-paper);
+  border: 3px solid var(--theme-ink);
+  border-radius: 14px;
+  box-shadow: 0 18px 50px rgb(0 0 0 / 55%);
+}
+
+.duel-eyebrow {
+  margin: 0 0 2px;
+  color: var(--theme-accent);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.duel-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.duel-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.duel-title {
+  flex: 1;
+  margin: 0;
+  font-family: var(--theme-title-font);
+  font-size: 1.5rem;
+}
+
+.duel-timer {
+  min-width: 2.6em;
+  margin: 0;
+  padding: 2px 10px;
+  font-size: 1.4rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  background: var(--theme-cream);
+  border: 2px solid var(--theme-ink);
+  border-radius: 999px;
+}
+
+/* Finito il duello il tempo resta come dato, ma non chiede più attenzione. */
+.duel-card[data-state="result"] .duel-timer {
+  color: var(--theme-ink-soft);
+  border-color: var(--theme-ink-soft);
+  font-size: 1.1rem;
+}
+
+.duel-card[data-state="result"] :is(.duel-skip, .duel-pulls) {
+  display: none;
+}
+
+.duel-buttons {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: center;
+}
+
+.duel-confirm {
+  margin-top: 14px;
+  padding: 14px;
+  text-align: center;
+  background: var(--theme-cream);
+  border: 2px solid var(--theme-ink);
+  border-radius: 10px;
+}
+
+/* Su schermi stretti le figure intere lascerebbero poco spazio: restano i ritratti. */
+@media (max-width: 1100px) {
+  .duel-figure {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .duel[open] {
+    place-items: start center;
+  }
+
+  /* In alto, perché la tastiera non copra la risposta. */
+  .duel-card {
+    width: 100vw;
+    margin: 0;
+    padding: 10px 12px 12px;
+    border-width: 0 0 3px;
+    border-radius: 0 0 14px 14px;
+  }
+
+  .duel-eyebrow {
+    display: none;
+  }
+
+  .duel-head {
+    gap: 8px;
+    min-height: 38px;
+  }
+
+  .duel-title {
+    font-size: 1.15rem;
+  }
+
+  .duel-timer {
+    font-size: 1.15rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .duel-figure {
+    transition: none;
+  }
+}

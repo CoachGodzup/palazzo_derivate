@@ -22,8 +22,8 @@ Sei lo specialista frontend del repository Le Mille e Una Derivata. Lavori su `g
 ## Prima di iniziare
 
 1. Leggi `AGENTS.md`, `docs/GIOCO.md` e la skill `.opencode/skills/palazzo-demo/SKILL.md`.
-2. Leggi i tipi in `game/main.ts`, `content/campaign.json` (solo lettura) e i file che tocchi.
-3. Non duplicare formule, indizi o soluzioni nel client: l'unica sorgente è `content/demo.json`.
+2. Leggi i tipi in `game/campaign/types.ts`, `content/campaign.json` (solo lettura) e i file che tocchi.
+3. Non duplicare formule, indizi o soluzioni nel client: l'unica sorgente è `content/campaign.json`.
 
 ## Architettura da rispettare
 

@@ -36,26 +36,24 @@
  * i quattro strumenti, perché nessun pack li ha nello stile del gioco.
  * Crediti in `CREDITS.md`.
  */
-import "./observatory.css";
-import type { SceneDefinition } from "../scene";
-import { sky } from "./sky";
+import lanternsOn from "../assets/mirrors/lanterne_on.svg";
+import glintStar05 from "../assets/observatory/glint_star05.png";
+import glintStar06 from "../assets/observatory/glint_star06.png";
 import iconArmillary from "../assets/observatory/icon_armillary.svg";
 import iconAstrolabe from "../assets/observatory/icon_astrolabe.svg";
 import iconGlobe from "../assets/observatory/icon_globe.svg";
 import iconQuadrant from "../assets/observatory/icon_quadrant.svg";
-import glintStar05 from "../assets/observatory/glint_star05.png";
-import glintStar06 from "../assets/observatory/glint_star06.png";
 import polestar from "../assets/observatory/polestar.png";
 import star from "../assets/observatory/star.svg";
 import tessera from "../assets/observatory/tessera.svg";
-import lanternsOn from "../assets/mirrors/lanterne_on.svg";
-import glow from "../assets/sky/glow.png";
 import portal from "../assets/portale/portal.svg";
-import { INK, at, group, image, range } from "../svg";
-import { portalFrame } from "./portal";
+import glow from "../assets/sky/glow.png";
+import type { SceneDefinition } from "../scene/scene";
+import { INK, arch, at, group, image, imageCentered, range, rect, stroked } from "../scene/svg";
+import { FLOOR } from "./parts/floor";
+import { portalFrame } from "./parts/portal";
+import { sky } from "./parts/sky";
 
-/** Quota del pavimento, uguale a quella delle altre sale. */
-const FLOOR = 522;
 /** Cima del parapetto: da qui in su la loggia è aperta sul cielo. */
 const WALL_TOP = 420;
 const AXIS = 640;
@@ -89,24 +87,12 @@ const STONE = "#a9a5c2";
 /** Immagine centrata nell'origine. */
 const centered = (href: string, width: number, height = width): string =>
   image(href, -width / 2, -height / 2, width, height);
-const rect = (x: number, y: number, w: number, h: number, fill: string, extra = ""): string =>
-  `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}"${extra}/>`;
-const stroked = (width: number): string =>
-  `stroke="${INK}" stroke-width="${width}" stroke-linejoin="round"`;
-const sparkle = (x: number, y: number, size = 40): string =>
-  image(star, x - size / 2, y - size / 2, size);
 /** Punto sul cerchio di raggio r, angolo in gradi da destra in senso orario. */
 const polar = (r: number, deg: number): [number, number] => {
   const a = (deg * Math.PI) / 180;
   return [Math.cos(a) * r, Math.sin(a) * r];
 };
 const f1 = (n: number): string => n.toFixed(1);
-
-/** Arco acuto con la base in (0, 0) e la cima in (0, -h): gli archi hanno raggio w. */
-function arch(w: number, h: number): string {
-  const s = h - 0.866 * w;
-  return `M ${-w / 2} 0 V ${-s} A ${w} ${w} 0 0 1 0 ${-h} A ${w} ${w} 0 0 1 ${w / 2} ${-s} V 0 Z`;
-}
 
 /** Stella a otto punte centrata nell'origine. */
 function star8(r: number, inner = 0.55): string {
@@ -485,7 +471,10 @@ function armillary(): string {
         inner +
         earth +
         horizonFront +
-        group("when-on sparkles", sparkle(R + 10, -R + 6, 32) + sparkle(-R - 12, -24, 26)),
+        group(
+          "when-on sparkles",
+          imageCentered(star, R + 10, -R + 6, 32) + imageCentered(star, -R - 12, -24, 26),
+        ),
     )
   );
 }
@@ -569,7 +558,10 @@ function globe(): string {
         `<path d="M ${-R - 22} 30 A ${R + 22} 20 0 0 0 ${R + 22} 30" fill="none" stroke="${INK}" stroke-width="20"/>` +
         `<path d="M ${-R - 22} 30 A ${R + 22} 20 0 0 0 ${R + 22} 30" fill="none" stroke="${WOOD}" stroke-width="11"/>` +
         `<path d="M ${-R - 22} 30 A ${R + 22} 20 0 0 0 ${R + 22} 30" fill="none" stroke="${BRASS}" stroke-width="2" stroke-dasharray="3 9"/>` +
-        group("when-on sparkles", sparkle(R + 8, -R + 4, 30) + sparkle(-R - 6, -R + 30, 24)),
+        group(
+          "when-on sparkles",
+          imageCentered(star, R + 8, -R + 4, 30) + imageCentered(star, -R - 6, -R + 30, 24),
+        ),
     )
   );
 }

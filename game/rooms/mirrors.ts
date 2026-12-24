@@ -39,9 +39,6 @@
  * codice nicchie, pavimento, cornici d'ottone lisce, fasci e raccordi. Crediti
  * in `CREDITS.md`.
  */
-import "./mirrors.css";
-import type { SceneDefinition } from "../scene";
-import { skyView } from "./sky";
 import crest from "../assets/mirrors/crest.png";
 import echoFrame from "../assets/mirrors/echoes_frame_tall.svg";
 import facetsLeaf from "../assets/mirrors/facets_anta.svg";
@@ -51,25 +48,38 @@ import iconFacets from "../assets/mirrors/icon_facets.svg";
 import iconTwin from "../assets/mirrors/icon_twin.svg";
 import lanternsOff from "../assets/mirrors/lanterne_off.svg";
 import lanternsOn from "../assets/mirrors/lanterne_on.svg";
+import rosette from "../assets/mirrors/rosone.svg";
+import shatteredPost from "../assets/mirrors/shattered_montante.webp";
 import paneCracked from "../assets/mirrors/shattered_pane_cracked.svg";
 import paneWhole from "../assets/mirrors/shattered_pane_whole.svg";
-import rosette from "../assets/mirrors/rosone.svg";
 import shardA from "../assets/mirrors/shattered_shard_a.svg";
 import shardB from "../assets/mirrors/shattered_shard_b.svg";
 import shardC from "../assets/mirrors/shattered_shard_c.svg";
-import shatteredPost from "../assets/mirrors/shattered_montante.webp";
 import shatteredRail from "../assets/mirrors/shattered_traversa.webp";
 import tessera from "../assets/mirrors/tessera.svg";
 import twinChain from "../assets/mirrors/twin_chain.svg";
 import twinTable from "../assets/mirrors/twin_tavolino.webp";
-import sunOrange from "../assets/sky/sun-orange.png";
 import doorLeft from "../assets/portale/door-left.svg";
 import doorRight from "../assets/portale/door-right.svg";
 import portal from "../assets/portale/portal.svg";
+import sunOrange from "../assets/sky/sun-orange.png";
+import type { SceneDefinition } from "../scene/scene";
+import {
+  INK,
+  arch,
+  at,
+  group,
+  icon,
+  image,
+  imageCentered,
+  range,
+  rect,
+  shadow,
+  stroked,
+} from "../scene/svg";
+import { FLOOR } from "./parts/floor";
+import { skyView } from "./parts/sky";
 
-/** Quota del pavimento, uguale a quella della torre. */
-const FLOOR = 522;
-const INK = "#3a2418";
 const BRASS = "#d6a64f";
 const BRASS_LIGHT = "#f2d48a";
 const PLUM = "#4a2a68";
@@ -83,34 +93,6 @@ const SEAL = { x: AXIS, y: 236 };
 const PORTAL_H = 380;
 const PORTAL_TOP = FLOOR - PORTAL_H;
 const K = PORTAL_H / 856;
-
-const image = (
-  href: string,
-  x: number,
-  y: number,
-  width: number,
-  height = width,
-  extra = "",
-): string =>
-  `<image href="${href}" x="${x}" y="${y}" width="${width}" height="${height}" preserveAspectRatio="none"${extra}/>`;
-const group = (className: string, content: string, extra = ""): string =>
-  `<g class="${className}"${extra}>${content}</g>`;
-const at = (x: number, y: number, content: string, extra = ""): string =>
-  `<g transform="translate(${x} ${y})${extra}">${content}</g>`;
-const rect = (x: number, y: number, w: number, h: number, fill: string, extra = ""): string =>
-  `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}"${extra}/>`;
-const sparkle = (x: number, y: number, size = 30, extra = ""): string =>
-  image(glintStar, x - size / 2, y - size / 2, size, size, extra);
-const range = (from: number, to: number, step: number): number[] =>
-  Array.from({ length: Math.floor((to - from) / step) + 1 }, (_, i) => from + i * step);
-const stroked = (width: number): string =>
-  `stroke="${INK}" stroke-width="${width}" stroke-linejoin="round"`;
-
-/** Arco acuto con la base in (0, 0) e la cima in (0, -h): l'arco ha raggio w. */
-function arch(w: number, h: number): string {
-  const s = h - 0.866 * w;
-  return `M ${-w / 2} 0 V ${-s} A ${w} ${w} 0 0 1 0 ${-h} A ${w} ${w} 0 0 1 ${w / 2} ${-s} V 0 Z`;
-}
 
 /** Vetro acceso: il tramonto riflesso, a fasce piene dal viola all'oro. */
 function glowBands(x: number, y: number, w: number, h: number): string {
@@ -227,7 +209,13 @@ function nicheMirror(cx: number, index: number): string {
     nicheSunlight(cx) +
     `</g>` +
     `<path d="${arch(MIRROR_W, MIRROR_H)}" fill="none" stroke="#f6f1e8" stroke-width="3" opacity="0.7"/>` +
-    sparkle(MIRROR_W / 4, -MIRROR_H + 44, 20, ` class="mi-glint" style="--d:${delay + 0.8}s"`);
+    imageCentered(
+      glintStar,
+      MIRROR_W / 4,
+      -MIRROR_H + 44,
+      20,
+      ` class="mi-glint" style="--d:${delay + 0.8}s"`,
+    );
   const off = group(
     "when-off",
     at(0, -10, `<g transform="rotate(${tilt} 0 ${mid})">${distorted}</g>`) +
@@ -463,15 +451,12 @@ function beam(kind: string, from: { x: number; y: number }, delay = 0): string {
     group(
       "mi-beam",
       group("mi-bl", beamPolygon(land, from)) + group("mi-bp", beamPolygon(port, from)),
-      ` style="--d:${delay}s"`,
+      `--d:${delay}s`,
     ),
   );
 }
 
 /* --- Meccanismi ------------------------------------------------------------ */
-
-const shadow = (rx: number): string =>
-  `<ellipse cx="0" cy="-1" rx="${rx}" ry="9" fill="${INK}" opacity="0.25"/>`;
 
 /** Il vetro dell'anta, nelle coordinate di `facets_anta.svg` (viewBox 50 11 55 158). */
 const LEAF_GLASS =
@@ -505,18 +490,14 @@ function facets(): string {
         group(
           "mi-sun",
           image(sunOrange, 77.4 - sunW / 2, 114 - sunH / 2, sunW, sunH),
-          ` style="--d:${delay + 0.35}s"`,
+          `--d:${delay + 0.35}s`,
         );
-      return group(
-        "mi-pane bounce",
-        leaf(i, 55, 58, 190, 0, glass),
-        ` style="animation-delay:${delay}s"`,
-      );
+      return group("mi-pane bounce", leaf(i, 55, 58, 190, 0, glass), `animation-delay:${delay}s`);
     })
     .join("");
   return (
     `<defs><clipPath id="mi-leaf-clip"><path d="${LEAF_GLASS}"/></clipPath></defs>` +
-    shadow(160) +
+    shadow(0, -1, 160, 9, 0.25) +
     group("when-off", closed) +
     group("when-on", open) +
     beam("facets", { x: 0, y: -105 }, 0.2)
@@ -585,7 +566,13 @@ function shattered(): string {
           `<ellipse cx="0" cy="0" rx="${rx}" ry="${ry}" fill="none" ${stroked(3.5)}/>`,
       ),
   );
-  return shadow(96) + stand + oval + shardMarkup + beam("shattered", { x: 0, y: cy }, 0.5);
+  return (
+    shadow(0, -1, 96, 9, 0.25) +
+    stand +
+    oval +
+    shardMarkup +
+    beam("shattered", { x: 0, y: cy }, 0.5)
+  );
 }
 
 /**
@@ -622,7 +609,7 @@ function twin(): string {
     group("mi-link", `<g transform="rotate(90)">${image(twinChain, -9, -22, 18, 44)}</g>`),
   );
   return (
-    shadow(124) +
+    shadow(0, -1, 124, 9, 0.25) +
     stand +
     clip +
     group("when-off", closed) +
@@ -676,7 +663,7 @@ function echoes(): string {
       return group(
         "mi-echo",
         rect(x + b, y + b, f.w - 2 * b, f.h - 2 * b, f.back) + image(echoFrame, x, y, f.w, f.h),
-        ` style="--d:${0.25 + i * 0.32}s;opacity:${1 - i * 0.08}"`,
+        `--d:${0.25 + i * 0.32}s;opacity:${1 - i * 0.08}`,
       );
     })
     .join("");
@@ -714,8 +701,6 @@ function echoes(): string {
     ray
   );
 }
-
-const icon = (href: string): string => `<img src="${href}" alt="" />`;
 
 export const MIRRORS: SceneDefinition = {
   layouts: {

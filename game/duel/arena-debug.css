@@ -1,0 +1,37 @@
+/* La striscia di debug, solo con `?anteprima` nell'indirizzo. */
+
+.duel-debug-strip {
+  position: fixed;
+  bottom: 12px;
+  left: 12px;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  max-width: min(560px, 100vw - 24px);
+  padding: 6px 8px;
+  color: var(--theme-ink);
+  background: var(--theme-cream);
+  border: 2px dashed var(--theme-ink-soft);
+  border-radius: 8px;
+}
+
+.duel-debug-strip summary {
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.duel-debug-strip code {
+  flex-basis: 100%;
+  font-size: 0.72rem;
+}
+
+@media (max-width: 520px) {
+  /* In basso a destra, sotto la carta: non copre né la testata né il tastierino. */
+  .duel-debug-strip {
+    right: 8px;
+    left: auto;
+  }
+}

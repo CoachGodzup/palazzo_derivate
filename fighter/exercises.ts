@@ -92,7 +92,9 @@ function shuffled<T>(items: readonly T[], random: Random): T[] {
   const copy = [...items];
   for (let index = copy.length - 1; index > 0; index -= 1) {
     const other = Math.floor(random() * (index + 1));
-    [copy[index], copy[other]] = [copy[other], copy[index]];
+    const item = copy[index] as T;
+    copy[index] = copy[other] as T;
+    copy[other] = item;
   }
   return copy;
 }
@@ -115,14 +117,22 @@ export class Deck {
   constructor(private readonly random: Random) {}
 
   slot(index: number): Slot {
-    while (this.slots.length <= index) {
-      if (!this.families.length) this.families = shuffled(activeFamilies(), this.random);
-      if (!this.difficulties.length) {
-        this.difficulties = shuffled(BALANCE.difficultyBag, this.random);
-      }
-      this.slots.push({ family: this.families.pop()!, difficulty: this.difficulties.pop()! });
+    while (true) {
+      const slot = this.slots[index];
+      if (slot) return slot;
+      this.slots.push(this.draw());
     }
-    return this.slots[index];
+  }
+
+  private draw(): Slot {
+    if (!this.families.length) this.families = shuffled(activeFamilies(), this.random);
+    if (!this.difficulties.length) {
+      this.difficulties = shuffled(BALANCE.difficultyBag, this.random);
+    }
+    const family = this.families.pop();
+    const difficulty = this.difficulties.pop();
+    if (!family || !difficulty) throw new Error("Il mazzo non ha famiglie da cui pescare.");
+    return { family, difficulty };
   }
 }
 
@@ -176,8 +186,12 @@ export function pickExercise(options: {
       const candidates = POOL.filter(
         (exercise) => usable(exercise) && tier(exercise) && (!fresh || !seen.has(exercise.id)),
       );
-      if (candidates.length) return candidates[Math.floor(random() * candidates.length)];
+      const picked = candidates.length > 0 && candidates[Math.floor(random() * candidates.length)];
+      if (picked) return picked;
     }
   }
-  return POOL.find(allowed) ?? POOL.find((exercise) => !MODE.demoOnly || exercise.demo) ?? POOL[0];
+  const fallback =
+    POOL.find(allowed) ?? POOL.find((exercise) => !MODE.demoOnly || exercise.demo) ?? POOL[0];
+  if (!fallback) throw new Error("Nessun esercizio in content/fighter.json.");
+  return fallback;
 }

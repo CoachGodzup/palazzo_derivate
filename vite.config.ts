@@ -16,6 +16,7 @@ export default defineConfig({
   server: {
     host: "0.0.0.0",
     port: 5173,
+    // Vale per ogni indirizzo che inizia così: in `game/` non può esserci una cartella `api/`.
     proxy: {
       "/api": "http://127.0.0.1:8000",
     },

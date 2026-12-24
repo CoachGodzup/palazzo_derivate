@@ -18,7 +18,7 @@ Sei l'esperto di database del repository Le Mille e Una Derivata.
 
 Demo-1 è **deliberatamente senza database**. Non introdurre Postgres, Supabase, ORM, migrazioni, account, classi o dashboard docente: sono fuori perimetro finché non richiesti esplicitamente.
 
-La persistenza reale oggi è `localStorage` tramite `game/main.ts` (`loadState`/`save`):
+La persistenza reale oggi è `localStorage` tramite `game/progress/store.ts` (interfaccia `ProgressStore`):
 
 - schema versionato (`version`) e migrazione/validazione difensiva dei dati letti;
 - nessun dato personale, nessun identificatore utente;

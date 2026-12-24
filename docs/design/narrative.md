@@ -64,7 +64,7 @@ Il Custode non fa lezione: dice ciò che serve nel momento in cui serve. Le sue 
 
 È una presenza frammentaria che si manifesta come iscrizione o eco, con una frase breve e ambigua per capitolo, quando la stanza torna a muoversi. Non dà soluzioni. Suggerisce che il palazzo è più antico di quanto sembri, che il costruttore aveva previsto un guasto, che ogni movimento è una variazione.
 
-**Chi è** (decisione dell'utente, 10 dicembre 2026): un **alter ego del Visir**, la parte di lui che aveva capito che il tempo non si ferma e che è rimasta fuori quando ha fermato il Tempo. Per questo aiuta il ladro contro il Visir stesso. Lo si scopre solo nel dialogo finale della Camera; fino ad allora nessun testo lo dice e la Voce non ha volto (il gate `tests/story.test.ts` lo controlla). Dalla rivelazione in poi, nel dialogo a tutto schermo, il suo volto è il riflesso del Visir: la stessa figura di Dulac, specchiata, dorata, semitrasparente e sfumata in alto (`is-alter` in `game/dialogue.css`, battute con `revealed: true`). Sostituisce il «Maestro delle Ore» della storia precedente.
+**Chi è** (decisione dell'utente, 10 dicembre 2026): un **alter ego del Visir**, la parte di lui che aveva capito che il tempo non si ferma e che è rimasta fuori quando ha fermato il Tempo. Per questo aiuta il ladro contro il Visir stesso. Lo si scopre solo nel dialogo finale della Camera; fino ad allora nessun testo lo dice e la Voce non ha volto (il gate `tests/story.test.ts` lo controlla). Dalla rivelazione in poi, nel dialogo a tutto schermo, il suo volto è il riflesso del Visir: la stessa figura di Dulac, specchiata, dorata, semitrasparente e sfumata in alto (`is-alter` in `game/story/dialogue.css`, battute con `revealed: true`). Sostituisce il «Maestro delle Ore» della storia precedente.
 
 ### Il Visir, il primo apprendista (antagonista)
 
@@ -101,7 +101,7 @@ Nella scena ogni pagina è un oggetto da cliccare, una delle «pergamene» della
 
 ## 5. Prologo
 
-Una breve sequenza in quattro tavole, raccontata da Sherazade, prima del benvenuto della corte. Si vede solo al primo avvio, ha sempre il pulsante «Salta» e si può rivedere dal taccuino. Testi rivisti il 6 dicembre 2026 secondo la proposta `docs/design/proposta-testi-2026-12-06.docx` (sezione 3), che riallinea la storia al canovaccio.
+Una breve sequenza in quattro tavole, raccontata da Sherazade, prima del benvenuto della corte. Si vede solo al primo avvio, ha sempre il pulsante «Salta» e si può rivedere dal taccuino. Testi rivisti il 6 dicembre 2026 secondo la proposta `docs/design/fonti/proposta-testi-2026-12-06.docx` (sezione 3), che riallinea la storia al canovaccio.
 
 1. È la mille-e-unesima notte, e Sherazade comincia un nuovo racconto: un sovrano illuminato chiese al più grande matematico e astronomo del regno un palazzo che fosse una macchina per comprendere il mondo.
 2. In ogni sala il palazzo custodiva un fenomeno, e al centro batteva il Meccanismo del Tempo, che il tempo non lo possedeva: ne mostrava il ritmo.
@@ -112,7 +112,7 @@ Il sottotitolo della copertina è quello del canovaccio: «Una storia di tempo, 
 
 ### 5.1 L'arrivo
 
-Subito dopo il prologo, se non è stato saltato, viene l'arrivo del canovaccio (§6): una scena da visual novel, per ora solo testo (`game/arrival.ts`). Sherazade racconta in corsivo e il Custode parla con il suo nome sopra. Una battuta alla volta, con «Avanti»; «Salta» ed Esc chiudono sempre. «Salta» nel prologo salta anche l'arrivo.
+Subito dopo il prologo, se non è stato saltato, viene l'arrivo del canovaccio (§6): una scena da visual novel, per ora solo testo (`game/story/arrival.ts`). Sherazade racconta in corsivo e il Custode parla con il suo nome sopra. Una battuta alla volta, con «Avanti» e «Indietro»; «Salta» ed Esc chiudono sempre. «Salta» nel prologo salta anche l'arrivo.
 
 1. _Racconto_: il palazzo immenso e silenzioso, la porta socchiusa.
 2. _Racconto_: dentro tutto è fermo a metà di un gesto: la fontana, la tenda, la clessidra.
@@ -126,7 +126,7 @@ Subito dopo il prologo, se non è stato saltato, viene l'arrivo del canovaccio (
 
 Le battute di §15 del canovaccio («Finalmente qualcuno!», «Il tempo si è fermato…») sono passate qui. Per non ripeterle, l'intro della corte e la battuta di benvenuto del Custode sono cambiate (sezione 7). Il nome del costruttore non si dice: resta per il finale. I ritratti dei personaggi sono da scegliere (proposta del 6 dicembre, Appendice B).
 
-**Come si vede (prova del 6 dicembre 2026, `game/prologue.ts`).** È un libro illustrato a tutto schermo: una copertina con il palazzo e il pulsante «Ascolta il racconto», poi quattro tavole in cornice dorata (tre di Edmund Dulac, 1907, e l'orologio dell'elefante di al-Jazari, tutte di pubblico dominio), con il testo di Sherazade sotto ciascuna, «Avanti» e «Salta». La musica è _Suspended time_, un brano del progetto con strumenti arabi (gritz16, generato con Suno), e parte solo dopo il clic sulla copertina. Ambiente e musica della stanza tacciono finché il prologo è aperto (`gameAudio.hold`). Si apre da solo la prima volta che si entra nella corte (`localStorage`), poi con `?prologo` o con «Rivedi il prologo» nel taccuino. Le tavole d'epoca sono il registro del racconto di Sherazade, mentre le sale restano cartoon: i due stili non si mescolano dentro la stessa schermata. Crediti in `game/CREDITS.md`, sezione Prologo.
+**Come si vede (prova del 6 dicembre 2026, `game/story/prologue.ts`).** È un libro illustrato a tutto schermo: una copertina con il palazzo e il pulsante «Ascolta il racconto», poi quattro tavole in cornice dorata (tre di Edmund Dulac, 1907, e l'orologio dell'elefante di al-Jazari, tutte di pubblico dominio), con il testo di Sherazade sotto ciascuna, «Avanti» e «Salta». La musica è _Suspended time_, un brano del progetto con strumenti arabi (gritz16, generato con Suno), e parte solo dopo il clic sulla copertina. Ambiente e musica della stanza tacciono finché il prologo è aperto (`gameAudio.hold`). Si apre da solo la prima volta che si entra nella corte (`localStorage`), poi con `?prologo` o con «Rivedi il prologo» nel taccuino. Le tavole d'epoca sono il registro del racconto di Sherazade, mentre le sale restano cartoon: i due stili non si mescolano dentro la stessa schermata. Crediti in `game/CREDITS.md`, sezione Prologo.
 
 ## 6. Il finale
 
@@ -138,7 +138,7 @@ La Voce si rivela: è il Maestro delle Ore, che aveva previsto che qualcuno sare
 
 Poi la cornice si chiude. Fuori dal palazzo del sultano spunta l'alba, e la mille-e-unesima notte è finita. Sherazade è salva, perché il racconto non si è fermato. Le sue ultime parole sono per chi ascolta: «Anche tu sei l'ultimo apprendista. Che cosa scriverai sulla pagina bianca?»
 
-**Come si vede (epilogo del 10 dicembre 2026, `game/prologue.ts`).** Segue il §11 del documento di progetto del ladro (`docs/design/fonti/progetto-2026-12-07-ladro.md`), che sostituisce la storia descritta sopra, ed è lungo quanto prologo e arrivo insieme. Suona _The Triumph of Al-Zahra_.
+**Come si vede (epilogo del 10 dicembre 2026, `game/story/prologue.ts`).** Segue il §11 del documento di progetto del ladro (`docs/design/fonti/progetto-2026-12-07-ladro.md`), che sostituisce la storia descritta sopra, ed è lungo quanto prologo e arrivo insieme. Suona _The Triumph of Al-Zahra_.
 
 1. **Il palazzo riparte**, sei tavole di Sherazade nell'ordine del §11: il Meccanismo del Tempo (l'orologio dell'elefante di al-Jazari, la stessa tavola del prologo, con l'outro della Camera), l'acqua, le ombre, gli ingranaggi (un foglio di al-Jazari), le stelle, il Visir che perde il controllo («Non ci fu nessun duello»: il §11 chiede che il finale non sia uno scontro fisico). Ogni tavola riprende un'immagine del prologo: la goccia sopra la vasca, l'ingranaggio fra due denti, le stelle ferme. Testi in `story.finale.plates`.
 2. **Il dialogo**, a tutto schermo con le figure come l'arrivo, mentre la musica continua: il dialogo del §11 completo (torna «Finalmente! Non vedevo l'ora.»); dopo la frase della Voce sul cambiamento la **rivelazione**: il Custode riconosce la voce («Quella voce... La conosco...»), il Visir completa la frase («...È la mia.»), il Custode, che lo conosceva da giovane, conferma, il ladro scopre che lo ha aiutato il suo nemico e la Voce dice «Sono ciò che hai lasciato fuori, quando hai fermato il Tempo.»; il Visir spiega, con parole dell'utente, che non sapeva accettare il cambiamento e che, come i fiori più belli appassiscono, lo stato delle cose cambia per diventare qualcosa di nuovo e altrettanto bello (due battute, per il limite di 30 parole); poi «Bellissimo. Ora posso andare?», la grande porta si apre da sola, la Voce completa la sua prima frase («Alcune si aprono soltanto con la conoscenza.», dagli esempi del §6) e il ladro chiude con «Pensare che ho sempre usato il grimaldello.» (raccordo). Battute `complete` della Camera in `content/campaign.json`.
@@ -147,7 +147,9 @@ Poi la cornice si chiude. Fuori dal palazzo del sultano spunta l'alba, e la mill
 
 **Il bottino (deciso il 10 dicembre 2026, da fare).** La tavola del ladro all'alba non sarà più doppia ma graduata sul bottino: i tesori delle stanze extra e i bottini minori dei meccanismi segreti (`campaign.md`, sezione 0). Il bottino si vede **solo qui**, alla fine, mai durante il gioco. Si misura su quello che la sessione rendeva disponibile, perché stanze extra e meccanismi segreti li sceglie il docente. «Il mese senza rubare poteva cominciare domani.» resta per il bottino pieno.
 
-«Salta» nelle prime tavole porta al dialogo, che non si salta mai insieme alle tavole: è il pezzo più divertente. A Camera completata, poco dopo che la clessidra si è girata, in fondo alla sala compare «Ascolta il finale», che avvia subito tutto il finale senza aspettare; resta anche dopo aver ricaricato la pagina.
+«Salta» nelle prime tavole porta al dialogo, che non si salta mai insieme alle tavole: è il pezzo più divertente. **Avanti e indietro (24 dicembre 2026, `game/story/turning.ts`).** Nel libro e in tutti i dialoghi il pulsante «‹» torna alla pagina o alla battuta precedente; sulla prima non si vede, e nei passaggi con una tavola sola non c'è. Si sfoglia anche con le frecce della tastiera.
+
+A Camera completata, poco dopo che la clessidra si è girata, in fondo alla sala compare «Ascolta il finale», che avvia subito tutto il finale senza aspettare; resta anche dopo aver ricaricato la pagina.
 
 ### 6.1 I passaggi fra i capitoli
 

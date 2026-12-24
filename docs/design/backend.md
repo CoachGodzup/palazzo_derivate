@@ -16,6 +16,26 @@ Il confronto testuale rifiuterebbe forme equivalenti; il campionamento
 numerico accetterebbe anche risposte sbagliate che coincidono su pochi punti.
 Per questo la verifica usa SymPy e solo SymPy.
 
+## API: REST
+
+Decisione del 23 dicembre 2026: l'API è e resta **REST**, su JSON, descritta
+dall'OpenAPI che FastAPI genera. **Niente GraphQL**: gli endpoint sono pochi, ogni
+schermata ne chiama uno e nessun client deve comporre dati di risorse diverse;
+aggiungerebbe uno schema, un esecutore e limiti di complessità da difendere.
+
+Oggi ci sono `GET /api/health` e `POST /api/puzzles/{id}/verify`. Regole per
+quelli che verranno (sessioni del docente, `teacher-sessions.md`):
+
+- nel gioco la rete passa solo da `game/network/client.ts`, un metodo per endpoint;
+  la risposta si controlla prima di usarla e un errore vale «nessuna risposta»;
+- il gioco funziona anche senza server. La verifica passa da `AnswerVerifier`
+  (`game/verification/`), che ripiega su quella di prova;
+- i progressi passano da `ProgressStore` (`game/progress/store.ts`), sincrono e
+  locale. Uno store collegato al server salverà prima in locale e poi invierà,
+  così una rete lenta non ferma mai la partita;
+- database e ORM arriveranno con la prima tabella vera, quella delle sessioni,
+  e resteranno dietro il server: il gioco conosce solo gli endpoint.
+
 ## Parser
 
 `server/app/symbolic.py` interpreta l'ASCII Math con un parser a whitelist:
@@ -63,7 +83,7 @@ ricevono il messaggio generico.
   evitare che la normalizzazione dei decimali allarghi l'accettazione.
 
 Il test E2E continua a usare il backend reale. Senza backend (online su GitHub
-Pages) il gioco ripiega sulla verifica di prova `game/verify.ts`, che confronta
+Pages) il gioco ripiega sulla verifica di prova `shared/verify.ts`, che confronta
 su punti campione e non sostituisce SymPy.
 
 ## Contenuti verificati
@@ -74,3 +94,17 @@ verifica tutti i meccanismi della campagna, segreti compresi
 `derivativeSympy` sia la derivata di `functionSympy`: un errore nei contenuti
 ferma il server. Il feedback specifico su (fg)′ = f′g′ vale solo per i
 meccanismi la cui `rule` nomina il prodotto.
+
+## Difetti noti
+
+Al 24 dicembre 2026, trovati dai test col testo senza senso. Stanno in
+`server/tests/test_malformed_answers.py` come `xfail` stretti: quando il codice
+li risolve il test segnala XPASS, e il segno va tolto insieme alla voce qui sotto.
+
+- **Una parentesi chiusa di troppo** (`x)`): `parse_expr` lancia un `IndexError`
+  non gestito e l'API risponde 500. Il gioco ripiega sulla verifica di prova.
+- **Più punti in un numero** (`1.2.3`): SymPy lo legge come `1.2 * .3` invece di
+  segnalare un errore di sintassi.
+- **Funzioni senza parentesi** (`sin x`, `sen x`, `ln x`, `sqrt x`): errore di
+  sintassi, mentre la verifica di prova le accetta. Una risposta giusta può
+  quindi passare online ed essere respinta con il backend.

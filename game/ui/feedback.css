@@ -1,0 +1,34 @@
+/* L'esito della verifica. */
+
+.feedback {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border: 3px solid var(--theme-danger);
+  border-radius: 14px;
+  background: var(--theme-danger-bg);
+  color: var(--theme-danger);
+  text-align: left;
+}
+
+.feedback.correct {
+  border-color: var(--theme-success);
+  background: var(--theme-success-bg);
+  color: var(--theme-success);
+}
+
+.feedback.is-celebrating {
+  animation: bounce-in 0.6s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.feedback-icon {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.feedback-copy strong {
+  display: block;
+  font-size: 19px;
+}

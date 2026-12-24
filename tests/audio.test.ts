@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { ambientFor, ambientTracks, musicFor } from "../game/audio";
+import { ambientFor, ambientTracks, musicFor } from "../game/audio/tracks";
 
 const sfx = ["click", "open", "close", "page", "hint", "wrong", "solved", "unlock", "complete"];
 
@@ -86,12 +86,14 @@ describe("prefetch", () => {
   async function freshAudio(off: string[] = []) {
     vi.resetModules();
     vi.stubGlobal("localStorage", { getItem: (key: string) => (off.includes(key) ? "off" : null) });
+    // Node 20, usato in CI, non ha `navigator`.
+    vi.stubGlobal("navigator", {});
     const urls: string[] = [];
     vi.stubGlobal("fetch", (url: string) => {
       urls.push(url);
       return Promise.resolve(new Response(""));
     });
-    const { gameAudio } = await import("../game/audio");
+    const { gameAudio } = await import("../game/audio/engine");
     return { gameAudio, urls };
   }
 

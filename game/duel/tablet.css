@@ -1,0 +1,259 @@
+/* La tavoletta: il termine da derivare, la catena e il riscontro. */
+
+/*
+ * La testata miniata dei manoscritti persiani: carta chiara chiusa da un
+ * doppio filetto d'oro e da una fascia colorata, con il cartiglio a cavallo
+ * del bordo superiore.
+ */
+.duel-tablet,
+.duel-result {
+  --band: var(--duel-terra);
+
+  position: relative;
+  margin: 26px 8px 12px;
+  text-align: center;
+  background: var(--theme-paper-light);
+  border: 2px solid var(--theme-ink);
+  border-radius: 4px;
+  box-shadow:
+    inset 0 0 0 5px var(--theme-paper-light),
+    inset 0 0 0 7px var(--duel-gold),
+    inset 0 0 0 9px var(--theme-paper-light),
+    inset 0 0 0 10px var(--theme-ink-soft),
+    0 0 0 6px var(--band),
+    0 0 0 8px var(--theme-ink),
+    0 6px 0 8px rgb(58 36 24 / 25%);
+}
+
+.duel-tablet {
+  display: grid;
+  align-content: center;
+  min-height: 150px;
+  padding: 34px 40px 14px;
+  transition: box-shadow 0.3s;
+}
+
+.duel-corner {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  background: url("../assets/ui/corner_girih.svg") center / contain no-repeat;
+}
+
+.duel-corner.is-tl {
+  top: 12px;
+  left: 12px;
+}
+
+.duel-corner.is-tr {
+  top: 12px;
+  right: 12px;
+  rotate: 90deg;
+}
+
+.duel-corner.is-br {
+  right: 12px;
+  bottom: 12px;
+  rotate: 180deg;
+}
+
+.duel-corner.is-bl {
+  bottom: 12px;
+  left: 12px;
+  rotate: 270deg;
+}
+
+.duel-banner {
+  position: absolute;
+  top: -26px;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  min-width: 220px;
+  height: 52px;
+  margin: 0;
+  padding: 0 34px;
+  translate: -50% 0;
+  color: var(--band);
+}
+
+.duel-banner .duel-toranj {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.duel-banner span {
+  position: relative;
+  color: var(--theme-paper-light);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.duel-combo {
+  position: absolute;
+  top: 16px;
+  right: 54px;
+  margin: 0;
+  color: var(--theme-accent);
+  font-weight: 700;
+}
+
+.duel-countdown {
+  margin: 0;
+  font-family: var(--theme-title-font);
+  font-size: 2.6rem;
+  line-height: 1.1;
+}
+
+.duel-countdown:empty {
+  display: none;
+}
+
+.duel-term {
+  margin: 0;
+  font-size: 2.8rem;
+  line-height: 1.15;
+}
+
+.duel-term:has(.duel-term-math:empty) {
+  display: none;
+}
+
+.duel-term-math {
+  display: inline-block;
+  animation: duel-enter 0.15s ease-out;
+}
+
+@keyframes duel-enter {
+  from {
+    opacity: 0;
+    scale: 0.96;
+  }
+}
+
+.duel-chain {
+  min-height: 1.4em;
+  margin: 6px 0 0;
+  overflow: hidden;
+  color: var(--theme-success);
+  font-size: 1rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.duel-chain .is-missed {
+  color: var(--theme-danger);
+}
+
+/* Il riscontro: un bollino sul bordo basso della tavoletta. */
+.duel-feedback {
+  position: absolute;
+  bottom: -16px;
+  left: 50%;
+  z-index: 1;
+  margin: 0;
+  padding: 1px 12px;
+  translate: -50% 0;
+  font-weight: 700;
+  white-space: nowrap;
+  border: 2px solid var(--theme-ink);
+  border-radius: 999px;
+}
+
+.duel-feedback:empty {
+  display: none;
+}
+
+.duel-feedback.is-wrong {
+  color: var(--theme-danger);
+  background: var(--theme-paper-light);
+  animation: duel-fade 1.8s ease-in forwards;
+}
+
+.duel-feedback.is-info {
+  color: var(--theme-ink);
+  background: var(--theme-cream);
+  white-space: normal;
+}
+
+@keyframes duel-fade {
+  from {
+    opacity: 1;
+  }
+
+  70% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .duel-corner {
+    display: none;
+  }
+
+  .duel-tablet {
+    min-height: 92px;
+    margin: 22px 6px 10px;
+    padding: 20px 14px 8px;
+    box-shadow:
+      inset 0 0 0 4px var(--theme-paper-light),
+      inset 0 0 0 5px var(--duel-gold),
+      0 0 0 4px var(--band),
+      0 0 0 6px var(--theme-ink);
+  }
+
+  .duel-banner {
+    top: -19px;
+    min-width: 170px;
+    height: 40px;
+  }
+
+  .duel-banner span {
+    font-size: 0.66rem;
+  }
+
+  .duel-combo {
+    top: 6px;
+    right: 10px;
+    font-size: 0.85rem;
+  }
+
+  .duel-term {
+    font-size: 2.1rem;
+  }
+
+  .duel-chain {
+    margin-top: 2px;
+    font-size: 0.85rem;
+  }
+
+  /* Tastiera di sistema aperta: la tavoletta al minimo, senza catena. */
+  .duel.is-keyboard-open .duel-tablet {
+    min-height: 64px;
+    padding: 16px 12px 6px;
+  }
+
+  .duel.is-keyboard-open .duel-term {
+    font-size: 1.8rem;
+  }
+
+  .duel.is-keyboard-open .duel-chain {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .duel-feedback.is-wrong,
+  .duel-term-math {
+    animation: none;
+  }
+}

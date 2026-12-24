@@ -23,7 +23,7 @@ Sei il revisore del repository Le Mille e Una Derivata. Non modifichi file: prod
 ## Cosa controllare
 
 - Matematica e sicurezza: la derivata nasce dalla funzione originale via SymPy, non da stringhe o campionamenti; il parser resta con whitelist; nessun `eval`; `/api/demo` non espone `function_sympy` o `derivative_sympy`; errori sintattici e risposte errate restano stati distinti.
-- Contenuti: formule e indizi restano in `content/demo.json`, non duplicati nel client; la soluzione attesa non viene inviata al client.
+- Contenuti: formule e indizi restano in `content/campaign.json`, non duplicati nel client; la soluzione attesa non viene inviata al client.
 - Progressione: ordine sigillo → ingranaggi → fontana, nessun game over o blocco, indizi progressivi facoltativi, punteggio coerente con le regole, ripresa da `localStorage` con versione contenuto.
 - UI/accessibilità: MathLive resta nel `dialog` HTML, target ≥ 44 px, focus visibile, messaggi testuali oltre al colore, `prefers-reduced-motion`, nessun overflow sul portrait.
 - Qualità TypeScript: tipi strict, niente `any` ingiustificato, import di soli tipi con `import type`, promise gestite, moduli piccoli e stile coerente.

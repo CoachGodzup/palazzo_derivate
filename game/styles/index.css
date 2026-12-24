@@ -1,0 +1,48 @@
+/*
+ * Tutti i fogli del gioco, nell'ordine in cui valgono: a parità di specificità
+ * vince l'ultimo. L'ordine sta qui, e non negli import dei moduli, perché
+ * riordinare quelli non deve cambiare l'aspetto. Prima le fondamenta, poi le
+ * parti della pagina, poi racconto e sale. Le regole responsive stanno in fondo
+ * al foglio del componente. Una sala nuova si aggiunge accanto alle altre.
+ */
+@import "mathlive/fonts.css";
+@import "./theme.css";
+@import "./base.css";
+@import "../scene/scene.css";
+@import "./document.css";
+@import "../scene/stage.css";
+@import "./buttons.css";
+@import "../ui/hud.css";
+@import "../ui/devices.css";
+@import "./modal.css";
+@import "../ui/welcome.css";
+@import "../ui/puzzle.css";
+@import "../ui/keyboard.css";
+@import "../ui/feedback.css";
+@import "../ui/notebook.css";
+@import "../ui/completion.css";
+@import "../ui/map.css";
+@import "../ui/toast.css";
+@import "../rooms/plain.css";
+@import "../story/book.css";
+@import "../story/dialogue.css";
+@import "../preview/preview.css";
+@import "../story/tangent.css";
+@import "../rooms/parts/sky.css";
+@import "../rooms/bazaar.css";
+@import "../rooms/hammam.css";
+@import "../rooms/kitchen.css";
+@import "../rooms/madrasa.css";
+@import "../rooms/fountains.css";
+@import "../rooms/mirrors.css";
+@import "../rooms/observatory.css";
+@import "../rooms/time.css";
+@import "../rooms/treasure.css";
+@import "../rooms/tower.css";
+@import "mathlive/static.css";
+@import "../duel/arena.css";
+@import "../duel/rope.css";
+@import "../duel/tablet.css";
+@import "../duel/answer.css";
+@import "../duel/verdict.css";
+@import "../duel/arena-debug.css";

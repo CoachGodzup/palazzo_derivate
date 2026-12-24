@@ -1,0 +1,159 @@
+/* La scena della sala: livelli, meccanismi accesi e lampo finale. */
+
+.room-stage {
+  position: relative;
+  isolation: isolate;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 520px;
+  overflow: hidden;
+}
+
+.scene,
+.layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.layer {
+  display: block;
+  filter: var(--theme-faded);
+  transition: filter 0.9s ease;
+}
+
+.layer-mechanism.is-on,
+.room-stage.is-complete .layer {
+  filter: none;
+}
+
+.scene-flash {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgba(255, 255, 255, 0.95),
+    rgba(255, 210, 63, 0.55) 40%,
+    transparent 72%
+  );
+  opacity: 0;
+}
+
+.room-stage.is-complete .scene-flash {
+  animation: scene-flash 1.6s ease-out forwards;
+}
+
+@keyframes scene-flash {
+  18% {
+    opacity: 1;
+  }
+}
+
+.layer .when-on {
+  display: none;
+}
+
+.layer.is-on .when-on {
+  display: inline;
+}
+
+.layer.is-on .when-off {
+  display: none;
+}
+
+.layer.is-on .bounce {
+  animation: bounce-in 0.8s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+@keyframes bounce-in {
+  0% {
+    transform: scale(0.82, 1.12);
+  }
+  40% {
+    transform: scale(1.12, 0.9);
+  }
+  70% {
+    transform: scale(0.96, 1.04);
+  }
+}
+
+.layer.is-on .sun-flames {
+  animation: spin 28s linear infinite;
+}
+
+.layer .snore {
+  animation: snore 2.8s ease-in-out infinite;
+}
+
+@keyframes snore {
+  50% {
+    transform: translate(6px, -10px);
+    opacity: 0.5;
+  }
+}
+
+/* Passo dell'ombra: corta da spenta, poi avanza di tratti uguali. */
+.layer .shadow-step {
+  transform: scaleX(0.27);
+}
+
+.layer.is-on .shadow-step {
+  transform: none;
+  animation: shadow-step 4s steps(4, jump-none) infinite;
+}
+
+/* Da una tacca alla successiva: gli estremi sono la prima e l'ultima. */
+@keyframes shadow-step {
+  from {
+    transform: scaleX(0.27);
+  }
+}
+
+/* Gnomone: l'ombra percorre il quadrante accelerando. */
+.layer.is-on .shadow-sweep {
+  animation: shadow-sweep 5s cubic-bezier(0.55, 0.05, 0.9, 0.55) infinite;
+}
+
+@keyframes shadow-sweep {
+  from {
+    transform: rotate(-115deg);
+    opacity: 0;
+  }
+  12%,
+  90% {
+    opacity: 1;
+  }
+  to {
+    transform: rotate(115deg);
+    opacity: 0;
+  }
+}
+
+.layer.is-on .sparkles {
+  animation: twinkle 1.8s ease-in-out infinite;
+}
+
+.room-stage.is-complete .layer-background .when-on {
+  display: inline;
+}
+
+.room-stage.is-complete .layer-background .when-off {
+  display: none;
+}
+
+.torch-flicker {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: flicker 0.9s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Il lampo diventa un alone statico: il completamento resta leggibile. */
+  .room-stage.is-complete .scene-flash {
+    animation: none;
+    opacity: 0.18;
+  }
+}

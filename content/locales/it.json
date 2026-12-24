@@ -60,7 +60,8 @@
     "devices": "Meccanismi della stanza",
     "previous": "Meccanismi precedenti",
     "next": "Meccanismi successivi",
-    "pageObject": "Un'iscrizione con il sigillo del Visir"
+    "pageObject": "Un'iscrizione con il sigillo del Visir",
+    "restart": "Ricomincia dall'inizio"
   },
   "device": {
     "solvedLabel": "Riattivato con {score} punti",
@@ -173,9 +174,14 @@
     "title": "Cancellare il progresso?",
     "text": "Meccanismi, punteggio e indizi torneranno allo stato iniziale.",
     "cancel": "Continua a giocare",
-    "ok": "Sì, ricomincia"
+    "ok": "Sì, ricomincia",
+    "restartEyebrow": "Ricominciare tutto",
+    "restartTitle": "Cancellare tutto il progresso?",
+    "restartText": "Tutti i dati salvati da questo gioco nel browser (stanze, indizi, lingua, audio, duello e preferenze) verranno cancellati.",
+    "restartOk": "Sì, cancella tutto"
   },
   "dialogue": {
+    "back": "Indietro",
     "next": "Avanti",
     "skip": "Salta",
     "room": "Dialogo nella sala",
@@ -364,7 +370,6 @@
     "skipConfirm": "Se salti il duello, il Visir tiene la borsa: vale come una sconfitta. Vuoi saltarlo?",
     "skipYes": "Sì, salta",
     "skipNo": "No, gioco",
-    "ready": "Pronti…",
     "time": "Tempo",
     "bag": "La borsa contesa: a sinistra il Visir, a destra il ladro",
     "derive": "Deriva",

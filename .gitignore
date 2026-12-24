@@ -1,17 +1,15 @@
 node_modules/
 dist/
 dist-fighter/
-.godot/
 .venv/
 __pycache__/
 .pytest_cache/
 .ruff_cache/
 .vitest/
 test-results/
+coverage/
 playwright-report/
 .cache/
-artifacts/*.png
-artifacts/*.webm
 *.log
 .DS_Store
 

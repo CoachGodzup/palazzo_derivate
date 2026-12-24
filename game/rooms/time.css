@@ -211,7 +211,7 @@
 }
 
 /*
- * Con WebGL la sabbia è lo shader di `game/sand.ts` (colore = `color` del
+ * Con WebGL la sabbia è lo shader di `game/scene/effects/sand.ts` (colore = `color` del
  * canvas, livelli e moto dalle fasi); queste sagome sono la riserva senza WebGL:
  * ferme, con il bulbo alto vuoto finché il vetro è fumé, mezze piene poi.
  */

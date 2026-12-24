@@ -6,7 +6,7 @@
 # Ogni comando ha un commento `##` sulla stessa riga: `make help` li legge da lì.
 
 .DEFAULT_GOAL := gioco
-.PHONY: help setup gioco statico fighter stop test test-veloce lint format build anteprima deploy online
+.PHONY: help setup gioco statico fighter stop test test-veloce copertura lint format build anteprima deploy online
 
 URL_LOCALE := http://localhost:5173/
 URL_ONLINE := https://coachgodzup.github.io/palazzo_derivate/
@@ -52,6 +52,9 @@ test: node_modules .venv ## Tutti i test: API, unitari, E2E desktop e telefono
 
 test-veloce: node_modules .venv ## Test API, unitari e E2E smoke (circa un minuto)
 	npm run test:local
+
+copertura: node_modules .venv ## Copertura dei test unitari e API (report HTML in coverage/)
+	npm run test:coverage
 
 lint: node_modules .venv ## Ruff, ESLint, Prettier e TypeScript
 	npm run lint
