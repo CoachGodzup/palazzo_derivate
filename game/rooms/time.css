@@ -331,9 +331,11 @@
   transition: opacity 1.2s ease;
 }
 
+/* Colours snap, as in the real defrag: a `fill` transition on 333 blocks
+   repainted the whole background layer at every frame (on a phone the empty
+   room went from 553 to 366 ms/s of CPU without it, 24 December 2026). */
 .tm-defrag polygon {
   fill: transparent;
-  transition: fill 0.25s ease;
 }
 
 /* Frammentati: carminio. Contigui: brace. Liberi: nero. */
@@ -352,7 +354,6 @@
 /* Il cursore che legge: oro pallido. Ottimizzati: vinaccia. */
 .tm-defrag .df-read {
   fill: #fff2c4;
-  transition: none;
 }
 
 .tm-defrag .df-opt {

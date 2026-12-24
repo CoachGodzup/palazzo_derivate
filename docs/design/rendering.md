@@ -83,10 +83,13 @@ case. Frames asked for by the page per second, and main-thread task time:
 | Hammam       | on          |                 15 → 15 |                         60 → 59 |
 
 Rooms that are moving cost about the same: the gain is in rooms that are still
-and under windows, where the page used to keep asking for frames. The Time
-Chamber stays heavy for another reason, still to be looked at (the defrag
-changes classes on SVG polygons about 20 times a second, and each change
-repaints its layer).
+and under windows, where the page used to keep asking for frames.
+
+The Time Chamber was heavy for another reason: its defrag floor (333 SVG
+polygons) changed colour with a 0.25 s `fill` transition, and a colour cannot
+run on the compositor, so the whole background layer was repainted at every
+frame. Colours now snap, as in the real defrag: the empty room went from 553 to
+366 ms/s of CPU, and its main thread from 255 to 108 ms/s.
 
 ## Next steps
 
