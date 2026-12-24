@@ -70,7 +70,7 @@ Le scelte che spiegano il resto:
 - **Le dipendenze vanno in un solo verso**, `game` → `fighter` → `shared`, e lo controlla ESLint.
 - **I contenuti si controllano da soli.** All'avvio il backend ricalcola ogni derivata della campagna: un errore nei testi ferma il server, non lo studente.
 
-Il ragionamento dietro ogni area è in `docs/design/`, a partire da [`frontend.md`](docs/design/frontend.md), [`backend.md`](docs/design/backend.md) e [`testing.md`](docs/design/testing.md).
+Il ragionamento dietro ogni area è in `docs/design/`, a partire da [`frontend.md`](docs/design/frontend.md), [`backend.md`](docs/design/backend.md) e [`testing.md`](docs/design/testing.md). Come si è arrivati a questa struttura, e perché, è in [`refactoring.md`](docs/design/refactoring.md).
 
 ## Dipendenze
 
