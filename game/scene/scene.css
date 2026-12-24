@@ -59,13 +59,13 @@
   will-change: transform;
 }
 
-/* Sotto una finestra la sala si ferma: libro e duello la coprono, l'enigma e le
-   altre finestre la scuriscono. Le animazioni riprendono da dove erano (gli
-   shader li ferma `surface.ts`, con lo stesso elenco). Ogni animazione di una
-   scena SVG ridisegna tutto il suo livello: su un telefono scalda e consuma. */
-:root:has(.book[open]:not(.is-leaving), .duel[open], .modal[open]) #room-stage *,
-:root:has(.book[open]:not(.is-leaving), .duel[open], .modal[open]) #room-stage *::before,
-:root:has(.book[open]:not(.is-leaving), .duel[open], .modal[open]) #room-stage *::after {
+/* Under a window the room stops: the book and the duel hide it, the puzzle and
+   the other windows darken it. Animations resume where they were. The ticker
+   (`ticker.ts`) decides the pause for both the CSS animations and the shaders,
+   and marks it with this class. */
+.scene-paused #room-stage *,
+.scene-paused #room-stage *::before,
+.scene-paused #room-stage *::after {
   animation-play-state: paused !important;
 }
 

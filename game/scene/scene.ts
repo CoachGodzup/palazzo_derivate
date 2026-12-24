@@ -7,6 +7,7 @@
  */
 
 import { sceneStyles, splitPlanes } from "./planes";
+import { startTicker } from "./ticker";
 
 /** Tipo di meccanismo: la chiave del suo disegno dentro la scena. */
 export type MechanismKind = string;
@@ -52,6 +53,8 @@ export function mountScene(container: HTMLElement, scene: SceneDefinition): void
       .join("");
   // Cielo dietro, sala ferma, animazioni davanti: si ridipinge solo ciò che si muove.
   splitPlanes(container, sceneStyles(Array.from(document.styleSheets)));
+  // One clock and one pause for everything that moves in the room.
+  startTicker();
 }
 
 /**
