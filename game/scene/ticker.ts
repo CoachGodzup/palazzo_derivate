@@ -49,7 +49,7 @@ export interface Frame {
 export type Subscriber = (frame: Frame) => boolean;
 
 const subscribers = new Set<Subscriber>();
-let fps = 30;
+const fps = 30;
 let paused = false;
 /** A step is scheduled (timer or frame). */
 let scheduled = false;
@@ -57,7 +57,7 @@ let scheduled = false;
 let last: number | undefined;
 let started = false;
 
-/** Steps per second at most: 15 on touch screens (battery), 30 elsewhere. */
+/** Steps per second at most: 30 on every screen, phones included (decided 26 December 2026). */
 export const rate = (): number => fps;
 
 export const isPaused = (): boolean => paused;
@@ -116,7 +116,6 @@ function updatePause(): void {
 export function startTicker(): void {
   if (started || typeof window === "undefined") return;
   started = true;
-  if (window.matchMedia("(pointer: coarse)").matches) fps = 15;
   // Windows open and close by `open` and by the book's `is-leaving`; the watch
   // runs once per batch of changes, not per frame.
   new MutationObserver((records) => {

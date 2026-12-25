@@ -31,7 +31,9 @@ The ticker:
   or the tab is hidden. The same decision pauses the room's CSS animations: the
   ticker puts `scene-paused` on the root element and `scene.css` stops every
   animation under `#room-stage`. The list of windows lives only in `ticker.ts`;
-- **steps at most `rate()` times a second**: 15 on touch screens, 30 elsewhere.
+- **steps at most `rate()` times a second**: 30 on every screen. Until
+  26 December 2026 touch screens stepped at 15; 30 is the smoothness the game
+  wants on phones too, and the pause and the sleep keep the battery cost low.
   Between two steps it waits on a timer and asks for no frame. Each frame the
   page asks for makes the browser redo style, paint and layers for every CSS
   animation of the room, which otherwise run alone on the compositor;
