@@ -51,6 +51,7 @@ Se modifichi architettura, struttura, comandi, workflow o perimetro descritti qu
 - `.github/workflows/ci.yml`: suite completa (lint, build, API, unit, E2E desktop + portrait) su push e pull request; `deploy-pages.yml` pubblica `dist/` su GitHub Pages.
 - `Makefile`: `make` avvia gioco e backend e apre il browser, `make statico` solo il gioco con la verifica di prova, `make stop` spegne; `make help` elenca gli altri (setup, test, lint, build, anteprima, deploy).
 - `eslint.config.js` e `.githooks/pre-commit`: regole di lint e controllo dei file prima di ogni commit (attivato da `npm install`); scelte in `docs/design/testing.md`, sezione «Qualità del codice».
+- `scripts/release.sh`: rilascio di una versione in due passi, `bump` (versione nei quattro file, commit `chore(release)`) sul ramo della pull request e `publish` (attesa della CI, merge in `main`, deploy di Pages, verifica delle pagine, tag annotato e GitHub Release). In Claude Code lo usa la skill `.claude/skills/release/`.
 - `scripts/deploy-online.sh`: pubblica su GitHub Pages partendo da `main` (test, build, commit, push, attesa del workflow e verifica di `/` e di un vecchio indirizzo).
 - `.opencode/skills/`: workflow specialistici OpenCode (`palazzo-demo` per gameplay e verifica, `deploy-online` per pubblicare su GitHub Pages).
 - `.opencode/agent/`: subagenti specialistici:
