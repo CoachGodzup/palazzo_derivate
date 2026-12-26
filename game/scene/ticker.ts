@@ -116,17 +116,24 @@ function updatePause(): void {
 export function startTicker(): void {
   if (started || typeof window === "undefined") return;
   started = true;
-  // Windows open and close by `open` and by the book's `is-leaving`; the watch
-  // runs once per batch of changes, not per frame.
-  new MutationObserver((records) => {
-    if (records.some(({ target }) => target instanceof Element && target.matches(WINDOWS))) {
-      updatePause();
+  // Windows open and close by `open`, watched on the whole page: it changes only
+  // when a dialog opens or closes. The book also leaves by its `is-leaving`
+  // class, so class changes are watched on each book only, from its first
+  // opening: toasts, feedback and HUD classes never reach the callback.
+  const books = new WeakSet<Element>();
+  const watcher = new MutationObserver((records) => {
+    let windows = false;
+    for (const { target } of records) {
+      if (!(target instanceof Element) || !target.matches(WINDOWS)) continue;
+      windows = true;
+      if (target.matches(".book") && !books.has(target)) {
+        books.add(target);
+        watcher.observe(target, { attributes: true, attributeFilter: ["class"] });
+      }
     }
-  }).observe(document.body, {
-    subtree: true,
-    attributes: true,
-    attributeFilter: ["open", "class"],
+    if (windows) updatePause();
   });
+  watcher.observe(document.body, { subtree: true, attributes: true, attributeFilter: ["open"] });
   document.addEventListener("visibilitychange", updatePause);
   updatePause();
 }

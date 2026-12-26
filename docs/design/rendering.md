@@ -30,7 +30,10 @@ The ticker:
 - **pauses** while a window covers the room (puzzle, map, notebook, book, duel)
   or the tab is hidden. The same decision pauses the room's CSS animations: the
   ticker puts `scene-paused` on the root element and `scene.css` stops every
-  animation under `#room-stage`. The list of windows lives only in `ticker.ts`;
+  animation under `#room-stage`. The list of windows lives only in `ticker.ts`.
+  The watch looks at the `open` attribute on the whole page, and at class
+  changes only on each book (it leaves by `is-leaving`): class changes of
+  toasts, feedback and the HUD never reach it;
 - **steps at most `rate()` times a second**: 30 on every screen. Until
   26 December 2026 touch screens stepped at 15; 30 is the smoothness the game
   wants on phones too, and the pause and the sleep keep the battery cost low.

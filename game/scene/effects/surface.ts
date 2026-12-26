@@ -133,9 +133,12 @@ const PART_MARGIN = 0.06;
  * quasi tutta visibile (si disegna intera). Solo per superfici non capovolte e
  * non ruotate, dove il riquadro sullo schermo corrisponde a quello del canvas.
  */
-function visiblePart(
-  target: HTMLCanvasElement,
-  { boundingClientRect: box, intersectionRect: seen }: IntersectionObserverEntry,
+export function visiblePart(
+  target: Pick<HTMLCanvasElement, "width" | "height">,
+  {
+    boundingClientRect: box,
+    intersectionRect: seen,
+  }: Pick<IntersectionObserverEntry, "boundingClientRect" | "intersectionRect">,
 ): Part | undefined {
   if (box.width <= 0 || box.height <= 0) return undefined;
   const left = Math.max(0, (seen.left - box.left) / box.width - PART_MARGIN);
@@ -279,6 +282,8 @@ export function startSurfaces(effect: SurfaceEffect): void {
     // In document order, so a twin is copied from the first one drawn.
     const visible = new Set<HTMLCanvasElement>();
     const parts = new WeakMap<Element, Part>();
+    // Computed once per canvas and never invalidated: no scene flips or rotates
+    // a surface at runtime today. If one ever does, drop the cached value then.
     const straight = new WeakMap<Element, boolean>();
     let unsubscribe: (() => void) | undefined;
     const observer = new IntersectionObserver(
