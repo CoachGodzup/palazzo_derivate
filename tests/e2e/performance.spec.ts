@@ -5,20 +5,21 @@ import { prepareGame, saveSolved } from "./support";
 // animati. I fotogrammi al secondo dipendono dalla macchina (in CI non c'è la
 // scheda grafica), quindi qui si conta il LAVORO che la sala chiede: disegni per
 // fotogramma, animazioni, livelli. Sono numeri uguali ovunque. I tetti stanno
-// poco sopra le misure del 24 dicembre 2026: si abbassano quando la sala si
-// alleggerisce, non si alzano per far passare una modifica
-// (`docs/design/testing.md`, sezione «Prestazioni»).
+// poco sopra le misure del 24 dicembre 2026, dopo l'alleggerimento delle
+// Fontane (prima: 13–19 superfici, 24–36 copie, 38 canvas, 56 animazioni,
+// 162 livelli): si abbassano quando la sala si alleggerisce, non si alzano per
+// far passare una modifica (`docs/design/testing.md`, sezione «Prestazioni»).
 const BUDGET = {
-  /** Superfici calcolate dallo shader in un fotogramma (misurate: 13–19). */
-  shadersPerFrame: 22,
-  /** Copie su canvas in un fotogramma (misurate: 24–36). */
-  copiesPerFrame: 42,
-  /** Canvas visibili (misurati: 38). */
-  canvases: 42,
-  /** Animazioni CSS in corso (misurate: 56). */
-  animations: 60,
-  /** Livelli che il browser ricompone a ogni fotogramma (misurati: 162). */
-  layers: 180,
+  /** Superfici calcolate dallo shader in un fotogramma (misurate: 4–5). */
+  shadersPerFrame: 7,
+  /** Copie su canvas in un fotogramma (misurate: 5–6). */
+  copiesPerFrame: 8,
+  /** Canvas visibili (misurati: 13). */
+  canvases: 16,
+  /** Animazioni CSS in corso (misurate: 47–49). */
+  animations: 54,
+  /** Livelli che il browser ricompone a ogni fotogramma (misurati: 100–107). */
+  layers: 120,
 };
 
 /** Un tasto deve costare meno di un fotogramma e mezzo a 60 Hz (misurati: 2 ms). */

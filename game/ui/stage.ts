@@ -61,9 +61,10 @@ export function admireRoom(on: boolean): void {
 export function renderStage(game: Game): void {
   const { progress } = game;
   for (const mechanism of progress.mechanisms) {
-    byId("scene")
-      .querySelector(`.layer[data-kind="${mechanism.kind}"]`)
-      ?.classList.toggle("is-on", progress.of(mechanism).solved);
+    // Il livello del meccanismo e i suoi gemelli nei piani (`scene/planes.ts`).
+    for (const layer of byId("scene").querySelectorAll(`.layer[data-kind="${mechanism.kind}"]`)) {
+      layer.classList.toggle("is-on", progress.of(mechanism).solved);
+    }
   }
   const stage = byId("room-stage");
   stage.dataset.phase = String(progress.phase);

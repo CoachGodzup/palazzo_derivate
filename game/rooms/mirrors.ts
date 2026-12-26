@@ -78,7 +78,7 @@ import {
   stroked,
 } from "../scene/svg";
 import { FLOOR } from "./parts/floor";
-import { sky } from "./parts/sky";
+import { skyView } from "./parts/sky";
 
 const BRASS = "#d6a64f";
 const BRASS_LIGHT = "#f2d48a";
@@ -330,7 +330,7 @@ function rosette_(): string {
   return (
     `<defs><clipPath id="mi-rosette-clip"><circle cx="${x}" cy="${y}" r="${r - 2}"/></clipPath></defs>` +
     `<circle cx="${x}" cy="${y}" r="${r + 14}" fill="${PLUM}" ${stroked(4)}/>` +
-    `<g clip-path="url(#mi-rosette-clip)"><g transform="translate(${x} ${y}) scale(${scale}) translate(${-AXIS} -430)">${sky("tramonto")}</g></g>` +
+    `<g clip-path="url(#mi-rosette-clip)"><g transform="translate(${x} ${y}) scale(${scale}) translate(${-AXIS} -430)">${skyView("tramonto")}</g></g>` +
     `<circle cx="${x}" cy="${y}" r="${r}" fill="#ff9a52" opacity="0.18"/>` +
     image(rosette, x - r - 6, y - r - 6, (r + 6) * 2) +
     `<circle cx="${x}" cy="${y}" r="${r + 8}" fill="none" stroke="${BRASS}" stroke-width="7"/>` +

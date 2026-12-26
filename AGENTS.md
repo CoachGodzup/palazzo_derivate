@@ -34,7 +34,7 @@ Se modifichi architettura, struttura, comandi, workflow o perimetro descritti qu
   - `ui/`: un modulo per parte della pagina (enigma, pulsanti dei meccanismi, barra, mappa, taccuino, benvenuto, riepilogo, …).
   - `flow/`: cosa succede dopo (`room.ts` dentro la sala, `passage.ts` da una sala all'altra, `travel.ts` cambio di pagina e ripartenza).
   - `campaign/`, `progress/`, `network/` e `verification/` non dipendono dall'interfaccia: lo impone ESLint.
-  - `scene/`: motore delle scene a livelli (`scene.ts`), mattoni SVG comuni (`svg.ts`), stile del palco (`stage.css`) ed effetti WebGL (`effects/`: acqua, vapore, sabbia, torce).
+  - `scene/`: motore delle scene a livelli (`scene.ts`), i tre piani della scena: cielo, sala ferma, animazioni (`planes.ts`), l'orologio unico di ciò che si ridisegna (`ticker.ts`), mattoni SVG comuni (`svg.ts`), stile del palco (`stage.css`) ed effetti WebGL (`effects/`: acqua, vapore, sabbia, torce).
   - `rooms/`: le sale illustrate, una per capitolo (`court.ts`, `tower.ts`, …), registrate in `index.ts`, `plain.ts` per i capitoli senza stanza disegnata e `parts/` per i pezzi comuni (cielo, portale, pavimento, fiamme, bilance). Stile in `docs/design/style.md`, sezione 9.
   - `story/`: prologo, arrivo, dialoghi, battute delle sale (`lines.ts`), libro di Sherazade, avanti e indietro (`turning.ts`) e lezione sulla tangente.
   - `duel/`: il duello del bazar. `duel.ts` racconta (sfida e chiusa), `arena.ts` fa scorrere il tempo e parla col motore, `board.ts` e `verdict.ts` disegnano il campo e l'esito, `record.ts` salva l'esito migliore. `audio/`: scelta dei brani (`tracks.ts`), motore (`engine.ts`) e suoni della sala (`room-audio.ts`).
@@ -46,7 +46,7 @@ Se modifichi architettura, struttura, comandi, workflow o perimetro descritti qu
 - `server/app/`: API FastAPI (`/api/health`, `POST /api/puzzles/{id}/verify`), caricamento e controllo della campagna (`content.py`), motore simbolico (`symbolic.py`).
 - `server/tests/`: test API e matematici.
 - `tests/`: test unitari (contenuti, percorso, progressi, client API, verifica di prova, tastiera) ed end-to-end Playwright (`tests/e2e/`: `game.spec.ts` per la partita, `keyboard.spec.ts` per la risposta, `story.spec.ts` per il racconto, `music.spec.ts` per i brani, `performance.spec.ts` per il lavoro chiesto dalle Fontane).
-- `docs/`: `GIOCO.md`, `GDD.md` (game design document) e `docs/design/` con le decisioni di design (`frontend.md` per input e tastiera, `gameplay.md` per il feedback, `narrative.md` per storia, personaggi e regole dei testi narrativi, `campaign.md` per ordine delle sale, ore ed esercizi di ogni capitolo, `fonti/` per i documenti di partenza (canovaccio narrativo, scelte tecnologiche, requisiti del docente), `style.md` per palette, stile cartoon, sfondi e meccanismi, `backend.md` per parser, verifica simbolica ed equivalenza delle risposte, `audio.md` per musica ed effetti sonori del gioco, `testing.md` per la strategia locale/CI, `refactoring.md` per il refactoring della v0.13.0 e le scelte tecniche, `teacher-sessions.md` per accesso docente e sessioni di gioco, `deriv-fighter.md` per la demo del picchiaduro, `duello-del-bazar.md` per il bonus stage col motore del Fighter dopo il Bazar).
+- `docs/`: `GIOCO.md`, `GDD.md` (game design document) e `docs/design/` con le decisioni di design (`frontend.md` per input e tastiera, `gameplay.md` per il feedback, `narrative.md` per storia, personaggi e regole dei testi narrativi, `campaign.md` per ordine delle sale, ore ed esercizi di ogni capitolo, `fonti/` per i documenti di partenza (canovaccio narrativo, scelte tecnologiche, requisiti del docente), `style.md` per palette, stile cartoon, sfondi e meccanismi, `backend.md` per parser, verifica simbolica ed equivalenza delle risposte, `audio.md` per musica ed effetti sonori del gioco, `testing.md` per la strategia locale/CI, `refactoring.md` per il refactoring della v0.13.0 e le scelte tecniche, `teacher-sessions.md` per accesso docente e sessioni di gioco, `deriv-fighter.md` per la demo del picchiaduro, `duello-del-bazar.md` per il bonus stage col motore del Fighter dopo il Bazar, `rendering.md` per il ciclo di disegno della sala).
 - `fighter/`: **Derivator**, demo separata di un picchiaduro delle derivate (non pubblicata con il gioco, `make fighter`, build in `dist-fighter/`). Riusa `shared/verify.ts` e `shared/keyboard.ts`; i suoi esercizi stanno in `content/fighter.json`, generato con SymPy da `scripts/fighter_content.py`. Decisioni in `docs/design/deriv-fighter.md`.
 - `.github/workflows/ci.yml`: suite completa (lint, build, API, unit, E2E desktop + portrait) su push e pull request; `deploy-pages.yml` pubblica `dist/` su GitHub Pages.
 - `Makefile`: `make` avvia gioco e backend e apre il browser, `make statico` solo il gioco con la verifica di prova, `make stop` spegne; `make help` elenca gli altri (setup, test, lint, build, anteprima, deploy).
@@ -121,6 +121,16 @@ I test E2E avviano automaticamente i servizi se non sono già attivi. Non usare 
 ## Documentazione del design
 
 Ogni modifica di design va registrata nel design document dell'area interessata, in `docs/design/` (`frontend.md`, `gameplay.md`, `backend.md`, ...). Se il documento non esiste, crealo e aggiungilo alla sezione `docs/` di questo file. Non lasciare decisioni di design solo nel codice o nei messaggi di commit.
+
+## Language
+
+From 24 December 2026 the project is written in English. This section is in English on purpose; the rest of this file will follow when it is rewritten.
+
+- **GitHub:** commit messages, branch names, pull request titles and descriptions, issues, review comments, release notes and tags.
+- **Code:** identifiers (variables, functions, types, files, folders, CSS classes, test names), comments and log or error messages meant for developers.
+- **Documentation:** new files and new sections in `docs/`, `README`, this file and the agent definitions in `.claude/` and `.opencode/`.
+- **Existing Italian:** do not translate or rename it all at once. Translate a document or rename identifiers when you rewrite that part anyway, and never mix the two languages in one new name. Public URL parameters (`?stanza=`, `?anteprima`, `?lang=`) stay as they are, because old links must keep working.
+- **Unchanged:** what the player reads stays in Italian and English through the catalogs (`content/locales/`, `content/campaign.json`), with Italian as the source. Talking with the user stays in Italian.
 
 ## Stile delle modifiche
 

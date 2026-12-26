@@ -45,8 +45,9 @@ import { musicFile } from "../audio/tracks";
 import { sandSurface } from "../scene/effects/sand";
 import type { SceneDefinition } from "../scene/scene";
 import { INK, at, group, image, imageCentered, line, rect, shadow } from "../scene/svg";
+import { subscribe } from "../scene/ticker";
 import { FLOOR } from "./parts/floor";
-import { sky, skyline } from "./parts/sky";
+import { sky, skyline, skyPlane } from "./parts/sky";
 
 /** Davanzale delle finestre. */
 const SILL = 410;
@@ -89,10 +90,11 @@ function skies(): string {
     `<circle cx="640" cy="230" r="58" fill="#c8302a" opacity="0.85"/>` +
     skyline(skylineNight, HORIZON - 10, 0.9) +
     `<rect x="-1300" y="200" width="3900" height="400" fill="#8a1018" style="mix-blend-mode:multiply" opacity="0.8"/>`;
-  return (
+  // Tutti i cieli in un piano solo: il rosso si fonde (`multiply`) con quello sotto.
+  return skyPlane(
     sky("notte-fonda") +
-    group("tm-dawn", sky("alba") + skyline(skylineDay, HORIZON - 10)) +
-    group("tm-until-5 tm-sky-red", red)
+      group("tm-dawn", sky("alba") + skyline(skylineDay, HORIZON - 10)) +
+      group("tm-until-5 tm-sky-red", red),
   );
 }
 
@@ -406,10 +408,15 @@ function defrag(): string {
   return group("tm-defrag", visible.map(({ points }) => `<polygon points="${points}"/>`).join(""));
 }
 
-let defragTimer = 0;
+let leaveDefrag: (() => void) | undefined;
 
+/**
+ * The defrag cursor, on the scene's ticker (`scene/ticker.ts`): one block every
+ * `DEFRAG_STEP_MS`, then a pause and a new scramble. The ticker pauses it under a
+ * window and with the tab hidden; once the room is freed the disk stays still.
+ */
 function startDefrag(): void {
-  window.clearTimeout(defragTimer);
+  leaveDefrag?.();
   const layer = document.querySelector<SVGGElement>(".tm-defrag");
   if (!layer || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const blocks = [...layer.querySelectorAll<SVGPolygonElement>("polygon")];
@@ -423,27 +430,30 @@ function startDefrag(): void {
     }
   };
   let cursor = 0;
+  // Milliseconds before the next block moves.
+  let wait = 0;
   scramble();
-  const tick = (): void => {
-    if (!layer.isConnected) return;
-    // A sala liberata, o con la scheda nascosta, il disco resta fermo.
-    const done = layer.closest(".room-stage")?.classList.contains("is-complete");
-    if (done || document.hidden) {
-      defragTimer = window.setTimeout(tick, 1000);
-      return;
+  leaveDefrag = subscribe(({ dt }) => {
+    if (!layer.isConnected) {
+      leaveDefrag?.();
+      return false;
     }
-    if (cursor >= blocks.length) {
-      cursor = 0;
-      scramble();
-      defragTimer = window.setTimeout(tick, DEFRAG_PAUSE_MS);
-      return;
+    if (layer.closest(".room-stage")?.classList.contains("is-complete")) return false;
+    wait -= dt * 1000;
+    while (wait <= 0) {
+      if (cursor >= blocks.length) {
+        cursor = 0;
+        scramble();
+        wait += DEFRAG_PAUSE_MS;
+        break;
+      }
+      blocks[cursor - 1]?.setAttribute("class", "df-opt");
+      blocks[cursor]?.setAttribute("class", "df-read");
+      cursor += 1;
+      wait += DEFRAG_STEP_MS;
     }
-    blocks[cursor - 1]?.setAttribute("class", "df-opt");
-    blocks[cursor]?.setAttribute("class", "df-read");
-    cursor += 1;
-    defragTimer = window.setTimeout(tick, DEFRAG_STEP_MS);
-  };
-  tick();
+    return true;
+  });
 }
 
 /** Fascia d'iscrizione verticale o orizzontale dell'alfiz. */

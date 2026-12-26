@@ -257,14 +257,14 @@ function background(): string {
   ]
     .map((x) => cordobaArch(x, 470, 50, 364))
     .join("");
-  // Le acequie: un solo canale madre corre lungo il portico e da lì si
-  // diramano le canalette verso il cortile. I tratti si innestano sul bordo
-  // inferiore del canale madre, così i contorni non si sovrappongono in croce:
-  // l'acqua è un impianto unico, non tante strisce appoggiate una sull'altra.
-  const ACEQUIA = { top: 540, bottom: 556 };
+  // The canals: one main canal runs along the portico and the side canals branch
+  // off it toward the courtyard. They start at the main canal's lower edge, so
+  // the outlines never cross: the water is one system, not strips laid on top of
+  // each other.
+  const MAIN_CANAL = { top: 540, bottom: 556 };
   const channel = (x: number): string => {
     const w = 15;
-    const top = ACEQUIA.bottom;
+    const top = MAIN_CANAL.bottom;
     const leftTop = toward(x - w, top);
     const rightTop = toward(x + w, top);
     const leftBottom = toward(x - w, 1500);
@@ -277,19 +277,23 @@ function background(): string {
   };
   const CANALS = range(-2240, 3520, 480);
   const channels = CANALS.map(channel).join("");
-  // L'acqua a Voronoi (vedi `water.ts`) dei canali: una sola superficie sul suolo,
-  // in prospettiva come il disegno, ritagliata sulle canalette. Copre il tratto
-  // che si vede; più in là resta il colore piatto.
-  const FLOOR_WATER = { x: -300, y: ACEQUIA.bottom, width: 1880, bottom: 1000 };
+  // Voronoi water (see `water.ts`) for every canal, main and side: one surface
+  // on the ground, in the same perspective as the drawing, clipped to the water.
+  // It covers what the widest screens show (a phone held sideways); beyond that
+  // the flat colour stays. The shader skips pixels outside the water (`lanes`),
+  // and the main canal at the top flows sideways (`band`).
+  const MAIN_WATER = { top: MAIN_CANAL.top + 2, bottom: MAIN_CANAL.bottom - 2 };
+  const FLOOR_WATER = { x: -700, y: MAIN_WATER.top, width: 2680, bottom: 1000 };
   const canalPolygons = CANALS.filter((x) => x > -700 && x < 1980)
     .map((x) => {
-      const w = 12.5; // un filo meno dei 15 del canale: il contorno resta visibile
-      const top = ACEQUIA.bottom;
+      const w = 12.5; // a touch narrower than the canal (15), so the outline shows
+      const top = MAIN_CANAL.bottom;
       return `<polygon points="${toward(x - w, top)},${top} ${toward(x + w, top)},${top} ${toward(x + w, FLOOR_WATER.bottom)},${FLOOR_WATER.bottom} ${toward(x - w, FLOOR_WATER.bottom)},${FLOOR_WATER.bottom}"/>`;
     })
     .join("");
+  const mainWaterRect = `<rect x="${FLOOR_WATER.x}" y="${MAIN_WATER.top}" width="${FLOOR_WATER.width}" height="${MAIN_WATER.bottom - MAIN_WATER.top}"/>`;
   const canalWater =
-    `<defs><clipPath id="co-canals">${canalPolygons}</clipPath></defs>` +
+    `<defs><clipPath id="co-canals">${mainWaterRect}${canalPolygons}</clipPath></defs>` +
     `<g clip-path="url(#co-canals)"><g transform="translate(${FLOOR_WATER.x} ${FLOOR_WATER.y})">` +
     waterSurface(FLOOR_WATER.width, FLOOR_WATER.bottom - FLOOR_WATER.y, {
       ground: {
@@ -300,19 +304,14 @@ function background(): string {
         y0: 522,
         slope: 1.95 / 978,
         depth: 850,
+        lanes: { period: 480, first: CANALS[0] ?? 0, half: 13 },
+        band: { ...MAIN_WATER, cell: 0.4, squash: 0.9 },
       },
       seed: 0,
       res: 1,
     }) +
     `</g></g>`;
 
-  // Il canale madre: tratti di 400 che combaciano (stesso seme, spostamento in x).
-  const madre = range(-1300, 2200, 400)
-    .map(
-      (x0) =>
-        `<g transform="translate(${x0} ${ACEQUIA.top + 2})">${waterSurface(400, ACEQUIA.bottom - ACEQUIA.top - 4, { fast: true, shift: x0 + 200 - 640, seed: 0, cell: 0.4, squash: 0.9 })}</g>`,
-    )
-    .join("");
   const paving = [600, 676, 780, 920, 1100, 1320]
     .map((y) => line(`M -1300 ${y} L 2580 ${y}`, "#cf9a5c", 4))
     .join("");
@@ -323,7 +322,7 @@ function background(): string {
   // La scala viene dalla prospettiva (`treeSize`), il verso si alterna da solo.
   const grove = (spots: [number, number][]): string =>
     spots.map(([x, y], i) => orangeTree(x, y, i)).join("");
-  // Gli aranci lontani, in fila lungo l'acequia del portico, tra i meccanismi.
+  // The far orange trees, in a row along the portico canal, between the mechanisms.
   const farTrees = grove(
     [-1180, -1020, -860, -700, -540, -380, -220, -60, 100, 1185, 1345, 1505, 1665, 1825, 1985].map(
       (x) => [x, 536],
@@ -360,11 +359,10 @@ function background(): string {
     cobbles,
     paving,
     shape(
-      `M -1300 ${ACEQUIA.top} L 2600 ${ACEQUIA.top} L 2600 ${ACEQUIA.bottom} L -1300 ${ACEQUIA.bottom} Z`,
+      `M -1300 ${MAIN_CANAL.top} L 2600 ${MAIN_CANAL.top} L 2600 ${MAIN_CANAL.bottom} L -1300 ${MAIN_CANAL.bottom} Z`,
       WATER,
       4,
     ),
-    madre,
     channels,
     canalWater,
     farTrees,

@@ -1,36 +1,33 @@
 /**
- * Il motore delle superfici in tempo reale: acqua (`water.ts`), vapore
- * (`steam.ts`) e sabbia (`sand.ts`). Ogni effetto porta il suo fragment shader
- * e i valori delle uniform; il resto sta qui.
+ * The engine of the real-time surfaces: water (`water.ts`), steam (`steam.ts`)
+ * and sand (`sand.ts`). Each effect brings its fragment shader and its uniform
+ * values; the rest is here. The clock is the scene's ticker (`../ticker.ts`).
  *
- * Un contesto WebGL fuori schermo per effetto serve tutte le sue superfici: per
- * ognuna disegna e copia il risultato sul suo `<canvas>` (dentro un
- * `<foreignObject>`). Un solo ciclo muove tutti gli effetti e non disegna:
+ * One off-screen WebGL context per effect serves all its surfaces: for each one
+ * it draws and copies the result onto its `<canvas>` (inside a
+ * `<foreignObject>`). An effect is subscribed to the ticker only while one of its
+ * surfaces is on screen (`IntersectionObserver`), and it does not draw:
  *
- * - le superfici nascoste (altro layout, scena spenta) o fuori dallo schermo;
- * - i fotogrammi uguali a quello già sul canvas (`key`);
- * - le superfici gemelle (stesse misure e stessi `data-*`): si calcola la prima
- *   e si copia sulle altre;
- * - gli effetti periodici (`loop`) dopo il primo giro: lo shader li calcola una
- *   volta, poi si ripassano i fotogrammi registrati;
- * - niente del tutto finché il libro o il duello coprono la sala.
+ * - hidden surfaces (other layout, room off) or off screen, and the off-screen
+ *   part of those half in view (`Part`): on a phone held upright the scene is
+ *   wider than the screen;
+ * - frames equal to the one already on the canvas (`key`): when nothing changes
+ *   the effect tells the ticker, which sleeps until the room changes again;
+ * - twin surfaces (same size and same `data-*`): the first is computed and
+ *   copied onto the others;
+ * - periodic effects (`loop`) after the first round: the shader computes it once,
+ *   then the recorded frames are played back;
+ * - anything at all while a window (puzzle, map, book, duel) covers the room:
+ *   the ticker is paused.
  */
 
-const FPS = 30;
-/**
- * Tolleranza sul passo, in ms: a 60 Hz due fotogrammi durano 33,3 ms e senza
- * margine il ciclo ne aspetterebbe a volte tre, a scatti.
- */
-const SLACK = 4;
+import { rate, subscribe, wake, type Frame } from "../ticker";
 
 /**
- * Sotto circa 128 × 129 pixel Chrome tiene il canvas 2D in memoria CPU: copiarci
- * il disegno WebGL può obbligare a rileggerlo dalla GPU. Meglio restare sopra.
+ * Below about 128 × 129 pixels Chrome keeps a 2D canvas in CPU memory: copying
+ * the WebGL drawing onto it may force a read back from the GPU. Better stay above.
  */
 const MIN_PIXELS = 17000;
-
-/** Schermate opache a tutto schermo: sotto non si vede la sala. */
-const COVERS = ".book[open]:not(.is-leaving), .duel[open]";
 
 const VERT = `attribute vec2 a; void main() { gl_Position = vec4(a, 0.0, 1.0); }`;
 
@@ -101,6 +98,8 @@ function createRenderer({ className, fragment }: SurfaceEffect): Renderer | null
   gl.enableVertexAttribArray(attribute);
   gl.vertexAttribPointer(attribute, 2, gl.FLOAT, false, 0, 0);
   gl.clearColor(0, 0, 0, 0);
+  // Lo shader calcola solo la parte che si vede (`paint`).
+  gl.enable(gl.SCISSOR_TEST);
 
   const places = new Map<string, WebGLUniformLocation | null>();
   const set: Renderer["set"] = (name, value) => {
@@ -118,22 +117,80 @@ function createRenderer({ className, fragment }: SurfaceEffect): Renderer | null
   return { gl, canvas, set };
 }
 
-/** Disegna una superficie sul contesto condiviso, poi la copia sul suo canvas. */
-function paint({ gl, canvas, set }: Renderer, target: HTMLCanvasElement, uniforms: Uniforms): void {
+/** La parte di un canvas da disegnare, in pixel del canvas dall'angolo in alto a sinistra. */
+interface Part {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
+/** Margine attorno alla parte visibile, in frazione del lato: copre i piccoli movimenti. */
+const PART_MARGIN = 0.06;
+
+/**
+ * La parte di `target` che cade sullo schermo, con un margine; `undefined` se è
+ * quasi tutta visibile (si disegna intera). Solo per superfici non capovolte e
+ * non ruotate, dove il riquadro sullo schermo corrisponde a quello del canvas.
+ */
+export function visiblePart(
+  target: Pick<HTMLCanvasElement, "width" | "height">,
+  {
+    boundingClientRect: box,
+    intersectionRect: seen,
+  }: Pick<IntersectionObserverEntry, "boundingClientRect" | "intersectionRect">,
+): Part | undefined {
+  if (box.width <= 0 || box.height <= 0) return undefined;
+  const left = Math.max(0, (seen.left - box.left) / box.width - PART_MARGIN);
+  const right = Math.min(1, (seen.right - box.left) / box.width + PART_MARGIN);
+  const top = Math.max(0, (seen.top - box.top) / box.height - PART_MARGIN);
+  const bottom = Math.min(1, (seen.bottom - box.top) / box.height + PART_MARGIN);
+  if ((right - left) * (bottom - top) > 0.85) return undefined;
+  const { width, height } = target;
+  const x = Math.floor(left * width);
+  const y = Math.floor(top * height);
+  return { x, y, w: Math.ceil(right * width) - x, h: Math.ceil(bottom * height) - y };
+}
+
+/** Il canvas sta sulla scena dritto: né capovolto né ruotato (allora `visiblePart` vale). */
+function upright(target: HTMLCanvasElement): boolean {
+  const matrix = target.closest("foreignObject")?.getScreenCTM();
+  return (
+    matrix !== null &&
+    matrix !== undefined &&
+    matrix.a > 0 &&
+    matrix.d > 0 &&
+    matrix.b === 0 &&
+    matrix.c === 0
+  );
+}
+
+/**
+ * Disegna una superficie sul contesto condiviso, poi la copia sul suo canvas;
+ * con `part`, solo quella parte (lo shader non calcola il resto).
+ */
+function paint(
+  { gl, canvas, set }: Renderer,
+  target: HTMLCanvasElement,
+  uniforms: Uniforms,
+  part?: Part,
+): void {
   const { width: w, height: h } = target;
   if (canvas.width < w || canvas.height < h) {
     canvas.width = Math.max(canvas.width, w);
     canvas.height = Math.max(canvas.height, h);
   }
+  const { x, y, w: pw, h: ph } = part ?? { x: 0, y: 0, w, h };
   gl.viewport(0, 0, w, h);
+  // Il viewport parte in basso a sinistra: la nostra area è nell'angolo in basso.
+  gl.scissor(x, h - y - ph, pw, ph);
   set("uRes", [w, h]);
   for (const name in uniforms) set(name, uniforms[name] ?? 0);
   gl.clear(gl.COLOR_BUFFER_BIT);
   gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   const ctx = target.getContext("2d");
-  // Il viewport parte in basso a sinistra: la nostra area è nell'angolo in basso.
-  ctx?.clearRect(0, 0, w, h);
-  ctx?.drawImage(canvas, 0, canvas.height - h, w, h, 0, 0, w, h);
+  ctx?.clearRect(x, y, pw, ph);
+  ctx?.drawImage(canvas, x, canvas.height - h + y, pw, ph, x, y, pw, ph);
 }
 
 /** Copia il fotogramma di una superficie gemella. */
@@ -177,96 +234,148 @@ function passFrame(film: Film, surface: HTMLCanvasElement, frame: number, record
   ctx?.drawImage(film.sheet, x, y, w, h, 0, 0, w, h);
 }
 
-type Tick = (now: number, dt: number, covered: boolean) => void;
-
-const ticks: Tick[] = [];
-let last = 0;
-
-function loop(now: number): void {
-  window.requestAnimationFrame(loop);
-  if (now - last < 1000 / FPS - SLACK) return;
-  const dt = Math.min(0.25, (now - last) / 1000);
-  last = now;
-  const covered = document.querySelector(COVERS) !== null;
-  for (const tick of ticks) tick(now, dt, covered);
-}
-
 const started = new Set<string>();
 
-/** Accende un effetto: le chiamate successive alla prima non fanno nulla. */
+/**
+ * Wakes the ticker when the room changes in a way a still surface must follow:
+ * a mechanism lights up (`is-on`), the room is complete, the Time Chamber moves
+ * to another phase.
+ */
+let watchingStage = false;
+function watchStage(): void {
+  if (watchingStage) return;
+  watchingStage = true;
+  const stage = document.getElementById("room-stage") ?? document.body;
+  // Only the stage itself and its layers: a room's own script animations (the
+  // Time Chamber's defrag) change classes deeper down many times a second.
+  new MutationObserver((records) => {
+    const changed = records.some(
+      ({ target }) =>
+        target === stage || (target instanceof Element && target.classList.contains("layer")),
+    );
+    if (changed) wake();
+  }).observe(stage, {
+    subtree: true,
+    attributes: true,
+    attributeFilter: ["class", "data-phase", "data-phases"],
+  });
+}
+
+/** Turns an effect on: calls after the first do nothing. */
 export function startSurfaces(effect: SurfaceEffect): void {
   const { className, liveClass } = effect;
   if (started.has(className) || typeof window === "undefined") return;
   started.add(className);
-  // Dopo il primo disegno della scena: il contesto WebGL non deve ritardarla.
+  // After the first paint of the scene: the WebGL context must not delay it.
   window.setTimeout(() => {
     const renderer = createRenderer(effect);
     if (!renderer) return;
     if (liveClass) document.documentElement.classList.add(liveClass);
+    watchStage();
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const surfaces = document.getElementsByClassName(className);
     const drawn = new WeakMap<Element, string>();
     const signatures = new WeakMap<Element, string>();
-    // Le superfici visibili le dice il browser: misurarle a ogni passo costa un layout.
-    const visible = new WeakSet<Element>();
-    const observer = new IntersectionObserver((entries) => {
-      for (const { target, isIntersecting } of entries) {
-        if (isIntersecting) visible.add(target);
-        else visible.delete(target);
-        if (!target.isConnected) {
-          observer.unobserve(target);
-          signatures.delete(target);
+    // The browser says which surfaces are on screen, and how much: measuring them
+    // at each step costs a layout. The fine thresholds update the visible part
+    // (`visiblePart`) when the scene is framed again (rotation, wider window).
+    // In document order, so a twin is copied from the first one drawn.
+    const visible = new Set<HTMLCanvasElement>();
+    const parts = new WeakMap<Element, Part>();
+    // Computed once per canvas and never invalidated: no scene flips or rotates
+    // a surface at runtime today. If one ever does, drop the cached value then.
+    const straight = new WeakMap<Element, boolean>();
+    let unsubscribe: (() => void) | undefined;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const target = entry.target as HTMLCanvasElement;
+          if (entry.isIntersecting && target.isConnected) visible.add(target);
+          else visible.delete(target);
+          let flat = straight.get(target);
+          if (flat === undefined) straight.set(target, (flat = upright(target)));
+          const part = flat ? visiblePart(target, entry) : undefined;
+          if (part) parts.set(target, part);
+          else parts.delete(target);
+          if (!target.isConnected) {
+            observer.unobserve(target);
+            signatures.delete(target);
+          }
         }
+        // Subscribed only while something is on screen.
+        if (visible.size > 0 && !unsubscribe) unsubscribe = subscribe(tick);
+        else if (visible.size === 0 && unsubscribe) {
+          unsubscribe();
+          unsubscribe = undefined;
+        }
+        wake();
+      },
+      { threshold: Array.from({ length: 21 }, (_, i) => i / 20) },
+    );
+    /** Starts observing the surfaces not seen yet (the scene can add some later). */
+    const discover = (): void => {
+      for (const surface of Array.from(surfaces) as HTMLCanvasElement[]) {
+        if (signatures.has(surface)) continue;
+        signatures.set(surface, signature(surface));
+        observer.observe(surface);
       }
-    });
+    };
     const films = new Map<string, Film>();
     const start = performance.now();
-    // Il passo corrente: i film avanzano di un fotogramma per volta, senza salti.
+    // The current step: films move on one frame at a time, without jumps.
     let step = 0;
-    ticks.push((now, dt, covered) => {
-      if (surfaces.length === 0) return;
+    /** A recorded round (`loop`): records the frame the first time, then copies it. */
+    const playFilm = (surface: HTMLCanvasElement, sign: string, loopTime: number): void => {
+      const frames = Math.round(loopTime * rate());
+      const frame = step % frames;
+      let film = films.get(sign);
+      if (!film) films.set(sign, (film = createFilm(surface, frames)));
+      if (film.recorded.has(frame)) passFrame(film, surface, frame, false);
+      else {
+        paint(renderer, surface, effect.uniforms(surface, (frame / frames) * loopTime, false));
+        passFrame(film, surface, frame, true);
+      }
+      drawn.set(surface, `film ${frame}`);
+    };
+    /** One step of the effect: `true` while some surface changed. */
+    const tick = ({ now, dt }: Frame): boolean => {
       effect.step?.(dt, reduced);
-      if (covered) return;
       step += 1;
       const time = (now - start) / 1000;
       const complete =
         document.getElementById("room-stage")?.classList.contains("is-complete") ?? false;
       const painted = new Map<string, HTMLCanvasElement>();
-      for (const surface of Array.from(surfaces) as HTMLCanvasElement[]) {
-        let sign = signatures.get(surface);
-        if (sign === undefined) {
-          sign = signature(surface);
-          signatures.set(surface, sign);
-          observer.observe(surface);
-        }
-        if (!visible.has(surface)) continue;
-        // Immobile con `prefers-reduced-motion` e, nello sfondo, finché la sala è spenta.
+      let busy = false;
+      for (const surface of visible) {
+        const sign = signatures.get(surface);
+        if (sign === undefined) continue;
+        // Still with `prefers-reduced-motion` and, in the background, while the room is off.
         const still = reduced || (!complete && surface.closest(".layer-background") !== null);
         const loopTime = still ? undefined : effect.loop?.(surface);
         if (loopTime !== undefined) {
-          const frames = Math.round(loopTime * FPS);
-          const frame = step % frames;
-          let film = films.get(sign);
-          if (!film) films.set(sign, (film = createFilm(surface, frames)));
-          if (film.recorded.has(frame)) passFrame(film, surface, frame, false);
-          else {
-            paint(renderer, surface, effect.uniforms(surface, (frame / frames) * loopTime, still));
-            passFrame(film, surface, frame, true);
-          }
-          drawn.set(surface, `film ${frame}`);
+          playFilm(surface, sign, loopTime);
+          busy = true;
           continue;
         }
-        const key = effect.key(surface, time, still);
+        // Still frames are drawn whole: they are not drawn again.
+        const part = still ? undefined : parts.get(surface);
+        const key = `${effect.key(surface, time, still)}|${part ? `${part.x},${part.y},${part.w},${part.h}` : "whole"}`;
         if (drawn.get(surface) === key) continue;
         const twin = painted.get(`${sign}|${key}`);
         if (twin) copy(twin, surface);
         else {
-          paint(renderer, surface, effect.uniforms(surface, time, still));
+          paint(renderer, surface, effect.uniforms(surface, time, still), part);
           painted.set(`${sign}|${key}`, surface);
         }
         drawn.set(surface, key);
+        busy = true;
       }
+      return busy;
+    };
+    discover();
+    new MutationObserver(discover).observe(document.getElementById("scene") ?? document.body, {
+      childList: true,
+      subtree: true,
     });
-    if (ticks.length === 1) window.requestAnimationFrame(loop);
   }, 0);
 }

@@ -48,10 +48,63 @@
   transform: scaleX(0.18);
 }
 
-/* Dietro il libro e il duello, opachi e a tutto schermo, la sala si ferma: le
-   animazioni riprendono da dove erano (gli shader li ferma `surface.ts`). */
-:root:has(.book[open]:not(.is-leaving), .duel[open]) #room-stage *,
-:root:has(.book[open]:not(.is-leaving), .duel[open]) #room-stage *::before,
-:root:has(.book[open]:not(.is-leaving), .duel[open]) #room-stage *::after {
+/* I tre piani della scena (`planes.ts`): cielo, sala ferma, animazioni. Cielo e
+   animazioni hanno un livello della GPU ciascuno, la sala ferma un altro: quando
+   qualcosa si muove si ridipinge solo il suo piano. Non aggiungere altri
+   `will-change` dentro la scena: ogni livello in più occupa memoria. */
+.plane {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* Under a window the room stops: the book and the duel hide it, the puzzle and
+   the other windows darken it. Animations resume where they were. The ticker
+   (`ticker.ts`) decides the pause for both the CSS animations and the shaders,
+   and marks it with this class. */
+.scene-paused #room-stage *,
+.scene-paused #room-stage *::before,
+.scene-paused #room-stage *::after {
   animation-play-state: paused !important;
+}
+
+/* What is not seen stops too: hidden (`display: none`) or transparent while
+   waiting to appear. It resumes when the part appears. One list, for the part
+   and for everything inside it. */
+:is(
+  .room-stage:not(.is-complete) .layer-background .when-on,
+  .room-stage.is-complete .layer-background .when-off,
+  .layer-mechanism:not(.is-on) .when-on,
+  .layer-mechanism.is-on .when-off,
+  [data-layout="portrait"] .only-landscape,
+  [data-layout="landscape"] .only-portrait,
+  .room-stage:not([data-phases~="2"]) .tm-from-2,
+  .room-stage:not([data-phases~="3"]) .tm-from-3,
+  .room-stage:not([data-phases~="4"]) .tm-from-4,
+  .room-stage:not([data-phases~="5"]) .tm-from-5,
+  .room-stage[data-phases~="2"] .tm-until-2,
+  .room-stage[data-phases~="4"] .tm-until-4,
+  .room-stage[data-phases~="5"] .tm-until-5,
+  .steam-live .hm-puff,
+  .steam-live .hm-haze
+) {
+  &,
+  & * {
+    animation-play-state: paused !important;
+  }
+}
+
+/*
+ * The thin water threads (`waterThread` in `water.ts`): the stripes move down one
+ * step (26 units) and start again, in jumps of 15 a second.
+ */
+.water-thread {
+  animation: water-thread 0.6s steps(9) infinite;
+}
+
+@keyframes water-thread {
+  to {
+    transform: translateY(26px);
+  }
 }

@@ -43,6 +43,8 @@ uniform float uSpeed;
 uniform float uShift;   // vasca: spostamento in x, per tratti di un canale lungo che devono combaciare
 uniform vec4 uG0;       // suolo: origine del canvas (x, y) in scena, centro di fuga x, scala k0
 uniform vec3 uG1;       // suolo: quota y0 di k0, pendenza di k su y, profondità F
+uniform vec3 uLane;     // suolo: canalette (passo, x della prima, semilarghezza, in unità di suolo); passo 0 = tutto il suolo
+uniform vec4 uBand;     // suolo: canale di traverso in cima (quota alta e bassa, celle, schiacciamento); alta = bassa: niente
 uniform float uCell;    // vasca: moltiplicatore della grandezza delle celle
 uniform float uSquash;  // vasca: schiacciamento verticale (1 = visto di fronte)
 uniform float uMode;    // 0 vasca (piano di sbieco), 1 cascata verso il basso, 2 cascata verso destra, 3 suolo, 4 zampillo
@@ -223,13 +225,29 @@ void main() {
     float sy = uG0.y + v * uSize.y;
     float kc = uG0.w + (sy - uG1.x) * uG1.y;
     float xg = uG0.z + (sx - uG0.z) / kc;
-    float u = xg / CELLG;
-    // Le canalette laterali, più oblique, stirerebbero le celle lungo il loro verso: si accorciano.
-    float slant = (xg - uG0.z) * uG1.y;
-    float z = (uG1.z / kc) / (CELLG * sqrt(1.0 + slant * slant));
-    k = clamp(kc, 0.55, 1.0);
-    a = voronoi(vec2(u, z + t * 0.4) + o, t * 0.9);
-    b = voronoi(vec2(u * 1.35 + 3.0, z * 1.35 + t * 0.55) + o * 1.3 + 11.0, t * 1.1 + 2.0);
+    if (sy < uBand.y) {
+      // Il canale di traverso: scorre lungo x, come una vasca vista di fronte (ramo sotto).
+      float vb = clamp((sy - uBand.x) / (uBand.y - uBand.x), 0.0, 1.0);
+      float tb = t * 1.6;
+      k = mix(0.55, 1.0, vb);
+      float u = (sx - uG0.z) / (CELL * uBand.z * k);
+      float z = (vb * (uBand.y - uBand.x)) / (CELL * uBand.z * uBand.w * k);
+      a = voronoi(vec2(u + tb * 0.16, z + tb * 0.03) + o, tb * 0.9);
+      b = voronoi(vec2(u * 1.35 - tb * 0.11, z * 1.35 + tb * 0.05) + o * 1.3 + 11.0, tb * 1.1 + 2.0);
+    } else {
+      // Fuori dalle canalette il ritaglio nasconde tutto: niente Voronoi.
+      if (uLane.x > 0.0 && abs(mod(xg - uLane.y + 0.5 * uLane.x, uLane.x) - 0.5 * uLane.x) > uLane.z) {
+        gl_FragColor = vec4(0.0);
+        return;
+      }
+      float u = xg / CELLG;
+      // Le canalette laterali, più oblique, stirerebbero le celle lungo il loro verso: si accorciano.
+      float slant = (xg - uG0.z) * uG1.y;
+      float z = (uG1.z / kc) / (CELLG * sqrt(1.0 + slant * slant));
+      k = clamp(kc, 0.55, 1.0);
+      a = voronoi(vec2(u, z + t * 0.4) + o, t * 0.9);
+      b = voronoi(vec2(u * 1.35 + 3.0, z * 1.35 + t * 0.55) + o * 1.3 + 11.0, t * 1.1 + 2.0);
+    }
   } else {
     // Prospettiva: in alto il piano è più compresso.
     k = mix(0.55, 1.0, v);
@@ -271,9 +289,21 @@ function waterKey({ dataset: d }: HTMLCanvasElement, time: number, still: boolea
   return String(Math.floor(time * SLOW_FPS + turn));
 }
 
+/** Le uniformi del suolo in prospettiva (modo 3), con canalette e canale di traverso. */
+function groundUniforms(d: DOMStringMap): Uniforms {
+  const [gx = 0, gy = 0, gcx = 0, gk0 = 1, gy0 = 0, gslope = 0, gdepth = 1] = list(d.ground);
+  const [period = 0, first = 0, half = 0] = list(d.lanes);
+  const [bandTop = 0, bandBottom = 0, bandCell = 1, bandSquash = 1] = list(d.band);
+  return {
+    uG0: [gx, gy, gcx, gk0],
+    uG1: [gy0, gslope, gdepth],
+    uLane: [period, first, half],
+    uBand: [bandTop, bandBottom, bandCell, bandSquash],
+  };
+}
+
 function waterUniforms({ dataset: d }: HTMLCanvasElement, time: number, still: boolean): Uniforms {
   const [edgeTop = 0, edgeBottom = 0, foam = 0] = list(d.edge);
-  const [gx = 0, gy = 0, gcx = 0, gk0 = 1, gy0 = 0, gslope = 0, gdepth = 1] = list(d.ground);
   const spray = list(d.spray);
   return {
     uTime: still ? STILL_TIME : time,
@@ -285,8 +315,7 @@ function waterUniforms({ dataset: d }: HTMLCanvasElement, time: number, still: b
     uShift: Number(d.shift ?? 0),
     uCell: Number(d.cell ?? 1),
     uSquash: Number(d.squash ?? SQUASH),
-    uG0: [gx, gy, gcx, gk0],
-    uG1: [gy0, gslope, gdepth],
+    ...groundUniforms(d),
     ...(spray.length > 0 && {
       uSprayA: spray.slice(0, 4),
       uSprayB: spray.slice(4, 8),
@@ -308,6 +337,17 @@ const startWater = (): void =>
 
 let seedCounter = 0;
 
+/** Gli attributi `data-` del suolo in prospettiva, letti da `groundUniforms`. */
+function groundData(ground: GroundProjection | undefined): string {
+  if (!ground) return `data-ground="" `;
+  const { lanes, band } = ground;
+  return (
+    `data-ground="${[ground.x, ground.y, ground.cx, ground.k0, ground.y0, ground.slope, ground.depth].join(",")}" ` +
+    (lanes ? `data-lanes="${[lanes.period, lanes.first, lanes.half].join(",")}" ` : "") +
+    (band ? `data-band="${[band.top, band.bottom, band.cell, band.squash].join(",")}" ` : "")
+  );
+}
+
 /**
  * Il suolo di una scena in prospettiva: la scala in x vale `k0 + (y − y0)·slope`
  * attorno al centro di fuga `cx`; `x`, `y` sono l'angolo in alto a sinistra
@@ -322,6 +362,16 @@ export interface GroundProjection {
   y0: number;
   slope: number;
   depth: number;
+  /**
+   * Solo canalette: ogni `period` unità di suolo a partire da `first`, larghe
+   * `2·half`. Il resto lo nasconde un ritaglio, e lo shader lo salta.
+   */
+  lanes?: { period: number; first: number; half: number };
+  /**
+   * Un canale di traverso in cima, fra le quote `top` e `bottom` della scena:
+   * scorre lungo x come una vasca (`cell`, `squash` come in `waterSurface`).
+   */
+  band?: { top: number; bottom: number; cell: number; squash: number };
 }
 
 export interface WaterfallOptions {
@@ -380,8 +430,33 @@ export function waterSurface(
     `<foreignObject width="${width}" height="${height}">` +
     `<canvas xmlns="http://www.w3.org/1999/xhtml" class="${CLASS}" ${canvasSize(width, height, res)} ` +
     `data-w="${width}" data-h="${height}" data-seed="${seed.toFixed(2)}" data-speed="${fast ? 1.6 : 1}" data-mode="${mode}" data-edge="${edge}" data-shift="${shift}" data-cell="${cell}" data-squash="${squash}" ` +
-    `data-ground="${ground ? [ground.x, ground.y, ground.cx, ground.k0, ground.y0, ground.slope, ground.depth].join(",") : ""}" ` +
+    groundData(ground) +
     `style="display:block;width:100%;height:100%"></canvas></foreignObject>`
+  );
+}
+
+/** Passo verticale delle strisce di un filo d'acqua, in unità di scena. */
+const THREAD_STEP = 26;
+
+/**
+ * Un filo d'acqua sottile (fino a una decina di unità), largo `width` e alto
+ * `height`, con l'angolo in alto a sinistra in (0, 0): acqua piatta e strisce
+ * chiare che scendono, mosse dal CSS (`.water-thread` in `scene.css`). Niente
+ * shader: largo pochi pixel, il Voronoi non si vedrebbe e costerebbe un canvas.
+ * Il ritaglio sulla forma del filo lo mette chi lo usa.
+ */
+export function waterThread(width: number, height: number): string {
+  const streaks = [];
+  for (let y = -THREAD_STEP; y < height + THREAD_STEP; y += THREAD_STEP) {
+    streaks.push(
+      `<rect x="${(width * 0.22).toFixed(1)}" y="${y}" width="${(width * 0.26).toFixed(1)}" height="11" rx="${(width * 0.13).toFixed(1)}" fill="#e9edff" opacity="0.75"/>` +
+        `<rect x="${(width * 0.6).toFixed(1)}" y="${y + THREAD_STEP / 2}" width="${(width * 0.2).toFixed(1)}" height="7" rx="${(width * 0.1).toFixed(1)}" fill="#9bdbff"/>`,
+    );
+  }
+  return (
+    `<rect width="${width}" height="${height}" fill="#5db4ee"/>` +
+    `<rect x="${(width * 0.12).toFixed(1)}" width="${(width * 0.76).toFixed(1)}" height="${height}" fill="#7ccbff"/>` +
+    `<g class="water-thread">${streaks.join("")}</g>`
   );
 }
 

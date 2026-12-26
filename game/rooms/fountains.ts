@@ -61,12 +61,12 @@ import dado from "../assets/tower/arch/dado.png";
 import wall from "../assets/tower/arch/wall.png";
 import doorSky from "../assets/tower/kenney/sky_clouds.svg";
 import { steamSurface } from "../scene/effects/steam";
-import { spraySurface, waterSurface, type SprayJet } from "../scene/effects/water";
+import { spraySurface, waterSurface, waterThread, type SprayJet } from "../scene/effects/water";
 import type { SceneDefinition } from "../scene/scene";
 import { INK, at, group, icon, image, line, range, shadow, tiled } from "../scene/svg";
 import { FLOOR } from "./parts/floor";
 import { portalFrame } from "./parts/portal";
-import { sky } from "./parts/sky";
+import { sky, skyPlane } from "./parts/sky";
 
 /** Cima del muro basso: da qui in su la loggia è aperta sul cielo. */
 const WALL_TOP = 412;
@@ -178,9 +178,8 @@ function waterRows(width: number, height: number, fast = false): string {
 let streamId = 0;
 
 /**
- * Un filo d'acqua verticale (rettangolo arrotondato col contorno) con dentro la
- * cascata dello shader, in scala. Il seme è fisso: i fili uguali si calcolano una volta. `className` porta l'oscillazione in CSS;
- * `foam` mette la schiuma di labbro e base.
+ * Un filo d'acqua verticale (rettangolo arrotondato col contorno) con dentro le
+ * strisce che scendono (`waterThread`): troppo stretto per uno shader.
  */
 function streamWater(x: number, y: number, w: number, h: number): string {
   const id = `fo-stream-${streamId++}`;
@@ -192,7 +191,7 @@ function streamWater(x: number, y: number, w: number, h: number): string {
     `<defs><clipPath id="${id}"><rect x="${x + inset}" y="${y + inset}" width="${iw}" height="${ih}" rx="${w / 2 - inset}"/></clipPath></defs>` +
     `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${w / 2}" fill="${WATER}" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>` +
     `<g clip-path="url(#${id})"><g transform="translate(${x + inset} ${y + inset})">` +
-    waterSurface(iw, ih, { seed: 1, fall: { top: iw / 2, bottom: iw / 2 } }) +
+    waterThread(iw, ih) +
     `</g></g></g>`
   );
 }
@@ -220,12 +219,15 @@ const FOUNTAIN: [SprayJet, SprayJet] = [
 
 /** Anelli che si allargano sull'acqua attorno a (x, y); `rx` e `ry` sono quelli finali. */
 const ripples = (x: number, y: number, rx: number, ry: number): string =>
-  [0, -1.1]
-    .map(
-      (delay) =>
-        `<ellipse class="fo-ripple" cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="none" stroke="#eaf6ff" stroke-width="1.6" style="animation-delay:${delay}s"/>`,
-    )
-    .join("");
+  `<ellipse class="fo-ripple" cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="none" stroke="#eaf6ff" stroke-width="1.6"/>`;
+
+/**
+ * Foam where a water thread meets the water: one still ellipse. The movement
+ * comes from the falling thread and the ripples; drops cost elements and gave
+ * nothing a player would notice.
+ */
+const foam = (x: number, y: number, width: number, r = 2): string =>
+  `<ellipse cx="${x}" cy="${y}" rx="${(width * 0.45).toFixed(1)}" ry="${(r * 0.9).toFixed(1)}" fill="#f6fcff"/>`;
 
 /** Acqua bloccata: vetro azzurro opaco con poche righe di luce fisse. */
 function glass(width: number, height: number, streaks = 2): string {
@@ -342,11 +344,7 @@ function spout(x: number, y: number): string {
     group(
       "only-landscape",
       group("when-off", drop(x, y + 24, 0.7)) +
-        group(
-          "when-on",
-          streamWater(x - 4, y + 12, 8, fall) +
-            spraySurface(x, y + 12 + fall, { count: 3, spread: 9, rise: 7, period: 0.9, r: 1.5 }),
-        ),
+        group("when-on", streamWater(x - 4, y + 12, 8, fall) + foam(x, y + 12 + fall, 9, 1.5)),
     )
   );
 }
@@ -553,9 +551,9 @@ function pavement(): string {
  * Fontanella a calice (Openclipart «Birdbath»): il marmo è l'asset, l'acqua
  * nella coppa e lo zampillo sono in codice (da spenta vetro azzurro e gocce
  * sospese, come tutta l'acqua della sala; a stanza completata l'acqua si
- * muove con le gocce di `spraySurface` e gli anelli di `ripples`).
+ * muove con le gocce di `spraySurface`).
  */
-function chalice(x: number, scale = 1, rings = false): string {
+function chalice(x: number, scale = 1): string {
   // L'asset ha viewBox -8 -8 394 571: la base sta a y = 563, il centro della coppa a (189, 47).
   const k = (130 / 394) * scale;
   const rimY = (47 - 563) * k;
@@ -576,7 +574,7 @@ function chalice(x: number, scale = 1, rings = false): string {
         circle(-16, -16, 4, GLASS, O3) +
         circle(16, -16, 4, GLASS, O3),
     ) +
-    group("when-on", (rings ? ripples(0, 0, 40, 4) : "") + spraySurface(0, -2, ...FOUNTAIN)) +
+    group("when-on", spraySurface(0, -2, ...FOUNTAIN)) +
     `</g>`
   );
 }
@@ -594,12 +592,11 @@ function waterJar(x: number, scale: number, turquoise: boolean): string {
 /** Fontanelle a calice e giare ai due lati, dalla soglia dell'inquadratura fin dove serve. */
 function sideGarden(): string {
   const parts: string[] = [];
-  // Quattro per lato bastano fino ai 32:9; solo la prima coppia, quella che si
-  // vede sugli schermi comuni, ha gli anelli animati sull'acqua.
+  // Quattro posti per lato bastano fino ai 32:9. Nel primo, quello che si vede
+  // sugli schermi comuni, solo la giara: le fontanelle cominciano più in là.
   for (let k = 0; k < 4; k += 1) {
     const d = 600 + k * 300;
-    const rings = k === 0;
-    parts.push(chalice(640 - d, k % 2 ? 0.9 : 1, rings), chalice(640 + d, k % 2 ? 1 : 0.9, rings));
+    if (k > 0) parts.push(chalice(640 - d, k % 2 ? 0.9 : 1), chalice(640 + d, k % 2 ? 1 : 0.9));
     parts.push(
       waterJar(640 - d - 150, 0.95, k % 2 === 0),
       waterJar(640 + d + 150, 0.95, k % 2 === 1),
@@ -677,8 +674,9 @@ function background(): string {
   const { shade, garden } = arcade();
   return [
     sky("mattina"),
-    // Le palme stanno dietro al portico: il tetto ne nasconde i tronchi.
-    palms(),
+    // Le palme stanno dietro al portico: il tetto ne nasconde i tronchi. Dondolano
+    // nel piano del cielo (`planes.ts`), dietro la sala.
+    skyPlane(palms()),
     garden,
     // Il portico è in ombra fresca: più scuro, freddo e poco saturo.
     group(
@@ -707,7 +705,12 @@ function canalBed(): string {
   );
 }
 
-/** Il tratto d'acqua della canaletta di un meccanismo (in coordinate di scena). */
+/**
+ * Il tratto d'acqua della canaletta di un meccanismo (in coordinate di scena).
+ * Acceso è acqua piatta in SVG con i riflessi che corrono: alta 16 unità (una
+ * decina di pixel sul telefono), il Voronoi non si leggeva e i quattro tratti
+ * costavano quattro canvas ridisegnati 15 volte al secondo (24 dicembre 2026).
+ */
 function canalWater(kind: string, layout: Layout): string {
   const [a, b] = SEGMENTS[layout][kind] ?? [0, 0];
   const w = b - a;
@@ -715,7 +718,9 @@ function canalWater(kind: string, layout: Layout): string {
     group("when-off", glass(w, CANAL.waterHeight, Math.round(w / 120))) +
     group(
       "when-on",
-      waterRows(w, CANAL.waterHeight, true) +
+      `<rect width="${w}" height="${CANAL.waterHeight}" fill="${WATER}"/>` +
+        `<rect y="${CANAL.waterHeight * 0.55}" width="${w}" height="${CANAL.waterHeight * 0.3}" fill="#9bdbff" opacity="0.7"/>` +
+        `<rect width="${w}" height="6" fill="${INK}" opacity="0.18"/>` +
         `<g class="fo-glints">${glints(range(10, w - 30, 52), 3, 22, "fo-glint")}</g>`,
     );
   return inScene(layout, kind, clip(a, CANAL.waterTop, w, CANAL.waterHeight, content));
@@ -796,10 +801,7 @@ function dry(): string {
     group(
       "when-on",
       waterRows(w, h) +
-        group(
-          "fo-fish",
-          at(w * 0.3, 2, `<g class="fo-fish-body">${image(fishOrange, 0, 0, 50, 32)}</g>`),
-        ) +
+        group("fo-fish", at(w * 0.3, 2, image(fishOrange, 0, 0, 50, 32))) +
         bubble(w * 0.2, h * 0.5, 10, 1, true) +
         bubble(w * 0.72, h * 0.55, 9, 2),
     );
@@ -865,7 +867,7 @@ function channels(): string {
       group(
         "when-on",
         `<g clip-path="url(#fo-pipe-${i})"><rect x="${x - 4}" y="${HEADER_Y}" width="8" height="${length}" fill="${WATER}"/>` +
-          `<g transform="translate(${x - 4} ${HEADER_Y + 12})">${waterSurface(8, length - 24, { seed: 1, fall: { top: 4.5, bottom: 4.5, foam: false } })}</g></g>`,
+          `<g transform="translate(${x - 4} ${HEADER_Y + 12})">${waterThread(8, length - 24)}</g></g>`,
       );
     return (
       rect(x - 10, HEADER_Y, 20, length, BRASS, 6) +
@@ -882,13 +884,7 @@ function channels(): string {
       group(
         "when-on",
         streamWater(x - 4, NOZZLE + 10, 8, CANAL.waterTop - NOZZLE - 8) +
-          spraySurface(x, CANAL.waterTop + 2, {
-            count: 3,
-            spread: 9,
-            rise: 7,
-            period: 0.9,
-            r: 1.5,
-          }),
+          foam(x, CANAL.waterTop + 2, 9, 1.5),
       )
     );
   }).join("");
@@ -1003,11 +999,11 @@ function well(): string {
       "when-on",
       `<clipPath id="${lamaId}"><path d="${sheet}"/></clipPath>` +
         `<path d="${sheet}" fill="${WATER}"/>` +
-        `<g clip-path="url(#${lamaId})"><g transform="translate(178 -76)">${waterSurface(28, 86, { fall: { top: 6, bottom: 6 } })}</g></g>` +
+        `<g clip-path="url(#${lamaId})"><g transform="translate(178 -76)">${waterThread(28, 86)}</g></g>` +
         `<path d="${sheet}" fill="none" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>` +
         `<ellipse cx="195" cy="8" rx="13" ry="3" fill="#fff" opacity="0.85"/>` +
         ripples(195, 10, 20, 3.5) +
-        spraySurface(197, 6, { count: 5, spread: 14, rise: 9, fall: 2, period: 1.1, r: 1.8 }) +
+        foam(197, 6, 14, 1.8) +
         // nebbiolina alla base della lama (shader di `steam.ts`) e sbuffi di riserva
         `<g class="fo-puff"><circle cx="190" cy="-6" r="7" fill="#f2fbff"/><circle cx="202" cy="-12" r="6" fill="#f2fbff"/></g>` +
         mist(197, 8, 2.3),
@@ -1032,9 +1028,9 @@ function well(): string {
     lama +
     // e dove i secchi si rovesciano nell'acequia
     group("when-on", mist(88, TROUGH.top + 5, 3.1, 1, 1.35));
-  // La parte bassa della noria e del pilone è sommersa: una fascia d'acqua
-  // semitrasparente col pelo dell'acqua. Spenta è vetro fermo; accesa ha anelli e
-  // spruzzi dove i secchi entrano ed escono.
+  // The lower part of the noria and its pier is under water: a see-through band
+  // with the waterline on top. Off it is still glass; on it has ripples and foam
+  // where the buckets go in and come out.
   const sub = { x: -104, y: 8, w: 308, h: 32 };
   const submerged =
     group(
@@ -1047,24 +1043,8 @@ function well(): string {
       `<rect x="${sub.x}" y="${sub.y}" width="${sub.w}" height="${sub.h}" fill="${WATER}" opacity="0.5"/>` +
         `<rect x="${sub.x}" y="${sub.y}" width="${sub.w}" height="3" fill="${MARBLE_LIGHT}" opacity="0.8"/>` +
         ripples(0, sub.y + 8, 50, 4) +
-        spraySurface(-62, sub.y + 2, {
-          count: 5,
-          spread: 16,
-          rise: 14,
-          fall: 2,
-          period: 1.3,
-          r: 2.2,
-        }) +
-        spraySurface(62, sub.y + 2, {
-          count: 5,
-          spread: 16,
-          rise: 14,
-          fall: 2,
-          period: 1.1,
-          r: 2.2,
-        }) +
-        // dal lato che sale i secchi sono pieni: gocce che gocciolano
-        spraySurface(-78, cy + 18, { count: 3, spread: 6, rise: 2, fall: 26, period: 1.5, r: 1.8 }),
+        foam(-62, sub.y + 2, 16, 2.2) +
+        foam(62, sub.y + 2, 16, 2.2),
     );
   const inside = (w: number, h: number): string =>
     group("when-off", stoneBed(w, h)) + group("when-on", waterRows(w, h));
@@ -1131,11 +1111,7 @@ function grand(): string {
       "when-on",
       waterRows(w, h) +
         `<g transform="translate(${w / 2} ${-win.y})">${mirrored}</g>` +
-        `<g opacity="0.16">${waterRows(w + 20, h, true)}</g>` +
-        group(
-          "fo-fish fo-koi",
-          at(w * 0.14, h * 0.32, `<g class="fo-fish-body">${image(fishKoi, 0, 0, 44, 28)}</g>`),
-        ) +
+        group("fo-fish fo-koi", at(w * 0.14, h * 0.32, image(fishKoi, 0, 0, 44, 28))) +
         `<g transform="translate(${w / 2} 0)">${glints([-130, -70, 56, 110], 8, 36, "fo-streak")}</g>`,
     );
   const quatrefoil = (): string => {

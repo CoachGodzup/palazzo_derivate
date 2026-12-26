@@ -62,7 +62,7 @@ import { SCALES_ICON, scales } from "./parts/balance-art";
 import { checkerFloor } from "./parts/checker-floor";
 import { flame } from "./parts/flame";
 import { FLOOR } from "./parts/floor";
-import { sky } from "./parts/sky";
+import { sky, skyPlane } from "./parts/sky";
 
 const PLASTER = "#f1e0bb";
 const PLASTER_DEEP = "#e3c993";
@@ -141,8 +141,12 @@ function windowFrame(w: (typeof WINDOWS)[number], id: string, small: boolean): s
     .join("");
   return (
     `<defs><clipPath id="${id}"><path d="${d}"/></clipPath></defs>` +
-    `<g clip-path="url(#${id})">${skyline(w.cx, w.bottom, w.chimneys, small)}${bars}` +
-    `<line x1="${w.cx - w.half}" y1="${w.spring - 14}" x2="${w.cx + w.half}" y2="${w.spring - 14}" stroke="${INK}" stroke-width="5"/></g>` +
+    // La vista dalla finestra (cupolette, camini che fumano) sta dietro il muro,
+    // nelle sue aperture: va nel piano del cielo con il cielo (`planes.ts`).
+    skyPlane(
+      `<g clip-path="url(#${id})">${skyline(w.cx, w.bottom, w.chimneys, small)}${bars}` +
+        `<line x1="${w.cx - w.half}" y1="${w.spring - 14}" x2="${w.cx + w.half}" y2="${w.spring - 14}" stroke="${INK}" stroke-width="5"/></g>`,
+    ) +
     `<path d="${d}" fill="none" stroke="${INK}" stroke-width="22" stroke-linejoin="round"/>` +
     `<path d="${d}" fill="none" stroke="${TEAL}" stroke-width="14" stroke-linejoin="round"/>` +
     `<path d="${d}" fill="none" stroke="#e8f3ea" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"/>` +

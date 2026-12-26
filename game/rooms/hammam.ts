@@ -29,7 +29,7 @@ import pipeIcon from "../assets/hammam/pipe.svg";
 import tabletIcon from "../assets/hammam/tablet.svg";
 import portal from "../assets/portale/portal.svg";
 import { steamSurface } from "../scene/effects/steam";
-import { waterSurface } from "../scene/effects/water";
+import { waterSurface, waterThread } from "../scene/effects/water";
 import type { SceneDefinition } from "../scene/scene";
 import { INK, at, box, group, icon, image, pointed } from "../scene/svg";
 import { FLOOR } from "./parts/floor";
@@ -455,11 +455,11 @@ function pipesMechanism(): string {
     `<path d="M ${PX - 22} -150 l 12 -22 l 22 6 l 8 20 l -10 26 l -26 -2 Z" fill="#9b9484" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>` +
       `<path d="M ${SPOUT - 60} -40 l 20 -14 l 14 12 l 22 -16" fill="none" stroke="${INK}" stroke-width="3"/>`,
   );
-  // Il getto in pressione: shader della cascata (stretto, senza schiuma).
+  // Il getto in pressione: un filo d'acqua, troppo stretto per lo shader.
   const streamTop = TOP + 66;
   const stream = group(
     "when-on",
-    `<g transform="translate(${SPOUT - 5} ${streamTop})">${waterSurface(10, -62 - streamTop, { fall: { top: 5, bottom: 5, foam: false } })}</g>`,
+    `<g transform="translate(${SPOUT - 5} ${streamTop})">${waterThread(10, -62 - streamTop)}</g>`,
   );
   const puffs = [0, 1, 2]
     .map((p) =>
